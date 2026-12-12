@@ -340,7 +340,45 @@ DRC 3 warn = 1 `CHECKFLOATPIN`（基线）+ 2 `SHOWFLOATING`（用户新加的 2
 **产出**：`scripts/audit/dump-power-attr.js`、`dump-wire-attrs.js`、`scripts/fix/fix-e1664.js`、
 `fix-e1664-p2.js`；`cli-playbook.md` P29~P31；快照 `design/snapshots/after-fix-e1664.json`。
 
+### L-021 · 2026-12-13 · GitHub 推送打通：真因是代理节点死，不是 git/TLS
+
+**背景**：前四轮推送全部失败（`schannel handshake failed`、`openssl unexpected eof`、走 6010 得 502、
+沙箱外同样失败）。期间试过 9 种组合：`http.sslBackend=openssl|schannel`、`http.schannelCheckRevoke=false`
+（local + global）、`GIT_SSL_NO_VERIFY=1`、`http.version=HTTP/1.1`、`http.sslVersion=tlsv1.2`、
+显式 `http.proxy`、`curl --ssl-no-revoke`、`GH_TOKEN` Basic 头 —— **全部无效**。
+
+**真因**：Clash Verge 的 `Proxies` 策略组选中的 `🇭🇰 香港01 Hysteria2` 是 `alive=False, delay=0`。
+其余节点均活（香港02 55ms / 日本01 67ms / 日本02 66ms / 泰国01 155ms / 加拿大01 332ms）。
+
+**定位链**（每层都曾误判过，记下来）：
+
+| 现象 | 误判 | 真相 |
+|---|---|---|
+| `Trying 198.18.0.46:443` | 域名被墙 | `198.18.x.x` 是 TUN fake-ip 段，DNS 服务器本身是 `198.18.0.2` |
+| `Test-NetConnection github.com 443` = True | 网络通 | 连的是本地 TUN 网卡 |
+| `schannel: failed to receive handshake` / `CRYPT_E_REVOCATION_OFFLINE` | 证书吊销检查 | 上游根本没通，只是超时位置看起来像吊销失败 |
+| 走代理 `CONNECT` 返回 200 | 代理可用 | mihomo 收到 CONNECT 先回 200，之后才连上游 |
+| 环境变量 `HTTPS_PROXY=127.0.0.1:6010` | 代理端口是 6010 | 6010 早已不监听；真实混合端口是 **7897**（`mixed-port`） |
+| `curl 127.0.0.1:9097/version` 连不上 | 内核没起 | 控制接口只开命名管道 `\\.\pipe\verge-mihomo`，TCP 9097 不监听 |
+
+**决定性判据**：`http://cp.cloudflare.com/`（纯 HTTP、走 7897）返回 **502** → mihomo 明确指出站失败，
+比 TLS 错误更早更准。国内 baidu 200 + 境外 502 = 节点死。
+
+**修复**：经命名管道 `PUT /proxies/Proxies {"name":"🇭🇰 香港02 Hysteria2"}` 切组 → 复查 `now` = 香港02 delay=55
+→ `curl` api.github.com 得 403（链路通、未认证）、`curl github.com` 得 200、`git ls-remote` 拿到 `c44066b`
+→ `git push -u origin main` 成功：`c44066b..cbc9102  main -> main`。
+
+**命名管道踩的两坑**：① 必须 `NamedPipeClientStream`（TCP 连不上）；② 响应 `Transfer-Encoding: chunked`，
+不手写 chunk 解码则 `ConvertFrom-Json` 报「无效的 JSON 基元: 14f51」（`14f51` 是 chunk 长度）。
+
+**产出**：`scripts/repo/mihomo.ps1`（status / switch / delay 三动作）、`scripts/repo/push.sh`（等到可达再推）、
+`cli-playbook.md` P32；`scripts/README.md` 新增 `repo/` 章节。
+
+**顺带**：本地 5 个提交全部推上去了（`2780a9f` → `cbc9102`），工作区只剩 `scripts/repo/` 未提交。
+
 ---
+
+
 
 
 | 编号 | 事项 | 阻塞原因 | 下一步 |
@@ -354,4 +392,4 @@ DRC 3 warn = 1 `CHECKFLOATPIN`（基线）+ 2 `SHOWFLOATING`（用户新加的 2
 | O-7 | 长 id 导线（`30966c8fde0aa07a`）与短 id 导线（`e714`）差异原因 | 无文档说明 | 暂不追，记录现象 |
 | O-8 | `orig-wires.json` 缺 4 根线的几何 | `.epru` 的 `lineGroup` 只覆盖 53/57，其余无几何记录 | 若要支持精确还原，需换用「在编辑器中读基线」而非解析 epru |
 | O-9 | `modify` 的合并语义是否只发生在多段线上 | 单段线（`e1212`、`e1546`）表现正常，多段线出问题 | 待单独设计对照实验 |
-| O-10 | 用户新加的两根悬空废线是否删除 | `83cbc4ca`(375,610→490,610)、`a4553e83`(480,660→480,745)，`net` 为空，产生 2 个 `SHOWFLOATING` warn | **等用户确认**：若确认不要，`sch_SourcePrimitiveWire.remove` 两根即回 1 warn |
+| O-10 | ~~用户新加的两根悬空废线是否删除~~ | **已闭合**：已按用户确认删除（`83cbc4ca`、`a4553e83`），DRC 回落到 1 warn = 基线值 | — |

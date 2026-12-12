@@ -439,6 +439,39 @@ add(line=[[125,315,75,280]], net='+5V')
 ```
 修完必须用 `netMap` 逐键比对确认端点仍连通。`[实测]`
 
+### P32 · 推不上 GitHub ≈ 代理节点死了，跟 git/TLS 配置无关 ★排障优先看这条
+
+现象会骗人，四层假象按出现顺序：
+
+| 层 | 看到的现象 | 容易误判为 |
+|---|---|---|
+| DNS | `Trying 198.18.0.46:443` | 域名被墙 |
+| TCP | `Test-NetConnection github.com 443` = **True** | 网络是通的 |
+| TLS | `schannel: failed to receive handshake` / `CRYPT_E_REVOCATION_OFFLINE` | 证书吊销检查问题 |
+| HTTP | 走代理 `CONNECT` 返回 **200** | 代理可用 |
+
+**`198.18.x.x` 是 Clash TUN 的 fake-ip 地址段**，不是真实 IP；TCP 能建连是因为连的是本地 TUN 网卡，
+握手必然失败。`CONNECT 200` 也是假的——mihomo 收到 CONNECT 就先回 200，之后才去连上游。
+
+**三条命令定位**（`[实测]`）：
+```bash
+curl -sS --noproxy '*' -o /dev/null -w '%{http_code}\n' https://www.baidu.com   # 200 → TUN 本身正常
+curl -sS -x http://127.0.0.1:7897 -o /dev/null -w '%{http_code}\n' http://cp.cloudflare.com/   # 502 → 上游挂了
+powershell -File scripts/repo/mihomo.ps1 -Action status                          # 看 now 是否 alive=False
+```
+**判据：国内 200 + 境外 502/000 = 节点死，不是 git 问题。** 纯 HTTP 境外请求返回 **502** 是
+mihomo 明确指出站失败，比 TLS 错误更早、更准。
+
+**关键补充**：
+- 混合端口是 **7897**（`mixed-port`），不是环境变量里的 6010；环境变量里的代理值可能早已失效
+- 控制接口只开在命名管道 `\\.\pipe\verge-mihomo`，**TCP 9097 不监听**
+- 管道响应是 `chunked`，手写 chunk 解码才能 `ConvertFrom-Json`
+- 切节点后 `curl` 立即恢复 200，`git ls-remote` 拿到 `c44066b` → 一次 `git push` 成功
+
+**别浪费时间的做法**：先 `mihomo.ps1 -Action status` 看 `now` 节点，`alive=False` 就直接切；
+切完仍不通才去查 git 配置。本次在 `sslBackend`/`schannelCheckRevoke`/`http.proxy`/`GIT_SSL_NO_VERIFY`
+上试了 9 种组合全部无效，真正原因是 `Proxies` 组选中的香港01 `alive=False`。
+
 ---
 
 ## 5. 可用组合范式

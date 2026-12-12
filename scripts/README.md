@@ -187,6 +187,49 @@ const r = await eda.sys_FileManager.importProjectByProjectFile(
 
 ---
 
+## repo/ · 推送与网络诊断
+
+这台机器走 Clash TUN，**「上不去 GitHub」几乎每次都是节点问题，不是 git 配置问题**。
+两个脚本配合用：先查节点真实存活，再推。
+
+### `repo/mihomo.ps1` —— 直连代理内核（走命名管道）
+
+Verge 的控制接口只开在命名管道 `\\.\pipe\verge-mihomo`，**TCP 9097 根本不监听**，
+所以 `curl http://127.0.0.1:9097/version` 永远连不上。必须用 `NamedPipeClientStream`。
+另外响应是 `Transfer-Encoding: chunked`，需要手写 chunk 解码，否则 `ConvertFrom-Json` 报「无效的 JSON 基元」。
+
+```powershell
+powershell -File scripts/repo/mihomo.ps1 -Action status
+# 输出每个策略组的 now、每个节点的 alive 与 delay
+```
+
+典型故障长这样（这就是本次实际输出）：
+
+```
+[Proxies] type=Selector now=🇭🇰 香港01 Hysteria2 delay=0     ← 选中一个是死的
+  5. alive=False delay=0      🇭🇰 香港01 Hysteria2
+  6. alive=True  delay=55     🇭🇰 香港02 Hysteria2
+  7. alive=True  delay=67     🇯🇵 日本01 CloudFront
+```
+
+切到活节点：
+
+```powershell
+powershell -File scripts/repo/mihomo.ps1 -Action switch -Group Proxies -Node '🇭🇰 香港02 Hysteria2'
+```
+
+单点测延迟：`-Action delay -Node '<节点名>'`
+
+### `repo/push.sh` —— 等到可达再推
+
+```bash
+bash scripts/repo/push.sh 600     # 最多等 600 秒，每 5 秒探测一次
+```
+
+判据是「能拿到任意 HTTP 响应码」（含 301/403），不是 200——**403 说明链路通了、只是没带认证**。
+
+---
+
 ## 从 `.epro2` / `.epru` 读原始几何
 
 `.epro2` 是 zip；解包后 `.epru` 是**多个 JSON 用 `|` + 换行分隔**的文本（不是 zip、不是单个 JSON）。

@@ -1,0 +1,17 @@
+# 统一换行符，保证跨机器 git diff 不被 CRLF 噪声污染
+* text=auto eol=lf
+
+# 二进制，禁止任何转换（否则体积暴涨且无法比较）
+*.png binary
+*.jpg binary
+*.webp binary
+*.epro2 binary
+*.zip binary
+*.db binary
+
+# 数据文件：逐行比较，必须 LF
+*.jsonl text eol=lf
+*.json  text eol=lf
+*.py    text eol=lf
+*.js    text eol=lf
+*.md    text eol=lf

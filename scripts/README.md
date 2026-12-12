@@ -55,6 +55,25 @@ python design/save-shot.py design/render1.json design/shots/xxx.png
 
 与 `design/orig-wires.json` 做逐根 diff，定位"哪几根被改过"。
 
+> **注意**：段数只能用来发现「某根线被改过」，**不能**用来推断改动范围。
+> `add` 与 EDA 存储都会插入零长段和回折段，段数天然偏多（playbook P30）。
+
+### `audit/dump-wire-attrs.js` —— 单根线的全部属性 + 完整几何
+
+```bash
+... --code-file scripts/audit/dump-wire-attrs.js --args '{"ids":["e1664"]}'
+```
+
+回答「这根线上到底挂了几个网络名、分别叫什么、坐标在哪」，同时回读全部段。
+修「一根线挂多个网名」前必跑——**名字不猜，全从属性里读**（playbook P29/P25）。
+
+### `audit/dump-power-attr.js` —— 电源/地符号的属性归属
+
+按 `GND / +5V / DPx / DMx / CCx` 聚合所有 Name 类属性 → `parent` 线 id，
+直接输出 `multiNameWires`（一根线挂多个名字的清单）。
+
+**这是「电源对地短路」最快的定位入口**：不用逐根看几何，先看谁挂两个电源名。
+
 ---
 
 ## audit/ · 只读检查
@@ -127,6 +146,16 @@ python design/save-shot.py design/render1.json design/shots/xxx.png
 
 **这三支脚本的复用价值不在坐标，在于「迭代 + 每轮验收」的形态**：p1 让网络数回 20 但连接数 84，
 p2 让连接数回 86 但成员互换，p3 才逐键一致。任何一轮停下都会留下一个"看起来好了"的坏工程。
+
+### `fix/fix-e1664.js` + `fix-e1664-p2.js` —— 一根竖线串起 4 个网名（2026-12-13，已完成）
+
+| 脚本 | 干什么 | 为什么需要 |
+|---|---|---|
+| `fix-e1664.js` | 删掉 `e1664`（21 段竖线），按基线 add `GND`/`DP4`/`DM4` 三根短桩 | 竖线把 GND/DP4/DM4/+5V 串成一条（电源对地短路） |
+| `fix-e1664-p2.js` | `+5V` 改用**全直角**等效折线 | 基线几何含斜线 → `WIRE_GEOMETRY_INVALID`（P31） |
+
+**两轮的差别只有一件事**：`add` 只能画正交线，基线里的斜线要换成直角路径，
+只要**端点集合不变**就电气等价。修完用 `netMap` 逐键确认。
 
 ### `fix/restore-wires.js` —— 按备份几何还原（历史，勿再直接用）
 

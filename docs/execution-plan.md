@@ -20,7 +20,7 @@
 | E6 | 单点写操作 | E5 | 改 1 个器件值/换 1 个料号（Source API） | 改动前后的网表快照 | 改动能被回读确认 | 未开始 | — |
 | E7 | 校验回归 | E6 | 跑 `scripts/audit/wire-audit.js` 存基线 → 改动 → 再跑 → `netMap` 逐键 diff → DRC | 前后两份 audit JSON | 网络数/引脚连接数不减、`diffPairShort==0`、其余检查项不增 | 已验收 | L-013 |
 | **E7a** | **网络标签改动专项** | E6 | 取基线三元组 → 改标签 → 等待 → 复测 diff → **立即 DRC** | 标签快照 / `netMap` diff / DRC diff | 标签 `id` 集合不变 + `netMap` 逐键一致 + DRC 不增 | 未开始 | — |
-| **E7b** | **用户手动改动审计** | E3 | 用户报告改过后：直接跑 `wire-audit.js` → 与基线比 → 定位根因 → 出修复清单 | 问题清单 + 根因 | 三类问题（几何/网络名/属性）都过一遍，不能只看交叉 | **已验收** | L-013、L-018 |
+| **E7b** | **用户手动改动审计** | E3 | 用户报告改过后：先跑 **`snapshot.js`**（3 秒定性）→ 再跑 `wire-audit.js` → `diff-snapshot.py` 三层比对 → 定位根因 → 修复 → 复验 | 问题清单 + 根因 + 修复脚本 | **网络数↓而连接数不变 = 合并类故障**（P29）；一根线挂多网名优先查 `dump-power-attr.js` | **已验收 ×3** | L-013、L-018、L-020 |
 | E8 | 截图复核 | E7 | `sch_Document.renderRegion` 源数据直出 → 落盘 PNG → 目视核对（**禁用 `getCurrentRenderedAreaImage`，会冻结**，见 P23） | PNG | 画面与 `netMap` 结论一致 | **已验收** | L-018 |
 | E9 | 结构性改动 | E7 | 批量改属性 / 增删器件 / 连线 | 变更记录 | 每步可回滚，DRC 可解释 | 未开始 | — |
 | **E9a** | **导线路径调整** | E7 | 基线 → 若要精确还原，只能 `sch_SourcePrimitiveWire.remove` + `add`（**禁止用 `modify`**）→ 等 2 秒 → 重跑 `wire-audit.js` | 前后 audit JSON + `netMap` diff | `netMap` 逐键一致、连接数不减、`diffPairShort==0` | 已验收（范式） | L-013 |

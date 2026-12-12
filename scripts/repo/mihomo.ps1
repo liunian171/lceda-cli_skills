@@ -18,7 +18,12 @@ function Invoke-PipeJson {
     if ($all[$i] -eq 13 -and $all[$i+1] -eq 10 -and $all[$i+2] -eq 13 -and $all[$i+3] -eq 10) { $hdrEnd = $i + 4; break }
   }
   if ($hdrEnd -lt 0) { return "" }
+  $hdrText = [Text.Encoding]::ASCII.GetString($all, 0, $hdrEnd)
   $bodyBytes = $all[$hdrEnd..($all.Length - 1)]
+  # 只有 chunked 才需要解码；短响应通常是 Content-Length
+  if ($hdrText -notmatch '(?i)transfer-encoding:\s*chunked') {
+    return [Text.Encoding]::UTF8.GetString($bodyBytes)
+  }
   $outMs = New-Object System.IO.MemoryStream
   $pos = 0
   while ($pos -lt $bodyBytes.Length) {

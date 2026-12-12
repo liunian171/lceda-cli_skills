@@ -463,10 +463,17 @@ powershell -File scripts/repo/mihomo.ps1 -Action status                         
 mihomo 明确指出站失败，比 TLS 错误更早、更准。
 
 **关键补充**：
+- **`/proxies` 里的 `history[].delay` 是历史值，不是实时值** —— 香港02 显示 `delay=55`，但 `/proxies/<name>/delay`
+  实时测返回 `{"message":"Timeout"}`。**判活必须用实时的 `-Action delay`，不能信 status 里那个数字**，
+  否则会以为节点是好的、反复重试。
 - 混合端口是 **7897**（`mixed-port`），不是环境变量里的 6010；环境变量里的代理值可能早已失效
 - 控制接口只开在命名管道 `\\.\pipe\verge-mihomo`，**TCP 9097 不监听**
-- 管道响应是 `chunked`，手写 chunk 解码才能 `ConvertFrom-Json`
+- 管道响应**多数是 chunked，但短响应（如 `/delay`）是 Content-Length**：不做分支判断会解出空串，
+  必须先看响应头里的 `Transfer-Encoding`
 - 切节点后 `curl` 立即恢复 200，`git ls-remote` 拿到 `c44066b` → 一次 `git push` 成功
+
+**稳定性观察**（`[实测]` 本次两轮）：切到香港02 后成功推了一次，1 分钟后同一节点 `/delay` 就 Timeout 了。
+**这类机场节点会在分钟级抖动**，所以正规做法是 `push.sh` 自动重试，而不是每次手动重来。
 
 **别浪费时间的做法**：先 `mihomo.ps1 -Action status` 看 `now` 节点，`alive=False` 就直接切；
 切完仍不通才去查 git 配置。本次在 `sslBackend`/`schannelCheckRevoke`/`http.proxy`/`GIT_SSL_NO_VERIFY`

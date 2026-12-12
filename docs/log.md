@@ -376,6 +376,14 @@ DRC 3 warn = 1 `CHECKFLOATPIN`（基线）+ 2 `SHOWFLOATING`（用户新加的 2
 
 **顺带**：本地 5 个提交全部推上去了（`2780a9f` → `cbc9102`），工作区只剩 `scripts/repo/` 未提交。
 
+**第二次推送（同一轮内又断）**：切到香港02 后成功推了 `cbc9102`，1 分钟后再推 `a9c36bb` 又报
+`schannel handshake failed`。此刻 status 里香港02 仍显示 `delay=55`，但 `/proxies/.../delay` 实测
+`{"message":"Timeout"}` —— **history 里的 delay 是历史快照，不能用来判活**。
+改测日本01 得 `{"delay":64}`，切过去 → `curl api.github.com` 200 → `push.sh` 一次成功
+（`cbc9102..a9c36bb`）。结论：机场节点分钟级抖动，必须靠 `push.sh` 重试而不是手动逐次试。
+
+**已核对远端**：`origin/main == a9c36bb`，193 个文件，`scripts/repo/` 两个脚本都在。
+
 ---
 
 

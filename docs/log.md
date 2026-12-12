@@ -272,6 +272,38 @@ B5/B6/B7 已是三根**各自独立**的短桩，左端全为灰点（悬空端�
 
 ---
 
+### L-019 · 仓库骨架 + 工程本地备份可行性验证
+
+- **指令**：同意整理仓库骨架；问「工程本地文件备份可行吗（虽然 EDA 有云备份）」。
+- **EDA 内置版本能力（GUI，CLI 无接口）**：手动创建版本 15 份 / 自动备份 10 份（10~120 分钟）/
+  缓存恢复 15 次（本地，每 5 分钟）/ 切换版本只能"恢复为新工程"。`dmt_Project` 只有
+  open/create/copy/delete/move，**没有任何 version/history/snapshot 方法**。
+- **赛事对应条款**：硬性交付要求第 2 条 ——「从项目启动起保留真实、连续的 commit / PR 记录，
+  不得临近截止一次性上传」；交付平台必须是 GitHub 公开仓库。
+
+**本地备份：可行，已跑通**
+
+| 环节 | 接口 / 方法 | 实测结果 |
+|---|---|---|
+| 取整包 | `getProjectFileByProjectUuid(uuid,name)` | `.epro2` 559000 B |
+| 写盘 | `saveFileToFileSystem(path, File)` | 返回 `true`；**只能写 `getEdaPath()` 之下**（P27） |
+| 建目录 | `createDirectoryInFileSystem(fullPath)` | `true` |
+| 拆分 | `scripts/backup/postprocess.py` | 7137 对象 → 52 个文档；SCH 284 KB / PCB 759 KB / 合计 2.2 MB |
+| 可 diff | 两次导出的 `SCH_PAGE-2e50054e.jsonl` 逐行 diff | **2397 行零差异** |
+| 不可 diff | 两次导出的 `.epro2` sha256 | 不同（zip 时间戳/缩略图）→ 只做兜底（P28） |
+
+**踩到的坑**：`getDocumentSource(uuid)` 忽略参数，两次都返回同一个 `SCH_PAGE`（191377 B，只有
+`client/updateTime` 不同）→ 逐文档导出此路不通，必须走 `.epro2` 解包（P26）。
+
+**仓库**：`git init` 于工作区根；2 个 commit（骨架 + 换行符规范化）；168 文件 / 12411 行入库。
+排除 `online-projects-backup/`（EDA 本地库 23 MB）、`*.epro2`、临时 raw json。
+新增 `.gitignore` / `.gitattributes` / `README.md` / `docs/git-workflow.md`。
+
+**产出**：`scripts/backup/backup-project.js`、`scripts/backup/postprocess.py`；
+`cli-playbook.md` P26~P28 + §3.6 接口补充；`docs/git-workflow.md`（commit 规范、分支约定、与 EDA 备份的定位对比）。
+
+---
+
 
 | 编号 | 事项 | 阻塞原因 | 下一步 |
 |---|---|---|---|

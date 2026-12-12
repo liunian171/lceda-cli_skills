@@ -109,7 +109,8 @@ eda.sch_Drc.check(strict, userInterface, includeVerboseError)
 PCB 侧另有 `pcb_Drc.check / checkDetailed / getDrcResult / startRealTimeDrc / stopRealTimeDrc`。`[实测]`
 
 ### 3.6 制造与导出（全部走 `invoke`）
-- `pcb_ManufactureData`：`getGerberFile` / `getPickAndPlaceFile` / `get3DFile` / `get3DShellFile` / `getBomTemplates`
+- **本地文件系统** `sys_FileSystem`：`saveFileToFileSystem(path, File)` → bool（**只能写 `getEdaPath()` 之内**，越界静默 false，见 P27）｜`createDirectoryInFileSystem(fullPath)`｜`existsPathInFileSystem`｜`listFilesOfFileSystem`｜`getEdaPath`｜`readFileFromFileSystem`｜`deleteFileInFileSystem`
+- **取源数据** `sys_FileManager.getDocumentSource(uuid)`（**忽略 uuid、每次内容都变**，见 P26）｜`getProjectFileByProjectUuid(uuid, name)` → `File`（`.epro2` 整包，**唯一可信**）｜`importProjectByProjectFile`- `pcb_ManufactureData`：`getGerberFile` / `getPickAndPlaceFile` / `get3DFile` / `get3DShellFile` / `getBomTemplates`
 - `sch_ManufactureData`：`getNetlistFile` / `getSimulationNetlistFile` / `getExportDocumentFile`
 
 ### 3.7 文件进出 `sys_FileManager`
@@ -352,6 +353,41 @@ const pins = await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(componentP
 
 **判据**：给引脚命名前，先读该脚 `{number, name, x, y}` 三元组；命名后必须用 `netMap` 验证
 「`位号.引脚` 是否真的落到了预期网络」，不能只看网络数与连接数。`[实测]`
+
+### P26 · `getDocumentSource(uuid)` **忽略 uuid**，且每次调用内容都变
+传 `{documentUuid}`、`{projectId,documentUuid}`、裸字符串三种形式，命中的是**同一份**源数据；
+两次调用只有 `client` / `updateTime` / `version` 不同，`docType` 恒定。
+
+后果：想「逐文档导出源数据」会拿到 N 份同一个文档，且互相 diff 全是噪声。
+
+**正解**：`sys_FileManager.getProjectFileByProjectUuid(uuid, name)` → `.epro2` 整包，
+本地解包拿 `.epru`（含全部文档），再用 `scripts/backup/postprocess.py` 按 `DOCHEAD`+文档头切段。
+`getDocumentSource` 只适合拿「当前活动文档」的即时文本。`[实测]`
+
+### P27 · 本地写盘被限制在 `getEdaPath()` 之内，且**静默失败**
+`sys_FileSystem.saveFileToFileSystem(path, File)` → `boolean`：
+
+| 调用 | 返回 | 实际 |
+|---|---|---|
+| `('D:/…/设计目录/x.txt', File)` | `false` | **没写**，不抛错 |
+| `('<getEdaPath()>/x.txt', File)` | `true` | 写出成功 |
+
+- 参数顺序是 **(path, File)**；`(File, path)` 会报 `readAsDataURL: parameter 1 is not of type Blob`。
+- 只能传 `File`/`Blob`，直接传字符串会走同一条报错。
+- `createDirectoryInFileSystem(fullPath)` 可建目录（单层），返回 `true`。
+- `getEdaPath()` 本机 = `C:\Users\LNN\Documents\LCEDA-Pro`；`getProjectsPaths()` 在 ONLINE 模式**不可用**
+  （报「非半、全离线客户端环境无法调用」）。
+
+**所以跨目录写文件的正确流程**：EDA 写到自己的目录 → 本地 shell 再搬进工作区。`[实测]`
+
+### P28 · `.epro2` 每次导出哈希都不同，但拆出的图元 **逐行零差异**
+同一工程连续导出两次：`.epro2` 559000 B / sha256 不同（zip 时间戳、缩略图），
+但解包 → 按文档拆成 `.jsonl` 后，**2397 行完全一致**。
+
+含义：
+- 不能用 `.epro2` 哈希判断「工程有没有变」——它永远在变。
+- **判断变化只能用 jsonl diff**，这也正是它适合进 git 的原因。
+- `.epro2` 只做「整包回滚兜底」，不进仓库（见 `docs/git-workflow.md` §6）。`[实测]`
 
 ---
 

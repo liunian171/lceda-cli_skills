@@ -112,7 +112,9 @@
 
 | 文件 | 作用 | 谁维护 |
 |---|---|---|
+| `README.md` | 仓库门面：有什么、标准闭环、当前状态 | 随仓库结构更新 |
 | `AGENTS.md` | 本文件，协作契约 | 人工确认后修改 |
+| `docs/git-workflow.md` | **commit 规范 / 分支约定 / 与 EDA 备份的定位对比** | 改流程时同步 |
 | `docs/competition.md` | 赛事事实、赛道选择、工程与副本清单、交付要求 | 随赛事进展更新 |
 | `docs/cli-playbook.md` | **经验方法集**：能力矩阵、组合范式、已知坑、失败模式 | 每次实测后追加 |
 | `docs/eda-cli-map.md` | **EDA 概念 ↔ CLI 实体对照表**：GUI 里一个东西对应哪个接口/字段、不能据此推断什么、数量陷阱 | 每确认一组对应就补 |
@@ -120,6 +122,8 @@
 | `docs/log.md` | **追加式流水**：指令行为、事件、结果 | 只追加，不改历史 |
 | `scripts/README.md` | **可复用操作集**：审计/修复脚本清单、调用方式、判读标准、标准闭环 | 每新增脚本就登记 |
 | `scripts/audit/wire-audit.js` | 导线+标签综合审计（8 类问题一次出），改动后必跑 | 发现新检查项就补 |
+| `scripts/audit/snapshot.js` | 四件套快照（netMap/导线/标签 parent/DRC），改动前必跑 | — |
+| `scripts/backup/` | 工程本地备份（.epro2 整包 + 按文档拆的可 diff jsonl） | — |
 | `design/orig-wires.json` | 从备份解析出的**原始导线几何**（差分基线） | 换工程时重生成 |
 | `.workbuddy/memory/` | 跨会话记忆（自动注入） | 重要节点同步 |
 

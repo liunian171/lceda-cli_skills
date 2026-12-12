@@ -1,0 +1,27 @@
+{"id": "CANVAS", "ticket": 1, "type": "CANVAS"}
+{"originX": 0, "originY": 0}
+{"id": "0805G (Green).1", "ticket": 2, "type": "PART"}
+{"BBOX": [-16.5, -8.5, 5.5, 17.5], "title": "0805G (Green).1"}
+{"id": "e1", "ticket": 3, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Symbol", "keyVisible": false, "locked": false, "parentId": "", "partId": "0805G (Green).1", "rotation": 0, "strikeout": false, "underline": false, "value": "0805G (Green)", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 1}
+{"id": "e2", "ticket": 4, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Designator", "keyVisible": false, "locked": false, "parentId": "", "partId": "0805G (Green).1", "rotation": 0, "strikeout": false, "underline": false, "value": "LED?", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 2}
+{"id": "placeholder1", "ticket": 5, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 2}
+{"id": "e3", "ticket": 6, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "0805G (Green).1", "points": [{"x": -16, "y": -13}, {"x": -12, "y": -11}, {"x": -12, "y": -11}, {"x": -14, "y": -9}, {"x": -14, "y": -9}, {"x": -16, "y": -13}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 3}
+{"id": "e4", "ticket": 7, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "0805G (Green).1", "points": [{"x": -12, "y": -17}, {"x": -8, "y": -15}, {"x": -8, "y": -15}, {"x": -10, "y": -13}, {"x": -10, "y": -13}, {"x": -12, "y": -17}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 4}
+{"id": "placeholder2", "ticket": 8, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 4}
+{"id": "e9", "ticket": 9, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "0805G (Green).1", "points": [{"x": -9, "y": -6}, {"x": -16, "y": -13}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 9}
+{"id": "e10", "ticket": 10, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "0805G (Green).1", "points": [{"x": -5, "y": -10}, {"x": -12, "y": -17}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 10}
+{"id": "placeholder3", "ticket": 11, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 4}
+{"id": "e15", "ticket": 12, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "0805G (Green).1", "points": [{"x": -5, "y": -8}, {"x": -5, "y": 8}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 15}
+{"id": "e16", "ticket": 13, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "0805G (Green).1", "points": [{"x": 5, "y": 6}, {"x": -5, "y": 0}, {"x": -5, "y": 0}, {"x": 5, "y": -7}, {"x": 5, "y": -7}, {"x": 5, "y": 6}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 16}
+{"id": "META", "ticket": 14, "type": "META"}

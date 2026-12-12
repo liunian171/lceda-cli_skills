@@ -1,0 +1,277 @@
+{
+  "docs": {
+    "BLOB-BLOB": {
+      "bytes": 9990,
+      "objects": 2,
+      "sha256": "17f54a61ab6aeff7"
+    },
+    "BOARD-216e6ff4": {
+      "bytes": 77,
+      "objects": 2,
+      "sha256": "a2d22f8ebfe2551f"
+    },
+    "CONFIG-CONFIG": {
+      "bytes": 99,
+      "objects": 2,
+      "sha256": "6c026ab85076e43e"
+    },
+    "DEVICE-031501d9": {
+      "bytes": 1614,
+      "objects": 2,
+      "sha256": "874752ce624d11cd"
+    },
+    "DEVICE-04b66ee3": {
+      "bytes": 1156,
+      "objects": 2,
+      "sha256": "557373ea1bfe0745"
+    },
+    "DEVICE-103c91ee": {
+      "bytes": 1297,
+      "objects": 2,
+      "sha256": "19a427a1ae60fa52"
+    },
+    "DEVICE-27eaba4c": {
+      "bytes": 588,
+      "objects": 2,
+      "sha256": "7a1fe0e5cab237b2"
+    },
+    "DEVICE-347a4d15": {
+      "bytes": 846,
+      "objects": 2,
+      "sha256": "c6bb6041f2568d8d"
+    },
+    "DEVICE-40c2bcaa": {
+      "bytes": 346,
+      "objects": 2,
+      "sha256": "e587b1f8680abb01"
+    },
+    "DEVICE-4172c406": {
+      "bytes": 1390,
+      "objects": 2,
+      "sha256": "08ec60ddcfd1d914"
+    },
+    "DEVICE-4f127408": {
+      "bytes": 765,
+      "objects": 2,
+      "sha256": "29f04db2c379f316"
+    },
+    "DEVICE-571ead13": {
+      "bytes": 352,
+      "objects": 2,
+      "sha256": "02528418bd3b7212"
+    },
+    "DEVICE-581c4889": {
+      "bytes": 777,
+      "objects": 2,
+      "sha256": "31cff9e331423fad"
+    },
+    "DEVICE-5b79b69c": {
+      "bytes": 861,
+      "objects": 2,
+      "sha256": "d5c12b8f7fab1b7d"
+    },
+    "DEVICE-7c543e00": {
+      "bytes": 1193,
+      "objects": 2,
+      "sha256": "46629ab8b8a9a1be"
+    },
+    "DEVICE-895ebd65": {
+      "bytes": 551,
+      "objects": 2,
+      "sha256": "82b33a77e81e1459"
+    },
+    "DEVICE-aa5a6139": {
+      "bytes": 821,
+      "objects": 2,
+      "sha256": "128a18c349f8fa93"
+    },
+    "DEVICE-c49ffa14": {
+      "bytes": 887,
+      "objects": 2,
+      "sha256": "3362af0e6abb3506"
+    },
+    "DEVICE-ce97c7c9": {
+      "bytes": 594,
+      "objects": 2,
+      "sha256": "ef5ffeecf4256cbe"
+    },
+    "DEVICE-ea1d4260": {
+      "bytes": 1303,
+      "objects": 2,
+      "sha256": "77fdf6ca0f2bd278"
+    },
+    "FONT-FONT": {
+      "bytes": 46565,
+      "objects": 6,
+      "sha256": "0b4af37d639433ad"
+    },
+    "FOOTPRINT-1e4ab6ba": {
+      "bytes": 12661,
+      "objects": 102,
+      "sha256": "eef0b052c7827245"
+    },
+    "FOOTPRINT-28c9d1a9": {
+      "bytes": 11685,
+      "objects": 88,
+      "sha256": "424fbc6b49e4cac6"
+    },
+    "FOOTPRINT-40ebf4ce": {
+      "bytes": 39958,
+      "objects": 338,
+      "sha256": "f1f65e280a736010"
+    },
+    "FOOTPRINT-526f7ec7": {
+      "bytes": 19317,
+      "objects": 136,
+      "sha256": "3eb19de47e8f4fdc"
+    },
+    "FOOTPRINT-8d3d5bcc": {
+      "bytes": 29069,
+      "objects": 176,
+      "sha256": "da2ae99732507046"
+    },
+    "FOOTPRINT-9a0b822e": {
+      "bytes": 12842,
+      "objects": 102,
+      "sha256": "f2b902a8f89c6876"
+    },
+    "FOOTPRINT-b33af2ac": {
+      "bytes": 43585,
+      "objects": 202,
+      "sha256": "9fe8173071302111"
+    },
+    "FOOTPRINT-c152a6a4": {
+      "bytes": 12429,
+      "objects": 94,
+      "sha256": "0e6923dccb52e64f"
+    },
+    "FOOTPRINT-d47a0d96": {
+      "bytes": 11178,
+      "objects": 88,
+      "sha256": "2629cf07002b5474"
+    },
+    "FOOTPRINT-dc899501": {
+      "bytes": 10190,
+      "objects": 78,
+      "sha256": "54d89b76ff219955"
+    },
+    "PCB-8308b322": {
+      "bytes": 759482,
+      "objects": 2104,
+      "sha256": "2fe5a168a453b080"
+    },
+    "SCH-bbb4a027": {
+      "bytes": 614,
+      "objects": 6,
+      "sha256": "221884b7064c1bad"
+    },
+    "SCH_PAGE-2e50054e": {
+      "bytes": 284004,
+      "objects": 2397,
+      "sha256": "cb61054fbd5878f5"
+    },
+    "SYMBOL-0dbdab4e": {
+      "bytes": 3844,
+      "objects": 29,
+      "sha256": "761ef6c0a56d31f4"
+    },
+    "SYMBOL-1d4ac394": {
+      "bytes": 3501,
+      "objects": 27,
+      "sha256": "35759feab2041769"
+    },
+    "SYMBOL-20f15cf3": {
+      "bytes": 4729,
+      "objects": 35,
+      "sha256": "c651d375b635371c"
+    },
+    "SYMBOL-269ccad0": {
+      "bytes": 16219,
+      "objects": 99,
+      "sha256": "243c7736b507bb83"
+    },
+    "SYMBOL-3248e56e": {
+      "bytes": 9826,
+      "objects": 61,
+      "sha256": "0a05956611824426"
+    },
+    "SYMBOL-55e6c6d4": {
+      "bytes": 3403,
+      "objects": 27,
+      "sha256": "f9de40cc13022c2e"
+    },
+    "SYMBOL-6326d30d": {
+      "bytes": 5197,
+      "objects": 39,
+      "sha256": "4435d29311afd593"
+    },
+    "SYMBOL-7c17f4da": {
+      "bytes": 6129,
+      "objects": 43,
+      "sha256": "4477dbff555b29bd"
+    },
+    "SYMBOL-8d8f3b1f": {
+      "bytes": 2325,
+      "objects": 17,
+      "sha256": "9724d87cf260f0c3"
+    },
+    "SYMBOL-9255d99f": {
+      "bytes": 16041,
+      "objects": 97,
+      "sha256": "2fc6872c3e2b3609"
+    },
+    "SYMBOL-949b8c41": {
+      "bytes": 4688,
+      "objects": 37,
+      "sha256": "b5b0170710fe72e6"
+    },
+    "SYMBOL-a7cc18ef": {
+      "bytes": 14472,
+      "objects": 95,
+      "sha256": "dd4537625b96be5a"
+    },
+    "SYMBOL-afa48eae": {
+      "bytes": 5886,
+      "objects": 43,
+      "sha256": "f38ce9e1c00a2fea"
+    },
+    "SYMBOL-b6ef1a4b": {
+      "bytes": 52498,
+      "objects": 53,
+      "sha256": "60cf7e0cee321ba9"
+    },
+    "SYMBOL-bb065af9": {
+      "bytes": 6112,
+      "objects": 43,
+      "sha256": "5b7aaece6fd1b1e8"
+    },
+    "SYMBOL-f80719c0": {
+      "bytes": 4990,
+      "objects": 33,
+      "sha256": "972ed990d1041d18"
+    },
+    "SYMBOL-fec10a99": {
+      "bytes": 3071,
+      "objects": 23,
+      "sha256": "5a809431dabdb888"
+    },
+    "_numeric": {
+      "bytes": 45052,
+      "objects": 277,
+      "sha256": "f653ced1090982d0"
+    }
+  },
+  "documentCount": 52,
+  "epru": "USB拓展坞-AI修复验证.epru",
+  "epruBytes": 1399021,
+  "objectCount": 7137,
+  "project": {
+    "cbb_project": false,
+    "custom_tags": "",
+    "description": "",
+    "editorVersion": "4.1.128",
+    "introduction": "",
+    "title": "USB拓展坞-AI修复验证"
+  },
+  "source": "project.epro2"
+}

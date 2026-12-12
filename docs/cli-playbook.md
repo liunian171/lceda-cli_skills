@@ -1,0 +1,537 @@
+# CLI 经验方法集（Playbook）
+
+> 身份 1 的产出。**只记录实测过的内容**：每条结论后标注证据来源。
+> 标注 `[实测]` = 本机真实调用返回；`[文档]` = 官方文档/API 说明，未亲自验证；`[推断]` = 推理，未验证。
+
+---
+
+## 0. 一句话方法论
+
+CLI 不是「命令行画板工具」，而是**异步、有会话、有文档上下文的远程过程调用壳**。
+所有坑都来自三个隐含状态：**会话（session）**、**文档（document）**、**落盘/画布两条流水线**。
+把这三样管住，其余都是普通 CRUD。
+
+---
+
+## 1. 启动与环境探测
+
+```bash
+lceda-pro doctor            # {"ok":true,"value":{"connected":true,"bridgeVersion":"..."}}
+lceda-pro session list      # 每个编辑器窗口 = 一个 session
+lceda-pro mode query        # offline / half_offline / ONLINE
+lceda-pro --help            # 命令集的唯一权威
+lceda-pro --search <kw>     # 按关键词找命令
+```
+
+**命令全集（4.1.128 实测）**：`activate` `open` `stop` `doctor` `session list|close|abort` `mode switch|query` `invoke` `functions` `doc api|external|format` `format validate`，外加全局 `--mcp stdio|http`、`--search`、`--help`。
+
+> 注意：**没有 `export` 顶层命令**。导出全部走 `invoke` 调 API。
+> `[实测]` 曾有第三方文档声称有 `export netlist/BOM/Gerber` 子命令，实际不存在。
+
+**PowerShell 抓不到 stdout**：`$x = & lceda-pro --help` 为空，`> out.txt` 也是空文件。用管道 `| Out-String` 或 `Start-Process -Wait -RedirectStandardOutput`。bash 下正常。
+打包版固定输出 `NODE_OPTIONs are not supported in packaged apps` 噪音，`grep -v NODE_OPTION` 过滤。`[实测]`
+
+---
+
+## 2. 调用范式
+
+```bash
+lceda-pro invoke --session <SID> --timeout <ms> --code "<async 函数体>"
+lceda-pro invoke --session <SID> --args '{"k":"v"}' --code-file op.js
+```
+
+| 规则 | 说明 |
+|---|---|
+| `--code` | 是**异步函数体**，用 `await`/`return`，返回值序列化为 JSON |
+| 代码内全局对象 | `eda`，调用形如 `eda.sch_Netlist.getNetlist()` |
+| 参数传递 | `--args` 必须是 JSON **对象**，代码内用 `__CLI__.args` |
+| 大代码 | 用 `--code-file`（Windows 命令行上限 ~32KB，超了会 `ENAMETOOLONG`） |
+| **`ok:true`** | **只代表 JS 跑完了，不代表业务成功**。必须检查 `value`，业务失败要在代码里 `throw` |
+| 路径 | JS 里一律用正斜杠 |
+| 超时 | `REQUEST_TIMEOUT` **不会中断代码**，只丢弃结果；盲目重跑有副作用风险 |
+
+**返回 File/Blob 的转法**（截图、工程包都靠这个）：
+```js
+const b64 = await new Promise((res, rej) => {
+  const r = new FileReader();
+  r.onload = () => res(String(r.result).split(',')[1] || '');
+  r.onerror = rej;
+  r.readAsDataURL(blob);
+});
+return { b64 };
+```
+`[实测]` 用于 `.epro2`（557KB）与画布 PNG（190KB+）。
+
+**输出解析陷阱**：出错时 CLI 会在 JSON 信封后**再附一行纯文本**（如 `SESSION_NOT_FOUND: ...`），直接 `json.load` 会报 `Extra data`。解析前只取首个完整 JSON 对象。
+`[实测]` 今天踩了 3 次。
+
+---
+
+## 3. 能力矩阵（按域）
+
+### 3.1 工程管理 `dmt_Project`
+`openProject(projectUuid)` → bool｜`createProject`｜`copyProject`｜`deleteProject`｜`getProjectInfo`｜`getCurrentProjectInfo`｜`getAllProjectsUuid`｜`modifyProjectFriendlyName`｜`moveProject`｜`getReadyState`｜`waitForReady`
+
+- `copyProject` 在 **ONLINE 模式是空操作**：返回 `undefined`/`null`，`durationMs` 仅 2ms，无报错。`[实测]`
+- 复制工程的可用路径见 §6。
+
+### 3.2 文档与视图 `dmt_EditorControl`
+`openDocument(documentUuid)` → tabId｜`waitForDocumentReady(uuid, ms)` → bool｜`getCurrentRenderedAreaImage(tabId?)` → Blob（**会冻结，见 P23**）｜`zoomToRegion` / `zoomToAllPrimitives` / `zoomToSelectedPrimitives`｜`openPcb3DPreview`
+
+**取证据用 `sch_Document.renderRegion(options)`** → `{ok, value: File}`（`projectId/schematicName/pageName/region{minX,minY,maxX,maxY}/width/format`），源数据直出、不受 UI 焦点影响。`[实测]`
+配合 `sch_SelectControl.doSelectPrimitives(ids)` + `zoomToSelectedPrimitives()` 可定位任意图元。
+
+### 3.3 原理图源数据（**不要求打开文档**）
+`sch_SourcePrimitiveComponent`：`add`（放置器件）/ `replace`（换料）/ `update` / `updateAttribute` / `addNetFlag` / `remove` / `get`
+`sch_SourcePrimitiveWire`：`add`（连导线）/ `remove` / `removePinWires`
+`sch_SourceDocument`：`waitForPersistReady` / `getPersistState`
+
+### 3.4 网表与连接关系
+- `sch_Netlist.getNetlist()` → **JSON 字符串**（需 `JSON.parse`），非对象。`[实测]`
+- 顶层键：`version / projectId / components / designRule / differentialPair / netClass / equalLengthNetGroup / differentialPairGroups`
+- `components` 键名形如 `gge1`，**不是位号**；位号在 `props['Designator']`
+- **连通性在 `components[k].pinInfoMap`**：`{ name, number, net, pinClass, pinDifferentialPairClass, props }` → 引脚到网络名，这是做引脚/外设分析最直接的入口。`[实测]`
+- `pcb_Net.getNetlist()` → 文本（约 54KB 级）；**3D 预览页激活时返回 `null`**，甚至抛 `Cannot read properties of null (reading 'map')`。`[实测]`
+- `sys_Tool.netlistComparison(netlist1, netlist2)` → `ISYS_ToolNetlistComparisonItem[]`，两份网表对比。`[文档]` 未跑通
+
+### 3.5 DRC
+```js
+eda.sch_Drc.check(strict, userInterface, includeVerboseError)
+```
+**参数顺序是 `(strict, userInterface, includeVerboseError)`** —— 极易错。`[实测]`
+
+| 组合 | 返回 |
+|---|---|
+| `check(true, false, false)` | boolean 门禁；`strict=true` 时 **warning 也算不通过** |
+| `check(true, false, true)` | `ISCH_DrcError[]`，字段 `{type, rule, net, primitives}` —— **没有 message 字段**；`type` ∈ `fatalError / error / warn` |
+
+`primitives` 里每项含 `{primitiveId, sheet, designator, name}`，能精确定位到器件引脚。
+PCB 侧另有 `pcb_Drc.check / checkDetailed / getDrcResult / startRealTimeDrc / stopRealTimeDrc`。`[实测]`
+
+### 3.6 制造与导出（全部走 `invoke`）
+- `pcb_ManufactureData`：`getGerberFile` / `getPickAndPlaceFile` / `get3DFile` / `get3DShellFile` / `getBomTemplates`
+- `sch_ManufactureData`：`getNetlistFile` / `getSimulationNetlistFile` / `getExportDocumentFile`
+
+### 3.7 文件进出 `sys_FileManager`
+`getProjectFileByProjectUuid(uuid, fileName)` → File（`.epro2`，需**工程管理 > 下载工程**权限，无权限恒 throw）
+`importProjectByProjectFile(file, fileType, props, saveTo)` → `IDMT_BriefProjectItem`
+`getDocumentSource` / `setDocumentSource` / `extractProjectInfo` / `importLibrary`
+
+### 3.8 器件库
+`ILIB_DeviceBatchSearch*` 系列（批量检索），`ELIB_DeviceJlcLibraryCategory`（嘉立创贴片库分类），`lib_Symbol|Footprint.getRenderImage`。`[文档]` 未实测
+
+### 3.9 打包成 MCP
+`lceda-pro --mcp stdio|http [--port 3030]` —— 内置 MCP server，不必自己封装桥接。`[文档]` 未实测
+
+### 3.10 网络标签与网络符号（本节按「看什么 → 实际含义」写）
+
+先分清**两类完全不同的东西**，它们名字都像「网络标签」，但机制相反：
+
+| 类别 | 图元类型 | API | 连接机制 |
+|---|---|---|---|
+| **网络符号 netFlag**（+5V / GND / 模拟地 / 保护地 符号） | `Component` 图元 + 其属性 | `sch_PrimitiveComponent.createNetFlag` / `sch_SourcePrimitiveComponent.addNetFlag` | **靠 `Global Net Name` 字符串全局连接**，坐标只是视觉摆放 |
+| **网络标签 netLabel**（贴在导线上的命名） | 独立 `Attribute` 图元 | `sch_PrimitiveAttribute.createNetLabel` / `sch_SourcePrimitiveAttribute.addNetLabel\|updateNetLabel\|removeNetLabel` | 靠坐标落在导线上 + `net` 字段 `[文档]` 本板未使用，未实测 |
+
+**字段语义对照（`[实测]` 副本 USB拓展坞，1227 条属性图元）**
+
+| 看什么 | 实际返回 | 真实含义 | 不能据此推断 |
+|---|---|---|---|
+| `sch_PrimitiveAttribute.getAll()` | 1227 条 | 全页**所有**属性图元：器件属性、引脚属性、图框属性混在一起 | 不能当作「标签列表」 |
+| `.filter(a => a.getState_Key()==='Global Net Name')` | **26 条**（12 GND + 14 电源） | 就是 netFlag 的网络名属性，一块板有几个电源/地符号就有几条 | 不含导线上的 netLabel |
+| `getState_Value()` | `+5V` / `GND` / `VCC+5V` | **电气连接的唯一依据**（字符串相同即同网络） | 不是显示文本，改名=改电气 |
+| `getState_ParentPrimitiveId()` | `e663` | 指向所属 netFlag 的 **Component 图元** | 不指向导线、不指向引脚 |
+| `sch_PrimitiveComponent.get(parent)` | `{PrimitiveType:'Component', Name:'GND', X, Y}` | 符号本体；`Name` 与 `Global Net Name` 的 Value 一致 | `X/Y` 是符号原点，**不是**连接点 |
+| `getState_X()/Y()`（属性自身） | `895,300` vs 器件 `895,315` | 文字标签的绘制位置，与器件原点差一个偏移（此处 15） | 两者都不能当「连接点」用 |
+| `sch_PrimitiveWire.getAll()` | 57 条 `{PrimitiveId, Line:[x1,y1,x2,y2], Net, Color, LineWidth, LineType}` | 导线**自带 `Net` 字段**，可直接得到该段导线的网络名 | `Net` 可能为空串 ≠ 未连接 |
+| `sch_Netlist.getNetlist()` | 顶层键只有 `components / designRule / differentialPair / netClass / equalLengthNetGroup / differentialPairGroups` | **网表里没有 `nets` 对象**，网络由 `components[k].pinInfoMap[pin].net` 隐式聚合 | **网表里查不到任何标签的存在、位置或归属** |
+
+> **核心结论**：`Global Net Name` 是「全局网络名」，**电气连接由字符串决定，与坐标无关**。
+> 实测证据：26 个符号里有 1 个 GND 符号 `(200,735)` 距最近导线 **68 单位**（悬空），但网表里 GND 依然 27 个引脚全通 `[实测]`。
+> 所以「移动电源/地符号的位置」不改变任何连接，只改变原理图可读性。
+
+**两种管线接口的差异**
+- 图元类 `sch_PrimitiveAttribute.*`：作用于**当前画布**，无显式上下文参数
+- 源数据类 `sch_SourcePrimitiveAttribute.*`：无「当前图页」概念，每个方法必须同时带 **`projectId` + `schematicName` + `pageName`** 三段定位（`schematicName` 工程内唯一，`pageName` 图页内唯一）`[文档]`
+- `addNetLabel` 入参只有 `{projectId, schematicName, pageName, net, x, y, rotation?, mirror?}` —— **没有 parent、没有引脚号**。标签与导线的绑定是**几何的**，不是逻辑的。`[文档]`
+
+---
+
+## 4. 已知坑（**每次开工前必读**）
+
+### P1 · 一个会话 ≈ 一个文档上下文 ★最坑
+跨文档读取会静默失败。实证：在「以 PCB 为主」的会话里
+`openDocument(原理图)` → `waitForDocumentReady` → `sch_Document.waitForAllDocsConsistent()`（返回 `timeout:false`，即已一致）
+→ `sch_Netlist.getNetlist()` **返回空串（长度 0）**，无异常。
+同一文档、同样调用，在「以原理图为主」的会话里返回 70243 字符。`[实测]`
+
+**结论**：多文档并行分析必须**一个文档一个会话**。这也是并行 agent 分工能成功的原因。
+
+### P2 · 同一工程开在两个窗口时，后开的窗口读不到
+用户窗口已打开某工程时，新建 headless 窗口再 `openProject` 同一工程：
+`getReadyState()` 返回 **`"ready"`**，`openDocument` 也返回 tabId，但
+`waitForDocumentReady` 等 150 秒仍 **`false`**，`getNetlist()` 返回空串。
+换到已打开该工程的窗口，146ms 全部成功。`[实测]`
+
+**结论**：**工程级 ready 会骗人，只有文档级 ready 可信**。多窗口操作同一工程前先确认没有别的窗口占着。
+
+### P3 · headless 会话活不过客户端重启
+客户端重启后旧 sessionId 全部失效（`SESSION_NOT_FOUND`）。`[实测]` 今天丢过两个会话。
+自动化流程必须有重连：`session list` → 不存在则 `open --headless true` + 重新 `openProject`。
+
+### P4 · Source API 异步落盘，有两条独立等待链
+`ok:true` 只表示进了落盘队列。`[文档]`
+- 要**磁盘最新**（关工程/换会话/交付/别的进程读文件）→ `sch_SourceDocument.waitForPersistReady`
+- 要**画布最新**（读网表/DRC/区域查询/飞线）→ `sch_Document.waitForAllDocsConsistent`
+混用会读到旧数据，并误判成「接口坏了」。
+
+### P5 · 截图是「视口」不是「整页」，而且会冻结
+`getCurrentRenderedAreaImage` 返回当前渲染视口，要整页得先 `zoomToBoardOutline` 或自行调视图。
+**更关键：会话不再前台渲染后，它返回的还是上一帧，尺寸/字节完全一样（P23）。**
+所以「看画面」一律走 `sch_Document.renderRegion`。`[实测]`
+且 `zoomTo` 的 **Y 轴疑似反向**（传 240 结果落在 398），agent 靠试错校准才截到整页。`[实测]`
+
+### P6 · 单位混用
+同一份数据里板框是 **mil**（`1181.1024×3937.0079` = 30×100mm），器件坐标又是 **mm**（`x∈[0,30]`）。换算错极隐蔽。`[实测]`
+
+### P7 · props 大量是公式引用
+`Name` 常见值是 `={Value}` / `={Manufacturer Part}`，直接取会拿到公式串。
+必须：值以 `={...}` 开头 → 取括号内字段名 → 回 props 读真实值。`[实测]`
+另：`LCSC Part Name` 存的是**中文名称**（如「typec」），**真正的立创编号在 `Supplier Part`**（如 `C9900016956`）。`[实测]`
+
+### P8 · `--search` 的模糊匹配会返回一堆无关项
+关键词没命中时会按相关度返回不相关命令，容易误以为「有这条命令」。以 `--help` 的命令列表为准。`[实测]`
+
+### P9 · 离线专属接口在 ONLINE 模式直接报错
+`sys_FileSystem.getProjectsPaths()` → 「非半、全离线客户端环境无法调用本接口」。
+`dmt_Project.getAllProjectsUuid()` → 返回 0 个（不报错，但结果误导）。`[实测]`
+
+### P10 · 「最近导线的网络名相同」不能证明「已连接」★方法论坑
+判定标签是否落在导线上，**必须同时要求距离 = 0**，只比网络名会误判。
+实证：GND 符号 `(200,735)` 最近导线确实是 `e1320 / GND`，但距离 **68.01 单位**——它根本没接上，只是最近的那根线恰好也叫 GND。我第一版脚本只比名字，得出「24/26 一致」的错误结论。`[实测]`
+
+### P11 · 导线 `Net` 为空串 ≠ 断开
+57 条导线里有 2 条 `Net` 是空串（`30966c8fde0aa07a`、`3ebc239364f9cf3d`），但它们的端点上挂着 GND 符号——网络名由符号提供，导线自身不需要名字。
+注意这 2 条恰好都是 16 位长 id，而其余导线是 `e714` 这类短 id；两者差异原因未查清。`[实测]`
+
+### P12 · 图元 ID 有两种格式
+同一页面里 `e1277`（短，4~5 字符）与 `5490ec6747c8104c`（长，16 位十六进制）并存。
+做 ID 集合比对时不要假设格式统一；也**不要**假设「短 id = 自动生成、长 id = 手工新建」，该对应关系未验证。`[实测]`
+
+### P13 · `getAll()` 的数量不是你以为的那个数 ★计数陷阱
+`sch_PrimitiveComponent.getAll()` 返回 **52**，但器件只有 **25**。52 = 25 器件 + **26 个电源/地符号**（它们也是 `Component` 图元）+ 1 个图框（`Name` 空、坐标 `(0,0)`）。
+`sch_PrimitiveAttribute.getAll()` 返回 **1227**，其中 `Pin Name/Number/Type` 各 132 条，`Global Net Name` 仅 26 条。
+**判别法**：有 `getState_Designator()` → 器件；`getState_Name()` ∈ {`+5V`,`GND`,…} → 符号；`Name` 空 → 图框。`[实测]`
+
+### P14 · 网表 `pinInfoMap` 没有引脚坐标，但图元层有
+要判断「符号/标签贴在哪个脚上」时，网表给不了坐标。必须走
+`sch_PrimitiveComponent.getAllPinsByPrimitiveId(compId)` → 返回**纯数据对象**（字段直接读，不是 `getState_*`），含 `pinNumber / pinName / x / y / **noConnected**`。
+`noConnected` 就是 GUI 里的 NC 叉，**DRC 靠它决定要不要报 floatpin**。`[实测]`
+
+### P15 · `modify` 不传 `net` 会**清空**网络 ★写操作坑，会真断线
+`sch_PrimitiveWire.modify(id, { line })` 只传 `line`，导线的 `net` 会被清成 `""`，该导线随即失去网络归属、连接断开。
+实证（副本 e633，端点全程未动）：`net` 从 `DM4` → `""`，`U1.1` 从 `DM4` 掉进自动网络 **`$1N633`**（名字里就是导线 id），`DM4` 只剩 `USB2.2`。补传 `net:'DM4'` 后立刻恢复，端点距引脚 `(0,0)`。
+**规则：改路径必须 `{ line, net }` 一起传；改完必须回读 `net` 与 `netMap`，不能只看 `line`。** `[实测]`
+
+### P16 · 只有器件有重叠检查，导线与标签没有
+`sch_Document.checkComponentOverlaps()` 的 remarks 明写「**不检查网络标识或导线**」，且只比轴对齐包围盒、边缘/角点接触不计入、失败项进 `uncheckedComponents`（该列表非空时不能判定「无疑似重叠」）。
+导线重合、交叉、T 接**没有现成接口**，必须自己算几何（`getAll` → 拆段 → 两两比较）。
+本板实测：57 条导线 → **173 段**，全量两两比在 100ms 级，代价可接受。`[实测]`
+
+### P17 · `modify` 的 `line` 方向会被规范化
+传 `[655,370,685,370]` 读回 `[685,370,655,370]`；传 `[685,370,655,370]` 读回 `[655,370,685,370]`。**输入输出方向相反**。
+所以「改了又改回」不能靠字符串相等判断，要判断**端点集合相等**（几何等价）。`[实测]`
+
+### P18 · `modify` 是「合并段」语义，**不能用来精确还原** ★最贵的坑
+把 19 根导线按备份几何用 `modify({ line: 段数组, net })` 还原，实测结果：
+
+- 新段确实写进去了，但**旧段没有被删掉** → 残留支线（`e2332`、`e2177`、`e2487` 的用户支线仍在）
+- 出现**重复段与零长段**：`[900,350, 805,350, 900,350]`
+- 更糟的是 **丢失原有段**：`e1302` 从 U 形变成两条水平线，垂直段消失，`net` 也跟着从 `VCC+5V` 变 `""`
+- 部分线返回 `ok:true` 但几何完全没变（`e714`）
+
+结论：`modify` 适合「在已有导线上加/改局部」，**不适合做「把这条线变成另一条线」**。
+精确还原只能用 `sch_SourcePrimitiveWire.remove` + `add`。`[实测]`
+
+### P19 · `setState_Line()` 在 Source 层**无效**
+`ISCH_PrimitiveWire` 确实暴露了 `setState_Line` / `setState_Net`，调用返回正常、不报错，
+但 **1.8 秒后重读，`line` 与 `net` 与调用前完全一致**（`e1302`、`e714` 双例验证）。
+不要被「方法存在 + 调用无异常」骗过去。`[实测]`
+
+### P20 · `line` 的两种格式含义不同，扁平数组只有一段
+`Array<number> | Array<Array<number>>` 都合法，但：
+
+- `[[x1,y1,x2,y2],[x2,y2,x3,y3]]` = **两段**（推荐）
+- `[x1,y1,x2,y2,x3,y3,x4,y4]` = **一整段折线**，多折线在这种写法下会被写歪/合并
+
+`add` 的 remarks 还明确：相邻点必须水平或垂直，斜线报 `WIRE_GEOMETRY_INVALID`。`[实测+文档]`
+
+### P21 · 「导线穿过引脚不连通」有例外：**折点会连通**
+`add` 文档写「导线从连接点上穿过不会连通」，但实测：一根折线的**中间拐点**落在引脚坐标上时，该引脚被并入该导线网络。
+原因：拐点本身是相邻两段的**端点**，符合「引脚作为线段端点才连通」。
+
+这是本轮致命短路的成因：一条 DP 线被画成蛇形，拐点依次压住 `USB1.A5/A6/A7`，
+`CC1` 网络同时含 D+ 与 D-（`U1.9/DM`、`U1.10/DP`、`A6/DP1`、`A7/DN1`、`B6/DP2`、`B7/DN2`），USB 数据线正负短路。
+
+**检测方式**：区分「整根导线的首/尾端点」与「折线内部拐点」，只对后者报警。判据已进 `wire-audit.js` 的 `pins.midCross`。`[实测]`
+
+### P22 · `.epro2` / `.epru` 可读，但几何不完整
+`.epro2` 是 zip；解包后 `.epru` 是**多个 JSON 用 `|`+换行分隔**的文本，分隔符不规则，
+需用**括号平衡扫描**（7073 个对象，0 失败）。导线几何在 `{"startX","startY","endX","endY","lineGroup"}` 上，
+`lineGroup` 即导线 id，**y 需取负**（与画布 Y 轴反向）。
+
+但：`type:"WIRE"` 有 57 个，带几何的 `lineGroup` 只有 **53** 个，**4 根取不到**。
+按不完整的原始几何重建，实测掉了 11 个引脚连接（GND −8、+5V −5）。
+**epru 适合做差分（哪些线被改过），不适合做完整重建。** `[实测]`
+
+### P23 · 截图会**冻结**：`getCurrentRenderedAreaImage` 不是「当前画面」★证据类坑
+会话失去前台焦点后，该接口返回的是**最后一次真实绘制的帧**，之后 `zoomToRegion` / `zoomToSelectedPrimitives` /
+`openDocument` 的返回值都在变（能拿到新的 `{left,right,top,bottom}`），但图像**三个帧字节完全相同**。
+
+实测：连截 3 帧，`blob.size` 恒为 `173517`、base64 长度恒为 `231356`，而缩放目标已从全页换到 `e1202` 的 bbox。
+**结论：拿冻结帧当证据 = 假证据。** 若只看图不看字节，会以为"画面就是那样"。
+
+**正解**：`sch_Document.renderRegion()` —— 直接从源数据渲染，不经过 UI 光栅化，永远是当前数据结构：
+
+```js
+const res = await eda.sch_Document.renderRegion({
+  projectId, schematicName: 'Schematic1', pageName: 'P1',
+  region: { minX, minY, maxX, maxY },   // 单位 10 mil，minX>=maxX 视为空区域
+  width: 1600, format: 'png'            // format 支持 png / svg
+});
+const file = res.value instanceof Blob ? res.value : res;  // ★ 它自己也返回 {ok,value}
+```
+
+- 区域是**轴对齐矩形**，一次只能渲一块；要看全局就给整页 bbox。
+- `value` 是 `File`，**不能穿 JSON 边界**，必须在同一进程内 `FileReader` 转 base64 —— 与 `.epro2` 同套路。
+- 背景**透明**，深色主题下看似黑底，不是渲染失败。`[实测]`
+- 脚本：`scripts/audit/render-region.js`
+
+**判据**：任何"我用截图确认过"的结论，必须能说出**用的是哪个接口**；`getCurrentRenderedAreaImage` 需附字节数并验证两帧不同，否则按未验证处理。
+
+### P24 · 一根线横穿多个网络标签 = **梳状短接**，网络数减少但引脚数不变
+把一根线的端点/折点拖到若干个不同网络的导线端点上，每个交点会生成 **junction（红点）**，
+于是 N 个网络被并成 1 个。典型指纹：
+
+| 观测 | 值 | 含义 |
+|---|---|---|
+| 网络数 | 20 → 18 | **减少** |
+| 引脚连接总数 | 86 → 86 | **不变** |
+| 某个网络成员数 | CC2: 2 → 8 | 吞并了 DP(3) + DM(3) |
+| 消失的网络 | `DP`、`DM` | 成员整体并入 `CC2` |
+
+**与「断线」的区分**：断线 → 连接总数**下降**、出现空 `net`；短接 → 连接总数**不变**、网络数**下降**、某网络成员**暴涨**。
+这一条比"几何上是否压住标签"更硬：几何重合可能无害（无 junction），但 junction 一定连通。
+
+**定位手法**（`scripts/audit/dump-net-geom.js`）：按 `net` 过滤导线，看哪根线的段数异常增长，
+并检查该线是否挂着**多个 `Name` 属性**（一个导线应只有一个网络名，多个即"一名多网"）。
+`[实测]` 本次 `e1202`：基线 `[[115,645,145,645]]` 单段 → 现在 15 段（竖线 + 三个齿），
+同时挂 `Name=DP/DM/CC2` 三个属性，三个齿端点分别落在 B5/B6/B7 三条引出线上。
+
+**修的时候别只修一根**：一根梳子往往吃掉的是**N 根命名桩**。只恢复其中一根 →
+网络数会回到 20，但**连接数会少 N-1**（本次少 2，CC2 缺 B5、DM 缺 B7）。
+判据：网络数对、连接数不对 → 还有桩没补。
+
+### P25 · 器件引脚坐标是**倒序**的，不能按图形或标准引脚定义推断 ★命名错位坑
+`USB1`（USB-C 母座）B 面实测：
+
+```
+B9 VBUS y=615   B8 SBU2 y=625   B7 DN2 y=635
+B6 DP2  y=645   B5 CC2  y=655   B4 VBUS y=665
+```
+
+图上文字从 B4 往 B9 排（y 递减），但 **B5(CC2) 的 y 比 B7(DN2) 大**，即视觉上 B5 在 B7 下方。
+按「图上谁在上谁就是 B5」或「USB-C 标准排布」去给命名桩贴网络名，**两颗必然贴反**。
+后果：网络数、连接数全对，**但成员互换**（CC2 拿到 B7、DM 拿到 B5），DRC 不报，只有 `netMap` 逐键 diff 能抓到。
+
+**唯一可靠来源**：
+
+```js
+const pins = await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(componentPrimitiveId);
+// 每项：getState_PinNumber() / getState_PinName() / x / y / rotation
+```
+
+**判据**：给引脚命名前，先读该脚 `{number, name, x, y}` 三元组；命名后必须用 `netMap` 验证
+「`位号.引脚` 是否真的落到了预期网络」，不能只看网络数与连接数。`[实测]`
+
+---
+
+## 5. 可用组合范式
+
+### A. 只读审计（安全，建议所有分析从这起步）
+```
+session list → openProject(副本) → openDocument(目标文档) → waitForDocumentReady
+  → getNetlist / pcb_Net.getNetlist → 解析
+  → sch_Drc.check(true,false,true) → 按 type 过滤
+  → sch_Document.renderRegion → 落盘 PNG → 人/模型复核   ← 不要用 getCurrentRenderedAreaImage（P23）
+```
+
+### B. 工程复制（ONLINE 模式唯一可行路径）
+```
+getProjectFileByProjectUuid(uuid, name) → File
+  → FileReader → base64 → 本地解码写 .epro2
+  → importProjectByProjectFile(File, 'EasyEDA Pro', undefined,
+      {operation:'New Project', newProjectOwnerTeamUuid, newProjectName, newProjectFriendlyName})
+```
+`.epro2` **不能**用 `open --path` 打开（只接受 `.eprj/.eprj2/.eprj3/.elib`），必须走导入。`[实测]`
+
+### C. 修改后闭环校验（待实测）
+```
+openDocument → Source.add/update (写)
+  → waitForPersistReady (磁盘)
+  → waitForAllDocsConsistent (画布)
+  → getNetlist 回读比对 (确认改到)
+  → DRC (确认没引入新问题)
+  → 截图 (确认画面)
+```
+
+### D. 并行分工（已验证）
+每个文档一个 headless 会话 + 一个 agent，互不干扰。本次原理图 3m41s / PCB 5m52s 并行完成。
+
+### E. 网络标签/符号改动后的立即验证（基线三元组法）
+
+> 需求来源：改完器件上的网络标签后，必须确认「标签所在的逻辑位置」没被顺带改掉、「挂在该网络上的元件」没变。
+> 判据不能是「看起来还在那儿」，必须是**三份快照逐项 diff**。
+
+**第一步 · 改动前取基线（必须在同一会话内，否则踩 P1）**
+```js
+// ① 标签/符号快照
+const attrs = await eda.sch_PrimitiveAttribute.getAll();
+const labels = attrs.filter(a => a.getState_Key() === 'Global Net Name')
+  .map(a => ({ id: a.getState_PrimitiveId(), net: a.getState_Value(),
+               x: a.getState_X(), y: a.getState_Y(),
+               parent: a.getState_ParentPrimitiveId() }));
+
+// ② 电气真相快照：net → [位号.引脚]
+const nl = JSON.parse(await eda.sch_Netlist.getNetlist());
+const netMap = {};
+for (const k of Object.keys(nl.components || {})) {
+  const p = nl.components[k].props || {}, des = p['Designator'] || '?';
+  for (const [pin, i] of Object.entries(nl.components[k].pinInfoMap || {})) {
+    const n = i.net; if (n) (netMap[n] = netMap[n] || []).push(des + '.' + (i.number || pin));
+  }
+}
+for (const n of Object.keys(netMap)) netMap[n].sort();
+
+// ③ DRC 快照
+const drc = await eda.sch_Drc.check(true, false, true);
+```
+
+**第二步 · 改动 → 等待两条流水线**
+```js
+await eda.sch_SourceDocument.waitForPersistReady();   // 磁盘
+await eda.sch_Document.waitForAllDocsConsistent();     // 画布
+```
+
+**第三步 · 复测三项并 diff**
+
+| 比对项 | 通过标准 | 不通过意味着 |
+|---|---|---|
+| 标签集合 | `id` 集合**完全不变**；只有目标项的 `net/x/y` 变化 | id 变了 = 标签被**删除重建**（父级关系已断） |
+| **`netMap`** | **必须逐键完全一致**（key 集合 + 每个 key 的引脚数组） | 有差异 = **连接被意外改动**，立刻回滚。这是唯一硬证据 |
+| DRC | 条目数不增，规则名不新增 | 新增项 = 引入了新问题 |
+
+**第四步 · 几何复核（只影响可读性，不影响电气）**
+```js
+const wires = await eda.sch_PrimitiveWire.getAll();
+// 对每个标签锚点算到所有导线的最近距离；要求 minDist === 0
+```
+`minDist > 0` 说明标签悬空摆放。对 **netFlag（电源/地）不影响连接**（见 §3.10 与 P10），对 **netLabel 可能导致网络名丢失**（`[文档]` 未实测）。
+
+**判据速记：**
+- 问「连接的元件变没变」→ 只看 `netMap`，不看坐标
+- 问「标签还在不在原位」→ 看 `id` 集合 + `net` 值
+- 问「摆得对不对」→ 看几何距离，只用于出图质量
+
+### F. 安全移动导线（绕开障碍且不断线）`[实测]`
+
+**适用**：原理图里某段导线挡住别的导线/标签，要改路径绕行，但两端连接点不能动。
+
+```
+① 建基线
+   sch_PrimitiveWire.getAll() → 拆段 → 重合/交叉/T接 清单
+   netMap = 网表 pinInfoMap 聚合
+   drc   = sch_Drc.check(true,false,true)
+
+② 记录目标导线的 原 line + 原 net（两个都要）
+
+③ 造新路径：保留两个端点，只改中间
+   直线 [x1,y1,x2,y2]
+   → L 形 [[x1,y1, x1,y2], [x1,y2, x2,y2]]
+   → Z 形 [[x1,y1, x1,ym], [x1,ym, x2,ym], [x2,ym, x2,y2]]
+
+④ 写入（net 必须一起传，见 P15）
+   sch_PrimitiveWire.modify(id, { line: 新路径, net: 原net })
+
+⑤ 等两条流水线
+   sch_SourceDocument.waitForPersistReady()  → 磁盘
+   sch_Document.waitForAllDocsConsistent()    → 画布
+
+⑥ 回读校验
+   getState_Line()  → 方向可能反转（P17），按端点集合比
+   getState_Net()   → 必须等于原 net
+   netMap 逐键 diff → 目标网络的引脚集合必须不变 ← 硬证据
+
+⑦ 重跑几何检测 → 不新增重合；重跑 DRC → 条目数不增
+```
+
+**失败处置**
+| 现象 | 原因 | 处置 |
+|---|---|---|
+| `net` 变 `""`、引脚掉进 `$1N<导线id>` | 漏传 `net`（P15） | 补 `net` 重试 |
+| `netMap` 有差异 | 端点被移动、脱离了引脚 | 用原 line + 原 net 整体回滚 |
+| 回读 line 方向相反 | P17 规范化 | 正常，比端点集合即可 |
+| DRC 新增 floatpin | 端点悬空 | 回滚 |
+
+---
+
+### G. 改动后验收闭环（用户改过 / 自己改过，都走这条）`[实测]`
+```
+① 基线   invoke --code-file scripts/audit/wire-audit.js > audit-base.json
+② 改动   任何写操作，逐条记 log
+③ 复验   同一脚本再跑一次 > audit-after.json
+④ 判据   网络数 / 引脚连接数 不减
+         diffPairShort == 0
+         每个 netMap 键的成员逐项可解释
+         overlap / tJunction / endpoint / crossing 不增加
+⑤ 修     不一致 → 范式 H
+⑥ 再验   回到 ③
+```
+**只比网络数不够**：本轮 `20 → 18` 才是线索，器件数与几何检查全是"正常"。
+**跳过 ④ 就说"改好了"是本轮最大的错误**——手工重建把短路修好了，却让 GND 少了 8 脚。
+
+### H. 精确还原 / 整体回滚（两条路，按收敛程度选）`[实测]`
+**路线一 · 逐根还原（可控，但要求几何来源完整）**
+```
+sch_SourcePrimitiveWire.remove({projectId, schematicName, pageName, primitiveId})
+  → sleep 1.5s
+  → sch_SourcePrimitiveWire.add({projectId, schematicName, pageName, line: 段数组, net})
+  → sleep 1.5s → 重跑审计
+```
+`add` 必须带 `projectId / schematicName / pageName` 三个字段，缺一个报 `PARAM_REQUIRED`。
+实测 `add` 写入的几何**精确**（`[955,330,940,330,940,330,805,330]` 原样落盘，不合并不补点）。
+
+**路线二 · 整体回滚（100% 正确，首选）**
+```
+sys_FileManager.importProjectByProjectFile(
+  File(备份 .epro2), 'EasyEDA Pro', undefined,
+  { operation:'New Project', newProjectOwnerTeamUuid, newProjectName, newProjectFriendlyName }
+)
+→ 审计，六个基线数字应对齐
+```
+实测：`57 导线 / 173 段 / 20 网络 / 86 连接 / 8 交叉 / 0 短路`，与最初基线完全一致。
+
+**选择原则**：改动点 ≤ 3 且几何来源可信 → 路线一；改动面大或几何来源不全 → **直接路线二**，不要在坏工程上反复修。
+
+---
+
+## 6. 失败模式速查
+
+| 现象 | 先查 |
+|---|---|
+| `SESSION_NOT_FOUND` | 客户端是否重启过 → `session list` 重建 |
+| 网表返回空串 | P1/P2：是否跨文档、是否别的窗口占着 |
+| `docReady:false` 但 `projReady:"ready"` | P2 |
+| `ok:true` 但 `value` 为空 | 被调函数自身返回空，不是 CLI 失败；查业务前置条件 |
+| `Extra data: line N` | P7 输出解析：JSON 后有附加文本行 |
+| 截图内容不对/被裁 | P5：先调视图再截 |
+| DRC 返回布尔而非数组 | §3.5 参数顺序传错 |

@@ -1,0 +1,286 @@
+# 对话与执行流水（追加式）
+
+> **只追加，不改历史。**发现旧条目有错，追加「更正」条目并指向原编号。
+> 每条包含：**指令行为**（用户/AI 做了什么）／**事件**（发生了什么）／**结果**（可核验的产出）。
+
+---
+
+## 2026-12-13
+
+### L-001 · 环境就绪
+- **指令行为**：用户提供 `D:\Applications\IDEs\lceda-pro\lceda-pro.exe` 路径（此前探测器报未安装）
+- **事件**：探测器只扫 Program Files 与 `%LOCALAPPDATA%\Programs`，自定义路径扫不到
+- **结果**：确认 JLCEDA Pro **4.1.128**.eafc08c8、`doctor` 返回 `connected:true`、大陆版 `lceda-pro`；已将安装目录写入**用户级 PATH**（用 .NET `SetEnvironmentVariable` 避开 `setx` 1024 截断）；复验 `detect-easyeda-cli.ps1` → `edition=lceda-pro, onPATH=true, CLI usable=true`
+
+### L-002 · 赛事信息采集
+- **指令行为**：用户给出赛事页、群公告、FAQ 链接，问「比什么」「怎么选赛道」
+- **事件**：抓取赛事页 + 官方 FAQ + 选题灵感库
+- **结果**：整理为 `docs/competition.md`。关键结论：双赛道按「核心功能是否依赖大模型」划分；AI Agent 赛道名额 22 vs 工具生态 12；模型兼容性为加分项；赛道提交后不可改
+
+### L-003 · 赛道决策
+- **指令行为**：用户确认「那就 agent 赛道」，并问立项信息能否修改
+- **事件**：查 FAQ 第 03 条
+- **结果**：**赛道不可改，其他立项信息可申请修改**（页面不能编辑时找群内技术支持+客编）。选定方向：灵感库第 7 项「嵌入式开发 AI 助手」
+
+### L-004 · CLI 能力盘查
+- **指令行为**：用户说「你说一下当前的 cli 能实现什么功能」
+- **事件**：逐域 `doc api --search` 探针（netlist / drc / source / place / wire / bom / gerber / image / 3d / project / path）
+- **结果**：产出能力矩阵（见 `cli-playbook.md` §3）。查实关键接口：`SCH_SourcePrimitiveWire.add/remove`、`SCH_SourcePrimitiveComponent.add/replace/update`、`ISCH_SourceNetlistNet/NetPin`、`DMT_EditorControl.getCurrentRenderedAreaImage`、`PCB_ManufactureData.getGerberFile/getPickAndPlaceFile/get3DFile`、`sys_Tool.netlistComparison`
+- **更正（针对前序对话）**：我曾引述 skill 文档称 CLI 有 `export` 子命令，实际**不存在**，导出全部走 `invoke`
+
+### L-005 · 工程复制
+- **指令行为**：用户「你把这个工程拷贝一份，然后对拷贝的进行操作」
+- **事件**：
+  1. 工程不在工作区，`design/projects/projects-recovery/example-projects/libraries` 全空
+  2. `session list` → 用户窗口 `9cd3335c…` 打开「USB拓展坞」，`path:null`
+  3. `getCurrentProjectInfo` → uuid `c963cd81…`，团队 `5dfafee3…`（流年171）
+  4. `copyProject` → 返回 `undefined` / `null`，`durationMs:2`，无报错
+  5. `getAllProjectsUuid` → **0 个**；`getProjectsPaths` → 抛「非半、全离线客户端环境无法调用本接口」
+  6. `mode query` → **ONLINE**
+- **结果**：确认 **ONLINE 模式下 `copyProject` 是空操作**。改走 `getProjectFileByProjectUuid`（557KB `.epro2`，需「工程管理>下载工程」权限）→ base64 → 本地解码 → `importProjectByProjectFile({operation:'New Project'})`，得到副本 **`d458c680c8f14b8eac6d55df59e80e9a`**「USB拓展坞-AI测试副本」。本地备份 `design/usb-hub-backup.epro2`
+
+### L-006 · 双 agent 分头审计（原理图 / PCB）
+- **指令行为**：用户「你派发两个subagent分别看原理图和pcb,然后描述一下,如果有截图功能的话就用截图一起核对」
+- **事件**：
+  - 先自测截图通路：`getCurrentRenderedAreaImage` → Blob → base64 → PNG 196KB，能出图
+  - 建两个 headless 会话（`aab97831` 原理图 / `ae706a38` PCB），避免文档上下文互抢
+  - 并行派发两个 general-purpose agent，各自独占会话，禁止写操作
+  - 截图落盘至 `design/shots/`，agent 自行 ViewImage 核对
+- **结果**：原理图 agent 3m41s、PCB agent 5m52s 完成
+  - 原理图：25 器件 / 20 网络 / 86 引脚连接，4 功能区；DRC 1 warn `CHECKFLOATPIN`（10 个悬空脚）
+  - PCB：2 层 / 1.60mm / 30×100mm / 25 器件 / 106 焊盘 / 222 段走线 / 零飞线 / 2 块 GND 铺铜 + 3 块铜填充 / 196 过孔；DRC error=1，规则 `Import Changes`，`PCB and schematic netlist does not match`
+  - 报告：`design/sch-analysis.md`，截图 `design/shots/*.png`
+
+### L-007 · **更正**：所谓「完成」不成立
+- **指令行为**：用户追问「你确认完成了刚才的流程吗？再看一遍原理图，刚才你判断完成的依据是什么」
+- **事件**：复核自己的证据链
+- **结果**：**流程未完成**。依据只有三层：两张截图（只能证明画面不矛盾）、一次网表读取（只拿到 `compCount=25`）、其余全靠 agent 转述。**网表级等价性从未验证**，「25/20 数量一致所以是假报警」属于相关性推断，不是证明
+- **更正 1（针对 L-004/L-006 的转述）**：`LCSC Part Name` 字段存的是**中文名称**（U1=「USB2.0高速4端口HUB控制器」，USB1=「typec」），**真正的立创编号在 `Supplier Part`**（U1=C192893）。此前把字段名说错，结论方向仍成立
+- **更正 2**：SHELL 接地不一致的范围报小了。逐脚复核实况：
+  ```
+  USB2  SHELL 5=悬空 6=悬空 7=GND   8=悬空
+  USB4  SHELL 5=悬空 6=悬空 7=悬空  8=悬空
+  USB5  SHELL 5=悬空 6=悬空 7=悬空  8=悬空
+  ```
+  是 **USB4、USB5 两个口**的 pin7 都悬空，不是只有 USB4
+
+### L-008 · 重新审计原理图（逐字段）
+- **指令行为**：用户「再看一遍原理图」
+- **事件**：
+  1. 新建 headless 会话 `cce181d7` → `openProject(副本)` → `openDocument(原理图)` → `waitForDocumentReady` **150 秒仍 false**
+  2. 但 `dmt_Project.getReadyState()` 返回 **`"ready"`** —— 工程级 ready 与文档级 ready 不一致
+  3. 直接读 `getNetlist()` → 空串
+  4. 改用用户已打开副本的窗口 `9862e459` → `docReady:true`、网表 **70243 字符**，146ms
+- **结果**：从原始数据逐字段重算，得到可信数字
+  ```
+  netlist 70243 chars | components 25 | nets 20 | pin connections 86
+  ```
+  - 17 个料位无 `Supplier Part`（13 C + 3 R + LED1）；8 个有编号（U1/U2/USB1~5/X1）
+  - 无源件 `Name` 为公式 `={Value}`，真实值在 `Value` 字段：C1/C2=`100nF`、C3/C6/C8/C10/C12=`10uF`、C4/C5/C7/C9/C11/C13=`0.1uF`、R1/R2=`5.1K`、R3=`2K`
+  - 网络 Top：GND 27 脚 / `+5V` 16 / `VCC+5V` 7 / DM、DP 各 3 / 其余 2
+  - 下行口映射：USB2→DM4/DP4、USB3→DM3/DP3、USB4→DM2/DP2、USB5→DM1/DP1（U1.1~U1.8）
+  - **新坑（已记入 playbook P2）**：同一工程开在两个窗口时，后开窗口 `projReady="ready"` 但 `docReady=false`、网表空
+- **产出**：`design/audit-sch.json`、`design/audit-fields.json`
+
+### L-009 · 工作区初始化
+- **指令行为**：用户要求在本文件夹初始化比赛信息、写 AGENTS.md 说明对话时该做什么、准备身份 2 的执行表草稿
+- **事件**：建立文档体系
+- **结果**：`AGENTS.md`（协作契约：两种身份、开场/过程中/收尾的固定动作、硬约束）＋ `docs/competition.md`（赛事事实/赛道/交付/工程清单）＋ `docs/cli-playbook.md`（能力矩阵 9 域、9 条已知坑、4 个组合范式、失败模式速查）＋ `docs/execution-plan.md`（E0~E12 执行表，E5 标注阻塞）＋ 本文件
+
+### L-010 · 网络标签机制实测（回答「逻辑位置的判断依据」）
+- **指令行为**：用户提出「改完网络标签后要立即 DRC、并确认标签所在逻辑位置与挂载元件未被改动」，问 CLI 里判断依据是什么；同时要求记录格式统一为「CLI 要看的东西 ↔ 实际含义」
+- **事件**：逐层探测标签相关 API，并在副本上做几何核验
+- **结果**：
+  - **网表里没有 `nets` 对象**。顶层键实测为 `version / projectId / components / designRule / differentialPair / netClass / equalLengthNetGroup / differentialPairGroups`，其中 `netClass / differentialPair / equalLengthNetGroup` 全为空 `{}`。网络只能由 `pinInfoMap[pin].net` 聚合，**网表不留任何标签痕迹**
+  - `sch_PrimitiveAttribute.getAll()` → **1227 条**；`Key === 'Global Net Name'` 的有 **26 条**（12 GND + 14 电源/`VCC+5V`），即本板的电源/地符号数量
+  - 每条的 `ParentPrimitiveId` 各不相同，指向 `PrimitiveType:'Component'`、`Name:'GND'` 的符号本体 → **这批是 netFlag，不是导线上的 netLabel**；本板未使用 netLabel
+  - 属性坐标 (895,300) 与器件原点 (895,315) 差 15，是文字偏移
+  - `sch_PrimitiveWire.getAll()` → 57 条，字段 `{PrimitiveId, Line:[x1,y1,x2,y2], Net, Color, LineWidth, LineType}`
+  - 几何核验：26 个符号中 **25 个距离 = 0** 落在导线上；**GND `(200,735)` 距最近导线 68.01 单位**（悬空）；2 条导线 `Net` 为空串但端点挂着 GND
+  - **注意**：第一版脚本只比「最近导线网络名」，得出 24/26 一致的错误结论 → 已写为 P10
+- **结论**：`Global Net Name` 靠**字符串全局连接**，坐标不影响电气；悬空 GND 符号不破坏连通性（网表 GND 仍 27 脚）
+- **产出**：`cli-playbook.md` §3.10（字段语义对照表）＋ P10/P11/P12 ＋ 范式 E（基线三元组法）；`execution-plan.md` 新增 E7a 与 §3「网络标签改动的判定规范」；`design/netlabel-dump.json`、`design/netflag-geom.json`
+
+### L-011 · 「EDA 概念 ↔ CLI 实体」对照表建立 + USB SHELL 结论翻转
+- **指令行为**：用户问「EDA 里某个特征（如网络标签所在的逻辑位置）对应 CLI 中的什么，有没有记录」
+- **事件**：逐层补测图元层与引脚层，新建对照表文档
+- **结果**：
+  - **此前没有集中记录**。散落在 playbook §3.4/§3.10 与 P7 里，缺一张「GUI 对象 → CLI 实体 → 字段 → 不能推出什么」的表 → 新建 `docs/eda-cli-map.md`
+  - **计数陷阱**：`sch_PrimitiveComponent.getAll()` = **52**，但器件只有 **25**。拆解：25 器件 + 26 电源/地符号（`+5V` 7 + `VCC+5V` 4 + `GND` 15）+ 1 图框（`Name` 空、`(0,0)`）。符号是 `Component` 不是 `Attribute`
+  - **引脚层有坐标和 NC 标识**：`getAllPinsByPrimitiveId(compId)` → 纯数据对象 `{pinNumber, pinName, x, y, noConnected, primitiveId, ...}`；网表 `pinInfoMap` **没有坐标**
+  - **USB SHELL 真相反转**：`noConnected` 实测 — USB2/USB3/USB4 的 pin5/6/7/8 全为 `false`，**USB5 全为 `true`**。所以 DRC 报的 10 个悬空脚是「**USB5 打了 NC 叉、其余三口没打**」导致的标识不一致，**不是漏画接线**。原 O-2「USB4/USB5 pin7 漏接地」判断作废
+  - 「某个网络标签所在的逻辑位置」在 CLI 里**没有对应字段**，需 符号坐标 + 引脚/导线坐标 + 距离==0 三样组合；且对 netFlag 而言这只影响出图，不影响电气
+- **产出**：`docs/eda-cli-map.md`（新）；`cli-playbook.md` P13/P14；`execution-plan.md` §2 SHELL 行改写；`design/usb-shell-nc.json`
+
+### L-012 · 导线移动的 CLI 映射（含一次真实的「改断又修好」）
+- **指令行为**：用户提出场景「把导线挪到合适位置，要求移动后的路径不与其他导线或网络标签重合」，要研究其在 CLI 中的映射
+- **事件**：查导线写接口与碰撞检测能力 → 建几何检测器 → 在副本 e633 上做真实改写实验 → 出问题 → 定位 → 修复 → 验证
+- **结果**：
+  - **改路径**：`sch_PrimitiveWire.modify(id, {line, net})`，`line` 可传嵌套多段（L/Z 形绕行）
+  - `getState_Line()` 是**扁平数组**，本板 57 条导线拆出 **173 段**（长度 4/8/12/16/20/28 → 1/2/3/4/5/7 段）
+  - **重合检测无现成接口**：`sch_Document.checkComponentOverlaps()` 的 remarks 明写「不检查网络标识或导线」，必须自算几何
+  - 自建检测器跑出的基线：**共线重叠 0 / 端点落在别段中段 0 / 无节点交叉 8**（DP、DM × VCC+5V，VCC+5V × CC1/CC2）
+  - **★ 实验事故与修复**：只传 `line` 改 e633 形状，`net` 被清成 `""`，`U1.1` 从 `DM4` 掉进自动网络 **`$1N633`**（名字即导线 id），`DM4` 只剩 `USB2.2`。补传 `net:'DM4'` 后恢复；verify 端点距 U1.1 引脚坐标 **`(0,0)`**，证明不是强设造假；DRC 回到基线 1 warn / `CHECKFLOATPIN`
+  - **连带发现**：`modify` 的 `line` 方向会被规范化反转（传 A→B 存成 B→A），回滚不能靠字符串相等
+- **产出**：`cli-playbook.md` P15/P16/P17 + 范式 F（安全移动导线，含失败处置表）；`eda-cli-map.md` §5（导线移动与不重合检测）；`execution-plan.md` 新增 E9a；`design/wire-geom-check.json`
+
+---
+
+### L-013 · 用户改线审计：检出致命短路，根因是「折线拐点压引脚」
+
+- **背景**：用户手动改了原理图导线（自称含「不同网络导线交叉」「导线与网络标签」），要求查出来并修复。
+- **指令行为**：`session list` → 确认副本开在用户窗口 `9862e459` → 新建 `scripts/audit/wire-audit.js`（8 类检查一次出）→ 跑 → 与基线比对。
+- **结果（查出什么）**：
+  - 导线 57 → **58** 条，段 173 → **188**，网络 20 → **18**
+  - 异网络交叉 8 → **29**（集中在 Type-C 区，`VCC+5V` 出现 `[145,615]→[100,665]` 这类 45° 对角线）
+  - **★ 差分极性短路 1 处**：`CC1` 网络同时含 D+ 侧（`U1.10/DP`、`USB1.A6/DP1`、`B6/DP2`）与 D- 侧（`U1.9/DM`、`A7/DN1`、`B7/DN2`）——USB 数据线正负短接，功能完全不成立
+  - 导线声明 `DM`/`DP` 但网表无此网络（`e641`/`e1216`/`e642`/`e1202`/`e1212` 五根）
+  - 标签层**干净**：悬空 0、压异网络线 0（用户以为的「导线和网络标签重合」在本板并未发生）
+- **根因（关键）**：不是交叉、不是压标签，而是**导线折线的中间拐点落在引脚上**。
+  `e1212(net=DP)` 被画成 7 段蛇形，拐点依次压住 `USB1.A5(CC1)`、`A6(DP1)`、`A7(DN1)`，三个引脚被并入同一网络。
+  `add` 文档写「导线从连接点上穿过不会连通」，但**拐点本身是相邻段的端点**，所以连通（→ P21）。
+- **方法论纠正**：第一版检测只判「端点落引脚（正常）」与「线段中段落引脚」，把「折线拐点」误并入端点而漏检。
+  改为「只有整根导线的首/尾才算正常接线，内部拐点一律报警」后，才检出。
+- **产出**：`scripts/audit/wire-audit.js`（含 `pins.midCross`、`diffPairShort`、`wireNetVsNetlist`）；`design/audit-wire-now.json`
+
+---
+
+### L-014 · 修复尝试连续失败：`modify` 合并语义 / `setState_Line` 无效 / 重建掉 11 脚
+
+- **目标**：把 20 根被改动的导线还原为备份几何。
+- **尝试 1 · `modify({line, net})` 扁平数组**：19 根全返回 `ok:true`，但**回读晚于写入**（Source 异步），当场回读值不可信。
+- **尝试 2 · `modify` 嵌套段数组**：`e687`、`e2340` 几何正确（共线中点被合并，电气等价），但批量后大面积出错：
+  - 旧段**未删除** → 用户支线残留（`e2332` `[75,165]→[75,135]→[105,135]`、`e2177`、`e2487` 仍在）
+  - 出现重复段与零长段（`[900,350, 805,350, 900,350]`）
+  - **丢失原有段**：`e1302` 从 U 形变两条水平线，垂直段消失，`net` 从 `VCC+5V` 变 `""`
+  - 部分线 `ok:true` 但几何完全没变（`e714`）
+  - → 结论：`modify` 是**合并语义**，不能做「把这条线变成另一条线」（P18）
+- **尝试 3 · `setState_Line()`**：方法存在、不报错，1.8 秒后重读**前后完全一致**（`e1302`、`e714` 双例）→ Source 层无效（P19）
+- **尝试 4 · `remove` + `add` 重建**：单根实验成功且几何**精确**（`[955,330,940,330,940,330,805,330]` 原样落盘）。
+  批量 18 根后：**差分短路归 0**、`DM=3`/`DP=3`/`CC1=2`/`CC2=2` 全部回正，但——
+  - **GND 27 → 19 脚（−8）**，**+5V 16 → 11 脚（−5）**，网络 20 → 21
+  - 根因：`orig-wires.json` 从 `.epru` 的 `lineGroup` 解析，**只覆盖 57 根中的 53 根**，缺的 4 根导致断线（P22）
+- **★ 教训**：只看「短路消失」会误判成功。**必须比对 `netMap` 的引脚连接总数**，这一步此前没做，等于没验收。
+
+---
+
+### L-015 · 整体回滚验收通过：六个数与基线完全一致
+
+- **指令行为**：`sys_FileManager.importProjectByProjectFile(备份 .epro2, operation:'New Project')` → 新工程 `460ca605…`「USB拓展坞-AI修复验证」→ `openProject` → `openDocument` → 跑 `wire-audit.js`
+- **结果**：
+
+| 指标 | 回滚后 | 基线 | 判定 |
+|---|---|---|---|
+| 导线 | 57 | 57 | ✓ |
+| 段 | 173 | 173 | ✓ |
+| 网络 | 20 | 20 | ✓ |
+| 引脚连接 | 86 | 86 | ✓ |
+| 异网络交叉 | 8 | 8 | ✓ |
+| 差分短路 | 0 | 0 | ✓ |
+| 标签悬空 / 重叠 / T接 / 端点重合 | 0/0/0/0 | 同 | ✓ |
+
+- **结论**：**「从备份重导入」是唯一 100% 正确的回滚**，手工改线在几何来源不完整时必然留残。
+- **工程状态**：`d458c680`（AI测试副本）已损坏，不建议再用；后续实验请用 `460ca605`。
+
+---
+
+### L-016 · 脚本与契约固化（响应「把一系列操作写成文档和脚本，插到环节下」）
+
+- **指令行为**：新建 `scripts/` 目录与 `scripts/README.md`；把审计、修复、回滚三件事固化为脚本；把「改动后强制验收闭环」写进身份 2 的职责。
+- **产出**：
+  - `scripts/audit/wire-audit.js` —— 8 类检查一次出，主力
+  - `scripts/audit/pin-endpoint.js` —— 引脚对位（已并入 wire-audit）
+  - `scripts/fix/restore-wires.js` —— 历史反例（`modify` 版本，勿用）
+  - `scripts/fix/rebuild-wires.js` —— `remove + add` 正确范式
+  - `scripts/README.md` —— 每个脚本的调用方式、输出判读、标准闭环
+  - `AGENTS.md` 身份 2 增加 **★核心动作：改动后强制验收闭环**（触发条件 + 五步 + 三层检查表）
+  - `AGENTS.md` 硬约束 +3 条：写后必验收、禁 `modify` 还原、写后立即回读不可信
+  - `execution-plan.md` 新增 E7b（用户手动改动审计）、E9b（整体回滚）、§3.5（三层检查与落点危险度）、§4（脚本与环节对应）
+  - `cli-playbook.md` P18~P22、范式 G（验收闭环）、范式 H（精确还原/回滚）
+
+---
+
+### L-017 · 用户第二次手动改动：梳状短接（CC2/DP/DM 三网合一）+ 截图能力纠错
+
+- **触发**：用户「我又加了一根线，穿过 cc2/dp/dm 网络标签，你有没有试过截图分析」。
+- **先自检**：此前的"截图看过"不成立 —— 本会话 `getCurrentRenderedAreaImage` 已**冻结**（连截 3 帧字节全同，`blob=173517` / `b64=231356`），缩放返回值在变、图像不变。**这是当时没发现改动的原因之一。**
+- **纠错**：改用 `sch_Document.renderRegion({projectId,schematicName:'Schematic1',pageName:'P1',region,width,format})`，
+  返回值是 `{ok,value:File}`（**双层信封**），`FileReader` 转 base64 落盘。→ `scripts/audit/render-region.js`
+- **截图结论**（`design/shots/render-e1202.png`、`render-cc2-short-wide.png`）：
+  一根绿色竖线上端悬空（灰点）、下端悬空，中段在 CC2 / DP / DM 三处生成 **3 个红色 junction**，
+  把 USB1 的 B5(CC2)、B6(DP2)、B7(DN2) 三条引出线短接在一起。
+- **数据结论**（`wire-audit` 基线 vs 当前）：
+  | 项 | 基线 | 当前 | 判读 |
+  |---|---|---|---|
+  | 网络数 | 20 | **18** | −2 |
+  | 引脚连接 | 86 | **86** | 不变 → 是**合并**不是断线 |
+  | CC2 成员 | R1.1, USB1.B5 | R1.1, U1.9, U1.10, A6, A7, B5, B6, B7 | 吞并 DP+DM |
+  | `DP` / `DM` | 各 3 脚 | **消失** | 整体并入 CC2 |
+- **定性**：不是"视觉上压住标签"，是**真实电气短路**：USB1 的 D+/D− 互短且短到 R1(5.1k) 上，U1 的 DP/DM/CC2 三脚互短。
+- **根因图元**：`e1202`。基线 `[[115,645,145,645]]` 单段 → 现 15 段（x=115 竖线 y625→670 + 三个齿 y=635/645/655），
+  并额外挂载 `Name=DM`(@115,635)、`Name=CC2`(@115,655) 两个属性（一个导线三个网络名）。
+- **修复方案（待用户确认）**：`sch_SourcePrimitiveWire.remove('e1202')` → `add([[115,645,145,645]], net='DP')`
+  → 等 2s → `wire-audit.js` 复验 `netMap` 与 `audit-restored.json` 逐键一致（20 网络 / 86 连接 / DP=3、DM=3、CC2=2）。
+- **产出**：`cli-playbook.md` P23（截图冻结 + renderRegion 正解）、P24（梳状短接判据）、§3.2 接口补充、P5 修订、范式 A 修订；
+  `scripts/audit/render-region.js`、`dump-net-geom.js`、`dump-all-wires.js`、`locate-labels.js`、`select-shot.js`。
+
+---
+
+### L-018 · 修复 L-017 的梳状短接（三次迭代，最终与基线逐键一致）
+
+- **指令**：用户「就是这个短接三网络的线，然后你修复一下」，并纠正「我没操作过整体移动，原理图实图也没有问题」。
+- **接受纠正**：L-017 里「几乎每根线段数都多」**不是用户改动**，是 `getAll()` 的读出口径
+  （会把零长度段、回折段一并返回）。撤回该推断，diff 只以 netMap / 图元 id 为准。
+- **修复前**：57→55 根、173→185 段、20→18 网络、86→86 连接（CC2 吞并 DP/DM）。
+
+**三次迭代（每次都被验收拦下，没有一次"改完就算"）**
+
+| 轮 | 动作 | 结果 | 被什么拦住 |
+|---|---|---|---|
+| p1 | `remove e1202` → `add [[115,645,145,645]] net=DP` | 20 网络 ✓，但连接 **84**（CC2 缺 B5、DM 缺 B7） | 少了 2 脚 |
+| p2 | 补 `[[115,635,145,635]] net=CC2`、`[[115,655,145,655]] net=DM` | 57/173/20/**86** ✓，但 **B5↔B7 互换** | netMap 成员不一致 |
+| p3 | 两根桩 net 对调（635→DM、655→CC2） | **全部一致** | — |
+
+**根因（本轮最值钱的一条）**：`USB1` 符号的 B 面引脚在 y 轴上是**倒序**的。
+
+```
+B9 VBUS y=615   B8 SBU2 y=625   B7 DN2 y=635
+B6 DP2  y=645   B5 CC2  y=655   B4 VBUS y=665
+```
+图上文字从上往下是 B4→B9，但 **B5 的 y（655）比 B7（635）更大**。
+按「图形顺序」或「USB-C 标准排布」去推断谁该叫 CC2、谁该叫 DM，**必然错**。
+唯一可靠来源：`sch_PrimitiveComponent.getAllPinsByPrimitiveId(id)` 逐脚读 `getState_PinNumber()` + `x/y`。
+
+**修复后的最终验收（`design/audit-final.json` vs `design/audit-restored.json`）**
+
+| 项 | 基线 | 修复后 |
+|---|---|---|
+| 导线 / 段 | 57 / 173 | 57 / 173 ✓ |
+| 器件 / 网络 / 连接 | 25 / 20 / 86 | 25 / 20 / 86 ✓ |
+| netMap 逐键 | — | **完全一致（0 处差异）** |
+| 异网络交叉 | 8 | 8 ✓ |
+| 差分短路 / 重叠 / T接 / 端点重合 | 0 | 0 ✓ |
+| 标签悬空 / 压线 | 0 / 0 | 0 / 0 ✓ |
+| DRC | 0 error + 1 warn(CHECKFLOATPIN,10 悬空脚) | 同 ✓ |
+
+**画面证据**：`design/shots/after-fix-usb1.png`（renderRegion 直出）——
+B5/B6/B7 已是三根**各自独立**的短桩，左端全为灰点（悬空端点），无竖线、无 junction、无梳齿。
+原故障图：`render-e1202.png` / `render-cc2-short-wide.png`。
+
+**产出**：`scripts/fix/fix-e1202.js`（p1）、`fix-e1202-p2.js`（p2）、`fix-e1202-p3.js`（p3）；
+`cli-playbook.md` P25；`eda-cli-map.md` 反查表补引脚坐标行。
+
+---
+
+
+| 编号 | 事项 | 阻塞原因 | 下一步 |
+|---|---|---|---|
+| O-1 | PCB 报 `netlist does not match` 未定性 | `netlistComparison` 两次失败（跨文档空串、会话失效） | 见 `execution-plan.md` §1 |
+| O-2 | ~~USB4/USB5 pin7 悬空是否为漏画~~ | **已闭合**（L-011）：是 NC 标识只加在 USB5 导致的不一致，非漏画 | 转 E9 统一标识策略 |
+| O-3 | 4 个安装孔是否 NPTH | API 无法判定 | 打样前与板厂对齐 |
+| O-4 | 丝印图片是否溢出板框 | 数据与截图矛盾 | 目视复核 |
+| O-5 | 17 个料位无立创编号 | 未开始 | E10 |
+| O-6 | netLabel（导线上命名标签）的真实行为未实测 | 本板未使用该类标签，无法在现有工程上验证 | 在副本上新建一个 netLabel 做实验（E7a 执行时顺带） |
+| O-7 | 长 id 导线（`30966c8fde0aa07a`）与短 id 导线（`e714`）差异原因 | 无文档说明 | 暂不追，记录现象 |
+| O-8 | `orig-wires.json` 缺 4 根线的几何 | `.epru` 的 `lineGroup` 只覆盖 53/57，其余无几何记录 | 若要支持精确还原，需换用「在编辑器中读基线」而非解析 epru |
+| O-9 | `modify` 的合并语义是否只发生在多段线上 | 单段线（`e1212`、`e1546`）表现正常，多段线出问题 | 待单独设计对照实验 |

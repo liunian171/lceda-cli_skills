@@ -1,0 +1,35 @@
+{"id": "CANVAS", "ticket": 1, "type": "CANVAS"}
+{"originX": 0, "originY": 0}
+{"id": "CapAcitance.1", "ticket": 2, "type": "PART"}
+{"BBOX": [-10, 8, 10, -8], "title": "CapAcitance.1"}
+{"id": "placeholder1", "ticket": 3, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 16}
+{"id": "e17", "ticket": 4, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "CapAcitance.1", "pinShape": "NONE", "rotation": 0, "x": -20, "y": 0, "zIndex": 1}
+{"id": "e18", "ticket": 5, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e17", "partId": "CapAcitance.1", "rotation": 0, "strikeout": null, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 2}
+{"id": "e21", "ticket": 6, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e17", "partId": "CapAcitance.1", "rotation": 0, "strikeout": null, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 3}
+{"id": "e26", "ticket": 7, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e17", "partId": "CapAcitance.1", "rotation": 0, "strikeout": null, "underline": null, "value": "IN", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 4}
+{"id": "placeholder2", "ticket": 8, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 11}
+{"id": "e29", "ticket": 9, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "CapAcitance.1", "pinShape": "NONE", "rotation": 180, "x": 20, "y": 0, "zIndex": 5}
+{"id": "e30", "ticket": 10, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e29", "partId": "CapAcitance.1", "rotation": 0, "strikeout": null, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 6}
+{"id": "e33", "ticket": 11, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e29", "partId": "CapAcitance.1", "rotation": 0, "strikeout": null, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 7}
+{"id": "e38", "ticket": 12, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e29", "partId": "CapAcitance.1", "rotation": 0, "strikeout": null, "underline": null, "value": "IN", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 8}
+{"id": "placeholder3", "ticket": 13, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 40}
+{"id": "e41", "ticket": 14, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "CapAcitance.1", "points": [{"x": -2, "y": 8}, {"x": -2, "y": -8}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 9}
+{"id": "e42", "ticket": 15, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "CapAcitance.1", "points": [{"x": 10, "y": 0}, {"x": 2, "y": 0}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 10}
+{"id": "e43", "ticket": 16, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "CapAcitance.1", "points": [{"x": 2, "y": -8}, {"x": 2, "y": 8}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 11}
+{"id": "e44", "ticket": 17, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "CapAcitance.1", "points": [{"x": -2, "y": 0}, {"x": -10, "y": 0}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 12}
+{"id": "META", "ticket": 23, "type": "META"}

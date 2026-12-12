@@ -1,0 +1,97 @@
+{"id": "CANVAS", "ticket": 1, "type": "CANVAS"}
+{"originX": 0, "originY": 0}
+{"id": "USB-A型母座 180度 短体 直边.1", "ticket": 2, "type": "PART"}
+{"BBOX": [-40, -20, 30, 30], "title": "USB-A型母座 180度 短体 直边.1"}
+{"id": "e1", "ticket": 3, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Symbol", "keyVisible": false, "locked": false, "parentId": "", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "USB-A型母座 180度 短体 直边", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 1}
+{"id": "e2", "ticket": 4, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Designator", "keyVisible": false, "locked": false, "parentId": "", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "USB?", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 2}
+{"id": "placeholder1", "ticket": 5, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 2}
+{"id": "e3", "ticket": 6, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "pinShape": "NONE", "rotation": 180, "x": 40, "y": -20, "zIndex": 3}
+{"id": "e4", "ticket": 7, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e3", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "SHELL", "valueVisible": true, "version": "2.0", "x": 26.3, "y": -14.08502, "zIndex": 4}
+{"id": "e5", "ticket": 8, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e3", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "6", "valueVisible": true, "version": "2.0", "x": 30.5, "y": -19.08502, "zIndex": 5}
+{"id": "e6", "ticket": 9, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e3", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 40, "y": -20, "zIndex": 6}
+{"id": "placeholder2", "ticket": 10, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e7", "ticket": 11, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "pinShape": "NONE", "rotation": 180, "x": 40, "y": 10, "zIndex": 7}
+{"id": "e8", "ticket": 12, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "SHELL", "valueVisible": true, "version": "2.0", "x": 26.3, "y": 15.91498, "zIndex": 8}
+{"id": "e9", "ticket": 13, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "8", "valueVisible": true, "version": "2.0", "x": 30.5, "y": 10.91498, "zIndex": 9}
+{"id": "e10", "ticket": 14, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 40, "y": 10, "zIndex": 10}
+{"id": "placeholder3", "ticket": 15, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e11", "ticket": 16, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "pinShape": "NONE", "rotation": 0, "x": -50, "y": 10, "zIndex": 11}
+{"id": "e12", "ticket": 17, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e11", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "GND", "valueVisible": true, "version": "2.0", "x": -36.3, "y": 15.91498, "zIndex": 12}
+{"id": "e13", "ticket": 18, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e11", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "4", "valueVisible": true, "version": "2.0", "x": -40.5, "y": 10.91498, "zIndex": 13}
+{"id": "e14", "ticket": 19, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e11", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -50, "y": 10, "zIndex": 14}
+{"id": "placeholder4", "ticket": 20, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e15", "ticket": 21, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "pinShape": "NONE", "rotation": 0, "x": -50, "y": 0, "zIndex": 15}
+{"id": "e16", "ticket": 22, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e15", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "D+", "valueVisible": true, "version": "2.0", "x": -36.3, "y": 5.91498, "zIndex": 16}
+{"id": "e17", "ticket": 23, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e15", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "3", "valueVisible": true, "version": "2.0", "x": -40.5, "y": 0.91498, "zIndex": 17}
+{"id": "e18", "ticket": 24, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e15", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -50, "y": 0, "zIndex": 18}
+{"id": "placeholder5", "ticket": 25, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e19", "ticket": 26, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "pinShape": "NONE", "rotation": 0, "x": -50, "y": -10, "zIndex": 19}
+{"id": "e20", "ticket": 27, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e19", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "D-", "valueVisible": true, "version": "2.0", "x": -36.3, "y": -4.08502, "zIndex": 20}
+{"id": "e21", "ticket": 28, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e19", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "2", "valueVisible": true, "version": "2.0", "x": -40.5, "y": -9.08502, "zIndex": 21}
+{"id": "e22", "ticket": 29, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e19", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -50, "y": -10, "zIndex": 22}
+{"id": "placeholder6", "ticket": 30, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e23", "ticket": 31, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "pinShape": "NONE", "rotation": 0, "x": -50, "y": -20, "zIndex": 23}
+{"id": "e24", "ticket": 32, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e23", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "VCC", "valueVisible": true, "version": "2.0", "x": -36.3, "y": -14.08502, "zIndex": 24}
+{"id": "e25", "ticket": 33, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e23", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "1", "valueVisible": true, "version": "2.0", "x": -40.5, "y": -19.08502, "zIndex": 25}
+{"id": "e26", "ticket": 34, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e23", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -50, "y": -20, "zIndex": 26}
+{"id": "placeholder7", "ticket": 35, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 5}
+{"id": "e29", "ticket": 36, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "pinShape": "NONE", "rotation": 180, "x": 40, "y": 0, "zIndex": 29}
+{"id": "e30", "ticket": 37, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e29", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "SHELL", "valueVisible": true, "version": "2.0", "x": 26.3, "y": 5.91498, "zIndex": 30}
+{"id": "e31", "ticket": 38, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e29", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "7", "valueVisible": true, "version": "2.0", "x": 30.5, "y": 0.91498, "zIndex": 31}
+{"id": "e32", "ticket": 39, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e29", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 40, "y": 0, "zIndex": 32}
+{"id": "placeholder8", "ticket": 40, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e33", "ticket": 41, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "pinShape": "NONE", "rotation": 180, "x": 40, "y": -10, "zIndex": 33}
+{"id": "e34", "ticket": 42, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e33", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "SHELL", "valueVisible": true, "version": "2.0", "x": 26.3, "y": -4.08502, "zIndex": 34}
+{"id": "e35", "ticket": 43, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e33", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": false, "underline": false, "value": "5", "valueVisible": true, "version": "2.0", "x": 30.5, "y": -9.08502, "zIndex": 35}
+{"id": "e36", "ticket": 44, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e33", "partId": "USB-A型母座 180度 短体 直边.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 40, "y": -10, "zIndex": 36}
+{"id": "placeholder9", "ticket": 45, "type": "ELE_PLACEHOLDER"}
+{"dataType": "CIRCLE", "max": 26}
+{"id": "e27", "ticket": 46, "type": "CIRCLE"}
+{"centerX": -35, "centerY": -25, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "radius": 1.5, "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 27}
+{"id": "placeholder10", "ticket": 47, "type": "ELE_PLACEHOLDER"}
+{"dataType": "RECT", "max": 27}
+{"id": "e28", "ticket": 48, "type": "RECT"}
+{"dotX1": -40, "dotX2": 30, "dotY1": 20, "dotY2": -30, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "USB-A型母座 180度 短体 直边.1", "radiusX": 0, "radiusY": 0, "rotation": 0, "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 28}
+{"id": "META", "ticket": 53, "type": "META"}

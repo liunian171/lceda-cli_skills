@@ -1,0 +1,29 @@
+{"id": "CANVAS", "ticket": 1, "type": "CANVAS"}
+{"originX": 0, "originY": 0}
+{"id": "电阻.1", "ticket": 2, "type": "PART"}
+{"BBOX": [-10, 4, 10, -4], "title": "电阻.1"}
+{"id": "placeholder1", "ticket": 3, "type": "ELE_PLACEHOLDER"}
+{"dataType": "RECT", "max": 15}
+{"id": "e16", "ticket": 4, "type": "RECT"}
+{"dotX1": -10, "dotX2": 10, "dotY1": -4, "dotY2": 4, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "电阻.1", "radiusX": 0, "radiusY": 0, "rotation": 0, "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 1}
+{"id": "placeholder2", "ticket": 5, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 16}
+{"id": "e17", "ticket": 6, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "电阻.1", "pinShape": "NONE", "rotation": 180, "x": 20, "y": 0, "zIndex": 2}
+{"id": "e18", "ticket": 7, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e17", "partId": "电阻.1", "rotation": 0, "strikeout": null, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 3}
+{"id": "e21", "ticket": 8, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e17", "partId": "电阻.1", "rotation": 0, "strikeout": null, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 4}
+{"id": "e26", "ticket": 9, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e17", "partId": "电阻.1", "rotation": 0, "strikeout": null, "underline": null, "value": "IN", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 5}
+{"id": "placeholder3", "ticket": 10, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 11}
+{"id": "e29", "ticket": 11, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "电阻.1", "pinShape": "NONE", "rotation": 0, "x": -20, "y": 0, "zIndex": 6}
+{"id": "e30", "ticket": 12, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e29", "partId": "电阻.1", "rotation": 0, "strikeout": null, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 7}
+{"id": "e33", "ticket": 13, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e29", "partId": "电阻.1", "rotation": 0, "strikeout": null, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 8}
+{"id": "e38", "ticket": 14, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e29", "partId": "电阻.1", "rotation": 0, "strikeout": null, "underline": null, "value": "IN", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 9}
+{"id": "META", "ticket": 56, "type": "META"}

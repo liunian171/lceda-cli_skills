@@ -1,0 +1,191 @@
+# scripts/ —— 可复用操作集
+
+本目录把「同一目的下的一系列操作」固化为脚本，避免每次对话重新拼 JS。
+**所有脚本都用 `--code-file` 调用**，不用 `--code`（避免转义地狱、便于 review 和版本控制）。
+
+```bash
+cd "D:/Applications/IDEs/lceda-pro" && \
+timeout 500 ./lceda-pro.exe invoke --session <sid> --timeout 450000 \
+  --code-file "D:/666Workplace/LCEDA-Pro/scripts/audit/wire-audit.js" \
+  2>&1 | grep -v NODE_OPTION > "D:/666Workplace/LCEDA-Pro/design/audit.json"
+```
+
+统一约定：
+
+- 输出是信封 `{"ok":true,"value":{...}}`。**`ok:true` 只代表 JS 跑完了**，要检查 `value` 内容。
+- 会话必须**已打开目标原理图页**（脚本内部会 `waitForAllDocsConsistent`，但不会自己 `openDocument`）。
+- 会话选择：**以该文档为主的会话**。在 PCB 会话里读原理图网表会返回空串（见 playbook P1）。
+
+---
+
+## render/ · 取画面（**唯一可信的截图方式**）
+
+### `audit/render-region.js` —— 源数据直出区域渲染（主力）
+
+```bash
+... --code-file scripts/audit/render-region.js \
+    --args '{"region":{"minX":60,"minY":560,"maxX":520,"maxY":800},"width":1600}'
+# 落盘
+python design/save-shot.py design/render1.json design/shots/xxx.png
+```
+
+- 走 `sch_Document.renderRegion`，**不经过 UI 光栅化**，永远反映当前数据。
+- 返回 `{ok, value: File}` —— **和 CLI 信封同构，要再剥一层**。
+- `region` 单位 10 mil；坐标是**原理图坐标**（不是屏幕像素）。
+- 背景透明，深色主题下看着像黑底，不是失败。
+- 默认 `projectId=460ca605…`、`Schematic1`、`P1`，换工程要传参。
+
+> **不要用 `getCurrentRenderedAreaImage` 当证据**：会话失去前台焦点后它会**冻结**，
+> 连截多帧字节完全相同（P23）。缩放接口的返回值会变，图像不会变 —— 极易误判。
+
+### `audit/select-shot.js` / `shot2.js` / `shot3.js` —— 定位图元的中间产物
+
+先 `doSelectPrimitives([id])` 再 `zoomToSelectedPrimitives()`，用来**拿 bbox**（返回值是
+`{left,right,top,bottom}`，可直接喂给 `render-region.js`）。截图部分不可信，只取 bbox。
+
+### `audit/locate-labels.js` —— 标签 ↔ 导线距离
+
+给定标签名，列出锚点到最近导线的距离（`d=0` 才是"压住"）。
+
+### `audit/dump-net-geom.js` —— 按网络导出完整几何
+
+`--args '{"nets":["CC2","DP","DM"]}'`。用于回答"这根线到底怎么走的、挂了几个 `Name` 属性"。
+
+### `audit/dump-all-wires.js` —— 全量导线几何
+
+与 `design/orig-wires.json` 做逐根 diff，定位"哪几根被改过"。
+
+---
+
+## audit/ · 只读检查
+
+### `audit/wire-audit.js` —— 导线与网络标签综合审计（主力）
+
+**一次调用回答 8 个问题**，改动后必跑。
+
+| 检查项 | 输出字段 | 为什么重要 |
+|---|---|---|
+| 导线/段数量 | `doc.wireCount / segCount` | 与基线比，能立刻发现"少了/多了" |
+| 共线重叠 | `overlap.same / diff` | 异网络重叠 ≈ 短路 |
+| T 接（端点落中段） | `tJunction.diff` | 会产生意外连通 |
+| 端点-端点重合 | `endpoint.diff` | 静默连通，最容易漏 |
+| 异网络交叉 | `crossing.diff` | 视觉问题；无节点不连通，但埋隐患 |
+| **折点压引脚** | `pins.midCross` | **最隐蔽的短路来源**，见下 |
+| **差分极性短路** | `diffPairShort` | 硬判据：同一网络内同时有 D+ 与 D- |
+| 导线 net 与网表背离 | `wireNetVsNetlist` | 导线标着 DP、网表里却没这个网络 |
+| 标签悬空/压线 | `labels.dangling / diffNetRectHit` | 电气距离用父图元坐标；文字框为估算 |
+| 网络→引脚映射 | `netMap` | **判断"逻辑连接变没变"的唯一依据** |
+
+**折点压引脚为什么最危险**：导线端点接引脚是正常的；但一根折线**中间的拐点**落在引脚坐标上，该引脚就被并进这根线的网络。
+`add` 接口文档明确说"导线从连接点上穿过不会连通"，但**拐点本身是某段的端点**，所以会连通——这是文档措辞与实测行为的差异，已记入 playbook P21。
+
+**用法与判读**：
+
+```bash
+# 1) 改动前存基线
+... --code-file scripts/audit/wire-audit.js > design/audit-base.json
+# 2) 改动后重新跑
+... --code-file scripts/audit/wire-audit.js > design/audit-after.json
+# 3) 比对：netMap 逐键 diff + 各类计数不增加
+```
+
+`netMap` 的键是网络名、值是 `位号.引脚` 数组。**这是验收的唯一硬标准**：
+网络数、引脚连接总数、每个网络成员，改动前后必须可逐项解释。
+
+### `audit/pin-endpoint.js` —— 引脚对位（已被 wire-audit 合并）
+
+保留用于单独排查"某根线的端点到底搭在谁身上"。日常用 `wire-audit.js`。
+
+---
+
+## fix/ · 写操作
+
+### 铁律：`modify` 不能用来精确还原
+实测结论（见 playbook P18）：
+
+| 接口 | 行为 | 能否精确还原 |
+|---|---|---|
+| `sch_PrimitiveWire.modify(id,{line,net})` | **合并段**：旧段保留、新段叠加 | ❌ 会残留支线、产生重复段，甚至丢失垂直段 |
+| `ISCH_PrimitiveWire.setState_Line()` | 在 Source 层**无效**，前后一致 | ❌ |
+| `sch_SourcePrimitiveWire.remove` + `add` | 删除旧组、按段精确写入 | ✅ **唯一可靠** |
+
+`line` 格式两种都接受，但含义不同：
+- `Array<Array<number>>`（**推荐**）：每段一个数组，`[[x1,y1,x2,y2],[x2,y2,x3,y3]]`
+- `Array<number>`：整个折线扁平传入，**会被当成单段**，多折线会写歪
+
+相邻点必须水平或垂直。斜线段会报 `WIRE_GEOMETRY_INVALID`。
+
+### `fix/fix-e1202*.js` —— 梳状短接的定点修复（2026-12-13，已完成）
+
+三支脚本是同一次修复的三轮，按顺序连着跑，每轮后跑 `wire-audit.js` 比 `netMap`：
+
+| 脚本 | 干什么 | 为什么需要 |
+|---|---|---|
+| `fix-e1202.js` | 删掉 15 段梳子，重建 `[[115,645,145,645]] net=DP` | 竖线在 CC2/DP/DM 三处造出 junction |
+| `fix-e1202-p2.js` | 补 `[[115,635,…]]`、`[[115,655,…]]` 两根命名桩 | 梳子吃掉的是**三根**桩，只补一根 → 连接数少 2 |
+| `fix-e1202-p3.js` | 两根桩 net 对调（635→DM、655→CC2） | 第一轮按图形顺序推断，B5/B7 贴反（P25） |
+
+**这三支脚本的复用价值不在坐标，在于「迭代 + 每轮验收」的形态**：p1 让网络数回 20 但连接数 84，
+p2 让连接数回 86 但成员互换，p3 才逐键一致。任何一轮停下都会留下一个"看起来好了"的坏工程。
+
+### `fix/restore-wires.js` —— 按备份几何还原（历史，勿再直接用）
+
+v3 版。**已验证 `modify` 语义不可靠，此脚本产出的结果不正确**，保留作为反例与差分来源。
+真正可用的几何来源是 `design/orig-wires.json`。
+
+### `fix/rebuild-wires.js` —— remove + add 重建（正确范式）
+
+用 `design/restore-list.json` 的段数组逐根删旧建新。**但注意**：它依赖的 `orig-wires.json`
+从 `.epru` 的 `lineGroup` 解析而来，**只覆盖 57 根中的 53 根**，缺的 4 根会导致断线（实测 GND 少 8 脚、+5V 少 5 脚）。
+
+因此脚本可用，但**必须在执行后用 `wire-audit.js` 对比 `netMap`**，连接数不能下降。
+
+### 可靠的"整体回滚"手段
+
+当手工改线已不可靠时，**从 `.epro2` 备份重新导入**是唯一 100% 正确的回滚：
+
+```js
+// 把备份 base64 传入，构造 File 后导入为新工程
+const r = await eda.sys_FileManager.importProjectByProjectFile(
+  file, 'EasyEDA Pro', undefined,
+  { operation: 'New Project', newProjectOwnerTeamUuid: '<团队>',
+    newProjectName: 'usb-hub-ai-restored',
+    newProjectFriendlyName: 'USB拓展坞-AI修复验证' }
+);
+```
+
+实测结果：导入后 `57 导线 / 173 段 / 20 网络 / 86 连接 / 8 交叉 / 0 短路`，与最初基线完全一致。
+
+---
+
+## 从 `.epro2` / `.epru` 读原始几何
+
+`.epro2` 是 zip；解包后 `.epru` 是**多个 JSON 用 `|` + 换行分隔**的文本（不是 zip、不是单个 JSON）。
+分隔符不规则，**用括号平衡扫描**最稳：
+
+```python
+# 逐字符跟踪 {} [] 深度，处理字符串与转义，深度归零即一个对象
+# 得到 7073 个对象；其中导线的几何在 {"startX","startY","endX","endY","lineGroup"} 上
+# lineGroup 就是导线 id（如 e633），y 需取负（epru 与画布 Y 轴反向）
+```
+
+已知局限：`type:"WIRE"` 有 57 个，但带几何的 `lineGroup` 只有 53 个，**剩 4 根取不到**。
+所以 epru 适合做**差分比对**（哪些线被改过），不适合做**完整重建**。
+
+---
+
+## 标准闭环（改动 → 验收 → 修复 → 复验）
+
+```
+① 基线    wire-audit.js  → 存 audit-base.json（含 netMap）
+② 改动    任何写操作，逐条记 log
+③ 复验    wire-audit.js  → 存 audit-after.json
+④ 判据    网络数 / 引脚连接数 / 每个网络成员 三项逐项比对
+          diffPairShort 必须为 0
+          交叉、重叠、T接、端点重合 不增加
+⑤ 修复    不一致 → rebuild-wires.js 或整体重导入
+⑥ 再复验  回到 ③，直到与①一致
+```
+
+**跳过 ④ 直接说"改好了"，就是踩坑的开始。** 本轮实测中，手工重建把差分短路修好了，
+却让 GND 少了 8 脚、+5V 少了 5 脚——只看"短路消失"会误判成功。

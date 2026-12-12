@@ -1,0 +1,43 @@
+# ---------------- EDA 客户端数据目录（绝对不进仓库）----------------
+# 客户端自动生成的本地工程备份库，23MB+ 且持续变化
+online-projects-backup/
+projects/
+projects-recovery/
+example-projects/
+libraries/
+
+# WorkBuddy 会话与项目缓存
+.workbuddy/
+*.miora
+
+# ---------------- 二进制 / 大体积工程包 ----------------
+# .epro2 每次导出哈希都不同（zip 时间戳、缩略图），既不便于 diff 也会撑大仓库。
+# 本地另存即可；可 diff 的那份在 design/backups/<ts>/docs/*.jsonl
+design/**/*.epro2
+design/usb-hub-copy/
+design/usb-hub-backup.epro2
+
+# ---------------- 临时中间产物 ----------------
+design/*-raw.json
+design/shot-raw*.json
+design/render*.json
+design/audit-now*.json
+design/wires-now*.json
+design/fix-e1202*.json
+design/netgeom.json
+design/locate.json
+design/netflag-geom.json
+design/netlabel-dump.json
+design/pin-dist.json
+design/restore-list.json
+design/wire-geom-check.json
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

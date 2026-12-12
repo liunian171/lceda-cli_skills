@@ -1,0 +1,33 @@
+{"id": "CANVAS", "ticket": 1, "type": "CANVAS"}
+{"originX": 0, "originY": 0}
+{"id": "1.5A快恢复保险丝-1206.1", "ticket": 2, "type": "PART"}
+{"BBOX": [-20.5, -5.5, 20.5, 5.5], "title": "1.5A快恢复保险丝-1206.1"}
+{"id": "e1", "ticket": 3, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Symbol", "keyVisible": false, "locked": false, "parentId": "", "partId": "1.5A快恢复保险丝-1206.1", "rotation": 0, "strikeout": false, "underline": false, "value": "1.5A快恢复保险丝-1206", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 1}
+{"id": "e2", "ticket": 4, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Designator", "keyVisible": false, "locked": false, "parentId": "", "partId": "1.5A快恢复保险丝-1206.1", "rotation": 0, "strikeout": false, "underline": false, "value": "U?", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 2}
+{"id": "placeholder1", "ticket": 5, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 2}
+{"id": "e3", "ticket": 6, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "1.5A快恢复保险丝-1206.1", "pinShape": "NONE", "rotation": 180, "x": 30, "y": 0, "zIndex": 3}
+{"id": "e4", "ticket": 7, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e3", "partId": "1.5A快恢复保险丝-1206.1", "rotation": 0, "strikeout": false, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": 18, "y": 4.91498, "zIndex": 4}
+{"id": "e5", "ticket": 8, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e3", "partId": "1.5A快恢复保险丝-1206.1", "rotation": 0, "strikeout": false, "underline": false, "value": "2", "valueVisible": true, "version": "2.0", "x": 20, "y": 0.91498, "zIndex": 5}
+{"id": "e6", "ticket": 9, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e3", "partId": "1.5A快恢复保险丝-1206.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 30, "y": 0, "zIndex": 6}
+{"id": "placeholder2", "ticket": 10, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e7", "ticket": 11, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "1.5A快恢复保险丝-1206.1", "pinShape": "NONE", "rotation": 0, "x": -30, "y": 0, "zIndex": 7}
+{"id": "e8", "ticket": 12, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "1.5A快恢复保险丝-1206.1", "rotation": 0, "strikeout": false, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": -18, "y": 4.91498, "zIndex": 8}
+{"id": "e9", "ticket": 13, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "1.5A快恢复保险丝-1206.1", "rotation": 0, "strikeout": false, "underline": false, "value": "1", "valueVisible": true, "version": "2.0", "x": -20, "y": 0.91498, "zIndex": 9}
+{"id": "e10", "ticket": 14, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "1.5A快恢复保险丝-1206.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -30, "y": 0, "zIndex": 10}
+{"id": "placeholder3", "ticket": 15, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 10}
+{"id": "e11", "ticket": 16, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "1.5A快恢复保险丝-1206.1", "points": [{"x": 10, "y": 0}, {"x": 20, "y": 0}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 11}
+{"id": "META", "ticket": 17, "type": "META"}

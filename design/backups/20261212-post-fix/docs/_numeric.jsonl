@@ -1,0 +1,277 @@
+{"description": "2KΩ (2001) ±1%", "docType": 2, "source": "c3d76ecd42d649c98163049793df89b9|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "0603WAF2001T5E"}
+{"id": "e6", "ticket": 9, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e3", "partId": "0603WAF2001T5E.1", "rotation": 0, "strikeout": null, "underline": null, "value": "IN", "valueVisible": false, "version": "2.0", "x": 20, "y": 0, "zIndex": 6}
+{"id": "placeholder2", "ticket": 10, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e7", "ticket": 11, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "0603WAF2001T5E.1", "pinShape": "NONE", "rotation": 0, "x": -20, "y": 0, "zIndex": 7}
+{"id": "e8", "ticket": 12, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "0603WAF2001T5E.1", "rotation": 0, "strikeout": false, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": -5, "y": 4.91498, "zIndex": 8}
+{"id": "e9", "ticket": 13, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "0603WAF2001T5E.1", "rotation": 0, "strikeout": false, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": -15, "y": 0.91498, "zIndex": 9}
+{"id": "e10", "ticket": 14, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "0603WAF2001T5E.1", "rotation": 0, "strikeout": null, "underline": null, "value": "IN", "valueVisible": false, "version": "2.0", "x": -20, "y": 0, "zIndex": 10}
+{"id": "placeholder3", "ticket": 15, "type": "ELE_PLACEHOLDER"}
+{"dataType": "RECT", "max": 10}
+{"id": "e11", "ticket": 16, "type": "RECT"}
+{"dotX1": -10, "dotX2": 10, "dotY1": 4, "dotY2": -4, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "0603WAF2001T5E.1", "radiusX": 0, "radiusY": 0, "rotation": 0, "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 11}
+{"description": "", "docType": 2, "source": "ab4a1b05c63347fc877e30d15b95594f|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "0603WAF5101T5E"}
+{"id": "e8", "ticket": 12, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "0603WAF5101T5E.1", "rotation": 0, "strikeout": false, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": -5, "y": 4.91498, "zIndex": 8}
+{"id": "e9", "ticket": 13, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "0603WAF5101T5E.1", "rotation": 0, "strikeout": false, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": -15, "y": 0.91498, "zIndex": 9}
+{"id": "e10", "ticket": 14, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e7", "partId": "0603WAF5101T5E.1", "rotation": 0, "strikeout": null, "underline": null, "value": "IN", "valueVisible": false, "version": "2.0", "x": -20, "y": 0, "zIndex": 10}
+{"id": "placeholder3", "ticket": 15, "type": "ELE_PLACEHOLDER"}
+{"dataType": "RECT", "max": 10}
+{"id": "e11", "ticket": 16, "type": "RECT"}
+{"dotX1": -10, "dotX2": 10, "dotY1": -4, "dotY2": 4, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "0603WAF5101T5E.1", "radiusX": 0, "radiusY": 0, "rotation": 0, "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 11}
+{"description": "0805", "docType": 2, "source": "c160a17d5e9d4c0bbeddfb2820de45f2|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "0805G (Green)"}
+{"id": "placeholder4", "ticket": 14, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 4}
+{"id": "e5", "ticket": 15, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 15, "locked": false, "partId": "0805G (Green).1", "pinShape": "NONE", "rotation": 0, "x": -20, "y": 0, "zIndex": 5}
+{"id": "e6", "ticket": 16, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e5", "partId": "0805G (Green).1", "rotation": 0, "strikeout": false, "underline": false, "value": "K", "valueVisible": false, "version": "2.0", "x": -1, "y": 1.91498, "zIndex": 6}
+{"id": "e7", "ticket": 17, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e5", "partId": "0805G (Green).1", "rotation": 0, "strikeout": false, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": -9, "y": -2.08502, "zIndex": 7}
+{"id": "e8", "ticket": 18, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e5", "partId": "0805G (Green).1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -20, "y": 0, "zIndex": 8}
+{"id": "placeholder5", "ticket": 19, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 5}
+{"id": "e11", "ticket": 20, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 15, "locked": false, "partId": "0805G (Green).1", "pinShape": "NONE", "rotation": 180, "x": 20, "y": 0, "zIndex": 11}
+{"id": "e12", "ticket": 21, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e11", "partId": "0805G (Green).1", "rotation": 0, "strikeout": false, "underline": false, "value": "A", "valueVisible": false, "version": "2.0", "x": 1, "y": 1.91498, "zIndex": 12}
+{"id": "e13", "ticket": 22, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e11", "partId": "0805G (Green).1", "rotation": 0, "strikeout": false, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": 9, "y": -2.08502, "zIndex": 13}
+{"id": "e14", "ticket": 23, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e11", "partId": "0805G (Green).1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 20, "y": 0, "zIndex": 14}
+{"description": "", "docType": 2, "source": "8973a10abf6446fc868a368b2017c438|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "1.5A快恢复保险丝-1206"}
+{"id": "placeholder4", "ticket": 17, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 2}
+{"id": "e14", "ticket": 18, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "1.5A快恢复保险丝-1206.1", "points": [{"x": -20, "y": 0}, {"x": -10, "y": 0}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 14}
+{"id": "placeholder5", "ticket": 19, "type": "ELE_PLACEHOLDER"}
+{"dataType": "ARC", "max": 11}
+{"id": "e12", "ticket": 20, "type": "ARC"}
+{"endX": 0, "endY": 0, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "1.5A快恢复保险丝-1206.1", "referX": 5, "referY": 5, "startX": 10, "startY": 0, "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 12}
+{"id": "e13", "ticket": 21, "type": "ARC"}
+{"endX": 0, "endY": 0, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "1.5A快恢复保险丝-1206.1", "referX": -5, "referY": -5, "startX": -10, "startY": 0, "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 13}
+{"description": "", "docType": 2, "source": "4af7fdcab6194852b7bb589cb0f152b3|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "12MHZ"}
+{"id": "e11", "ticket": 20, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e9", "partId": "12MHZ.1", "rotation": 0, "strikeout": false, "underline": false, "value": "1", "valueVisible": true, "version": "2.0", "x": -14, "y": 0.91498, "zIndex": 11}
+{"id": "e12", "ticket": 21, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e9", "partId": "12MHZ.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -29, "y": 0, "zIndex": 12}
+{"description": "", "docType": 2, "source": "9b22c8ce281e45e586f53e833f42da4a|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "Capacitance"}
+{"description": "", "docType": 2, "source": "0ec31188d90f45d3a823aaa0d11acd85|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "CAPR500-350X720X850100NF100V"}
+{"description": "10uF (106) ±10% 25V", "docType": 2, "source": "5f9529790e034d94aefbb6c46308260a|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "CL21A106KAYNNNE"}
+{"description": "", "docType": 2, "source": "9c8da189940547b7b99edd21013e3bd9|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "CT41G-0805-2X1-50V-0.1UF-K(N)"}
+{"description": "", "docType": 20, "source": "dae013dc9fb24993ad62a51f9f80d9cd|0819f05c4eef4c71ace90d822a990e87", "tags": ["特殊器件"], "title": "Drawing-Symbol_A4"}
+{"description": "", "docType": 18, "source": "542d01b8b25e4236a453d7437c3944df|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "Ground-GND"}
+{"description": "", "docType": 2, "source": "f2e3f66bd97a4bf48271a86e7b539532|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "LED_G"}
+{"description": "", "docType": 18, "source": "8a04e22374494d55957a030ec33de1cb|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "Power-5V"}
+{"description": "", "docType": 2, "source": "b905124c4c3843c3b86b79e1efe17df3|0819f05c4eef4c71ace90d822a990e87", "tags": ["通信接口芯片", "USB集线器"], "title": "SL2.1A"}
+{"id": "e36", "ticket": 48, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e33", "partId": "SL2.1A.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -60, "y": 35, "zIndex": 36}
+{"id": "placeholder11", "ticket": 49, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e37", "ticket": 50, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "SL2.1A.1", "pinShape": "NONE", "rotation": 180, "x": 60, "y": 35, "zIndex": 37}
+{"id": "e38", "ticket": 51, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e37", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "DM", "valueVisible": true, "version": "2.0", "x": 46.3, "y": 40.91498, "zIndex": 38}
+{"id": "e39", "ticket": 52, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e37", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "9", "valueVisible": true, "version": "2.0", "x": 50.5, "y": 35.91498, "zIndex": 39}
+{"id": "e40", "ticket": 53, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e37", "partId": "SL2.1A.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 60, "y": 35, "zIndex": 40}
+{"id": "placeholder12", "ticket": 54, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e41", "ticket": 55, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "SL2.1A.1", "pinShape": "NONE", "rotation": 180, "x": 60, "y": 25, "zIndex": 41}
+{"id": "e42", "ticket": 56, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e41", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "DP", "valueVisible": true, "version": "2.0", "x": 46.3, "y": 30.91498, "zIndex": 42}
+{"id": "e43", "ticket": 57, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e41", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "10", "valueVisible": true, "version": "2.0", "x": 50.5, "y": 25.91498, "zIndex": 43}
+{"id": "e44", "ticket": 58, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e41", "partId": "SL2.1A.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 60, "y": 25, "zIndex": 44}
+{"id": "placeholder13", "ticket": 59, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e45", "ticket": 60, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "SL2.1A.1", "pinShape": "NONE", "rotation": 180, "x": 60, "y": 15, "zIndex": 45}
+{"id": "e46", "ticket": 61, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e45", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "VDD5", "valueVisible": true, "version": "2.0", "x": 46.3, "y": 20.91498, "zIndex": 46}
+{"id": "e47", "ticket": 62, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e45", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "11", "valueVisible": true, "version": "2.0", "x": 50.5, "y": 15.91498, "zIndex": 47}
+{"id": "e48", "ticket": 63, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e45", "partId": "SL2.1A.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 60, "y": 15, "zIndex": 48}
+{"id": "placeholder14", "ticket": 64, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e49", "ticket": 65, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "SL2.1A.1", "pinShape": "NONE", "rotation": 180, "x": 60, "y": 5, "zIndex": 49}
+{"id": "e50", "ticket": 66, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e49", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "GND", "valueVisible": true, "version": "2.0", "x": 46.3, "y": 10.91498, "zIndex": 50}
+{"id": "e51", "ticket": 67, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e49", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "12", "valueVisible": true, "version": "2.0", "x": 50.5, "y": 5.91498, "zIndex": 51}
+{"id": "e52", "ticket": 68, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e49", "partId": "SL2.1A.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 60, "y": 5, "zIndex": 52}
+{"id": "placeholder15", "ticket": 69, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e53", "ticket": 70, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "SL2.1A.1", "pinShape": "NONE", "rotation": 180, "x": 60, "y": -5, "zIndex": 53}
+{"id": "e54", "ticket": 71, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e53", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "VDD33", "valueVisible": true, "version": "2.0", "x": 46.3, "y": 0.91498, "zIndex": 54}
+{"id": "e55", "ticket": 72, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e53", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "13", "valueVisible": true, "version": "2.0", "x": 50.5, "y": -4.08502, "zIndex": 55}
+{"id": "e56", "ticket": 73, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e53", "partId": "SL2.1A.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 60, "y": -5, "zIndex": 56}
+{"id": "placeholder16", "ticket": 74, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e57", "ticket": 75, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "SL2.1A.1", "pinShape": "NONE", "rotation": 180, "x": 60, "y": -15, "zIndex": 57}
+{"id": "e58", "ticket": 76, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e57", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "VDD18", "valueVisible": true, "version": "2.0", "x": 46.3, "y": -9.08502, "zIndex": 58}
+{"id": "e59", "ticket": 77, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e57", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "14", "valueVisible": true, "version": "2.0", "x": 50.5, "y": -14.08502, "zIndex": 59}
+{"id": "e60", "ticket": 78, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e57", "partId": "SL2.1A.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 60, "y": -15, "zIndex": 60}
+{"id": "placeholder17", "ticket": 79, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e61", "ticket": 80, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "SL2.1A.1", "pinShape": "NONE", "rotation": 180, "x": 60, "y": -25, "zIndex": 61}
+{"id": "e62", "ticket": 81, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e61", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "XOUT", "valueVisible": true, "version": "2.0", "x": 46.3, "y": -19.08502, "zIndex": 62}
+{"id": "e63", "ticket": 82, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e61", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "15", "valueVisible": true, "version": "2.0", "x": 50.5, "y": -24.08502, "zIndex": 63}
+{"id": "e64", "ticket": 83, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e61", "partId": "SL2.1A.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 60, "y": -25, "zIndex": 64}
+{"id": "placeholder18", "ticket": 84, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e65", "ticket": 85, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "SL2.1A.1", "pinShape": "NONE", "rotation": 180, "x": 60, "y": -35, "zIndex": 65}
+{"id": "e66", "ticket": 86, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e65", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "XIN", "valueVisible": true, "version": "2.0", "x": 46.3, "y": -29.08502, "zIndex": 66}
+{"id": "e67", "ticket": 87, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e65", "partId": "SL2.1A.1", "rotation": 0, "strikeout": false, "underline": false, "value": "16", "valueVisible": true, "version": "2.0", "x": 50.5, "y": -34.08502, "zIndex": 67}
+{"id": "e68", "ticket": 88, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e65", "partId": "SL2.1A.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 60, "y": -35, "zIndex": 68}
+{"description": "", "docType": 2, "source": "33a7e59240db4c82b8bae33d7d5c1b75|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "TYPEC_C9900016956"}
+{"id": "placeholder10", "ticket": 50, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e41", "ticket": 51, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 0, "x": -60, "y": 10, "zIndex": 41}
+{"id": "e42", "ticket": 52, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e41", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "SBU2", "valueVisible": true, "version": "2.0", "x": -46.3, "y": 15.91498, "zIndex": 42}
+{"id": "e43", "ticket": 53, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e41", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "B8", "valueVisible": true, "version": "2.0", "x": -50.5, "y": 10.91498, "zIndex": 43}
+{"id": "e44", "ticket": 54, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e41", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -60, "y": 10, "zIndex": 44}
+{"id": "placeholder11", "ticket": 55, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e45", "ticket": 56, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 0, "x": -60, "y": 20, "zIndex": 45}
+{"id": "e46", "ticket": 57, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e45", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "VBUS", "valueVisible": true, "version": "2.0", "x": -46.3, "y": 25.91498, "zIndex": 46}
+{"id": "e47", "ticket": 58, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e45", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "B9", "valueVisible": true, "version": "2.0", "x": -50.5, "y": 20.91498, "zIndex": 47}
+{"id": "e48", "ticket": 59, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e45", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -60, "y": 20, "zIndex": 48}
+{"id": "placeholder12", "ticket": 60, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e49", "ticket": 61, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 0, "x": -60, "y": 50, "zIndex": 49}
+{"id": "e50", "ticket": 62, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e49", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "GND", "valueVisible": true, "version": "2.0", "x": -46.3, "y": 55.91498, "zIndex": 50}
+{"id": "e51", "ticket": 63, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e49", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "B12", "valueVisible": true, "version": "2.0", "x": -50.5, "y": 50.91498, "zIndex": 51}
+{"id": "e52", "ticket": 64, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e49", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": -60, "y": 50, "zIndex": 52}
+{"id": "placeholder13", "ticket": 65, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e53", "ticket": 66, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 180, "x": 50, "y": 50, "zIndex": 53}
+{"id": "e54", "ticket": 67, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e53", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "GND", "valueVisible": true, "version": "2.0", "x": 36.3, "y": 55.91498, "zIndex": 54}
+{"id": "e55", "ticket": 68, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e53", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "A1", "valueVisible": true, "version": "2.0", "x": 40.5, "y": 50.91498, "zIndex": 55}
+{"id": "e56", "ticket": 69, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e53", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 50, "y": 50, "zIndex": 56}
+{"id": "placeholder14", "ticket": 70, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e57", "ticket": 71, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 180, "x": 50, "y": 20, "zIndex": 57}
+{"id": "e58", "ticket": 72, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e57", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "VBUS", "valueVisible": true, "version": "2.0", "x": 36.3, "y": 25.91498, "zIndex": 58}
+{"id": "e59", "ticket": 73, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e57", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "A4", "valueVisible": true, "version": "2.0", "x": 40.5, "y": 20.91498, "zIndex": 59}
+{"id": "e60", "ticket": 74, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e57", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 50, "y": 20, "zIndex": 60}
+{"id": "placeholder15", "ticket": 75, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e61", "ticket": 76, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 180, "x": 50, "y": 10, "zIndex": 61}
+{"id": "e62", "ticket": 77, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e61", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "CC1", "valueVisible": true, "version": "2.0", "x": 36.3, "y": 15.91498, "zIndex": 62}
+{"id": "e63", "ticket": 78, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e61", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "A5", "valueVisible": true, "version": "2.0", "x": 40.5, "y": 10.91498, "zIndex": 63}
+{"id": "e64", "ticket": 79, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e61", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 50, "y": 10, "zIndex": 64}
+{"id": "placeholder16", "ticket": 80, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e65", "ticket": 81, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 180, "x": 50, "y": 0, "zIndex": 65}
+{"id": "e66", "ticket": 82, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e65", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "DP1", "valueVisible": true, "version": "2.0", "x": 36.3, "y": 5.91498, "zIndex": 66}
+{"id": "e67", "ticket": 83, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e65", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "A6", "valueVisible": true, "version": "2.0", "x": 40.5, "y": 0.91498, "zIndex": 67}
+{"id": "e68", "ticket": 84, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e65", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 50, "y": 0, "zIndex": 68}
+{"id": "placeholder17", "ticket": 85, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e69", "ticket": 86, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 180, "x": 50, "y": -10, "zIndex": 69}
+{"id": "e70", "ticket": 87, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e69", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "DN1", "valueVisible": true, "version": "2.0", "x": 36.3, "y": -4.08502, "zIndex": 70}
+{"id": "e71", "ticket": 88, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e69", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "A7", "valueVisible": true, "version": "2.0", "x": 40.5, "y": -9.08502, "zIndex": 71}
+{"id": "e72", "ticket": 89, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e69", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 50, "y": -10, "zIndex": 72}
+{"id": "placeholder18", "ticket": 90, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e73", "ticket": 91, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 180, "x": 50, "y": -20, "zIndex": 73}
+{"id": "e74", "ticket": 92, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e73", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "SBU1", "valueVisible": true, "version": "2.0", "x": 36.3, "y": -14.08502, "zIndex": 74}
+{"id": "e75", "ticket": 93, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e73", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "A8", "valueVisible": true, "version": "2.0", "x": 40.5, "y": -19.08502, "zIndex": 75}
+{"id": "e76", "ticket": 94, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e73", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 50, "y": -20, "zIndex": 76}
+{"id": "placeholder19", "ticket": 95, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e77", "ticket": 96, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 180, "x": 50, "y": -30, "zIndex": 77}
+{"id": "e78", "ticket": 97, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e77", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "VBUS", "valueVisible": true, "version": "2.0", "x": 36.3, "y": -24.08502, "zIndex": 78}
+{"id": "e79", "ticket": 98, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e77", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "A9", "valueVisible": true, "version": "2.0", "x": 40.5, "y": -29.08502, "zIndex": 79}
+{"id": "e80", "ticket": 99, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e77", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 50, "y": -30, "zIndex": 80}
+{"id": "placeholder20", "ticket": 100, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e81", "ticket": 101, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "TYPEC_C9900016956.1", "pinShape": "NONE", "rotation": 180, "x": 50, "y": -60, "zIndex": 81}
+{"id": "e82", "ticket": 102, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e81", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "GND", "valueVisible": true, "version": "2.0", "x": 36.3, "y": -54.08502, "zIndex": 82}
+{"id": "e83", "ticket": 103, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e81", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": false, "underline": false, "value": "A12", "valueVisible": true, "version": "2.0", "x": 40.5, "y": -59.08502, "zIndex": 83}
+{"id": "e84", "ticket": 104, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e81", "partId": "TYPEC_C9900016956.1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 50, "y": -60, "zIndex": 84}
+{"id": "placeholder21", "ticket": 105, "type": "ELE_PLACEHOLDER"}
+{"dataType": "RECT", "max": 18}
+{"id": "e19", "ticket": 106, "type": "RECT"}
+{"dotX1": -50, "dotX2": 40, "dotY1": -70, "dotY2": 60, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "TYPEC_C9900016956.1", "radiusX": 0, "radiusY": 0, "rotation": 0, "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 19}
+{"id": "placeholder22", "ticket": 107, "type": "ELE_PLACEHOLDER"}
+{"dataType": "ELLIPSE", "max": 19}
+{"id": "e20", "ticket": 108, "type": "ELLIPSE"}
+{"centerX": -45, "centerY": -65, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "TYPEC_C9900016956.1", "radiusX": 1.5, "radiusY": -1.5, "rotation": 0, "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 20}
+{"description": "", "docType": 2, "source": "7039c9eb28854a1ea353c46d67e66e82|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "USB-A型母座 180度 短体 直边"}
+{"description": "", "docType": 2, "source": "337f98afd0264cae93d16cc3bf65754a|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "电阻"}

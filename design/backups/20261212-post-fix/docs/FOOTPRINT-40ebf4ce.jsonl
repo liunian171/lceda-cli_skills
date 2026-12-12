@@ -1,0 +1,338 @@
+{"id": "CANVAS", "ticket": 1, "type": "CANVAS"}
+{"altSnapXSize": 5, "altSnapYSize": 5, "gridType": "OUTLETS", "gridXSize": 5, "gridYSize": 5, "highlightValue": 0.5, "multiGridType": "NONE", "originX": 0, "originY": 0, "snapXSize": 5, "snapYSize": 5, "unit": "mm"}
+{"id": "[\"LAYER\",1]", "ticket": 2, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#ff0000", "inactiveColor": "#ff0000", "inactiveTransparency": 0.5, "layerName": "Top Layer", "layerType": "TOP", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",2]", "ticket": 3, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#0000ff", "inactiveColor": "#0000ff", "inactiveTransparency": 0.5, "layerName": "Bottom Layer", "layerType": "BOTTOM", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",3]", "ticket": 4, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#ffcc00", "inactiveColor": "#ffcc00", "inactiveTransparency": 0.5, "layerName": "Top Silkscreen Layer", "layerType": "TOP_SILK", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",4]", "ticket": 5, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#66cc33", "inactiveColor": "#66cc33", "inactiveTransparency": 0.5, "layerName": "Bottom Silkscreen Layer", "layerType": "BOT_SILK", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",5]", "ticket": 6, "type": "LAYER"}
+{"activateTransparency": 0.7, "activeColor": "#800080", "inactiveColor": "#800080", "inactiveTransparency": 0.5, "layerName": "Top Solder Mask Layer", "layerType": "TOP_SOLDER_MASK", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",6]", "ticket": 7, "type": "LAYER"}
+{"activateTransparency": 0.7, "activeColor": "#aa00ff", "inactiveColor": "#aa00ff", "inactiveTransparency": 0.5, "layerName": "Bottom Solder Mask Layer", "layerType": "BOT_SOLDER_MASK", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",7]", "ticket": 8, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#808080", "inactiveColor": "#808080", "inactiveTransparency": 0.5, "layerName": "Top Paste Mask Layer", "layerType": "TOP_PASTE_MASK", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",8]", "ticket": 9, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#800000", "inactiveColor": "#800000", "inactiveTransparency": 0.5, "layerName": "Bottom Paste Mask Layer", "layerType": "BOT_PASTE_MASK", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",9]", "ticket": 10, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#33cc99", "inactiveColor": "#33cc99", "inactiveTransparency": 0.5, "layerName": "Top Assembly Layer", "layerType": "TOP_ASSEMBLY", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",10]", "ticket": 11, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#5555ff", "inactiveColor": "#5555ff", "inactiveTransparency": 0.5, "layerName": "Bottom Assembly Layer", "layerType": "BOT_ASSEMBLY", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",11]", "ticket": 12, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#ff00ff", "inactiveColor": "#ff00ff", "inactiveTransparency": 0.5, "layerName": "Board Outline Layer", "layerType": "OUTLINE", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",12]", "ticket": 13, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#c0c0c0", "inactiveColor": "#c0c0c0", "inactiveTransparency": 0.5, "layerName": "Multi-Layer", "layerType": "MULTI", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",13]", "ticket": 14, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#ffffff", "inactiveColor": "#ffffff", "inactiveTransparency": 0.5, "layerName": "Document Layer", "layerType": "DOCUMENT", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",14]", "ticket": 15, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#f022f0", "inactiveColor": "#f022f0", "inactiveTransparency": 0.5, "layerName": "Mechanical Layer", "layerType": "MECHANICAL", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",15]", "ticket": 16, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#999966", "inactiveColor": "#999966", "inactiveTransparency": 0.5, "layerName": "Inner1", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",16]", "ticket": 17, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#008000", "inactiveColor": "#008000", "inactiveTransparency": 0.5, "layerName": "Inner2", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",17]", "ticket": 18, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#00ff00", "inactiveColor": "#007f00", "inactiveTransparency": 0.5, "layerName": "Inner3", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",18]", "ticket": 19, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#bc8e00", "inactiveColor": "#5e4700", "inactiveTransparency": 0.5, "layerName": "Inner4", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",19]", "ticket": 20, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#70dbfa", "inactiveColor": "#386d7d", "inactiveTransparency": 0.5, "layerName": "Inner5", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",20]", "ticket": 21, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#00cc66", "inactiveColor": "#006633", "inactiveTransparency": 0.5, "layerName": "Inner6", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",21]", "ticket": 22, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#9966ff", "inactiveColor": "#4c337f", "inactiveTransparency": 0.5, "layerName": "Inner7", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",22]", "ticket": 23, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#800080", "inactiveColor": "#400040", "inactiveTransparency": 0.5, "layerName": "Inner8", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",23]", "ticket": 24, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#008080", "inactiveColor": "#004040", "inactiveTransparency": 0.5, "layerName": "Inner9", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",24]", "ticket": 25, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#15935f", "inactiveColor": "#a.492f", "inactiveTransparency": 0.5, "layerName": "Inner10", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",25]", "ticket": 26, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#000080", "inactiveColor": "#000040", "inactiveTransparency": 0.5, "layerName": "Inner11", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",26]", "ticket": 27, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#00b400", "inactiveColor": "#005a00", "inactiveTransparency": 0.5, "layerName": "Inner12", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",27]", "ticket": 28, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#2e4756", "inactiveColor": "#17232b", "inactiveTransparency": 0.5, "layerName": "Inner13", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",28]", "ticket": 29, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#99842f", "inactiveColor": "#4c4217", "inactiveTransparency": 0.5, "layerName": "Inner14", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",29]", "ticket": 30, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#ffffaa", "inactiveColor": "#7f7f55", "inactiveTransparency": 0.5, "layerName": "Inner15", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",30]", "ticket": 31, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#99842f", "inactiveColor": "#4c4217", "inactiveTransparency": 0.5, "layerName": "Inner16", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",31]", "ticket": 32, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#2e4756", "inactiveColor": "#17232b", "inactiveTransparency": 0.5, "layerName": "Inner17", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",32]", "ticket": 33, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#3535ff", "inactiveColor": "#1a1a7f", "inactiveTransparency": 0.5, "layerName": "Inner18", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",33]", "ticket": 34, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#8000bc", "inactiveColor": "#40005e", "inactiveTransparency": 0.5, "layerName": "Inner19", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",34]", "ticket": 35, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#43ae5f", "inactiveColor": "#21572f", "inactiveTransparency": 0.5, "layerName": "Inner20", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",35]", "ticket": 36, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#c3ecce", "inactiveColor": "#617667", "inactiveTransparency": 0.5, "layerName": "Inner21", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",36]", "ticket": 37, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#728978", "inactiveColor": "#39443c", "inactiveTransparency": 0.5, "layerName": "Inner22", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",37]", "ticket": 38, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#39503f", "inactiveColor": "#1c281f", "inactiveTransparency": 0.5, "layerName": "Inner23", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",38]", "ticket": 39, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#0c715d", "inactiveColor": "#06382e", "inactiveTransparency": 0.5, "layerName": "Inner24", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",39]", "ticket": 40, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#5a8a80", "inactiveColor": "#2d4540", "inactiveTransparency": 0.5, "layerName": "Inner25", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",40]", "ticket": 41, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#2b937e", "inactiveColor": "#15493f", "inactiveTransparency": 0.5, "layerName": "Inner26", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",41]", "ticket": 42, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#23999d", "inactiveColor": "#114c4e", "inactiveTransparency": 0.5, "layerName": "Inner27", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",42]", "ticket": 43, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#45b4e3", "inactiveColor": "#225a71", "inactiveTransparency": 0.5, "layerName": "Inner28", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",43]", "ticket": 44, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#215da1", "inactiveColor": "#102e50", "inactiveTransparency": 0.5, "layerName": "Inner29", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",44]", "ticket": 45, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#4564d7", "inactiveColor": "#22326b", "inactiveTransparency": 0.5, "layerName": "Inner30", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",45]", "ticket": 46, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#6969e9", "inactiveColor": "#343474", "inactiveTransparency": 0.5, "layerName": "Inner31", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",46]", "ticket": 47, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#9069e9", "inactiveColor": "#483474", "inactiveTransparency": 0.5, "layerName": "Inner32", "layerType": "SIGNAL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",47]", "ticket": 48, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#222222", "inactiveColor": "#222222", "inactiveTransparency": 0.5, "layerName": "Hole Layer", "layerType": "HOLE", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",48]", "ticket": 49, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#00cccc", "inactiveColor": "#006666", "inactiveTransparency": 0.5, "layerName": "Component Shape Layer", "layerType": "COMPONENT_SHAPE", "locked": false, "show": false, "use": true}
+{"id": "[\"LAYER\",49]", "ticket": 50, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#66ffcc", "inactiveColor": "#337f66", "inactiveTransparency": 0.5, "layerName": "Component Marking Layer", "layerType": "COMPONENT_MARKING", "locked": false, "show": false, "use": true}
+{"id": "[\"LAYER\",50]", "ticket": 51, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#cc9999", "inactiveColor": "#664c4c", "inactiveTransparency": 0.5, "layerName": "Pin Soldering Layer", "layerType": "PIN_SOLDERING", "locked": false, "show": false, "use": true}
+{"id": "[\"LAYER\",51]", "ticket": 52, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#ff99ff", "inactiveColor": "#7f4c7f", "inactiveTransparency": 0.5, "layerName": "Pin Floating Layer", "layerType": "PIN_FLOATING", "locked": false, "show": false, "use": true}
+{"id": "[\"LAYER\",52]", "ticket": 53, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#ffffff", "inactiveColor": "#7f7f7f", "inactiveTransparency": 0.5, "layerName": "Component Model Layer", "layerType": "COMPONENT_MODEL", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",53]", "ticket": 54, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#66ff99", "inactiveColor": "#337f4c", "inactiveTransparency": 0.5, "layerName": "3D Shell Outline Layer", "layerType": "3D_SHELL_OUTLINE", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",54]", "ticket": 55, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#ffccff", "inactiveColor": "#7f667f", "inactiveTransparency": 0.5, "layerName": "3D Shell Top Layer", "layerType": "3D_SHELL_TOP", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",55]", "ticket": 56, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#0066cc", "inactiveColor": "#003366", "inactiveTransparency": 0.5, "layerName": "3D Shell Bottom Layer", "layerType": "3D_SHELL_BOTTOM", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",56]", "ticket": 57, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#99ffff", "inactiveColor": "#99ffff", "inactiveTransparency": 0.5, "layerName": "Drill Drawing Layer", "layerType": "DRILL_DRAWING", "locked": false, "show": true, "use": true}
+{"id": "[\"LAYER\",57]", "ticket": 58, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#6464ff", "inactiveColor": "#32327f", "inactiveTransparency": 0.5, "layerName": "Ratline Layer", "layerType": "OTHER", "locked": true, "show": true, "use": true}
+{"id": "[\"LAYER\",71]", "ticket": 59, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#9069e9", "inactiveColor": "#483474", "inactiveTransparency": 0.5, "layerName": "Custom1", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",72]", "ticket": 60, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#6969e9", "inactiveColor": "#343474", "inactiveTransparency": 0.5, "layerName": "Custom2", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",73]", "ticket": 61, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#4564d7", "inactiveColor": "#22326b", "inactiveTransparency": 0.5, "layerName": "Custom3", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",74]", "ticket": 62, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#215da1", "inactiveColor": "#102e50", "inactiveTransparency": 0.5, "layerName": "Custom4", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",75]", "ticket": 63, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#45b4e3", "inactiveColor": "#225a71", "inactiveTransparency": 0.5, "layerName": "Custom5", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",76]", "ticket": 64, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#23999d", "inactiveColor": "#114c4e", "inactiveTransparency": 0.5, "layerName": "Custom6", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",77]", "ticket": 65, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#2b937e", "inactiveColor": "#15493f", "inactiveTransparency": 0.5, "layerName": "Custom7", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",78]", "ticket": 66, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#5a8a80", "inactiveColor": "#2d4540", "inactiveTransparency": 0.5, "layerName": "Custom8", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",79]", "ticket": 67, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#0c715d", "inactiveColor": "#06382e", "inactiveTransparency": 0.5, "layerName": "Custom9", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",80]", "ticket": 68, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#39503f", "inactiveColor": "#1c281f", "inactiveTransparency": 0.5, "layerName": "Custom10", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",81]", "ticket": 69, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#728978", "inactiveColor": "#39443c", "inactiveTransparency": 0.5, "layerName": "Custom11", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",82]", "ticket": 70, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#c3ecce", "inactiveColor": "#617667", "inactiveTransparency": 0.5, "layerName": "Custom12", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",83]", "ticket": 71, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#43ae5f", "inactiveColor": "#21572f", "inactiveTransparency": 0.5, "layerName": "Custom13", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",84]", "ticket": 72, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#8000bc", "inactiveColor": "#40005e", "inactiveTransparency": 0.5, "layerName": "Custom14", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",85]", "ticket": 73, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#3535ff", "inactiveColor": "#1a1a7f", "inactiveTransparency": 0.5, "layerName": "Custom15", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",86]", "ticket": 74, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#2e4756", "inactiveColor": "#17232b", "inactiveTransparency": 0.5, "layerName": "Custom16", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",87]", "ticket": 75, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#99842f", "inactiveColor": "#4c4217", "inactiveTransparency": 0.5, "layerName": "Custom17", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",88]", "ticket": 76, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#ffffaa", "inactiveColor": "#7f7f55", "inactiveTransparency": 0.5, "layerName": "Custom18", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",89]", "ticket": 77, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#99842f", "inactiveColor": "#4c4217", "inactiveTransparency": 0.5, "layerName": "Custom19", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",90]", "ticket": 78, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#2e4756", "inactiveColor": "#17232b", "inactiveTransparency": 0.5, "layerName": "Custom20", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",91]", "ticket": 79, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#00b400", "inactiveColor": "#005a00", "inactiveTransparency": 0.5, "layerName": "Custom21", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",92]", "ticket": 80, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#000080", "inactiveColor": "#000040", "inactiveTransparency": 0.5, "layerName": "Custom22", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "META", "ticket": 80, "type": "META"}
+{"description": "", "source": "68333375c7d24c32980bd055e85207cf|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "LED_0805"}
+{"id": "[\"LAYER\",93]", "ticket": 81, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#15935f", "inactiveColor": "#a.492f", "inactiveTransparency": 0.5, "layerName": "Custom23", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",94]", "ticket": 82, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#008080", "inactiveColor": "#004040", "inactiveTransparency": 0.5, "layerName": "Custom24", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",95]", "ticket": 83, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#800080", "inactiveColor": "#400040", "inactiveTransparency": 0.5, "layerName": "Custom25", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",96]", "ticket": 84, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#9966ff", "inactiveColor": "#4c337f", "inactiveTransparency": 0.5, "layerName": "Custom26", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",97]", "ticket": 85, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#00cc66", "inactiveColor": "#006633", "inactiveTransparency": 0.5, "layerName": "Custom27", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",98]", "ticket": 86, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#70dbfa", "inactiveColor": "#386d7d", "inactiveTransparency": 0.5, "layerName": "Custom28", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",99]", "ticket": 87, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#bc8e00", "inactiveColor": "#5e4700", "inactiveTransparency": 0.5, "layerName": "Custom29", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "[\"LAYER\",100]", "ticket": 88, "type": "LAYER"}
+{"activateTransparency": 1, "activeColor": "#00ff00", "inactiveColor": "#007f00", "inactiveTransparency": 0.5, "layerName": "Custom30", "layerType": "CUSTOM", "locked": false, "show": false, "use": false}
+{"id": "ACTIVE_LAYER", "ticket": 89, "type": "ACTIVE_LAYER"}
+{"layerId": 1}
+{"id": "[\"NET\",\"\"]", "ticket": 90, "type": "NET"}
+{"differentialName": null, "equalLengthGroupName": null, "isPositiveNet": false, "netType": null, "retLine": true, "specialColor": null}
+{"id": "[\"PRIMITIVE\",\"ALL\"]", "ticket": 91, "type": "PRIMITIVE"}
+{"display": true, "pick": false}
+{"id": "[\"PRIMITIVE\",\"COMPONENT\"]", "ticket": 92, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"PROPERTY\"]", "ticket": 93, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"COMPONENTSILK\"]", "ticket": 94, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"TRACK\"]", "ticket": 95, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"VIA\"]", "ticket": 96, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"TESTPOINT\"]", "ticket": 97, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"PAD\"]", "ticket": 98, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"PADSPAIR\"]", "ticket": 99, "type": "PRIMITIVE"}
+{"display": true, "pick": false}
+{"id": "[\"PRIMITIVE\",\"NETWORK\"]", "ticket": 100, "type": "PRIMITIVE"}
+{"display": true, "pick": false}
+{"id": "[\"PRIMITIVE\",\"SUTUREHOLE\"]", "ticket": 101, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"TEARDROP\"]", "ticket": 102, "type": "PRIMITIVE"}
+{"display": true, "pick": false}
+{"id": "[\"PRIMITIVE\",\"RATLINE\"]", "ticket": 103, "type": "PRIMITIVE"}
+{"display": false, "pick": false}
+{"id": "[\"PRIMITIVE\",\"GROUP\"]", "ticket": 104, "type": "PRIMITIVE"}
+{"display": true, "pick": false}
+{"id": "[\"PRIMITIVE\",\"TEXT\"]", "ticket": 105, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"IMAGE\"]", "ticket": 106, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"PICTURE\"]", "ticket": 107, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"DIMENSION\"]", "ticket": 108, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"BOARDOUTLINE\"]", "ticket": 109, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"SLOTREGION\"]", "ticket": 110, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"FILLREGIEN\"]", "ticket": 111, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"COPPEROUTLINE\"]", "ticket": 112, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"COPPERFILLED\"]", "ticket": 113, "type": "PRIMITIVE"}
+{"display": true, "pick": false}
+{"id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\"]", "ticket": 114, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"LINE\"]", "ticket": 115, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"LOCKED\"]", "ticket": 116, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"UNLOCKED\"]", "ticket": 117, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"SHELL\"]", "ticket": 118, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"BOSS\"]", "ticket": 119, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"CREASE\"]", "ticket": 120, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"TOPSHELLCUT\"]", "ticket": 121, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"SIDESHELLCUT\"]", "ticket": 122, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"TOPBOTTOMENTITY\"]", "ticket": 123, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"PRIMITIVE\",\"SIDEENTITY\"]", "ticket": 124, "type": "PRIMITIVE"}
+{"display": true, "pick": true}
+{"id": "[\"SILK_OPTS\",3]", "ticket": 125, "type": "SILK_OPTS"}
+{"baseColor": "#FFFFFF", "defaultColor": "#000000"}
+{"id": "[\"SILK_OPTS\",4]", "ticket": 126, "type": "SILK_OPTS"}
+{"baseColor": "#FFFFFF", "defaultColor": "#000000"}
+{"id": "PREFERENCE", "ticket": 127, "type": "PREFERENCE"}
+{"lastTrackWidth": 10, "lastViaDiameter": 24.0158, "lastViaInnerDiameter": 12.0078, "pathOptimization4BePushed": "SINGLE", "realTimeUpdateUnusedLayers": false, "removeLoop": true, "rotatingObject": false, "routingCorner": "L45", "routingMode": "OBSTRUCT", "snap": true, "startTrackWidthFollowLast": false, "startViaSizeFollowLast": false, "stretchTrackMinCorner": 1, "trackFollow": false, "unusedPadRange": "VIA"}
+{"id": "[\"RULE\",\"SAFE\",\"safeClearance\"]", "ticket": 128, "type": "RULE"}
+{"ruleContext": {"isForAll": "ALL", "safeSpacing": [{"content": [[6], [6, 6], [6, 6, 6], [6, 6, 6, 6], [6, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6, 6], [10, 10, 10, 10, 10, 10, 10, 10], [6, 6, 6, 6, 6, 6, 6, 10, 6], [6, 6, 6, 6, 6, 6, 6, 10, 6, 6], [6, 6, 6, 6, 6, 6, 6, 10, 6, 6, 6], [11.8, 11.8, 11.8, 11.8, 11.8, 11.8, 11.8, 10, 11.8, 11.8, 11.8], [6, 6, 6, 6, 6, 6, 6, 10, 6, 6, 6, 11.8]], "isOpen": true, "layerId": 1}], "unit": "mil"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"OTHER\",\"otherClearance\"]", "ticket": 129, "type": "RULE"}
+{"ruleContext": {"deviceClearance": 0, "holeClearance": 11.8, "thru2SmdClearance": 0, "unit": "mm"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"TRACK\",\"trackWidth\"]", "ticket": 130, "type": "RULE"}
+{"ruleContext": {"track": {"content": [{"layerId": 1, "stroDef": 10, "stroMax": 100, "stroMin": 5}], "isOpen": true}, "unit": "mil"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"NET_LENGTH\",\"netLength\"]", "ticket": 131, "type": "RULE"}
+{"ruleContext": {"netLenMax": 0, "netLenMin": 0, "unit": "mm"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"DIFFER_ENTAIL\",\"differentialPair\"]", "ticket": 132, "type": "RULE"}
+{"ruleContext": {"differPairLenTolerMax": 10, "spacing": {"content": [{"layerId": 1, "spacDef": 6, "spacMin": 6}], "isOpen": true}, "stroWidth": {"content": [{"layerId": 1, "stroDef": 10, "stroMax": 100, "stroMin": 5}], "isOpen": true}, "unit": "mil"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"BLIND\",\"blindVia\"]", "ticket": 133, "type": "RULE"}
+{"ruleContext": {"blinds": {"content": []}}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"RADIUS\",\"viaSize\"]", "ticket": 134, "type": "RULE"}
+{"ruleContext": {"defInner": 6.0039, "defRadius": 12.0079, "maxInner": 118.1102, "maxRadius": 196.8504, "minInner": 5.9055, "minRadius": 9.8425, "unit": "mm"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"PLANE\",\"innerPlane\"]", "ticket": 135, "type": "RULE"}
+{"ruleContext": {"mulPad": {"content": [{"connType": "DIVERGENCE", "layerId": 1, "spoAng": 90, "spoSpac": 10, "spoWidth": 10}], "isOpen": true}, "unit": "mil"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"COPPER\",\"copperRegion\"]", "ticket": 136, "type": "RULE"}
+{"ruleContext": {"mulPad": {"content": [{"connType": "DIVERGENCE", "layerId": 1, "spoAng": 90, "spoSpac": 10, "spoWidth": 10}], "isOpen": true}, "sglPad": {"content": [{"connType": "DIVERGENCE", "layerId": 1, "spoAng": 90, "spoSpac": 10, "spoWidth": 10}], "isOpen": true}, "track": {"content": [{"connType": "DIRECT", "layerId": 1}], "isOpen": true}, "unit": "mil"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"PASTE\",\"pasteMaskExpansion\"]", "ticket": 137, "type": "RULE"}
+{"ruleContext": {"padBotExpan": 0, "padTopExpan": 0, "testPointBotExpan": -1000, "testPointTopExpan": -1000, "unit": "mil"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"SOLDER\",\"solderMaskExpansion\"]", "ticket": 138, "type": "RULE"}
+{"ruleContext": {"padBotExpan": 2, "padTopExpan": 2, "testPointBotExpan": 2, "testPointTopExpan": 2, "unit": "mil", "viaBotExpan": -1000, "viaTopExpan": -1000}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"AUTO_ROUTER\",\"Common\"]", "ticket": 139, "type": "RULE"}
+{"ruleContext": {"ignoreNets": [], "isKeep": true, "layers": [1, 2, 12], "routingCorner": "L45", "routingEffectPriority": "SPEED_FIRST", "viaQuantity": "LESS"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"SAFE\",\"Plane_innerPlane\"]", "ticket": 140, "type": "RULE"}
+{"ruleContext": {"isForAll": "ALL", "safeSpacing": [{"content": [[6], [6, 6], [6, 6, 6], [6, 6, 6, 6], [6, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6, 6], [10, 10, 10, 10, 10, 10, 10, 10], [6, 6, 6, 6, 6, 6, 6, 10, 6], [6, 6, 6, 6, 6, 6, 6, 10, 6, 6], [6, 6, 6, 6, 6, 6, 6, 10, 6, 6, 6], [11.8, 11.8, 11.8, 11.8, 11.8, 11.8, 11.8, 10, 11.8, 11.8, 11.8], [6, 6, 6, 6, 6, 6, 6, 10, 6, 6, 6, 11.8]], "isOpen": true, "layerId": 1}], "unit": "mil"}, "ruleState": 0}
+{"id": "[\"RULE\",\"SAFE\",\"Copper_copperRegion\"]", "ticket": 141, "type": "RULE"}
+{"ruleContext": {"isForAll": "ALL", "safeSpacing": [{"content": [[6], [6, 6], [6, 6, 6], [6, 6, 6, 6], [6, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6, 6], [10, 10, 10, 10, 10, 10, 10, 10], [6, 6, 6, 6, 6, 6, 6, 10, 6], [6, 6, 6, 6, 6, 6, 6, 10, 6, 6], [6, 6, 6, 6, 6, 6, 6, 10, 6, 6, 6], [11.8, 11.8, 11.8, 11.8, 11.8, 11.8, 11.8, 10, 11.8, 11.8, 11.8], [6, 6, 6, 6, 6, 6, 6, 10, 6, 6, 6, 11.8]], "isOpen": true, "layerId": 1}], "unit": "mil"}, "ruleState": 0}
+{"id": "[\"RULE_SELECTOR\",[\"NET\",\"\"]]", "ticket": 142, "type": "RULE_SELECTOR"}
+{"copperValue": {"COPPER": "default"}, "innerPlaneValue": {"PLANE": "default"}, "ruleKeyValue": {}, "ruleOrder": 4}
+{"id": "PANELIZE", "ticket": 143, "type": "PANELIZE"}
+{"column": 1, "columnSpacing": 0, "horizontalSize": {"markDiameter": 39.3701, "markExpansion": 19.685, "on": false, "positionHoleDiameter": 78.7402, "sideHeight": 236.2205}, "horizontalStamp": {"on": false, "stampHoleDiameter": 21.6535, "stampHoleGroupQuantity": 1, "stampHoleQuantityPerGroup": 8, "stampHoleSpacing": 33.4646}, "on": false, "onlyOutline": true, "row": 1, "rowSpacing": 0, "verticalSize": {"markDiameter": 39.3701, "markExpansion": 19.685, "on": true, "positionHoleDiameter": 78.7402, "sideHeight": 236.2205}, "verticalStamp": {"on": false, "stampHoleDiameter": 21.6535, "stampHoleGroupQuantity": 1, "stampHoleQuantityPerGroup": 8, "stampHoleSpacing": 33.4646}}
+{"id": "placeholder1", "ticket": 144, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PAD", "max": 1}
+{"id": "e1", "ticket": 145, "type": "PAD"}
+{"bottomPasteExpansion": 0, "bottomSolderExpansion": 2, "centerX": 41.3395, "centerY": 0.203, "connectMode": null, "defaultPad": {"height": 49.213, "padType": "RECT", "radius": 0, "width": 39.37}, "groupId": 0, "hole": null, "layerId": 1, "locked": false, "netName": "", "num": "2", "padAngle": 180, "padLen": 0, "padOffsetX": 0, "padOffsetY": 0, "padType": "NORMAL", "plated": true, "relativeAngle": 0, "specialPad": [], "spokeAngle": null, "spokeSpace": null, "spokeWidth": null, "topPasteExpansion": 0, "topSolderExpansion": 2, "zIndex": 1}
+{"id": "e2", "ticket": 146, "type": "PAD"}
+{"bottomPasteExpansion": 0, "bottomSolderExpansion": 2, "centerX": -45.2805, "centerY": 0.203, "connectMode": null, "defaultPad": {"height": 49.213, "padType": "RECT", "radius": 0, "width": 39.37}, "groupId": 0, "hole": null, "layerId": 1, "locked": false, "netName": "", "num": "1", "padAngle": 180, "padLen": 0, "padOffsetX": 0, "padOffsetY": 0, "padType": "NORMAL", "plated": true, "relativeAngle": 0, "specialPad": [], "spokeAngle": null, "spokeSpace": null, "spokeWidth": null, "topPasteExpansion": 0, "topSolderExpansion": 2, "zIndex": 2}
+{"id": "placeholder2", "ticket": 147, "type": "ELE_PLACEHOLDER"}
+{"dataType": "FILL", "max": 16}
+{"id": "e16", "ticket": 148, "type": "FILL"}
+{"fillStyle": "SOLID", "groupId": 0, "isBridgingCopper": false, "layerId": 49, "locked": false, "netName": "", "networkList": [], "path": [["CIRCLE", -41.3405, 24.813, 2.361]], "refs": [], "width": 0.2, "zIndex": 16}
+{"id": "e17", "ticket": 149, "type": "FILL"}
+{"fillStyle": "SOLID", "groupId": 0, "isBridgingCopper": false, "layerId": 50, "locked": false, "netName": "", "networkList": [], "path": [[37.4015, -24.403, "L", 23.6215, -24.403, 23.6215, 24.809, 37.4015, 24.809, 37.4015, -24.403]], "refs": [], "width": 1, "zIndex": 17}
+{"id": "e18", "ticket": 150, "type": "FILL"}
+{"fillStyle": "SOLID", "groupId": 0, "isBridgingCopper": false, "layerId": 50, "locked": false, "netName": "", "networkList": [], "path": [[-27.5585, -24.403, "L", -41.3385, -24.403, -41.3385, 24.809, -27.5585, 24.809, -27.5585, -24.403]], "refs": [], "width": 1, "zIndex": 18}
+{"id": "e19", "ticket": 151, "type": "FILL"}
+{"fillStyle": "SOLID", "groupId": 0, "isBridgingCopper": false, "layerId": 13, "locked": false, "netName": "", "networkList": [], "path": [[37.4015, 27.757, "L", 45.2755, 27.757, 45.2755, -27.361, 37.4015, -27.361, 37.4015, 27.757]], "refs": [], "width": 1, "zIndex": 19}
+{"id": "e20", "ticket": 152, "type": "FILL"}
+{"fillStyle": "SOLID", "groupId": 0, "isBridgingCopper": false, "layerId": 13, "locked": false, "netName": "", "networkList": [], "path": [[23.0175, -3.51, "L", 62.3875, -3.51, 62.3875, 2.395, 23.0175, 2.395, 23.0175, -3.51]], "refs": [], "width": 1, "zIndex": 20}
+{"id": "e21", "ticket": 153, "type": "FILL"}
+{"fillStyle": "SOLID", "groupId": 0, "isBridgingCopper": false, "layerId": 13, "locked": false, "netName": "", "networkList": [], "path": [[-64.9605, 0.199, "L", -25.5905, 0.199, -25.5905, 6.104, -64.9605, 6.104, -64.9605, 0.199]], "refs": [], "width": 1, "zIndex": 21}
+{"id": "placeholder3", "ticket": 154, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 3}
+{"id": "e3", "ticket": 155, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [17.7135, 37.601, "L", 75.9845, 37.994], "polyType": "NORMAL", "width": 10, "zIndex": 3}
+{"id": "e4", "ticket": 156, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [23.2285, -36.809, "L", 75.9845, -36.809], "polyType": "NORMAL", "width": 10, "zIndex": 4}
+{"id": "e5", "ticket": 157, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [75.9845, 37.994, "L", 75.9845, -36.81], "polyType": "NORMAL", "width": 10, "zIndex": 5}
+{"id": "e6", "ticket": 158, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [-70.8705, -37.203, "L", -70.8705, -37.201], "polyType": "NORMAL", "width": 10, "zIndex": 6}
+{"id": "e7", "ticket": 159, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [-70.8705, -37.201, "L", -84.6475, -23.424], "polyType": "NORMAL", "width": 10, "zIndex": 7}
+{"id": "e8", "ticket": 160, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [-70.8705, 37.601, "L", -70.8705, 37.599], "polyType": "NORMAL", "width": 10, "zIndex": 8}
+{"id": "e9", "ticket": 161, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [-70.8705, 37.599, "L", -84.6475, 23.822], "polyType": "NORMAL", "width": 10, "zIndex": 9}
+{"id": "e10", "ticket": 162, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [-21.6565, 37.601, "L", -70.8705, 37.601], "polyType": "NORMAL", "width": 10, "zIndex": 10}
+{"id": "e11", "ticket": 163, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [-21.6565, -37.203, "L", -70.8705, -37.203], "polyType": "NORMAL", "width": 10, "zIndex": 11}
+{"id": "e12", "ticket": 164, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [-84.6475, 23.822, "L", -84.6475, -23.424], "polyType": "NORMAL", "width": 10, "zIndex": 12}
+{"id": "e13", "ticket": 165, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [9.8425, 19.884, "L", 9.8425, -19.486], "polyType": "NORMAL", "width": 10, "zIndex": 13}
+{"id": "e14", "ticket": 166, "type": "POLY"}
+{"groupId": 0, "layerId": 3, "locked": false, "netName": "", "path": [9.8425, 0, "L", -9.8425, 0], "polyType": "NORMAL", "width": 10, "zIndex": 14}
+{"id": "e15", "ticket": 167, "type": "POLY"}
+{"groupId": 0, "layerId": 48, "locked": false, "netName": "", "path": [-41.3375, -24.407, "L", -41.3375, 24.806, 37.4025, 24.806, 37.4025, -24.407, -41.3375, -24.407], "polyType": "NORMAL", "width": 2, "zIndex": 15}
+{"id": "e0", "ticket": 168, "type": "ATTR"}
+{"angle": 0, "bold": false, "expansion": 0, "fontFamily": "default", "fontSize": 45, "groupId": 0, "italic": false, "key": "Footprint", "keyVisible": false, "layerId": 3, "locked": false, "mirror": false, "origin": "LEFT_BOTTOM", "parentId": "", "reverse": false, "specialColor": "#000000", "strokeWidth": 6, "value": "LED_0805", "valueVisible": false, "x": null, "y": null, "zIndex": 0}

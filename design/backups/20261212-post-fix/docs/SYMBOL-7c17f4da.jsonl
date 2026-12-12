@@ -1,0 +1,43 @@
+{"id": "CANVAS", "ticket": 1, "type": "CANVAS"}
+{"originX": 0, "originY": 0}
+{"id": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "ticket": 2, "type": "PART"}
+{"BBOX": [-8.5, -10.5, 8.5, 10.5], "title": "CT41G-0805-2X1-50V-0.1UF-K(N).1"}
+{"id": "e1", "ticket": 3, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Symbol", "keyVisible": false, "locked": false, "parentId": "", "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "rotation": 0, "strikeout": false, "underline": false, "value": "CT41G-0805-2X1-50V-0.1UF-K(N)", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 1}
+{"id": "e2", "ticket": 4, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Designator", "keyVisible": false, "locked": false, "parentId": "", "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "rotation": 0, "strikeout": false, "underline": false, "value": "C?", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 2}
+{"id": "placeholder1", "ticket": 5, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 2}
+{"id": "e3", "ticket": 6, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "points": [{"x": 8, "y": 2}, {"x": -8, "y": 2}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 3}
+{"id": "placeholder2", "ticket": 7, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 4}
+{"id": "e8", "ticket": 8, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "points": [{"x": 0, "y": -10}, {"x": 0, "y": -2}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 8}
+{"id": "e9", "ticket": 9, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "points": [{"x": -8, "y": -2}, {"x": 8, "y": -2}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 9}
+{"id": "placeholder3", "ticket": 10, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 4}
+{"id": "e14", "ticket": 11, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "points": [{"x": 0, "y": 2}, {"x": 0, "y": 10}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 14}
+{"id": "placeholder4", "ticket": 12, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 3}
+{"id": "e4", "ticket": 13, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "pinShape": "NONE", "rotation": 90, "x": 0, "y": 20, "zIndex": 4}
+{"id": "e5", "ticket": 14, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e4", "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "rotation": 90, "strikeout": false, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": 0, "y": 7.91498, "zIndex": 5}
+{"id": "e6", "ticket": 15, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e4", "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "rotation": 90, "strikeout": false, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": -4, "y": 15.91498, "zIndex": 6}
+{"id": "e7", "ticket": 16, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e4", "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 0, "y": 20, "zIndex": 7}
+{"id": "placeholder5", "ticket": 17, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 5}
+{"id": "e10", "ticket": 18, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "pinShape": "NONE", "rotation": 270, "x": 0, "y": -20, "zIndex": 10}
+{"id": "e11", "ticket": 19, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e10", "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "rotation": 90, "strikeout": false, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": 0, "y": -4.08502, "zIndex": 11}
+{"id": "e12", "ticket": 20, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e10", "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "rotation": 90, "strikeout": false, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": -4, "y": -12.08502, "zIndex": 12}
+{"id": "e13", "ticket": 21, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e10", "partId": "CT41G-0805-2X1-50V-0.1UF-K(N).1", "rotation": 0, "strikeout": null, "underline": null, "value": "Undefined", "valueVisible": false, "version": "2.0", "x": 0, "y": -20, "zIndex": 13}
+{"id": "META", "ticket": 32, "type": "META"}

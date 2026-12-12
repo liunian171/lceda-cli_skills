@@ -1,0 +1,2 @@
+{"id": "META", "ticket": 131, "type": "META"}
+{"attributes": {"Description": "Power-5V", "Footprint": "", "Global Net Name": "+5V", "Name": "+5V", "Symbol": "1d4ac3947968489e88a892706d62bbb1"}, "images": [""], "source": "c19033e4f560428090e4fc097513e5e3|0819f05c4eef4c71ace90d822a990e87", "tags": ["特殊器件", "网络标识"], "title": "Power-5V"}

@@ -1,0 +1,61 @@
+{"id": "CANVAS", "ticket": 1, "type": "CANVAS"}
+{"originX": 0, "originY": 0}
+{"id": "LED_G.1", "ticket": 2, "type": "PART"}
+{"BBOX": [-5, 21, 12, -7], "title": "LED_G.1"}
+{"id": "placeholder1", "ticket": 3, "type": "ELE_PLACEHOLDER"}
+{"dataType": "ATTR", "max": 54}
+{"id": "e55", "ticket": 4, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Device", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 1}
+{"id": "e56", "ticket": 5, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Convert to PCB", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 2}
+{"id": "e57", "ticket": 6, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Add into BOM", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 3}
+{"id": "e58", "ticket": 7, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Designator", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 4}
+{"id": "e59", "ticket": 8, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Supplier Footprint", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 5}
+{"id": "e60", "ticket": 9, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Symbol", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 6}
+{"id": "e61", "ticket": 10, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Footprint", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 7}
+{"id": "e62", "ticket": 11, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "3D Model", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 8}
+{"id": "e63", "ticket": 12, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "3D Model Title", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 9}
+{"id": "e64", "ticket": 13, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": "#000080", "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "3D Model Transform", "keyVisible": false, "locked": false, "parentId": "", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 10}
+{"id": "placeholder2", "ticket": 14, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 14}
+{"id": "e15", "ticket": 15, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 15, "locked": false, "partId": "LED_G.1", "pinShape": "NONE", "rotation": 180, "x": 20, "y": 0, "zIndex": 11}
+{"id": "e16", "ticket": 16, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e15", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": false, "value": "C", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 12}
+{"id": "e19", "ticket": 17, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e15", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": false, "value": "1", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 13}
+{"id": "e24", "ticket": 18, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e15", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "IN", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 14}
+{"id": "placeholder3", "ticket": 19, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 11}
+{"id": "e27", "ticket": 20, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 15, "locked": false, "partId": "LED_G.1", "pinShape": "NONE", "rotation": 0, "x": -20, "y": 0, "zIndex": 15}
+{"id": "e28", "ticket": 21, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e27", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": false, "value": "A", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 16}
+{"id": "e31", "ticket": 22, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e27", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 17}
+{"id": "e36", "ticket": 23, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": null, "groupId": "", "italic": null, "key": "Pin Type", "keyVisible": false, "locked": false, "parentId": "e27", "partId": "LED_G.1", "rotation": 0, "strikeout": null, "underline": null, "value": "IN", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 18}
+{"id": "placeholder4", "ticket": 24, "type": "ELE_PLACEHOLDER"}
+{"dataType": "POLY", "max": 38}
+{"id": "e39", "ticket": 25, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "LED_G.1", "points": [{"x": 5, "y": 7}, {"x": 5, "y": -7}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 19}
+{"id": "e40", "ticket": 26, "type": "POLY"}
+{"closed": true, "fillColor": "#00FF00", "fillStyle": null, "groupId": "", "locked": false, "partId": "LED_G.1", "points": [{"x": -5, "y": 6}, {"x": 5, "y": 0}, {"x": -5, "y": -7}, {"x": -5, "y": 6}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 20}
+{"id": "e41", "ticket": 27, "type": "POLY"}
+{"closed": true, "fillColor": "#00FF00", "fillStyle": null, "groupId": "", "locked": false, "partId": "LED_G.1", "points": [{"x": 8, "y": -21}, {"x": 4, "y": -19}, {"x": 6, "y": -17}, {"x": 8, "y": -21}], "strokeColor": "#A00000", "strokeStyle": null, "strokeWidth": null, "zIndex": 21}
+{"id": "e42", "ticket": 28, "type": "POLY"}
+{"closed": true, "fillColor": "#00FF00", "fillStyle": null, "groupId": "", "locked": false, "partId": "LED_G.1", "points": [{"x": 12, "y": -17}, {"x": 8, "y": -15}, {"x": 10, "y": -13}, {"x": 12, "y": -17}], "strokeColor": "#A00000", "strokeStyle": null, "strokeWidth": null, "zIndex": 22}
+{"id": "e43", "ticket": 29, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "LED_G.1", "points": [{"x": 1, "y": -14}, {"x": 5, "y": -18}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 23}
+{"id": "e44", "ticket": 30, "type": "POLY"}
+{"closed": false, "fillColor": null, "fillStyle": null, "groupId": "", "locked": false, "partId": "LED_G.1", "points": [{"x": 5, "y": -10}, {"x": 9, "y": -14}], "strokeColor": null, "strokeStyle": null, "strokeWidth": null, "zIndex": 24}
+{"id": "META", "ticket": 41, "type": "META"}

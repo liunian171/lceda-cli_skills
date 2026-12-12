@@ -1,0 +1,6 @@
+{"id": "META", "ticket": 5, "type": "META"}
+{"board": "216e6ff41d09add7", "title": "Schematic1", "zIndex": null}
+{"id": "[\"RULE\",\"TRACK\",\"copperThickness1oz\"]", "ticket": 3914, "type": "RULE"}
+{"ruleContext": {"track": {"content": [{"layerId": 1, "stroDef": 0.254, "stroMax": 2.54, "stroMin": 0.127}], "isOpen": true}, "unit": "mm"}, "ruleState": "DEFAULT"}
+{"id": "[\"RULE\",\"TRACK\",\"copperThickness2oz\"]", "ticket": 3915, "type": "RULE"}
+{"ruleContext": {"track": {"content": [{"layerId": 1, "stroDef": 0.254, "stroMax": 2.54, "stroMin": 0.203}], "isOpen": true}, "unit": "mm"}, "ruleState": "NORMAL"}

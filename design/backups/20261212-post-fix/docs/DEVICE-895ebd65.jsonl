@@ -1,0 +1,2 @@
+{"id": "META", "ticket": 128, "type": "META"}
+{"attributes": {"3D Model": "381ae4d721d6485eaad9d0ca067812b5", "3D Model Title": "LED-0805_G", "3D Model Transform": "63.9,39.8,31.9,0,0,0,0,0,0", "Add into BOM": "yes", "Convert to PCB": "yes", "Description": "", "Designator": "LED?", "Footprint": "40ebf4ce88674bd9822d52e88bd7d34c", "Name": "", "Supplier Footprint": "0805", "Symbol": "3248e56e228c406186e9e737b7e1fbc9"}, "images": [""], "source": "9a2c81c7c711447282ed038dcac46c66|0819f05c4eef4c71ace90d822a990e87", "tags": [], "title": "LED_0805-G"}

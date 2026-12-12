@@ -1,0 +1,17 @@
+{"id": "CANVAS", "ticket": 1, "type": "CANVAS"}
+{"originX": 0, "originY": 0}
+{"id": "0603WAF2001T5E.1", "ticket": 2, "type": "PART"}
+{"BBOX": [-10, -4, 10, 4], "title": "0603WAF2001T5E.1"}
+{"id": "e1", "ticket": 3, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Symbol", "keyVisible": false, "locked": false, "parentId": "", "partId": "0603WAF2001T5E.1", "rotation": 0, "strikeout": false, "underline": false, "value": "0603WAF2001T5E", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 1}
+{"id": "e2", "ticket": 4, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Designator", "keyVisible": false, "locked": false, "parentId": "", "partId": "0603WAF2001T5E.1", "rotation": 0, "strikeout": false, "underline": false, "value": "R?", "valueVisible": false, "version": "2.0", "x": null, "y": null, "zIndex": 2}
+{"id": "placeholder1", "ticket": 5, "type": "ELE_PLACEHOLDER"}
+{"dataType": "PIN", "max": 2}
+{"id": "e3", "ticket": 6, "type": "PIN"}
+{"color": null, "display": true, "groupId": "", "length": 10, "locked": false, "partId": "0603WAF2001T5E.1", "pinShape": "NONE", "rotation": 180, "x": 20, "y": 0, "zIndex": 3}
+{"id": "e4", "ticket": 7, "type": "ATTR"}
+{"align": "RIGHT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Name", "keyVisible": false, "locked": false, "parentId": "e3", "partId": "0603WAF2001T5E.1", "rotation": 0, "strikeout": false, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": 5, "y": 4.91498, "zIndex": 4}
+{"id": "e5", "ticket": 8, "type": "ATTR"}
+{"align": "LEFT_BOTTOM", "color": null, "fillColor": null, "fontFamily": null, "fontSize": null, "fontWeight": false, "groupId": "", "italic": false, "key": "Pin Number", "keyVisible": false, "locked": false, "parentId": "e3", "partId": "0603WAF2001T5E.1", "rotation": 0, "strikeout": false, "underline": false, "value": "2", "valueVisible": false, "version": "2.0", "x": 15, "y": 0.91498, "zIndex": 5}
+{"id": "META", "ticket": 8, "type": "META"}

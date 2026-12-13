@@ -470,7 +470,7 @@ DRC 3 warn = 1 `CHECKFLOATPIN`（基线）+ 2 `SHOWFLOATING`（用户新加的 2
 
 ## L-024 · 审查段：三个可读性问题登记 + 四个待解决流程入表 + 双段模式固化
 
-**日期**：2026-12-14 04:2x ｜ **身份**：审查者（第一段执行见 L-013）｜ **零写操作**（未动任何 EDA 图元）
+**日期**：2026-12-14 04:2x ｜ **身份**：审查者（第一段执行见 L-023）｜ **零写操作**（未动任何 EDA 图元）
 
 ### 本轮只做文档，不做修复
 
@@ -504,7 +504,7 @@ DRC 3 warn = 1 `CHECKFLOATPIN`（基线）+ 2 `SHOWFLOATING`（用户新加的 2
 |---|---|
 | `docs/pending-flows.md` | **新建**，问题登记唯一来源（A 段旧工程 4 条迁入 + B 段本轮 3 条 + C 共性 + D 检查手段现状） |
 | `docs/execution-plan.md` | 新增 E19~E22，状态一律「未开始 · 不自动执行」，`证据` 列回指 pending-flows |
-| `docs/build-journal.md` | **新建**，本轮 17 节因果链（起点→死路→假设验证→写盘→返工→审查五问→依赖链） |
+| `docs/build-journal-uno-r3.md` | **新建**（原名 `build-journal.md`，同日改名），本轮 17 节因果链（起点→死路→假设验证→写盘→返工→审查五问→依赖链） |
 | `AGENTS.md` | 新增「★ 固定模式：执行 → 审查（两段式）」+ 审查五问 + 产出三件 + 「待解决流程不自动开工」；文档地图补 2 行；工程状态表补 UNO R3 |
 | `C:/Users/LNN/Desktop/LCEDA-后续流程提醒.md` | 改为**索引版**（全文以项目文档为准），列 7 条活问题与依赖顺序 |
 
@@ -519,3 +519,24 @@ DRC 3 warn = 1 `CHECKFLOATPIN`（基线）+ 2 `SHOWFLOATING`（用户新加的 2
 | 留了什么给人？ | 3 个问题 + 4 条流程 + 1 个双段模式 |
 
 **未做**：E19~E22 的任何探究（按约定等用户主导）；云端未同步，仅本地提交。
+
+---
+
+## L-025 · 文档改名：`build-journal.md` → `build-journal-uno-r3.md`（约定一项目一份）
+
+**日期**：2026-12-14 04:28 ｜ **身份**：文档维护 ｜ **零 EDA 写操作**
+
+**起因**：用户指出 `build-journal.md` 后续只会写 UNO R3 的内容，而其他硬件设计项目也要有各自的同类文档；
+原文名是通用名，会导致"新项目往旧文件里续写"的歧义。改名 + 立约定。
+
+| 动作 | 结果 |
+|---|---|
+| `git mv docs/build-journal.md docs/build-journal-uno-r3.md` | 保留历史（`git log --follow` 可追溯） |
+| `AGENTS.md` §二 产出三件 | 改为 `docs/build-journal-<项目>.md`，注明**一个硬件项目一份，不混写** |
+| `AGENTS.md` §五 文档地图 | 当前篇指向 `-uno-r3`，另加一行「后续硬件项目 `build-journal-<项目>.md`，首轮绘图收尾时创建」 |
+| 本篇头部 | 加「范围」段：本文件只写 UNO R3；跨项目通用方法进 `cli-playbook.md` |
+| `docs/log.md` L-024 | 顺带修正两处旧引用（`build-journal.md` → 新路径；`见 L-013` → `见 L-023`） |
+
+**约定（判据）**：新硬件项目的因果链**新建** `docs/build-journal-<项目>.md`，
+不往现有篇追加；只有"换了项目也成立"的方法才回写 `cli-playbook.md`。
+这样 `pending-flows.md` / `execution-plan.md` 保持跨项目共用，过程记录按项目隔离。

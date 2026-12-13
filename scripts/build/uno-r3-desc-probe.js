@@ -1,0 +1,13 @@
+const P = __CLI__.args.projectId;
+const out = [];
+const before = await eda.dmt_Project.getCurrentProjectInfo();
+out.push({ step: 'before', len: (before.description || '').length });
+const a = await eda.dmt_Project.modifyProjectDescription(P, 'probe-text');
+out.push({ step: 'try1-simple', ret: a });
+const b = await eda.dmt_Project.modifyProjectDescription(P, 'probe\nline2');
+out.push({ step: 'try2-newline', ret: b });
+const c = await eda.dmt_Project.modifyProjectDescription(P, undefined);
+out.push({ step: 'try3-clear', ret: c });
+const after = await eda.dmt_Project.getCurrentProjectInfo();
+out.push({ step: 'after', len: (after.description || '').length, text: (after.description || '').slice(0, 60) });
+return out;

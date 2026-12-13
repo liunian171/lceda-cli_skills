@@ -503,6 +503,88 @@ mihomo 明确指出站失败，比 TLS 错误更早、更准。
 
 ---
 
+### P34 · 工程「改名 / 改描述」两个接口恒返回 `false` 且**不生效** ★只在创建时能写
+
+`DMT_Project.modifyProjectFriendlyName(projectUuid, name)` 与 `modifyProjectDescription(projectUuid, description)`
+在本环境（lceda-pro 4.1.128，ONLINE 会话，工程在团队空间）实测：
+
+| 调用 | 返回 | 回读 |
+|---|---|---|
+| `modifyProjectDescription(P, 'probe-text')` | `false` | 仍为旧描述 |
+| `modifyProjectDescription(P, 'probe\nline2')` | `false` | 同上 |
+| `modifyProjectDescription(P, undefined)`（清空） | `false` | 同上 |
+| `modifyProjectFriendlyName(P, 新名)` | `false` | 仍为旧名 |
+
+接口无 `remarks`、无 `error`、不抛异常 —— **纯静默失败**。但 `createProject` 时传入的 `description` 是生效的
+（本工程 `Arduino UNO R3 最小系统板 · 原理图` 的描述即创建时写入，`getCurrentProjectInfo()` 可回读全文）。
+
+**结论**：阶段信息必须在 **`createProject` 那一刻**写进描述；建完再补，CLI 路径不通。
+判据：`ret === false` 且回读未变 → 不要再换第三种写法试，直接按"只能创建时写"处理。
+
+---
+
+### P35 · 删图元只有 Source 路径有效；`sch_Primitive*.delete()` 是死路
+
+| 写法 | 结果 |
+|---|---|
+| `sch_PrimitiveWire.remove(base, id)` | `EXECUTION_ERROR: remove is not a function`（该类无 remove） |
+| `sch_PrimitiveWire.delete(base, id)` | 返回 `false`（签名只接 `primitiveIds`，首个参数传 base 对象即无效） |
+| `sch_PrimitiveWire.delete(id)` | 返回 `false`，图元仍在 |
+| `sch_SourcePrimitiveWire.remove({ projectId, schematicName, pageName, primitiveId })` | **`ok:true`，图元消失** |
+
+组件与文本同理：`sch_SourcePrimitiveComponent.remove` / `sch_SourcePrimitiveText.remove`。
+
+**配套坑**：`sch_Primitive*.getAll()` 要**无参调用**。传 `{ projectId, schematicUuid, pageUuid }` 会被当成
+`componentType`（或被忽略），表现为「器件数返回 0，导线数却对」——这种半对最容易被误判成"设计缺件"。
+判据：`getAll()` 计数与 `getNetlist()` 推出的位号集合不一致时，先查 `getAll` 入参，别怀疑图元。
+
+---
+
+### P36 · uuid 版 base 会在 add 时报 `SCHEMATIC_NOT_FOUND`，而且报的是 `undefined`
+
+```
+const sch = await eda.dmt_Schematic.getCurrentSchematicInfo(P);   // 返回对象里 name === undefined
+const base = { projectId: P, schematicUuid: sch.uuid, pageUuid: page.uuid };
+eda.sch_SourcePrimitiveText.add({ ...base, x, y, text })
+// → SCHEMATIC_NOT_FOUND「工程内不存在名称为「undefined」的原理图」
+```
+
+同一份 base 交给 `sch_PrimitiveComponent.getAll` / `getNetlist` 又能用，所以这个错极易被归因到"文本接口坏了"。
+**稳定写法：名称定位** `{ projectId, schematicName: 'Schematic1', pageName: 'P1' }`
+（真实图页名是 `Schematic1_1` / `P1`，`Schematic1` 也能解析成功）。
+判据：报错信息里出现 `undefined` 名称 → 换名称定位，不要改参数名。
+
+---
+
+### P37 · 位号/值的文字位置**由库符号决定**，`modify` 无文字偏移 → 排版只能靠留白
+
+`SCH_PrimitiveComponent.modify` 的 `ISCH_PrimitiveComponentModifyOptions` 只有
+`x / y / rotation / mirror / designator / name / uniqueId / manufacturer / …`，**没有位号/值文字坐标**。
+文字锚点跟符号定义走：位号在本体上方、值在本体下方，各占约 12 单位。
+
+所以「文字叠压」只能靠布局间距解决。实测安全值：
+
+| 关系 | 最小间距 | 依据 |
+|---|---|---|
+| 同列相邻器件（纵向） | **46** | 本体最高 31（轻触开关）+ 上 12 + 下 12，留 1 余量 |
+| 原先用的 30 | 不够 | 电阻本体仅 8 高，值在下、下一颗位号在上，两行直接叠住 |
+| 横向列距 | ≥ 140 | 桩线 40 + 网络名文字，再留余量 |
+
+---
+
+### P38 · 离线预检必须建「文字带」模型，否则 0 问题是假象 ★
+
+`uno_layout.py` 早先只查：本体重叠 / 桩线穿本体 / 共线短路 / 端点压引脚 / 十字交叉。
+全过（`问题数 0`）却仍然出现「10kΩ 和 C5 叠在一起」——因为**文字根本不在检查模型里**。
+
+补入 `LABEL_LABEL / LABEL_BODY / LABEL_WIRE` 三类检查（位号带在上、值带在下，高 12，宽 `max(40, 本体宽+20)`）后，
+同一份坐标立刻报出叠压；改到间距 46 才回到 0。
+
+**判据**：视觉有叠压而预检报 0 → 模型缺项，不要怀疑渲染。补检查项比逐张截图比对便宜一个数量级。
+标题类文本同理：`scripts/build/uno_titles.py` 复用同一套矩形/线段模型**自动搜空位**，比手调坐标快且可复现。
+
+---
+
 ## 5. 可用组合范式
 
 ### A. 只读审计（安全，建议所有分析从这起步）

@@ -261,3 +261,34 @@ bash scripts/repo/push.sh 600     # 最多等 600 秒，每 5 秒探测一次
 
 **跳过 ④ 直接说"改好了"，就是踩坑的开始。** 本轮实测中，手工重建把差分短路修好了，
 却让 GND 少了 8 脚、+5V 少了 5 脚——只看"短路消失"会误判成功。
+
+## build/ · 从零建图（新建工程专用，2026-12-14）
+
+用于「没有副本基线、从空白图页画一张原理图」的场景。核心思路：**先在离线把坐标算完并做碰撞预检，
+再一次性写盘**，不在画布上反复试错（茶布 `create` 路径在 CLI 下会卡死，见 P34 附近说明）。
+
+| 文件 | 作用 | 判读 |
+|---|---|---|
+| `build/uno_layout.py` | 读 `design/uno-probeD.json`（符号几何普查）→ 排坐标 + 生成桩线 → 碰撞预检 → `design/uno-plan.json` | 输出 `问题数 0` 才可进下一步；**检查必须含文字带三类**（P38） |
+| `build/uno_titles.py` | 读 `uno-plan.json`，在器件本体/位号值文字带/桩线之外**自动搜标题空位** → `design/uno-titles.json` | 每条 `OK @ (x,y)` 即可用；`FAIL` 说明该块附近没空地 |
+| `build/uno_gen.py` | 由 `uno-plan.json` 生成 `uno-r3-build-a/b/c.js` 三段脚本 | 打印 `build-a 30 comps / build-b 137 stubs / build-c 13 nc, 38 nets` |
+| `build/uno-r3-build-a.js` | 放全部器件（`sch_SourcePrimitiveComponent.add`） | `ok` 数组长度 = 器件数 |
+| `build/uno-r3-build-b.js` | 画全部桩线（`sch_SourcePrimitiveWire.add`，每根带 net） | `ok:137 fail:[]` |
+| `build/uno-r3-build-c.js` | 未用引脚标 NC + 网表逐键比对 + DRC | `diffs:0`、`drc.n:0` |
+| `build/uno-r3-clear2.js` | 清空整页（导线/器件/文本）——**Source remove 路径** | `left` 三项全 0；`sch_Primitive*.delete` 无效（P35） |
+| `build/uno-r3-titles.js` | 写功能块标题 + 样式（内容匹配，不依赖图元 id，可重复执行） | 先删旧文本再写，重跑不会叠加 |
+| `build/uno-r3-verify.js` | 一次回读 器件/导线/文本/网络成员/DRC | `comps 30 wires 137 texts 9 nets 38 pinCount 137 drc 0` |
+| `build/uno_verify_read.py` | 解析 verify 的 JSON 信封并打印网络→引脚清单 | 用于和上一轮 `netMap` 做逐键 diff |
+
+### 重排后的等价性判据（本轮实测）
+
+整页重排（间距 30→46）后必须证明「只是挪了位置」：
+
+```
+rebuild 前 nets/pins 38 137 | 后 38 137
+netMap 逐键差异: 0
+```
+
+做法：重排前把 `design/uno-verify.json` 存一份，重排后再跑一次存 `uno-verify2.json`，用 `uno_verify_read.py`
+各自导出 netMap 逐键 diff。**网络数相等不算等价，成员引脚集合相等才算**。
+

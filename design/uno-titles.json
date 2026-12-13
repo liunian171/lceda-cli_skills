@@ -1,0 +1,50 @@
+[
+ {
+  "label": "1  USB-C 输入",
+  "ok": true,
+  "x": 166,
+  "y": 710
+ },
+ {
+  "label": "2  CH340C USB-UART",
+  "ok": true,
+  "x": 226,
+  "y": 737
+ },
+ {
+  "label": "3  5V / 3.3V 电源",
+  "ok": true,
+  "x": 18,
+  "y": 346
+ },
+ {
+  "label": "4  UNO R3 排针",
+  "ok": true,
+  "x": 913,
+  "y": 309
+ },
+ {
+  "label": "5  ATmega328P-AU 主控",
+  "ok": true,
+  "x": 676,
+  "y": 583
+ },
+ {
+  "label": "6  复位 / 16MHz 晶振",
+  "ok": true,
+  "x": 483,
+  "y": 581
+ },
+ {
+  "label": "7  MCU 去耦",
+  "ok": true,
+  "x": 302,
+  "y": 760
+ },
+ {
+  "label": "8  状态指示",
+  "ok": true,
+  "x": 339,
+  "y": 225
+ }
+]

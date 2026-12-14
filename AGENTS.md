@@ -107,7 +107,7 @@
 4. 读 `docs/execution-plan.md` 看当前进度到哪一步、上次卡在哪。
 5. 判断本次任务属于身份 1 还是身份 2（也可能是两者），在回复开头说明。
 6. **确认工程状态**：调 `lceda-pro session list`，确认客户端在跑、目标工程开在哪个会话；不要假设上次的 session id 还有效（headless 会话会随客户端重启消失）。
-7. **读 `scripts/README.md`**：先看有没有现成脚本，不要自己现造流程；并确认 `design/snapshots/` 里最新基线是哪个 tag（当前为 `clean-baseline.json`）。**任何写操作前先 `snapshot.js` 存基线。**
+7. **读 `scripts/README.md`**：先看有没有现成脚本，不要自己现造流程；并确认 `design/snapshots/` 里最新基线是哪个 tag（**当前正式基线为 `after-blind-fix.json`**，57/171/20/86、DRC 0；`clean-baseline.json` 是更早的历史基线）。**任何写操作前先 `snapshot.js` 存基线。**
 
 ### 过程中（每完成一个有意义的动作）
 
@@ -162,7 +162,7 @@
 | `scripts/audit/snapshot.js` | 四件套快照（netMap/导线/标签 parent/DRC），改动前必跑 | — |
 | `scripts/backup/` | 工程本地备份（.epro2 整包 + 按文档拆的可 diff jsonl） | — |
 | `design/orig-wires.json` | 从备份解析出的**原始导线几何**（差分基线） | 换工程时重生成 |
-| `design/snapshots/` | **四件套基线快照**（`clean-baseline.json` = 当前干净基线，57/173/20/86） | 每轮验收后新增，不删旧的 |
+| `design/snapshots/` | **四件套基线快照**（当前正式基线 `after-blind-fix.json` = 57 导线/171 段/20 网络/86 连接/DRC 0；`clean-baseline.json` 等为历史基线） | 每轮验收后新增，不删旧的 |
 | `.workbuddy/memory/` | 跨会话记忆（自动注入） | 重要节点同步 |
 
 ---
@@ -179,9 +179,9 @@
 
 | 工程 | UUID | 位置 | 状态 |
 |---|---|---|---|
-| 原件 USB拓展坞 | `c963cd81…` | 根目录 | 用户原始工程，**未动过** |
+| 原件 USB拓展坞 | `c963cd81…` | 根目录 | **正式基线工程**：用户指定修复原件，已完成命名/NC/重画/盲检；基线 `design/snapshots/after-blind-fix.json`（57 导线 / 171 段 / 20 网络 / 86 连接 / DRC 0） |
 | AI测试副本 | `d458c680…` | 文件夹「USB拓展坞·AI副本」`f76c0bd8…` | 用户改线致短路，AI 手工修复未完全成功（GND 少 8 脚），**已损坏，勿作基线**；保留可追溯，可随时移回根目录 |
-| **修复验证** | `460ca605…` | 同上文件夹 | 从 `.epro2` 备份重导入，**已验收等于基线，用它做后续实验** |
+| 修复验证副本 | `460ca605…` | 同上文件夹 | 早期从 `.epro2` 备份重导入的验证副本（旧基线 57/173/20/86，DRC 1 warn），**已归档只读、不再作为实验对象** |
 | **UNO R3 最小系统板** | `50890104…` | 根目录 | **新建工程**，CLI 从零绘制，30 器件 / 137 导线 / 38 网络 / 137 连接 / DRC 0；只有原理图，无 PCB |
 
 > 另有 `a42bff1b` **H750VBT拓展板**，是另一个工程，不要与 USB 拓展坞混淆。

@@ -43,8 +43,12 @@
 
 **E13 进展（2026-12-15）**：① 的重叠检查已**产品化到像素层**——`design/analyze-overlap.py`
 （纯 stdlib，渲染图按固定配色分离 text/sym/wire/fill，判 `CLEAR / EDGE / OVERLAP` + `intrusionRatio`）。
-已处理三例：`LED_A`（`align 3→1`，OVERLAP→CLEAR）、`XIN`（重画 `e1019` 让出干净落点 + 锚点并入 815 列，CLEAR）。
-**仍缺**：全页一次性扫描（当前按区域手工划 region），以及「标签↔标签」的语义级判据（像素法只能报相撞，不能报"该对齐却没对齐"）。
+**盲检已闭环（P49 / L-031）**：`scripts/audit/blind-check.py`（语义自洽 B1~B5，不依赖历史快照）+
+`scripts/audit/scan-overlap.sh` + `scan-overlap.py`（全页 4×3 分块像素定位）。
+实测抓到并修掉 3 类：`XOUT` rotation=90（全页唯一）、四标签列散、`LED_A` 压 LED 三角；
+修后 `netMap` 逐键 0、DRC 0、`1_3`/`2_3` 块 CLEAR。基线定为 `after-blind-fix.json`。
+**仍缺**：`pin` 接触（锚点贴引脚灰点）判为正常形态已文档化，但未写进自动分级白名单；
+`0_0` 的器件描述压 GND 符号归 E20。
 
 ---
 

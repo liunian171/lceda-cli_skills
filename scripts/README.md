@@ -149,6 +149,27 @@ python scripts/audit/diff-nets.py design/snapshots/clean-baseline.json \
 **为什么需要 `--rename`**：命名类改动会替换网络键，直接比键集合会把「纯改名」误判成「网络消失 + 新增」。
 **shell 坑**：`$1N` 写在双引号里会被当位置参数展开 → `--rename` 的值必须用**单引号**。
 
+### `audit/blind-check.py` —— 不看历史快照的「图纸自洽」盲检 ★P49
+
+```bash
+python scripts/audit/blind-check.py design/snapshots/after-blind-fix.json
+```
+
+只读当前快照，判 B1~B5：`ORPHAN`(父级失效) / `OFFWIRE`(标签脱线) / `CLASH`(异网标签过近) /
+`COLUMN_IRREGULAR`(同列不齐) / `UNNAMED`(net 空)。**不加载任何基线**——模拟「不知道之前长什么样」。
+B4 按 y 间隔 > 20 分「连续组」再判（整列混桶会误报，P49）。
+
+### `audit/scan-overlap.sh` + `scan-overlap.py` —— 全页分块像素判重叠（盲检的定位步）
+
+```bash
+bash scripts/audit/scan-overlap.sh <sessionId> design/bc-blocks 4 3
+python scripts/audit/scan-overlap.py design/bc-blocks
+```
+
+全页 `(50,90)-(960,740)` 分 4×3 块逐块 `renderRegion` → `analyze-overlap.py`，按 `touchPixels` 排序。
+**判读分层**：`pin` 接触（标签锚点贴灰色引脚点）**正常**；`sym`/`wire` 接触才是真压图形。
+最高分块缩 region 复看真实画面。
+
 ### `audit/wire-audit.js` —— 导线与网络标签综合审计（主力）
 
 **一次调用回答 8 个问题**，改动后必跑。

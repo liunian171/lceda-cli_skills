@@ -186,14 +186,14 @@
 
 > 另有 `a42bff1b` **H750VBT拓展板**，是另一个工程，不要与 USB 拓展坞混淆。
 
-### 已验收的基线（原件=`design/snapshots/after-xin-fix.json`，2026-12-15 02:25 起）
+### 已验收的基线（原件=`design/snapshots/after-blind-fix.json`，2026-12-15 02:36 起 · 正式）
 
 ```
 57 导线 / 171 段 / 20 网络 / 86 引脚连接
 8 处异网络交叉（DP/DM 穿 VCC+5V，无节点，可接受，**用户明确不动**）
 0 差分短路 / 0 标签悬空 / 0 重叠 / 0 T接 / 0 端点重合
 DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定打 NC）
-空名导线仅剩 1 根：3ebc2393…（GND 符号定网的接地折线，net 本就该空）
+空名导线 3 根：e2865 / e2890（零长线接电源符号）、3ebc2393…（GND 符号定网的接地折线）—— net 本就该空
 ```
 
 > 段数由 173 降到 171：`e1019`（XIN，5 段自交回折含 2 斜线）重画为 2 段直角（L-030）。
@@ -203,8 +203,13 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 `VDD33/VDD18/XOUT/XIN/LED_A`（成员集合逐键不变，重命名归一后 `diff keys = 0`，见 L-026）。
 
 **晶振四网标签已成列**：`VDD33 (815,340)` / `VDD18 (815,350)` / `XOUT (815,360)` / `XIN (815,370)`，
-`alignMode` 全 `null`（≡3 右上），间距等 10，`analyze-overlap` 判 CLEAR。
+`alignMode` 全 `null`（≡3 右上），间距等 10，`analyze-overlap` 判 CLEAR；`LED_A (865,585) align=1` 亦 CLEAR。
 注意 `XIN` 标签 id 在重画时被 EDA 换过（`e1027` → `65c7c770029ddc80`，P48），**按 id 引用前先重读**。
+
+**盲检工具（不看历史基线，P49）**：`python scripts/audit/blind-check.py <snapshot>`（语义 B1~B5）+
+`bash scripts/audit/scan-overlap.sh <sid> <out> 4 3` → `scan-overlap.py`（像素分块）。
+全页分块残留的两个**已知非缺陷**：5 块的 `pin` 接触（标签锚点贴灰色引脚点）+ `0_0` 的 `sym 166`
+（USB2/USB4 器件描述压 GND 符号、`+5V` 压符号，属器件属性，归 E20）。
 
 **已知矛盾（用户选定的方案）**：USB2/USB3 的 `7` 脚接 GND、`5/6/8` 打 NC，
 同一屏蔽壳一半接地一半声明不用；USB4 四脚全 NC。要改成「全接地」需加线（连接数会上升）。

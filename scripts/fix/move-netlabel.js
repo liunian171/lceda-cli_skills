@@ -97,17 +97,20 @@ const before = await getLabel(ID);
 if (!before) return { ok: false, stage: 'find-label', id: ID };
 const nx = args.x !== undefined ? args.x : before.x + (args.dx || 0);
 const ny = args.y !== undefined ? args.y : before.y + (args.dy || 0);
+const wantRot = args.rotation !== undefined ? args.rotation : before.rotation;
 
-const plan = { from: { x: before.x, y: before.y }, to: { x: nx, y: ny }, onWireBefore: locates(before.x, before.y), onWireAfter: locates(nx, ny) };
+const plan = { from: { x: before.x, y: before.y, rotation: before.rotation }, to: { x: nx, y: ny, rotation: wantRot }, onWireBefore: locates(before.x, before.y), onWireAfter: locates(nx, ny) };
 if (args.dryRun) return { ok: true, dryRun: true, label: before, ...plan };
 
 const nmBefore = await netMapNow();
 let ret = null, err = null;
 try {
-  ret = await eda.sch_SourcePrimitiveAttribute.updateNetLabel({
+  const opt = {
     projectId: PID, schematicName: SCH, pageName: PAGE,
     primitiveId: ID, x: nx, y: ny,
-  });
+  };
+  if (args.rotation !== undefined) opt.rotation = args.rotation;
+  ret = await eda.sch_SourcePrimitiveAttribute.updateNetLabel(opt);
 } catch (e) { err = String(e).slice(0, 300); }
 await sleep(2500);
 try { await eda.sch_Document.waitForAllDocsConsistent(); } catch (e) {}
@@ -119,7 +122,8 @@ const afterWires = await eda.sch_PrimitiveWire.getAll();
 const parentWire = afterWires.find((w) => w.primitiveId === (after && after.parent));
 
 return {
-  ok: !err && !!after && near(after.x, nx) && near(after.y, ny),
+  ok: !err && !!after && near(after.x, nx) && near(after.y, ny)
+      && (args.rotation === undefined || after.rotation === args.rotation),
   err,
   ret: ret && typeof ret === 'object' ? JSON.parse(JSON.stringify(ret)).slice?.(0) : String(ret).slice(0, 200),
   label: after, plan,

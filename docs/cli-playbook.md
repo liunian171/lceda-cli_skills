@@ -1033,3 +1033,48 @@ sys_FileManager.importProjectByProjectFile(
 
 所以不能据此推「非栅格必报」。当前可用的做法只有：**重画后一律跑一次 DRC，报了再调首段长度**，
 不要凭规则预判。规律的成因（可能与既有同名文本位置冲突有关）**未验证**，不写入方法集。
+### P49 · 盲检：不依赖历史快照，靠**自洽判据**找问题 ★方法
+
+**为什么要盲检**：快照 diff 只能回答「哪里变了」，回答不了「变坏了没有」；
+而且基线自己可能就带问题（全页扫之前，没人知道 0_0 区一直在压）。
+盲检 = 只读当前图纸，用「图纸自身应该成立的约束」找矛盾。
+
+**两层判据**
+
+| 层 | 判据 | 工具 |
+|---|---|---|
+| 语义 | B1 父级失效 / B2 标签脱线 / B3 异网标签过近 / B4 同列不齐 / B5 该命名未命名 | `scripts/audit/blind-check.py <snapshot.json>` |
+| 像素 | 蓝 text 与红 sym、绿 wire、灰 pin 接触 | `scripts/audit/scan-overlap.sh` → `scan-overlap.py` |
+
+**B4 必须按「连续组」分段**，否则同 x 列上两段无关分组会被混判（本轮实测：`x=815` 上
+DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30,10,10,10]`）。
+分段规则：y 间隔 > 20 断开，段长 < 3 不判。
+
+**像素层先当分诊，不当判决**：`scan-overlap.py` 按 `touchPixels` 排序，先看最高两块，
+再逐块看图。**`pin` 接触（标签锚点贴灰色引脚端点）是正常的**——锚点就在引脚上，
+文字自然贴点；`sym` / `wire` 接触才是「字压到图形」的真问题。
+
+**本轮盲检抓到的三类问题**（全部来自当前图纸自洽，没看历史）：
+1. `XOUT` 标签 `rotation=90`（全页唯一被旋转的标签）→ 竖排压 `X1` 引脚 + 导线，`1_3` 块 327 px
+2. 四个标签列散开：`VDD33(840,340)` / `VDD18(835,350)` / `XOUT(820,360)` / `XIN(830.02,372.64)`
+   → 与「一列 y 一致、x 对齐」的规范冲突（B4）
+3. `LED_A(890,585)` 压 `LED1` 三角（`align=1` 已对，锚点没回 `865`）→ `2_3` 块 124 px
+
+**修复手段（全为标签操作，零电气风险）**：
+
+```bash
+# updateNetLabel 支持 rotation（ISCH_SourcePrimitiveAttributeUpdateNetLabelOptions 里有该字段）
+... --code-file scripts/fix/move-netlabel.js \
+  --args '{"id":"48483894ed51506d","x":815,"y":360,"rotation":0}'
+... --code-file scripts/fix/move-netlabel.js --args '{"id":"e933","x":815,"y":340}'
+... --code-file scripts/fix/move-netlabel.js --args '{"id":"e935","x":815,"y":350}'
+... --code-file scripts/fix/move-netlabel.js --args '{"id":"65c7c770029ddc80","x":815,"y":370}'
+... --code-file scripts/fix/move-netlabel.js --args '{"id":"c7027e79f50d25bd","x":865,"y":585}'
+```
+
+`move-netlabel.js` 已补 `rotation` 透传 + 回读校验（`after.rotation === 目标`）。
+5 次调用全部 `NET_UNCHANGED`、`netDiff=[]`；`diff-nets.py` 逐键 **0**；标签 id 集合不变；
+57/171/20/86 + DRC 0 全部不变；重扫 `1_3`/`2_3` 块变 **CLEAR**。
+
+**基线残留（已知、非本轮引入、可接受）**：5 个块的 `pin` 接触（标签贴引脚灰点）+
+`0_0` 的 `sym` 166（USB2/USB4 的器件描述文字压 GND 符号、`+5V` 压符号，属器件属性，归 E20）。

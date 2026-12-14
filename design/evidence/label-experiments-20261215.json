@@ -1,0 +1,821 @@
+{
+ "updateNetLabel_alongWire": {
+  "ok": true,
+  "err": null,
+  "label": {
+   "id": "e935",
+   "key": "Name",
+   "value": "VDD18",
+   "x": 825,
+   "y": 350,
+   "align": null,
+   "rotation": 0,
+   "parent": "e927",
+   "valueVisible": true
+  },
+  "plan": {
+   "from": {
+    "x": 815,
+    "y": 350
+   },
+   "to": {
+    "x": 825,
+    "y": 350
+   },
+   "onWireBefore": [
+    {
+     "kind": "wire",
+     "id": "e927",
+     "net": "VDD18",
+     "seg": [
+      900,
+      350,
+      805,
+      350
+     ]
+    },
+    {
+     "kind": "wire",
+     "id": "e927",
+     "net": "VDD18",
+     "seg": [
+      805,
+      350,
+      900,
+      350
+     ]
+    }
+   ],
+   "onWireAfter": [
+    {
+     "kind": "wire",
+     "id": "e927",
+     "net": "VDD18",
+     "seg": [
+      900,
+      350,
+      805,
+      350
+     ]
+    },
+    {
+     "kind": "wire",
+     "id": "e927",
+     "net": "VDD18",
+     "seg": [
+      805,
+      350,
+      900,
+      350
+     ]
+    }
+   ]
+  },
+  "parentWire": {
+   "id": "e927",
+   "net": "VDD18",
+   "segs": [
+    [
+     900,
+     365,
+     900,
+     350
+    ],
+    [
+     900,
+     350,
+     805,
+     350
+    ],
+    [
+     805,
+     350,
+     900,
+     350
+    ]
+   ]
+  },
+  "netDiff": [],
+  "netCount": 20,
+  "connCount": 86,
+  "verdict": "NET_UNCHANGED"
+ },
+ "updateNetLabel_offWire": {
+  "ok": true,
+  "err": null,
+  "label": {
+   "id": "e935",
+   "key": "Name",
+   "value": "VDD18",
+   "x": 825,
+   "y": 355,
+   "align": null,
+   "rotation": 0,
+   "parent": "e927",
+   "valueVisible": true
+  },
+  "plan": {
+   "from": {
+    "x": 825,
+    "y": 350
+   },
+   "to": {
+    "x": 825,
+    "y": 355
+   },
+   "onWireBefore": [
+    {
+     "kind": "wire",
+     "id": "e927",
+     "net": "VDD18",
+     "seg": [
+      900,
+      350,
+      805,
+      350
+     ]
+    },
+    {
+     "kind": "wire",
+     "id": "e927",
+     "net": "VDD18",
+     "seg": [
+      805,
+      350,
+      900,
+      350
+     ]
+    }
+   ],
+   "onWireAfter": []
+  },
+  "parentWire": {
+   "id": "e927",
+   "net": "VDD18",
+   "segs": [
+    [
+     900,
+     365,
+     900,
+     350
+    ],
+    [
+     900,
+     350,
+     805,
+     350
+    ],
+    [
+     805,
+     350,
+     900,
+     350
+    ]
+   ]
+  },
+  "netDiff": [],
+  "netCount": 20,
+  "connCount": 86,
+  "verdict": "NET_UNCHANGED"
+ },
+ "updateNetLabel_restored": {
+  "ok": true,
+  "err": null,
+  "label": {
+   "id": "e935",
+   "key": "Name",
+   "value": "VDD18",
+   "x": 815,
+   "y": 350,
+   "align": null,
+   "rotation": 0,
+   "parent": "e927",
+   "valueVisible": true
+  },
+  "plan": {
+   "from": {
+    "x": 825,
+    "y": 355
+   },
+   "to": {
+    "x": 815,
+    "y": 350
+   },
+   "onWireBefore": [],
+   "onWireAfter": [
+    {
+     "kind": "wire",
+     "id": "e927",
+     "net": "VDD18",
+     "seg": [
+      900,
+      350,
+      805,
+      350
+     ]
+    },
+    {
+     "kind": "wire",
+     "id": "e927",
+     "net": "VDD18",
+     "seg": [
+      805,
+      350,
+      900,
+      350
+     ]
+    }
+   ]
+  },
+  "parentWire": {
+   "id": "e927",
+   "net": "VDD18",
+   "segs": [
+    [
+     900,
+     365,
+     900,
+     350
+    ],
+    [
+     900,
+     350,
+     805,
+     350
+    ],
+    [
+     805,
+     350,
+     900,
+     350
+    ]
+   ]
+  },
+  "netDiff": [],
+  "netCount": 20,
+  "connCount": 86,
+  "verdict": "NET_UNCHANGED"
+ },
+ "updateComponent_R3_move": {
+  "dry": {
+   "ok": true,
+   "dryRun": true,
+   "id": "e2758",
+   "des": "R3",
+   "from": {
+    "x": 845,
+    "y": 585
+   },
+   "to": {
+    "x": 845,
+    "y": 585
+   },
+   "pinsBefore": [
+    {
+     "pin": "e2758-e17",
+     "x": 865,
+     "y": 585
+    },
+    {
+     "pin": "e2758-e29",
+     "x": 825,
+     "y": 585
+    }
+   ],
+   "touchWires": [
+    "e2828",
+    "e2865"
+   ],
+   "wiresBefore": [
+    {
+     "id": "e2828",
+     "net": "LED_A",
+     "line": [
+      890,
+      585,
+      865,
+      585
+     ]
+    },
+    {
+     "id": "e2865",
+     "net": "",
+     "line": [
+      825,
+      585,
+      825,
+      585
+     ]
+    }
+   ]
+  },
+  "moved": {
+   "ok": true,
+   "err": null,
+   "des": "R3",
+   "id": "e2758",
+   "plan": {
+    "id": "e2758",
+    "des": "R3",
+    "from": {
+     "x": 845,
+     "y": 585
+    },
+    "to": {
+     "x": 840,
+     "y": 585
+    },
+    "pinsBefore": [
+     {
+      "pin": "e2758-e17",
+      "x": 865,
+      "y": 585
+     },
+     {
+      "pin": "e2758-e29",
+      "x": 825,
+      "y": 585
+     }
+    ],
+    "touchWires": [
+     "e2828",
+     "e2865"
+    ],
+    "wiresBefore": [
+     {
+      "id": "e2828",
+      "net": "LED_A",
+      "line": [
+       890,
+       585,
+       865,
+       585
+      ]
+     },
+     {
+      "id": "e2865",
+      "net": "",
+      "line": [
+       825,
+       585,
+       825,
+       585
+      ]
+     }
+    ]
+   },
+   "after": {
+    "pos": {
+     "x": 840,
+     "y": 585
+    },
+    "pins": [
+     {
+      "pin": "e2758-e17",
+      "x": 860,
+      "y": 585
+     },
+     {
+      "pin": "e2758-e29",
+      "x": 820,
+      "y": 585
+     }
+    ],
+    "wires": [
+     {
+      "id": "e2828",
+      "net": "LED_A",
+      "before": [
+       890,
+       585,
+       865,
+       585
+      ],
+      "after": [
+       890,
+       585,
+       865,
+       585
+      ]
+     },
+     {
+      "id": "e2865",
+      "net": "",
+      "before": [
+       825,
+       585,
+       825,
+       585
+      ],
+      "after": [
+       825,
+       585,
+       825,
+       585
+      ]
+     }
+    ],
+    "netDiff": [
+     {
+      "net": "+5V",
+      "before": [
+       "C10.1",
+       "C11.1",
+       "C12.1",
+       "C13.1",
+       "C5.2",
+       "C6.1",
+       "C7.1",
+       "C8.1",
+       "C9.1",
+       "R3.1",
+       "U1.11",
+       "U2.2",
+       "USB2.1",
+       "USB3.1",
+       "USB4.1",
+       "USB5.1"
+      ],
+      "after": [
+       "C10.1",
+       "C11.1",
+       "C12.1",
+       "C13.1",
+       "C5.2",
+       "C6.1",
+       "C7.1",
+       "C8.1",
+       "C9.1",
+       "U1.11",
+       "U2.2",
+       "USB2.1",
+       "USB3.1",
+       "USB4.1",
+       "USB5.1"
+      ]
+     },
+     {
+      "net": "LED_A",
+      "before": [
+       "LED1.2",
+       "R3.2"
+      ],
+      "after": [
+       "LED1.2"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "pinsFollowed": true,
+    "wiresFollowed": true,
+    "netChanged": true,
+    "conns": 84
+   },
+   "pinDelta": [
+    {
+     "pin": "e2758-e17",
+     "from": [
+      865,
+      585
+     ],
+     "to": [
+      860,
+      585
+     ]
+    },
+    {
+     "pin": "e2758-e29",
+     "from": [
+      825,
+      585
+     ],
+     "to": [
+      820,
+      585
+     ]
+    }
+   ]
+  },
+  "restored": {
+   "ok": true,
+   "err": null,
+   "des": "R3",
+   "id": "e2758",
+   "plan": {
+    "id": "e2758",
+    "des": "R3",
+    "from": {
+     "x": 840,
+     "y": 585
+    },
+    "to": {
+     "x": 845,
+     "y": 585
+    },
+    "pinsBefore": [
+     {
+      "pin": "e2758-e17",
+      "x": 860,
+      "y": 585
+     },
+     {
+      "pin": "e2758-e29",
+      "x": 820,
+      "y": 585
+     }
+    ],
+    "touchWires": [],
+    "wiresBefore": []
+   },
+   "after": {
+    "pos": {
+     "x": 845,
+     "y": 585
+    },
+    "pins": [
+     {
+      "pin": "e2758-e17",
+      "x": 865,
+      "y": 585
+     },
+     {
+      "pin": "e2758-e29",
+      "x": 825,
+      "y": 585
+     }
+    ],
+    "wires": [],
+    "netDiff": [
+     {
+      "net": "+5V",
+      "before": [
+       "C10.1",
+       "C11.1",
+       "C12.1",
+       "C13.1",
+       "C5.2",
+       "C6.1",
+       "C7.1",
+       "C8.1",
+       "C9.1",
+       "U1.11",
+       "U2.2",
+       "USB2.1",
+       "USB3.1",
+       "USB4.1",
+       "USB5.1"
+      ],
+      "after": [
+       "C10.1",
+       "C11.1",
+       "C12.1",
+       "C13.1",
+       "C5.2",
+       "C6.1",
+       "C7.1",
+       "C8.1",
+       "C9.1",
+       "R3.1",
+       "U1.11",
+       "U2.2",
+       "USB2.1",
+       "USB3.1",
+       "USB4.1",
+       "USB5.1"
+      ]
+     },
+     {
+      "net": "LED_A",
+      "before": [
+       "LED1.2"
+      ],
+      "after": [
+       "LED1.2",
+       "R3.2"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "pinsFollowed": true,
+    "wiresFollowed": true,
+    "netChanged": true,
+    "conns": 86
+   },
+   "pinDelta": [
+    {
+     "pin": "e2758-e17",
+     "from": [
+      860,
+      585
+     ],
+     "to": [
+      865,
+      585
+     ]
+    },
+    {
+     "pin": "e2758-e29",
+     "from": [
+      820,
+      585
+     ],
+     "to": [
+      825,
+      585
+     ]
+    }
+   ]
+  }
+ },
+ "align_LED_A_3to1": {
+  "id": "58051299ed6cb3e9",
+  "wantAlign": 1,
+  "before": {
+   "id": "58051299ed6cb3e9",
+   "key": "Name",
+   "value": "LED_A",
+   "x": 865,
+   "y": 585,
+   "align": 3,
+   "fontSize": null,
+   "rotation": 0
+  },
+  "setRet": {
+   "async": true,
+   "primitiveType": "Attribute",
+   "x": 865,
+   "y": 585,
+   "rotation": 0,
+   "color": null,
+   "fontName": null,
+   "fontSize": null,
+   "bold": null,
+   "italic": null,
+   "underLine": null,
+   "alignMode": 1,
+   "fillColor": null,
+   "key": "Name",
+   "value": "LED_A",
+   "keyVisible": false,
+   "valueVisible": true,
+   "parentPrimitiveId": "e2828",
+   "primitiveId": "58051299ed6cb3e9"
+  },
+  "doneRet": {
+   "async": true,
+   "primitiveType": "Attribute",
+   "x": 865,
+   "y": 585,
+   "rotation": 0,
+   "color": null,
+   "fontName": null,
+   "fontSize": null,
+   "bold": null,
+   "italic": null,
+   "underLine": null,
+   "alignMode": 1,
+   "fillColor": null,
+   "key": "Name",
+   "value": "LED_A",
+   "keyVisible": false,
+   "valueVisible": true,
+   "parentPrimitiveId": "e2828",
+   "primitiveId": "58051299ed6cb3e9"
+  },
+  "err": null,
+  "after": {
+   "x": 865,
+   "y": 585,
+   "align": 1
+  },
+  "changed": true
+ },
+ "align_XIN_7to1": {
+  "id": "e1027",
+  "wantAlign": 1,
+  "before": {
+   "id": "e1027",
+   "key": "Name",
+   "value": "XIN",
+   "x": 810,
+   "y": 372.5,
+   "align": 7,
+   "fontSize": null,
+   "rotation": 0
+  },
+  "setRet": {
+   "async": true,
+   "primitiveType": "Attribute",
+   "x": 810,
+   "y": 372.5,
+   "rotation": 0,
+   "color": null,
+   "fontName": null,
+   "fontSize": null,
+   "bold": null,
+   "italic": null,
+   "underLine": null,
+   "alignMode": 1,
+   "fillColor": null,
+   "key": "Name",
+   "value": "XIN",
+   "keyVisible": false,
+   "valueVisible": true,
+   "parentPrimitiveId": "e1019",
+   "primitiveId": "e1027"
+  },
+  "doneRet": {
+   "async": true,
+   "primitiveType": "Attribute",
+   "x": 810,
+   "y": 372.5,
+   "rotation": 0,
+   "color": null,
+   "fontName": null,
+   "fontSize": null,
+   "bold": null,
+   "italic": null,
+   "underLine": null,
+   "alignMode": 1,
+   "fillColor": null,
+   "key": "Name",
+   "value": "XIN",
+   "keyVisible": false,
+   "valueVisible": true,
+   "parentPrimitiveId": "e1019",
+   "primitiveId": "e1027"
+  },
+  "err": null,
+  "after": {
+   "x": 810,
+   "y": 372.5,
+   "align": 1
+  },
+  "changed": true
+ },
+ "align_XIN_null": {
+  "id": "e1027",
+  "wantAlign": null,
+  "before": {
+   "id": "e1027",
+   "key": "Name",
+   "value": "XIN",
+   "x": 810,
+   "y": 372.5,
+   "align": 1,
+   "fontSize": null,
+   "rotation": 0
+  },
+  "setRet": {
+   "async": true,
+   "primitiveType": "Attribute",
+   "x": 810,
+   "y": 372.5,
+   "rotation": 0,
+   "color": null,
+   "fontName": null,
+   "fontSize": null,
+   "bold": null,
+   "italic": null,
+   "underLine": null,
+   "alignMode": null,
+   "fillColor": null,
+   "key": "Name",
+   "value": "XIN",
+   "keyVisible": false,
+   "valueVisible": true,
+   "parentPrimitiveId": "e1019",
+   "primitiveId": "e1027"
+  },
+  "doneRet": {
+   "async": true,
+   "primitiveType": "Attribute",
+   "x": 810,
+   "y": 372.5,
+   "rotation": 0,
+   "color": null,
+   "fontName": null,
+   "fontSize": null,
+   "bold": null,
+   "italic": null,
+   "underLine": null,
+   "alignMode": 1,
+   "fillColor": null,
+   "key": "Name",
+   "value": "XIN",
+   "keyVisible": false,
+   "valueVisible": true,
+   "parentPrimitiveId": "e1019",
+   "primitiveId": "e1027"
+  },
+  "err": null,
+  "after": {
+   "x": 810,
+   "y": 372.5,
+   "align": 1
+  },
+  "changed": false
+ }
+}

@@ -20,6 +20,24 @@ timeout 500 ./lceda-pro.exe invoke --session <sid> --timeout 450000 \
 
 ## render/ · 取画面（**唯一可信的截图方式**）
 
+### `design/analyze-overlap.py` —— 文字压图形判定（像素三态）★P45
+
+CLI 没有字符包围盒，只能渲染后按固定配色分离图层再量接触。
+
+```bash
+python design/analyze-overlap.py design/shots/ov-led.png --dilate 2
+# → {"touchPixels":{"wire":112},"intrusionRatio":0.015,"sides":{"right":112},"verdict":"OVERLAP"}
+```
+
+| 判定 | 条件 |
+|---|---|
+| `CLEAR` | 零接触 |
+| `EDGE` | 只碰 `pin`（引脚端点灰点），正常 |
+| `OVERLAP` | `sym`/`wire`/`fill` 接触 ≥ max(6, 文字像素×0.5%) |
+
+纯 stdlib 解 PNG（不装 PIL）。`--dilate` 控制膨胀半径，默认 2。
+配色表与局限（整图混算不能自动归属到具体标签）见 P45。
+
 ### `audit/render-region.js` —— 源数据直出区域渲染（主力）
 
 ```bash
@@ -181,11 +199,17 @@ python scripts/audit/diff-nets.py design/snapshots/clean-baseline.json \
 | `fix/set-wire-net.js` | 几何全正交，只改网络名 | `modify(id,{net})` → 回读 `net` 对且**段数与坐标逐段不变** |
 | `fix/rewire.js` | 含斜线段（`modify` 静默失败）或要改路径 | 删后 `find(id)===null`；新线端点与原线**首尾坐标一致** |
 | `fix/add-netlabel.js` | 零长导线（两脚坐标重合）、孤立线 | 网表里 `$1Nxxx` 消失、目标网络成员正确、网络/连接数不变 |
+| `fix/move-netlabel.js` | **只挪标签锚点**（方向 1，电气零风险） | `netDiff = 0` + `parent` 不变；`onWireAfter` 为空也不影响网络（P46） |
+| `fix/set-label-align.js` | 改文字展开方向（`alignMode` 1~9，`null` 写不进去） | 回读 `align === 目标`；渲染复判 `analyze-overlap.py` |
+| `fix/move-component.js` | 移动器件（方向 2） | 引脚跟随 = true；**导线不跟随**、连接数会掉 → 必须配套重画导线（P47） |
 
 ```bash
-... --code-file scripts/fix/set-wire-net.js --args '{"items":[{"id":"e922","net":"VDD33"},{"id":"e927","net":"VDD18"}]}'
-... --code-file scripts/fix/rewire.js      --args '{"id":"e998","segs":[[805,360,895,360],[895,360,895,375],[895,375,889,375]],"net":"XOUT"}'
-... --code-file scripts/fix/add-netlabel.js --args '{"net":"LED_A","x":890,"y":585}'
+... --code-file scripts/fix/set-wire-net.js    --args '{"items":[{"id":"e922","net":"VDD33"},{"id":"e927","net":"VDD18"}]}'
+... --code-file scripts/fix/rewire.js          --args '{"id":"e998","segs":[[805,360,895,360],[895,360,895,375],[895,375,889,375]],"net":"XOUT"}'
+... --code-file scripts/fix/add-netlabel.js    --args '{"net":"LED_A","x":890,"y":585}'
+... --code-file scripts/fix/move-netlabel.js   --args '{"id":"e935","x":825,"y":350}'          # 或 dx/dy，加 "dryRun":true 只算落点
+... --code-file scripts/fix/set-label-align.js --args '{"id":"58051299ed6cb3e9","align":1}'
+... --code-file scripts/fix/move-component.js  --args '{"des":"R3","dx":-5}'                   # 实验后必须移回
 ```
 
 **注意事项（本轮全部踩过，详见 P39~P42）**：

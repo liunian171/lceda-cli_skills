@@ -197,7 +197,7 @@ python scripts/audit/diff-nets.py design/snapshots/clean-baseline.json \
 | 脚本 | 适用 | 关键判据 |
 |---|---|---|
 | `fix/set-wire-net.js` | 几何全正交，只改网络名 | `modify(id,{net})` → 回读 `net` 对且**段数与坐标逐段不变** |
-| `fix/rewire.js` | 含斜线段（`modify` 静默失败）或要改路径 | 删后 `find(id)===null`；新线端点与原线**首尾坐标一致** |
+| `fix/rewire.js` | 含斜线段（`modify` 静默失败）或要改路径 | 删后 `find(id)===null`；新线端点与原线**首尾坐标一致**；**标签 id 会变，必须重读**（P48） |
 | `fix/add-netlabel.js` | 零长导线（两脚坐标重合）、孤立线 | 网表里 `$1Nxxx` 消失、目标网络成员正确、网络/连接数不变 |
 | `fix/move-netlabel.js` | **只挪标签锚点**（方向 1，电气零风险） | `netDiff = 0` + `parent` 不变；`onWireAfter` 为空也不影响网络（P46） |
 | `fix/set-label-align.js` | 改文字展开方向（`alignMode` 1~9，`null` 写不进去） | 回读 `align === 目标`；渲染复判 `analyze-overlap.py` |
@@ -212,12 +212,28 @@ python scripts/audit/diff-nets.py design/snapshots/clean-baseline.json \
 ... --code-file scripts/fix/move-component.js  --args '{"des":"R3","dx":-5}'                   # 实验后必须移回
 ```
 
+**组合范式：把一列网名排整齐**（`e1019` 的实战，P48）
+
+```bash
+# ① 重画成直角，端点落在两个引脚上（U1.16 → X1.2）
+... --code-file scripts/fix/rewire.js        --args '{"id":"e1019","segs":[[805,370,830,370],[830,370,830,375]],"net":"XIN"}'
+# ② 重读标签表拿新 id（旧 id 已随旧线删除），③ 平挪到对齐列
+... --code-file scripts/fix/move-netlabel.js --args '{"id":"<新id>","x":815,"y":370}'
+# ④ 渲染复判文字有没有压图形
+python design/analyze-overlap.py design/shots/xxx.png --dilate 2
+```
+
 **注意事项（本轮全部踩过，详见 P39~P42）**：
 
 - `set-wire-net.js` 的 `verify` 会做部分成功判定：批量里有的生效、有的静默失败是常态，**逐根看** `verdict`
 - `rewire.js` 的 `remove` 必须带完整 options（只传 id 会 `PARAM_REQUIRED`，而 `add` 照常成功 → 新旧并存脏数据）
-- `rewire.js` 首段中点要落在 10 栅格，否则 DRC 多一条 `NETOBJECTONGRID`（P42）
-- `add` 会自插零长段/回折段，段数小幅膨胀属正常（P30）
+- **`rewire.js` 会换掉挂在旧线上的标签 id**：旧标签随旧线删除，EDA 自动重建一个同名标签挂到新线，
+  初位 = **新线首段中点**（P48）。所以重画后**重新读标签表拿新 id**，不要拿旧 id 再操作；
+  想让标签落在对齐列，要么设计首段长度、要么随后用 `move-netlabel.js` 平挪（零风险）
+- `rewire.js` 后**一律跑一次 DRC**：`NETOBJECTONGRID` 与「首段中点是否 10 栅格」**不是简单对应**
+  （中点 847 报过，817.5 没报），不能凭规则预判，报了再调首段长度（P42/P48）
+- `add` 会自插零长段/回折段，段数小幅膨胀属正常（P30）；反过来，把回折线改直会让**段数下降**（`e1019` 173→171），
+  段数变化本身不是判据，`netMap` 逐键才是
 
 ### `fix/remove-orphan-wires.js` —— 按 ID 删导线（参数化，带安全闸）
 

@@ -1,0 +1,542 @@
+{
+ "rewire_e1019": {
+  "ok": true,
+  "oldId": "e1019",
+  "oldNet": "XIN",
+  "oldSegs": [
+   [
+    810,
+    375,
+    810,
+    370
+   ],
+   [
+    810,
+    370,
+    830,
+    375
+   ],
+   [
+    830,
+    375,
+    810,
+    375
+   ],
+   [
+    810,
+    375,
+    805,
+    370
+   ],
+   [
+    805,
+    370,
+    810,
+    370
+   ]
+  ],
+  "oldBbox": {
+   "minX": 805,
+   "minY": 370,
+   "maxX": 830,
+   "maxY": 375
+  },
+  "newId": "901240b48fa4261f",
+  "addRet": {
+   "ok": true,
+   "value": {
+    "primitiveId": "901240b48fa4261f",
+    "net": "XIN"
+   }
+  },
+  "newNet": "XIN",
+  "newSegs": [
+   [
+    805,
+    370,
+    830,
+    370
+   ],
+   [
+    830,
+    370,
+    830,
+    370
+   ],
+   [
+    830,
+    370,
+    830,
+    375
+   ]
+  ],
+  "newBbox": {
+   "minX": 805,
+   "minY": 370,
+   "maxX": 830,
+   "maxY": 375
+  },
+  "endpointSame": false,
+  "deleteRet": "{\"ok\":true,\"value\":{\"primitiveId\":\"e1019\"}}"
+ },
+ "move_label_xin": {
+  "ok": true,
+  "err": null,
+  "label": {
+   "id": "65c7c770029ddc80",
+   "key": "Name",
+   "value": "XIN",
+   "x": 815,
+   "y": 370,
+   "align": null,
+   "rotation": null,
+   "parent": "901240b48fa4261f",
+   "valueVisible": true
+  },
+  "plan": {
+   "from": {
+    "x": 817.5,
+    "y": 370
+   },
+   "to": {
+    "x": 815,
+    "y": 370
+   },
+   "onWireBefore": [
+    {
+     "kind": "wire",
+     "id": "901240b48fa4261f",
+     "net": "XIN",
+     "seg": [
+      805,
+      370,
+      830,
+      370
+     ]
+    }
+   ],
+   "onWireAfter": [
+    {
+     "kind": "wire",
+     "id": "901240b48fa4261f",
+     "net": "XIN",
+     "seg": [
+      805,
+      370,
+      830,
+      370
+     ]
+    }
+   ]
+  },
+  "parentWire": {
+   "id": "901240b48fa4261f",
+   "net": "XIN",
+   "segs": [
+    [
+     805,
+     370,
+     830,
+     370
+    ],
+    [
+     830,
+     370,
+     830,
+     370
+    ],
+    [
+     830,
+     370,
+     830,
+     375
+    ]
+   ]
+  },
+  "netDiff": [],
+  "netCount": 20,
+  "connCount": 86,
+  "verdict": "NET_UNCHANGED"
+ },
+ "region_after": {
+  "region": {
+   "minX": 780,
+   "minY": 330,
+   "maxX": 920,
+   "maxY": 400
+  },
+  "wireCount": 5,
+  "pinCount": 9,
+  "wires": [
+   {
+    "id": "e714",
+    "net": "GND",
+    "segs": [
+     [
+      955,
+      330,
+      940,
+      330
+     ],
+     [
+      940,
+      330,
+      805,
+      330
+     ],
+     [
+      805,
+      330,
+      940,
+      330
+     ],
+     [
+      940,
+      330,
+      940,
+      340
+     ],
+     [
+      940,
+      340,
+      940,
+      330
+     ],
+     [
+      940,
+      330,
+      940,
+      340
+     ],
+     [
+      940,
+      340,
+      940,
+      365
+     ]
+    ],
+    "segKinds": [
+     "ORTHO",
+     "ORTHO",
+     "ORTHO",
+     "ORTHO",
+     "ORTHO",
+     "ORTHO",
+     "ORTHO"
+    ],
+    "badSegs": [],
+    "bbox": {
+     "minX": 805,
+     "minY": 330,
+     "maxX": 955,
+     "maxY": 365
+    }
+   },
+   {
+    "id": "e922",
+    "net": "VDD33",
+    "segs": [
+     [
+      900,
+      340,
+      805,
+      340
+     ]
+    ],
+    "segKinds": [
+     "ORTHO"
+    ],
+    "badSegs": [],
+    "bbox": {
+     "minX": 805,
+     "minY": 340,
+     "maxX": 900,
+     "maxY": 340
+    }
+   },
+   {
+    "id": "e927",
+    "net": "VDD18",
+    "segs": [
+     [
+      900,
+      365,
+      900,
+      350
+     ],
+     [
+      900,
+      350,
+      805,
+      350
+     ],
+     [
+      805,
+      350,
+      900,
+      350
+     ]
+    ],
+    "segKinds": [
+     "ORTHO",
+     "ORTHO",
+     "ORTHO"
+    ],
+    "badSegs": [],
+    "bbox": {
+     "minX": 805,
+     "minY": 350,
+     "maxX": 900,
+     "maxY": 365
+    }
+   },
+   {
+    "id": "e1019",
+    "net": "XIN",
+    "segs": [
+     [
+      810,
+      375,
+      810,
+      370
+     ],
+     [
+      810,
+      370,
+      830,
+      375
+     ],
+     [
+      830,
+      375,
+      810,
+      375
+     ],
+     [
+      810,
+      375,
+      805,
+      370
+     ],
+     [
+      805,
+      370,
+      810,
+      370
+     ]
+    ],
+    "segKinds": [
+     "ORTHO",
+     "DIAGONAL",
+     "ORTHO",
+     "DIAGONAL",
+     "ORTHO"
+    ],
+    "badSegs": [
+     {
+      "idx": 1,
+      "kind": "DIAGONAL",
+      "seg": [
+       810,
+       370,
+       830,
+       375
+      ]
+     },
+     {
+      "idx": 3,
+      "kind": "DIAGONAL",
+      "seg": [
+       810,
+       375,
+       805,
+       370
+      ]
+     }
+    ],
+    "bbox": {
+     "minX": 805,
+     "minY": 370,
+     "maxX": 830,
+     "maxY": 375
+    }
+   },
+   {
+    "id": "d6ebc249798a61bf",
+    "net": "XOUT",
+    "segs": [
+     [
+      805,
+      360,
+      895,
+      360
+     ],
+     [
+      895,
+      360,
+      895,
+      360
+     ],
+     [
+      895,
+      360,
+      895,
+      375
+     ],
+     [
+      895,
+      375,
+      895,
+      375
+     ],
+     [
+      895,
+      375,
+      889,
+      375
+     ]
+    ],
+    "segKinds": [
+     "ORTHO",
+     "ZERO",
+     "ORTHO",
+     "ZERO",
+     "ORTHO"
+    ],
+    "badSegs": [
+     {
+      "idx": 1,
+      "kind": "ZERO",
+      "seg": [
+       895,
+       360,
+       895,
+       360
+      ]
+     },
+     {
+      "idx": 3,
+      "kind": "ZERO",
+      "seg": [
+       895,
+       375,
+       895,
+       375
+      ]
+     }
+    ],
+    "bbox": {
+     "minX": 805,
+     "minY": 360,
+     "maxX": 895,
+     "maxY": 375
+    }
+   }
+  ],
+  "pins": [
+   {
+    "comp": "C1",
+    "pin": "1",
+    "pinName": "1",
+    "x": 900,
+    "y": 365,
+    "nc": false,
+    "net": "VDD18"
+   },
+   {
+    "comp": "C2",
+    "pin": "1",
+    "pinName": "1",
+    "x": 900,
+    "y": 340,
+    "nc": false,
+    "net": "VDD33"
+   },
+   {
+    "comp": "U1",
+    "pin": "12",
+    "pinName": "GND",
+    "x": 805,
+    "y": 330,
+    "nc": false,
+    "net": "GND"
+   },
+   {
+    "comp": "U1",
+    "pin": "13",
+    "pinName": "VDD33",
+    "x": 805,
+    "y": 340,
+    "nc": false,
+    "net": "VDD33"
+   },
+   {
+    "comp": "U1",
+    "pin": "14",
+    "pinName": "VDD18",
+    "x": 805,
+    "y": 350,
+    "nc": false,
+    "net": "VDD18"
+   },
+   {
+    "comp": "U1",
+    "pin": "15",
+    "pinName": "XOUT",
+    "x": 805,
+    "y": 360,
+    "nc": false,
+    "net": "XOUT"
+   },
+   {
+    "comp": "U1",
+    "pin": "16",
+    "pinName": "XIN",
+    "x": 805,
+    "y": 370,
+    "nc": false,
+    "net": "XIN"
+   },
+   {
+    "comp": "X1",
+    "pin": "1",
+    "pinName": "1",
+    "x": 889,
+    "y": 375,
+    "nc": false,
+    "net": "XOUT"
+   },
+   {
+    "comp": "X1",
+    "pin": "2",
+    "pinName": "2",
+    "x": 830,
+    "y": 375,
+    "nc": false,
+    "net": "XIN"
+   }
+  ],
+  "comps": [
+   {
+    "id": "e67",
+    "tag": "U1",
+    "name": "={Manufacturer Part}"
+   },
+   {
+    "id": "e771",
+    "tag": "C1",
+    "name": "={Value}"
+   },
+   {
+    "id": "e795",
+    "tag": "C2",
+    "name": "={Value}"
+   },
+   {
+    "id": "e936",
+    "tag": "X1",
+    "name": "={Manufacturer Part}"
+   }
+  ]
+ }
+}

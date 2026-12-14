@@ -2,7 +2,8 @@
 
 > 用途：你在 EDA 界面里看到一个东西，想知道「CLI 里它叫什么、怎么取、取到的数代表什么」。
 > 标注：`[实测]` 本机真实返回｜`[文档]` 官方说明未验证｜`[推断]` 推理未验证
-> 数据基线：副本「USB拓展坞-AI测试副本」，原理图页 `2e50054eb3ec4fbd97473eda266bd795`
+> 数据基线：§1~§4 取自副本「USB拓展坞-AI测试副本」，原理图页 `2e50054eb3ec4fbd97473eda266bd795`
+> **§5 之后（含 §5.1~§5.4）为 2026-12-15 原件 `c963cd81…` 修复轮实测补充**：基线为 `design/snapshots/after-blind-fix.json`（57 导线 / 171 段 / 20 网络 / 86 连接 / DRC 0，§5 里的 `173 段` 是重画 `e1019` 之前的值）
 
 ---
 
@@ -23,9 +24,16 @@
 | **电源 / 地符号（+5V、GND）** | **`Component` 图元**（不是 Attribute！） | `getAll()` 里 `getState_Name()` = `+5V` / `GND` / `VCC+5V` | `getState_X/Y` | 它和真器件**混在同一个 `getAll()` 里** |
 | 符号的电气网络名 | `Attribute` 图元，`Key = 'Global Net Name'` | `sch_PrimitiveAttribute.getAll()` → filter | `getState_Value()` → `'GND'` | 不是显示文本；坐标不影响电气 |
 | 符号属于哪个「符号」 | 属性 → 父图元 | `getState_ParentPrimitiveId()` → `sch_PrimitiveComponent.get(pid)` | 返回 `PrimitiveType:'Component'` | 它不指向导线，也不指向引脚 |
-| 导线 | `Wire` 图元 | `sch_PrimitiveWire.getAll()` | `Line:[x1,y1,x2,y2]`、`Net:'DM4'` | `Net` 可为空串（≠ 断开） |
+| 导线 | `Wire` 图元 | `sch_PrimitiveWire.getAll()` | `Line:[x1,y1,x2,y2]`、`Net:'DM4'` | `Net` 可为空串（≠ 断开，见下）；`Net` 形如 `$1N<wireId>` = **仅 EDA 自动名、没人给它命名** |
+| 导线自动名 | `Wire.Net` | 同上 | `$1N2828` | **不是**网络标签；改过名的网络用标签值，不叫 `$1N…`。给 7 根无名线命名的入口就是这个模式 |
+| 导线含斜段 | `Wire.Line` 里的 45° 段 | `getState_Line()` 逐对拆段判是否水平/竖直 | DIAGONAL 段 | **画布不画斜段**（P44），`renderRegion` 图上是正交方框；数据层与画布是两套真相 |
+| **网络标签（给导线命名）** | **`Attribute` 图元，`Key = 'Name'`** `[实测]` | `sch_PrimitiveAttribute.getAll()` → filter（`key=='Name'` 且 value 非空且不以 `=` 开头） | `getState_Value()` → `'LED_A'`；`x/y/rotation/alignMode/fontSize/parentPrimitiveId` | `Global Net Name` 是电源/地符号的，**不是**网络标签；`fontSize` 常为 `null`（=默认 10）；无字符包围盒（P45） |
+| 标签挂在哪根线（归属） | `Attribute.ParentPrimitiveId` | `getState_ParentPrimitiveId()` → `sch_PrimitiveWire.get(pid)` | 导线 `primitiveId` | **不是**靠坐标吸附：标签挪到线外 `netMap` 仍 0 差异（P46）。挂的是「哪根线」不是「哪个网络」 |
+| 标签文字朝哪边展开 | `Attribute.AlignMode` + `Rotation` | `getState_AlignMode()` / `getState_Rotation()` | `null`≡3；`7`；`1` | 见 §5.2 枚举表；`alignMode` **不能用 `updateNetLabel` 改**，要前端对象 `setState_AlignMode` |
+| **重画一根导线后的标签** | 旧标签**不保留**，EDA 自动重建同名新标签 | 重画后重新 `getAll()` 取表 | 新标签 id、初位 = 新线**首段中点**、`align=null` | 不能拿旧标签 id 继续操作（P48）；新标签的 `onWire` 位置由首段长度决定 |
 | 器件引脚 | `ComponentPin`（**纯数据对象**） | `getAllPinsByPrimitiveId(compId)` | `pinNumber` / `pinName` / `x` / `y` | 网表 `pinInfoMap` **没有坐标** |
 | **引脚上的 NC 叉（非连接标识）** | 引脚字段 | 同上 | **`noConnected: true/false`** | DRC 不报 ≠ 电气正确，见 §3 |
+| 打/去 NC 叉（写） | `sch_SourcePin.setNoConnect` `[实测]` | `{projectId,schematicName,pageName,primitiveId,pinId,noConnect}` | DRC `CHECKFLOATPIN.primitives` 给的是 `"e393-e3"`：**前半=器件图元 id → `primitiveId`，整串 → `pinId`，两者都传** | NC 是**声明**不是连接：给已接网的脚打 NC 不断线、网表不变（P43）；验收看 DRC 条目 + 回读 `getState_NoConnected`，**不能**用 `netMap` |
 | 网络标签（给导线命名） | `Attribute` 图元（`createNetLabel(x,y,net)` 产物） | `getAll()` → filter（**Key 名未实测**） | `getState_Value()` | 本板一个都没用 → O-6 |
 | 图框 / 标题栏 | `Component` 图元，`Name` 为空，坐标 `(0,0)` | `getAll()` 里的 `e1` | — | 会让器件计数 +1 |
 | 图页名 / 原理图名 | 属性，`Key = '@Page Name'` / `'@Schematic Name'` | 同上 `getAll()` | — | 也混在 1227 条里 |
@@ -58,6 +66,16 @@ GUI 里你能看到「这个 GND 符号贴在 U1 的 pin4 那一端」。CLI 里
 | 到底贴上没 | 自己算距离，**必须 == 0** | 只比网络名会误判（P10 的血证） |
 
 **关键在于：对 netFlag（电源/地）这套计算只影响出图质量，不影响电气；只有 netLabel 才是几何绑定。**
+（`[实测]` 补充：netLabel 的归属字段是 `parentPrimitiveId`，**坐标不影响电气**，见 §1 表与 P46；
+真正影响电气的只有「删线/重画线」本身，重画会连标签一起换掉，见 §5.3。）
+
+**`Wire.Net` 为空串的三种情况（都不是断开）** `[实测]`：
+
+| 情况 | 例 | 电气归属 |
+|---|---|---|
+| 电源/地符号定网的短折线 | `3ebc2393`（GND 符号自带折线） | 由 `Global Net Name` 决定，net 本就该空 |
+| 零长导线（两端点重合） | `e2865`（R3.1 与 +5V 符号重合，长 0） | 把两个同点对象连起来用 |
+| 新加/重画后尚未命名的线 | 7 根 `$1N…` 线 | 网表名 = `$1N<wireId>` |
 
 **证据**：26 个符号里 25 个距离 0，`GND (200,735)` 距最近导线 68.01 单位（悬空），而网表 GND 仍 27 脚全通 `[实测]`。
 
@@ -79,6 +97,13 @@ GUI 里你能看到「这个 GND 符号贴在 U1 的 pin4 那一端」。CLI 里
 | 某个交点是"视觉交叉"还是"真连通" | 有 **junction（红点）** 或端点重合 → 连通；仅中段穿过 → 不连通 | 肉眼看图分不清 |
 | **某个引脚的真实坐标 / 编号** | `sch_PrimitiveComponent.getAllPinsByPrimitiveId(id)` → `getState_PinNumber()` + `x/y` | **图上文字顺序、USB-C 标准排布**（本板 B5 的 y 比 B7 大，倒序，见 P25） |
 | 命名桩该贴哪个网络名 | 上面这个三元组 + 改名后用 `netMap` 验证 `位号.引脚` 落点 | 网络数/连接数（全对但成员会互换） |
+| 某个网络标签挂在哪根导线 | 标签 `getState_ParentPrimitiveId()` → 导线 id | **坐标贴不贴线**（挪出线外仍挂在原线，P46） |
+| 标签/属性文字有没有压住图形 | 只能像素法：`renderRegion` 出 PNG → `design/analyze-overlap.py` 分图层判 CLEAR/EDGE/OVERLAP（见 §5.4） | CLI 数据层（无包围盒，P45）；肉眼估 |
+| 某根线有没有斜段 | `Line` 逐对拆段看是否水平/竖直（`region-dump` 的 `badSegs`） | 看渲染图（斜段不画，P44） |
+| 图上某处交叉是不是真问题 | 数据层 `line` 判交 + 判断有没有 junction/端点重合 | 只数 `wire-audit` 的 `crossing`（含幽灵斜段） |
+| 给线改名会不会动到别的网络 | `modify({net})` 仅对**全直角线**有效；含斜线/零长线静默失败（P40/P41） | 返回 `ok:true`（信封只代表 JS 跑完） |
+| 移动器件后连接还通不通 | 重读 `netMap`；导线**不会跟随**，必须同步重画相关线（P47） | 引脚跟随了（引脚跟、线不跟，连接 86→84） |
+| 重画后旧标签 id 还能用吗 | **不能**；重读 `getAll()` 取新标签 id（P48） | 旧 id（会 NOT_FOUND 或改到别的对象） |
 
 ---
 
@@ -101,7 +126,11 @@ GUI 里的动作「拖一段导线，让它绕开别的线」→ CLI 里拆成�
 |---|---|---|
 | 读所有导线 | `sch_PrimitiveWire.getAll()` | `getState_Line()` 是**扁平数组** `[x1,y1,x2,y2, x3,y3,x4,y4…]`，多段连续写 |
 | 拆成线段 | 每 2 个坐标取一对 | 实测长度分布：4→1段、8→2段、12→3段、16→4段、20→5段、28→7段 |
-| 改路径 | `modify(id, { line: [[…],[…]], net })` | `line` **可传嵌套多段**；**`net` 必须一起传**（P15：不传就清空，连接直接断） |
+| 改路径 | `modify(id, { line: [[…],[…]], net })` | `line` **可传嵌套多段**；**`net` 必须一起传**（P15：不传就清空，连接直接断）；**含斜线或零长时 `modify` 静默失败**（P40/P41）→ 只能 `remove + add` 重画（勿用 `modify` 做几何还原：它是合并段语义，会残留支线） |
+| 给零长导线命名 | `sch_SourcePrimitiveAttribute.addNetLabel({projectId,schematicName,pageName,net,x,y})` | `modify({net})` 对零长线存不住；x/y 取重叠点；文字会从该点铺开，易压器件（P41） |
+| 重画导线 | `remove`（传全 options + 删后 `find===null` 断言）→ `add({line,net})` | 挂在旧线上的标签会被**自动重建**：新 id、初位=首段中点、`align=null`（P48，见 §5.3） |
+| **移动器件** | `sch_SourcePrimitiveComponent.update({primitiveId,x,y})` | **引脚跟随、导线一根不跟随** → 连接直接掉（P47）；要保持连接必须同时重画相关导线 |
+| 把属性文字改朝向 | `updateNetLabel` **没有** `alignMode` 字段；走前端画布对象：`getAll()` 取对象 → `setState_AlignMode(n)` → `wait done()`（`scripts/fix/set-label-align.js`） | `rotation` 有：`updateNetLabel` 支持 `{rotation}`（已验证回读一致） |
 | 读回确认 | `getState_Line()` / `getState_Net()` | 方向会被规范化反转（P17），按端点集合比，别比字符串 |
 | **导线之间是否重合** | **没有接口，自己算** | `checkComponentOverlaps()` 明写「不检查网络标识或导线」 |
 | 器件之间是否重叠 | `sch_Document.checkComponentOverlaps()` | 只比 AABB，边缘/角点接触不算，有 `uncheckedComponents` |
@@ -125,8 +154,62 @@ GUI 里的动作「拖一段导线，让它绕开别的线」→ CLI 里拆成�
 | 无节点交叉 | 通常不连通（原理图约定），但降低可读性 | 可接受，多了再改 |
 
 **「与网络标签重合」怎么判**
-标签**没有包围盒接口**。只能估：锚点 `getState_X/Y` + `getState_FontSize` + `getState_AlignMode` + 文字长度（`getState_Value()` 的字符数）。
-所以「标签是否压住导线」目前只能做**粗判（锚点到线段距离）**，做不到精确的矩形重叠。这是已知局限。
+数据层**没有字符包围盒**（`BoundingBox` 搜索 0 条），只有锚点 `getState_X/Y` + `getState_FontSize`（常 `null`=10）+ `getState_AlignMode` + `getState_Rotation` + 文字长度。
+所以数据层只能粗判；**精确判定改走渲染像素法**（`renderRegion` → 配色分图层，见 §5.4），`[实测]` 已能稳定区分 CLEAR / EDGE / OVERLAP。
+
+---
+
+### 5.1 斜线段：数据层与画布是两套真相 `[实测]`
+
+| 看的地方 | 看到什么 |
+|---|---|
+| `getAll().line` / `region-dump` 的 `segKinds` | `e1302` 7 段，其中 2 段 `DIAGONAL`（45° 斜穿 4 组信号线） |
+| `wire-audit.js` 的 `crossing` | 按 `line` 判交 → 报 8 处（**全部来自 `e1302`/`e1381` 的斜段**） |
+| `renderRegion` 出图 | **没有斜线**，画布按正交规范化，只画方框 |
+
+判法：几何事实用 `line`；观感用 `renderRegion`；两者不一致时不要互相推断（P44）。
+推论：**重画线后 `crossing` 数不降 ≠ 没修好**——本次 `e1019` 重画消除 2 条自交斜段，8 处交叉一处没少。
+
+### 5.2 标签朝向字段语义 `[实测]`
+
+| `AlignMode` | 枚举 | 锚点是文字框的哪个角 | 观感（y 向上） |
+|---|---|---|---|
+| `null` ≡ 3 | 左下(BOTTOM_LEFT) | 右上参考 | 文字在锚点上方偏右（本项目绝大多数） |
+| `7` | RIGHT_TOP | 左下 | 文字在锚点下方偏左 |
+| `1` | LEFT_TOP | 右下 | 文字在锚点下方偏右 |
+
+其余：1 左上 / 2 左中 / 3 左下 / 4 中上 / 5 中心 / 6 中下 / 7 右上 / 8 右中 / 9 右下。
+`Rotation`：`0` 横排、`90` 竖排（`XOUT` 曾因 `rotation=90` 竖排压住 X1 引脚与导线，全页唯一一个）。
+标签列整齐的判法：同 x 对齐 + y 等距（B4 同列判据）。
+
+### 5.3 重画导线 → 标签被 EDA 自动重建 `[实测]`
+
+| 重画前 | 重画后 |
+|---|---|
+| `e1019`（XIN）5 段，标签 `e1027` `(810,372.5)` `align=7` | 新线 `901240b48fa4261f` 3 段（EDA 自插 1 段零长），新标签 `65c7c770029ddc80` `(817.5,370)` = **首段中点**，`align=null`(≡3) |
+
+后果：① 旧标签 id 作废，任何写死的标签 id 清单都要重读；② 新标签落点由**新线首段长度**决定（想对齐先设计首段）；③ `align` 会被重置成默认 —— 重画顺带清掉了异常对齐。
+验收仍以 `netMap` 逐键 diff 为准（本次 0）。
+
+### 5.4 文字压图形检测：像素法（补齐 P45 的「做不到」）`[实测]`
+
+1. `sch_Document.renderRegion` 按标签局部窗出 PNG；
+2. 按深色主题配色分离图层（容差 ±8）：
+
+| 颜色 RGB | 图层 |
+|---|---|
+| `(0,0,255)` / 红通道 255 | 网络标签文字（蓝） |
+| `(160,0,0)` | 器件符号线框 |
+| `(136,0,0)` / `(135,0,0)` | 引脚名 / 引脚号 |
+| `(0,136,0)` | 导线 |
+| `(0,255,0)` | 图形填充（LED 三角等） |
+| `(153,153,153)` | 引脚端点灰点 |
+
+3. 文字掩码膨胀 ±2px 与各层求交，判据：`0` → CLEAR；只有灰点(`pin`) → EDGE（**正常**，锚点就在引脚上）；`≥ max(6, 文字像素×0.5%)` 的 `sym`/`wire`/`fill` → OVERLAP（真压）。
+4. 全页盲检：4×3 分块扫（`scripts/audit/scan-overlap.sh`）→ `scan-overlap.py` 按接触像素排序，先看最高块再出图核对。
+5. 局限：整图混算归属不到具体标签，要逐标签开窗；`pin` 接触当正常形态过滤掉。
+
+**本次实测三态**：`LED_A` 压三角 → `sym 89 + fill 35`（OVERLAP）；`XIN` 原态 → `wire 332 + sym 288`；U1 左侧整齐列 → 只有 `pin 57`（EDGE）。
 
 ---
 

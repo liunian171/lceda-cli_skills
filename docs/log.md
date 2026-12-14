@@ -411,6 +411,50 @@ DRC 3 warn = 1 `CHECKFLOATPIN`（基线）+ 2 `SHOWFLOATING`（用户新加的 2
 
 ---
 
+### L-023 · 2026-12-13 · 工程树归集：3 个拓展坞工程，2 个副本收进文件夹
+
+**起因**：用户发现工程树里有 3 个「USB拓展坞」，问是不是备份、能否建文件夹或隐藏。
+
+**只读盘点**（`scripts/audit/list-projects.js`，session `88548e27`）：
+
+```
+团队 teamUuid = 5dfafee3…   工程 29 个，全部 folderUuid = 空（全在根目录）
+已有文件夹 6 个（用户自建，全空）：拓展板项目 / 开源 / 开发板 / 能跑就行 / 教程 / 创作
+拓展坞相关 3 个：
+  c963cd81  USB拓展坞                ← 原件，当前打开，未动过
+  d458c680  USB拓展坞-AI测试副本      ← 用户改坏 + 手工修复不彻底（GND 少 8 脚）
+  460ca605  USB拓展坞-AI修复验证      ← 从 .epro2 重导入，等于基线
+另：a42bff1b H750VBT拓展板 是另一个工程，未动
+```
+
+**接口更正**：`dmt_Project` 实际有 **14 个方法**（早前只记 4 个），含 `moveProjectToFolder`；
+另有 **`dmt_Folder` 7 个方法**（`createFolder` / `getFolderInfo` / `getAllFoldersUuid` …）。
+→ 「建文件夹归档」CLI 能做，不必 GUI 手点。已更正 playbook §3.1。
+
+**写操作**（`scripts/fix/move-projects.js`，用户选定方案：新建文件夹）：
+
+```
+createFolder('USB拓展坞·AI副本', teamUuid) → f76c0bd8…（created=true）
+moveProjectToFolder(d458c680…, f76c0bd8…) → true
+moveProjectToFolder(460ca605…, f76c0bd8…) → true
+```
+
+**验收（关键）**：`moveProjectToFolder` 返回 true，但 `getProjectInfo(pu).folderUuid` 连续 5 轮
+（间隔 2.5s、共 10s）**始终为 null**。真正的判据是反向查询：
+
+```
+getAllProjectsUuid(teamUuid, f76c0bd8…) → len=2  hits=[d458c680, 460ca605]  ✓
+getFolderInfo(teamUuid, f76c0bd8…)      → name=USB拓展坞·AI副本, parent=team  ✓
+getAllProjectsUuid(teamUuid)            → 29（总数没少，工程未丢）  ✓
+```
+
+→ 记为 **P34**（三条坑：`getAllProjectsUuid` 必须位置参数、`folderUuid` 不回填、`teamUuid` 冒充
+`folderUuid` 会回落查全团队）。
+
+**未做**：未删除任何工程（`d458c680` 仍保留在文件夹里）；未改图元；`a42bff1b H750VBT拓展板` 未动。
+
+---
+
 
 
 

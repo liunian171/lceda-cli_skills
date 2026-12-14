@@ -78,6 +78,17 @@ python design/save-shot.py design/render1.json design/shots/xxx.png
 
 ## audit/ · 只读检查
 
+### `audit/list-projects.js` —— 工程树盘点（工程 + 文件夹归属）
+
+列出当前团队全部工程：uuid / 名称 / 描述 / `folderUuid` / 协作模式 / 是否当前工程，外加所有文件夹与层级。
+
+```bash
+lceda-pro invoke --session <sid> --code-file scripts/audit/list-projects.js
+```
+
+**用途**：清点同名工程（原件 / 副本 / 备份）、确认哪个能删、移动工程前后对照。
+**判据**：`getAllProjectsUuid` 必须**位置传参**，传对象静默返回 0 条（P34）。
+
 ### `audit/wire-audit.js` —— 导线与网络标签综合审计（主力）
 
 **一次调用回答 8 个问题**，改动后必跑。
@@ -118,6 +129,19 @@ python design/save-shot.py design/render1.json design/shots/xxx.png
 ---
 
 ## fix/ · 写操作
+
+### `fix/move-projects.js` —— 建文件夹 + 把工程移进去（可逆）
+
+```bash
+lceda-pro invoke --session <sid> --code-file scripts/fix/move-projects.js \
+  --args '{"folderName":"USB拓展坞·AI副本","projectUuids":["d458c680…","460ca605…"]}'
+```
+
+- 幂等：同名文件夹已存在则复用，不重复创建
+- 记录每个工程移动前的 `folderUuid`，便于移回
+- **回退**：`moveProjectToFolder(uuid)` 省略第二个参数 = 移回团队根目录
+- **判据（必须用这条）**：`getAllProjectsUuid(teamUuid, folderUuid)` 含目标工程 = 成功。
+  `moveProjectToFolder` 的 `true` 与 `getProjectInfo().folderUuid` **都不可信**（P34）
 
 ### 铁律：`modify` 不能用来精确还原
 实测结论（见 playbook P18）：

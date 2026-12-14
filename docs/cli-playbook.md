@@ -69,8 +69,19 @@ return { b64 };
 
 ## 3. 能力矩阵（按域）
 
-### 3.1 工程管理 `dmt_Project`
-`openProject(projectUuid)` → bool｜`createProject`｜`copyProject`｜`deleteProject`｜`getProjectInfo`｜`getCurrentProjectInfo`｜`getAllProjectsUuid`｜`modifyProjectFriendlyName`｜`moveProject`｜`getReadyState`｜`waitForReady`
+### 3.1 工程与文件夹管理 `dmt_Project` / `dmt_Folder`
+
+`dmt_Project` 全部 14 个方法（不再是早期记录的 4 个）：
+`openProject(uuid)` → bool｜`createProject`｜`copyProject`｜`deleteProject`｜`getProjectInfo(uuid)`｜`getCurrentProjectInfo()`｜
+`getAllProjectsUuid(teamUuid?, folderUuid?, workspaceUuid?)`｜`modifyProjectFriendlyName(uuid, name)`｜
+`modifyProjectDescription`｜`modifyProjectCollaborationMode`｜`moveProject`｜**`moveProjectToFolder(projectUuid, folderUuid?)`**｜
+`getReadyState`｜`waitForReady`
+
+`dmt_Folder` 7 个方法：**`createFolder(folderName, teamUuid, parentFolderUuid?, description?)`** → folderUuid｜
+`modifyFolderName`｜`modifyFolderDescription`｜`moveFolderToFolder`｜`getAllFoldersUuid(teamUuid)`｜
+`getFolderInfo(teamUuid, folderUuid)`｜`deleteFolder`
+
+→ **工程可以归集进文件夹**，无需 GUI 手点。`folderUuid` 省略 = 团队根目录。`[实测]`（P34）
 
 - `copyProject` 在 **ONLINE 模式是空操作**：返回 `undefined`/`null`，`durationMs` 仅 2ms，无报错。`[实测]`
 - 复制工程的可用路径见 §6。
@@ -582,6 +593,37 @@ eda.sch_SourcePrimitiveText.add({ ...base, x, y, text })
 
 **判据**：视觉有叠压而预检报 0 → 模型缺项，不要怀疑渲染。补检查项比逐张截图比对便宜一个数量级。
 标题类文本同理：`scripts/build/uno_titles.py` 复用同一套矩形/线段模型**自动搜空位**，比手调坐标快且可复现。
+
+### P34 · 工程归集：`getAllProjectsUuid` 必须位置传参；移动成功后 `folderUuid` **不回填**
+
+**坑 1：传对象 = 静默返回空数组。**
+
+| 调用形式 | 返回 |
+|---|---|
+| `getAllProjectsUuid()` | `[]`（0 条） |
+| `getAllProjectsUuid({ teamUuid })` | **`[]`（0 条，不报错）** ← 极易误判成"没有工程" |
+| `getAllProjectsUuid(teamUuid)` | **29 条** ✓ |
+| `getAllProjectsUuid(teamUuid, folderUuid)` | 该文件夹下的工程 ✓ |
+
+签名写的是 `params: [{name:'teamUuid'}]`，但实际吃**位置参数**。同族方法 `getProjectInfo(uuid)`、
+`getFolderInfo(teamUuid, folderUuid)`、`moveProjectToFolder(pu, fu)`、`createFolder(name, teamUuid, ...)` 都是位置参数。`[实测]`
+
+**坑 2：`moveProjectToFolder` 返回 `true`，但 `getProjectInfo(pu).folderUuid` 永远 `null`。**
+
+实测：移动后立即回读 + 连续 5 轮（间隔 2.5s，共 10s）都是 `folder: null, inTarget: false`，
+而同一时刻 `getAllProjectsUuid(teamUuid, folderUuid)` **返回这 2 个工程**。
+
+→ 判据只能是**按文件夹反查成员**：
+```
+getAllProjectsUuid(teamUuid, folderUuid) 含目标工程 == 移动成功
+```
+`getProjectInfo.folderUuid` 是**不填字段**，不能作判据（写后回读陷阱的又一例，同 §4 硬约束 8）。
+
+**坑 3：用 `teamUuid` 冒充 `folderUuid` 查「根目录」会回落成查全团队。**
+
+`getAllProjectsUuid(teamUuid, teamUuid)` → 29 条全量（含已移入文件夹的），因为 `folderUuid` 无效时
+内核回落到按 `teamUuid` 查整团队（官方 remarks 已注明，实测吻合）。**无法用接口查"根目录下有哪些"**，
+根目录是否干净只能靠 GUI 目视。
 
 ---
 

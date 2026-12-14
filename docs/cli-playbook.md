@@ -594,6 +594,90 @@ eda.sch_SourcePrimitiveText.add({ ...base, x, y, text })
 **判据**：视觉有叠压而预检报 0 → 模型缺项，不要怀疑渲染。补检查项比逐张截图比对便宜一个数量级。
 标题类文本同理：`scripts/build/uno_titles.py` 复用同一套矩形/线段模型**自动搜空位**，比手调坐标快且可复现。
 
+### P39 · `remove` 少传 options 会失败，而 `add` 照样成功 → **新旧两条线并存** ★数据污染坑
+
+```js
+await eda.sch_SourcePrimitiveWire.remove(id);              // ✗ {ok:false, PARAM_REQUIRED: remove 缺少必填参数：options}
+await eda.sch_SourcePrimitiveWire.add({...line, net});     // ✓ 仍然写入
+```
+
+后果实测：想「把 e998 改成直角并命名」，结果旧线还在、新线已建 → **58 根导线、两条 XOUT 重叠**，
+画面看不出（几何几乎重合），只有 `wireCount` 从 57 变 58 才暴露。
+
+正确写法 + 必须的确认：
+
+```js
+await eda.sch_SourcePrimitiveWire.remove({ projectId, schematicName, pageName, primitiveId });
+await sleep(1200);
+if (await find(id)) throw new Error('OLD_WIRE_STILL_THERE');   // 删没删掉必须回读确认
+```
+
+**通用教训**：任何「先删后建」的脚本，删除步骤之后必须有 `find(id) === null` 的断言；
+`ok:false` 只说明这次调用失败，不说明数据没动。
+
+### P40 · `modify({net})` 是改名的最优路径；**含斜线的导线对它静默失败**
+
+| 场景 | `modify(id,{net})` | 说明 |
+|---|---|---|
+| 几何全正交 | ✅ 生效，**段数与坐标逐段不变** | 首选，比 `remove+add` 少一次膨胀段数的机会 |
+| 几何含斜线段 | ❌ **静默失败**：返回异步对象（`{async:true,...net:'XOUT'}`），落盘后 `getState_Net()` 仍为空 | 必须走 `remove + add` 重建直角路径 |
+| 零长导线（两端点重合） | ❌ 静默失败，网表退回 `$1N<id>` | 只能 `addNetLabel`（P41） |
+| 端点无真引脚的孤立折线 | ❌ 静默失败 | 该线通常是电源符号定网的线，`net` 本应留空 |
+
+**判据**：`modify` 的返回值不可信 —— 一律 `sleep(2000)` + `waitForAllDocsConsistent()` 后回读 `getState_Net()`。
+批量改时逐根回读，**部分成功是最常见的结果**（本轮 5 根里 3 根成功、2 根静默失败）。
+
+### P41 · 零长导线（两个引脚坐标重合）只能用 `addNetLabel` 命名
+
+板上 `R3.2` 与 `LED1.2` 同在 `(890,585)`，靠一条**零长导线**连通（`line` 首尾同点）。
+这条线在网表里正常产生 `$1N2828 = [LED1.2, R3.2]`，但 `net` 死活写不进去。
+
+```js
+await eda.sch_SourcePrimitiveAttribute.addNetLabel({ projectId, schematicName, pageName, net:'LED_A', x:890, y:585 });
+// → {ok:true, value:{primitiveId:'58051299...', net:'LED_A'}}
+```
+
+判据：网表里 `$1N2828` **消失**、出现 `LED_A = [LED1.2, R3.2]`，网络数/连接数不变。
+**注意**：`netLabel` 按坐标贴线，锚点必须落在导线上 —— 零长线的唯一落点就是那个重合点，
+所以文字必然从该点向右铺开，容易压住器件（本轮 `LED_A` 被 LED 三角压住，见 O-12）。
+
+### P42 · `add` 写网络名的位置取**首段中点**，中点不在 10 栅格 → DRC 报 `NETOBJECTONGRID`
+
+新建导线时 `net` 写在「首段中点」（竖直段则旋转 90°）。这个点不在 10 mil 栅格上时，
+DRC 多出一条 `warn: NETOBJECTONGRID`。
+
+实测：`[[805,360,889,360],...]` 首段中点 x=(805+889)/2=**847** → 2 warn；
+改成 `[[805,360,895,360],...]`（中点 850，且 `895,375→889,375` 收尾落在 X1.1）→ 回到 1 warn。
+
+**方案**：重建前先算首段中点，把首段终点取成「使中点落 10 倍数」的坐标；
+路径末端再用一小段正交线收回到真实引脚坐标（引脚坐标本身常不在栅格，如 889）。
+
+**判据**：DRC 必须回到基线条数，且 `byType` 也要一致（`1 warn` 是 CHECKFLOATPIN，不是这条）。
+
+### P43 · `setNoConnect` 的 `pinId` 必须带器件前缀；NC 是**声明**不是**连接** ★语义坑
+
+```js
+// DRC 的 CHECKFLOATPIN.primitives 给的是 "e393-e3"
+await eda.sch_SourcePin.setNoConnect({
+  projectId, schematicName, pageName,
+  primitiveId: 'e393',        // 前半：器件图元 id
+  pinId: 'e393-e3',           // 整串：两者须同时传且一致
+  noConnect: true,
+});
+```
+
+| 误解 | 事实 |
+|---|---|
+| "打 NC 等于把脚接好" | NC 只是**声明该脚不用**。给已接网络的脚打 NC 不会断线，只会让图纸出现「有网络又叉了 NC」的矛盾 |
+| "打 NC 会改网表" | 不会。本轮 10 个脚打完 `netMap` 逐键 **0 差异**、网络 20/连接 86 不变 —— 所以**不能**用 netMap 当 NC 的验收依据 |
+| "DRC 归零就说明电气正确了" | 只说明「每个悬空脚都被明确表态」了。屏蔽壳接地 vs 悬空是电气决策，NC 只是把它记下来 |
+
+**验收依据只能是 DRC 条目 + 回读 `getState_NoConnected`**：
+本轮 `CHECKFLOATPIN` 1 条（10 脚）→ `drc.total = 0`。
+
+**副作用**：NC 会让同连接器内出现不一致（USB2 的 7 脚接 GND、5/6/8 标 NC）。
+这类矛盾 DRC 不报，只能靠人判 —— 打 NC 前先看该连接器其它脚是否已接网络。
+
 ### P34 · 工程归集：`getAllProjectsUuid` 必须位置传参；移动成功后 `folderUuid` **不回填**
 
 **坑 1：传对象 = 静默返回空数组。**

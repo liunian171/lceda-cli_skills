@@ -89,6 +89,48 @@ lceda-pro invoke --session <sid> --code-file scripts/audit/list-projects.js
 **用途**：清点同名工程（原件 / 副本 / 备份）、确认哪个能删、移动工程前后对照。
 **判据**：`getAllProjectsUuid` 必须**位置传参**，传对象静默返回 0 条（P34）。
 
+### `audit/probe-empty-wires.js` —— 无名导线（`net == ''`）普查
+
+```bash
+... --code-file scripts/audit/probe-empty-wires.js > design/empty-wires-probe.json
+```
+
+回答三件事：两端搭在哪些引脚（含 `pinName`）、是否已进网表（`$1N<wireId>` 形式）、`ORPHAN` 还是 `CONNECTED_UNNAMED`。
+
+**关键认知**：`net` 为空 ≠ 悬空。EDA 给「已连通但未命名」的网络自动取名 `$1N<首根导线 id>`，
+所以命名任务的真实范围是 `CONNECTED_UNNAMED`。本轮 7 根里 5 根属于这类；
+另 2 根是**电源符号定网**的线（GND 符号通过 Global Net Name 定网），`net` 字段本就该空，也无法命名。
+
+### `audit/region-dump.js` —— 矩形区域「导线段 + 引脚 + 器件」三联清单
+
+```bash
+... --args '{"region":{"minX":795,"minY":330,"maxX":905,"maxY":390}}'
+```
+
+每根线带 `segKinds`（`ORTHO / DIAGONAL / ZERO`）与 `badSegs`，引脚带 `pinName` 与网表归属。
+**用途**：判定一根线是「正常接线 / 垃圾残留 / 重复接地」。斜线、零长、回折一眼可见。
+
+### `audit/drc-dump.js` —— DRC 条目明细 + 导线 net 全表
+
+```bash
+... --code-file scripts/audit/drc-dump.js > design/drc-now.json
+```
+
+**为什么不能只看数量**：基线 1 warn 是 `CHECKFLOATPIN`（已知可接受）。总数 1→2 时，
+不看 `type/rule` 分不清是新增问题还是旧问题拆条。判据一律是**条目集合 diff**。
+
+### `audit/diff-nets.py` —— netMap 逐键比对（带重命名归一）
+
+```bash
+python scripts/audit/diff-nets.py design/snapshots/clean-baseline.json \
+       design/snapshots/clean-after-naming.json \
+       --rename '$1N922=VDD33,$1N927=VDD18,$1N998=XOUT,$1N1019=XIN,$1N2828=LED_A'
+# → nets 20 vs 20 | pins 86 vs 86 | diff keys: 0
+```
+
+**为什么需要 `--rename`**：命名类改动会替换网络键，直接比键集合会把「纯改名」误判成「网络消失 + 新增」。
+**shell 坑**：`$1N` 写在双引号里会被当位置参数展开 → `--rename` 的值必须用**单引号**。
+
 ### `audit/wire-audit.js` —— 导线与网络标签综合审计（主力）
 
 **一次调用回答 8 个问题**，改动后必跑。
@@ -130,6 +172,48 @@ lceda-pro invoke --session <sid> --code-file scripts/audit/list-projects.js
 
 ## fix/ · 写操作
 
+### 命名类三件套（2026-12-15）：先试 `modify`，不行再重建，零长线用标签
+
+按「改动面从小到大」排序，**不要一上来就重建几何**：
+
+| 脚本 | 适用 | 关键判据 |
+|---|---|---|
+| `fix/set-wire-net.js` | 几何全正交，只改网络名 | `modify(id,{net})` → 回读 `net` 对且**段数与坐标逐段不变** |
+| `fix/rewire.js` | 含斜线段（`modify` 静默失败）或要改路径 | 删后 `find(id)===null`；新线端点与原线**首尾坐标一致** |
+| `fix/add-netlabel.js` | 零长导线（两脚坐标重合）、孤立线 | 网表里 `$1Nxxx` 消失、目标网络成员正确、网络/连接数不变 |
+
+```bash
+... --code-file scripts/fix/set-wire-net.js --args '{"items":[{"id":"e922","net":"VDD33"},{"id":"e927","net":"VDD18"}]}'
+... --code-file scripts/fix/rewire.js      --args '{"id":"e998","segs":[[805,360,895,360],[895,360,895,375],[895,375,889,375]],"net":"XOUT"}'
+... --code-file scripts/fix/add-netlabel.js --args '{"net":"LED_A","x":890,"y":585}'
+```
+
+**注意事项（本轮全部踩过，详见 P39~P42）**：
+
+- `set-wire-net.js` 的 `verify` 会做部分成功判定：批量里有的生效、有的静默失败是常态，**逐根看** `verdict`
+- `rewire.js` 的 `remove` 必须带完整 options（只传 id 会 `PARAM_REQUIRED`，而 `add` 照常成功 → 新旧并存脏数据）
+- `rewire.js` 首段中点要落在 10 栅格，否则 DRC 多一条 `NETOBJECTONGRID`（P42）
+- `add` 会自插零长段/回折段，段数小幅膨胀属正常（P30）
+
+### `fix/remove-orphan-wires.js` —— 按 ID 删导线（参数化，带安全闸）
+
+```bash
+... --args '{"ids":["e998"]}'                   # 默认只删 net 为空的线
+... --args '{"ids":[...],"allowNamed":true}'    # 有网络名的线必须显式放行
+```
+
+逐个回读确认线真的消失（没消失记 `STILL_PRESENT`，不往下走），回填删后 `wireCount` 与剩余空名线。
+**删除不可逆**（只能整体重导入）→ 删完必须跑 `wire-audit.js` 比 `netMap`。
+
+### `fix/set-nc.js` —— 悬空引脚打 / 取消 No-Connect（数据驱动）
+
+```bash
+... --args '{"fromDrc":true,"designators":["USB2","USB3","USB4"]}'
+```
+
+目标直接从 DRC 的 `CHECKFLOATPIN.primitives` 取（免手抄 10 个 id），自动跳过**已有网络**的脚。
+判据只能是 **DRC 条目变化**：本轮 1 条（10 脚）→ 0 项；`netMap` 逐键不变（NC 不改电气，见 P43）。
+
 ### `fix/move-projects.js` —— 建文件夹 + 把工程移进去（可逆）
 
 ```bash
@@ -145,6 +229,10 @@ lceda-pro invoke --session <sid> --code-file scripts/fix/move-projects.js \
 
 ### 铁律：`modify` 不能用来精确还原
 实测结论（见 playbook P18）：
+
+> **补充（2026-12-15，P40）**：铁律针对的是「用 `modify` 改**几何**」。
+> `modify(id, {net})` **只传 net 不传 line** 时不会碰几何 —— 实测改后段数与坐标逐段一致，
+> 是命名类改动的首选路径；只有导线含斜线段或为零长线时它才静默失败。
 
 | 接口 | 行为 | 能否精确还原 |
 |---|---|---|

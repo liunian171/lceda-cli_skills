@@ -584,3 +584,136 @@ getAllProjectsUuid(teamUuid)            → 29（总数没少，工程未丢） 
 **约定（判据）**：新硬件项目的因果链**新建** `docs/build-journal-<项目>.md`，
 不往现有篇追加；只有"换了项目也成立"的方法才回写 `cli-playbook.md`。
 这样 `pending-flows.md` / `execution-plan.md` 保持跨项目共用，过程记录按项目隔离。
+
+---
+
+## L-026 · 原件原理图：7 根无名导线命名（E15）+ 交叉项按用户要求不动
+
+**日期**：2026-12-15 01:10–01:30 ｜ **身份**：2 践行者 ｜ **工程**：**原件** `c963cd81`（用户明确指定，非副本）
+**前置**：`.epro2` 备份 → `design/backups/orig-20261215-pre/project.epro2`（557,520 B）
+
+### 开场审计（不是"工程有问题"，而是"没有故障可修"）
+
+| 项 | 实测 | 与基线 `clean-baseline.json` |
+|---|---|---|
+| 导线 / 段 | 57 / 173 | 一致 |
+| 网络 / 引脚连接 | 20 / 86 | `netMap` **逐键 0 差异** |
+| 重叠 / T接 / 端点重合 | 0 / 0 / 0 | 一致 |
+| 差分短路 | 0 | 一致 |
+| 折点压引脚 | 84（`atBend` 全 false） | 84，一致 |
+| DRC | 1 warn | 一致 |
+
+**结论**：无短路/断线。用户要的「修复」只能是缺陷类，故给出四类候选并让用户选：
+① 7 根 `net` 为空的导线命名 ② 统一 SHELL NC 消 warn ③ 8 处异网交叉避让 ④ BOM。
+用户选 **①**，并对 ③ 明确「这个别动」（③ 待解释后再定）。
+
+### 关键认知：`net` 为空 ≠ 悬空
+
+7 根线里 **5 根早已电气连通**，EDA 给未命名网络自动取名 `$1N<首根导线 id>`：
+
+| 线 | 两端实际引脚 | 自动网 | 语义（按 U1 引脚名） | 处置 |
+|---|---|---|---|---|
+| `e922` | C2.1 ↔ U1.13 `VDD33` | `$1N922` | 3.3V 去耦 | ✅ `modify({net:'VDD33'})` |
+| `e927` | C1.1 ↔ U1.14 `VDD18` | `$1N927` | 1.8V 去耦 | ✅ `VDD18` |
+| `e998` | U1.15 `XOUT` ↔ X1.1 | `$1N998` | 12MHz 晶振输出 | ✅ 重建直角 + `XOUT` |
+| `e1019` | U1.16 `XIN` ↔ X1.2 | `$1N1019` | 晶振输入 | ✅ `XIN` |
+| `e2828` | R3.2 ↔ LED1.2（**坐标重合**，零长线） | `$1N2828` | 限流电阻→LED 阳极 | ✅ 网络标签 `LED_A` |
+| `30966c8f` | USB1.B12(GND) ↔ GND 符号 | 无（符号定网） | 接地桩 | ✅ 命名 `GND` |
+| `3ebc2393` | GND 符号 ↔ USB2.7(SHELL) ↔ C7.2 ↔ C6.2 | 无（符号定网） | **有效接地折线** | ⛔ 不改 |
+
+`3ebc2393` 单独查证（`region-dump` 150~260 / 240~350）：它把 GND 符号、`USB2.7`、`C7.2`、`C6.2`
+连成 GND，三脚在网表里都确实是 GND；`net` 字段空是**正确状态**（网络由 GND 符号的 Global Net Name 决定），
+对它 `modify({net:'GND'})` **静默失败**。它的真实缺陷是形状（3 段回折 + 1 段 y=314.99999999999994 伪斜线），
+属于「一网一线」的画法问题（E21），不是本轮范围。
+
+### 三个接口行为（本轮实测，已进 playbook P39~P42）
+
+| 接口 | 行为 | 后果 |
+|---|---|---|
+| `modify(id, {net})` | 只改 net，几何逐段不动 | ✅ 首选；几何全正交时不会膨胀段数 |
+| `modify(id, {net})` 于**含斜线**导线 | **静默失败**（返回异步对象 ok，落盘后 net 仍空） | 必须改走 `remove + add` 重建直角 |
+| `SourcePrimitiveWire.remove(id)` | 报 `PARAM_REQUIRED: remove 缺少必填参数：options` | ⚠️ 而随后的 `add` 会成功 → **新旧两条线并存** |
+| `addNetLabel({net,x,y})` | 零长线唯一可行命名路径；回读 `$1N2828` 消失、`LED_A` 成员正确 | ✅ |
+
+**本轮踩到的实际事故**：`e998` 首次重建时 `remove` 只传 id 失败、`add` 成功 → 58 根导线、两条 XOUT 重叠。
+处置：修 `rewire.js` 的 remove 签名 + 删除前回读确认线已消失 + 用参数化版 `remove-orphan-wires.js` 删掉残留旧线（58→57）。
+
+**第二处返工**：新 XOUT 线首段为 (805→889)，中点 x=847 不在 10 栅格 → DRC 由 1 warn 变 **2 warn**（`NETOBJECTONGRID`）。
+处置：路径改为 `805→895→895,375→889,375`（首段中点 850），warn 回到 1。
+
+### 最终验收（`design/snapshots/clean-after-naming.json`）
+
+```
+57 导线 / 173 段 / 20 网络 / 86 连接 / DRC 1 warn(CHECKFLOATPIN)
+重叠 0 / T接 0 / 端点重合 0 / 差分短路 0 / 交叉 8（基线值，未动）
+netMap 逐键 diff（5 个重命名归一后）= 0
+```
+
+`python scripts/audit/diff-nets.py clean-baseline.json clean-after-naming.json --rename '$1N922=VDD33,...'`
+→ `nets 20 vs 20 | pins 86 vs 86 | diff keys: 0`
+
+**渲染确认**：`renderRegion` 出图，`X1 12MHz` 旁的 `XIN/XOUT/VDD18/VDD33` 四个网名各自落在对应线上。
+**遗留**：`LED_A` 标签锚点只能在两脚重合点 (890,585)，文字被 LED 符号压住 → 归入 E13（标签位置纠正）。
+
+### 本轮新增脚本
+
+| 脚本 | 作用 |
+|---|---|
+| `audit/probe-empty-wires.js` | 无名导线普查：两端引脚 + 自动网名 + ORPHAN/CONNECTED_UNNAMED 定性 |
+| `audit/region-dump.js` | 矩形区域「导线段 + 引脚 + 器件」三联清单（斜线/零长/回折标出） |
+| `audit/drc-dump.js` | DRC 条目明细（type+rule）+ 导线 net 全表 |
+| `audit/diff-nets.py` | netMap 逐键比对，支持 `--rename` 归一 |
+| `fix/set-wire-net.js` | 只改 net 不动几何，改后回读几何逐段比对 |
+| `fix/rewire.js` | 单根删旧建新（入参正交/连通校验，删后确认消失） |
+| `fix/add-netlabel.js` | 零长线/孤立线的网络标签路径 |
+
+---
+
+## L-027 · SHELL 悬空脚统一打 NC：DRC 从 1 warn 到 **0 项**
+
+**日期**：2026-12-15 01:40 ｜ **工程**：原件 `c963cd81` ｜ **用户决策**：四口 SHELL 全部打 NC
+
+### 决策依据（不是"顺手清 warn"）
+
+DRC 那 1 warn 的 10 个脚，按连接器分布并不一致：
+
+| 连接器 | 5 | 6 | 7 | 8 | 备注 |
+|---|---|---|---|---|---|
+| USB2 | 悬空 | 悬空 | **接 GND** | 悬空 | 同壳一半接地一半空 |
+| USB3 | 悬空 | 悬空 | **接 GND** | 悬空 | 同上 |
+| USB4 | 悬空 | 悬空 | 悬空 | 悬空 | 四脚全空 |
+| USB5 | NC | NC | NC | NC | 原设计已声明不用 |
+
+两条路差别很大：**全接地**要加线（GND 27→37 脚、连接数上升、`netMap` 必变）；
+**全 NC** 只改引脚属性（`netMap` 逐键不变）。用户选**全 NC**，并已知代价：
+USB2/USB3 会出现「7 脚接地 + 5/6/8 声明不用」的内部矛盾（已写入 `AGENTS.md` 基线段）。
+
+### 接口与判据
+
+```js
+sch_SourcePin.setNoConnect({ projectId, schematicName, pageName, primitiveId, pinId, noConnect })
+```
+
+`pinId` 必须带器件前缀：DRC 给的 `primitiveId: "e393-e3"`，前半 `e393` 是**器件**图元 id、
+整串才是 `pinId`，两者都要传且保持一致。
+
+执行 `scripts/fix/set-nc.js --args '{"fromDrc":true,"designators":["USB2","USB3","USB4"]}'`
+（目标直接从 DRC 的 `CHECKFLOATPIN.primitives` 取，免手抄）：
+
+```
+tried 10 / ok 10 / skipped 0 / failed 0
+drcAfter {total: 0, byType: {}}
+netCount 20 / connCount 86
+```
+
+### 验收（`design/snapshots/clean-shel-nc.json`）
+
+```
+57 导线 / 173 段 / 20 网络 / 86 连接 / DRC 0 项
+netMap 对 clean-after-naming 逐键 diff = 0
+```
+
+渲染 `design/shots/usb2-nc.png`：USB2 的 5/6/8 显示绿色 NC 叉，7 脚仍是绿线接 GND 符号 —— 矛盾点如实可见。
+
+**本轮至此的全部改动（原件）**：5 个自动网名命名 + `e998` 直角重建 + `e2828` 网络标签 + 10 引脚 NC。
+六项基线数字与 DRC 均向好的方向收敛，`netMap` 语义零变化。

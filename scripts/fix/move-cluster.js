@@ -23,7 +23,9 @@ const args = (typeof __CLI__ !== 'undefined' && __CLI__.args) || {};
 const PID = args.projectId || 'c963cd8148dc4a7d808dea894826967b';
 const SCH = args.schematicName || 'Schematic1';
 const PAGE = args.pageName || 'P1';
-const DX = Number(args.dx || 0), DY = Number(args.dy || 0);
+let DX = Number(args.dx || 0), DY = Number(args.dy || 0);
+const ANCHOR = args.anchor != null ? args.anchor : null;
+const TARGET = args.target != null ? args.target : null;
 const COMP_IDS = args.components || [];
 const WIRE_IDS = args.wires || [];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -107,7 +109,6 @@ const drcSummary = async () => {
 };
 
 if (!COMP_IDS.length && !WIRE_IDS.length) return { ok: false, err: 'NEED components or wires' };
-if (!DX && !DY) return { ok: false, err: 'NEED dx or dy' };
 
 await eda.sch_Document.waitForAllDocsConsistent();
 const before = { comps: await compMap(), wires: await wireMap(WIRE_IDS), labels: await labelMap(WIRE_IDS), netMap: await netMapNow(), drc: await drcSummary() };
@@ -115,8 +116,35 @@ const missingC = COMP_IDS.filter((id) => !before.comps[id]);
 const missingW = WIRE_IDS.filter((id) => !before.wires[id]);
 if (missingC.length || missingW.length) return { ok: false, stage: 'pre', missingC, missingW, haveC: Object.keys(before.comps), haveW: Object.keys(before.wires) };
 
+// 预检：零长导线无法 remove+add 还原（P53：add 返回 WIRE_GEOMETRY_INVALID“导线长度为 0”，
+// 且现有零长线 modify 改几何也不落库）→ 必须在任何写操作前拦截，避免半途失败留下半移状态。
+const zeroWires = Object.values(before.wires).filter((w) => w.segs.length && w.segs.every((s) => near(s[0], s[2]) && near(s[1], s[3]))).map((w) => w.id);
+if (zeroWires.length) {
+  return { ok: false, stage: 'preflight', error: 'ZERO_LENGTH_WIRE', zeroWires, hint: '零长线无法通过 Wire.add 重建；请先决定替换策略（最短栅格 stub）或把该线排除在簇外', before: { comps: before.comps, wires: before.wires, labels: before.labels } };
+}
+
+// 可选参考锚点：anchor + target 替代手算 dx/dy（平移量 = target - anchor）
+// anchor 可为 'bbox-min' / 'bbox-center' / 某个组件 primitiveId（取组件 x,y）/ {x,y}
+let anchorInfo = null;
+if (ANCHOR != null && TARGET != null) {
+  let ax = null, ay = null;
+  const pts = [];
+  for (const c of Object.values(before.comps)) { for (const p of c.pins) pts.push([p.x, p.y]); pts.push([c.x, c.y]); }
+  for (const w of Object.values(before.wires)) for (const s of w.segs) { pts.push([s[0], s[1]]); pts.push([s[2], s[3]]); }
+  const bbox = pts.length ? { minX: Math.min(...pts.map((p) => p[0])), maxX: Math.max(...pts.map((p) => p[0])), minY: Math.min(...pts.map((p) => p[1])), maxY: Math.max(...pts.map((p) => p[1])) } : null;
+  if (ANCHOR === 'bbox-min' && bbox) { ax = bbox.minX; ay = bbox.minY; }
+  else if (ANCHOR === 'bbox-center' && bbox) { ax = (bbox.minX + bbox.maxX) / 2; ay = (bbox.minY + bbox.maxY) / 2; }
+  else if (typeof ANCHOR === 'string' && before.comps[ANCHOR]) { ax = before.comps[ANCHOR].x; ay = before.comps[ANCHOR].y; }
+  else if (typeof ANCHOR === 'object' && ANCHOR.x != null && ANCHOR.y != null) { ax = Number(ANCHOR.x); ay = Number(ANCHOR.y); }
+  else return { ok: false, stage: 'anchor', err: 'ANCHOR_INVALID', anchor: ANCHOR };
+  if (TARGET.x == null || TARGET.y == null) return { ok: false, stage: 'anchor', err: 'TARGET_INVALID', target: TARGET };
+  DX = Number(TARGET.x) - ax; DY = Number(TARGET.y) - ay;
+  anchorInfo = { anchor: ANCHOR, anchorPoint: [ax, ay], target: [Number(TARGET.x), Number(TARGET.y)], dx: DX, dy: DY, bbox };
+}
+if (!DX && !DY) return { ok: false, err: 'NEED dx/dy or anchor+target' };
+
 const plan = {
-  dx: DX, dy: DY,
+  dx: DX, dy: DY, anchorInfo,
   comps: Object.values(before.comps).map((c) => ({ id: c.id, des: c.des, name: c.name, from: [c.x, c.y], to: [c.x + DX, c.y + DY] })),
   wires: Object.values(before.wires).map((w) => ({ id: w.id, net: w.net, from: w.segs, to: shiftSegs(w.segs, DX, DY) })),
   labels: before.labels.map((l) => ({ id: l.id, value: l.value, parent: l.parent, from: [l.x, l.y], to: [l.x + DX, l.y + DY], rotation: l.rotation, align: l.align, valueVisible: l.valueVisible })),
@@ -237,7 +265,7 @@ const PAGE_W = 1170, PAGE_H = 825;
 
 return {
   ok: compCheck.every((c) => c.moved && c.pinsOk) && wireCheck.every((w) => w.lineOk && w.netNew === w.netOld) && labelCheck.every((l) => l.ok) && netDiff.length === 0,
-  dx: DX, dy: DY,
+  dx: DX, dy: DY, anchorInfo,
   wireIdMap,
   compCheck, wireCheck, labelCheck,
   netDiff, netCount: Object.keys(afterNet).length, connCount: Object.values(afterNet).reduce((s, x) => s + x.length, 0),

@@ -980,3 +980,36 @@ netMap 对 bc-snapshot 逐键 diff = 0
 - 写操作触发源数据同步后，行前的重复幽灵对象被收敛：导线 59→57、段 181→177、标签 79；**netMap 恰好与正式基线 `after-blind-fix` 完全一致**（XOUT 恢复）
 - 现存 DRC 6 项：`ONENETNAME` 1 条（`e1019` net=XIN、两个同名 XIN 标签，行前已存在）+ `OBJECTOUTSIDESHEET` 5 条（U2/2 符号/2 导线，本次页外移动必然）
 - 结论：整体平移方法成立；**U2 组当前停留在图页右框外**，如需复位可反向调用同脚本（新 id、dx=-400）
+
+---
+
+## L-036 · XIN 双标签清理 + LED_A 簇 ↔ U2 簇互换 + 零长导线限制与参考锚点
+
+**日期**：2026-12-17 01:22 ｜ **工程**：原件 `c963cd81` ｜ **快照**：`pre-swap.json` / `after-swap.json`
+
+### 1) XIN 双标签
+
+- `e1019` 上两个 `Name=XIN`：`e1027` `(810,372.5)` `align=3`（旧残留）+ `5f815a5f4232f9eb` `(815,370)` `align=null`（成列那个）。
+- `sch_SourcePrimitiveAttribute.removeNetLabel({projectId,schematicName,pageName,primitiveId:'e1027'})` → `ok:true`；回读仅剩 `5f81…`。
+- DRC `ONENETNAME` 1 条消失（6→5 条，剩 5 条均为 U2 页外 `OBJECTOUTSIDESHEET`）。
+
+### 2) LED_A 簇 ↔ U2 簇互换
+
+- 基准 `pre-swap.json`：DRC 5 warn、57 导线 / 177 段 / 20 网 / 86 连接。
+- U2 簇（`e2654` U2 + `e2719` VCC+5V + `e2733` +5V + 导线 `1bf57a…`/`bddae8…` + 2 隐藏标签）从 (1220~1320,635) → (825~925,585)，位移 `(-395,-50)`：
+  `484fcc5d…`/`23dfb011…`，标签 `49b0d1…`/`309318…`（rot90、align null、vis false 保持）。该次调用脚本内 `netDiff` 报了 2 项（+5V/VCC+5V），系此前 LED 半移态（零长线缺失）所致，不是 U2 位移引起；最终修齐后 `after-swap` 对 `pre-swap` 逐键为 0。
+- LED_A 簇（`e2758` R3 + `e2805` LED1 + `e2854` +5V + `e2879` GND + 导线 `e2828`/`e2865`/`e2890` + `LED_A` 标签）从 (825~930,585) → (1220~1325,635)，位移 `(+395,+50)`：
+  器件 `R3 (1240,635)` / `LED1 (1305,635)` / 符号 `+5V (1220,635)`、`GND (1325,635)`；`e2828 → f1a487d126bddc83` `[[1285,635,1260,635]]`；标签 `c6f1e5b0eefda556` 修到 `(1260,635) rot=0 align=1 vis=true`。
+- **踩坑**：先移 LED 簇时 `e2865`（零长线）`remove` 成功但 `add` 报 `WIRE_GEOMETRY_INVALID：导线长度为 0`，脚本半途退出 → 器件已移、`e2865` 被删、`LED_A` 标签停在自动重建位 `(1272.5,635)`；且 LED 先移入了 U2 还在的坐标造成短暂重叠 fatal。补救：
+  - 零长线删除后两脚仅几何重合：网表不连通（R3.1 掉出 +5V、LED1.1 掉出 GND）+ DRC `OVERLAPPIN` fatal；
+  - 用 5 单位 stub（`[[1220,635],[1220,640]]` `fa5d8e1f…`、`[[1325,635],[1325,640]]` `5dc9205e…`，net 空）替代 → 连接恢复 86、fatal 消失；0.1 单位也被判 0；
+  - 前端 `modify` 改零长线坐标/把 5 单位收成 0/`create` 零长均不落库或失败；
+  - 标签用 `updateNetLabel(1260,635,rot=0)` + 前端 `modify({alignMode:1})` 复原。
+- **终验**：`after-swap.json` 与 `pre-swap.json`：`netMap` **逐键完全相同**（20 网 / 86 连接）；导线 57 / 段 177；DRC 7 条全为 `OBJECTOUTSIDESHEET`（LED 簇现处 U2 原位置，图页右框外，>1170）：R3/LED1/+5V/GND/LED_A/$1N2903/$1N2904；无 fatal/warn 其它类型。
+- 渲染：`design/shots/swap-u2-at-led.png`、`design/shots/swap-led-at-u2.png`（可见两处 5 单位小 stub）；快照 `design/snapshots/pre-swap.json`、`after-swap.json`。
+
+### 3) 工具与参考坐标
+
+- `scripts/fix/move-cluster.js` 加：① preflight 检查零长导线 → `ZERO_LENGTH_WIRE` 直接返回、不做任何写；② 可选 `anchor` + `target`（`bbox-min`/`bbox-center`/组件 id/`{x,y}`）自动算 dx/dy，结果带 `anchorInfo`；dryRun 验证过 `bbox-min [825,585] → target [2200,100] = dx1375,dy-485`。
+- 结论：原实现**不涉及参考坐标**（只吃 dx/dy 向量）；需要与否：纯平移不需要，但「落位/互换/复查/防出页防重叠」有必要——已加可选锚点，但仍不自动判目标重叠/出页。
+- 回写：`cli-playbook.md` P51、`eda-cli-map.md` §5 零长行、`scripts/README.md`、`execution-plan.md` E19 进展。

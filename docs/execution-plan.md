@@ -50,6 +50,12 @@
 - 注意：`getFunctionGroups` / `transformFunctionGroup` 存在，但分组是算法派生、无建组接口，U2 组只含 `e2654`，**不适用于任意局部集群**；实际可靠路径是 `move-cluster.js` 的显式清单平移
 - 暴露的坑：导线删旧重建后 EDA 自动重建的 Name 标签会把 `valueVisible=false` 变回 `true`（隐藏网名冒出）→ 必须用前端 `sch_PrimitiveAttribute.modify(id,{valueVisible:false})` 复原
 
+**E19 进展续（2026-12-17，L-036）**：在 U2 组已移页外的基础上，做 **LED_A 簇 ↔ U2 簇互换**验证：
+- U2 簇移回 LED 原位 `(825~925,585)`（dx=-395,dy=-50），LED 簇移到 U2 原页外位 `(1220~1325,635)`（dx=+395,dy=+50）；`after-swap` 与 `pre-swap` 的 `netMap` 逐键 0（20 网/86 连接）、导线 57/段 177；
+- DRC 7 条全为 `OBJECTOUTSIDESHEET`（LED 簇在页外）；另清掉 `e1019` 残留 `e1027` XIN 标签（`removeNetLabel`，`ONENETNAME` 归零）；
+- **硬限制**：零长导线 `e2865`/`e2890` 不能 `add` 重建（`WIRE_GEOMETRY_INVALID`），`modify` 不落库；删除后两脚重合不连通并出 `OVERLAPPIN` fatal → 以 5 单位 stub 替代才恢复；`move-cluster.js` 已加 preflight `ZERO_LENGTH_WIRE` 阻断，并可选 `anchor`+`target` 参考锚点（原实现无参考坐标，仅 dx/dy）
+- 遗留：当前工程处于互换后状态（LED 簇在页外），两处零长线变 5 单位 stub；是否退回原位 / 是否接受 stub 待用户定
+
 **E13 进展（2026-12-15）**：① 的重叠检查已**产品化到像素层**——`design/analyze-overlap.py`
 （纯 stdlib，渲染图按固定配色分离 text/sym/wire/fill，判 `CLEAR / EDGE / OVERLAP` + `intrusionRatio`）。
 **盲检已闭环（P49 / L-031）**：`scripts/audit/blind-check.py`（语义自洽 B1~B5，不依赖历史快照）+

@@ -223,7 +223,7 @@ python scripts/audit/scan-overlap.py design/bc-blocks
 | `fix/move-netlabel.js` | **只挪标签锚点**（方向 1，电气零风险） | `netDiff = 0` + `parent` 不变；`onWireAfter` 为空也不影响网络（P46） |
 | `fix/set-label-align.js` | 改文字展开方向（`alignMode` 1~9，`null` 写不进去） | 回读 `align === 目标`；渲染复判 `analyze-overlap.py` |
 | `fix/move-component.js` | 移动器件（方向 2） | 引脚跟随 = true；**导线不跟随**、连接数会掉 → 必须配套重画导线（P47） |
-| `fix/move-cluster.js` | **局部电路整体平移**：器件 + 导线 + 导线上标签同步移位 | 器件/引脚位移=目标；导线 `remove+add` 后几何=旧几何+位移；标签锚点/旋转/可见性复原；`netMap` 逐键 0 |
+| `fix/move-cluster.js` | **局部电路整体平移**：器件 + 导线 + 导线上标签同步移位 | 器件/引脚位移=目标；导线 `remove+add` 后几何=旧几何+位移；标签锚点/旋转/可见性复原；`netMap` 逐键 0。**预检零长导线会拒绝**（`ZERO_LENGTH_WIRE`，无法 add 还原）；支持可选 `anchor`+`target` 参考锚点（`bbox-min` / `bbox-center` / 组件 id / `{x,y}`）自动算 dx/dy |
 
 ```bash
 ... --code-file scripts/fix/set-wire-net.js    --args '{"items":[{"id":"e922","net":"VDD33"},{"id":"e927","net":"VDD18"}]}'
@@ -233,6 +233,7 @@ python scripts/audit/scan-overlap.py design/bc-blocks
 ... --code-file scripts/fix/set-label-align.js --args '{"id":"58051299ed6cb3e9","align":1}'
 ... --code-file scripts/fix/move-component.js  --args '{"des":"R3","dx":-5}'                   # 实验后必须移回
 ... --code-file scripts/fix/move-cluster.js    --args '{"components":["e2654","e2719","e2733"],"wires":["e2730","e2744"],"dx":400,"dy":0}'  # 局部整体平移
+... --code-file scripts/fix/move-cluster.js    --args '{"components":["e2654"],"wires":["..."],"anchor":"bbox-min","target":{"x":1220,"y":635},"dryRun":true}'  # 按参考锚点落位（dryRun 只算位移）
 ```
 
 **组合范式：把一列网名排整齐**（`e1019` 的实战，P48）

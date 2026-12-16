@@ -128,7 +128,9 @@ GUI 里的动作「拖一段导线，让它绕开别的线」→ CLI 里拆成�
 | 拆成线段 | 每 2 个坐标取一对 | 实测长度分布：4→1段、8→2段、12→3段、16→4段、20→5段、28→7段 |
 | 改路径 | `modify(id, { line: [[…],[…]], net })` | `line` **可传嵌套多段**；**`net` 必须一起传**（P15：不传就清空，连接直接断）；**含斜线或零长时 `modify` 静默失败**（P40/P41）→ 只能 `remove + add` 重画（勿用 `modify` 做几何还原：它是合并段语义，会残留支线） |
 | 给零长导线命名 | `sch_SourcePrimitiveAttribute.addNetLabel({projectId,schematicName,pageName,net,x,y})` | `modify({net})` 对零长线存不住；x/y 取重叠点；文字会从该点铺开，易压器件（P41） |
-| **移动/重建零长导线** | **无接口**（`L-036`） | `Wire.add([[x,y],[x,y]])` 返回 `WIRE_GEOMETRY_INVALID: 导线长度为 0`（试 0.1 单位同样按栅格判 0）；前端 `sch_PrimitiveWire.modify` 把已有零长线改到新坐标/改成零长都**返回成功对象但不落库**（回读仍是旧坐标）；`Sch_PrimitiveWire.create` 零长直接 `create failed!`。可行替代：删除零长线后用**非零网格 stub（实测 5 单位成功，1~4 未逐一测）**从重叠点引出（`add` 成功，网表/DRC 恢复），但几何不再严格零长 |
+| **移动/重建零长导线** | **无接口**（`L-036`） | `Wire.add([[x,y],[x,y]])` 返回 `WIRE_GEOMETRY_INVALID: 导线长度为 0`（试 0.1 单位同样按栅格判 0）；前端 `sch_PrimitiveWire.modify` 把已有零长线改到新坐标/改成零长都**返回成功对象但不落库**（回读仍是旧坐标）；`Sch_PrimitiveWire.create` 零长直接 `create failed!`。**推荐善后（L-037）**：不要用空 net 的 5 单位 stub（悬空端灰点、`$1N…` 自动网、压在符号脚上）；把电源符号外移 10 单位，用 `Wire.add({line:[[符号脚],[器件脚]], net:'+5V'|'GND'})` 画两端都落在引脚上的正常导线 |
+| 带 `net` 的 `Wire.add` 之后 | 自动生成 `key=Name` 网名标签 | 与既有电源导线一致设为隐藏：前端 `sch_PrimitiveAttribute.modify(labelId,{valueVisible:false})`（源接口无该字段），回读 `vis:false` |
+| `removeNetLabel` 删标签会不会持久 | 返回 `ok:true`、当次 DRC 也降，但**未 `save()` 可能被后续源同步/重载还原**（XIN `e1027` 复活，L-037） | 删除后显式 `await eda.sch_Document.save()`，再重新读取确认；`move-cluster.js` 收尾已补 `save()` |
 | 重画导线 | `remove`（传全 options + 删后 `find===null` 断言）→ `add({line,net})` | 挂在旧线上的标签会被**自动重建**：新 id、初位=首段中点、`align=null`（P48，见 §5.3） |
 | **移动器件** | `sch_SourcePrimitiveComponent.update({primitiveId,x,y})` | **引脚跟随、导线一根不跟随** → 连接直接掉（P47）；要保持连接必须同时重画相关导线 |
 | 把属性文字改朝向 | `updateNetLabel` **没有** `alignMode` 字段；走前端画布对象：`getAll()` 取对象 → `setState_AlignMode(n)` → `wait done()`（`scripts/fix/set-label-align.js`） | `rotation` 有：`updateNetLabel` 支持 `{rotation}`（已验证回读一致） |

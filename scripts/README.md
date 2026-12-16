@@ -223,7 +223,7 @@ python scripts/audit/scan-overlap.py design/bc-blocks
 | `fix/move-netlabel.js` | **只挪标签锚点**（方向 1，电气零风险） | `netDiff = 0` + `parent` 不变；`onWireAfter` 为空也不影响网络（P46） |
 | `fix/set-label-align.js` | 改文字展开方向（`alignMode` 1~9，`null` 写不进去） | 回读 `align === 目标`；渲染复判 `analyze-overlap.py` |
 | `fix/move-component.js` | 移动器件（方向 2） | 引脚跟随 = true；**导线不跟随**、连接数会掉 → 必须配套重画导线（P47） |
-| `fix/move-cluster.js` | **局部电路整体平移**：器件 + 导线 + 导线上标签同步移位 | 器件/引脚位移=目标；导线 `remove+add` 后几何=旧几何+位移；标签锚点/旋转/可见性复原；`netMap` 逐键 0。**预检零长导线会拒绝**（`ZERO_LENGTH_WIRE`，无法 add 还原）；支持可选 `anchor`+`target` 参考锚点（`bbox-min` / `bbox-center` / 组件 id / `{x,y}`）自动算 dx/dy |
+| `fix/move-cluster.js` | **局部电路整体平移**：器件 + 导线 + 导线上标签同步移位 | 器件/引脚位移=目标；导线 `remove+add` 后几何=旧几何+位移；标签锚点/旋转/可见性复原；`netMap` 逐键 0；收尾自动 `sch_Document.save()`。**预检零长导线会拒绝**（`ZERO_LENGTH_WIRE`，不能 add 重建；零长线应改用「电源符号外移 10 + 显式 net 导线」而非空 net stub，见 P52）。参考坐标 `anchor`+`target` 必须成对给：`anchor` 支持 `bbox-min`/`bbox-center`/组件 id/`{x,y}`/`[x,y]`，`target` 支持 `{x,y}`/`[x,y]`，返回 `anchorInfo.relative` 与 `anchorCheck`；只给一个报 `ANCHOR_TARGET_BOTH_REQUIRED` |
 
 ```bash
 ... --code-file scripts/fix/set-wire-net.js    --args '{"items":[{"id":"e922","net":"VDD33"},{"id":"e927","net":"VDD18"}]}'

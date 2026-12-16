@@ -11,6 +11,10 @@
  * 入参（--args）：
  *   { "components":["e2654",...], "wires":["e2730",...], "dx":400, "dy":0 }
  *   components 可写 primitiveId；wires 写 primitiveId（二者都可省略其一）
+ *   参考坐标（可选，二选一替代 dx/dy）：
+ *     { "anchor": "bbox-min" | "bbox-center" | "<componentId>" | {"x":..,"y":..} | [x,y],
+ *       "target": {"x":..,"y":..} | [x,y] }
+ *     dx = target.x - anchor.x, dy = target.y - anchor.y；返回 anchorInfo 与 anchorCheck。
  *   可选 dryRun:true 只打印计划
  *
  * 验收（脚本内自证）：
@@ -18,6 +22,7 @@
  *   - 所有导线回读 line == 旧 line + (dx,dy)，net 不变
  *   - 原挂在导线上的 Name 标签：value 不变、锚点 == 旧锚点 + (dx,dy)、rotation 不变
  *   - netMap 逐键 diff == []；DRC 条目数不变
+ *   - 传入 anchor+target 时：anchor 点落到 target，全部对象相对 anchor 的位置不变
  */
 const args = (typeof __CLI__ !== 'undefined' && __CLI__.args) || {};
 const PID = args.projectId || 'c963cd8148dc4a7d808dea894826967b';
@@ -123,8 +128,10 @@ if (zeroWires.length) {
   return { ok: false, stage: 'preflight', error: 'ZERO_LENGTH_WIRE', zeroWires, hint: '零长线无法通过 Wire.add 重建；请先决定替换策略（最短栅格 stub）或把该线排除在簇外', before: { comps: before.comps, wires: before.wires, labels: before.labels } };
 }
 
-// 可选参考锚点：anchor + target 替代手算 dx/dy（平移量 = target - anchor）
-// anchor 可为 'bbox-min' / 'bbox-center' / 某个组件 primitiveId（取组件 x,y）/ {x,y}
+// 可选参考坐标：anchor + target 替代手算 dx/dy（位移量 = target - anchor）
+// anchor 可为 'bbox-min' / 'bbox-center' / 某个组件 primitiveId（取组件 x,y）/ {x,y} / [x,y]
+// target 可为 {x,y} / [x,y]；anchor 与 target 必须同时提供
+if ((ANCHOR != null) !== (TARGET != null)) return { ok: false, stage: 'anchor', err: 'ANCHOR_TARGET_BOTH_REQUIRED', anchor: ANCHOR, target: TARGET };
 let anchorInfo = null;
 if (ANCHOR != null && TARGET != null) {
   let ax = null, ay = null;
@@ -132,14 +139,28 @@ if (ANCHOR != null && TARGET != null) {
   for (const c of Object.values(before.comps)) { for (const p of c.pins) pts.push([p.x, p.y]); pts.push([c.x, c.y]); }
   for (const w of Object.values(before.wires)) for (const s of w.segs) { pts.push([s[0], s[1]]); pts.push([s[2], s[3]]); }
   const bbox = pts.length ? { minX: Math.min(...pts.map((p) => p[0])), maxX: Math.max(...pts.map((p) => p[0])), minY: Math.min(...pts.map((p) => p[1])), maxY: Math.max(...pts.map((p) => p[1])) } : null;
+  const asXY = (v) => {
+    if (Array.isArray(v) && v.length >= 2 && Number.isFinite(Number(v[0])) && Number.isFinite(Number(v[1]))) return { x: Number(v[0]), y: Number(v[1]) };
+    if (v && typeof v === 'object' && v.x != null && v.y != null && Number.isFinite(Number(v.x)) && Number.isFinite(Number(v.y))) return { x: Number(v.x), y: Number(v.y) };
+    return null;
+  };
   if (ANCHOR === 'bbox-min' && bbox) { ax = bbox.minX; ay = bbox.minY; }
   else if (ANCHOR === 'bbox-center' && bbox) { ax = (bbox.minX + bbox.maxX) / 2; ay = (bbox.minY + bbox.maxY) / 2; }
   else if (typeof ANCHOR === 'string' && before.comps[ANCHOR]) { ax = before.comps[ANCHOR].x; ay = before.comps[ANCHOR].y; }
-  else if (typeof ANCHOR === 'object' && ANCHOR.x != null && ANCHOR.y != null) { ax = Number(ANCHOR.x); ay = Number(ANCHOR.y); }
-  else return { ok: false, stage: 'anchor', err: 'ANCHOR_INVALID', anchor: ANCHOR };
-  if (TARGET.x == null || TARGET.y == null) return { ok: false, stage: 'anchor', err: 'TARGET_INVALID', target: TARGET };
-  DX = Number(TARGET.x) - ax; DY = Number(TARGET.y) - ay;
-  anchorInfo = { anchor: ANCHOR, anchorPoint: [ax, ay], target: [Number(TARGET.x), Number(TARGET.y)], dx: DX, dy: DY, bbox };
+  else {
+    const a = asXY(ANCHOR);
+    if (!a) return { ok: false, stage: 'anchor', err: 'ANCHOR_INVALID', anchor: ANCHOR };
+    ax = a.x; ay = a.y;
+  }
+  const tg = asXY(TARGET);
+  if (!tg) return { ok: false, stage: 'anchor', err: 'TARGET_INVALID', target: TARGET };
+  DX = tg.x - ax; DY = tg.y - ay;
+  // anchor-relative coordinates（参考坐标下的各对象相对位置，供换位/复位核对）
+  const rel = [];
+  for (const c of Object.values(before.comps)) rel.push({ kind: 'comp', id: c.id, des: c.des, rel: [c.x - ax, c.y - ay] });
+  for (const w of Object.values(before.wires)) for (const s of w.segs) rel.push({ kind: 'wireSeg', id: w.id, rel: [s[0] - ax, s[1] - ay, s[2] - ax, s[3] - ay] });
+  for (const l of before.labels) rel.push({ kind: 'label', id: l.id, value: l.value, rel: [l.x - ax, l.y - ay] });
+  anchorInfo = { anchor: ANCHOR, anchorPoint: [ax, ay], target: [tg.x, tg.y], dx: DX, dy: DY, bbox, relative: rel };
 }
 if (!DX && !DY) return { ok: false, err: 'NEED dx/dy or anchor+target' };
 
@@ -262,15 +283,26 @@ const afterBbox = (() => {
 })();
 const bboxShiftOk = near(afterBbox.minX - oldBbox.minX, DX) && near(afterBbox.maxX - oldBbox.maxX, DX) && near(afterBbox.minY - oldBbox.minY, DY) && near(afterBbox.maxY - oldBbox.maxY, DY);
 const PAGE_W = 1170, PAGE_H = 825;
+const anchorCheck = anchorInfo ? {
+  anchorPoint: anchorInfo.anchorPoint,
+  target: anchorInfo.target,
+  movedPoint: [anchorInfo.anchorPoint[0] + DX, anchorInfo.anchorPoint[1] + DY],
+  hitTarget: near(anchorInfo.anchorPoint[0] + DX, anchorInfo.target[0]) && near(anchorInfo.anchorPoint[1] + DY, anchorInfo.target[1]),
+  relPreserved: compCheck.every((c) => c.moved && c.pinsOk) && wireCheck.every((w) => w.lineOk) && labelCheck.every((l) => l.ok),
+} : null;
+
+let saveRet = null;
+try { saveRet = await eda.sch_Document.save(); await sleep(500); } catch (e) { saveRet = 'ERR:' + String(e).slice(0, 100); }
 
 return {
   ok: compCheck.every((c) => c.moved && c.pinsOk) && wireCheck.every((w) => w.lineOk && w.netNew === w.netOld) && labelCheck.every((l) => l.ok) && netDiff.length === 0,
-  dx: DX, dy: DY, anchorInfo,
+  dx: DX, dy: DY, anchorInfo, anchorCheck,
   wireIdMap,
   compCheck, wireCheck, labelCheck,
   netDiff, netCount: Object.keys(afterNet).length, connCount: Object.values(afterNet).reduce((s, x) => s + x.length, 0),
   drcBefore: before.drc, drcAfter: afterDrc,
   oldBbox, afterBbox, bboxShiftOk,
   outsidePage: afterBbox.minX > PAGE_W || afterBbox.minY > PAGE_H || afterBbox.maxX < 0 || afterBbox.maxY < 0,
+  saveRet,
   log,
 };

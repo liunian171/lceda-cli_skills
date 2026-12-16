@@ -1013,3 +1013,19 @@ netMap 对 bc-snapshot 逐键 diff = 0
 - `scripts/fix/move-cluster.js` 加：① preflight 检查零长导线 → `ZERO_LENGTH_WIRE` 直接返回、不做任何写；② 可选 `anchor` + `target`（`bbox-min`/`bbox-center`/组件 id/`{x,y}`）自动算 dx/dy，结果带 `anchorInfo`；dryRun 验证过 `bbox-min [825,585] → target [2200,100] = dx1375,dy-485`。
 - 结论：原实现**不涉及参考坐标**（只吃 dx/dy 向量）；需要与否：纯平移不需要，但「落位/互换/复查/防出页防重叠」有必要——已加可选锚点，但仍不自动判目标重叠/出页。
 - 回写：`cli-playbook.md` P51、`eda-cli-map.md` §5 零长行、`scripts/README.md`、`execution-plan.md` E19 进展。
+
+---
+
+## L-037 · 清理 LED_A 簇多余 stub + XIN 双标签复活 + 参考坐标正式化
+
+**日期**：2026-12-17 01:55 ｜ **工程**：原件 `c963cd81` ｜ **快照**：`after-led-cleanup.json`
+
+- 现象核实：LED 簇两处 5 单位空 net stub `fa5d8e1f…`（1220,635→640）、`5dc9205e…`（1325,635→640）自由端成悬空（灰点、DRC `$1N2903/2904`）；探针发现 `e1027` XIN 标签复活（与 `5f815a5f…` 重合，`ONENETNAME` 回来）。
+- 修复：
+  1. `removeNetLabel('e1027')` → 只剩 `5f815a5f…`；本次末尾 `sch_Document.save()` 后重读确认仍只有 1 个 XIN。
+  2. 删除两根 stub；电源符号外移：`+5V e2854` (1220,635)→(1220,645)，`GND e2879` (1325,635)→(1325,625)；新增导线 `41e39b16…` `[[1220,645,1220,635]] net +5V`、`d6cd5993…` `[[1325,635,1325,625]] net GND`（两端分别落在符号脚与器件脚，无悬空端）。
+  3. 新导线自动生成竖排可见 Name 标签 `4442245c…`/`fbdbeb80…` → 前端 `sch_PrimitiveAttribute.modify(..., {valueVisible:false})` 隐藏并 save。
+- 验证：`after-led-cleanup.json` 对 `after-swap.json`：`netMap` 逐键相同（20 网 / 86 连接），导线 57 / 段 177，标签 78；DRC 7 条全为 `OBJECTOUTSIDESHEET`（R3/LED1/+5V/GND/LED_A/+5V 导线/GND 导线），无 `ONENETNAME`。
+- 渲染：`led-before-cleanup.png` → `led-cluster-clean.png`（+5V/GND 各以 10 单位竖线接 R3.1/LED1.1，无灰点无竖排网名）；`xin-before-cleanup.png` → `xin-clean.png`。
+- 工具：`move-cluster.js` 的 `anchor`/`target` 正式化（必须成对、支持数组/组件 id/bbox、返回 `anchorInfo.relative` 与 `anchorCheck`、收尾 `sch_Document.save()`）；dryRun 验证 `anchor:e2654 target:[2200,100] → dx=1330,dy=-485`；只给 anchor 报 `ANCHOR_TARGET_BOTH_REQUIRED`。
+- 归因：`removeNetLabel` 后未 `save()` 是 XIN 标签复活的可能原因（后续源同步/reload 还原）；已把 `save()` 纳入清理收尾规范。

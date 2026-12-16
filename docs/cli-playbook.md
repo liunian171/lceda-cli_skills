@@ -1148,3 +1148,21 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - 已加可选 `anchor` + `target`（未传时仍走原 dx/dy）：`anchor` 可 `bbox-min` / `bbox-center` / 组件 id（取其 x,y）/ `{x,y}`，位移 = target − anchor；返回 `anchorInfo`（anchorPoint/target/dx/dy/bbox），`dryRun` 可先算位移。建议以后落位/互换用锚点表达，并保持锚点在 5 单位网格上（如 1220/635 这类坐标）。
 - 仍需注意：脚本不自动判定目标是否与其它簇重叠或出页；互换需分步错位（先移 A 到临时位或先清空目标区），否则两簇叠在同一坐标会触发 `OVERLAPPIN`/网表错乱（本轮顺序：U2 移出目标 → LED 再进；实际是 LED 先移撞了 U2 才发现）。
 - 零长 stub 的方位目前是 `+y` 5 单位手写；若要产品化应作为策略参数（或改 GUI 整体拖动绕开零长 API 限制）。
+
+---
+
+### P52 · 零长线善后：别用空 net stub；电源符号外移 10 + 显式 net 导线 + 隐藏自动 Name；`removeNetLabel` 后必须 `save()` ★避坑
+
+**问题现象（L-037）**：互换后 LED_A 簇的 `+5V`/`GND` 连接点看起来「多出一根多余走线」，竖排网名标签冒出来；XIN 双标签（`e1027`）在清理后又复活。
+
+**原因与正确做法**
+
+| 现象 | 原因 | 做法 |
+|---|---|---|
+| 5 单位 stub 像多余走线 / 灰色小圆点 | 上一轮删零长线后用 `net:''` 的 5 单位 stub 补连接：一端在重合的符号脚+器件脚、另一端悬空 → 悬空端画成灰点，且被 DRC 当 `$1N…` 自动网（`OBJECTOUTSIDESHEET`） | 不要用空 net stub。把电源符号外移 10 单位（`+5V` y+10、`GND` y-10）让符号脚与器件脚分开，再 `sch_SourcePrimitiveWire.add({line:[[符号脚],[器件脚]], net:'+5V'|'GND'})`；两端都落在引脚上，无悬空端 |
+| 新加导线后出现竖排 `+5V`/`GND` 网名 | 带 `net` 的 `Wire.add` 会自动生成 `key=Name` 且 `valueVisible=true`、`rot=90` 的标签 | 用前端 `sch_PrimitiveAttribute.modify(labelId,{valueVisible:false})` 隐藏（与既有电源导线一致），回读 `vis:false` |
+| XIN 双标签删了又回来 | `removeNetLabel` 返回 `ok:true`、当次 DRC 也降了，但未调用 `sch_Document.save()`；后续源同步/重载把 `e1027` 复活 | 删除/清理后显式 `await eda.sch_Document.save()`（返回 true），再重新读取确认；本轮 save 后 `after-led-cleanup.json` 只剩 1 个 XIN 标签 |
+
+**最终状态**：`design/snapshots/after-led-cleanup.json`：57 导线 / 177 段 / 20 网 / 86 连接；`netMap` 与 `after-swap` 逐键相同；DRC 7 条全为 `OBJECTOUTSIDESHEET`（LED 簇在页外，R3/LED1/+5V/GND/LED_A/+5V 导线/GND 导线），无 `ONENETNAME`、无 fatal。证据：`design/led-cleanup-result.json`，截图 `design/shots/led-before-cleanup.png` → `led-cluster-clean.png`、`xin-before-cleanup.png` → `xin-clean.png`。
+
+**参考坐标（`move-cluster.js` 正式支持）**：`anchor` + `target` 必须同时给（只给一个报 `ANCHOR_TARGET_BOTH_REQUIRED`）；`anchor` 支持 `bbox-min`/`bbox-center`/组件 id/`{x,y}`/`[x,y]`，`target` 支持 `{x,y}`/`[x,y]`；返回 `anchorInfo.relative`（各对象相对 anchor 的坐标，便于换位/复位核对）与 `anchorCheck`（`hitTarget`/`relPreserved`）；脚本收尾自动 `sch_Document.save()`。

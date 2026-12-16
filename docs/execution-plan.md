@@ -54,7 +54,8 @@
 - U2 簇移回 LED 原位 `(825~925,585)`（dx=-395,dy=-50），LED 簇移到 U2 原页外位 `(1220~1325,635)`（dx=+395,dy=+50）；`after-swap` 与 `pre-swap` 的 `netMap` 逐键 0（20 网/86 连接）、导线 57/段 177；
 - DRC 7 条全为 `OBJECTOUTSIDESHEET`（LED 簇在页外）；另清掉 `e1019` 残留 `e1027` XIN 标签（`removeNetLabel`，`ONENETNAME` 归零）；
 - **硬限制**：零长导线 `e2865`/`e2890` 不能 `add` 重建（`WIRE_GEOMETRY_INVALID`），`modify` 不落库；删除后两脚重合不连通并出 `OVERLAPPIN` fatal → 以 5 单位 stub 替代才恢复；`move-cluster.js` 已加 preflight `ZERO_LENGTH_WIRE` 阻断，并可选 `anchor`+`target` 参考锚点（原实现无参考坐标，仅 dx/dy）
-- 遗留：当前工程处于互换后状态（LED 簇在页外），两处零长线变 5 单位 stub；是否退回原位 / 是否接受 stub 待用户定
+- 遗留（已于 L-037 处理）：~~两处零长线变 5 单位 stub~~ → 已删 stub，改为「电源符号外移 10 + 显式 net 导线（+5V/GND）并隐藏自动 Name 标签」；XIN 双标签已再删并 `save()` 固化。`after-led-cleanup.json` 对 `after-swap.json` `netMap` 逐键相同（20 网/86 连接），DRC 7 条全为页外 `OBJECTOUTSIDESHEET`。参考坐标 `anchor`+`target` 已正式化（成对校验、支持 `[x,y]`、返回 `anchorInfo.relative`/`anchorCheck`、脚本收尾 `save()`）。
+- 当前工程状态：U2 簇在页内原 LED 位 `(825~925,585)`；LED 簇在页外原 U2 位 `(1220~1325,635)`（要复位或保持待用户定）
 
 **E13 进展（2026-12-15）**：① 的重叠检查已**产品化到像素层**——`design/analyze-overlap.py`
 （纯 stdlib，渲染图按固定配色分离 text/sym/wire/fill，判 `CLEAR / EDGE / OVERLAP` + `intrusionRatio`）。

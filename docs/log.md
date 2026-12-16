@@ -949,3 +949,34 @@ netMap 对 bc-snapshot 逐键 diff = 0
 - 竖向走线：9 个 `alignMode` 是锚点落在文字框的哪个点；`rotation=0` 的横排文字贴竖线避开 2/4/6/8（5 更不可），用四角 1/3/7/9 把文字框放入竖线一侧象限；`rotation=90` 需按旋转后的框另判。
 - 直角判定：`line` 逐对拆段看 `(dx,dy)`；一为 0 为 ORTHO、均非 0 为 DIAGONAL、均 0 为 ZERO。现有脚本用严格 `!==0`，所以 `314.99999999999994` 这类伪斜线会判 DIAGONAL；若要区分需另用容差标 `NEAR_ORTHO`，不能直接忽略。
 - 回写：`cli-playbook.md` P45 追加「定性规律」「竖向走线锚点」两段；`eda-cli-map.md` §5.1 追加「怎么判走了直角」。
+
+---
+
+## L-035 · E19 试验：U2 局部整体平移到图页框外（相对位置 0 偏差）
+
+**日期**：2026-12-17 01:20 ｜ **工程**：原件 `c963cd81`（用户授权）｜ **脚本**：`scripts/fix/move-cluster.js`（新）
+
+### 行前状态下场
+
+- 备份：`design/backups/pre-u2-move/project.epro2`（562,976 B）；快照 `design/snapshots/pre-u2-move.json`
+- **注意**：行前活动画布已偏离正式基线——59 导线 / 181 段、`$1N998` 替代 `XOUT`、DRC 1 warn（`ONENETNAME $1N1019`，XIN 双标签）。
+  这与 U2 无关，先记录、不顺手改。
+
+### 动作与回读
+
+- 清单：组件 `e2654`(U2) + `e2719`(VCC+5V 符号) + `e2733`(+5V 符号)；导线 `e2730`(net VCC+5V) + `e2744`(net +5V)；隐藏 Name 标签 `e2732`/`e2746`
+- 平移：`dx=+400, dy=0`
+- 器件：`update` 后 `(820,635)/(920,635)/(865,635)` → `(1220,635)/(1320,635)/(1265,635)`，引脚同步
+- 导线：`e2730 → 1bf57ac9264c30d7` `[1235,635,1220,635]`；`e2744 → bddae85178bcb843` `[1295,635,1320,635]`，net 不变
+- 标签：`e2732 → 27c32994a230f991`、`e2746 → 19451f28da9b6862`，锚点→`(1220,635)/(1320,635)`、rot 90、align null 保持；
+  **valueVisible 被 EDA 重建为 true（隐藏网名冒出来）→ 前端 `sch_PrimitiveAttribute.modify(id,{valueVisible:false})` 复原**
+- 包围盒：820~920 → **1220~1320**（> A4 宽 1170，整组在右框外），`bboxShiftOk=true`
+- 脚本内 `netDiff=[]`、net 20 / 连接 86；渲染：`design/shots/u2-cluster-before.png` / `u2-cluster-after.png`（位移后观感与原件一致）
+- 附：`getFunctionGroups` 存在但分组为派生视图（U2 组只有 `["e2654"]`），无建组接口，不适配任意局部组 → 改走显式清单脚本
+
+### 收尾复验与残留
+
+- 保存 `design/snapshots/after-u2-move.json`、`design/u2-move-result.json`
+- 写操作触发源数据同步后，行前的重复幽灵对象被收敛：导线 59→57、段 181→177、标签 79；**netMap 恰好与正式基线 `after-blind-fix` 完全一致**（XOUT 恢复）
+- 现存 DRC 6 项：`ONENETNAME` 1 条（`e1019` net=XIN、两个同名 XIN 标签，行前已存在）+ `OBJECTOUTSIDESHEET` 5 条（U2/2 符号/2 导线，本次页外移动必然）
+- 结论：整体平移方法成立；**U2 组当前停留在图页右框外**，如需复位可反向调用同脚本（新 id、dx=-400）

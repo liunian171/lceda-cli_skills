@@ -1094,3 +1094,25 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 
 **基线残留（已知、非本轮引入、可接受）**：5 个块的 `pin` 接触（标签贴引脚灰点）+
 `0_0` 的 `sym` 166（USB2/USB4 的器件描述文字压 GND 符号、`+5V` 压符号，属器件属性，归 E20）。
+
+### P50 · 局部电路「整体平移」：显式清单三件套；FunctionGroup API 不适用于任意集群 ★方法
+
+**接口盘查（用户授权试验 E19）**
+
+- `sch_SourceDocument.getFunctionGroups / transformFunctionGroup / removeFunctionGroup` 存在（v4.1.83+），
+  但分组是**算法派生视图、不写回数据**，且没有「创建分组」接口；实测 U2 的组只有 `members:["e2654"]`，
+  **不包含电源符号、导线、标签** → 不能拿来做「任选一块局部电路整体平移」。
+- 可行路径：`scripts/fix/move-cluster.js` 接收显式清单 `{components:[...], wires:[...], dx, dy}`。
+
+**三件套（按顺序）**
+
+| 对象 | 接口 | 关键事实 |
+|---|---|---|
+| 器件（含电源符号） | `sch_SourcePrimitiveComponent.update({primitiveId, x, y})` | 引脚 **跟随**、器件自身属性（Designator/Global Net Name 等）**联动**（文档 + 回读验证） |
+| 导线 | `remove({projectId,schematicName,pageName,primitiveId})` → 确认消失 → `add({line:平移后, net:原net})` | 必换 **新 id**；不能 `modify` 改几何 |
+| 导线上的 Name 标签 | 新线自动重建（或 fallback `addNetLabel`）→ `updateNetLabel({primitiveId,x,y,rotation})` | 锚点/旋转需显式还原；**valueVisible 会变 true** → 必须用前端 `sch_PrimitiveAttribute.modify(newId,{valueVisible:旧值})` 复原（source 接口无该字段） |
+
+**实测（U2 局部组，2026-12-17）**：组件 `e2654(U2)`+`e2719(VCC+5V)`+`e2733(+5V)`，导线 `e2730`/`e2744`，
+`dx=+400`：bbox 820~920 → 1220~1320（整组在图页右框外，A4 宽 1170），器件/引脚/导线/标签相对位置逐项保持；
+`netMap` 逐键 0、连接 86 不变；新增 **5 条 `OBJECTOUTSIDESHEET` warn**（U2 + 2 符号 + 2 导线，页外必然）。
+**验收口径**：b) `oldBbox+位移==afterBbox`；c) 逐对象坐标差 = (dx,dy)；d) 标签可见性/旋转/对齐一致；e) `netMap` diff=[]（DRC 页外警告需排除）。

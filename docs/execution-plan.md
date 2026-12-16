@@ -34,12 +34,21 @@
 | **E16** | **原理图绘制前置准备 / 未标准化元件选型定型** | — | ① 盘点未标准化元件清单（缺 `Supplier Part` / 命名不统一 / 无选型理由）→ ② 明确电气与功能要求（缺信息先问用户）→ ③ **查数据手册**（极限值/推荐条件/关键参数/引脚/封装/典型电路，记录出处）→ ④ 立创候选比选（价/起订量/库存/交期/替代）→ ⑤ 用户确认 → ⑥ 写属性并统一命名 → ⑦ `netMap`/DRC 回归 → ⑧ 选型表入档（详见 `pending-flows.md` E 节）；并行：② PCB 大方向（板框/层数/分区/接口位置/走线优先级） | 选型表 + 需求问答清单 + PCB 方向草案 | 每个器件有 `Supplier Part` + 关键参数 + 选型理由 + 数据手册出处；同值命名统一；PCB 方向先于原理图定稿 | 未开始 | — |
 | **E17** | **从零绘制一张原理图（新工程）** | E16 | ① 器件检索拿 `Supplier Part` + 库 UUID → ② `lib_Symbol.getGeometry` 普查符号几何 → ③ 离线排布 + 碰撞预检（**必须含文字带**，P38）→ ④ `sch_SourcePrimitiveComponent/Wire.add` 写盘 → ⑤ `sch_SourcePin.setNoConnect` → ⑥ `getNetlist` 逐键比对 + `sch_Drc.check` → ⑦ `renderRegion` 目视 | `design/uno-plan.json`、`uno-r3-build-a/b/c.js`、整页 PNG、`design/uno-verify*.json` | 器件/导线/网络数自洽；`netMap` 逐键零差异；DRC 0 项；重排后 `netMap` 逐键不变 | **已验收** | L-023 |
 | **E18** | **功能块标题与版式美化** | E17 | ① 标题位置**自动搜空位**（`uno_titles.py` 复用矩形/线段模型）→ ② `sch_SourcePrimitiveText.add` + `sch_PrimitiveText.modify` 设色设字号 | `uno-titles.json`、`uno-r3-titles.js` | 标题不压器件本体/位号值带/导线；可重复执行不叠加 | **已验收** | L-023 |
-| **E19** | **局部/整块电路移动**（待用户主导） | E17 | 待探究：① 有无框选/分组/整体平移 API（`modify` 能否批量传 id）→ ② 器件移动后桩线如何跟随（预计 `remove + add` 重写）→ ③ 移动前后 `netMap` 是否逐键不变 → ④ 网格对齐（网络名落 10 栅格点，否则 `NETOBJECTONGRID`） | 移动范式（脚本 + 判据） | 一次移动 N 个器件 + 其桩线后：`netMap` 逐键一致、连接数不减、DRC 不增 | **未开始 · 不自动执行** | 现象见 `pending-flows.md` B-1 |
+| **E19** | **局部/整块电路移动**（待用户主导） | E17 | 待探究：① 有无框选/分组/整体平移 API（`modify` 能否批量传 id）→ ② 器件移动后桩线如何跟随（预计 `remove + add` 重写）→ ③ 移动前后 `netMap` 是否逐键不变 → ④ 网格对齐（网络名落 10 栅格点，否则 `NETOBJECTONGRID`） | 移动范式（脚本 + 判据） | 一次移动 N 个器件 + 其桩线后：`netMap` 逐键一致、连接数不减、DRC 不增 | **进行中（U2 组已验证）** | L-035 |
 | **E20** | **文字与图形冲突检查**（待用户主导） | E17 | 待探究：① `PrimitiveText` 锚点语义（左下/中心）与行高系数、多行规则 → ② 用真实渲染反推文本包围盒是否可行 → ③ 把手工文本并入 `uno_layout.py` 的文字带模型 → ④ 判据产品化（压本体/压文字带/压导线三类分别报） | 文本几何模型 + 检查项 | 页内所有文本与器件本体/位号值带/导线 0 相交；且模型预测与 `renderRegion` 目视一致 | **未开始 · 不自动执行** | `pending-flows.md` B-1 |
 | **E21** | **同网络多段合并为直观连线**（待用户主导） | E17 | 待探究：① 一网一线的折线规划（全直角，禁斜线 P31）→ ② 拐点避让引脚（`pins.midCross` 事后能查，缺事前避让）→ ③ 主干+分支的画法与 `netMap` 等价性 → ④ 总线（bus）图元是否存在及语义 → ⑤ 合并前后 `netMap` 逐键 diff | 布线范式 + 合并前后对照 | 合并后 `netMap` 逐键不变、`diffPairShort==0`、`pins.midCross==0`、网络数不减 | **未开始 · 不自动执行** | `pending-flows.md` B-2 |
 | **E22** | **框约束与原理图整理**（待用户主导） | E19+E20 | 待探究：① 有没有 rect/frame/group 类图元（`doc api --search` 未查）→ ② 框是否进 DRC/网表/导出 PDF → ③ 框内器件批量移动（依赖 E19）→ ④ 分区规则：按功能块划分 + 标题贴框边 + 编号与阅读顺序一致 | 分区块图 + 整理规范 | 每个功能块有独立边界；标题不压图；编号顺序与页面阅读顺序一致；导出 PDF 可读 | **未开始 · 不自动执行** | `pending-flows.md` B-3 |
 
 > E16 是 E13~E15 的**上游**（选型不定就没有原理图可审），但编号按用户列举顺序排；实际投入可先做 E16。
+
+**E19 进展（2026-12-17，L-035）**：用户授权试验，已用 `scripts/fix/move-cluster.js` 将 U2 局部整体
+（`U2 e2654` + `VCC+5V`/`+5V` 两个电源符号 `e2719`/`e2733` + 两根导线 `e2730`/`e2744` + 两个隐藏网络标签）
+按 `dx=+400, dy=0` 整体平移到图页右框外（包围盒 x 820~920 → 1220~1320，> A4 宽 1170）：
+- 器件 `update`（引脚/属性联动）→ 导线 `remove + add`（新 id `1bf57a…`/`bddae8…`）→ 标签 `updateNetLabel` 复原锚点/旋转/可见性
+- 相对位置：`oldBbox + (400,0) == afterBbox`（精确）；`netMap` 脚本内 diff `[]`、连接 86 不变
+- 新增 5 条 `OBJECTOUTSIDESHEET` warn（1 U2 + 2 符号 + 2 导线），为页外必然
+- 注意：`getFunctionGroups` / `transformFunctionGroup` 存在，但分组是算法派生、无建组接口，U2 组只含 `e2654`，**不适用于任意局部集群**；实际可靠路径是 `move-cluster.js` 的显式清单平移
+- 暴露的坑：导线删旧重建后 EDA 自动重建的 Name 标签会把 `valueVisible=false` 变回 `true`（隐藏网名冒出）→ 必须用前端 `sch_PrimitiveAttribute.modify(id,{valueVisible:false})` 复原
 
 **E13 进展（2026-12-15）**：① 的重叠检查已**产品化到像素层**——`design/analyze-overlap.py`
 （纯 stdlib，渲染图按固定配色分离 text/sym/wire/fill，判 `CLEAR / EDGE / OVERLAP` + `intrusionRatio`）。

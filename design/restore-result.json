@@ -1,0 +1,86 @@
+{
+  "tag": "restore-result",
+  "ts": "2026-12-18T01:00:00+08:00",
+  "project": "USB 拓展坞（原件 c963cd81…，ONLINE 云端工程）",
+  "goal": "把此前互换后清理的 U2 簇 / LED_A 簇移回原位，并修复两处引脚坐标重合（P53）",
+  "finalSnapshot": "design/snapshots/after-p53-fix.json",
+  "counts": {
+    "wires": 57,
+    "segments": 179,
+    "components": 52,
+    "netLabels": 78,
+    "nets": 20,
+    "pinConnections": 86,
+    "drcTotal": 0
+  },
+  "netMapDiff": {
+    "vsBase_after-blind-fix": "0 keys differ (20/20 keys equal)",
+    "vsAfterRestore": "0 keys differ",
+    "vsAfterFeFix": "0 keys differ"
+  },
+  "p53Check": {
+    "tool": "scripts/audit/check-coincide.js",
+    "ok": true,
+    "tol": 0.01,
+    "pinCount": 132,
+    "labelCount": 82,
+    "pinCoincidences": 0,
+    "labelCoincidences": 0,
+    "allowedAxisAligned": { "pinSameXOnly": 117, "pinSameYOnly": 187 }
+  },
+  "wireAudit": {
+    "tool": "scripts/audit/wire-audit.js",
+    "overlapDiff": 0,
+    "tJunctionDiff": 0,
+    "endpointDiff": 0,
+    "diffPairShort": 0,
+    "pinsMidCrossCount": 88,
+    "suspectMergeCount": 13,
+    "crossingDiffCount": 8,
+    "labelsDangling": 0,
+    "note": "midCross/suspectMerge/crossing 与历史基线同类（既有走线形态），本轮未新增异常"
+  },
+  "fixes": [
+    {
+      "what": "GND 符号脚压在 C3.1 上（P53 违规）",
+      "how": "sch_SourcePrimitiveComponent.update 将 e1574 x:400→390；前端 sch_PrimitiveWire.create([[390,590,400,590]],'GND') 合并进既有 e1542 导线",
+      "persisted": true
+    },
+    {
+      "what": "GND 符号脚压在 C5.1 上（P53 违规）",
+      "how": "e1645 x:850→840；前端 sch_PrimitiveWire.create([[840,250,850,250]],'GND') 新线 9e070cd12ddf9bf3",
+      "persisted": true
+    },
+    {
+      "what": "合并导线后出现同 net 重复 Name 标签 → DRC ONENETNAME warn",
+      "how": "sch_SourcePrimitiveAttribute.removeNetLabel(3133e78c963b7751) + save；DRC 归零",
+      "persisted": true
+    },
+    {
+      "what": "隐藏导线重建自动生成的竖排 Name 标签",
+      "how": "前端 sch_PrimitiveAttribute.modify(id,{valueVisible:false})：e1585、2adb64f8c41a6986",
+      "persisted": true
+    }
+  ],
+  "persistence": {
+    "rootCause": "ONLINE 云端工程 sch_SourcePrimitiveWire.add/remove 与 removeNetLabel 不落盘（save() 返回 true、getPersistState 无 pending 仍会还原）；前端 sch_PrimitiveWire.create/delete、sch_PrimitiveAttribute.modify、sch_SourcePrimitiveComponent.update 可持久化",
+    "verification": "新 headless 会话 openProject + openDocument 重读：57 导线 / 20 网络 / 86 连接 / DRC 0，新线 id 1768f1d07631413e、ad50fe314cafb985 仍在",
+    "playbookRef": "P57"
+  },
+  "evidence": {
+    "snapshots": [
+      "design/snapshots/pre-restore.json",
+      "design/snapshots/after-restore.json",
+      "design/snapshots/after-fe-fix.json",
+      "design/snapshots/after-p53-fix.json"
+    ],
+    "checks": [
+      "design/p53-coincide.json",
+      "design/p53-wire-audit.json",
+      "design/p53-drc.json",
+      "design/p53-state.json",
+      "design/fe-wire-audit.json",
+      "design/fe-coincide.json"
+    ]
+  }
+}

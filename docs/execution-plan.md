@@ -29,7 +29,7 @@
 | E11 | 制造文件导出 | E10 | Gerber / 坐标 / 3D / BOM | 制造包 | 文件齐全、可打开 | 未开始 | — |
 | E12 | 交付打包 | 全部 | README / 验收表 / 测试案例 / 演示素材 | 仓库 | 满足赛事交付 5 项要求 | 未开始 | — |
 | **E13** | **网络标签防重叠 + 位置纠正** | E7a | ① **先补「标签↔标签 / 标签↔器件 / 标签↔电源符号」重叠检查**（当前无，见 P33）→ ② `snapshot.js` 存基线 → ③ 移动标签到不重叠位置 → ④ `diff-snapshot.py` + `wire-audit.js` + DRC 复验 | 重叠清单 + 补的检查项 + 标签新位置 | 标签两两不重叠；移动后 `netMap` **逐键不变**（挪位置不得改归属，P25）；DRC 不增 | **部分完成** | L-029 / L-030 |
-| **E14** | **器件相对坐标 + 网络相关性** | E3 | ① 器件坐标**分侧看**：SCH 是图纸单位、PCB 是 mm，不可混比 → ② `checkComponentOverlaps()` 只覆盖器件 AABB，不查导线/标签 → ③ 用 `netMap` 判去耦电容两端是否分别落在目标电源网与 GND | 位置核查表 + 去耦归属表 | 无器件 AABB 重叠；每个去耦电容两端分属「电源网 + GND」，无「一端悬空 / 两端同网」 | 未开始 | — |
+| **E14** | **器件相对坐标 + 网络相关性** | E3 | ① 器件坐标**分侧看**：SCH 是图纸单位、PCB 是 mm，不可混比 → ② `checkComponentOverlaps()` 只覆盖器件 AABB，不查导线/标签 → ③ 用 `netMap` 判去耦电容两端是否分别落在目标电源网与 GND | 位置核查表 + 去耦归属表 | 无器件 AABB 重叠；每个去耦电容两端分属「电源网 + GND」，无「一端悬空 / 两端同网」 | **已验收（UNO R3）** | L-038 |
 | **E15** | **未命名导线命名** | E9a | ① 筛 `net == ''` 的导线（**基线本来就有 7 根**：`e922`/`e927`/`e998`/`e1019`/`e2828`/`3ebc2393…`/`30966c8f…`）→ ② 按两端实际连接的引脚定名（别按排布推，P25）→ ③ 全直角线用 `modify({net})`，含斜线才 `remove + add`，零长线用 `addNetLabel`（P40/P41）→ ④ 验 `netMap` 成员 | 命名前后对照表（`docs/log.md` L-026） | 目标「位号.引脚」落到预期网络；**不得只凭网络数增加判成功**（判据：重命名归一后 `diff keys = 0`） | **已收口 7/7** | L-026 / L-030 |
 | **E16** | **原理图绘制前置准备 / 未标准化元件选型定型** | — | ① 盘点未标准化元件清单（缺 `Supplier Part` / 命名不统一 / 无选型理由）→ ② 明确电气与功能要求（缺信息先问用户）→ ③ **查数据手册**（极限值/推荐条件/关键参数/引脚/封装/典型电路，记录出处）→ ④ 立创候选比选（价/起订量/库存/交期/替代）→ ⑤ 用户确认 → ⑥ 写属性并统一命名 → ⑦ `netMap`/DRC 回归 → ⑧ 选型表入档（详见 `pending-flows.md` E 节）；并行：② PCB 大方向（板框/层数/分区/接口位置/走线优先级） | 选型表 + 需求问答清单 + PCB 方向草案 | 每个器件有 `Supplier Part` + 关键参数 + 选型理由 + 数据手册出处；同值命名统一；PCB 方向先于原理图定稿 | 未开始 | — |
 | **E17** | **从零绘制一张原理图（新工程）** | E16 | ① 器件检索拿 `Supplier Part` + 库 UUID → ② `lib_Symbol.getGeometry` 普查符号几何 → ③ 离线排布 + 碰撞预检（**必须含文字带**，P38）→ ④ `sch_SourcePrimitiveComponent/Wire.add` 写盘 → ⑤ `sch_SourcePin.setNoConnect` → ⑥ `getNetlist` 逐键比对 + `sch_Drc.check` → ⑦ `renderRegion` 目视 | `design/uno-plan.json`、`uno-r3-build-a/b/c.js`、整页 PNG、`design/uno-verify*.json` | 器件/导线/网络数自洽；`netMap` 逐键零差异；DRC 0 项；重排后 `netMap` 逐键不变 | **已验收** | L-023 |
@@ -56,6 +56,17 @@
 - **硬限制**：零长导线 `e2865`/`e2890` 不能 `add` 重建（`WIRE_GEOMETRY_INVALID`），`modify` 不落库；删除后两脚重合不连通并出 `OVERLAPPIN` fatal → 以 5 单位 stub 替代才恢复；`move-cluster.js` 已加 preflight `ZERO_LENGTH_WIRE` 阻断，并可选 `anchor`+`target` 参考锚点（原实现无参考坐标，仅 dx/dy）
 - 遗留（已于 L-037 处理）：~~两处零长线变 5 单位 stub~~ → 已删 stub，改为「电源符号外移 10 + 显式 net 导线（+5V/GND）并隐藏自动 Name 标签」；XIN 双标签已再删并 `save()` 固化。`after-led-cleanup.json` 对 `after-swap.json` `netMap` 逐键相同（20 网/86 连接），DRC 7 条全为页外 `OBJECTOUTSIDESHEET`。参考坐标 `anchor`+`target` 已正式化（成对校验、支持 `[x,y]`、返回 `anchorInfo.relative`/`anchorCheck`、脚本收尾 `save()`）。
 - 当前工程状态：U2 簇在页内原 LED 位 `(825~925,585)`；LED 簇在页外原 U2 位 `(1220~1325,635)`（要复位或保持待用户定）
+
+**E19/L-041 收尾（2026-12-18）**：两簇复位 + P53 两处引脚重合修复改用**前端接口**重做并固化（`sch_PrimitiveWire.create/delete`、`sch_PrimitiveAttribute.modify`、`sch_SourcePrimitiveComponent.update`；ONLINE 工程 Source 写不落盘，见 P57）。
+终态 `design/snapshots/after-p53-fix.json`：57 导线 / 179 段 / 52 器件 / 78 标签 / 20 网 / 86 连接 / DRC 0；`netMap` 对 `after-blind-fix` 逐键 0 diff；`check-coincide` ok（132 引脚 / 82 标签 / 0 重合）；汇总 `design/restore-result.json`。
+UNO R3 137 导线改用 `scripts/build/uno-r3-fe-rebuild.js`（前端 `create`）重建并新会话复核（`scripts/audit/verify-uno-fresh.js` → wires 137 / nets 38 / conns 137 / DRC 0）。
+
+**E14 进展（2026-12-17，L-038）**：UNO R3（`50890104…`）E14 核查完成并验收：
+- 分侧：SCH 图纸单位 30 器件（参考锚点 U1 中心 (760,470)，相对坐标见报告）；PCB1 存在但 `pcb_PrimitiveComponent.getAll()`=0（空板未同步），PCB mm 侧 N/A；
+- 重叠：`checkComponentOverlaps()` checked=30 / overlaps=[] / unchecked=[]；`wire-audit.js` 各项 0；`check-coincide.js` 引脚/标签坐标重合 0（P53）；DRC 0；
+- 去耦：C1(CH_V3/GND)、C6(+5V/GND)、C7(+3V3/GND)、C8(+5V/GND)、C9(+5V/GND) 全部「电源轨 + GND」PASS；C2(AREF/GND)、C3/C4(XTAL1/2+GND)、C5(DTR/RESET) 为非去耦功能电容，均无悬空/同网；
+- 产物：`design/uno-e14-report.md` / `.json`、`design/uno-e14-data.json`、`design/uno-coincide.json`、`design/uno-wire-audit.json`，脚本 `scripts/audit/e14-report.js` + `e14_summarize.py`；
+- 附带发现并修复：UNO 磁盘持久化无导线（build-b/c 未 `save()`）→ 重跑 build-b → `save-doc.js` → build-c → save，`getDocumentSource` 确认 WIRE=137/LINE=137，`netMap` 对 `uno-verify2.json` 逐键 0（详见 L-038 / P54）。
 
 **E13 进展（2026-12-15）**：① 的重叠检查已**产品化到像素层**——`design/analyze-overlap.py`
 （纯 stdlib，渲染图按固定配色分离 text/sym/wire/fill，判 `CLEAR / EDGE / OVERLAP` + `intrusionRatio`）。

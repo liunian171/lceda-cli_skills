@@ -1029,3 +1029,127 @@ netMap 对 bc-snapshot 逐键 diff = 0
 - 渲染：`led-before-cleanup.png` → `led-cluster-clean.png`（+5V/GND 各以 10 单位竖线接 R3.1/LED1.1，无灰点无竖排网名）；`xin-before-cleanup.png` → `xin-clean.png`。
 - 工具：`move-cluster.js` 的 `anchor`/`target` 正式化（必须成对、支持数组/组件 id/bbox、返回 `anchorInfo.relative` 与 `anchorCheck`、收尾 `sch_Document.save()`）；dryRun 验证 `anchor:e2654 target:[2200,100] → dx=1330,dy=-485`；只给 anchor 报 `ANCHOR_TARGET_BOTH_REQUIRED`。
 - 归因：`removeNetLabel` 后未 `save()` 是 XIN 标签复活的可能原因（后续源同步/reload 还原）；已把 `save()` 纳入清理收尾规范。
+
+---
+
+## L-038 · 新增 P53 布局规范（端子/标签不得坐标重合）+ UNO R3 解决 E14 + 发现并修复 UNO 导线未落盘丢失
+
+**日期**：2026-12-17 02:30 ｜ **工程**：UNO R3 `50890104b60a4ad58b9ec7504028c606`（会话 `bd13dde8-…`）｜ **性质**：规范新增 + 只读核查（E14）+ 重建落盘（UNO 导线恢复）
+
+### 0) 新增规范 P53（用户要求）
+
+- 条文：任意两个**元件引脚端点**之间、任意两个**网络标签**之间，不得 `Δx=0 且 Δy=0`（坐标重合）；仅共行/共列（单轴为 0）允许。
+- 依据：LED 簇两脚重合只能靠零长线（`WIRE_GEOMETRY_INVALID`，删后 `OVERLAPPIN` fatal，只能 P52 符号外移补救）；XIN `e1027` 双标签同点叠字且删后复活（L-036/L-037）。
+- 落点：`docs/cli-playbook.md` **P53**；`AGENTS.md` 硬约束第 11 条；新增只读检查脚本 `scripts/audit/check-coincide.js`（引脚两两 + 网络标签两两，`|dx|<=0.01 && |dy|<=0.01` 判违规，输出 `pinCoincidences` / `labelCoincidences` 与允许的共轴统计）。
+- 标签口径修正：器件自身也有 `key=Name` 属性（`={Value}`/器件名、parent=器件、x/y=0 占位），网络标签只取 `key==='Global Net Name'` 或 `key==='Name' 且 parent ∈ 导线 id`；否则会把 3 个器件属性误报为重合标签。
+
+### 1) UNO R3：E14 核查（结果全部通过）
+
+执行脚本（会话 `bd13dde8-…`，工程 `50890104…`；先 `openDocument('1ea7c759aced6d86')` 激活 P1）：
+- `scripts/audit/e14-report.js` → `design/uno-e14-data.json`：30 器件（+1 图框=31 对象、0 电源符号）/ 137 导线 / 137 网络标签 / 9 文本 / 38 网络 / 137 连接 / DRC 0；`checkComponentOverlaps()`：`checkedCount=30, overlaps=[], uncheckedComponents=[]`。
+- `scripts/audit/wire-audit.js` → `design/uno-wire-audit.json`：`overlap same/diff=0/0, tJunction=0, endpoint=0, pins.midCross=0, diffPairShort=0, labels dangling=0, labelDiffNetHit=0`。
+- `scripts/audit/check-coincide.js` → `design/uno-coincide.json`：`pinCoincidences=[]、labelCoincidences=[]`；允许的共轴：pinSameXOnly=552、pinSameYOnly=60。
+- `scripts/audit/e14_summarize.py` → `design/uno-e14-report.json` / `.md`：位置核查表（30 行，参考锚点 = U1 中心 (760,470)，列 x/y/相对 U1 的 dx,dy/引脚数/引脚包围盒）+ 去耦归属表 + 判据全部 `true`。
+
+**分侧（E14 ①）**：SCH 侧图纸单位（10 mil/单位）共 30 器件；工程树里存在 `PCB1`（uuid `fe8c60b4ce2be218`）但 `pcb_PrimitiveComponent.getAll()` = **0 个器件**（未同步/空板），无 mm 坐标可混比 → 本报告只列 SCH 侧，PCB 侧为 N/A。
+
+**去耦归属表（E14 ③，netMap 两端判据）**：
+
+| 位号 | Pin1 网络 | Pin2 网络 | 分类 | 目标轨 | 结论 |
+|---|---|---|---|---|---|
+| C1 | CH_V3 | GND | 去耦/旁路 | CH_V3 | PASS |
+| C2 | AREF | GND | 非去耦功能电容（AREF 滤波） | - | PASS |
+| C3 | XTAL1 | GND | 非去耦功能电容（晶振负载） | - | PASS |
+| C4 | XTAL2 | GND | 非去耦功能电容（晶振负载） | - | PASS |
+| C5 | DTR | RESET | 复位耦合电容 | - | PASS |
+| C6 | +5V | GND | 去耦/旁路 | +5V | PASS |
+| C7 | +3V3 | GND | 去耦/旁路 | +3V3 | PASS |
+| C8 | +5V | GND | 去耦/旁路 | +5V | PASS |
+| C9 | +5V | GND | 去耦/旁路 | +5V | PASS |
+
+- 验收判据（E14）：无器件 AABB 重叠 ✓；每个去耦电容两端分属「电源轨 + GND」、无悬空/同网 ✓；无器件-导线（`midCross`）/导线-导线/标签问题 ✓；DRC 0 ✓。
+- 此轮**未移动任何 UNO 器件**，所以未触发 `move-cluster.js`；参考坐标沿用其 `anchor` 语义（锚点 U1 中心，相对坐标 = 对象坐标 − 锚点）。整页像素 `analyze-overlap` 汇总 `OVERLAP`（text 与 wire 整图混算无法归属，按 P45 不用于通过/失败判据；留 E20 文本↔图形口径）。
+
+### 2) 意外发现：UNO 磁盘持久化版本无导线（137 根丢失）→ 已重建并落盘
+
+- 首次读 UNO 数据：`sch_PrimitiveWire.getAll()` = **0**、网表所有 pin `net=""`、DRC 5 条 `CHECKFLOATPIN`；`getDocumentSource('eb8c348139fa9967')`（322330 字符）只有 `ATTR 918 / COMPONENT 31 / TEXT 9`，无 WIRE；现场快照 `design/snapshots/uno-broken-nowires.json`（0 导线 / 0 网络 / 0 连接 / 5 warn）。
+- 根因：`scripts/build/uno-r3-build-b.js` 与 `uno-r3-build-c.js` 用 Source 接口写入后**从未调用 `sch_Document.save()`**，且当时只验了内存；重载后导线丢失（器件/文本仍在磁盘）。已记 **P54**。
+- 恢复（复用原构建脚本，重建后保存并验磁盘）：
+  1. `scripts/build/uno-r3-build-b.js` → `ok:137, fail:[], wireCount:137`；
+  2. `scripts/fix/save-doc.js` → `saveRet:true, wireCount:137`（新脚本）；
+  3. `scripts/build/uno-r3-build-c.js` → `ncDone:13, ncFail:[], netCount:38, expectNetCount:38, diffs:[], drc:{n:0}, wireCount:137`；
+  4. 再 `save-doc.js` → `saveRet:true`；
+  5. 磁盘回执 `getDocumentSource('eb8c348139fa9967')` → `len 414408, types: {DOCHEAD:1, CANVAS:1, ATTR:1055, COMPONENT:31, TEXT:9, WIRE:137, LINE:137}`；
+  6. 与 `design/uno-verify2.json` 比 `netMap`：38 键逐键 diff=0；快照 `design/snapshots/uno-after-e14.json`：137 导线 / 137 段 / 38 网络 / 137 连接 / DRC 0（`labelCount 164` 含 27 个器件 Name 属性，网络标签实为 137）。
+- 结论：UNO 已恢复到构建时状态并可持久化；E14 全部通过。新增脚本 `scripts/audit/check-coincide.js`、`scripts/audit/e14-report.js`、`scripts/audit/e14_summarize.py`、`scripts/fix/save-doc.js`。
+
+---
+
+## L-039 · CLI 多任务/并发能力核实：同会话 `invoke` 真并行、不排队、无锁 → 新增 P55
+
+**日期**：2026-12-17 02:32 ｜ **工程**：只读（会话 `bd13dde8-…` 用户 UNO 窗口，未改任何工程数据）｜ **性质**：CLI 能力实测 + 文档沉淀
+
+### 0) CLI 命令/能力面核实（`--help` 原文）
+
+- `session list|close|abort`：每个编辑器窗口一个 session；`close --destroy` 用于不保留窗口的批处理（help 明确警告否则每次泄漏一个窗口+渲染器），`abort` 是唯一硬杀（丢未保存）。
+- `invoke --timeout`：到期返回 `REQUEST_TIMEOUT`，**代码不中断、晚到结果丢弃**（`executionState`）；参数无 concurrency/queue 类选项，`--search parallel|concurrency|queue|lock` 无并发命令。
+- `--mcp http`：stateless HTTP 多客户端。
+- `doctor`：`connected:true, bridgeVersion 4.1.128`。
+- `session list`：当前 2 个 `alive` 均为 `origin:user` —— `bd13dde8-…`（UNO R3 原理图）、`7a6e0608-…`（USB 拓展坞）。
+
+### 1) 同会话并发实测（只读）
+
+同一会话 `bd13dde8-…` 同时发两条 `invoke`，各 `await setTimeout(3000)`：
+
+| 调用 | t0 | t1 | durationMs |
+|---|---|---|---|
+| A | 1797445891047 | 1797445894813 | 3771 |
+| B | 1797445891641 | 1797445894814 | 3177 |
+
+t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行应有 ~3s 起始差）；`__CLI__.args` 不串（A 得 A / B 得 B）。
+
+### 2) 结论与硬约束（写入 P55）
+
+- 可并行：多会话（已验证并行分工）、同会话并发 invoke（本实测）、单 invoke 内 `Promise.all`。
+- 不可：同工程双窗口（P2）、一会话跨文档（P1）。
+- 并发同会话**无锁无队列** → 并发只读安全，并发写可能交错，需调用方自串行（**推断，未实测**）；`--timeout` ≠ 取消；客户端重启 headless 会话失效需重连（P3）；批量 `open` 必须 `session close --destroy`。
+- 并发上限未压测（未验证）；无内置并发参数。
+- 落点：`docs/cli-playbook.md` **P55**。
+
+---
+
+## L-040 · 同工程多子代理分簇并行写可行性结论 → 新增 P56
+
+**日期**：2026-12-17 02:37 ｜ **性质**：机制分析（只读，无工程改动）
+
+- 结论：**同工程多子代理并行写不同元件簇不可行**（P2 同工程不能双会话 → 无法一簇一会话；P55 同会话并发无锁无队列 → 写交错；`netMap`/DRC/`save`/回滚全工程共享 → 验收与回滚无法按簇隔离；P48 重画换 id、跨簇大网整键）。
+- 簇划分条件：器件 + 独占导线 + 独占标签 id 清单，图元级互不重叠；跨簇只共享网络名（与 `move-cluster.js` 显式清单一致）。
+- 可行：A 单写者串行分簇（推荐）、B 并行只读 + 离线快照、C 副本分支改完按显式清单重放合入（id 稳定性未验证）；真并行只能跨工程。
+- 落点：`docs/cli-playbook.md` **P56**。
+
+---
+
+## L-041 · 云端工程持久化机制定位（P57）+ USB 两簇复位/两处引脚重合修复 + UNO E14 验收与 137 导线前端重建
+
+**日期**：2026-12-17 ~ 12-18 ｜ **工程**：USB 拓展坞原件 `c963cd81…`（ONLINE）、UNO R3 `50890104…`（用户窗口 + 独立 headless 复核）
+
+### 1) 根因：ONLINE 工程 Source 写不持久（→ P57）
+
+- 四轮复测：同一 headless 会话里 `sch_SourcePrimitiveWire.add/remove`、`sch_SourcePrimitiveAttribute.removeNetLabel` 即时生效、`sch_Document.save()` 返回 true、`getPersistState` 无 pending，但 `session close --destroy` 后新开会话（新进程）或用户窗口重开标签页，改动**全部还原**（旧 id `e2865`/`e2890`/`fa5d8e1e`/`5dc9205e` 复活）；`setDocumentSource` 回写无效；`waitForPersistReady()` 返回 `{notApplicable:true}`。
+- 可用通道：前端 `sch_PrimitiveWire.create/delete`、`sch_PrimitiveAttribute.modify(id,{valueVisible:false})`、`sch_SourcePrimitiveComponent.update`（器件 x/y）→ 新会话/重开标签页后仍在。
+- 副作用：`create` 合并进同 net 导线组可能留下重复 Name 标签 → DRC `ONENETNAME`；用 `removeNetLabel` + save 清掉。
+- 落点：`docs/cli-playbook.md` **P57**；P54 加「云端工程例外」注。
+
+### 2) USB 拓展坞：两簇复位 + 两处 P53 重合修复（→ `design/restore-result.json`）
+
+- U2 簇回 `(825~925,585)`、LED_A 簇回页外原位；子代理（general-purpose-1）用旧 Source 接口做的 `after-restore` 验收正确但未持久，本轮改用前端接口重做。
+- 删 4 根零长/空网线 → 前端建 `+5V` `[825,595,825,585]`、`GND` `[930,585,930,575]`。
+- `check-coincide` 报两处引脚重合（P53）：GND 符号 `e1574.1` 压 `C3.1 (400,590)`、`e1645.1` 压 `C5.1 (850,250)` → 符号 x 各移 -10（`{400,590}`→`{390,590}`、`{850,250}`→`{840,250}`），前端补 `GND` 导线 `[390,590,400,590]`（并入 e1542）与 `9e070cd12ddf9bf3 [850,250,840,250]`；新标签 `e1585`/`2adb64f8c41a6986` 隐藏；重复标签 `3133e78c963b7751` 删除。
+- 终态 `design/snapshots/after-p53-fix.json`：**57 导线 / 179 段 / 52 器件 / 78 标签 / 20 网络 / 86 连接 / DRC 0**；`netMap` 对 `after-blind-fix`、`after-restore`、`after-fe-fix` 逐键 **0 diff**；`check-coincide` ok=true（132 引脚 / 82 标签 / 0 重合 / 共轴 117+187）；`wire-audit` overlap/tJunction/endpoint/diffPairShort/labels dangling 全 0，pins.midCross 88、suspectMerge 13、crossing 8（与历史基线同型，未新增）；新会话复核仍在。
+
+### 3) UNO R3 E14 验收 + 137 导线重建
+
+- `design/uno-e14-report.md/.json`：位置核查表（锚点 U1 中心 `(760,470)`，SCH 图纸单位 30 器件）、去耦归属表 C1(CH_V3/GND)/C6(+5V/GND)/C7(+3V3/GND)/C8(+5V/GND)/C9(+5V/GND) PASS；C2(AREF/GND)、C3/C4(XTAL1/2+GND)、C5(DTR/RESET) 非去耦功能电容，无悬空/同网；判据全 true。`checkComponentOverlaps` checked=30 / overlaps=[] / unchecked=[]；PCB1 `pcb_PrimitiveComponent.getAll()`=0（空板未同步，mm 侧 N/A）。
+- 用户窗口发现 UNO 导线=0（此前 Source 写丢失）→ 由 `design/uno-plan.json` 生成 `scripts/build/uno-r3-fe-rebuild.js`（137 条，`sch_PrimitiveWire.create([[x1,y1,x2,y2]], net)`）在用户会话重建：137 导线 / 38 网 / 137 连接 / DRC 0；`netMap` 对 `design/uno-verify2.json` 38 键逐键 0 diff；`check-coincide` 150 引脚 / 137 标签 / 0 重合；`wire-audit` 各项 0。
+- 持久化复核：用户窗口 `closeDocument + openDocument` 重开仍 137 导线；独立新 headless 会话 `92d7a8d0…` 跑 `scripts/audit/verify-uno-fresh.js` → `{open:true, comps:31, wires:137, nets:38, conns:137, drcN:0}`。
+- 脚本归档：`scripts/build/gen-uno-fe.py`、`scripts/build/uno-r3-fe-rebuild.js`、`scripts/audit/verify-uno-fresh.js`；删除 `design/_*` 临时文件。

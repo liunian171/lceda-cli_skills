@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"ok":false,"tol":0.01,"pinCount":132,"labelCount":82,"pinCoincidences":[{"a":"GND.1","b":"C3.1","compA":"e1574","compB":"e1468","x":400,"y":590},{"a":"GND.1","b":"C5.1","compA":"e1645","compB":"e1621","x":850,"y":250}],"labelCoincidences":[],"allowedAxisAligned":{"pinSameXOnly":119,"pinSameYOnly":185}},"logs":[],"durationMs":313}

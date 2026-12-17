@@ -1,0 +1,919 @@
+{
+  "project": {
+    "uuid": "50890104b60a4ad58b9ec7504028c606",
+    "friendlyName": "Arduino UNO R3 最小系统板 · 原理图",
+    "name": "流年171/Arduino UNO R3 最小系统板 · 原理图"
+  },
+  "anchor": {
+    "ref": "U1",
+    "x": 760,
+    "y": 470,
+    "note": "相对坐标 = 器件中心 - U1中心（SCH 图纸单位，10 mil/单位）"
+  },
+  "counts": {
+    "componentObjects": 31,
+    "realComponents": 30,
+    "symbols": 0,
+    "frames": 1,
+    "wires": 137,
+    "labels": 137,
+    "visibleNetLabels": 137,
+    "texts": 9,
+    "nets": 38,
+    "connections": 137,
+    "drc": 0
+  },
+  "sides": {
+    "SCH": "图纸单位（10 mil/单位），30 器件，坐标为 SCH 坐标",
+    "PCB": {
+      "doc": "PCB1",
+      "uuid": "fe8c60b4ce2be218",
+      "pcbCompCount": 0,
+      "note": "PCB 侧为空（0 器件、未从原理图同步），无 mm 坐标可与 SCH 图纸单位混比；本表只列 SCH 侧"
+    }
+  },
+  "positionTable": [
+    {
+      "ref": "C1",
+      "name": "CL10B104KB8NNNC",
+      "key": "C_100N",
+      "lcsc": "C1591",
+      "x": 450,
+      "y": 770,
+      "relU1": [
+        -310,
+        300
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        770,
+        470,
+        770
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "C2",
+      "name": "CL10B104KB8NNNC",
+      "key": "C_100N",
+      "lcsc": "C1591",
+      "x": 450,
+      "y": 720,
+      "relU1": [
+        -310,
+        250
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        720,
+        470,
+        720
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "C3",
+      "name": "CC0603JRNPO9BN220",
+      "key": "C_22P",
+      "lcsc": "C105620",
+      "x": 450,
+      "y": 515,
+      "relU1": [
+        -310,
+        45
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        435,
+        515,
+        465,
+        515
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "C4",
+      "name": "CC0603JRNPO9BN220",
+      "key": "C_22P",
+      "lcsc": "C105620",
+      "x": 450,
+      "y": 465,
+      "relU1": [
+        -310,
+        -5
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        435,
+        465,
+        465,
+        465
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "C5",
+      "name": "CL10B104KB8NNNC",
+      "key": "C_100N",
+      "lcsc": "C1591",
+      "x": 450,
+      "y": 365,
+      "relU1": [
+        -310,
+        -105
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        365,
+        470,
+        365
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "C6",
+      "name": "CL21A106KAYNNNE_C2922480",
+      "key": "C_10U",
+      "lcsc": "C2922480",
+      "x": 180,
+      "y": 240,
+      "relU1": [
+        -580,
+        -230
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        160,
+        240,
+        200,
+        240
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "C7",
+      "name": "CL21A106KAYNNNE_C2922480",
+      "key": "C_10U",
+      "lcsc": "C2922480",
+      "x": 180,
+      "y": 190,
+      "relU1": [
+        -580,
+        -280
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        160,
+        190,
+        200,
+        190
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "C8",
+      "name": "CL10B104KB8NNNC",
+      "key": "C_100N",
+      "lcsc": "C1591",
+      "x": 450,
+      "y": 670,
+      "relU1": [
+        -310,
+        200
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        670,
+        470,
+        670
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "C9",
+      "name": "CL10B104KB8NNNC",
+      "key": "C_100N",
+      "lcsc": "C1591",
+      "x": 450,
+      "y": 620,
+      "relU1": [
+        -310,
+        150
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        620,
+        470,
+        620
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "D1",
+      "name": "SS14_C9900014631",
+      "key": "D_SS14",
+      "lcsc": "C9900014631",
+      "x": 160,
+      "y": 470,
+      "relU1": [
+        -600,
+        0
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        140,
+        470,
+        180,
+        470
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "J1",
+      "name": "Type-C-16P",
+      "key": "TYPEC",
+      "lcsc": "C9900216560",
+      "x": 110,
+      "y": 640,
+      "relU1": [
+        -650,
+        170
+      ],
+      "pinCount": 16,
+      "pinBBox": [
+        80,
+        570,
+        140,
+        720
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "J2",
+      "name": "PZ254V-11-08P",
+      "key": "HDR_8",
+      "lcsc": "C492407",
+      "x": 1050,
+      "y": 700,
+      "relU1": [
+        290,
+        230
+      ],
+      "pinCount": 8,
+      "pinBBox": [
+        1030,
+        665,
+        1030,
+        735
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "J3",
+      "name": "PZ254V-11-06P",
+      "key": "HDR_6",
+      "lcsc": "C492405",
+      "x": 1050,
+      "y": 540,
+      "relU1": [
+        290,
+        70
+      ],
+      "pinCount": 6,
+      "pinBBox": [
+        1030,
+        515,
+        1030,
+        565
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "J4",
+      "name": "PZ254V-11-08P",
+      "key": "HDR_8",
+      "lcsc": "C492407",
+      "x": 1050,
+      "y": 400,
+      "relU1": [
+        290,
+        -70
+      ],
+      "pinCount": 8,
+      "pinBBox": [
+        1030,
+        365,
+        1030,
+        435
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "J5",
+      "name": "PZ254V-11-10P",
+      "key": "HDR_10",
+      "lcsc": "C492409",
+      "x": 1050,
+      "y": 250,
+      "relU1": [
+        290,
+        -220
+      ],
+      "pinCount": 10,
+      "pinBBox": [
+        1030,
+        205,
+        1030,
+        295
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "J6",
+      "name": "PZ254V-12-06P-RD",
+      "key": "HDR_2X3",
+      "lcsc": "C41355731",
+      "x": 920,
+      "y": 760,
+      "relU1": [
+        160,
+        290
+      ],
+      "pinCount": 6,
+      "pinBBox": [
+        900,
+        750,
+        940,
+        770
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "LED1",
+      "name": "KT-0603G",
+      "key": "LED_G",
+      "lcsc": "C12624",
+      "x": 450,
+      "y": 220,
+      "relU1": [
+        -310,
+        -250
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        220,
+        470,
+        220
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "LED2",
+      "name": "KT-0603Y",
+      "key": "LED_Y",
+      "lcsc": "C2287",
+      "x": 450,
+      "y": 120,
+      "relU1": [
+        -310,
+        -350
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        115,
+        470,
+        115
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "R1",
+      "name": "0603WAF220JT5E",
+      "key": "R_22R",
+      "lcsc": "C23345",
+      "x": 300,
+      "y": 520,
+      "relU1": [
+        -460,
+        50
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        280,
+        520,
+        320,
+        520
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "R2",
+      "name": "0603WAF220JT5E",
+      "key": "R_22R",
+      "lcsc": "C23345",
+      "x": 300,
+      "y": 470,
+      "relU1": [
+        -460,
+        0
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        280,
+        470,
+        320,
+        470
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "R3",
+      "name": "0603WAF5101T5E",
+      "key": "R_5K1",
+      "lcsc": "C23186",
+      "x": 300,
+      "y": 420,
+      "relU1": [
+        -460,
+        -50
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        280,
+        420,
+        320,
+        420
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "R4",
+      "name": "0603WAF5101T5E",
+      "key": "R_5K1",
+      "lcsc": "C23186",
+      "x": 300,
+      "y": 370,
+      "relU1": [
+        -460,
+        -100
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        280,
+        370,
+        320,
+        370
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "R5",
+      "name": "0603WAF1002T5E",
+      "key": "R_10K",
+      "lcsc": "C25804",
+      "x": 450,
+      "y": 415,
+      "relU1": [
+        -310,
+        -55
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        415,
+        470,
+        415
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "R6",
+      "name": "0603WAF1001T5E",
+      "key": "R_1K",
+      "lcsc": "C21190",
+      "x": 450,
+      "y": 170,
+      "relU1": [
+        -310,
+        -300
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        170,
+        470,
+        170
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "R7",
+      "name": "0603WAF1001T5E",
+      "key": "R_1K",
+      "lcsc": "C21190",
+      "x": 450,
+      "y": 70,
+      "relU1": [
+        -310,
+        -400
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        70,
+        470,
+        70
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "SW1",
+      "name": "TS-1187A-B-A-B",
+      "key": "SW",
+      "lcsc": "C318884",
+      "x": 450,
+      "y": 300,
+      "relU1": [
+        -310,
+        -170
+      ],
+      "pinCount": 4,
+      "pinBBox": [
+        430,
+        280,
+        470,
+        310
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "U1",
+      "name": "ATMEGA328P-AU",
+      "key": "U_MCU",
+      "lcsc": "C14877",
+      "x": 760,
+      "y": 470,
+      "relU1": [
+        0,
+        0
+      ],
+      "pinCount": 32,
+      "pinBBox": [
+        590,
+        395,
+        930,
+        545
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "U2",
+      "name": "CH340C",
+      "key": "U_USB",
+      "lcsc": "C84681",
+      "x": 300,
+      "y": 640,
+      "relU1": [
+        -460,
+        170
+      ],
+      "pinCount": 16,
+      "pinBBox": [
+        255,
+        605,
+        345,
+        675
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "U3",
+      "name": "AMS1117-3.3",
+      "key": "U_LDO",
+      "lcsc": "C2891839",
+      "x": 180,
+      "y": 300,
+      "relU1": [
+        -580,
+        -170
+      ],
+      "pinCount": 4,
+      "pinBBox": [
+        120,
+        290,
+        230,
+        310
+      ],
+      "side": "SCH"
+    },
+    {
+      "ref": "Y1",
+      "name": "ECS-160-18-5PXEN-TR",
+      "key": "XTAL",
+      "lcsc": "C2449895",
+      "x": 450,
+      "y": 565,
+      "relU1": [
+        -310,
+        95
+      ],
+      "pinCount": 2,
+      "pinBBox": [
+        430,
+        565,
+        470,
+        565
+      ],
+      "side": "SCH"
+    }
+  ],
+  "overlapCheck": {
+    "api": "sch_Document.checkComponentOverlaps()",
+    "checkedCount": 30,
+    "overlaps": [],
+    "uncheckedComponents": [],
+    "note": "只覆盖器件 AABB，不查导线/标签；导线/标签由 wire-audit + check-coincide + 像素补查"
+  },
+  "wireAudit": {
+    "overlap": {
+      "sameCount": 0,
+      "diffCount": 0,
+      "same": [],
+      "diff": []
+    },
+    "tJunction": {
+      "sameCount": 0,
+      "diffCount": 0,
+      "same": [],
+      "diff": []
+    },
+    "endpoint": {
+      "sameCount": 0,
+      "diffCount": 0,
+      "diff": []
+    },
+    "pinsMidCross": 0,
+    "diffPairShort": {
+      "count": 0,
+      "items": []
+    },
+    "labelsDangling": 0,
+    "labelsDiffNetRectHit": 0,
+    "wireNetVsNetlist": {
+      "declaredButMissing": [],
+      "emptyNetWires": []
+    }
+  },
+  "coincide": {
+    "pinCoincidences": [],
+    "labelCoincidences": [],
+    "allowedAxisAligned": {
+      "pinSameXOnly": 552,
+      "pinSameYOnly": 60
+    }
+  },
+  "decouplingTable": [
+    {
+      "ref": "C1",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "CH_V3"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "pinNets": {
+        "1": "CH_V3",
+        "2": "GND"
+      },
+      "allPinsNetted": true,
+      "distinctNets": true,
+      "class": "去耦/旁路（电源轨 + GND）",
+      "targetRail": "CH_V3",
+      "isDecoupling": true,
+      "verdict": "PASS"
+    },
+    {
+      "ref": "C2",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "AREF"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "pinNets": {
+        "1": "AREF",
+        "2": "GND"
+      },
+      "allPinsNetted": true,
+      "distinctNets": true,
+      "class": "非去耦功能电容（AREF + GND）",
+      "targetRail": null,
+      "isDecoupling": false,
+      "verdict": "PASS"
+    },
+    {
+      "ref": "C3",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "XTAL1"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "pinNets": {
+        "1": "XTAL1",
+        "2": "GND"
+      },
+      "allPinsNetted": true,
+      "distinctNets": true,
+      "class": "非去耦功能电容（XTAL1 + GND）",
+      "targetRail": null,
+      "isDecoupling": false,
+      "verdict": "PASS"
+    },
+    {
+      "ref": "C4",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "XTAL2"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "pinNets": {
+        "1": "XTAL2",
+        "2": "GND"
+      },
+      "allPinsNetted": true,
+      "distinctNets": true,
+      "class": "非去耦功能电容（XTAL2 + GND）",
+      "targetRail": null,
+      "isDecoupling": false,
+      "verdict": "PASS"
+    },
+    {
+      "ref": "C5",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "DTR"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "RESET"
+        }
+      ],
+      "pinNets": {
+        "1": "DTR",
+        "2": "RESET"
+      },
+      "allPinsNetted": true,
+      "distinctNets": true,
+      "class": "复位耦合电容（DTR + RESET，两端均非电源/GND）",
+      "targetRail": null,
+      "isDecoupling": false,
+      "verdict": "PASS"
+    },
+    {
+      "ref": "C6",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "+5V"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "pinNets": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "allPinsNetted": true,
+      "distinctNets": true,
+      "class": "去耦/旁路（电源轨 + GND）",
+      "targetRail": "+5V",
+      "isDecoupling": true,
+      "verdict": "PASS"
+    },
+    {
+      "ref": "C7",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "pinNets": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "allPinsNetted": true,
+      "distinctNets": true,
+      "class": "去耦/旁路（电源轨 + GND）",
+      "targetRail": "+3V3",
+      "isDecoupling": true,
+      "verdict": "PASS"
+    },
+    {
+      "ref": "C8",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "+5V"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "pinNets": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "allPinsNetted": true,
+      "distinctNets": true,
+      "class": "去耦/旁路（电源轨 + GND）",
+      "targetRail": "+5V",
+      "isDecoupling": true,
+      "verdict": "PASS"
+    },
+    {
+      "ref": "C9",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "+5V"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "pinNets": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "allPinsNetted": true,
+      "distinctNets": true,
+      "class": "去耦/旁路（电源轨 + GND）",
+      "targetRail": "+5V",
+      "isDecoupling": true,
+      "verdict": "PASS"
+    }
+  ],
+  "criteria": {
+    "AABB无重叠": true,
+    "引脚端点无重合(P53)": true,
+    "网络标签无坐标重合(P53)": true,
+    "每个去耦电容两端分属电源网+GND": true,
+    "无悬空/同网电容": true,
+    "导线审计无短接/重叠": true,
+    "DRC 0": true
+  },
+  "allPass": true
+}

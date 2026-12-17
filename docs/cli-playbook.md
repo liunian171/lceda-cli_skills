@@ -1166,3 +1166,139 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 **最终状态**：`design/snapshots/after-led-cleanup.json`：57 导线 / 177 段 / 20 网 / 86 连接；`netMap` 与 `after-swap` 逐键相同；DRC 7 条全为 `OBJECTOUTSIDESHEET`（LED 簇在页外，R3/LED1/+5V/GND/LED_A/+5V 导线/GND 导线），无 `ONENETNAME`、无 fatal。证据：`design/led-cleanup-result.json`，截图 `design/shots/led-before-cleanup.png` → `led-cluster-clean.png`、`xin-before-cleanup.png` → `xin-clean.png`。
 
 **参考坐标（`move-cluster.js` 正式支持）**：`anchor` + `target` 必须同时给（只给一个报 `ANCHOR_TARGET_BOTH_REQUIRED`）；`anchor` 支持 `bbox-min`/`bbox-center`/组件 id/`{x,y}`/`[x,y]`，`target` 支持 `{x,y}`/`[x,y]`；返回 `anchorInfo.relative`（各对象相对 anchor 的坐标，便于换位/复位核对）与 `anchorCheck`（`hitTarget`/`relPreserved`）；脚本收尾自动 `sch_Document.save()`。
+
+---
+
+### P53 · 布局规范：任意两元件引脚端点、任意两网络标签不得坐标重合（Δx=0 ∧ Δy=0） ★布局硬约束
+
+**规范条文**
+
+- 任意两个**元件引脚端点**之间：不得 `Δx=0 且 Δy=0`（坐标重合）；仅共行或共列（仅一个轴为 0）允许，例如同一排引脚同 y、同一列标签同 x、水平导线两端同 y。
+- 任意两个**网络标签**（`key=Name` / `Global Net Name`）之间：同样不得坐标重合。
+- 判据：对所有引脚端点两两、所有标签两两计算 `(dx,dy)`，`|dx|<=0.01 && |dy|<=0.01` 即违规（栅格 10 单位下等价于 `dx+dy=0`）。正例：LED 清理后 R3.1 `(825,585)` 与 `+5V` 符号脚 `(825,595)`：`dx=0, dy=10` 合法；LED_A 标签 `(865,585)` 与导线同 y，合法。
+- 适用范围：SCH 坐标（图纸单位）；布局/移动/重建前预检，不是事后补救。
+
+**为什么禁止**
+
+| 重合对象 | 直接后果 | 实测出处 |
+|---|---|---|
+| 两引脚端点重合 | 两脚间只能用**零长导线**相连；`Wire.add` 判 `WIRE_GEOMETRY_INVALID: 导线长度为 0`（0.1 单位也按栅格判 0），`modify` 不落库、`create` 失败；删后两脚只是几何重合 → 网表断连 + DRC `OVERLAPPIN` fatal；整体平移时脚本必须 preflight `ZERO_LENGTH_WIRE` 拒跑 | L-036 / P51 |
+| 引脚与电源符号脚重合 | 同上（LED 簇 `+5V`/`GND` 就是符号脚压在 R3.1/LED1.1 上）；事后只能靠「符号外移 10 + 显式 net 导线 + 隐藏自动 Name」补救，且容易残留空 stub、灰点、竖排网名 | L-037 / P52 |
+| 两网络标签坐标重合 | 两个文字框叠在同一锚点：渲染叠字、`ONENETNAME`/重复标签难察觉；删除时可能只删掉一个，另一个在源同步/重载后复活（XIN `e1027` 与 `5f815a5f…`） | L-036 / L-037 |
+
+**执行口径**
+
+1. 布局阶段把器件引脚、符号脚、标签全部落在 10 单位栅格上，**一个坐标点只放一个对象**。
+2. 发现引脚/符号脚重合 → 改布局（挪器件或用 `move-cluster.js` 的 `anchor`+`target` 整体落位让引脚分开），再补**两端都落引脚、长度 ≥10 的正规导线**；禁止用零长线、空 net stub 或重合标签绕过。
+3. 发现两标签重合 → 删多余标签后必须 `sch_Document.save()` 固化，再回读确认只剩 1 个（P52）。
+4. 码放/移动后的回归里同时看：DRC `OVERLAPPIN`/`ONENETNAME` 为 0、`netMap` 逐键不变、以及所有引脚对/标签对的坐标重合计数 = 0。
+
+---
+
+### P54 · Source 写操作后必须显式 `sch_Document.save()`；持久化看磁盘源数据，不看内存回读 ★持久化 ★避坑
+
+**事件（2026-12-17，L-038）**：在 UNO R3 工程做 E14 核查时，会话里读到 30 器件 + 9 文本，但 `sch_PrimitiveWire.getAll()` = **0**、网表 pin 全部 `net=""`、DRC 5 条 `CHECKFLOATPIN`；用 `sys_FileManager.getDocumentSource('eb8c…')` 回读磁盘源数据（322330 字符）只有 `ATTR 918 / COMPONENT 31 / TEXT 9`，**没有任何 WIRE 对象**。历史验收 `design/uno-verify2.json` 是 137 导线 / 38 网络 / 137 连接 / DRC 0。
+
+**根因**：`scripts/build/uno-r3-build-b.js`（`sch_SourcePrimitiveWire.add` ×137）与 `uno-r3-build-c.js`（NC + 验收）**从未调用 `sch_Document.save()`**；写入只在内存/当次会话生效，重启/重载后导线全失（器件与文本仍在磁盘）。此前所有单次验收只回读了内存对象，未验磁盘源数据，所以没发现。
+
+**修复与验证（可复现）**
+
+1. 重跑 `scripts/build/uno-r3-build-b.js` → `ok:137, fail:[], wireCount:137`；
+2. 跑 `scripts/fix/save-doc.js` → `saveRet:true`；
+3. 重跑 `scripts/build/uno-r3-build-c.js` → `ncDone:13, netCount:38, expectNetCount:38, diffs:[], drc:{n:0}, wireCount:137`；
+4. 再跑 `save-doc.js` → `saveRet:true, wireCount:137`；
+5. **磁盘回执**：`getDocumentSource('eb8c348139fa9967')` → `len 414408, types: {DOCHEAD:1, CANVAS:1, ATTR:1055, COMPONENT:31, TEXT:9, WIRE:137, LINE:137}`；
+6. 与历史 `design/uno-verify2.json` 比 `netMap`：38 键逐键 diff = **0**；快照 `design/snapshots/uno-after-e14.json`：137 导线 / 38 网络 / 137 连接 / DRC 0。
+
+**规范**
+
+- 任何 Source 写操作（`Wire.add/remove`、`removeNetLabel`、`setNoConnect`、`Component.update` 等）之后、宣称完成之前，必须 `await eda.sch_Document.save()`（已封装 `scripts/fix/save-doc.js`）。`move-cluster.js` / 清理脚本已自带 save；**从零构建脚本（build-b/c）没带，需要单独补这一步**。
+- **持久化判据是磁盘源数据**：`sys_FileManager.getDocumentSource(docUuid)` 里应有对应对象（导线看 `"type":"WIRE"` / `"LINE"` 数量）；内存 `getAll()`/DRC/网表全对 ≠ 已落盘。
+- 标签过滤注意：器件自身也有 `key=Name` 的属性（值为 `={Value}` 或器件名，`parentPrimitiveId` 为器件 id，x/y 可能为 0 占位），**网络标签**应判为 `key==='Global Net Name'`（挂符号）或 `key==='Name'` 且 `parentPrimitiveId` 在导线 id 集合内（本轮实测 UNO 共 137 个网络标签，另有 27 个器件 Name 属性会干扰计数）。
+
+
+> **云端工程例外（P57，2026-12-17）**：以上「`save()` 即固化」只对本地/离线工程成立；`ONLINE` 模式下 `sch_SourcePrimitiveWire.add/remove` 与 `removeNetLabel` 即使 `save()` 成功也不落盘（换会话即还原），须用前端 `sch_PrimitiveWire.create/delete`、`sch_PrimitiveAttribute.modify`，并以新会话重读验收。
+
+---
+
+### P55 · 多任务/并发：同会话 `invoke` **真并行不排队**、无锁；能力按「会话 / invoke / 文档」三层分 ★并发
+
+**实测（2026-12-17，L-039）**：同一会话 `bd13dde8-…`（用户开着的 UNO 原理图窗口，只读测试）同时发两个 `invoke`，各自 `const t0=Date.now(); await new Promise(r=>setTimeout(r,3000)); return {t0,t1:Date.now()}`：
+
+| 调用 | t0 | t1 | durationMs |
+|---|---|---|---|
+| A（`--args {"tag":"A"}`） | 1797445891047 | 1797445894813 | 3771 |
+| B（`--args {"tag":"B"}`） | 1797445891641 | 1797445894814 | 3177 |
+
+- 两条 t0 只差 **0.59s**（= 第二个 CLI 进程的启动开销），t1 只差 **1ms** → **两者是真正并发执行的**；若串行排队，B 应晚 ~3s 才进入代码。
+- `__CLI__.args` 按调用隔离（A 返回 A、B 返回 B，不串）——但两者跑在同一渲染进程的编辑上下文里，共享同一个 `eda` 对象。
+
+**能力分层（什么能并行、什么不能）**
+
+| 层 | 结论 | 依据 |
+|---|---|---|
+| 多会话（多窗口）并行 | ✅ 可并行，且已验证用于并行 agent 分工（原理图 3m41s / PCB 5m52s） | §D、P1 反推 |
+| 同会话并发 `invoke` | ✅ 真并行、不排队、无锁 | 本实测 |
+| 单次 `invoke` 内部 | ✅ JS 异步，可 `Promise.all` 并发调多个 API | `--code` 为 async 函数体 |
+| 同一工程开两个窗口 | ❌ 后开窗口「工程 ready 骗人、文档 ready 超时、网表空串」 | P2 |
+| 一个会话跨文档读 | ❌ 静默返回空串 → **一个文档一个会话** | P1 |
+| 并发度上限 / 并发参数 | `invoke` 无 concurrency/queue 选项（`--search` 也无）；上限**未压测** | 未验证 |
+
+**硬约束（由「不排队 + 共享上下文」推出，写操作尤要注意）**
+
+- **并发只读安全；并发写可能交错**（同线 `remove/add`、同属性 `update` 等互不知情）→ 写操作必须由调用方自行串行化（同一调用内顺序 `await`，或外层自加锁）。此条为**推断**，未拿正式工程做并发写测试。
+- **`--timeout` 不中断代码**：到期只放弃等待并丢弃晚到结果，后台可能仍在写数据（见 `invoke --help` 的 `executionState`）→ 不能把超时当「任务已取消 / 可安全重跑」；唯一硬中断是 `session abort`（杀窗口、丢未保存编辑）。
+- **多会话编排要带重连**：客户端重启后 headless 会话全失效（P3）→ `session list` → 不存在则 `open --headless true` + 重新 `openProject`。
+- **批量 `open` 循环必须传 `session close --destroy`**（help 原文警告：否则每次调用泄漏一个完整编辑器窗口 + 渲染器）。
+- 现状（2026-12-17 02:32）：`session list` 两个 `alive`，均为 `origin:user`（UNO 原理图 `bd13dde8-…`、USB 拓展坞 `7a6e0608-…`）；要并行两件事可在这两个不同工程的会话上跑，**同一工程受 P2 限制只能串行**。
+- MCP 路径 `--mcp http` 是 stateless HTTP 多客户端，但落到同一会话时并发性质同上。
+
+---
+
+### P56 · 多个子代理「同工程分簇并行写」不可行；可并行只读 + 单写者串行落簇 ★并行边界
+
+**结论**：同一工程不能多子代理并行写不同元件簇；可行的是「只读并行 + 一个写者按簇串行」或「副本分支改完再合入」。
+
+**为什么不行**
+
+| 障碍 | 依据 |
+|---|---|
+| 同工程第二个会话读不到（工程 ready 骗人、文档 ready 超时、网表空串）→ 无法一簇一会话 | P2 |
+| 同会话并发不排队无锁 → 写操作会交错 | P55 |
+| `netMap`/DRC/`save()`/回滚（快照、`.epro2`）全工程共享 → 验收与回滚无法按簇隔离 | P52、P55 |
+| 重画导线换新 id + 标签自动重建；`GND`/`+5V` 等跨簇大网的 `netMap` 是整键 → 簇间共享图元会互相干扰 | P48 |
+
+**簇的划分条件**：簇 = 器件 id 清单 + 独占导线 id 清单 + 独占标签 id 清单，图元级互不重叠；跨簇只能共享网络名，不能共享图元（显式清单模型与 `move-cluster.js` 一致）。
+
+**可行路径**
+
+| 方案 | 并行度 | 备注 |
+|---|---|---|
+| A. 一个写者串行分簇（推荐） | 写串行；子代理可并行做只读分析/出方案/写校验脚本 | 每簇 `snapshot → 改 → netMap 逐键 diff → DRC → save` |
+| B. 并行只读 + 离线快照 | 真并行、无冲突 | 各代理读 `design/snapshots/*.json` 离线分析（同 L-006 经验） |
+| C. 副本分支再合入 | 真并行写（各副本独立） | `.epro2` 导入副本 → 主线按显式清单重放合入；副本/主线 id 稳定与重放方式**未验证**，只适合大改 |
+
+**真并行只能跨工程**（如当前 UNO 与 USB 拓展坞两个独立会话可同时跑）；同工程受 P2 限制只能串行。
+
+---
+
+### P57 · **云端（ONLINE）工程：Source 写不持久、前端 Primitive 写才持久**；验收必须换新会话/重开图页 ★持久化 ★避坑 ★本轮根因
+
+**实测（2026-12-17，L-041）**：USB 拓展坞（`c963cd81…`，`ONLINE` 模式）反复出现「同一会话验收全对、重开就还原」。四轮复测定位到写接口分叉：
+
+| 接口 | 同会话回读 | `save()` 后 | 新会话 / 重开标签页 | 判定 |
+|---|---|---|---|---|
+| `sch_SourcePrimitiveWire.add/remove` | 生效 | `save()` 返回 true、`getPersistState` 无 pending | **全部还原**（旧 id `e2865`/`e2890`/`fa5d8e1e`/`5dc9205e` 复活） | ❌ 不持久 |
+| `sch_SourcePrimitiveAttribute.removeNetLabel` | 生效 | 同上 | 标签复活 | ❌ 不持久 |
+| `sch_SourcePrimitiveComponent.update`（器件 x/y） | 生效 | 同上 | **仍在** | ✅ 持久 |
+| 前端 `sch_PrimitiveWire.create(line, net)` | 生效（并自动并入同端点导线组） | — | **仍在**（`57 导线`、新 id `1768f1d07631413e`/`ad50fe314cafb985`） | ✅ 持久 |
+| 前端 `sch_PrimitiveWire.delete(id)` | 生效 | — | 仍在 | ✅ 持久 |
+| 前端 `sch_PrimitiveAttribute.modify(id,{valueVisible:false})` | 生效 | — | 仍在 | ✅ 持久 |
+| `setDocumentSource` 回写 | 无效果 | — | — | ❌ 服务端不认 |
+
+- `sch_SourceDocument.waitForPersistReady()` 对云端非 folder 工程返回 `{notApplicable:true}`：**不是失败，也不代表已落盘**。
+- `sch_PrimitiveAttribute.delete` 对属性图元无效（文档注明）；隐藏标签用 `modify(id,{valueVisible:false})`。
+- **唯一可信验收 = 换进程看**：`session close <id> --destroy true` → 新 `open --headless true` → `openProject` + `openDocument` → 重读 `getAll()`/`netMap`/DRC；或用户窗口 `closeDocument` + `openDocument` 重开图页。同会话 `getPersistState`/`saveRet` 都是假阳性。
+- 同样机制导致用户窗口 UNO 的 137 导线丢失（此前用 Source `Wire.add` 建的）：改用前端 `sch_PrimitiveWire.create` 逐条重建（`design/_uno-fe-build.js`）→ 重开标签页与新会话复核均 137 导线 / 38 网 / 137 连接 / DRC 0。
+- **副作用**：`create` 自动合并进同 net 既有导线组时可能留下**同 net 重复 Name 标签** → DRC `ONENETNAME` warn；用 `removeNetLabel` 删多余标签 + `save` 清零（标签为自动生成物，删后随线重建）。重画导线 id 会换新（P48），标签同样重新读 id。
+- **口径修正**：P52/P54 的「Source 写后 `save()` 即可固化」只对本地/副本工程（`.epro2` 导入的离线工程）成立；对 `ONLINE` 云端工程必须用前端 Primitive 接口，或写入后按上表换会话实测再宣称完成。

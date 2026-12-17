@@ -203,6 +203,41 @@ python scripts/audit/scan-overlap.py design/bc-blocks
 `netMap` 的键是网络名、值是 `位号.引脚` 数组。**这是验收的唯一硬标准**：
 网络数、引脚连接总数、每个网络成员，改动前后必须可逐项解释。
 
+### `audit/check-coincide.js` —— 布局规范 P53 只读检查（引脚端点/网络标签坐标重合）
+
+```bash
+... --code-file scripts/audit/check-coincide.js [--args '{"tol":0.01}']
+# → {ok, pinCount, labelCount, pinCoincidences:[], labelCoincidences:[], allowedAxisAligned:{pinSameXOnly,pinSameYOnly}}
+```
+
+判据：对所有元件引脚端点两两、对所有**网络标签**两两算 `(dx,dy)`，`|dx|<=tol && |dy|<=tol` 即违规（P53）；
+仅共行/共列（单轴为 0）不算违规，只计数。网络标签口径：`key==='Global Net Name'` 或 `key==='Name' && parent ∈ 导线 id`
+（器件自身的 `key=Name` 属性 x/y 可能是 0 占位，必须排除）。UNO R3 实测：150 引脚 / 137 网络标签 / 0 违规。
+
+### `audit/verify-uno-fresh.js` —— 独立新会话复核 UNO 落盘（P57 验收法）
+
+```bash
+# 在任何新开 headless 会话里跑（openProject UNO -> openDocument P1 -> 计数）
+... --code-file scripts/audit/verify-uno-fresh.js
+# → {open:true, comps:31, wires:137, nets:38, conns:137, drcN:0}
+```
+
+判读：新会话（新进程）重开工程后 wires/nets/conns/DRC 与落盘前一致才算持久化完成；同会话 `save()`/回读不算。
+
+### `audit/e14-report.js` + `audit/e14_summarize.py` —— E14「器件相对坐标 + 网络相关性」核查
+
+```bash
+... --code-file scripts/audit/e14-report.js > design/uno-e14-data.json     # 数据采集（只读）
+... --code-file scripts/audit/check-coincide.js > design/uno-coincide.json
+... --code-file scripts/audit/wire-audit.js > design/uno-wire-audit.json
+python scripts/audit/e14_summarize.py   # → design/uno-e14-report.json / .md
+```
+
+- `e14-report.js`：器件 x/y/引脚端点（SCH 图纸单位）、`checkComponentOverlaps()` 原始返回、`netMap`、每器件引脚网络归属、计数与 DRC。
+- `e14_summarize.py`：以 U1 中心为**参考锚点**（同 `move-cluster.js` 的 anchor 语义）输出位置核查表（相对坐标/引脚包围盒）+ 去耦归属表（电源轨+GND / 非去耦功能电容 / 异常）+ 判据清单 + PCB 侧说明。
+- 判据：无器件 AABB 重叠；每颗去耦电容两端分属电源网+GND；无悬空/同网；引脚/标签坐标无重合；DRC 0。
+  注意 `checkComponentOverlaps()` 只查器件 AABB，不查导线/标签（E14 ②），所以要同时看 `wire-audit.js` 与 `check-coincide.js`。
+
 ### `audit/pin-endpoint.js` —— 引脚对位（已被 wire-audit 合并）
 
 保留用于单独排查"某根线的端点到底搭在谁身上"。日常用 `wire-audit.js`。
@@ -258,6 +293,23 @@ python design/analyze-overlap.py design/shots/xxx.png --dilate 2
   （中点 847 报过，817.5 没报），不能凭规则预判，报了再调首段长度（P42/P48）
 - `add` 会自插零长段/回折段，段数小幅膨胀属正常（P30）；反过来，把回折线改直会让**段数下降**（`e1019` 173→171），
   段数变化本身不是判据，`netMap` 逐键才是
+
+### `fix/save-doc.js` —— 显式 `sch_Document.save()` + 落盘回执 ★写后必做（P54）
+
+```bash
+... --code-file scripts/fix/save-doc.js
+# → {saveRet:true, compCount, wireCount}
+```
+
+为什么需要：Source 写操作（`Wire.add/remove`、`removeNetLabel`、`setNoConnect`、`Component.update` 等）后不显式 save，
+重载/重启可能丢改动——UNO 实测 build-b/c 从未 save，重载后 137 根导线全失、磁盘 `.epru` 只有 COMPONENT/ATTR/TEXT。
+持久化证据看 `sys_FileManager.getDocumentSource(docUuid)` 里的对象计数（导线看 `WIRE`/`LINE`），不能只看内存 `getAll()`。
+提交前/构建后：写操作 → `save-doc.js` → 重读源数据/网表/DRC。
+
+> **云端（ONLINE）工程例外（P57）**：`ONLINE` 模式下 `sch_SourcePrimitiveWire.add/remove`、`removeNetLabel`
+> 即使 `save()` 返回 true 也**不落盘**（换会话/重开标签页还原）。云端工程写导线/标签必须用前端
+> `sch_PrimitiveWire.create/delete`、`sch_PrimitiveAttribute.modify`、`sch_SourcePrimitiveComponent.update`；
+> 验收必须新开会话（`session close --destroy` 后 `open --headless true`）或重开标签页重读，同会话回读与 `getPersistState` 都是假阳性。
 
 ### `fix/remove-orphan-wires.js` —— 按 ID 删导线（参数化，带安全闸）
 
@@ -449,8 +501,9 @@ bash scripts/repo/push.sh 600     # 最多等 600 秒，每 5 秒探测一次
 | `build/uno_titles.py` | 读 `uno-plan.json`，在器件本体/位号值文字带/桩线之外**自动搜标题空位** → `design/uno-titles.json` | 每条 `OK @ (x,y)` 即可用；`FAIL` 说明该块附近没空地 |
 | `build/uno_gen.py` | 由 `uno-plan.json` 生成 `uno-r3-build-a/b/c.js` 三段脚本 | 打印 `build-a 30 comps / build-b 137 stubs / build-c 13 nc, 38 nets` |
 | `build/uno-r3-build-a.js` | 放全部器件（`sch_SourcePrimitiveComponent.add`） | `ok` 数组长度 = 器件数 |
-| `build/uno-r3-build-b.js` | 画全部桩线（`sch_SourcePrimitiveWire.add`，每根带 net） | `ok:137 fail:[]` |
+| `build/uno-r3-build-b.js` | 画全部桩线（`sch_SourcePrimitiveWire.add`，每根带 net） | `ok:137 fail:[]`。**写完必须 `fix/save-doc.js` 并验磁盘 `getDocumentSource` 有 137 WIRE**（P54：脚本本身未 save） |
 | `build/uno-r3-build-c.js` | 未用引脚标 NC + 网表逐键比对 + DRC | `diffs:0`、`drc.n:0` |
+| `build/gen-uno-fe.py` + `build/uno-r3-fe-rebuild.js` | **前端** `sch_PrimitiveWire.create` 逐条重建全部桩线（由 `design/uno-plan.json` 生成，可持久化，替代 `build-b` 的 Source add） | 在目标会话 `--code-file scripts/build/uno-r3-fe-rebuild.js`；期望 `total:137 created:137 errors:[] wireAfter:137 drcN:0`。云端工程重建导线只能用此路径（P57） |
 | `build/uno-r3-clear2.js` | 清空整页（导线/器件/文本）——**Source remove 路径** | `left` 三项全 0；`sch_Primitive*.delete` 无效（P35） |
 | `build/uno-r3-titles.js` | 写功能块标题 + 样式（内容匹配，不依赖图元 id，可重复执行） | 先删旧文本再写，重跑不会叠加 |
 | `build/uno-r3-verify.js` | 一次回读 器件/导线/文本/网络成员/DRC | `comps 30 wires 137 texts 9 nets 38 pinCount 137 drc 0` |

@@ -1336,3 +1336,43 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 **⑥ 两个易踩坑**
 - **同工程第二窗口读不到（P2 复现）**：用户窗口开着工程时，新开 headless 会话 `openProject` 返回 true、`getReadyState=ready`，但 `openDocument` → `waitForDocumentReady` 返回 false、`getAll()` 全空、`getNetlist()` 空串。持久化验收改在用户窗口 `dmt_EditorControl.closeDocument(tabId)` + `openDocument(pageUuid)` 重开标签页后读取即可（`tabId = pageUuid + '@' + projectUuid`）。
 - **生成脚本的字段形状**：前端 create 的 STUBS 是数组 `[ref,pin,net,x1,y1,x2,y2]`，若写成 `s.x1` 会全是 `undefined` → 137 次 `Error: create failed!`，这是脚本 bug 不是接口/栅格问题（本轮先误判过一次）。
+
+
+---
+
+### P59 · 多图页功能分区（E22 第二版）：框是分区边界不是紧身衣；拆页用 copySchematicPage + 前端页内删改；副本位号会重排 ★布局 ★多页
+
+**设计原则（2026-12-18 用户纠正 + 实测）**
+- **框是“区分不同簇”的区域边界，不是把簇紧紧围住**：要给框内留白 `PAD` 与簇间留白；一个图页只放 2~3 簇，**簇多/挤就拆图页**而不是压框。
+- 每页负责一部分功能（本例 P1 USB与串口 / P2 电源与复位指示 / P3 主控与晶振排针）；每簇空间变大后：**桩线加长（40→60）**、器件间距加大（12/14→22~42）、框内边距 14→34。
+- **网络标签位置**：导线 create 自动生成 `Name` 标签（rot 0 横线 / rot 90 竖线），锚点=导线中点；因此标签离引脚距离 = 桩线长/2。验收要查：全部落所属框内（实测距框边最小 52）、不压器件本体、P53 无重合；竖标签（本例仅 J1 V+/V- 4 个）注意与相邻竖标签间距（10 栅格）。
+
+**多图页 API 实测（lceda-pro 4.1.128 / ONLINE 工程 `50890104…`）**
+
+| 接口 | 实测结果 |
+|---|---|
+| `dmt_Schematic.createSchematicPage(schematicUuid)` | 可用；返回 pageUuid；持久化（删除两份空页后再建/删均 OK）；默认名 `P2`/`P3` |
+| `dmt_Schematic.copySchematicPage(srcPageUuid, schematicUuid)` | 可用且持久化；**整页深拷贝**（30 器件/137 导线/8 框/9 文本均带过来）；**副本位号被全局重排**（C1→C10…、U2→U4…、P3 C28…/U10…）；副本名=`源页名_N` |
+| `dmt_Schematic.modifySchematicPageName(pageUuid, name)` | **只对首图页 P1 生效**；对新建页/复制页反复返回 false（`PWR`/中文均失败，多轮重试、重开标签页、前置 `waitForReady` 均无效）→ 树名用“复制前改 P1 临时名”间接控制（副本继承 `_N`），页内页顶标题文本兜底 |
+| `dmt_Schematic.reorderSchematicPages(schUuid, items[])` | 可用（返回 true），可把页序排回 P1→P2→P3 |
+| `dmt_SourceSchematic.updatePage / addPage`（alpha） | 抛 `SYS_ApiError: … 尚未实现`；别当可用接口 |
+| 前端 `sch_Primitive*.delete(ids[])` | 组件/文本/矩形/导线接受数组；删除全部文档对象后计数立即为 0 |
+| 前端 `sch_PrimitiveComponent.modify(id,{x,y,designator})` | 同时改坐标与位号成功（恢复副本被重排的位号用） |
+| 跨页网络 | 网络标签/同名网络全局有效（官方文档“网络标签支持跨图页连接”）；实测拆 3 页后项目 netMap 38 键/137 连接对拆页前 **0 diff** |
+
+**把单页工程拆成多页的固定流程（前端接口，ONLINE 持久，P57）**
+1. `snapshot.js` 存基线；`createSchematicPage` 试建后 `deleteSchematicPage` 清空；
+2. 需要功能页名时：先把 P1 改名成目标页名（仅 P1 可改）→ `copySchematicPage(P1,SCH)` 得副本（名带 `_1`）→ 再把 P1 改成下一页目标名 → 再 copy → 最后 P1 改回本名；`reorderSchematicPages` 排序；
+3. probe 三页对象（`design/uno-mp-state.json`）：每页 comps（id/des/x/y）、texts、rects；用初始 `(x,y)` 把副本临时位号映射回原位号；
+4. 生成器（`scripts/build/uno_multipage_layout.py`）离线排布 + 校验（框/体/FP/文字带/桩线/P53/issues=0）→ 生成每页 `uno-mp-apply-pN.js`；
+5. 每页按序：`Wire.delete(all)` → `Rectangle.delete(all)` → `Text.delete(unneeded)` → `Component.delete(unneeded)` → `Component.modify({x,y,designator})` → `Text.modify` → `Rectangle.create` → `Wire.create([[x1,y1,x2,y2]], net)` ×N → `save()`；
+6. 验收：每页 DRC 0 / check-coincide ok / wire-audit 全 0；项目 `netMap` 逐键 0 diff；closeDocument+openDocument 逐页重开复核；渲染三页 PNG 目视。
+
+**踩坑**
+- **副本位号重排**：`copySchematicPage` 会把副本位号全局重排；删除列表若拿临时位号与“原始保留集”比较会**把整页器件删光**（本轮误删 P2 全 30 件 → 删页、从仍完整的 P3 再拷贝重做）。生成器必须以 `orig_des` 判定去留，并在 `modify` 里把 `designator` 一起改回。
+- **删页重拷**：`deleteSchematicPage` 返回 true 且持久；重拷的新页 UUID 变了，要重新 probe 更新 state 再生成对应页脚本。
+- **create 后回读延迟**：P3 79 根 create 结束后立即读 `wiresAfter=0`、DRC 报 7 条 `SHOWDANDLING`/`CHECKFLOATPIN`；延迟后再读即 79 导线 / DRC 0（与 P54/P57 同源：前端写入异步刷新）。
+- **复制页名/排序**：树名不规范不影响电气与渲染；页内页顶标题写明 P1/P2/P3 功能，工程树页序用 reorder 排好。
+- **布局校验需同时看标签**：本版在离线校验外加“标签锚点=导线中点且全部落在所属框内、距框边≥50、无标签压本体”的复核（标签位置由自动生成决定，桩线加长即同步外移）。
+
+**本轮证据（E22 第二版，L-043）**：`design/uno-multipage-report.md`、`design/uno-multipage-plan.json`、`design/uno-multipage-verify.json`、`design/uno-multipage-reopen.json`、`design/snapshots/{pre-multipage,uno-multipage,uno-multipage-reopen}.json`、`design/uno-mp-p{1,2,3}-coincide.json`、`design/uno-mp-p{1,2,3}-wire-audit.json`、`design/shots/uno-mp-p{1,2,3}.png`。

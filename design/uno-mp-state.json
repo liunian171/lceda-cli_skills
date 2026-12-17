@@ -1,0 +1,1416 @@
+{
+ "ok": true,
+ "value": {
+  "P1": {
+   "uuid": "1ea7c759aced6d86",
+   "cur": "USB与串口",
+   "comps": [
+    {
+     "id": "280e05fd932d6c8c",
+     "des": "J1",
+     "x": 110,
+     "y": 620,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "b9ada1aad330a487",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "TYPE-C-16P"
+     }
+    },
+    {
+     "id": "85484087b31870be",
+     "des": "U2",
+     "x": 430,
+     "y": 680,
+     "rot": 0,
+     "nm": "CH340C",
+     "sym": {
+      "uuid": "f3599064322bb864",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CH340C"
+     }
+    },
+    {
+     "id": "1d273715423c50cf",
+     "des": "R1",
+     "x": 230,
+     "y": 700,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "246e284fbc46ee63",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF220JT5E"
+     }
+    },
+    {
+     "id": "d84e9c782df9da41",
+     "des": "R2",
+     "x": 230,
+     "y": 650,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "246e284fbc46ee63",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF220JT5E"
+     }
+    },
+    {
+     "id": "1b1a6c83e4aa5e08",
+     "des": "R3",
+     "x": 230,
+     "y": 600,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "ee83d720479aaaa0",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF5101T5E"
+     }
+    },
+    {
+     "id": "9cb81992f3adfcbd",
+     "des": "R4",
+     "x": 230,
+     "y": 550,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "ee83d720479aaaa0",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF5101T5E"
+     }
+    },
+    {
+     "id": "c536c2c9879f7822",
+     "des": "D1",
+     "x": 670,
+     "y": 640,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "e9913301847a160a",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "SS14_C9900014631"
+     }
+    },
+    {
+     "id": "c43d36406083d353",
+     "des": "U3",
+     "x": 680,
+     "y": 700,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "6e237db7d3334062",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "AMS1117-3.3_C2891839"
+     }
+    },
+    {
+     "id": "36b1359f3c7c1c69",
+     "des": "C6",
+     "x": 430,
+     "y": 530,
+     "rot": 0,
+     "nm": "CL21A106KAYNNNE_C2922480",
+     "sym": {
+      "uuid": "13adbb27485e7aba",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL21A106KAYNNNE_C2922480"
+     }
+    },
+    {
+     "id": "e4964c59dd2c8054",
+     "des": "C7",
+     "x": 670,
+     "y": 580,
+     "rot": 0,
+     "nm": "CL21A106KAYNNNE_C2922480",
+     "sym": {
+      "uuid": "13adbb27485e7aba",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL21A106KAYNNNE_C2922480"
+     }
+    },
+    {
+     "id": "88ba925927f98b48",
+     "des": "C1",
+     "x": 430,
+     "y": 590,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "fed685fcb9abe34a",
+     "des": "C2",
+     "x": 350,
+     "y": 170,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "c418c2a936ae817b",
+     "des": "C8",
+     "x": 480,
+     "y": 170,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "a4725e7c7747b68c",
+     "des": "C9",
+     "x": 620,
+     "y": 170,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "322736b9f4959871",
+     "des": "C5",
+     "x": 890,
+     "y": 600,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "087f55e6a1e84b88",
+     "des": "Y1",
+     "x": 100,
+     "y": 320,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "593cbbdcba729249",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "ECS-160-18-5PXEN-TR"
+     }
+    },
+    {
+     "id": "a4bda0ea62bf3cac",
+     "des": "C3",
+     "x": 100,
+     "y": 380,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "84b42cc5fe0c89e8",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CC0603JRNPO9BN220"
+     }
+    },
+    {
+     "id": "32e46a299efc3292",
+     "des": "C4",
+     "x": 100,
+     "y": 270,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "84b42cc5fe0c89e8",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CC0603JRNPO9BN220"
+     }
+    },
+    {
+     "id": "3d574f503a8d2f9e",
+     "des": "R5",
+     "x": 890,
+     "y": 650,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "cf60ef3240eab99d",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF1002T5E"
+     }
+    },
+    {
+     "id": "a0cb6f2430e5a60f",
+     "des": "SW1",
+     "x": 890,
+     "y": 700,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "88fad6d90fc52bab",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "TS-1187A-B-A-B"
+     }
+    },
+    {
+     "id": "4b0c537525f53a42",
+     "des": "LED1",
+     "x": 1070,
+     "y": 720,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "64f3e10179386f45",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603 Green 509-620mcd"
+     }
+    },
+    {
+     "id": "fe1e6f85f1d6abb8",
+     "des": "R6",
+     "x": 1070,
+     "y": 650,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "3073a417e859ce1c",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF1001T5E"
+     }
+    },
+    {
+     "id": "db0308e21867f071",
+     "des": "R7",
+     "x": 1070,
+     "y": 540,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "3073a417e859ce1c",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF1001T5E"
+     }
+    },
+    {
+     "id": "72dca07e82013723",
+     "des": "LED2",
+     "x": 1070,
+     "y": 600,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "9fce54be11f66d3f",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603YYellow light 90-110"
+     }
+    },
+    {
+     "id": "c3f2f9f4fd524674",
+     "des": "U1",
+     "x": 480,
+     "y": 300,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "ba41441a4087d678",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "ATMEGA328P-AU"
+     }
+    },
+    {
+     "id": "c6d258deefa80a87",
+     "des": "J2",
+     "x": 870,
+     "y": 330,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "e4f133dc49030d96",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-11-08P"
+     }
+    },
+    {
+     "id": "7484c1d08db25070",
+     "des": "J4",
+     "x": 1040,
+     "y": 330,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "e4f133dc49030d96",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-11-08P"
+     }
+    },
+    {
+     "id": "3cd31184fec82fcb",
+     "des": "J3",
+     "x": 950,
+     "y": 330,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "8b92cba087b2e866",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-11-06P"
+     }
+    },
+    {
+     "id": "c96211969b900e5e",
+     "des": "J5",
+     "x": 1120,
+     "y": 330,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "7d09ca75eeb8758f",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-11-10P"
+     }
+    },
+    {
+     "id": "df19e2f07471ae29",
+     "des": "J6",
+     "x": 970,
+     "y": 220,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "91b12bce25db44fe",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-12-06P-RD"
+     }
+    },
+    {
+     "id": "84fdc4b60a693661",
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "nm": "",
+     "sym": {
+      "uuid": "7958a6daae2bd8c7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "Drawing-Symbol_A4"
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "519826ea12d62485",
+     "content": "Arduino UNO R3 最小系统板 · 原理图 | 本页由 AI Agent 通过 lceda-pro CLI 全程生成",
+     "x": 30,
+     "y": 795,
+     "fontSize": 18,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "dc387eb3d23ee43e",
+     "content": "1  USB-C 输入 · J1",
+     "x": 34,
+     "y": 758,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "04d67af7c8dba8e3",
+     "content": "2  CH340C USB-UART · U2",
+     "x": 339,
+     "y": 757,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "5c11ca21a9d481ac",
+     "content": "3  5V / 3.3V 电源 · U3",
+     "x": 574,
+     "y": 752,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "3218faca1516cfd9",
+     "content": "4  复位电路 · SW1",
+     "x": 824,
+     "y": 752.5,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "9afb77874af52f98",
+     "content": "5  状态指示 · LED",
+     "x": 1004,
+     "y": 760.5,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "cee44b9f380ab02a",
+     "content": "6  16MHz 晶振 Y1",
+     "x": 34,
+     "y": 420.5,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "7ac8fb1b4f1613d9",
+     "content": "7  ATmega328P-AU 主控 U1",
+     "x": 264,
+     "y": 417,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "b92fa23745af07f0",
+     "content": "8  UNO R3 排针 · J2-J6",
+     "x": 804,
+     "y": 417,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    }
+   ],
+   "rects": [
+    {
+     "id": "4e81a8c9a6e7f43f",
+     "width": 278,
+     "height": 258,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "2c50b740ee026dfb",
+     "width": 198,
+     "height": 259.5,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "edd81bf6b42a6561",
+     "width": 218,
+     "height": 204.5,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "0a2467da03545961",
+     "width": 148,
+     "height": 185,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "56976f16627caa6b",
+     "width": 148,
+     "height": 248.5,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "b3258fdfb50b8f99",
+     "width": 148,
+     "height": 183,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "c96a3834910a51d6",
+     "width": 448,
+     "height": 279.5,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "03214dbe58a7db96",
+     "width": 348,
+     "height": 241,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    }
+   ],
+   "wires": 137
+  },
+  "P2": {
+   "uuid": "0603b73e03590200",
+   "cur": "USB与串口_2",
+   "comps": [
+    {
+     "id": "280e05fd932d6c8c",
+     "des": "J2",
+     "x": 110,
+     "y": 620
+    },
+    {
+     "id": "85484087b31870be",
+     "des": "U1",
+     "x": 430,
+     "y": 680
+    },
+    {
+     "id": "1d273715423c50cf",
+     "des": "R5",
+     "x": 230,
+     "y": 700
+    },
+    {
+     "id": "d84e9c782df9da41",
+     "des": "R6",
+     "x": 230,
+     "y": 650
+    },
+    {
+     "id": "1b1a6c83e4aa5e08",
+     "des": "R7",
+     "x": 230,
+     "y": 600
+    },
+    {
+     "id": "9cb81992f3adfcbd",
+     "des": "R8",
+     "x": 230,
+     "y": 550
+    },
+    {
+     "id": "c536c2c9879f7822",
+     "des": "D1",
+     "x": 670,
+     "y": 640
+    },
+    {
+     "id": "c43d36406083d353",
+     "des": "U3",
+     "x": 680,
+     "y": 700
+    },
+    {
+     "id": "36b1359f3c7c1c69",
+     "des": "C2",
+     "x": 430,
+     "y": 530
+    },
+    {
+     "id": "e4964c59dd2c8054",
+     "des": "C3",
+     "x": 670,
+     "y": 580
+    },
+    {
+     "id": "88ba925927f98b48",
+     "des": "C4",
+     "x": 430,
+     "y": 590
+    },
+    {
+     "id": "fed685fcb9abe34a",
+     "des": "C5",
+     "x": 350,
+     "y": 170
+    },
+    {
+     "id": "c418c2a936ae817b",
+     "des": "C7",
+     "x": 480,
+     "y": 170
+    },
+    {
+     "id": "a4725e7c7747b68c",
+     "des": "C8",
+     "x": 620,
+     "y": 170
+    },
+    {
+     "id": "322736b9f4959871",
+     "des": "C11",
+     "x": 890,
+     "y": 600
+    },
+    {
+     "id": "087f55e6a1e84b88",
+     "des": "Y1",
+     "x": 100,
+     "y": 320
+    },
+    {
+     "id": "a4bda0ea62bf3cac",
+     "des": "C9",
+     "x": 100,
+     "y": 380
+    },
+    {
+     "id": "32e46a299efc3292",
+     "des": "C10",
+     "x": 100,
+     "y": 270
+    },
+    {
+     "id": "3d574f503a8d2f9e",
+     "des": "R9",
+     "x": 890,
+     "y": 650
+    },
+    {
+     "id": "a0cb6f2430e5a60f",
+     "des": "SW1",
+     "x": 890,
+     "y": 700
+    },
+    {
+     "id": "4b0c537525f53a42",
+     "des": "LED1",
+     "x": 1070,
+     "y": 720
+    },
+    {
+     "id": "fe1e6f85f1d6abb8",
+     "des": "R10",
+     "x": 1070,
+     "y": 650
+    },
+    {
+     "id": "db0308e21867f071",
+     "des": "R11",
+     "x": 1070,
+     "y": 540
+    },
+    {
+     "id": "72dca07e82013723",
+     "des": "LED2",
+     "x": 1070,
+     "y": 600
+    },
+    {
+     "id": "c3f2f9f4fd524674",
+     "des": "U4",
+     "x": 480,
+     "y": 300
+    },
+    {
+     "id": "c6d258deefa80a87",
+     "des": "J3",
+     "x": 870,
+     "y": 330
+    },
+    {
+     "id": "7484c1d08db25070",
+     "des": "J5",
+     "x": 1040,
+     "y": 330
+    },
+    {
+     "id": "3cd31184fec82fcb",
+     "des": "J4",
+     "x": 950,
+     "y": 330
+    },
+    {
+     "id": "c96211969b900e5e",
+     "des": "J6",
+     "x": 1120,
+     "y": 330
+    },
+    {
+     "id": "df19e2f07471ae29",
+     "des": "J7",
+     "x": 970,
+     "y": 220
+    },
+    {
+     "id": "84fdc4b60a693661",
+     "des": null,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "texts": [
+    {
+     "id": "519826ea12d62485",
+     "content": "Arduino UNO R3 最小系统板 · 原理图 | 本页由 AI Agent 通过 lceda-pro CLI 全程生成",
+     "x": 30,
+     "y": 795
+    },
+    {
+     "id": "dc387eb3d23ee43e",
+     "content": "1  USB-C 输入 · J1",
+     "x": 34,
+     "y": 758
+    },
+    {
+     "id": "04d67af7c8dba8e3",
+     "content": "2  CH340C USB-UART · U2",
+     "x": 339,
+     "y": 757
+    },
+    {
+     "id": "5c11ca21a9d481ac",
+     "content": "3  5V / 3.3V 电源 · U3",
+     "x": 574,
+     "y": 752
+    },
+    {
+     "id": "3218faca1516cfd9",
+     "content": "4  复位电路 · SW1",
+     "x": 824,
+     "y": 752.5
+    },
+    {
+     "id": "9afb77874af52f98",
+     "content": "5  状态指示 · LED",
+     "x": 1004,
+     "y": 760.5
+    },
+    {
+     "id": "cee44b9f380ab02a",
+     "content": "6  16MHz 晶振 Y1",
+     "x": 34,
+     "y": 420.5
+    },
+    {
+     "id": "7ac8fb1b4f1613d9",
+     "content": "7  ATmega328P-AU 主控 U1",
+     "x": 264,
+     "y": 417
+    },
+    {
+     "id": "b92fa23745af07f0",
+     "content": "8  UNO R3 排针 · J2-J6",
+     "x": 804,
+     "y": 417
+    }
+   ],
+   "rects": [
+    {
+     "id": "4e81a8c9a6e7f43f"
+    },
+    {
+     "id": "2c50b740ee026dfb"
+    },
+    {
+     "id": "edd81bf6b42a6561"
+    },
+    {
+     "id": "0a2467da03545961"
+    },
+    {
+     "id": "56976f16627caa6b"
+    },
+    {
+     "id": "b3258fdfb50b8f99"
+    },
+    {
+     "id": "c96a3834910a51d6"
+    },
+    {
+     "id": "03214dbe58a7db96"
+    }
+   ],
+   "wires": 137
+  },
+  "P3": {
+   "uuid": "602cb164be67eaef",
+   "cur": "USB与串口_1",
+   "comps": [
+    {
+     "id": "280e05fd932d6c8c",
+     "des": "J19",
+     "x": 110,
+     "y": 620,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "b9ada1aad330a487",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "TYPE-C-16P"
+     }
+    },
+    {
+     "id": "85484087b31870be",
+     "des": "U10",
+     "x": 430,
+     "y": 680,
+     "rot": 0,
+     "nm": "CH340C",
+     "sym": {
+      "uuid": "f3599064322bb864",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CH340C"
+     }
+    },
+    {
+     "id": "1d273715423c50cf",
+     "des": "R22",
+     "x": 230,
+     "y": 700,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "246e284fbc46ee63",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF220JT5E"
+     }
+    },
+    {
+     "id": "d84e9c782df9da41",
+     "des": "R23",
+     "x": 230,
+     "y": 650,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "246e284fbc46ee63",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF220JT5E"
+     }
+    },
+    {
+     "id": "1b1a6c83e4aa5e08",
+     "des": "R24",
+     "x": 230,
+     "y": 600,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "ee83d720479aaaa0",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF5101T5E"
+     }
+    },
+    {
+     "id": "9cb81992f3adfcbd",
+     "des": "R25",
+     "x": 230,
+     "y": 550,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "ee83d720479aaaa0",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF5101T5E"
+     }
+    },
+    {
+     "id": "c536c2c9879f7822",
+     "des": "D4",
+     "x": 670,
+     "y": 640,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "e9913301847a160a",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "SS14_C9900014631"
+     }
+    },
+    {
+     "id": "c43d36406083d353",
+     "des": "U11",
+     "x": 680,
+     "y": 700,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "6e237db7d3334062",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "AMS1117-3.3_C2891839"
+     }
+    },
+    {
+     "id": "36b1359f3c7c1c69",
+     "des": "C28",
+     "x": 430,
+     "y": 530,
+     "rot": 0,
+     "nm": "CL21A106KAYNNNE_C2922480",
+     "sym": {
+      "uuid": "13adbb27485e7aba",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL21A106KAYNNNE_C2922480"
+     }
+    },
+    {
+     "id": "e4964c59dd2c8054",
+     "des": "C29",
+     "x": 670,
+     "y": 580,
+     "rot": 0,
+     "nm": "CL21A106KAYNNNE_C2922480",
+     "sym": {
+      "uuid": "13adbb27485e7aba",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL21A106KAYNNNE_C2922480"
+     }
+    },
+    {
+     "id": "88ba925927f98b48",
+     "des": "C30",
+     "x": 430,
+     "y": 590,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "fed685fcb9abe34a",
+     "des": "C31",
+     "x": 350,
+     "y": 170,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "c418c2a936ae817b",
+     "des": "C32",
+     "x": 480,
+     "y": 170,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "a4725e7c7747b68c",
+     "des": "C33",
+     "x": 620,
+     "y": 170,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "322736b9f4959871",
+     "des": "C36",
+     "x": 890,
+     "y": 600,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "389d11ead2e5d8a7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CL10B104KB8NNNC"
+     }
+    },
+    {
+     "id": "087f55e6a1e84b88",
+     "des": "Y4",
+     "x": 100,
+     "y": 320,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "593cbbdcba729249",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "ECS-160-18-5PXEN-TR"
+     }
+    },
+    {
+     "id": "a4bda0ea62bf3cac",
+     "des": "C34",
+     "x": 100,
+     "y": 380,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "84b42cc5fe0c89e8",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CC0603JRNPO9BN220"
+     }
+    },
+    {
+     "id": "32e46a299efc3292",
+     "des": "C35",
+     "x": 100,
+     "y": 270,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "84b42cc5fe0c89e8",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "CC0603JRNPO9BN220"
+     }
+    },
+    {
+     "id": "3d574f503a8d2f9e",
+     "des": "R26",
+     "x": 890,
+     "y": 650,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "cf60ef3240eab99d",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF1002T5E"
+     }
+    },
+    {
+     "id": "a0cb6f2430e5a60f",
+     "des": "SW4",
+     "x": 890,
+     "y": 700,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "88fad6d90fc52bab",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "TS-1187A-B-A-B"
+     }
+    },
+    {
+     "id": "4b0c537525f53a42",
+     "des": "LED7",
+     "x": 1070,
+     "y": 720,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "64f3e10179386f45",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603 Green 509-620mcd"
+     }
+    },
+    {
+     "id": "fe1e6f85f1d6abb8",
+     "des": "R27",
+     "x": 1070,
+     "y": 650,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "3073a417e859ce1c",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF1001T5E"
+     }
+    },
+    {
+     "id": "db0308e21867f071",
+     "des": "R28",
+     "x": 1070,
+     "y": 540,
+     "rot": 0,
+     "nm": "={Value}",
+     "sym": {
+      "uuid": "3073a417e859ce1c",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603WAF1001T5E"
+     }
+    },
+    {
+     "id": "72dca07e82013723",
+     "des": "LED8",
+     "x": 1070,
+     "y": 600,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "9fce54be11f66d3f",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "0603YYellow light 90-110"
+     }
+    },
+    {
+     "id": "c3f2f9f4fd524674",
+     "des": "U12",
+     "x": 480,
+     "y": 300,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "ba41441a4087d678",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "ATMEGA328P-AU"
+     }
+    },
+    {
+     "id": "c6d258deefa80a87",
+     "des": "J20",
+     "x": 870,
+     "y": 330,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "e4f133dc49030d96",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-11-08P"
+     }
+    },
+    {
+     "id": "7484c1d08db25070",
+     "des": "J22",
+     "x": 1040,
+     "y": 330,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "e4f133dc49030d96",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-11-08P"
+     }
+    },
+    {
+     "id": "3cd31184fec82fcb",
+     "des": "J21",
+     "x": 950,
+     "y": 330,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "8b92cba087b2e866",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-11-06P"
+     }
+    },
+    {
+     "id": "c96211969b900e5e",
+     "des": "J23",
+     "x": 1120,
+     "y": 330,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "7d09ca75eeb8758f",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-11-10P"
+     }
+    },
+    {
+     "id": "df19e2f07471ae29",
+     "des": "J24",
+     "x": 970,
+     "y": 220,
+     "rot": 0,
+     "nm": "={Manufacturer Part}",
+     "sym": {
+      "uuid": "91b12bce25db44fe",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "PZ254V-12-06P-RD"
+     }
+    },
+    {
+     "id": "84fdc4b60a693661",
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "nm": "",
+     "sym": {
+      "uuid": "7958a6daae2bd8c7",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "Drawing-Symbol_A4"
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "519826ea12d62485",
+     "content": "Arduino UNO R3 最小系统板 · 原理图 | 本页由 AI Agent 通过 lceda-pro CLI 全程生成",
+     "x": 30,
+     "y": 795,
+     "fontSize": 18,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "dc387eb3d23ee43e",
+     "content": "1  USB-C 输入 · J1",
+     "x": 34,
+     "y": 758,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "04d67af7c8dba8e3",
+     "content": "2  CH340C USB-UART · U2",
+     "x": 339,
+     "y": 757,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "5c11ca21a9d481ac",
+     "content": "3  5V / 3.3V 电源 · U3",
+     "x": 574,
+     "y": 752,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "3218faca1516cfd9",
+     "content": "4  复位电路 · SW1",
+     "x": 824,
+     "y": 752.5,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "9afb77874af52f98",
+     "content": "5  状态指示 · LED",
+     "x": 1004,
+     "y": 760.5,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "cee44b9f380ab02a",
+     "content": "6  16MHz 晶振 Y1",
+     "x": 34,
+     "y": 420.5,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "7ac8fb1b4f1613d9",
+     "content": "7  ATmega328P-AU 主控 U1",
+     "x": 264,
+     "y": 417,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    },
+    {
+     "id": "b92fa23745af07f0",
+     "content": "8  UNO R3 排针 · J2-J6",
+     "x": 804,
+     "y": 417,
+     "fontSize": 14,
+     "bold": true,
+     "alignMode": 3,
+     "rotation": 0
+    }
+   ],
+   "rects": [
+    {
+     "id": "4e81a8c9a6e7f43f",
+     "width": 278,
+     "height": 258,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "2c50b740ee026dfb",
+     "width": 198,
+     "height": 259.5,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "edd81bf6b42a6561",
+     "width": 218,
+     "height": 204.5,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "0a2467da03545961",
+     "width": 148,
+     "height": 185,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "56976f16627caa6b",
+     "width": 148,
+     "height": 248.5,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "b3258fdfb50b8f99",
+     "width": 148,
+     "height": 183,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "c96a3834910a51d6",
+     "width": 448,
+     "height": 279.5,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    },
+    {
+     "id": "03214dbe58a7db96",
+     "width": 348,
+     "height": 241,
+     "cornerRadius": 6,
+     "color": "#FFA500",
+     "fillColor": "none"
+    }
+   ],
+   "wires": 137
+  }
+ },
+ "logs": [],
+ "durationMs": 7850
+}

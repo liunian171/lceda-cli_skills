@@ -518,6 +518,10 @@ bash scripts/repo/push.sh 600     # 最多等 600 秒，每 5 秒探测一次
 | `build/uno-cluster-apply-a.js` | 前端 `sch_PrimitiveWire.delete(ids)` 删旧导线 + `sch_PrimitiveComponent.modify` 按新坐标移全部器件 | `moved:30 moveErrors:[] wiresAfterDel:0` |
 | `build/uno-cluster-apply-b.js` | 前端 `sch_PrimitiveWire.create([[x1,y1,x2,y2]], net)` 重建 137 桩线（自动生成网名标签） | `created:137 wireAfter:137 drcN:0`（约 4 分钟） |
 | `build/uno-cluster-apply-c.js` | `sch_PrimitiveText.modify` 更新 8 个簇标题 + `sch_PrimitiveRectangle.create` 建 8 个框（`cornerRadius 6` / `#FFA500` / `fillColor none` / 线宽 2） | `rectCount:8 texts:8 drcN:0` |
+| `build/uno_multipage_layout.py` | **E22 第二版多图页生成器**：读 `design/uno-cluster-plan.json` + `design/uno-probeD.json` + `design/uno-mp-state.json`；3 页（P1 1,2 / P2 3,4,5 / P3 6,7,8），桩线 60、框内边距 34、轴栅格吸附、副本位号映射（按初始 x,y）→ 校验（体/FP/桩线/框/P53/标题/页界）→ `design/uno-multipage-plan.json` + `uno-mp-apply-p{1,2,3}.js` | 输出 `issues 0` 才执行；副本页的位号必须先映射回原位号（copySchematicPage 会重排位号，P59） |
+| `build/uno-mp-apply-p1.js` / `-p2.js` / `-p3.js` | 每页前端流水：删旧线/框/无关标题/无关器件 → `modify(x,y,+designator)` → `Text.modify` → `Rectangle.create` → `Wire.create` 重建本页桩线 → `save()` | 期望 comps 9/11/13（含图框）、wires 34/24/79、rects 2/3/3、texts 3/4/4、drcN 0、created 与 stubs 数一致；create 后回读有 1s 延迟 |
+| `audit/mp-verify.js` | 逐页打开采集 comps/wires/labels/texts/rects/DRC → `design/uno-multipage-verify.json` | 供离线核对标签锚点=线中点、框内边距等 |
+| `audit/mp-reopen-verify.js` | 关闭三页标签 → 逐页重开 → 读计数/位号/值/DRC → `design/uno-multipage-reopen.json` | 持久化复核；30 位号唯一、值一致、DRC 0 |
 | `build/gen-uno-fe.py` + `build/uno-r3-fe-rebuild.js` | **前端** `sch_PrimitiveWire.create` 逐条重建全部桩线（由 `design/uno-plan.json` 生成，可持久化，替代 `build-b` 的 Source add） | 在目标会话 `--code-file scripts/build/uno-r3-fe-rebuild.js`；期望 `total:137 created:137 errors:[] wireAfter:137 drcN:0`。云端工程重建导线只能用此路径（P57） |
 | `build/uno-r3-clear2.js` | 清空整页（导线/器件/文本）——**Source remove 路径** | `left` 三项全 0；`sch_Primitive*.delete` 无效（P35） |
 | `build/uno-r3-titles.js` | 写功能块标题 + 样式（内容匹配，不依赖图元 id，可重复执行） | 先删旧文本再写，重跑不会叠加 |

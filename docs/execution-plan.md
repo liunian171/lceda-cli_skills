@@ -37,7 +37,7 @@
 | **E19** | **局部/整块电路移动**（待用户主导） | E17 | 待探究：① 有无框选/分组/整体平移 API（`modify` 能否批量传 id）→ ② 器件移动后桩线如何跟随（预计 `remove + add` 重写）→ ③ 移动前后 `netMap` 是否逐键不变 → ④ 网格对齐（网络名落 10 栅格点，否则 `NETOBJECTONGRID`） | 移动范式（脚本 + 判据） | 一次移动 N 个器件 + 其桩线后：`netMap` 逐键一致、连接数不减、DRC 不增 | **进行中（U2 组已验证）** | L-035 |
 | **E20** | **文字与图形冲突检查**（待用户主导） | E17 | 待探究：① `PrimitiveText` 锚点语义（左下/中心）与行高系数、多行规则 → ② 用真实渲染反推文本包围盒是否可行 → ③ 把手工文本并入 `uno_layout.py` 的文字带模型 → ④ 判据产品化（压本体/压文字带/压导线三类分别报） | 文本几何模型 + 检查项 | 页内所有文本与器件本体/位号值带/导线 0 相交；且模型预测与 `renderRegion` 目视一致 | **未开始 · 不自动执行** | `pending-flows.md` B-1 |
 | **E21** | **同网络多段合并为直观连线**（待用户主导） | E17 | 待探究：① 一网一线的折线规划（全直角，禁斜线 P31）→ ② 拐点避让引脚（`pins.midCross` 事后能查，缺事前避让）→ ③ 主干+分支的画法与 `netMap` 等价性 → ④ 总线（bus）图元是否存在及语义 → ⑤ 合并前后 `netMap` 逐键 diff | 布线范式 + 合并前后对照 | 合并后 `netMap` 逐键不变、`diffPairShort==0`、`pins.midCross==0`、网络数不减 | **未开始 · 不自动执行** | `pending-flows.md` B-2 |
-| **E22** | **框约束与原理图整理**（用户已选定） | E19+E20 | ① `sch_PrimitiveRectangle` 存在（纯图形，不进 netMap/DRC）→ ② 8 个功能元件簇（核心 + 周边）重排 + 每簇一框、标题贴框上边、编号按阅读顺序 1→8 → ③ 云端重排用前端 delete/modify/create + 器件中心吸附 10 栅格（P58）→ ④ 验收：netMap 逐键 0 diff、DRC 0、P53/wire-audit 全 0、重开标签页 rects 8/texts 9/wires 137 | `design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`、`scripts/build/uno_cluster_layout.py`、`uno-cluster-apply-{a,b,c}.js` | 每簇有独立框且互不重叠；标题贴框上边不压图；编号顺序与阅读顺序一致；成员/桩线/标签全在框内；导出 PDF 可读（待 E11 一并验） | **部分完成（第一版已验收：8 簇框 + 标题 + 重排）** | L-042 / P58 |
+| **E22** | **框约束与原理图整理**（用户已选定） | E19+E20 | ① `sch_PrimitiveRectangle` 存在（纯图形，不进 netMap/DRC）→ ② 8 个功能元件簇（核心 + 周边）重排 + 每簇一框、标题贴框上边、编号按阅读顺序 1→8 → ③ 云端重排用前端 delete/modify/create + 器件中心吸附 10 栅格（P58）→ ④ 验收：netMap 逐键 0 diff、DRC 0、P53/wire-audit 全 0、重开标签页 rects 8/texts 9/wires 137 | `design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`、`scripts/build/uno_cluster_layout.py`、`uno-cluster-apply-{a,b,c}.js` | 每簇有独立框且互不重叠；标题贴框上边不压图；编号顺序与阅读顺序一致；成员/桩线/标签全在框内；导出 PDF 可读（待 E11 一并验） | **已验收（第二版：3 图页 8 簇 + 长桩线 + 标签位置；第一版单页 8 框已被替换）** | L-042 / L-043 / P58 / P59 |
 
 > E16 是 E13~E15 的**上游**（选型不定就没有原理图可审），但编号按用户列举顺序排；实际投入可先做 E16。
 
@@ -67,6 +67,12 @@ UNO R3 137 导线改用 `scripts/build/uno-r3-fe-rebuild.js`（前端 `create`�
 - 去耦：C1(CH_V3/GND)、C6(+5V/GND)、C7(+3V3/GND)、C8(+5V/GND)、C9(+5V/GND) 全部「电源轨 + GND」PASS；C2(AREF/GND)、C3/C4(XTAL1/2+GND)、C5(DTR/RESET) 为非去耦功能电容，均无悬空/同网；
 - 产物：`design/uno-e14-report.md` / `.json`、`design/uno-e14-data.json`、`design/uno-coincide.json`、`design/uno-wire-audit.json`，脚本 `scripts/audit/e14-report.js` + `e14_summarize.py`；
 - 附带发现并修复：UNO 磁盘持久化无导线（build-b/c 未 `save()`）→ 重跑 build-b → `save-doc.js` → build-c → save，`getDocumentSource` 确认 WIRE=137/LINE=137，`netMap` 对 `uno-verify2.json` 逐键 0（详见 L-038 / P54）。
+
+**E22 进展（2026-12-18，L-043 · 第二版）**：用户纠正「框是区分簇的区域边界，不是紧包围；单页 8 框必占满图页」→ 拆为 **3 图页**（P1 USB与串口 `1ea7c759aced6d86`、P2 电源/复位/状态指示 `0603b73e03590200`、P3 主控/晶振/排针 `602cb164be67eaef`，页序已 reorder）：每页 2~3 簇，桩线 40→60、框内边距 14→34、簇内间距加大、簇 5 改两列；
+- 机制：`createSchematicPage` 不可改名/`copySchematicPage` 整页复制但**副本位号全局重排**（按初始 (x,y) 反查并在 `modify` 改回原位号）→ 前端逐页 delete 旧线/框/标题/无关器件 → modify 移保留件 → Text.modify/Rectangle.create/Wire.create 重建 → save；30 位号唯一、值一致。
+- 验收：每页 DRC 0（comps 9/11/13 含图框、wires 34/24/79、rects 2/3/3、texts 3/4/4）；项目 netMap 38 网/137 连接逐键 **0 diff**（含重开后）；每页 check-coincide 0、wire-audit 全 0；137 标签锚点=线中点、全部在框内（距框边最小 52）、0 压本体；关标签重开复核一致；渲染 `uno-mp-p{1,2,3}.png`。
+- 产物：`design/uno-multipage-report.md`、`design/uno-multipage-plan.json`、`design/uno-multipage-*.json`、`design/snapshots/uno-multipage*.json`、`scripts/build/uno_multipage_layout.py`、`scripts/build/uno-mp-apply-p{1,2,3}.js`、`scripts/audit/mp-verify.js`、`scripts/audit/mp-reopen-verify.js`；playbook P59。
+- 仍留：页面树名 P2/P3 受 rename API 限制显示为 `USB与串口_2/_1`（页内标题兜底）；框/标题导出 PDF 待 E11。
 
 **E22 进展（2026-12-18，L-042）**：UNO R3 按功能元件簇整理完成第一版——
 - 8 簇（30/30 器件）：1 USB-C 输入(J1+R1..R4) / 2 CH340C(U2+C1,C6) / 3 5V/3.3V电源(U3+D1,C7) / 4 复位电路(SW1+R5,C5) / 5 状态指示(LED1,LED2+R6,R7) / 6 16MHz晶振(Y1+C3,C4) / 7 ATmega328P-AU主控(U1+C2,C8,C9) / 8 UNO R3 排针(J2..J6)；

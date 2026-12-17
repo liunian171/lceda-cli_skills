@@ -152,6 +152,7 @@
 UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排：两排布局，每簇一个框、标题贴框上边、编号按阅读顺序 1→8；前端接口重排（delete 旧线 → 器件 modify 吸附 10 栅格 → create 137 桩线 → Text.modify + Rectangle.create → save）。
 验收：`netMap` 逐键 0 diff、DRC 0、P53 0 重合、wire-audit 全 0、重开标签页 comps 31/wires 137/rects 8/texts 9/nets 38/conns 137/DRC 0。产物 `design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`。
 **仍留**：框/标题导出 PDF 是否保留（待 E11 一并验）；后续增删器件需重跑 `scripts/build/uno_cluster_layout.py` 并重排。
+**2026-12-18 第二版（L-043 / P59）**：用户反馈框应是区分簇的区域边界而非紧包围 → 单页 8 簇改为 **3 图页**（P1 USB与串口 / P2 电源与复位指示 / P3 主控与晶振排针），框内边距 34、桩线 60、簇内更分散；137 标签全部在所属框内（距框边≥52）且不压本体。netMap 逐键 0 diff、每页 DRC 0、check-coincide 0、wire-audit 全 0、重开标签页复核一致。详见 `design/uno-multipage-report.md`。
 
 ---
 

@@ -1207,3 +1207,51 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 新增：`scripts/build/uno_cluster_layout.py`、`scripts/build/uno-cluster-apply-{a,b,c}.js`、`scripts/audit/verify-uno-cluster.js`、`design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`。
 - 落点：`docs/cli-playbook.md` **P58**；`docs/execution-plan.md` E22；`docs/pending-flows.md` B-3。
 - 遗留：框/标题导出 PDF 是否保留（E11 一并验）；E22 后续若增删器件需同步跑布局生成器并重排。
+
+
+---
+
+## L-043 · E22 第二版：UNO R3 多图页功能分区（框是分区边界）+ 长桩线 + 标签位置复核
+
+**日期**：2026-12-18 ｜ **工程**：UNO R3 `50890104…`（ONLINE，用户窗口会话 `6898b6d4…`）｜ **触发**：用户反馈「框是用来区分簇的，不是把簇围起来；单页 8 框必然占满图页；把部分簇放到新图页，每页负责一部分功能；框要扩大、走线适当变长、注意标签位置」
+
+### 1) 设计认知修正
+
+- 框 = **区域边界/分区标记**：应留出足够的簇内边距与簇间留白，而不是紧贴内容；单页塞 8 个簇必然填满图页、框间只剩缝隙 → 改为多图页。
+- 拆为 **3 页 / 8 簇 / 30 器件**（每页 2~3 簇、专门负责一部分功能），每簇空间更大、器件更分散、桩线更长。
+- 具体参数：桩线 40→**60**；框内边距 14/18→**34**；簇内间距 12/14→22~42；簇 5 状态指示改「LED1-R6 / LED2-R7」两列；每页 1 个 A4 图框 + 1 个页标题 + 簇标题。
+
+| 页 | 图页 UUID（树中名） | 页顶标题 | 簇 | 器件 | 导线 | 框 | 文本 |
+|---|---|---|---|---|---:|---:|---:|---:|
+| P1 | `1ea7c759aced6d86`（USB与串口） | `UNO R3 最小系统板 · P1 USB 输入与 CH340C 串口` | 1(J1,R1-R4)、2(U2,C1,C6) | 8 | 34 | 2 | 3 |
+| P2 | `0603b73e03590200`（USB与串口_2） | `… P2 电源 / 复位 / 状态指示` | 3(U3,D1,C7)、4(SW1,R5,C5)、5(LED1/R6,LED2/R7) | 10 | 24 | 3 | 4 |
+| P3 | `602cb164be67eaef`（USB与串口_1） | `… P3 ATmega328P 主控 / 晶振 / 排针` | 6(C3,Y1,C4)、7(U1,C2,C8,C9)、8(J2-J6) | 12 | 79 | 3 | 4 |
+
+- 页面树名限制：`dmt_Schematic.modifySchematicPageName` 仅对首图页生效；对 `createSchematicPage` 新建页、`copySchematicPage` 复制页均反复返回 false；`dmt_SourceSchematic.updatePage/addPage` 抛「尚未实现」。做法：复制前把 P1 临时改名为目标功能名（副本自动带 `_N`），最后把 P1 改回 `USB与串口`；再用 `reorderSchematicPages` 把页序排为 P1→P2(电源)→P3(主控)。页内页顶标题写明 P1/P2/P3 功能兜底。
+- 拆页机制（全部前端接口，ONLINE 持久，P57）：先 `snapshot`；`createSchematicPage` 试建后删；`copySchematicPage(P1, SCH)` 两次得到完整副本（各含 30 器件/137 导线/8 框/9 文本）→ 每页 `sch_PrimitiveWire.delete(all)`、`Rectangle.delete(all)`、`Text.delete(unneeded)`、`Component.delete(unneeded)` → `Component.modify({x,y,designator})` 移保留件并改回原位号 → `Text.modify` 改页标题/簇标题 → `Rectangle.create` 建框 → `Wire.create` 重建桩线 → `save()`。
+- **副本位号自动全局重排**（`copySchematicPage` 行为）：P2 副本位号变成 C10…/U4…，P3 变成 C28…/U10…；用初始 `(x,y)` 与 P1 位号表反查，在 `modify` 时一并改回原设计号。最终 30 位号全局唯一（8+10+12），`getState_Name` 值全部与改造前一致。
+- **跨页网络**：网络标签按名称全局连接（官方文档 + 实测）：拆页后项目网表 netMap 对 `pre-multipage` 38 键/137 连接逐键 **0 diff**。
+- 生成器踩坑：删除列表最初按「副本临时位号」比对保留集 → P2 误删全部 30 器件（保留 10 件也删了，moves 10 全报 `getState_ComponentType` undefined）。恢复：删掉坏 P2，从仍完整的 P3 再 `copySchematicPage` 一份 → probe 更新 `design/uno-mp-state.json` 的 P2 项 → 生成器改为按 `orig_des` 判定删除/保留 → 重跑 P2 成功（compsAfterDel 11、moved 10、wire 24、DRC 0）。
+- 异步回读假象：P3 apply 脚本结束瞬间读 `wiresAfter=0`、DRC 7 条（SHOWDANDLING / CHECKFLOATPIN）；马上再读即 79 导线 / DRC 0（前端 create 后 getAll 刷新延迟），最终以重新打开/等待后的读数为准。
+
+### 2) 布局（桩线 60 / 框内边距 34）
+
+- 簇框：P1 `[176,236,574,574]`(398×338)、`[721,233.5,999,573]`(278×339.5)；P2 `[26,263.5,324,548]`(298×284.5)、`[406,273.5,634,538.5]`(228×265)、`[716,308,1144,501.5]`(428×193.5)；P3 `[116,453.5,344,706.5]`(228×253)、`[446,413.5,1054,743]`(608×329.5)、`[336,62,834,363]`(498×301)。
+- 框间距：P1 147；P2 82/82；P3 顶部 6↔7 为 102，上排↔下排 50.5。
+- 器件中心全部落 10 栅格；离线校验（本体/FP/文字带/桩线交叉共线端点/P53/框包含/标题/页边界）issues **0**。
+
+### 3) 验收（证据）
+
+- 每页：comps 9/11/13（含每页 1 图框）、wires 34/24/79（合计 137）、rects 2/3/3（合计 8）、texts 3/4/4（合计 11）、DRC 0/0/0 — `design/uno-multipage-verify.json`。
+- 项目 `netMap`：38 网 / 137 连接，`pre-multipage` vs `uno-multipage`（及重开 `uno-multipage-reopen`）逐键 **0 diff**；DRC 0。
+- 每页 `check-coincide`：ok=true，P1 44 引脚/34 标签、P2 24/24、P3 82/79，重合 **0** — `design/uno-mp-p{1,2,3}-coincide.json`。
+- 每页 `wire-audit`：overlap/tJunction/endpoint/midCross/suspectMerge/dangling/diffNetRectHit/crossing **全 0** — `design/uno-mp-p{1,2,3}-wire-audit.json`。
+- 网络标签：137 个标签锚点=导线中点（≤1.5 误差）；全部在所属框内（距框边最小 **52**；各簇最小 64/56.5/56.5/56.5/52/56.5/56.5/58）；0 个标签压器件本体；rot 90 仅 J1 V+/V- 4 个；其余 133 个 rot 0。
+- 持久化：关闭三页标签 → 逐页重开：计数/DRC/网表保持；`reorderSchematicPages` 页序 P1→P2→P3；30 位号唯一、值一致 — `design/uno-multipage-reopen.json`。
+- 视觉：`design/shots/uno-mp-p1.png`、`-p2.png`、`-p3.png`（`sch_Document.renderRegion` 源数据渲染）+ P1 J1 / P3 U1 局部放大目视通过。
+
+### 4) 产物
+
+- 报告 `design/uno-multipage-report.md`、布局 `design/uno-multipage-plan.json`、验证 `design/uno-multipage-verify.json` / `design/uno-multipage-reopen.json`、快照 `design/snapshots/{pre-multipage,uno-multipage,uno-multipage-reopen}.json`。
+- 脚本 `scripts/build/uno_multipage_layout.py`、`scripts/build/uno-mp-apply-p{1,2,3}.js`、`scripts/audit/mp-verify.js`、`scripts/audit/mp-reopen-verify.js`。
+- 落点：playbook **P59**；`docs/execution-plan.md` E22；`docs/pending-flows.md` B-3；`AGENTS.md` 硬约束第 12 条。

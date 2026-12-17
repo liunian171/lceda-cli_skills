@@ -1302,3 +1302,37 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - 同样机制导致用户窗口 UNO 的 137 导线丢失（此前用 Source `Wire.add` 建的）：改用前端 `sch_PrimitiveWire.create` 逐条重建（`design/_uno-fe-build.js`）→ 重开标签页与新会话复核均 137 导线 / 38 网 / 137 连接 / DRC 0。
 - **副作用**：`create` 自动合并进同 net 既有导线组时可能留下**同 net 重复 Name 标签** → DRC `ONENETNAME` warn；用 `removeNetLabel` 删多余标签 + `save` 清零（标签为自动生成物，删后随线重建）。重画导线 id 会换新（P48），标签同样重新读 id。
 - **口径修正**：P52/P54 的「Source 写后 `save()` 即可固化」只对本地/副本工程（`.epro2` 导入的离线工程）成立；对 `ONLINE` 云端工程必须用前端 Primitive 接口，或写入后按上表换会话实测再宣称完成。
+
+---
+
+### P58 · 分区块框 + 整页重排（E22）：`sch_PrimitiveRectangle` 存在且纯图形；云端重排走前端五步；器件中心必须对 10 栅格 ★布局 ★方法
+
+**① 矩形图元存在，且是纯注释图元**：`eda.sch_PrimitiveRectangle.create(topLeftX, topLeftY, width, height, cornerRadius?, rotation?, color?, fillColor?, lineWidth?, lineType?, fillStyle?, bindSchematicPageUuid?)`（**位置参数**，文档示例：`create(600,750,80,30,0,0,'#FFA500','none',2,null,null)`）。
+- 坐标系 y 向上：矩形实际占 `x∈[topLeftX, topLeftX+width]`、`y∈[topLeftY-height, topLeftY]`（`topLeftY` 是视觉上边）。
+- `fillColor:'none'` 不填充；`cornerRadius:6` 圆角；`color:'#FFA500'`/`lineWidth:2` 与橙色簇标题同色系。
+- 实测 8 个框写入后：DRC 0、网表 38 网 / 137 连接逐键不变、netMap/DRC 不把框当对象；`sch_PrimitiveRectangle.delete(ids)` 可删。
+
+**② ONLINE 云端整页重排五步（全部前端接口，顺序执行）**
+1. `snapshot.js` 存基线（`design/snapshots/pre-boxes.json`）；
+2. `sch_PrimitiveWire.delete(ids)` 删旧导线（136 根一次删返回 `true`；**连带删掉挂在导线上的 Name 标签**，实测删 1 根后 netLabels 136 同步 -1、无悬挂）；
+3. `sch_PrimitiveComponent.modify(id,{x,y})` 移器件（30/30 成功，0 错）；
+4. `sch_PrimitiveWire.create([[x1,y1,x2,y2]], net)` 重建桩线（137/137；带 net 自动生成可见 Name 标签，横向标签 rot 0、竖向 rot 90、锚点在导线中点；137 根约 234s ≈ 1.7s/根，建议 `--timeout 300000`）；
+5. `sch_PrimitiveText.modify(id,{x,y,content})` 更新标题 + `sch_PrimitiveRectangle.create(...)` 建框 → `sch_Document.save()`。
+
+**③ 栅格硬约束**：器件中心必须落 **10 单位栅格**。实测居中布局产生 `.5` 中心 → 桩线端点 `.5` → DRC 48 条 `NETOBJECTONGRID` warn；中心吸附 10 的倍数后 DRC 0。引脚/桩线端点允许 5 单位结尾（Type-C、CH340C 引脚偏移 ±45，中心为 10 倍数时端点自然落 0/5，与原工程一致；按「端点必须 10 倍数」自检会误报 75 根）。
+
+**④ 离线布局必须校验的项**（`scripts/build/uno_cluster_layout.py`，本页 A4 1170×825，y 向上）
+- 本体 bbox 间距 ≥6；位号/值文字带（体上/下各 14）互不重叠；
+- 每根桩线 40 长（沿引脚侧向外），端点/线段互不共线重叠、不交叉、端点不重合、不压别器件引脚；
+- 单器件 footprint = body ∪ 文字带 ∪ 引脚∪桩线（引脚侧外扩 40），PAD 14 形成簇框：所有成员 footprint 在框内、异簇 footprint 不在框内、框两两不重叠且在页内；
+- P53：引脚端点两两、标签锚点（桩线中点）两两 `Δx=0∧Δy=0` 计数 0，且标签锚点不落引脚端点；
+- 标题贴框上边（`y = boxTop + 3~4.5`，`x = boxLeft + 8`，左下对齐）：不压本体/其他框/主标题（本页主标题基线 y=795，顶排框上边 ≤754）。
+
+**⑤ 验收（E22 实测 2026-12-18，L-042）**
+- `netMap` 对基线逐键 **0 diff**（38 网/137 连接）；DRC 0；`check-coincide` 150 引脚/137 标签/0 重合；`wire-audit` overlap/tJunction/endpoint/midCross/suspectMerge/crossing/dangling/diffNetRectHit 全 0；
+- 重开标签页复核：`comps 31 / wires 137 / rects 8 / texts 9 / nets 38 / conns 137 / DRC 0`；
+- 产物：`design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`、`scripts/build/uno_cluster_layout.py`、`uno-cluster-apply-{a,b,c}.js`、`scripts/audit/verify-uno-cluster.js`。
+
+**⑥ 两个易踩坑**
+- **同工程第二窗口读不到（P2 复现）**：用户窗口开着工程时，新开 headless 会话 `openProject` 返回 true、`getReadyState=ready`，但 `openDocument` → `waitForDocumentReady` 返回 false、`getAll()` 全空、`getNetlist()` 空串。持久化验收改在用户窗口 `dmt_EditorControl.closeDocument(tabId)` + `openDocument(pageUuid)` 重开标签页后读取即可（`tabId = pageUuid + '@' + projectUuid`）。
+- **生成脚本的字段形状**：前端 create 的 STUBS 是数组 `[ref,pin,net,x1,y1,x2,y2]`，若写成 `s.x1` 会全是 `undefined` → 137 次 `Error: create failed!`，这是脚本 bug 不是接口/栅格问题（本轮先误判过一次）。

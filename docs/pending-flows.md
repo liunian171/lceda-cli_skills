@@ -148,6 +148,11 @@
   - 未验证：`doc api --search` 里有没有 rect / frame / group 类图元；框是否参与 DRC、是否影响网表、是否跟随块内器件一起移动；
     "框内器件批量移动"本质上还是回到 E19。
 
+**2026-12-18 第一版已收口（L-042 / P58）**：`sch_PrimitiveRectangle` 存在且为**纯图形注释**——8 个橙色圆角框写入后 DRC 0、网表 38 网/137 连接逐键不变；框不参与 DRC/网表。
+UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排：两排布局，每簇一个框、标题贴框上边、编号按阅读顺序 1→8；前端接口重排（delete 旧线 → 器件 modify 吸附 10 栅格 → create 137 桩线 → Text.modify + Rectangle.create → save）。
+验收：`netMap` 逐键 0 diff、DRC 0、P53 0 重合、wire-audit 全 0、重开标签页 comps 31/wires 137/rects 8/texts 9/nets 38/conns 137/DRC 0。产物 `design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`。
+**仍留**：框/标题导出 PDF 是否保留（待 E11 一并验）；后续增删器件需重跑 `scripts/build/uno_cluster_layout.py` 并重排。
+
 ---
 
 ## C. 三条共性（记录用）

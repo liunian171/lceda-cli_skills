@@ -1153,3 +1153,57 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 用户窗口发现 UNO 导线=0（此前 Source 写丢失）→ 由 `design/uno-plan.json` 生成 `scripts/build/uno-r3-fe-rebuild.js`（137 条，`sch_PrimitiveWire.create([[x1,y1,x2,y2]], net)`）在用户会话重建：137 导线 / 38 网 / 137 连接 / DRC 0；`netMap` 对 `design/uno-verify2.json` 38 键逐键 0 diff；`check-coincide` 150 引脚 / 137 标签 / 0 重合；`wire-audit` 各项 0。
 - 持久化复核：用户窗口 `closeDocument + openDocument` 重开仍 137 导线；独立新 headless 会话 `92d7a8d0…` 跑 `scripts/audit/verify-uno-fresh.js` → `{open:true, comps:31, wires:137, nets:38, conns:137, drcN:0}`。
 - 脚本归档：`scripts/build/gen-uno-fe.py`、`scripts/build/uno-r3-fe-rebuild.js`、`scripts/audit/verify-uno-fresh.js`；删除 `design/_*` 临时文件。
+
+---
+
+## L-042 · E22：UNO R3 按功能元件簇重排 + 8 框 + 8 标题（已验收，第一版）
+
+**日期**：2026-12-18 ｜ **工程**：UNO R3 `50890104…`（ONLINE，用户窗口会话 `6898b6d4…`）｜ **性质**：写操作（重排 + 新建框/标题）
+
+### 1) 簇定义（核心 + 周边，30/30 器件全覆盖）
+
+| # | 簇（核心） | 周边元件 | 成员 |
+|---|---|---|---:|
+| 1 | USB-C 输入（J1） | R1/R2 22Ω 串阻、R3/R4 5.1k CC 下拉 | 5 |
+| 2 | CH340C USB-UART（U2） | C1 CH_V3 去耦、C6 +5V 去耦 | 3 |
+| 3 | 5V / 3.3V 电源（U3） | D1 VIN 二极管、C7 +3V3 滤波 | 3 |
+| 4 | 复位电路（SW1） | R5 RESET 上拉、C5 DTR→RESET 耦合 | 3 |
+| 5 | 状态指示（LED1/LED2） | R6/R7 限流 | 4 |
+| 6 | 16MHz 晶振（Y1） | C3/C4 匹配电容 | 3 |
+| 7 | ATmega328P-AU 主控（U1） | C2 AREF 去耦、C8/C9 +5V 去耦（原「MCU 去耦」并入） | 4 |
+| 8 | UNO R3 排针（J2–J6） | —（接口连接器组） | 5 |
+
+原「复位 / 16MHz 晶振」拆成 2 簇（各一核心）；编号按阅读顺序（上排 1→5、下排 6→8）。
+
+### 2) 布局与框
+
+- 画布 1170×825；两排：上排 5 框（y 496~756），下排 3 框（y 133~416）；框 `[minX,minY,maxX,maxY]` 见 `design/uno-cluster-plan.json`。
+- 框：`sch_PrimitiveRectangle.create(box.minX, box.maxY, w, h, 6, 0, '#FFA500', 'none', 2, null, null)` ×8；DRC 0、netMap 不变（纯图形）。
+- 标题：`sch_PrimitiveText.modify` 改原 8 条（字号 14 / 橙色 / 加粗 / 左下对齐），贴框上边 `x=boxLeft+8, y≈boxTop+4`。
+- 器件中心全部吸附 10 栅格；离线校验 issues=0（体/文字带/桩线/框/标题/P53 全通过）。
+
+### 3) 执行（前端接口，P57/P58）
+
+- A：`sch_PrimitiveWire.delete` 删旧线（首轮 136 根一次删 true，标签随线自动清）+ `sch_PrimitiveComponent.modify` 移 30 器件（moved 30 / 0 错）；因首轮中心含 .5 出 48 条 `NETOBJECTONGRID`，吸附 10 栅格后重跑 A（moved 30，DRC 仅余无线的 5 条 CHECKFLOATPIN）。
+- B：`sch_PrimitiveWire.create` ×137（created 137 / wireAfter 137 / DRC 0 / save true，耗时 234s）。首跑 137 次 `create failed!` 系生成脚本把 STUBS 数组当对象读 `s.x1`（undefined），修正解构即成功。
+- C：`sch_PrimitiveText.modify` 8 条 + `sch_PrimitiveRectangle.create` 8 个 → rectCount 8 / DRC 0 / save true。
+
+### 4) 验收（执行 → 审查）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| netMap vs 整理前 | 38 键 / 137 连接逐键 **0 diff** | `design/snapshots/pre-boxes.json` → `uno-after-cluster-boxes.json` |
+| 计数 | 137 导线 / 31 comp / 164 attr / 38 网络 / 137 连接 / DRC 0 | 同上 |
+| P53 重合 | 0（150 引脚 / 137 标签；共轴 552+60） | `design/uno-after-cluster-coincide.json` |
+| wire-audit | 全 0（overlap/tJ/pre/midCross/suspectMerge/crossing/dangling/diffNetRectHit） | `design/uno-after-cluster-wire-audit.json` |
+| 几何归属 | min stub 边距=14；137 标签锚点全在框内；无外来器件 | 布局校验 / `design/uno-cluster-report.md` |
+| 重开标签页持久化 | comps 31 / wires 137 / rects 8 / texts 9 / nets 38 / conns 137 / DRC 0 | `design/uno-cluster-reopen-verify.json` |
+| 视觉 | 8 框 + 标题 + 成员均在框内 | `design/shots/uno-cluster-boxes.png` |
+
+注意：新开 headless 会话打开同工程复现 P2（openProject true / ready true 但 openDocument ready false、getAll 0、netlist 空串），持久化验收改用用户窗口 `closeDocument + openDocument` 重开标签页完成。
+
+### 5) 产物与遗留
+
+- 新增：`scripts/build/uno_cluster_layout.py`、`scripts/build/uno-cluster-apply-{a,b,c}.js`、`scripts/audit/verify-uno-cluster.js`、`design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`。
+- 落点：`docs/cli-playbook.md` **P58**；`docs/execution-plan.md` E22；`docs/pending-flows.md` B-3。
+- 遗留：框/标题导出 PDF 是否保留（E11 一并验）；E22 后续若增删器件需同步跑布局生成器并重排。

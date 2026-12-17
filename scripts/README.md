@@ -214,6 +214,17 @@ python scripts/audit/scan-overlap.py design/bc-blocks
 仅共行/共列（单轴为 0）不算违规，只计数。网络标签口径：`key==='Global Net Name'` 或 `key==='Name' && parent ∈ 导线 id`
 （器件自身的 `key=Name` 属性 x/y 可能是 0 占位，必须排除）。UNO R3 实测：150 引脚 / 137 网络标签 / 0 违规。
 
+### `audit/verify-uno-cluster.js` —— 元件簇整理落盘复核（重开标签页/新会话）
+
+```bash
+# 在用户窗口 closeDocument(tabId) + openDocument(page) 后跑（同工程第二窗口受 P2 限制读不到）
+... --code-file scripts/audit/verify-uno-cluster.js
+# → {comps:31, wires:137, rects:8, texts:9, nets:38, conns:137, drcN:0, netMap:{...}}
+```
+
+判读：rects=8、texts=9（1 主标题 + 8 簇标题）、wires=137、DRC 0 且 netMap 对 `snapshots/pre-boxes.json` 逐键 0 diff。
+注意：同一工程用户窗口开着时，新开 headless 会话复现 P2（`openProject` true 但 `openDocument` not ready / `getAll` 0），须重开用户窗口标签页验收。
+
 ### `audit/verify-uno-fresh.js` —— 独立新会话复核 UNO 落盘（P57 验收法）
 
 ```bash
@@ -503,6 +514,10 @@ bash scripts/repo/push.sh 600     # 最多等 600 秒，每 5 秒探测一次
 | `build/uno-r3-build-a.js` | 放全部器件（`sch_SourcePrimitiveComponent.add`） | `ok` 数组长度 = 器件数 |
 | `build/uno-r3-build-b.js` | 画全部桩线（`sch_SourcePrimitiveWire.add`，每根带 net） | `ok:137 fail:[]`。**写完必须 `fix/save-doc.js` 并验磁盘 `getDocumentSource` 有 137 WIRE**（P54：脚本本身未 save） |
 | `build/uno-r3-build-c.js` | 未用引脚标 NC + 网表逐键比对 + DRC | `diffs:0`、`drc.n:0` |
+| `build/uno_cluster_layout.py` | **E22 元件簇布局生成器**：读 `design/uno-probeD.json` + `design/uno-plan.json` → 按 8 簇（核心+周边）离线排布 + 框/标题坐标 → 校验（体/文字带/桩线/框/P53）→ 生成 `design/uno-cluster-plan.json` 与 `uno-cluster-apply-a/b/c.js` | 输出 `issues 0` 才可执行；器件中心必须落 10 栅格（否则 DRC 48 条 `NETOBJECTONGRID`，P58） |
+| `build/uno-cluster-apply-a.js` | 前端 `sch_PrimitiveWire.delete(ids)` 删旧导线 + `sch_PrimitiveComponent.modify` 按新坐标移全部器件 | `moved:30 moveErrors:[] wiresAfterDel:0` |
+| `build/uno-cluster-apply-b.js` | 前端 `sch_PrimitiveWire.create([[x1,y1,x2,y2]], net)` 重建 137 桩线（自动生成网名标签） | `created:137 wireAfter:137 drcN:0`（约 4 分钟） |
+| `build/uno-cluster-apply-c.js` | `sch_PrimitiveText.modify` 更新 8 个簇标题 + `sch_PrimitiveRectangle.create` 建 8 个框（`cornerRadius 6` / `#FFA500` / `fillColor none` / 线宽 2） | `rectCount:8 texts:8 drcN:0` |
 | `build/gen-uno-fe.py` + `build/uno-r3-fe-rebuild.js` | **前端** `sch_PrimitiveWire.create` 逐条重建全部桩线（由 `design/uno-plan.json` 生成，可持久化，替代 `build-b` 的 Source add） | 在目标会话 `--code-file scripts/build/uno-r3-fe-rebuild.js`；期望 `total:137 created:137 errors:[] wireAfter:137 drcN:0`。云端工程重建导线只能用此路径（P57） |
 | `build/uno-r3-clear2.js` | 清空整页（导线/器件/文本）——**Source remove 路径** | `left` 三项全 0；`sch_Primitive*.delete` 无效（P35） |
 | `build/uno-r3-titles.js` | 写功能块标题 + 样式（内容匹配，不依赖图元 id，可重复执行） | 先删旧文本再写，重跑不会叠加 |

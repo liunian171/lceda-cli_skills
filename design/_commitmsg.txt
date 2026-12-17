@@ -1,0 +1,19 @@
+feat(sch): UNO R3 按 8 个功能元件簇重排 + 8 框 + 标题贴框（E22 第一版）
+
+按「核心元件 + 功能相关周边元件」把 UNO R3 30 个器件分成 8 簇：
+1 USB-C 输入(J1+R1-R4) / 2 CH340C(U2+C1,C6) / 3 5V/3.3V 电源(U3+D1,C7) /
+4 复位电路(SW1+R5,C5) / 5 状态指示(LED1,LED2+R6,R7) / 6 16MHz 晶振(Y1+C3,C4) /
+7 ATmega328P-AU 主控(U1+C2,C8,C9) / 8 UNO R3 排针(J2-J6)；编号按阅读顺序 1→8。
+
+每簇一个橙色圆角矩形框（sch_PrimitiveRectangle.create，纯图形，不进网表/DRC）、
+标题贴框上边；ONLINE 工程按 P57/P58 走前端接口：
+FE Wire.delete(136) -> Component.modify(30，中心吸附 10 栅格) -> FE Wire.create(137) ->
+Text.modify(8) + Rectangle.create(8) -> save。
+
+验收：netMap 对 pre-boxes 逐键 0 diff（38 网/137 连接）、DRC 0、check-coincide 0、
+wire-audit 全 0；重开标签页复核 comps31/wires137/rects8/texts9/nets38/conns137/DRC0。
+踩坑：中心 .5 出 48 条 NETOBJECTONGRID（吸附 10 栅格修复）；apply-b 数组字段读错致 137 次
+create failed（脚本 bug）。新开 headless 会话打开同工程复现 P2，改用 closeDocument+openDocument 验收。
+
+证据: design/uno-cluster-plan.json, design/uno-cluster-report.md,
+      design/shots/uno-cluster-boxes.png, design/uno-cluster-reopen-verify.json, docs/log.md L-042

@@ -189,3 +189,145 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 2. 脚本入口在 `scripts/README.md` 的 `build/` 段：`uno_layout.py`（布局+预检）→ `uno_gen.py` → A/B/C → `uno-r3-verify.js`；
 3. 出图只用 `renderRegion`；验收只认 `netMap` 逐键 diff + DRC；
 4. 想动 E19 的话，先解决一个问题：**移动一组图元时，导线怎么跟**——目前已知它们互不隶属，只能 remove + add 重写。
+
+---
+
+## 18. 多图页第三版（L-044，2026-12-18）：簇位置、框铺满、页名
+
+**当时在想什么**：v2 把 8 簇拆到 3 页后，框仍是「紧包围 + 34 内边距」的尺寸，页面上框外留白大片；用户要求 ① 优化簇位置 ② 框尽量占满页区 ③ 改图页名。
+
+**依据**：v2 的 `design/uno-multipage-plan.json`（框仅围住簇）、`pre-layout3` 快照（34 线/9 件，随后重开读到项目 netMap 38/137）；`modifySchematicPageName` 在 v2 被记为不可用，但本页要改名必须先重试验证（结果推翻旧结论）。
+
+**做了什么**：
+- 离线：`scripts/build/uno_mp_layout_v3.py` 以 `[20,20,1150,760]` 为框外可用区、间距 30、min_clearance 24、标题栏保留 `[880,20,1150,180]` 重排 8 簇；生成 `uno-mv3-apply-p{1,2,3}.js`。
+- 落盘：逐页跑 v3 apply（前端 delete/modify/Text/Rectangle/Wire.create + save）；三页名 `USB输入与串口` / `电源与复位指示` / `主控晶振排针`。
+- 验收：`mp-reopen-verify.js` 关标签重开；`snapshot.js` 取 `after-layout3` 与 `pre-layout3` 逐键比 netMap；逐页 `check-coincide` / `wire-audit`；`render-region.js` 三页 PNG。
+
+**拿到什么**：重开 9/34/2/3、11/24/3/4、13/79/3/4，DRC 0/0/0；netMap 38/137 逐键 0 diff（对 v2 也 0）；三页 coincide/wire-audit 全 0；P3 apply 当次 `wiresAfter=0/drc 7` 是已知异步延迟，重开后 79 线/DRC 0；页名在重开后 `pageList` 生效。
+
+**因此下一步**：本轮执行 → 审查闭环结束。审查登记（不自动执行）：PDF 导出待 E11；`AGENTS.md`/`README.md` 状态数字待用户确认；P3 页名与页内标题措辞差异待用户定。
+
+| 审查五问 | 回答 |
+|---|---|
+| 结论站得住吗？ | 每条都指向具体调用与返回：reopen JSON、after-layout3 快照、三页 coincide/wire-audit、三张渲染图 |
+| 哪些是推断没实测？ | P3 改名调用单次返回值未落盘（未验证）；其余均为回读/重开实测 |
+| 方法集缺什么？ | 旧结论「modifySchematicPageName 只对首图页生效」错误 → 已在 playbook P59 更正并记 L-044 |
+| 产物有副作用吗？ | 临时探针脚本/中间 JSON 已清理；三次 apply 的失败残留为 0（moveErr/stubErr/rectErr/textErr 均空） |
+| 留了什么给人？ | 复核路径：`scripts/README.md` 新增 v3 生成器/apply 行；余留 3 条写入 `pending-flows.md` B-3 尾部与 `execution-plan.md` E22 第三版 |
+
+---
+
+## 19. 多图页第四版（L-045/L-046，2026-12-18）：真实截图发现压标题栏 → 重排修复
+
+**当时在想什么**：用户问「你截不了这种图吗」并贴出真实客户端画面；此前只用 `renderRegion` 渲染图，未见过红图框与右下标题栏。用户再要求「原理图修复一下」。
+
+**依据**：`docs/log.md` L-045 记录的真实桌面截图 `design/shots/uno-mp-v3-p3-gui.png`；由像素换算标题栏外框 `x 561..1170 / y 0..190`（y 向上）；v3 计划中 c1/c4/c5/c8 落入该区。
+
+**做了什么**：
+- 离线：新增 `scripts/build/uno_mp_layout_v4.py`（KEEP=`[550,0,1170,200]`、min_clearance 20、显式 8 框、校验增加 BODY/CLUSTER_TITLE 不进 TB），0 issues → 生成 `uno-mv4-apply-p{1,2,3}.js`。
+- 落盘：逐页 apply（删旧线/框 → modify 器件 → Text.modify → Rectangle.create → Wire.create → save），全部 0 错误。
+- 验收：`mp-reopen-verify` 重开；`pre-layout4`→`after-layout4` netMap 逐键；逐页 coincide/wire-audit；`mp-verify` 对象 vs 真 TB；真实 GUI 三张截图做像素检查（切页用 `activateDocument`，各图重新定位 TB）。
+
+**拿到什么**：重开 9/34/2/3、11/24/3/4、13/79/3/4，DRC 0/0/0；netMap 38/137 逐键 0 diff；逐页审计全 0；verify 中 TB 内 wires/comps/texts=0、labels minDist ≥121；截图 TB 内 orange/green 像素=0，框线距 TB 12/12/14 px。产物见 `design/uno-multipage-report-v4.md`。
+
+**因此下一步**：本轮执行 → 审查闭环结束；余留（不自动执行）：PDF 导出待 E11、`AGENTS.md`/`README.md` 旧数字待用户确认、P3 页名/页内标题措辞是否统一由用户定。
+
+| 审查五问 | 回答 |
+|---|---|
+| 结论站得住吗？ | 每条指向落盘数据：reopen/verify/coincide/wire-audit JSON、pre/after 快照逐键 0、三张真实 GUI 截图与像素计数 |
+| 哪些是推断没实测？ | 无关键推断；P2 框内边距 20 为满足 10 栅格吸附的取舍（已由生成器与 verify 校验） |
+| 方法集缺什么？ | 已回写 playbook P60：renderRegion 不含图框/标题栏、activateDocument 才能切可见页、各标签页画布平移不同导致像素坐标不可跨图复用 |
+| 产物有副作用吗？ | 三页 apply 报错列表全空；临时探针/裁剪图/中间渲染 JSON 已清理；仅保留产物与证据 |
+| 留了什么给人？ | `docs/pending-flows.md` B-3 第四版、`docs/execution-plan.md` E22 第四版、`scripts/README.md` 登记 v4 生成器/apply；余留 3 项待用户定 |
+
+---
+
+## 20. 明细表规范 + 第五版布局（L-047 / L-048，2026-12-18）
+
+**当时在想什么**：用户要求「加个规范，每个图纸的明细表都隐藏掉，然后单独给明细表分配一个图页」，并贴出 P1/P2/P3 去掉明细表后的客户端截图确认「有用，去掉了；然后你再根据之前的要求调整一下」。
+
+**依据**：
+- `docs/log.md` L-045/L-046 与 P60：`renderRegion` 不画图框/明细表，标题栏实测在右下 `[561,0,1170,190]`（y 向上），必须用真实 GUI 截图验收。
+- CLI 文档：`dmt_Schematic.modifySchematicPageTitleBlock(showTitleBlock?, titleBlockData?)`（beta，只对当前激活页生效）；`createSchematicPage(schUuid)`；`getSchematicPageInfo().showTitleBlock`。
+- 回读三页状态：P1/P2 `true`（`Drawing-Symbol_A4`），P3 `false` 但图框 `Sheet-Symbol_A4` 且画面仍画表（历史遗留不一致）。
+
+**做了什么**：
+- 存 `pre-tbsplit` 快照；逐页 `activateDocument` + `modifySchematicPageTitleBlock(false)` + `save()`；P3 再调一次后消失；三页回读 `showTitleBlock=false`。
+- `createSchematicPage` 得 P4 `0fd386047b36706a`（默认名 `P1`）；`modifySchematicPageName` 在标签页开着时 8+ 次返回 false → 查 P59 与文档示例后改为先 `closeDocument` 关闭其标签页，改名立即成功并持久化；`showTitleBlock=true`，`sch_PrimitiveText.create` 写页眉/说明。
+- 新建 `scripts/build/uno_mp_layout_v5.py`（v4 派生：`KEEP=None`，8 框显式铺满 `[20,20]-[1150,760]`，间距 30），`issues 0`；生成 `uno-mv5-apply-p{1,2,3}.js`（补 `activateDocument` + 当前页 uuid 断言）。
+- 首轮 P1 apply 用旧 `uno-mp-state-v4base.json` 的过期矩形 id → `rectDel=false`，P1 残留 2 旧框 + 2 新框 = 4；由 `uno-multipage-v4-verify.json` 重建 `uno-mp-state-v5base.json`，并把当前 4 个 rect id 全列入 `DEL_RECTS` 重跑 P1 修复（`rectDel=true/rectsAfterDel=0/rectsAfter=2`）；P2/P3 用新状态一次通过。
+- 把 P4 加入 `mp-verify.js` / `mp-reopen-verify.js` 的 `PAGES`；新增 `scripts/audit/gui-shot.py` 做四页真实截图。
+
+**拿到什么**：
+- 规范落地：三页 `showTitleBlock=false`，仅 P4 `true`；P4 重开复核 name=项目明细表、`@Page Name/No/Count=项目明细表/4/4`、comps 1（图框）/wires 0/rects 0/texts 2/DRC 0。
+- v5 参数与结果：覆盖率 97.3/94.7/94.6%，minClear 100/20/40；P1 c2 y-90、P2 c5 y-90、P3 c8 x+300；apply moved 8/10/12、stubs 34/24/79、rects 2/3/3、texts 3/4/4、报错列表全空（P3 当次 wiresAfter=0/drcN=7 为延迟，重开 79/DRC 0）。
+- 四页关闭重开：9/34/2/3、11/24/3/4、13/79/3/4、1/0/0/2，DRC 全 0，页序/页名正确；`pre-layout5`→`after-layout5` `netMap` 38 网/137 连接逐键 0 diff（对 after-layout4 也 0）；逐页 coincident/wire-audit 全 0。
+- 真实截图：`shots/uno-mp-v5-p{1,2,3,4}-gui.png`；P1~P3 右下无表格、框贴版心；P4 仅明细表。
+- 报告/文档：`design/uno-multipage-report-v5.md`；规范写入 `AGENTS.md` 硬约束 13；playbook P61；E22 第五版 / B-3 / `scripts/README.md`。
+
+**因此下一步**：本轮执行→审查闭环完成；余留（不自动执行）：PDF 导出待 E11、`AGENTS.md`/`README.md` 旧状态表是否更新、P4 的绘制/审核/Part Number 字段待用户提供内容。
+
+| 审查五问 | 回答 |
+|---|---|
+| 结论站得住吗？ | 每条指向落盘调用/回读：`uno-multipage-v5-reopen.json`（四页重开）、`uno-multipage-v5-p4-reopen.json`（P4 明细表字段）、`pre/after-layout5` 快照逐键 0、逐页 coincide/wire-audit JSON、`uno-mvp5-p{1..4}-open.json`、四张真实 GUI 截图 |
+| 哪些推断没实测？ | 「P3 历史状态不一致源于旧 v2/v3 流程的 `Sheet-Symbol_A4`」只做了现象观察，根因未追（标注未验证）；其余（开关回读、改名条件、导入/落盘、重开）均实测 |
+| 方法集缺什么？ | 已回写 playbook P61（modifySchematicPageTitleBlock 仅激活页生效；新页改名必须先关标签页；隐藏明细表后 KEEP=None；`DEL_RECTS` 必须用当前页实际 id；gui-shot.py；四页验收） |
+| 产物有副作用吗？ | 首轮 P1 重复框已删除并重跑验证（最终 reopen rects 2/3/3、P4 0）；四页 apply 的 moveErr/stubErr/rectErr/textErr 全空；临时探针/中间 JSON/`_*.png` 已清理；P4 标签保持打开 |
+| 留了什么给人？ | `docs/pending-flows.md` B-3 第五版、`docs/execution-plan.md` E22 第五版、`scripts/README.md` v5/p4/gui-shot 行、`AGENTS.md` 硬约束 13；余留 3 项待用户定 |
+
+
+## 21. E21 第一版 route-v1：同网络从「桩+网名」改成真实正交走线（L-050，2026-12-19）
+
+**当时在想什么**：用户提出 E21「同网络多段合并为直观连线」——现在 137 根短桩靠同名标签暗示连接，读图要来回找同名网。第一版先做「簇内同网 ≥2 引脚」改成真实折线；本簇只出现 1 个引脚的网仍保留 60 长桩+网名；跨簇仍靠网名。
+
+**依据**：v5 布局（`uno-multipage-plan-v5.json`）+ 器件几何普查 `uno-probeD.json`；硬约束 P29/P30/P31（一网一线、modify 不可拼线、全直角）、P53（禁止引脚/标签坐标重合）。
+
+**做了什么**：写离线布线生成器 `scripts/build/uno_route_layout.py`（框内缩 5、5 栅格、不穿本体/文字带/异网引脚、异网仅中段直线穿越、同网允许 T 接）→ `design/uno-route-plan-v1.json`；`uno_route_validate.py` 校验；`uno_route_label_plan.py` 每组留 1 个可见标签 → `design/uno-route-label-plan-v1.json`；`uno_route_apply_gen.py` 生成 `uno-route-apply-p{1,2,3}.js`。逐页应用：`design/uno-route-p1-apply.json`、`uno-route-p2-apply.json`。
+
+**拿到什么**：
+- P1：created 18 / keptCreated 7 / keptErr [] / routeErr [] / wiresBefore 16 → wireDel true → wiresAfterDel 0 → wiresAfter 16 / expected 25 / drcN 0 / save true（63924 ms）。
+- P2：created 11 / keptCreated 5 / wiresBefore 24 → wireDel true → wiresAfterDel 0 → wiresAfter 13 / expected 16 / drcN 0 / save true（22948 ms）。
+- P3：脚本已生成，**未执行**（仍 v5 的 79 线）。
+- 读数：create 次数（25 / 16）> wiresAfter（16 / 13）——同网相连的多次 create 被 EDA 合并成一个多段 wire 图元（`wire-label-probe.json`、`_probe-wirelabel.json` 同现象）。**导线数不能按 create 次数对账，等价性看 netMap 逐键**（38 网 / 137 连接 0 diff）。
+
+**因此下一步**：P3 未走 route-v1；随后用户要求「以核心元件为主体」重排 → v6（§22）只覆盖了 P1。
+
+| 审查五问 | 回答 |
+|---|---|
+| 结论站得住吗？ | 落盘数据来自 `uno-route-p1-apply.json` / `uno-route-p2-apply.json`；DRC 0 / save true 为当次回读；netMap 0 diff 由 `_netmap_v6.txt` vs `after-layout5` 重算确认 |
+| 哪些推断没实测？ | 「create 次数 > wiresAfter 因同网并入同一 wire 图元」有 `_probe-wirelabel.json` 实测支撑（同 primitiveId、line 2 段）；未逐 wire 核对 P1 的 16 根与 create 的对应关系 |
+| 方法集缺什么？ | 已回写 playbook P62/P63（同网多次 create 叠加 Name；一次 create 传完整折线；netflag；属性 delete 非 Promise）；scripts/README 增 route-v1/v6 段 |
+| 产物有副作用吗？ | P1/P2 报错列表全空；P1 随后被 v6 覆盖（见 §22），P2 保持 route-v1 状态；探针页已清理 |
+| 留了什么给人？ | `docs/log.md` L-050；`execution-plan.md` E21 第一版；`pending-flows.md` B-2 进展；`scripts/README.md` route-v1 表；本 §21 |
+
+## 22. v6「核心元件为主体」只应用了 P1 → 10 条 ONENETNAME；v7 返工设计中（L-051 ~ L-053，2026-12-19）
+
+**当时在想什么**：用户要求「以核心元件为主体，其他元件的位置要放在核心元件引脚那一侧（引脚朝左，对应要连的元件就在左边）；布线前先考虑元件摆放位置」。v5 的簇内摆放是围绕簇中心，不是围绕核心元件引脚方向。先做 v6 离线重排 + 重新走线，再应用。
+
+**依据**：v5 位置 + `uno-probeD.json`；L-049 视觉读图已启用（`read_image` 可用），可目视复核。
+
+**做了什么**：
+- `uno_reflow_v6.py`（263 行）→ `design/uno-layout-v6-positions.json`（26 位号新 x/y/rot，10 倍数）+ `design/uno-mp-geom-v6-virtual.json`。
+- `uno_route_layout_v6.py` → `design/uno-route-plan-v6.json`；`uno_route_validate_v6.py` → `design/_v6_validate.txt`：**issues 0、crossings 40**（P1 c1 15 / c2 1；P2 c3 1；P3 c7 2 / c8 21）。
+- `uno_route_apply_gen_v6.py` → `uno-v6-apply-p{1,2,3}.js`；**只执行了 P1**（`design/apply-v6-p1.json`）。
+- 探针（P4 页，做完清理）：netflag `Ground`/`Power`、`Wire.create` 带/不带 net、同网再建、T 接、`Attribute.modify` 挪标签、`Attribute.delete`（`_probe-netflag*.json`、`_probe-wirelabel*.json`、`_probe-label-move.json`）。
+
+**拿到什么**：
+- P1 应用：moved 8 / moveErr [] / created 18 / keptCreated 7 / keptErr [] / routeErr [] / wiresBefore 6 → wireDel true → wiresAfterDel 1 → wiresAfter 16 / expected 25 / **drcN 10 全 warn:ONENETNAME** / save true（36984 ms）。
+- 电气：`design/_netmap_v6.txt`（38 网 / 137 连接）vs `after-layout5.json` `netMap` **逐键 0 diff**。
+- DRC 10 条全在 P1：DTR、+5V×2、CC1、CC2、GND×2、USB_DN、USB_DP、CH_V3；`raw.net` 形如 `DTR、DTR`。
+- 根因定位（`_state_p1_now.json`）：P1 16 wire / 34 label；**10 根 wire 各挂 2 个同名 Name 属性**（同父同坐标同旋转），与 10 条 ONENETNAME 一一对应；其余 6 根各 1 个 Name。
+- 探针：同网二次 create 并入同一 primitiveId、ONENETNAME 10→11；一次 create 多段折线 = 1 wire + 1 Name；无 net create → wire.net '' 但带空值 Name；netflag 不给无 net 导线定网；挪标签不能去重。
+- 未查明（**未验证**）：+5V/CC1/CC2/CH_V3 仅 1 次 create 也双 Name；DTR kept 桩 nseg 1 双 Name；`wiresBefore 6` 与 `wiresAfterDel 1` 异常。
+- 目视（L-049，`shots/v6_p1_after_apply.png`）：c1 仍乱、标签压引脚名；c2 较整齐但 C1 的 CH_V3 竖线跨 GND 横线、C6 的 GND 回线绕 U2 上方。
+- 用户新规范（v7，L-053）：重排 P1 c2 / P2 c3~c5 / P3 c6~c8（J1 簇由用户专门指导）；电源/地用 netflag；同簇同轴直连；跨簇 stub+Name；无交叉、标签不压字；验收 DRC 0 + netMap 0 diff + 重开。**v7 未落盘**：只有分析脚本 `_v7_analyze.py`，无 plan/脚本；工程未再改动。
+
+**因此下一步**：① 登记 E23 / B-4（ONENETNAME 双 Name 根因与消除，未开始 · 不自动执行）；② v7 按用户新规范推进（用户选定后再做）；③ 文档已同步到 12-19 02:40 状态。
+
+| 审查五问 | 回答 |
+|---|---|
+| 结论站得住吗？ | P1 应用数据来自 `apply-v6-p1.json`；10 条 DRC 来自 `_drc_now.json`（02:28:31）；双 Name 来自 `_state_p1_now.json`（02:08）；netMap 0 diff 为脚本重算；探针结论各有 JSON 文件 |
+| 哪些推断没实测？ | 双 Name 的「第二来源」未查明（+5V/CC1/CC2/CH_V3 仅 1 次 create 也双 Name；DTR kept 桩 nseg 1 双 Name）；`wiresBefore 6` 与 `wiresAfterDel 1` 异常未解释；P1 当前画面判断来自 L-049 目视（定性） |
+| 方法集缺什么？ | 已回写 P62（ONENETNAME 双 Name）、P63（前端写入语义探针）、P64（视觉读图）；scripts/README 增 v6/探针表；`pending-flows.md` B-4、`execution-plan.md` E23 |
+| 产物有副作用吗？ | 探针都在 P4 页做并已清理（`_cleanup-p4-netflag.json`）；P1 当前处于 v6 + DRC 10 的中间状态（未验收）；P2 route-v1（13 线 DRC 0）、P3 v5（79 线 DRC 0） |
+| 留了什么给人？ | `docs/log.md` L-051~L-053；`execution-plan.md` E22 第六版 / E21 进展 / E23；`pending-flows.md` B-2/B-3 进展 + B-4；playbook P62~P64；`scripts/README.md`；本 §22 |

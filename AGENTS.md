@@ -141,6 +141,11 @@
 10. **短接与断线的判据分家**：连接总数↓ = 断线；连接总数不变而网络数↓、某网络成员暴涨 = 短接（P24）。
 11. **禁止端子/标签坐标重合**：任意两个元件引脚端点、任意两个网络标签之间不得 `Δx=0 且 Δy=0`（仅共行/共列允许）。重合引脚只能用零长线，而零长线无法 `Wire.add` 重建、删后 `OVERLAPPIN` fatal；重合标签会叠字/复活。遇重合先改布局或移符号走显式导线（P53/P52），不得用空 stub 绕过。
 12. **框是分区边界，不是紧身衣**：框用来把不同功能簇区分开——框内留白（内边距）与簇间留白都要足够，不要紧贴内容；单页簇多/拥挤时**拆图页**（每页 2~3 簇、一页负责一部分功能），而不是压缩框。拆页时桩线可适当加长、器件更分散；网络标签须落所属框内且不压器件本体；跨页网络标签全局同名连通，验收仍以 `netMap` 逐键 0 diff + 每页 DRC/wire-audit/check-coincide 为准（P59）。
+13. **明细表规范（2026-12-18 起）：每张电路图页隐藏明细表，整个原理图只留一张专用图页承载明细表**：
+   - 所有电路图页（P1~Pn）设 `showTitleBlock=false`（`modifySchematicPageTitleBlock(false)` 须先 `activateDocument` 激活该页并 `save()`）；整幅版心 `[20,20,1150,760]` 可直接铺满，**不再为标题栏留避让区**；
+   - 单独建一张专用页（本例 P4「项目明细表」`0fd386047b36706a`）保持 `showTitleBlock=true`，集中展示图框明细表（自动字段 `@Page Name=项目明细表`、`@Page No=4`、`@Page Count=4`），其余页无明细表；
+   - 验收必须同时核对：四页 `getSchematicPageInfo().showTitleBlock`（仅专用页 true）、关闭重开四页计数与 DRC 0、`netMap` 逐键 0 diff、**真实 GUI 截图**（`scripts/audit/gui-shot.py`；`renderRegion` 不画图框/明细表）。详见 playbook P61 与 `design/uno-multipage-report-v5.md`。
+   - 新建页改名注意：新页标签页开着时 `modifySchematicPageName` 恒返回 false，须先 `closeDocument` 关闭该标签页再改名。
 
 ---
 

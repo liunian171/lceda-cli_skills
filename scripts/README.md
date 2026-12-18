@@ -519,9 +519,19 @@ bash scripts/repo/push.sh 600     # 最多等 600 秒，每 5 秒探测一次
 | `build/uno-cluster-apply-b.js` | 前端 `sch_PrimitiveWire.create([[x1,y1,x2,y2]], net)` 重建 137 桩线（自动生成网名标签） | `created:137 wireAfter:137 drcN:0`（约 4 分钟） |
 | `build/uno-cluster-apply-c.js` | `sch_PrimitiveText.modify` 更新 8 个簇标题 + `sch_PrimitiveRectangle.create` 建 8 个框（`cornerRadius 6` / `#FFA500` / `fillColor none` / 线宽 2） | `rectCount:8 texts:8 drcN:0` |
 | `build/uno_multipage_layout.py` | **E22 第二版多图页生成器**：读 `design/uno-cluster-plan.json` + `design/uno-probeD.json` + `design/uno-mp-state.json`；3 页（P1 1,2 / P2 3,4,5 / P3 6,7,8），桩线 60、框内边距 34、轴栅格吸附、副本位号映射（按初始 x,y）→ 校验（体/FP/桩线/框/P53/标题/页界）→ `design/uno-multipage-plan.json` + `uno-mp-apply-p{1,2,3}.js` | 输出 `issues 0` 才执行；副本页的位号必须先映射回原位号（copySchematicPage 会重排位号，P59） |
+| `build/uno_mp_layout_v3.py` | **E22 第三版布局生成器**：读 `design/uno-multipage-plan-v3.json` 的约束（框外沿 `[20,20,1150,760]`、簇间距 30、min_clearance 24、标题栏保留 `[880,20,1150,180]`、桩线 60）生成三页新框/坐标 + `uno-mv3-apply-p{1,2,3}.js` | 输出 `issues 0` 才执行；跑完得到 `design/uno-multipage-plan-v3.json` |
+| `build/uno-mv3-apply-p1.js` / `-p2.js` / `-p3.js` | 第三版每页流水（同 mp-apply 但用 v3 坐标/框）：delete 旧线框 → modify 移件 → Text.modify → Rectangle.create → Wire.create → save | 期望 comps 9/11/13、wires 34/24/79、rects 2/3/3、texts 3/4/4；P3 create 后当次 `wiresAfter=0/drc 7` 是延迟，以重开复核为准 |
+| `build/uno_mp_layout_v4.py` | **v4 生成器**：KEEP=`[550,0,1170,200]` 避让真实右下标题栏 `[561,0,1170,190]`；显式 8 框；校验含框/器件/簇标题不进 TB；输出 `design/uno-multipage-plan-v4.json` 与 `uno-mv4-apply-p{1,2,3}.js` | `python scripts/build/uno_mp_layout_v4.py` → `issues: 0`，coverage 85.1/82.4/70.9%，minClear 100/20/40 |
+| `build/uno-mv4-apply-p1.js` / `-p2.js` / `-p3.js` | v4 每页 apply 流水（同 v3 语义）：删旧线/框 → modify 器件 → Text.modify → Rectangle.create → Wire.create → save | 期望 moved 8/10/12、stubs 34/24/79、rects 2/3/3、texts 2/3/3、drcN 0/0/0；`design/uno-mv4-apply-p*.*-result.json` 里 moveErr/stubErr/rectErr/textErr 全空 |
+| `build/uno_mp_layout_v5.py` | **v5 生成器**：明细表隐藏后取消标题栏避让（`KEEP=None`），版心 `[20,20]-[1150,760]` 全幅铺满；8 框显式坐标；簇整体居中吸 10 栅格 | `python scripts/build/uno_mp_layout_v5.py` → `issues: 0`，coverage 97.3/94.7/94.6%，minClear 100/20/40；输出 `design/uno-multipage-plan-v5.json` + `uno-mv5-apply-p{1,2,3}.js` |
+| `build/uno-mv5-apply-p1.js` / `-p2.js` / `-p3.js` | v5 每页 apply：open+`activateDocument` 校验当前页 uuid → 删旧线/框 → modify 器件 → Text.modify → Rectangle.create → Wire.create → save | 期望 moved 8/10/12、stubs 34/24/79、rects 2/3/3、texts 3/4/4、drcN 0/0/0（P3 当次 wiresAfter=0/drc7 为延迟）；**DEL_RECTS 必须取当前页实际 rect id**（`design/uno-mp-state-v5base.json` 由 v4 verify 重建），残留时把全部现有 rect id 列入后重跑至 `rectDel=true/rectsAfterDel=0` |
+| `build/uno-p4-detail.js` | P4「项目明细表」收尾：打开激活 P4 → 确认 `showTitleBlock=true` → 写页眉/说明文本（已存在则跳过）→ save | 返回 cur=项目明细表、headerId/noteId、comps 1（A4 图框）、texts 2、wires 0、rects 0、drcN 0；可重复执行不叠加文本 |
+| `audit/gui-shot.py` | **真实桌面抓屏**（含图框/明细表；`renderRegion` 不画）：自动找「嘉立创EDA」可见窗口 → 最大化置前 → Pillow ImageGrab | `python scripts/audit/gui-shot.py <out.png> [--no-focus]` → `{out,size,focus,window}`；用于四页明细表可见性与压线核对（P60/P61） |
+| `audit/` + 真截图验收（P60） | `mp-reopen-verify.js`、`snapshot.js`、`mp-verify.js`、`check-coincide.js`、`wire-audit.js`、`render-region.js`；桌面截图用 Pillow `ImageGrab`（`activateDocument` 切页；每张图重新定位标题栏矩形做像素核对） | 重开 9/34/2/3、11/24/3/4、13/79/3/4 DRC 0；netMap 38/137 逐键 0；三页 coincide/wire-audit 全 0；截图 TB 内 orange/green=0 |
+| `build/uno-multipage-plan-v3.json` 关联验收 | 重开用 `audit/mp-reopen-verify.js`；逐页 `check-coincide.js` / `wire-audit.js`；整页 `render-region.js --args pageName=<新页名>` | 三页名 `USB输入与串口` / `电源与复位指示` / `主控晶振排针`；`netMap` 0 diff |
 | `build/uno-mp-apply-p1.js` / `-p2.js` / `-p3.js` | 每页前端流水：删旧线/框/无关标题/无关器件 → `modify(x,y,+designator)` → `Text.modify` → `Rectangle.create` → `Wire.create` 重建本页桩线 → `save()` | 期望 comps 9/11/13（含图框）、wires 34/24/79、rects 2/3/3、texts 3/4/4、drcN 0、created 与 stubs 数一致；create 后回读有 1s 延迟 |
-| `audit/mp-verify.js` | 逐页打开采集 comps/wires/labels/texts/rects/DRC → `design/uno-multipage-verify.json` | 供离线核对标签锚点=线中点、框内边距等 |
-| `audit/mp-reopen-verify.js` | 关闭三页标签 → 逐页重开 → 读计数/位号/值/DRC → `design/uno-multipage-reopen.json` | 持久化复核；30 位号唯一、值一致、DRC 0 |
+| `audit/mp-verify.js` | 逐页打开采集 comps/wires/labels/texts/rects/DRC → `design/uno-multipage-verify.json` | 供离线核对标签锚点=线中点、框内边距等；**PAGES 已含 P4 `0fd386047b36706a`** |
+| `audit/mp-reopen-verify.js` | 关闭四页标签 → 逐页重开 → 读计数/位号/值/DRC → `design/uno-multipage-reopen.json` | 持久化复核；**PAGES 已含 P4**（1 图框/0 线/0 框/2 文本/DRC 0）；30 位号唯一、值一致、DRC 0 |
 | `build/gen-uno-fe.py` + `build/uno-r3-fe-rebuild.js` | **前端** `sch_PrimitiveWire.create` 逐条重建全部桩线（由 `design/uno-plan.json` 生成，可持久化，替代 `build-b` 的 Source add） | 在目标会话 `--code-file scripts/build/uno-r3-fe-rebuild.js`；期望 `total:137 created:137 errors:[] wireAfter:137 drcN:0`。云端工程重建导线只能用此路径（P57） |
 | `build/uno-r3-clear2.js` | 清空整页（导线/器件/文本）——**Source remove 路径** | `left` 三项全 0；`sch_Primitive*.delete` 无效（P35） |
 | `build/uno-r3-titles.js` | 写功能块标题 + 样式（内容匹配，不依赖图元 id，可重复执行） | 先删旧文本再写，重跑不会叠加 |
@@ -540,3 +550,47 @@ netMap 逐键差异: 0
 做法：重排前把 `design/uno-verify.json` 存一份，重排后再跑一次存 `uno-verify2.json`，用 `uno_verify_read.py`
 各自导出 netMap 逐键 diff。**网络数相等不算等价，成员引脚集合相等才算**。
 
+
+
+---
+
+## E21 route-v1 / v6 走线脚本（2026-12-19，L-050 ~ L-052）
+
+**route-v1（簇内同网改真实正交走线，P1/P2 已落盘、P3 未执行）**
+
+| 文件 | 作用 | 判读 |
+|---|---|---|
+| `build/uno_route_layout.py` | 读 `design/uno-multipage-plan-v5.json` + `uno-probeD.json` → 每簇内同网 ≥2 引脚规划正交折线、单脚网保留 60 长桩+网名；约束：框内缩 5、5 栅格、不穿本体/文字带/异网引脚、异网仅中段直线穿越、同网允许 T 接 → `design/uno-route-plan-v1.json` + `uno-route-apply-p{1,2,3}.js` | 先 `uno_route_validate.py` 出 issues 0 再应用 |
+| `build/uno_route_validate.py` | 校验 route 计划几何 | 输出 issues/crossings |
+| `build/uno_route_label_plan.py` | 每组（路由网）选 1 个可见标签锚点 → `design/uno-route-label-plan-v1.json` | — |
+| `build/uno_route_apply_gen.py` | 生成 `scripts/build/uno-route-apply-p{1,2,3}.js`（前端：读 wiresBefore → `sch_PrimitiveWire.delete(wids)` → 移件 modify → kept `create(segs,net)` → route 首条传 net、其余 `create(segs)` → 回读 wiresAfter → DRC → save） | P1 `design/uno-route-p1-apply.json` created 18 / keptCreated 7 / wiresAfter 16 / expected 25 / drcN 0；P2 `uno-route-p2-apply.json` 11 / 5 / 13 / 16 / 0；**create 次数 > wiresAfter 是同网并入同一 wire，正常** |
+
+**v6（核心元件为主体重排；仅 P1 已应用）**
+
+| 文件 | 作用 | 判读 |
+|---|---|---|
+| `build/uno_reflow_v6.py` | 按核心元件引脚朝向重排周边器件 → `design/uno-layout-v6-positions.json`（26 位号 x/y/rot，10 倍数）+ `design/uno-mp-geom-v6-virtual.json` | — |
+| `build/uno_route_layout_v6.py` | v6 版走线规划 → `design/uno-route-plan-v6.json`（每簇含 kept_wires/route_calls/route_segs/kept_segs/all_segs） | `uno_route_validate_v6.py` → `design/_v6_validate.txt`：issues 0 / crossings 40 |
+| `build/uno_route_apply_gen_v6.py` | 生成 `scripts/build/uno-v6-apply-p{1,2,3}.js` | 仅跑了 `uno-v6-apply-p1.js`：`design/apply-v6-p1.json` moved 8 / created 18 / keptCreated 7 / wiresAfter 16 / expected 25 / **drcN 10 ONENETNAME** / save true；**P2/P3 脚本未执行** |
+| `build/_v7_analyze.py` | v6→v7 引脚/方向分析（临时） | v7 尚无 plan / apply 脚本 |
+
+**探针与辅助**
+
+| 文件 | 作用 |
+|---|---|
+| `audit/run_invoke.py` | 调 `lceda-pro` 会话 invoke 的封装（执行某 js 文件并落 JSON） |
+| `audit/attach-uno.js` | 把会话附着到 UNO 工程并输出当前页信息 |
+| `audit/dump-page.js` / `dump-all-pages.js` | 导出单页/全部页图元状态（comps/wires/labels/rects/texts） |
+| `audit/dump-comp-attrs.js` / `dump-comp-props.js` / `dump-attrs-ids.js` | 器件属性/属性 id 列表 |
+| `audit/wire-label-probe.js` | 导线 Name 标签探针（早期） |
+| `audit/render_page.py` | 调 renderRegion 渲染某页（v6/v7 渲染） |
+| `build/_probe-rot.js` | 符号旋转/朝向量测探针 |
+| `build/_probe-netflag*.js`、`_cleanup-p4-netflag.js` | netflag（Ground/Power）创建/旋转/可见性探针 + 清理 |
+| `build/_probe-label-move.js` | `sch_PrimitiveAttribute.modify` 挪 Name 标签探针 |
+| `build/_probe-wirelabel{,2,3}.js` | `sch_PrimitiveWire.create` 带 net/不带 net/同网再建/T 接/删属性探针 |
+| `build/_make_router_v6.py` / `_make_validator_v6.py` | v6 生成器/校验器的临时构造脚本 |
+
+**判读要点（实测）**
+- 同网多次 `create` → 并入同一 primitiveId 并叠加 Name 属性 → DRC ONENETNAME（P62）；一次 create 传完整多段折线 = 1 wire + 1 Name。
+- 不带 net 的 `create(segs)` → wire.net `''` 但自动带一个空值 Name 属性；netflag 不会给无 net 导线定网。
+- 电源/地用 `sch_PrimitiveComponent.create('Ground'|'Power', 网名, x, y, rot)`（netflag，锚点即引脚点）。

@@ -36,8 +36,9 @@
 | **E18** | **功能块标题与版式美化** | E17 | ① 标题位置**自动搜空位**（`uno_titles.py` 复用矩形/线段模型）→ ② `sch_SourcePrimitiveText.add` + `sch_PrimitiveText.modify` 设色设字号 | `uno-titles.json`、`uno-r3-titles.js` | 标题不压器件本体/位号值带/导线；可重复执行不叠加 | **已验收** | L-023 |
 | **E19** | **局部/整块电路移动**（待用户主导） | E17 | 待探究：① 有无框选/分组/整体平移 API（`modify` 能否批量传 id）→ ② 器件移动后桩线如何跟随（预计 `remove + add` 重写）→ ③ 移动前后 `netMap` 是否逐键不变 → ④ 网格对齐（网络名落 10 栅格点，否则 `NETOBJECTONGRID`） | 移动范式（脚本 + 判据） | 一次移动 N 个器件 + 其桩线后：`netMap` 逐键一致、连接数不减、DRC 不增 | **进行中（U2 组已验证）** | L-035 |
 | **E20** | **文字与图形冲突检查**（待用户主导） | E17 | 待探究：① `PrimitiveText` 锚点语义（左下/中心）与行高系数、多行规则 → ② 用真实渲染反推文本包围盒是否可行 → ③ 把手工文本并入 `uno_layout.py` 的文字带模型 → ④ 判据产品化（压本体/压文字带/压导线三类分别报） | 文本几何模型 + 检查项 | 页内所有文本与器件本体/位号值带/导线 0 相交；且模型预测与 `renderRegion` 目视一致 | **未开始 · 不自动执行** | `pending-flows.md` B-1 |
-| **E21** | **同网络多段合并为直观连线**（待用户主导） | E17 | 待探究：① 一网一线的折线规划（全直角，禁斜线 P31）→ ② 拐点避让引脚（`pins.midCross` 事后能查，缺事前避让）→ ③ 主干+分支的画法与 `netMap` 等价性 → ④ 总线（bus）图元是否存在及语义 → ⑤ 合并前后 `netMap` 逐键 diff | 布线范式 + 合并前后对照 | 合并后 `netMap` 逐键不变、`diffPairShort==0`、`pins.midCross==0`、网络数不减 | **未开始 · 不自动执行** | `pending-flows.md` B-2 |
-| **E22** | **框约束与原理图整理**（用户已选定） | E19+E20 | ① `sch_PrimitiveRectangle` 存在（纯图形，不进 netMap/DRC）→ ② 8 个功能元件簇（核心 + 周边）重排 + 每簇一框、标题贴框上边、编号按阅读顺序 1→8 → ③ 云端重排用前端 delete/modify/create + 器件中心吸附 10 栅格（P58）→ ④ 验收：netMap 逐键 0 diff、DRC 0、P53/wire-audit 全 0、重开标签页 rects 8/texts 9/wires 137 | `design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`、`scripts/build/uno_cluster_layout.py`、`uno-cluster-apply-{a,b,c}.js` | 每簇有独立框且互不重叠；标题贴框上边不压图；编号顺序与阅读顺序一致；成员/桩线/标签全在框内；导出 PDF 可读（待 E11 一并验） | **已验收（第二版：3 图页 8 簇 + 长桩线 + 标签位置；第一版单页 8 框已被替换）** | L-042 / L-043 / P58 / P59 |
+| **E21** | **同网络多段合并为直观连线**（待用户主导） | E17 | 待探究：① 一网一线的折线规划（全直角，禁斜线 P31）→ ② 拐点避让引脚（`pins.midCross` 事后能查，缺事前避让）→ ③ 主干+分支的画法与 `netMap` 等价性 → ④ 总线（bus）图元是否存在及语义 → ⑤ 合并前后 `netMap` 逐键 diff | 布线范式 + 合并前后对照 | 合并后 `netMap` 逐键不变、`diffPairShort==0`、`pins.midCross==0`、网络数不减 | **进行中（第一版 route-v1：P1/P2 已落盘 DRC 0，P3 未走；v6 仅 P1 且 DRC 10 ONENETNAME，v7 返工设计中——见 L-050 / L-051 / L-053）** | `pending-flows.md` B-2 |
+| **E22** | **框约束与原理图整理**（用户已选定） | E19+E20 | ① `sch_PrimitiveRectangle` 存在（纯图形，不进 netMap/DRC）→ ② 8 个功能元件簇（核心 + 周边）重排 + 每簇一框、标题贴框上边、编号按阅读顺序 1→8 → ③ 云端重排用前端 delete/modify/create + 器件中心吸附 10 栅格（P58）→ ④ 验收：netMap 逐键 0 diff、DRC 0、P53/wire-audit 全 0、重开标签页 rects 8/texts 9/wires 137 | `design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`、`scripts/build/uno_cluster_layout.py`、`uno-cluster-apply-{a,b,c}.js` | 每簇有独立框且互不重叠；标题贴框上边不压图；编号顺序与阅读顺序一致；成员/桩线/标签全在框内；导出 PDF 可读（待 E11 一并验） | **已验收（第五版：明细表隐藏并集中到 P4「项目明细表」+ 三张电路页整页铺满（KEEP 取消）+ 真截图核验；第四版：按真实右下标题栏 `[561,0,1170,190]` 重排三页避让 + 真截图核验；第三版：3 图页 8 框铺满页区 + 页名已改；第二版：3 图页 8 簇 + 长桩线 + 标签位置；第一版单页 8 框已被替换；第六版 v6「核心元件为主体」仅 P1 已应用且 DRC 10 warn ONENETNAME，待返工）** | L-042 / L-043 / L-044 / L-046 / L-047 / L-048 / P58 / P59 / P60 / P61 |
+| **E23** | **ONENETNAME：同一导线挂两个同名 Name 属性**（新，待用户主导） | E21 | 现象：v6 P1 有 10 根 wire 各挂 2 个同名 Name 属性 → DRC 10 warn ONENETNAME（`DTR、DTR` 等）。已探明：一次 create 多段折线 = 1 wire + 1 Name；同网二次 create 并入同一 primitiveId 且 ONENETNAME +1；挪标签无效。待查：+5V/CC1/CC2/CH_V3 仅 1 次 create 也双 Name 的第二来源；删 Name 属性（`sch_PrimitiveAttribute.delete(id)`，非 Promise）或重建时一次 create 能否清零 | 双 Name 根因结论 + 消除手法 | v7 应用后 DRC 0、每根 wire 恰 1 个 Name 属性 | **未开始 · 不自动执行** | `pending-flows.md` B-4 |
 
 > E16 是 E13~E15 的**上游**（选型不定就没有原理图可审），但编号按用户列举顺序排；实际投入可先做 E16。
 
@@ -73,6 +74,34 @@ UNO R3 137 导线改用 `scripts/build/uno-r3-fe-rebuild.js`（前端 `create`�
 - 验收：每页 DRC 0（comps 9/11/13 含图框、wires 34/24/79、rects 2/3/3、texts 3/4/4）；项目 netMap 38 网/137 连接逐键 **0 diff**（含重开后）；每页 check-coincide 0、wire-audit 全 0；137 标签锚点=线中点、全部在框内（距框边最小 52）、0 压本体；关标签重开复核一致；渲染 `uno-mp-p{1,2,3}.png`。
 - 产物：`design/uno-multipage-report.md`、`design/uno-multipage-plan.json`、`design/uno-multipage-*.json`、`design/snapshots/uno-multipage*.json`、`scripts/build/uno_multipage_layout.py`、`scripts/build/uno-mp-apply-p{1,2,3}.js`、`scripts/audit/mp-verify.js`、`scripts/audit/mp-reopen-verify.js`；playbook P59。
 - 仍留：页面树名 P2/P3 受 rename API 限制显示为 `USB与串口_2/_1`（页内标题兜底）；框/标题导出 PDF 待 E11。
+
+**E22 进展（2026-12-18，L-044 · 第三版）**：用户要求优化簇位置 / 扩大框占满页区 / 改图页名——
+- 参数：框外沿可用区 `[20,20,1150,760]`、簇间距统一 30、`min_clearance` 24、桩线 60、标题栏保留 `[880,20,1150,180]`；8 框外沿贴 20 或彼此隔 30（P1-2 / P2-5 底边、P3-8 右边因标题栏保留区止步）。
+- 应用：`scripts/build/uno_mp_layout_v3.py` → `design/uno-multipage-plan-v3.json` → `scripts/build/uno-mv3-apply-p{1,2,3}.js`（前端 delete/modify/create + save）；页名改为 P1 `USB输入与串口` / P2 `电源与复位指示` / P3 `主控晶振排针`。
+- 验收：关标签重开（`mp-reopen-verify.js`）P1 9/34/2/3、P2 11/24/3/4、P3 13/79/3/4，DRC 0/0/0，页名为新名；`netMap` 38 网/137 连接逐键 **0 diff**（pre-layout3 vs after-layout3，对 v2 也 0）；每页 `check-coincide` 0、`wire-audit` 全 0；渲染 `design/shots/uno-mp-v3-p{1,2,3}.png`。
+- 更正：v2「改不了 P2/P3 树名」结论作废——分别调用 `modifySchematicPageName` 并等待重读，三页名均生效并经重开确认。
+- 产物：`design/uno-multipage-report-v3.md`、`design/uno-multipage-plan-v3.json`、`design/uno-multipage-v3-verify.json` / `-reopen.json`、`design/snapshots/{pre-layout3,after-layout3}.json`；脚本 `scripts/build/uno_mp_layout_v3.py`、`scripts/build/uno-mv3-apply-p{1,2,3}.js`。
+- 仍留：框/标题导出 PDF 待 E11；`AGENTS.md` / `README.md` 状态表待人工确认后更新。
+
+**E22 进展（2026-12-18，L-047 / L-048 · 第五版 + 明细表规范）**：用户要求「加个规范：每个图纸的明细表都隐藏掉，单独给明细表分配一个图页」，随后「根据之前的要求调整一下」——
+- 规范（已写入 `AGENTS.md` 硬约束 13）：P1~P3 `showTitleBlock=false`（逐页 `activateDocument` + `modifySchematicPageTitleBlock(false)` + `save()`；P3 历史残留 `Sheet-Symbol_A4` 再调一次后与其它页一致）；新建专用页 P4 `0fd386047b36706a`「项目明细表」保持 `showTitleBlock=true`，写入页眉/说明两条文本；关标签重开复核 `@Page Name=项目明细表 / @Page No=4 / @Page Count=4`、comps 1（A4 图框）/wires 0/rects 0/texts 2/DRC 0。新页改名须**先关闭其标签页**（开着时 `modifySchematicPageName` 恒 false）。
+- v5 布局：`scripts/build/uno_mp_layout_v5.py` 取消标题栏避让（`KEEP=None`），版心 `[20,20]-[1150,760]` 铺满：P1 530×740 + 570×740；P2 280×740 + 220×740 + 570×740；P3 250×380 + 850×380 + 1130×330；`issues 0`、覆盖率 97.3/94.7/94.6%；P1 c2 下移 90、P2 c5 下移 90、P3 c8 右移 300 居中。
+- 踩坑：v5 首次使用旧 `uno-mp-state-v4base.json`（矩形 id 已过期）致 P1 `rectDel=false` 出现 4 框；重建 `uno-mp-state-v5base.json` 并把当前 4 个矩形全列入 `DEL_RECTS` 重跑后 `rectDel=true / rectsAfter=2`。
+- 验收：`mp-reopen-verify.js`（已纳入 P4）重开四页 → 9/34/2/3、11/24/3/4、13/79/3/4、1/0/0/2 全 DRC 0；`pre-layout5`→`after-layout5` `netMap` 38 网/137 连接**逐键 0 diff**（对 `after-layout4` 也 0）；逐页 coincide/wire-audit 全 0；四页开关 `false/false/false/true`；真实 GUI 四张 `design/shots/uno-mp-v5-p{1,2,3,4}-gui.png`（P1~P3 无明细表、框贴版心边；P4 仅明细表）。
+- 产物：`design/uno-multipage-report-v5.md`、`uno-multipage-plan-v5.json`、`uno-multipage-v5-{verify,reopen,p4-reopen}.json`、`uno-mvp5-p{1,2,3}-{coincide,wire-audit}.json`、`snapshots/{pre-tbsplit,pre-layout5,after-layout5}.json`、`shots/uno-mp-v5-p{1,2,3,4}-gui.png`；脚本 `uno_mp_layout_v5.py`、`uno-mv5-apply-p{1,2,3}.js`、`uno-p4-detail.js`、`audit/gui-shot.py`；playbook P61 / journal §20。
+- 仍留：框/标题导出 PDF 待 E11；`AGENTS.md`/`README.md` 旧状态表是否更新；P4 的绘制/审核/Part Number 待用户提供内容。
+
+**E21 进展（2026-12-19，L-050 · 第一版 route-v1，仅 P1/P2）**：用户要求「同网络多段合并为直观连线」→ 簇内同网 ≥2 引脚改真实正交走线，单脚网保留 60 长桩 + 网名。
+- 生成：`scripts/build/uno_route_layout.py` → `design/uno-route-plan-v1.json`；`uno_route_validate.py`；`uno_route_label_plan.py` → `design/uno-route-label-plan-v1.json`；`uno_route_apply_gen.py` → `scripts/build/uno-route-apply-p{1,2,3}.js`。
+- 应用：P1 `design/uno-route-p1-apply.json`（created 18 / keptCreated 7 / wiresAfter 16 / expected 25 / drcN 0 / save true）；P2 `design/uno-route-p2-apply.json`（created 11 / keptCreated 5 / wiresAfter 13 / expected 16 / drcN 0 / save true）；**P3 未执行**（仍 v5 79 线）。报错列表全空。
+- 读数：create 次数 > wiresAfter，因同网多次 create 并入同一 wire 图元；对账看 netMap 不看线数。route-v1 的 P1 随后被 v6 覆盖（L-051）。
+
+**E22 进展（2026-12-19，L-051 / L-053 · 第六版 v6「核心元件为主体」，仅 P1 已应用，v7 进行中）**：
+- 用户要求「以核心元件为主体，其他元件放在核心元件引脚所朝的那一侧；布线前先考虑元件摆放」。`uno_reflow_v6.py` 生成 `design/uno-layout-v6-positions.json`（26 位号）+ `uno-mp-geom-v6-virtual.json`；`uno_route_layout_v6.py` → `design/uno-route-plan-v6.json`；`_v6_validate.txt`：issues 0 / crossings 40；`uno_route_apply_gen_v6.py` → `uno-v6-apply-p{1,2,3}.js`。
+- 仅 P1 应用（`design/apply-v6-p1.json`）：moved 8 / created 18 / keptCreated 7 / wiresBefore 6 → wiresAfterDel 1 → wiresAfter 16 / expected 25 / **drcN 10 全 warn:ONENETNAME** / save true。异常：wiresBefore 6 ≠ 上次 16；wireDel true 但 wiresAfterDel 1（未解释，未验证）。
+- 电气：`_netmap_v6.txt`（38 网/137 连接）vs `after-layout5.json` `netMap` 逐键 **0 diff**。
+- 问题：P1 10 根 wire 各挂 2 个同名 Name 属性 → 10 条 ONENETNAME（见 E23 / B-4）；目视 c1 仍乱、c2 有交叉（L-049）。
+- v7 设计（L-053，**未落盘**）：按用户新规范重排 P1 c2 / P2 c3~c5 / P3 c6~c8（J1 簇待用户专门指导）；电源网用 netflag（Ground/Power）；同簇引脚同轴直连；跨簇 stub+Name；无交叉、标签不压字；DRC 0 / netMap 0 diff / 重开验收。当前无 v7 plan/脚本。
 
 **E22 进展（2026-12-18，L-042）**：UNO R3 按功能元件簇整理完成第一版——
 - 8 簇（30/30 器件）：1 USB-C 输入(J1+R1..R4) / 2 CH340C(U2+C1,C6) / 3 5V/3.3V电源(U3+D1,C7) / 4 复位电路(SW1+R5,C5) / 5 状态指示(LED1,LED2+R6,R7) / 6 16MHz晶振(Y1+C3,C4) / 7 ATmega328P-AU主控(U1+C2,C8,C9) / 8 UNO R3 排针(J2..J6)；

@@ -1353,7 +1353,7 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 |---|---|
 | `dmt_Schematic.createSchematicPage(schematicUuid)` | 可用；返回 pageUuid；持久化（删除两份空页后再建/删均 OK）；默认名 `P2`/`P3` |
 | `dmt_Schematic.copySchematicPage(srcPageUuid, schematicUuid)` | 可用且持久化；**整页深拷贝**（30 器件/137 导线/8 框/9 文本均带过来）；**副本位号被全局重排**（C1→C10…、U2→U4…、P3 C28…/U10…）；副本名=`源页名_N` |
-| `dmt_Schematic.modifySchematicPageName(pageUuid, name)` | **只对首图页 P1 生效**；对新建页/复制页反复返回 false（`PWR`/中文均失败，多轮重试、重开标签页、前置 `waitForReady` 均无效）→ 树名用“复制前改 P1 临时名”间接控制（副本继承 `_N`），页内页顶标题文本兜底 |
+| `dmt_Schematic.modifySchematicPageName(pageUuid, name)` | **可改任意页页名**（2026-12-18 第三版实测：三页分别调用 + `waitForReady` + 等约 1.2~1.5s 回读 → P1 `USB输入与串口` / P2 `电源与复位指示` / P3 `主控晶振排针`；关标签重开后 `getCurrentSchematicAllSchematicPagesInfo` 仍为新名，L-044）。**更正 v2 结论**：此前记为「只对首图页生效、复制页恒 false」已作废；单次调用/立即回读不可靠时重试并等待，判据以**重开后的页名**为准。旧后备做法（复制前改 P1 临时名使副本继承 `_N` + 页内页顶标题兜底）保留可用 |
 | `dmt_Schematic.reorderSchematicPages(schUuid, items[])` | 可用（返回 true），可把页序排回 P1→P2→P3 |
 | `dmt_SourceSchematic.updatePage / addPage`（alpha） | 抛 `SYS_ApiError: … 尚未实现`；别当可用接口 |
 | 前端 `sch_Primitive*.delete(ids[])` | 组件/文本/矩形/导线接受数组；删除全部文档对象后计数立即为 0 |
@@ -1376,3 +1376,87 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - **布局校验需同时看标签**：本版在离线校验外加“标签锚点=导线中点且全部落在所属框内、距框边≥50、无标签压本体”的复核（标签位置由自动生成决定，桩线加长即同步外移）。
 
 **本轮证据（E22 第二版，L-043）**：`design/uno-multipage-report.md`、`design/uno-multipage-plan.json`、`design/uno-multipage-verify.json`、`design/uno-multipage-reopen.json`、`design/snapshots/{pre-multipage,uno-multipage,uno-multipage-reopen}.json`、`design/uno-mp-p{1,2,3}-coincide.json`、`design/uno-mp-p{1,2,3}-wire-audit.json`、`design/shots/uno-mp-p{1,2,3}.png`。
+
+**E22 第三版补充（2026-12-18，L-044）——扩框占页 + 改页名**
+
+- **页名已可改**（见上表更正）；判据：关标签重开 `mp-reopen-verify.js` 的 `pageList` 与 `cur` 均为新名，不看 `modifySchematicPageName` 单次返回值。
+- **框铺满页区**：框外沿可用区 `[20,20,1150,760]`（A4 1170×825，四边留 20）、簇间距统一 30、框内边距（min_clearance）24、标题栏保留区 `[880,20,1150,180]` 不放框（P1-2/P2-5 底边止 y=180、P3-8 右边止 x=870）。
+- **改名后 `renderRegion` 的 `pageName` 用新页名**（旧名会找不到页）。
+- **验收仍以 `netMap` 逐键为准**：`pre-layout3` vs `after-layout3` 38 网/137 连接 0 diff；重开 9/34/2/3、11/24/3/4、13/79/3/4，DRC 0/0/0；逐页 coincide/wire-audit 全 0。
+- **本轮证据**：`design/uno-multipage-report-v3.md`、`design/uno-multipage-plan-v3.json`、`design/uno-multipage-v3-{verify,reopen}.json`、`design/uno-mvp3-p{1,2,3}-{coincide,wire-audit}.json`、`design/snapshots/{pre-layout3,after-layout3}.json`、`design/shots/uno-mp-v3-p{1,2,3}.png`、`design/uno-mv3-apply-p{1,2,3}-result.json`。
+
+**E22 第三版更正（2026-12-18，L-045）——`renderRegion` 无图框/标题栏，须用真实桌面截图**
+
+- **能力边界**：`sch_Document.renderRegion` 只画器件/导线/文本/矩形，**不画 A4 红图框与右下标题栏**；只靠它做目视验收会漏掉压在标题栏上的器件/框（P3 c8 与 J2–J6 实际压进标题栏）。
+- **真实截图方法**：`python -c "from PIL import ImageGrab; ImageGrab.grab(all_screens=True).save(...)"`（Pillow 已装；物理 1920×1200）。EDA 窗最小化时先 `user32.ShowWindow(h, 3/9)` + `SetForegroundWindow(h)`；`h` 从 `Get-Process lceda-pro | MainWindowHandle` 取。标签页不在时用 `eda.dmt_EditorControl.openDocument(pageUuid)` + `waitForDocumentReady` 重开三页即可在 GUI 出现。
+- **标题栏占位**：在页面坐标右下（y 向上，精测 `x 561..1170 / y 0..190`），**不是** v3 假设的右上角；任何框/器件/桩线/标签/页顶标题都不得进入该区（避让区取 `[550,0,1170,200]`）。
+
+**P60 · 真实 GUI 验收闭环（2026-12-18，L-046 / E22 第四版）**
+
+- **切页要看画面必须 `activateDocument`**：`openDocument(uuid)` 只让渲染/当前文档变为该页（API 回读正确），可见标签页不切；要截该页画面须 `eda.dmt_EditorControl.activateDocument(tabId)`，`tabId = pageUuid + '@' + projectId`（`openDocument` 返回此串）。
+- **同一工程各标签页画布平移可不同**：P1/P2 标题栏像素 (933..1610 × 842..1054)，P3 为 (966..1643 × 883..1050)（1920×1200 抓屏，74%）。像素判据（框/导线是否入标题栏）必须**每张图重新定位标题栏矩形**，不可复用上一张坐标。
+- **像素判据**：截图内橙色框线 `(R>200, 110<G<205, B<110)`、绿色导线 `(G>110, R<120, B<140)` 与标题栏矩形求交 = 0；v4 实测三页 `orange_in_TB=0 / green_in_TB=0`，框线距 TB 12/12/14 px、导线 ≥111.8 px。
+- **离线/生成器侧判据**：`design/uno-multipage-plan-v4.json` 中 8 框均不与 `TB=[561,0,1170,190]` 相交；verify 采集的 labels minDist 172.9/139.4/121.0，wires/comps/texts inTB 全 0；`netMap` 38/137 逐键 0 diff；逐页 coincide/wire-audit 全 0。
+- **本轮证据**：`design/uno-multipage-report-v4.md`、`plan-v4.json`、`uno-multipage-v4-{verify,reopen}.json`、`snapshots/{pre,after}-layout4.json`、`uno-mvp4-p{1,2,3}-{coincide,wire-audit}.json`、`shots/uno-mp-v4-p{1,2,3}{,-gui}.png`。
+
+**P61 · 明细表规范：每张电路图页隐藏明细表，集中到专用图页（2026-12-18，L-047 / L-048 / E22 第五版）★规范 ★多页 ★标题栏**
+
+**规范（已写入 `AGENTS.md` 硬约束 13）**：P1~Pn 电路图页一律 `showTitleBlock=false`，整个原理图只保留一张专用页（本例 P4「项目明细表」）`showTitleBlock=true`；电路页版心 `[20,20]-[1150,760]` 可整幅铺满，布局生成器**不再设标题栏避让区（`KEEP=None`）**。
+
+| 接口 / 行为 | 实测结果 |
+|---|---|
+| `dmt_Schematic.modifySchematicPageTitleBlock(showTitleBlock?, titleBlockData?)` | 可用（beta）；**只对当前激活页生效**，须先 `activateDocument(pageUuid+'@PID')` + `waitForDocumentReady`；false 隐藏明细表表格（红 A4 图框仍保留），回读 `getSchematicPageInfo().showTitleBlock=false`；写后 `save()` 才持久化。示例：P1/P2 true→false `modify=true`；`return {beforeShow,afterShow,postShow}` 全部对齐 |
+| P3 历史状态不一致 | v2/v3 遗留 P3 `showTitleBlock=false` 但图框符号为 `Sheet-Symbol_A4` 且画面仍画表；**再调一次 `modifySchematicPageTitleBlock(false)` + `save()`** 后表消失，与 P1/P2（`Drawing-Symbol_A4`）一致 |
+| `dmt_Schematic.createSchematicPage(schUuid)` | 可用；返回 `0fd386047b36706a`；默认页名 `P1`（不是 `P4`）、`showTitleBlock=true`、图框 `Drawing-Symbol_A4` |
+| `modifySchematicPageName(newPageUuid, name)` | **新页标签页开着时恒返回 false**（连试 `P4`/`DETAIL`/`明细表`/`项目明细表` 共 8+ 次、含 activate/waitForReady/save 后重试均失败）；`closeDocument(newPageUuid+'@PID')` 关闭该标签页后再调用立即返回 **true**，回读即新名，重开仍在。旧页改名（v3）无此限制 |
+| 专用页内容 | 明细表自动字段随页更新：`@Page Name=项目明细表`、`@Page No=4`、`@Page Count=4`；可用 `sch_PrimitiveText.create(30,795,header,0,'#1E90FF',null,18,true,false,false,3)` 加页眉、`(30,752,note,...,14,...)` 加说明；DRC 0 |
+| 验收覆盖 | `audit/mp-verify.js` / `audit/mp-reopen-verify.js` 的 `PAGES` 已加入 P4 `0fd386047b36706a`；重开四页 9/34/2/3、11/24/3/4、13/79/3/4、1/0/0/2，DRC 0；四页开关 false/false/false/true |
+| `audit/gui-shot.py`（新增） | 自动查找标题含「嘉立创EDA」的可见窗口 → `ShowWindow(3)` 最大化 + `SetForegroundWindow` → Pillow `ImageGrab.grab(all_screens=True)`；用法 `python scripts/audit/gui-shot.py <out.png> [--no-focus]`。`renderRegion` 仍不画图框/明细表，目视验收必须用它 |
+
+**v5 整页铺满要点**
+- `scripts/build/uno_mp_layout_v5.py` 由 v4 派生：`KEEP=None`，三页 8 框铺满版心（间距 30）：P1 c1 `[20,20,550,760]`/c2 `[580,20,1150,760]`；P2 c3 `[20,20,300,760]`/c4 `[330,20,550,760]`/c5 `[580,20,1150,760]`；P3 c6 `[20,380,270,760]`/c7 `[300,380,1150,760]`/c8 `[20,20,1150,350]`；`issues 0`，覆盖率 97.3%/94.7%/94.6%，minClear 100/20/40。
+- 簇整体平移到新框中心并吸 10 栅格：P1 c2 y-90、P2 c5 y-90、P3 c8 x+300；其余不动；标签锚点仍=桩线中点且全落框内。
+- **矩形 id 不能跨版本沿用**：v5 首轮用旧 `uno-mp-state-v4base.json`（rect id 已被 v4 替换）→ `Rectangle.delete(DEL_RECTS)` 返回 false、旧 2 框残留 + 新建 2 框 = 4 框。必须从最新 verify（`uno-multipage-v4-verify.json`）重建 `uno-mp-state-v5base.json`；若当前页已有残留，把该页全部现有 rect id 列入 `DEL_RECTS` 重跑直到 `rectDel=true`、`rectsAfterDel=0`、`rectsAfter=预期数`。apply 脚本还应 `activateDocument` 并断言 `cur.uuid === PAGE_UUID` 再改。
+- v5 apply 期望：moved 8/10/12、stubs 34/24/79、rects 2/3/3、texts 3/4/4、drcN 0/0/0（P3 当次 `wiresAfter=0/drcN=7` 仍为异步延迟，重开 79/DRC 0）；moveErr/stubErr/rectErr/textErr 全空。
+
+**v5 验收证据**：`mp-reopen-verify.js` 四页重开（pageList `USB输入与串口`→`电源与复位指示`→`主控晶振排针`→`项目明细表`）；`pre-layout5`→`after-layout5` `netMap` 38 网/137 连接逐键 **0 diff**（对 `after-layout4` 也 0）；逐页 coincide（44/34、24/24、82/79）0、wire-audit 全 0；`mp-verify` 四页 P4 comps1/wires0/labels0/rects0/texts2/drc0；真实 GUI 四张 `design/shots/uno-mp-v5-p{1,2,3,4}-gui.png`（P1~P3 右下无表格、框贴边；P4 仅明细表，图页=项目明细表、页 4 共 4）。
+**产物**：`design/uno-multipage-report-v5.md`、`uno-multipage-plan-v5.json`、`uno-multipage-v5-{verify,reopen,p4-reopen}.json`、`uno-mvp5-p{1,2,3}-{coincide,wire-audit}.json`、`uno-mvp5-p{1,2,3,4}-open.json`、`snapshots/{pre-tbsplit,pre-layout5,after-layout5}.json`、`design/uno-mp-state-v5base.json`、`scripts/build/uno_mp_layout_v5.py`、`uno-mv5-apply-p{1,2,3}.js`、`uno-p4-detail.js`、`scripts/audit/gui-shot.py`。
+
+
+---
+
+**P62 · ONENETNAME：同一导线挂两个同名 Name 属性（2026-12-19，L-051 / E23 / B-4）★DRC ★wire.create**
+
+**现象**：v6 P1 应用后 DRC 报 10 条 `warn:ONENETNAME`，`raw.net` 形如 `DTR、DTR`、`+5V、+5V`、`GND、GND`；电气 netMap 未变（38/137 0 diff）。
+
+| 事实 | 证据 | 能断言什么 / 不能断言什么 |
+|---|---|---|
+| 10 条 DRC 与 10 根 wire 一一对应 | `design/_drc_now.json`（02:28:31）total 10、raw.primitives 的 primitiveId | 可定位到具体 wire；不能从 `raw.net` 直接读出有几根线 |
+| 每根 wire 挂 2 个同名 `Name` 属性 | `design/_state_p1_now.json`（02:08）：16 wire / 34 label；10 根 ×2（同父、同坐标同旋转），6 根 ×1 | ONENETNAME 的直因 = 同名 Name 属性重复，不是 net 字段错 |
+| 一次 `sch_PrimitiveWire.create(segs, net)` 传完整多段折线 → 1 wire + 1 Name（锚点=首段中点；竖直段 rot 90） | `_probe-wirelabel2.json` | **同网要一根多段线就一次 create 传完**；不要拆成多次 create |
+| 同网二次 `create(segs, net)` 共端/同段 → 并入**同一 primitiveId**、line 段数增加；探针后 ONENETNAME 10→11 | `_probe-wirelabel.json`（w1 173ba8c8e998bd32，w2 后仍同 id、line 2 段） | 同网多次 create 会叠加 Name → 踩 ONENETNAME；**导线数 ≠ create 次数** |
+| 挪标签不能消除重名 | `_probe-label-move.json`：DTR 一个标签 935→915 成功，netMap SAME，DRC 仍 10 | 只能改位置，不能去重 |
+| 无 net `create(segs)` → wire.net '' 但**自动带一个空值 Name 属性**；`create(segs,'')` 保存后仍 ''；netflag 不给无 net 导线定网；netflag + `create(segs,'GND')` → wire.net 'GND' 不报 | `_probe-wirelabel3.json` | 空 Name 属性是 EDA 自动加的；要导线属于某网，create 时显式传 net |
+| 仍有第二来源未查明：v6 里 +5V/CC1/CC2/CH_V3 仅 1 次 create 也双 Name；DTR kept 桩 nseg 1 双 Name；`wiresBefore 6`、`wireDel true → wiresAfterDel 1` 异常 | `apply-v6-p1.json`、`_state_p1_now.json` | **未验证**：疑与残留 wire 合并/kept 桩重建有关，勿当结论 |
+
+**处置方向（E23，未开始 · 不自动执行）**：① 先查第二来源；② 用 `sch_PrimitiveAttribute.delete(id)`（返回非 Promise，别链 `.catch`）删多余 Name 或整体重建时一次 create；③ 判据：DRC 0 且每根 wire 恰 1 个 Name 属性。
+
+**P63 · 前端写入语义探针：netflag 符号 / Wire.create / Attribute.modify / Attribute.delete（2026-12-19，L-052）★API**
+
+| 探针 | 调用 | 实测结果 | 文件 |
+|---|---|---|---|
+| GND 符号 | `sch_PrimitiveComponent.create('Ground', 'GND', x, y, rot)` | 返回 `componentType:'netflag'`、`net:'GND'`、`subPartName:'pid8a0e77bacb214e'`；**锚点即引脚点**（GND 引脚长 10）；rot 0/90/180/270 引脚朝向已量 | `_probe-netflag.json`、`_probe-netflag-rot.json`、`_probe-netflag-vis.json` |
+| +5V 符号 | `sch_PrimitiveComponent.create('Power', '+5V', x, y, rot)` | 同上，`componentType:'netflag'`；引脚长 5 | `_probe-netflag*.json` |
+| 删符号 | `sch_PrimitiveComponent.delete(id)` | 有效（P4 探针图元已清干净） | `_cleanup-p4-netflag.json`、`_probe-netflag-clean.json` |
+| 移 wire 的 Name 标签 | `sch_PrimitiveAttribute.modify(id,{x,y})` | 成功；wire.net / parent 不变；netMap SAME | `_probe-label-move.json` |
+| 删属性 | `sch_PrimitiveAttribute.delete(...)` | **返回非 Promise**；`.catch` 报 `TypeError: eda.sch_PrimitiveAttribute.delete(...).catch is not a function` | `_probe-wirelabel.json` |
+| 属性列表 | `sch_PrimitiveAttribute.getAll()` | 含 `key`（`Name`/`Relevance`/…）、`parentPrimitiveId`、`x`、`y`、`rotation`、`valueVisible` | `dump-attrs-ids.js` / `uno-comp-attrs.json` |
+| 一次多段 + T 接 | `sch_PrimitiveWire.create(3 段含 T 形, net)` | 接受，1 wire | `_probe-wirelabel3.json` |
+
+**用法**：电源/地网络用 netflag 图元表达（GND→`Ground`、+5V→`Power`）；同网合并成一根多段折线时一次 create 传完整折线；删自动空 Name 属性用 `sch_PrimitiveAttribute.delete(id)`（非 Promise）。
+
+**P64 · 视觉读图（read_image）启用与限制（2026-12-19，L-049）★工具**
+
+- 现象：`read_image` 报 `model "deepseek-v4.1-flash-sg" does not declare image input`。根因：profile `C:\Users\LNN\.dsh\profiles\desktop\cordis.patch.yml` 的 dsh-connect-workbuddy `regions.global.imageModelIds` 未列 `-sg`，`imageSelectionExplicit: true` 使有效集合只取该表（`effectiveImageIds`）；`NATIVE_MODALITY_BY_MODEL_ID` 里只有 `deepseek-v4.1-flash` 无 `-sg`，`nativeModalityOf('-sg')` 落 `unknown` → 不预选。
+- 处置：备份 patch（sha256 A7350B20…）→ 在 `regions.global.imageModelIds` 末尾加 `- deepseek-v4.1-flash-sg` → `dsh-hmr` `watchConfig` 热重载 → `read_image design/shots/v6_p1_after_apply.png` 成功（1400×987）。属 AI 工具配置，不动 EDA 工程。
+- 限制：`renderRegion` 不画图框/明细表，要核图框用 `scripts/audit/gui-shot.py` 真截图；读图能看出「交叉/绕行/标签压字」等定性问题，像素级判据仍用脚本。

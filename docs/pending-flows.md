@@ -125,6 +125,9 @@
    - 未验证：折线拐点如果恰好落在第三个引脚上 = 短路（旧工程踩过的"折点压引脚"），
      目前只有 `wire-audit.js` 的 `pins.midCross` 能事后检出，**没有"布线前避让"的能力**；总线（bus）图元是否可用也未查。
 
+**2026-12-19 第一版 route-v1 已落 P1/P2（L-050 / L-051）**：簇内同网 ≥2 引脚改真实正交走线（单脚网留 60 桩 + 网名）；`design/uno-route-plan-v1.json`、`uno-route-apply-p{1,2,3}.js`。P1 created 18 + kept 7 → wiresAfter 16 / expected 25 / DRC 0；P2 created 11 + kept 5 → wiresAfter 13 / expected 16 / DRC 0；**P3 未执行**。随后 v6 只重排了 P1（覆盖 route-v1 的 P1）。读数：同网多次 create 并入同一 wire 图元，导线数 ≠ create 次数，对账看 netMap 逐键（38/137 0 diff）。
+**仍留（不自动执行）**：E21-b 总线图元是否存在及语义未查；「拐点避让」现由离线生成器 `uno_route_layout*.py` 预检（issues 0），但异网交叉仍存在（v6 crossings 40）；v7 返工中（见 E22 第六版 / B-4）。
+
 ---
 
 ### B-3 · 文本说明与元件/网络位置混乱，标签难指向对应电路 → 流程 E22
@@ -153,6 +156,30 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 验收：`netMap` 逐键 0 diff、DRC 0、P53 0 重合、wire-audit 全 0、重开标签页 comps 31/wires 137/rects 8/texts 9/nets 38/conns 137/DRC 0。产物 `design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`。
 **仍留**：框/标题导出 PDF 是否保留（待 E11 一并验）；后续增删器件需重跑 `scripts/build/uno_cluster_layout.py` 并重排。
 **2026-12-18 第二版（L-043 / P59）**：用户反馈框应是区分簇的区域边界而非紧包围 → 单页 8 簇改为 **3 图页**（P1 USB与串口 / P2 电源与复位指示 / P3 主控与晶振排针），框内边距 34、桩线 60、簇内更分散；137 标签全部在所属框内（距框边≥52）且不压本体。netMap 逐键 0 diff、每页 DRC 0、check-coincide 0、wire-audit 全 0、重开标签页复核一致。详见 `design/uno-multipage-report.md`。
+
+**2026-12-18 第三版（L-044 / P59）**：用户要求优化簇位置、框扩大铺满页区、改图页名 → 框外沿统一贴 `[20,20,1150,760]`（间距 30、内边距 24、标题栏保留 `[880,20,1150,180]`）；三页名改为 `USB输入与串口` / `电源与复位指示` / `主控晶振排针` 并经重开确认（v2「P2/P3 树名不可改」结论作废）。重开 9/34/2/3、11/24/3/4、13/79/3/4，DRC 0；`netMap` 38/137 逐键 0 diff；逐页 coincide/wire-audit 全 0。详见 `design/uno-multipage-report-v3.md`。
+**仍留（不自动执行）**：框/标题导出 PDF 待 E11；`AGENTS.md` / `README.md` 状态表与基线数字待用户确认后更新；P3 页名 `主控晶振排针` 与页内标题 `ATmega328P 主控 / 晶振 / 排针` 措辞是否统一由用户定。
+**2026-12-18 第四版（L-045 / L-046 / P60）**：真实 GUI 截图发现 v3 压右下标题栏（实测标题栏 `x 561..1170 / y 0..190`，v3 预留方位错误）→ v4 以 `KEEP=[550,0,1170,200]` 重排：P1 c1 `[20,20,550,760]`/c2 `[580,200,1150,760]`；P2 c3 `[20,20,300,760]`/c4 `[330,20,550,760]`/c5 `[580,200,1150,760]`；P3 c6 `[20,380,270,760]`/c7 `[300,380,1150,760]`/c8 `[20,20,550,350]`。验收：重开 9/34/2/3、11/24/3/4、13/79/3/4 全 DRC 0；`netMap` 38/137 逐键 0 diff；逐页 coincide/wire-audit 全 0；真实截图 TB 内 orange/green 像素 0、框线距 TB ≥12px。详见 `design/uno-multipage-report-v4.md`。
+**2026-12-18 第五版 + 明细表规范（L-047 / L-048 / P61）**：新增规范——每张电路图页隐藏明细表（P1~P3 `showTitleBlock=false`），整个原理图只留专用页 P4 `0fd386047b36706a`「项目明细表」显示明细表（`showTitleBlock=true`，页眉/说明 2 文本，页 4 共 4，DRC 0）；因此 v5 布局取消标题栏避让区，v5 生成器 `KEEP=None`，版心 `[20,20]-[1150,760]` 整幅铺满（P1 530+570 宽×740 高；P2 280+220+570×740；P3 上排 250+850×380、下排 1130×330；覆盖率 97.3/94.7/94.6%）。验收：四页关标签重开 9/34/2/3、11/24/3/4、13/79/3/4、1/0/0/2 全 DRC 0；`netMap` 38/137 逐键 0 diff；逐页 coincide/wire-audit 全 0；四页开关 false/false/false/true；真实 GUI 四张 `shots/uno-mp-v5-p{1,2,3,4}-gui.png`。详见 `design/uno-multipage-report-v5.md`；`AGENTS.md` 硬约束 13 已写入。
+**仍留（不自动执行）**：框/标题导出 PDF 待 E11；`AGENTS.md`/`README.md` 旧状态表数字待用户确认是否同步；P4 明细表的绘制/审核/Part Number 字段待用户提供内容。
+**2026-12-19 第六版 v6「核心元件为主体」（L-051 / L-053）**：用户要求按核心元件引脚朝向摆放周边元件（引脚朝左则所连元件放左边），布线前先考虑摆放。`uno_reflow_v6.py` → `uno-layout-v6-positions.json`（26 位号）+ `uno-mp-geom-v6-virtual.json`；`uno_route_layout_v6.py` → `uno-route-plan-v6.json`（issues 0 / crossings 40）；**只应用了 P1**（`apply-v6-p1.json`：moved 8 / wiresAfter 16 / expected 25 / **drcN 10 ONENETNAME** / save true；异常 wiresBefore 6、wiresAfterDel 1 未解释）。`_netmap_v6.txt` 38 网/137 连接 vs `after-layout5` 逐键 0 diff。目视（`shots/v6_p1_after_apply.png`）：c1 仍乱、c2 有交叉（L-049）。
+**v7 进行中（未落盘，L-053）**：按用户新规范重排 P1 c2 / P2 c3~c5 / P3 c6~c8（J1 簇由用户专门指导）；电源/地用 netflag（`Ground`/`Power`）；同簇同轴直连、跨簇 stub+Name；无交叉、标签不压字；验收 DRC 0 + netMap 0 diff + 重开。当前无 v7 plan / apply 脚本；P2 仍 route-v1（13 线）、P3 仍 v5（79 线）。
+**仍留（不自动执行）**：v6 的 P1 DRC 10（→ E23 / B-4）；v7 未做；框/标题导出 PDF 待 E11；`AGENTS.md`/`README.md` 旧状态表数字；P4 明细表内容。
+
+### B-4 · 同网多次 create 致同一导线挂两个同名 Name 属性 → DRC 10 条 ONENETNAME（v6 P1）→ 流程 E23
+
+**现象**：v6 P1 应用后 DRC 报 10 条 `warn:ONENETNAME`（`DTR、DTR`、`+5V、+5V`、`CC1、CC1`、`CC2、CC2`、`GND、GND`×2、`USB_DN、USB_DN`、`USB_DP、USB_DP`、`CH_V3、CH_V3`），全部在 P1 `1ea7c759aced6d86`；电气 netMap 未变（38/137 0 diff）。
+
+**具体出处**
+
+| 环节 | 证据 |
+|---|---|
+| DRC 明细 | `design/_drc_now.json`（02:28:31）total 10 byType warn 10，逐条 rule/raw.net/raw.primitives（`970e9a16bb8c326b` 等 10 个 primitiveId） |
+| 逐 wire 属性 | `design/_state_p1_now.json`（02:08）：16 wire / 34 label；10 根 wire 各挂 2 个同名 `Name`（同父同坐标同旋转），另 6 根各 1 个；DTR kept 桩（nseg 1）两标签都在 935,385；GND 长线 nseg 43 与 15 各 2 个 |
+| 机制探针 | `_probe-wirelabel.json`：w1 `create(net TESTA)` → 1 wire；w2 同网共端再 create → 同 primitiveId、line 2 段；探针后 ONENETNAME 10→11。`_probe-wirelabel2.json`：一次 create 多段 → 1 wire + 1 Name。`_probe-wirelabel3.json`：无 net create → wire.net '' 但带一个空值 Name；netflag 不自动给无 net 导线定网。`_probe-label-move.json`：挪一个 DTR 标签 935→915 成功、netMap SAME、DRC 仍 10 |
+| 未查明 | ① +5V/CC1/CC2/CH_V3 在 v6 中仅 1 次 create 却也双 Name；② DTR kept 桩 nseg 1 双 Name；③ v6 P1 `wiresBefore 6` 与 `wireDel true → wiresAfterDel 1` 的异常。均**未验证** |
+
+**引出待解决流程**：**E23 · ONENETNAME 双 Name 根因确认与消除**——查第二来源（残留 wire 合并？kept 桩重建？）；验证 `sch_PrimitiveAttribute.delete(id)`（返回非 Promise）删除多余 Name，或重建时一次 create 完整折线能否清零；判据：v7 应用后 DRC 0 且每根 wire 恰 1 个 Name。**未开始 · 不自动执行**。
 
 ---
 

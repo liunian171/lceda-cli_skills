@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"tag":"P3","steps":[],"page":"主控晶振排针","open":"602cb164be67eaef@50890104b60a4ad58b9ec7504028c606","ready":true,"wireIds":79,"wireDel":true,"wiresAfterDel":0,"rectDel":true,"rectsAfterDel":0,"moved":12,"moveErr":[],"textMod":3,"textErr":[],"rects":3,"rectErr":[],"created":79,"stubErr":[],"wiresAfter":0,"rectsAfter":3,"textsAfter":4,"compsAfter":13,"drcN":7,"drcHead":["warn:SHOWDANDLING","warn:SHOWDANDLING","warn:SHOWDANDLING","warn:SHOWDANDLING","warn:CHECKFLOATPIN","warn:CHECKFLOATPIN","warn:CHECKFLOATPIN"],"save":true},"logs":[],"durationMs":11404}

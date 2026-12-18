@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"tag":"P2","steps":[],"act":true,"page":"电源与复位指示","curUuid":"0603b73e03590200","open":"0603b73e03590200@50890104b60a4ad58b9ec7504028c606","ready":true,"wireIds":24,"wireDel":true,"wiresAfterDel":0,"rectDel":true,"rectsAfterDel":0,"moved":10,"moveErr":[],"textMod":3,"textErr":[],"rects":3,"rectErr":[],"created":24,"stubErr":[],"wiresAfter":24,"rectsAfter":3,"textsAfter":4,"compsAfter":11,"drcN":0,"drcHead":[],"save":true},"logs":[],"durationMs":8721}

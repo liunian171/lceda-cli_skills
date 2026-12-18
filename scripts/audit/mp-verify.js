@@ -4,6 +4,7 @@ const PAGES = [
   ['P1', '1ea7c759aced6d86'],
   ['P2', '0603b73e03590200'],
   ['P3', '602cb164be67eaef'],
+  ['P4', '0fd386047b36706a'], // 项目明细表（唯一显示明细表的专用页）
 ];
 const out = { pages: {} };
 for (const [tag, uuid] of PAGES) {

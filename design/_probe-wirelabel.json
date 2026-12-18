@@ -1,0 +1,2636 @@
+{
+ "ok": true,
+ "value": {
+  "steps": [
+   {
+    "tag": "before",
+    "wires": [],
+    "attrs": [
+     {
+      "id": "970864192aa61b6f",
+      "key": "Symbol",
+      "value": "ee09722059e267f7",
+      "x": 2547,
+      "y": -159,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1c778771cf832a3b",
+      "key": "Company",
+      "value": "嘉立创EDA",
+      "x": 1039,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "4cc39139436576ba",
+      "key": "Drawed",
+      "value": "",
+      "x": 599,
+      "y": 77,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "d7a6bf84f38c9134",
+      "key": "Reviewed",
+      "value": "",
+      "x": 599,
+      "y": 57,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ccf9aded89c9eb77",
+      "key": "Part Number",
+      "value": "",
+      "x": 1051,
+      "y": 97,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "736267df2022711b",
+      "key": "Version",
+      "value": "V1.0",
+      "x": 759,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "793444f4fb6e0205",
+      "key": "Page Size",
+      "value": "A4",
+      "x": 841,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "34ec7452b55ef595",
+      "key": "@Project Name",
+      "value": "Arduino UNO R3 最小系统板 · 原理图",
+      "x": 961,
+      "y": 57,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ec6e77470a820951",
+      "key": "@Update Date",
+      "value": "2026-12-19",
+      "x": 1051,
+      "y": 137,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0a6bb8a078d253ae",
+      "key": "@Create Date",
+      "value": "2026-12-18",
+      "x": 1051,
+      "y": 117,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "41b1005aef051cd3",
+      "key": "Device",
+      "value": "3bb1ad71adbe85c2",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "9c9636bf2d06cf7a",
+      "key": "@Board Name",
+      "value": "Board1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0cde1cf8455bfc44",
+      "key": "@Page Name",
+      "value": "项目明细表",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ee8ca36431d6ff5c",
+      "key": "@Create Time",
+      "value": "03:18:55",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "6bdbdcd4b6bff4bd",
+      "key": "@Page Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c5ce0939dfe4588e",
+      "key": "@Page No",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e2d9db68276271d9",
+      "key": "@Schematic Name",
+      "value": "Schematic1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "64bf67f2851a2e61",
+      "key": "@Update Time",
+      "value": "01:34:37",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c77f13d5d7608c08",
+      "key": "@Assembly Variant",
+      "value": "Basic",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e86a9165860ffc3e",
+      "key": "Border",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "8bc6cd74c6e933c1",
+      "key": "Title Block Position",
+      "value": "3",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f248669b56fe9f46",
+      "key": "Size",
+      "value": "A4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "5679305383dcabdb",
+      "key": "Width",
+      "value": "1170",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "97d5e3693b1f8d35",
+      "key": "Height",
+      "value": "825",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16ef2330fc40d929",
+      "key": "Region Start",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "dec1e0e458346111",
+      "key": "X Region Count",
+      "value": "6",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f0a08e9757433717",
+      "key": "Y Region Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "7a460cc965d2cf62",
+      "key": "Blade Width",
+      "value": "10",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1877b289c09e1761",
+      "key": "Color",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16b98ea4bc1f7b19",
+      "key": "Title Block",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b88d0a772201bf52",
+      "key": "Name",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b2f2623d4f905400",
+      "key": "Description",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     }
+    ],
+    "comps": [
+     {
+      "id": "3d733bcf991bf7df",
+      "type": "sheet"
+     }
+    ]
+   },
+   {
+    "tag": "after_w1_net",
+    "wires": [
+     {
+      "id": "173ba8c8e998bd32",
+      "net": "TESTA"
+     }
+    ],
+    "attrs": [
+     {
+      "id": "970864192aa61b6f",
+      "key": "Symbol",
+      "value": "ee09722059e267f7",
+      "x": 2547,
+      "y": -159,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1c778771cf832a3b",
+      "key": "Company",
+      "value": "嘉立创EDA",
+      "x": 1039,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "4cc39139436576ba",
+      "key": "Drawed",
+      "value": "",
+      "x": 599,
+      "y": 77,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "d7a6bf84f38c9134",
+      "key": "Reviewed",
+      "value": "",
+      "x": 599,
+      "y": 57,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ccf9aded89c9eb77",
+      "key": "Part Number",
+      "value": "",
+      "x": 1051,
+      "y": 97,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "736267df2022711b",
+      "key": "Version",
+      "value": "V1.0",
+      "x": 759,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "793444f4fb6e0205",
+      "key": "Page Size",
+      "value": "A4",
+      "x": 841,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "34ec7452b55ef595",
+      "key": "@Project Name",
+      "value": "Arduino UNO R3 最小系统板 · 原理图",
+      "x": 961,
+      "y": 57,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ec6e77470a820951",
+      "key": "@Update Date",
+      "value": "2026-12-19",
+      "x": 1051,
+      "y": 137,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0a6bb8a078d253ae",
+      "key": "@Create Date",
+      "value": "2026-12-18",
+      "x": 1051,
+      "y": 117,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "41b1005aef051cd3",
+      "key": "Device",
+      "value": "3bb1ad71adbe85c2",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "9c9636bf2d06cf7a",
+      "key": "@Board Name",
+      "value": "Board1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0cde1cf8455bfc44",
+      "key": "@Page Name",
+      "value": "项目明细表",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ee8ca36431d6ff5c",
+      "key": "@Create Time",
+      "value": "03:18:55",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "6bdbdcd4b6bff4bd",
+      "key": "@Page Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c5ce0939dfe4588e",
+      "key": "@Page No",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e2d9db68276271d9",
+      "key": "@Schematic Name",
+      "value": "Schematic1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "64bf67f2851a2e61",
+      "key": "@Update Time",
+      "value": "01:34:37",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c77f13d5d7608c08",
+      "key": "@Assembly Variant",
+      "value": "Basic",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e86a9165860ffc3e",
+      "key": "Border",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "8bc6cd74c6e933c1",
+      "key": "Title Block Position",
+      "value": "3",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f248669b56fe9f46",
+      "key": "Size",
+      "value": "A4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "5679305383dcabdb",
+      "key": "Width",
+      "value": "1170",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "97d5e3693b1f8d35",
+      "key": "Height",
+      "value": "825",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16ef2330fc40d929",
+      "key": "Region Start",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "dec1e0e458346111",
+      "key": "X Region Count",
+      "value": "6",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f0a08e9757433717",
+      "key": "Y Region Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "7a460cc965d2cf62",
+      "key": "Blade Width",
+      "value": "10",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1877b289c09e1761",
+      "key": "Color",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16b98ea4bc1f7b19",
+      "key": "Title Block",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b88d0a772201bf52",
+      "key": "Name",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b2f2623d4f905400",
+      "key": "Description",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "bccea3def89d1a5e",
+      "key": "Relevance",
+      "value": "[]",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     },
+     {
+      "id": "5b356d102229e247",
+      "key": "Name",
+      "value": "TESTA",
+      "x": 230,
+      "y": 300,
+      "vis": true,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     }
+    ],
+    "comps": [
+     {
+      "id": "3d733bcf991bf7df",
+      "type": "sheet"
+     }
+    ]
+   },
+   {
+    "tag": "after_w2_samenet",
+    "wires": [
+     {
+      "id": "173ba8c8e998bd32",
+      "net": "TESTA"
+     }
+    ],
+    "attrs": [
+     {
+      "id": "970864192aa61b6f",
+      "key": "Symbol",
+      "value": "ee09722059e267f7",
+      "x": 2547,
+      "y": -159,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1c778771cf832a3b",
+      "key": "Company",
+      "value": "嘉立创EDA",
+      "x": 1039,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "4cc39139436576ba",
+      "key": "Drawed",
+      "value": "",
+      "x": 599,
+      "y": 77,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "d7a6bf84f38c9134",
+      "key": "Reviewed",
+      "value": "",
+      "x": 599,
+      "y": 57,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ccf9aded89c9eb77",
+      "key": "Part Number",
+      "value": "",
+      "x": 1051,
+      "y": 97,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "736267df2022711b",
+      "key": "Version",
+      "value": "V1.0",
+      "x": 759,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "793444f4fb6e0205",
+      "key": "Page Size",
+      "value": "A4",
+      "x": 841,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "34ec7452b55ef595",
+      "key": "@Project Name",
+      "value": "Arduino UNO R3 最小系统板 · 原理图",
+      "x": 961,
+      "y": 57,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ec6e77470a820951",
+      "key": "@Update Date",
+      "value": "2026-12-19",
+      "x": 1051,
+      "y": 137,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0a6bb8a078d253ae",
+      "key": "@Create Date",
+      "value": "2026-12-18",
+      "x": 1051,
+      "y": 117,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "41b1005aef051cd3",
+      "key": "Device",
+      "value": "3bb1ad71adbe85c2",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "9c9636bf2d06cf7a",
+      "key": "@Board Name",
+      "value": "Board1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0cde1cf8455bfc44",
+      "key": "@Page Name",
+      "value": "项目明细表",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ee8ca36431d6ff5c",
+      "key": "@Create Time",
+      "value": "03:18:55",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "6bdbdcd4b6bff4bd",
+      "key": "@Page Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c5ce0939dfe4588e",
+      "key": "@Page No",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e2d9db68276271d9",
+      "key": "@Schematic Name",
+      "value": "Schematic1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "64bf67f2851a2e61",
+      "key": "@Update Time",
+      "value": "01:34:37",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c77f13d5d7608c08",
+      "key": "@Assembly Variant",
+      "value": "Basic",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e86a9165860ffc3e",
+      "key": "Border",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "8bc6cd74c6e933c1",
+      "key": "Title Block Position",
+      "value": "3",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f248669b56fe9f46",
+      "key": "Size",
+      "value": "A4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "5679305383dcabdb",
+      "key": "Width",
+      "value": "1170",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "97d5e3693b1f8d35",
+      "key": "Height",
+      "value": "825",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16ef2330fc40d929",
+      "key": "Region Start",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "dec1e0e458346111",
+      "key": "X Region Count",
+      "value": "6",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f0a08e9757433717",
+      "key": "Y Region Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "7a460cc965d2cf62",
+      "key": "Blade Width",
+      "value": "10",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1877b289c09e1761",
+      "key": "Color",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16b98ea4bc1f7b19",
+      "key": "Title Block",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b88d0a772201bf52",
+      "key": "Name",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b2f2623d4f905400",
+      "key": "Description",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "bccea3def89d1a5e",
+      "key": "Relevance",
+      "value": "[]",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     },
+     {
+      "id": "5b356d102229e247",
+      "key": "Name",
+      "value": "TESTA",
+      "x": 230,
+      "y": 300,
+      "vis": true,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     },
+     {
+      "id": "8775d9ee4dab76f2",
+      "key": "Name",
+      "value": "TESTA",
+      "x": 260,
+      "y": 330,
+      "vis": true,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     }
+    ],
+    "comps": [
+     {
+      "id": "3d733bcf991bf7df",
+      "type": "sheet"
+     }
+    ]
+   },
+   {
+    "tag": "after_flag_GND",
+    "wires": [
+     {
+      "id": "173ba8c8e998bd32",
+      "net": "TESTA"
+     }
+    ],
+    "attrs": [
+     {
+      "id": "970864192aa61b6f",
+      "key": "Symbol",
+      "value": "ee09722059e267f7",
+      "x": 2547,
+      "y": -159,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1c778771cf832a3b",
+      "key": "Company",
+      "value": "嘉立创EDA",
+      "x": 1039,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "4cc39139436576ba",
+      "key": "Drawed",
+      "value": "",
+      "x": 599,
+      "y": 77,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "d7a6bf84f38c9134",
+      "key": "Reviewed",
+      "value": "",
+      "x": 599,
+      "y": 57,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ccf9aded89c9eb77",
+      "key": "Part Number",
+      "value": "",
+      "x": 1051,
+      "y": 97,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "736267df2022711b",
+      "key": "Version",
+      "value": "V1.0",
+      "x": 759,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "793444f4fb6e0205",
+      "key": "Page Size",
+      "value": "A4",
+      "x": 841,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "34ec7452b55ef595",
+      "key": "@Project Name",
+      "value": "Arduino UNO R3 最小系统板 · 原理图",
+      "x": 961,
+      "y": 57,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ec6e77470a820951",
+      "key": "@Update Date",
+      "value": "2026-12-19",
+      "x": 1051,
+      "y": 137,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0a6bb8a078d253ae",
+      "key": "@Create Date",
+      "value": "2026-12-18",
+      "x": 1051,
+      "y": 117,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "41b1005aef051cd3",
+      "key": "Device",
+      "value": "3bb1ad71adbe85c2",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "9c9636bf2d06cf7a",
+      "key": "@Board Name",
+      "value": "Board1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0cde1cf8455bfc44",
+      "key": "@Page Name",
+      "value": "项目明细表",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ee8ca36431d6ff5c",
+      "key": "@Create Time",
+      "value": "03:18:55",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "6bdbdcd4b6bff4bd",
+      "key": "@Page Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c5ce0939dfe4588e",
+      "key": "@Page No",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e2d9db68276271d9",
+      "key": "@Schematic Name",
+      "value": "Schematic1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "64bf67f2851a2e61",
+      "key": "@Update Time",
+      "value": "01:34:37",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c77f13d5d7608c08",
+      "key": "@Assembly Variant",
+      "value": "Basic",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e86a9165860ffc3e",
+      "key": "Border",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "8bc6cd74c6e933c1",
+      "key": "Title Block Position",
+      "value": "3",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f248669b56fe9f46",
+      "key": "Size",
+      "value": "A4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "5679305383dcabdb",
+      "key": "Width",
+      "value": "1170",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "97d5e3693b1f8d35",
+      "key": "Height",
+      "value": "825",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16ef2330fc40d929",
+      "key": "Region Start",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "dec1e0e458346111",
+      "key": "X Region Count",
+      "value": "6",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f0a08e9757433717",
+      "key": "Y Region Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "7a460cc965d2cf62",
+      "key": "Blade Width",
+      "value": "10",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1877b289c09e1761",
+      "key": "Color",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16b98ea4bc1f7b19",
+      "key": "Title Block",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b88d0a772201bf52",
+      "key": "Name",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b2f2623d4f905400",
+      "key": "Description",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "bccea3def89d1a5e",
+      "key": "Relevance",
+      "value": "[]",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     },
+     {
+      "id": "5b356d102229e247",
+      "key": "Name",
+      "value": "TESTA",
+      "x": 230,
+      "y": 300,
+      "vis": true,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     },
+     {
+      "id": "8775d9ee4dab76f2",
+      "key": "Name",
+      "value": "TESTA",
+      "x": 260,
+      "y": 330,
+      "vis": true,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     },
+     {
+      "id": "30bc1ef04e68dd4d",
+      "key": "Relevance",
+      "value": "[]",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "51035d47c3edf91d",
+      "key": "Symbol",
+      "value": "37fee6f8b4d9518f",
+      "x": 400,
+      "y": 270,
+      "vis": false,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "9d936b9e183710cb",
+      "key": "Name",
+      "value": "GND",
+      "x": 400,
+      "y": 275,
+      "vis": true,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "11de3d0aeec3d71a",
+      "key": "Pin Name",
+      "value": "Pin1",
+      "x": 400,
+      "y": 290,
+      "vis": false,
+      "parent": "d95c2376d8eea61d-e15",
+      "onWire": false
+     },
+     {
+      "id": "75cac02281982fab",
+      "key": "Pin Number",
+      "value": "1",
+      "x": 399,
+      "y": 290,
+      "vis": false,
+      "parent": "d95c2376d8eea61d-e15",
+      "onWire": false
+     },
+     {
+      "id": "b32e89f278bef57a",
+      "key": "Pin Type",
+      "value": "IN",
+      "x": 400,
+      "y": 300,
+      "vis": false,
+      "parent": "d95c2376d8eea61d-e15",
+      "onWire": false
+     },
+     {
+      "id": "9a93b3e640fbdb79",
+      "key": "Global Net Name",
+      "value": "GND",
+      "x": 400,
+      "y": 275,
+      "vis": false,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "039205c98d8b2f13",
+      "key": "Device",
+      "value": "e6362cdc502fc9c1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "c5dfd5540a61b1c2",
+      "key": "Description",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "b610739f977d4d6b",
+      "key": "3D Model",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "96389811bf814887",
+      "key": "3D Model Title",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "d9e96e42707f2849",
+      "key": "3D Model Transform",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     }
+    ],
+    "comps": [
+     {
+      "id": "3d733bcf991bf7df",
+      "type": "sheet"
+     },
+     {
+      "id": "d95c2376d8eea61d",
+      "type": "netflag"
+     }
+    ]
+   },
+   {
+    "tag": "after_w3_nonet",
+    "wires": [
+     {
+      "id": "173ba8c8e998bd32",
+      "net": "TESTA"
+     },
+     {
+      "id": "1255451db8638d5f",
+      "net": ""
+     }
+    ],
+    "attrs": [
+     {
+      "id": "970864192aa61b6f",
+      "key": "Symbol",
+      "value": "ee09722059e267f7",
+      "x": 2547,
+      "y": -159,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1c778771cf832a3b",
+      "key": "Company",
+      "value": "嘉立创EDA",
+      "x": 1039,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "4cc39139436576ba",
+      "key": "Drawed",
+      "value": "",
+      "x": 599,
+      "y": 77,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "d7a6bf84f38c9134",
+      "key": "Reviewed",
+      "value": "",
+      "x": 599,
+      "y": 57,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ccf9aded89c9eb77",
+      "key": "Part Number",
+      "value": "",
+      "x": 1051,
+      "y": 97,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "736267df2022711b",
+      "key": "Version",
+      "value": "V1.0",
+      "x": 759,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "793444f4fb6e0205",
+      "key": "Page Size",
+      "value": "A4",
+      "x": 841,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "34ec7452b55ef595",
+      "key": "@Project Name",
+      "value": "Arduino UNO R3 最小系统板 · 原理图",
+      "x": 961,
+      "y": 57,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ec6e77470a820951",
+      "key": "@Update Date",
+      "value": "2026-12-19",
+      "x": 1051,
+      "y": 137,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0a6bb8a078d253ae",
+      "key": "@Create Date",
+      "value": "2026-12-18",
+      "x": 1051,
+      "y": 117,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "41b1005aef051cd3",
+      "key": "Device",
+      "value": "3bb1ad71adbe85c2",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "9c9636bf2d06cf7a",
+      "key": "@Board Name",
+      "value": "Board1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0cde1cf8455bfc44",
+      "key": "@Page Name",
+      "value": "项目明细表",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ee8ca36431d6ff5c",
+      "key": "@Create Time",
+      "value": "03:18:55",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "6bdbdcd4b6bff4bd",
+      "key": "@Page Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c5ce0939dfe4588e",
+      "key": "@Page No",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e2d9db68276271d9",
+      "key": "@Schematic Name",
+      "value": "Schematic1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "64bf67f2851a2e61",
+      "key": "@Update Time",
+      "value": "01:34:37",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c77f13d5d7608c08",
+      "key": "@Assembly Variant",
+      "value": "Basic",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e86a9165860ffc3e",
+      "key": "Border",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "8bc6cd74c6e933c1",
+      "key": "Title Block Position",
+      "value": "3",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f248669b56fe9f46",
+      "key": "Size",
+      "value": "A4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "5679305383dcabdb",
+      "key": "Width",
+      "value": "1170",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "97d5e3693b1f8d35",
+      "key": "Height",
+      "value": "825",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16ef2330fc40d929",
+      "key": "Region Start",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "dec1e0e458346111",
+      "key": "X Region Count",
+      "value": "6",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f0a08e9757433717",
+      "key": "Y Region Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "7a460cc965d2cf62",
+      "key": "Blade Width",
+      "value": "10",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1877b289c09e1761",
+      "key": "Color",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16b98ea4bc1f7b19",
+      "key": "Title Block",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b88d0a772201bf52",
+      "key": "Name",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b2f2623d4f905400",
+      "key": "Description",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "bccea3def89d1a5e",
+      "key": "Relevance",
+      "value": "[]",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     },
+     {
+      "id": "5b356d102229e247",
+      "key": "Name",
+      "value": "TESTA",
+      "x": 230,
+      "y": 300,
+      "vis": true,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     },
+     {
+      "id": "8775d9ee4dab76f2",
+      "key": "Name",
+      "value": "TESTA",
+      "x": 260,
+      "y": 330,
+      "vis": true,
+      "parent": "173ba8c8e998bd32",
+      "onWire": true
+     },
+     {
+      "id": "30bc1ef04e68dd4d",
+      "key": "Relevance",
+      "value": "[]",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "51035d47c3edf91d",
+      "key": "Symbol",
+      "value": "37fee6f8b4d9518f",
+      "x": 400,
+      "y": 270,
+      "vis": false,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "9d936b9e183710cb",
+      "key": "Name",
+      "value": "GND",
+      "x": 400,
+      "y": 275,
+      "vis": true,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "11de3d0aeec3d71a",
+      "key": "Pin Name",
+      "value": "Pin1",
+      "x": 400,
+      "y": 290,
+      "vis": false,
+      "parent": "d95c2376d8eea61d-e15",
+      "onWire": false
+     },
+     {
+      "id": "75cac02281982fab",
+      "key": "Pin Number",
+      "value": "1",
+      "x": 399,
+      "y": 290,
+      "vis": false,
+      "parent": "d95c2376d8eea61d-e15",
+      "onWire": false
+     },
+     {
+      "id": "b32e89f278bef57a",
+      "key": "Pin Type",
+      "value": "IN",
+      "x": 400,
+      "y": 300,
+      "vis": false,
+      "parent": "d95c2376d8eea61d-e15",
+      "onWire": false
+     },
+     {
+      "id": "9a93b3e640fbdb79",
+      "key": "Global Net Name",
+      "value": "GND",
+      "x": 400,
+      "y": 275,
+      "vis": false,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "039205c98d8b2f13",
+      "key": "Device",
+      "value": "e6362cdc502fc9c1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "c5dfd5540a61b1c2",
+      "key": "Description",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "b610739f977d4d6b",
+      "key": "3D Model",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "96389811bf814887",
+      "key": "3D Model Title",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "d9e96e42707f2849",
+      "key": "3D Model Transform",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "7eb315b7e0444eb0",
+      "key": "Relevance",
+      "value": "[]",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "1255451db8638d5f",
+      "onWire": true
+     },
+     {
+      "id": "11c6f14927b00c9e",
+      "key": "Name",
+      "value": "",
+      "x": 425,
+      "y": 300,
+      "vis": true,
+      "parent": "1255451db8638d5f",
+      "onWire": true
+     }
+    ],
+    "comps": [
+     {
+      "id": "3d733bcf991bf7df",
+      "type": "sheet"
+     },
+     {
+      "id": "d95c2376d8eea61d",
+      "type": "netflag"
+     }
+    ]
+   },
+   {
+    "tag": "after_wire_delete",
+    "wires": [],
+    "attrs": [
+     {
+      "id": "970864192aa61b6f",
+      "key": "Symbol",
+      "value": "ee09722059e267f7",
+      "x": 2547,
+      "y": -159,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1c778771cf832a3b",
+      "key": "Company",
+      "value": "嘉立创EDA",
+      "x": 1039,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "4cc39139436576ba",
+      "key": "Drawed",
+      "value": "",
+      "x": 599,
+      "y": 77,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "d7a6bf84f38c9134",
+      "key": "Reviewed",
+      "value": "",
+      "x": 599,
+      "y": 57,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ccf9aded89c9eb77",
+      "key": "Part Number",
+      "value": "",
+      "x": 1051,
+      "y": 97,
+      "vis": true,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "736267df2022711b",
+      "key": "Version",
+      "value": "V1.0",
+      "x": 759,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "793444f4fb6e0205",
+      "key": "Page Size",
+      "value": "A4",
+      "x": 841,
+      "y": -13,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "34ec7452b55ef595",
+      "key": "@Project Name",
+      "value": "Arduino UNO R3 最小系统板 · 原理图",
+      "x": 961,
+      "y": 57,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ec6e77470a820951",
+      "key": "@Update Date",
+      "value": "2026-12-19",
+      "x": 1051,
+      "y": 137,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0a6bb8a078d253ae",
+      "key": "@Create Date",
+      "value": "2026-12-18",
+      "x": 1051,
+      "y": 117,
+      "vis": false,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "41b1005aef051cd3",
+      "key": "Device",
+      "value": "3bb1ad71adbe85c2",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "9c9636bf2d06cf7a",
+      "key": "@Board Name",
+      "value": "Board1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "0cde1cf8455bfc44",
+      "key": "@Page Name",
+      "value": "项目明细表",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "ee8ca36431d6ff5c",
+      "key": "@Create Time",
+      "value": "03:18:55",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "6bdbdcd4b6bff4bd",
+      "key": "@Page Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c5ce0939dfe4588e",
+      "key": "@Page No",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e2d9db68276271d9",
+      "key": "@Schematic Name",
+      "value": "Schematic1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "64bf67f2851a2e61",
+      "key": "@Update Time",
+      "value": "01:34:37",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "c77f13d5d7608c08",
+      "key": "@Assembly Variant",
+      "value": "Basic",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "e86a9165860ffc3e",
+      "key": "Border",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "8bc6cd74c6e933c1",
+      "key": "Title Block Position",
+      "value": "3",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f248669b56fe9f46",
+      "key": "Size",
+      "value": "A4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "5679305383dcabdb",
+      "key": "Width",
+      "value": "1170",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "97d5e3693b1f8d35",
+      "key": "Height",
+      "value": "825",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16ef2330fc40d929",
+      "key": "Region Start",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "dec1e0e458346111",
+      "key": "X Region Count",
+      "value": "6",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "f0a08e9757433717",
+      "key": "Y Region Count",
+      "value": "4",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "7a460cc965d2cf62",
+      "key": "Blade Width",
+      "value": "10",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "1877b289c09e1761",
+      "key": "Color",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "16b98ea4bc1f7b19",
+      "key": "Title Block",
+      "value": "1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b88d0a772201bf52",
+      "key": "Name",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "b2f2623d4f905400",
+      "key": "Description",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "3d733bcf991bf7df",
+      "onWire": false
+     },
+     {
+      "id": "30bc1ef04e68dd4d",
+      "key": "Relevance",
+      "value": "[]",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "51035d47c3edf91d",
+      "key": "Symbol",
+      "value": "37fee6f8b4d9518f",
+      "x": 400,
+      "y": 270,
+      "vis": false,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "9d936b9e183710cb",
+      "key": "Name",
+      "value": "GND",
+      "x": 400,
+      "y": 275,
+      "vis": true,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "11de3d0aeec3d71a",
+      "key": "Pin Name",
+      "value": "Pin1",
+      "x": 400,
+      "y": 290,
+      "vis": false,
+      "parent": "d95c2376d8eea61d-e15",
+      "onWire": false
+     },
+     {
+      "id": "75cac02281982fab",
+      "key": "Pin Number",
+      "value": "1",
+      "x": 399,
+      "y": 290,
+      "vis": false,
+      "parent": "d95c2376d8eea61d-e15",
+      "onWire": false
+     },
+     {
+      "id": "b32e89f278bef57a",
+      "key": "Pin Type",
+      "value": "IN",
+      "x": 400,
+      "y": 300,
+      "vis": false,
+      "parent": "d95c2376d8eea61d-e15",
+      "onWire": false
+     },
+     {
+      "id": "9a93b3e640fbdb79",
+      "key": "Global Net Name",
+      "value": "GND",
+      "x": 400,
+      "y": 275,
+      "vis": false,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "039205c98d8b2f13",
+      "key": "Device",
+      "value": "e6362cdc502fc9c1",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "c5dfd5540a61b1c2",
+      "key": "Description",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "b610739f977d4d6b",
+      "key": "3D Model",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "96389811bf814887",
+      "key": "3D Model Title",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     },
+     {
+      "id": "d9e96e42707f2849",
+      "key": "3D Model Transform",
+      "value": "",
+      "x": null,
+      "y": 0,
+      "vis": null,
+      "parent": "d95c2376d8eea61d",
+      "onWire": false
+     }
+    ],
+    "comps": [
+     {
+      "id": "3d733bcf991bf7df",
+      "type": "sheet"
+     },
+     {
+      "id": "d95c2376d8eea61d",
+      "type": "netflag"
+     }
+    ]
+   }
+  ],
+  "act": true,
+  "page": "项目明细表",
+  "w1": {
+   "async": true,
+   "primitiveType": "Wire",
+   "line": [
+    [
+     260,
+     300,
+     200,
+     300
+    ]
+   ],
+   "net": "TESTA",
+   "color": null,
+   "lineWidth": null,
+   "lineType": null,
+   "primitiveId": "173ba8c8e998bd32"
+  },
+  "w2": {
+   "async": true,
+   "primitiveType": "Wire",
+   "line": [
+    [
+     260,
+     300,
+     200,
+     300
+    ],
+    [
+     260,
+     360,
+     260,
+     300
+    ]
+   ],
+   "net": "TESTA",
+   "color": null,
+   "lineWidth": null,
+   "lineType": null,
+   "primitiveId": "173ba8c8e998bd32"
+  },
+  "f1": {
+   "async": true,
+   "primitiveType": "Component",
+   "primitiveId": "d95c2376d8eea61d",
+   "componentType": "netflag",
+   "x": 400,
+   "y": 300,
+   "subPartName": "pid8a0e77bacb214e",
+   "rotation": 0,
+   "mirror": false,
+   "addIntoBom": true,
+   "addIntoPcb": true,
+   "net": "GND",
+   "component": {
+    "uuid": "e6362cdc502fc9c1",
+    "name": "Ground-GND",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+   },
+   "symbol": {
+    "uuid": "37fee6f8b4d9518f",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "name": "Ground-GND"
+   },
+   "name": "GND",
+   "otherProperty": {
+    "Relevance": "[]",
+    "Global Net Name": "GND",
+    "Description": ""
+   }
+  },
+  "w3": {
+   "async": true,
+   "primitiveType": "Wire",
+   "line": [
+    [
+     450,
+     300,
+     400,
+     300
+    ]
+   ],
+   "net": "",
+   "color": null,
+   "lineWidth": null,
+   "lineType": null,
+   "primitiveId": "1255451db8638d5f"
+  },
+  "drc": [
+   "warn:SHOWFLOATING",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME"
+  ],
+  "delWires": true,
+  "orphans": [
+   "9d936b9e183710cb",
+   "9a93b3e640fbdb79"
+  ],
+  "err": "TypeError: eda.sch_PrimitiveAttribute.delete(...).catch is not a function\n    at eval (eval at hc (https://modules.lceda.cn/pro-api/0.3.101.420b48f4/api.js:43:67), <anonymous>:63:118)\n    at async fc (https://modules.lceda.cn/pro-api/0.3.101.420b48f4/api.js:43:8302)\n    at async Object.run (https://modules.lceda.cn/pro-api/0.3.101.420b48f4/api.js:43:9234)"
+ },
+ "logs": [],
+ "durationMs": 5006
+}

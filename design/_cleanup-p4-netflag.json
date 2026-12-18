@@ -1,0 +1,64 @@
+{
+ "ok": true,
+ "value": {
+  "steps": [
+   {
+    "id": "48239548df452e30",
+    "del": true
+   },
+   {
+    "id": "82562202e168de8f",
+    "del": true
+   },
+   {
+    "id": "406855e9700bde9e",
+    "del": true
+   }
+  ],
+  "before": [
+   {
+    "id": "3d733bcf991bf7df",
+    "type": "sheet",
+    "name": ""
+   },
+   {
+    "id": "48239548df452e30",
+    "type": "netflag",
+    "name": "GND"
+   },
+   {
+    "id": "82562202e168de8f",
+    "type": "netflag",
+    "name": "+5V"
+   },
+   {
+    "id": "406855e9700bde9e",
+    "type": "netflag",
+    "name": "GND"
+   }
+  ],
+  "after": [
+   {
+    "id": "3d733bcf991bf7df",
+    "type": "sheet",
+    "name": ""
+   }
+  ],
+  "save": true,
+  "drcN": 10,
+  "drcHead": [
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME"
+  ]
+ },
+ "logs": [],
+ "durationMs": 6209
+}

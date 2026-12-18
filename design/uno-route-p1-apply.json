@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"tag":"P1","created":18,"keptCreated":7,"keptErr":[],"routeErr":[],"steps":[],"act":true,"page":"USB输入与串口","curUuid":"1ea7c759aced6d86","open":"1ea7c759aced6d86@50890104b60a4ad58b9ec7504028c606","ready":true,"wiresBefore":16,"wireDel":true,"wiresAfterDel":0,"wiresAfter":16,"expected":25,"drcN":0,"drcHead":[],"save":true},"logs":[],"durationMs":63924}

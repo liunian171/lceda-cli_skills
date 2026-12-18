@@ -1,0 +1,5140 @@
+{
+ "meta": {
+  "version": "v6",
+  "rule": "core-centric: peripherals placed on the side of the core pin they connect to",
+  "stub_length": 60.0
+ },
+ "pages": {
+  "P1": {
+   "uuid": "1ea7c759aced6d86",
+   "name": "USB输入与串口",
+   "cur": {
+    "uuid": "1ea7c759aced6d86",
+    "name": "USB输入与串口"
+   },
+   "comps": [
+    {
+     "id": "280e05fd932d6c8c",
+     "des": "J1",
+     "name": "={Manufacturer Part}",
+     "x": 360,
+     "y": 380,
+     "rotation": 0,
+     "bbox": [
+      -20,
+      -70,
+      40,
+      60
+     ],
+     "pins": [
+      {
+       "n": "3",
+       "name": "3",
+       "x": 390,
+       "y": 310,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "1",
+       "x": 380,
+       "y": 460,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "4",
+       "x": 390,
+       "y": 460,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 380,
+       "y": 310,
+       "nc": false
+      },
+      {
+       "n": "B8",
+       "name": "SBU2",
+       "x": 330,
+       "y": 420,
+       "nc": true
+      },
+      {
+       "n": "B7",
+       "name": "DN2",
+       "x": 330,
+       "y": 400,
+       "nc": false
+      },
+      {
+       "n": "B6",
+       "name": "DP2",
+       "x": 330,
+       "y": 370,
+       "nc": false
+      },
+      {
+       "n": "B5",
+       "name": "CC2",
+       "x": 330,
+       "y": 350,
+       "nc": false
+      },
+      {
+       "n": "A8",
+       "name": "SBU1",
+       "x": 330,
+       "y": 360,
+       "nc": true
+      },
+      {
+       "n": "A7",
+       "name": "DN1",
+       "x": 330,
+       "y": 380,
+       "nc": false
+      },
+      {
+       "n": "A6",
+       "name": "DP1",
+       "x": 330,
+       "y": 390,
+       "nc": false
+      },
+      {
+       "n": "A5",
+       "name": "CC1",
+       "x": 330,
+       "y": 410,
+       "nc": false
+      },
+      {
+       "n": "B1A12",
+       "name": "GND",
+       "x": 330,
+       "y": 330,
+       "nc": false
+      },
+      {
+       "n": "B4A9",
+       "name": "VBUS",
+       "x": 330,
+       "y": 340,
+       "nc": false
+      },
+      {
+       "n": "A4B9",
+       "name": "VBUS",
+       "x": 330,
+       "y": 430,
+       "nc": false
+      },
+      {
+       "n": "A1B12",
+       "name": "GND",
+       "x": 330,
+       "y": 440,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       405,
+       440,
+       415.0,
+       450.0
+      ],
+      [
+       405,
+       430,
+       455.0,
+       440.0
+      ]
+     ]
+    },
+    {
+     "id": "1d273715423c50cf",
+     "des": "R1",
+     "name": "={Value}",
+     "x": 200,
+     "y": 480,
+     "rotation": 180,
+     "bbox": [
+      -10,
+      -4,
+      10,
+      4
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "2",
+       "x": 180,
+       "y": 480,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "1",
+       "x": 220,
+       "y": 480,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       190,
+       485,
+       200.0,
+       495.0
+      ],
+      [
+       190,
+       465,
+       206.0,
+       475.0
+      ]
+     ]
+    },
+    {
+     "id": "d84e9c782df9da41",
+     "des": "R2",
+     "name": "={Value}",
+     "x": 200,
+     "y": 420,
+     "rotation": 180,
+     "bbox": [
+      -10,
+      -4,
+      10,
+      4
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "2",
+       "x": 180,
+       "y": 420,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "1",
+       "x": 220,
+       "y": 420,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       190,
+       425,
+       200.0,
+       435.0
+      ],
+      [
+       190,
+       405,
+       206.0,
+       415.0
+      ]
+     ]
+    },
+    {
+     "id": "1b1a6c83e4aa5e08",
+     "des": "R3",
+     "name": "={Value}",
+     "x": 200,
+     "y": 350,
+     "rotation": 180,
+     "bbox": [
+      -10,
+      -4,
+      10,
+      4
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "2",
+       "x": 180,
+       "y": 350,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "1",
+       "x": 220,
+       "y": 350,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       190,
+       355,
+       200.0,
+       365.0
+      ],
+      [
+       190,
+       335,
+       216.0,
+       345.0
+      ]
+     ]
+    },
+    {
+     "id": "9cb81992f3adfcbd",
+     "des": "R4",
+     "name": "={Value}",
+     "x": 200,
+     "y": 290,
+     "rotation": 180,
+     "bbox": [
+      -10,
+      -4,
+      10,
+      4
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "2",
+       "x": 180,
+       "y": 290,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "1",
+       "x": 220,
+       "y": 290,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       190,
+       295,
+       200.0,
+       305.0
+      ],
+      [
+       190,
+       275,
+       216.0,
+       285.0
+      ]
+     ]
+    },
+    {
+     "id": "85484087b31870be",
+     "des": "U2",
+     "name": "CH340C",
+     "x": 860,
+     "y": 380,
+     "rotation": 0,
+     "bbox": [
+      -35,
+      -45,
+      35,
+      45
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "GND",
+       "x": 815,
+       "y": 415,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "TXD",
+       "x": 815,
+       "y": 405,
+       "nc": false
+      },
+      {
+       "n": "3",
+       "name": "RXD",
+       "x": 815,
+       "y": 395,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "V3",
+       "x": 815,
+       "y": 385,
+       "nc": false
+      },
+      {
+       "n": "5",
+       "name": "D+",
+       "x": 815,
+       "y": 375,
+       "nc": false
+      },
+      {
+       "n": "6",
+       "name": "D-",
+       "x": 815,
+       "y": 365,
+       "nc": false
+      },
+      {
+       "n": "7",
+       "name": "NC.",
+       "x": 815,
+       "y": 355,
+       "nc": true
+      },
+      {
+       "n": "8",
+       "name": "OUT#",
+       "x": 815,
+       "y": 345,
+       "nc": true
+      },
+      {
+       "n": "9",
+       "name": "CTS#",
+       "x": 905,
+       "y": 345,
+       "nc": true
+      },
+      {
+       "n": "10",
+       "name": "DSR#",
+       "x": 905,
+       "y": 355,
+       "nc": true
+      },
+      {
+       "n": "11",
+       "name": "RI#",
+       "x": 905,
+       "y": 365,
+       "nc": true
+      },
+      {
+       "n": "12",
+       "name": "DCD#",
+       "x": 905,
+       "y": 375,
+       "nc": true
+      },
+      {
+       "n": "13",
+       "name": "DTR#",
+       "x": 905,
+       "y": 385,
+       "nc": false
+      },
+      {
+       "n": "14",
+       "name": "RTS#",
+       "x": 905,
+       "y": 395,
+       "nc": true
+      },
+      {
+       "n": "15",
+       "name": "R232",
+       "x": 905,
+       "y": 405,
+       "nc": true
+      },
+      {
+       "n": "16",
+       "name": "VCC",
+       "x": 905,
+       "y": 415,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       825,
+       425,
+       835.0,
+       435.0
+      ]
+     ]
+    },
+    {
+     "id": "88ba925927f98b48",
+     "des": "C1",
+     "name": "={Value}",
+     "x": 700,
+     "y": 470,
+     "rotation": 180,
+     "bbox": [
+      -10.5,
+      -8.5,
+      10.5,
+      8.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 720,
+       "y": 470,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 680,
+       "y": 470,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       690,
+       480,
+       700.0,
+       490.0
+      ],
+      [
+       690,
+       450,
+       715.0,
+       460.0
+      ]
+     ]
+    },
+    {
+     "id": "36b1359f3c7c1c69",
+     "des": "C6",
+     "name": "CL21A106KAYNNNE_C2922480",
+     "x": 1000,
+     "y": 420,
+     "rotation": 0,
+     "bbox": [
+      -10.5,
+      -8.5,
+      10.5,
+      8.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 980,
+       "y": 420,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 1020,
+       "y": 420,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       990,
+       430,
+       1000.0,
+       440.0
+      ]
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "syn:J1.3",
+     "net": "GND",
+     "segs": [
+      [
+       390,
+       310,
+       390.0,
+       300.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.1",
+     "net": "GND",
+     "segs": [
+      [
+       380,
+       460,
+       380.0,
+       470.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.4",
+     "net": "GND",
+     "segs": [
+      [
+       390,
+       460,
+       390.0,
+       470.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.2",
+     "net": "GND",
+     "segs": [
+      [
+       380,
+       310,
+       380.0,
+       300.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.B7",
+     "net": "USB_DN",
+     "segs": [
+      [
+       330,
+       400,
+       320.0,
+       400.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.B6",
+     "net": "USB_DP",
+     "segs": [
+      [
+       330,
+       370,
+       320.0,
+       370.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.B5",
+     "net": "CC2",
+     "segs": [
+      [
+       330,
+       350,
+       320.0,
+       350.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.A7",
+     "net": "USB_DN",
+     "segs": [
+      [
+       330,
+       380,
+       320.0,
+       380.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.A6",
+     "net": "USB_DP",
+     "segs": [
+      [
+       330,
+       390,
+       320.0,
+       390.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.A5",
+     "net": "CC1",
+     "segs": [
+      [
+       330,
+       410,
+       320.0,
+       410.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.B1A12",
+     "net": "GND",
+     "segs": [
+      [
+       330,
+       330,
+       320.0,
+       330.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.B4A9",
+     "net": "+5V",
+     "segs": [
+      [
+       330,
+       340,
+       320.0,
+       340.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.A4B9",
+     "net": "+5V",
+     "segs": [
+      [
+       330,
+       430,
+       320.0,
+       430.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J1.A1B12",
+     "net": "GND",
+     "segs": [
+      [
+       330,
+       440,
+       320.0,
+       440.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R1.2",
+     "net": "UD_P",
+     "segs": [
+      [
+       180,
+       480,
+       120.0,
+       480.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R1.1",
+     "net": "USB_DP",
+     "segs": [
+      [
+       220,
+       480,
+       230.0,
+       480.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R2.2",
+     "net": "UD_N",
+     "segs": [
+      [
+       180,
+       420,
+       120.0,
+       420.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R2.1",
+     "net": "USB_DN",
+     "segs": [
+      [
+       220,
+       420,
+       230.0,
+       420.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R3.2",
+     "net": "GND",
+     "segs": [
+      [
+       180,
+       350,
+       170.0,
+       350.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R3.1",
+     "net": "CC1",
+     "segs": [
+      [
+       220,
+       350,
+       230.0,
+       350.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R4.2",
+     "net": "GND",
+     "segs": [
+      [
+       180,
+       290,
+       170.0,
+       290.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R4.1",
+     "net": "CC2",
+     "segs": [
+      [
+       220,
+       290,
+       230.0,
+       290.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U2.1",
+     "net": "GND",
+     "segs": [
+      [
+       815,
+       415,
+       805.0,
+       415.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U2.2",
+     "net": "D0",
+     "segs": [
+      [
+       815,
+       405,
+       755.0,
+       405.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U2.3",
+     "net": "D1",
+     "segs": [
+      [
+       815,
+       395,
+       755.0,
+       395.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U2.4",
+     "net": "CH_V3",
+     "segs": [
+      [
+       815,
+       385,
+       805.0,
+       385.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U2.5",
+     "net": "UD_P",
+     "segs": [
+      [
+       815,
+       375,
+       755.0,
+       375.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U2.6",
+     "net": "UD_N",
+     "segs": [
+      [
+       815,
+       365,
+       755.0,
+       365.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U2.13",
+     "net": "DTR",
+     "segs": [
+      [
+       905,
+       385,
+       965.0,
+       385.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U2.16",
+     "net": "+5V",
+     "segs": [
+      [
+       905,
+       415,
+       915.0,
+       415.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C1.1",
+     "net": "CH_V3",
+     "segs": [
+      [
+       720,
+       470,
+       730.0,
+       470.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C1.2",
+     "net": "GND",
+     "segs": [
+      [
+       680,
+       470,
+       670.0,
+       470.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C6.1",
+     "net": "+5V",
+     "segs": [
+      [
+       980,
+       420,
+       970.0,
+       420.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C6.2",
+     "net": "GND",
+     "segs": [
+      [
+       1020,
+       420,
+       1030.0,
+       420.0
+      ]
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "synL:J1.3",
+     "key": "Name",
+     "text": "GND",
+     "x": 390.0,
+     "y": 305.0,
+     "rot": 90,
+     "visible": true,
+     "parent": "syn:J1.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.1",
+     "key": "Name",
+     "text": "GND",
+     "x": 380.0,
+     "y": 465.0,
+     "rot": 90,
+     "visible": true,
+     "parent": "syn:J1.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.4",
+     "key": "Name",
+     "text": "GND",
+     "x": 390.0,
+     "y": 465.0,
+     "rot": 90,
+     "visible": true,
+     "parent": "syn:J1.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 380.0,
+     "y": 305.0,
+     "rot": 90,
+     "visible": true,
+     "parent": "syn:J1.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.B7",
+     "key": "Name",
+     "text": "USB_DN",
+     "x": 325.0,
+     "y": 400.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.B7",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.B6",
+     "key": "Name",
+     "text": "USB_DP",
+     "x": 325.0,
+     "y": 370.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.B6",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.B5",
+     "key": "Name",
+     "text": "CC2",
+     "x": 325.0,
+     "y": 350.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.B5",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.A7",
+     "key": "Name",
+     "text": "USB_DN",
+     "x": 325.0,
+     "y": 380.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.A7",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.A6",
+     "key": "Name",
+     "text": "USB_DP",
+     "x": 325.0,
+     "y": 390.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.A6",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.A5",
+     "key": "Name",
+     "text": "CC1",
+     "x": 325.0,
+     "y": 410.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.A5",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.B1A12",
+     "key": "Name",
+     "text": "GND",
+     "x": 325.0,
+     "y": 330.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.B1A12",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.B4A9",
+     "key": "Name",
+     "text": "+5V",
+     "x": 325.0,
+     "y": 340.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.B4A9",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.A4B9",
+     "key": "Name",
+     "text": "+5V",
+     "x": 325.0,
+     "y": 430.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.A4B9",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J1.A1B12",
+     "key": "Name",
+     "text": "GND",
+     "x": 325.0,
+     "y": 440.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J1.A1B12",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R1.2",
+     "key": "Name",
+     "text": "UD_P",
+     "x": 150.0,
+     "y": 480.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R1.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R1.1",
+     "key": "Name",
+     "text": "USB_DP",
+     "x": 225.0,
+     "y": 480.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R1.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R2.2",
+     "key": "Name",
+     "text": "UD_N",
+     "x": 150.0,
+     "y": 420.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R2.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R2.1",
+     "key": "Name",
+     "text": "USB_DN",
+     "x": 225.0,
+     "y": 420.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R2.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R3.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 175.0,
+     "y": 350.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R3.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R3.1",
+     "key": "Name",
+     "text": "CC1",
+     "x": 225.0,
+     "y": 350.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R3.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R4.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 175.0,
+     "y": 290.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R4.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R4.1",
+     "key": "Name",
+     "text": "CC2",
+     "x": 225.0,
+     "y": 290.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R4.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U2.1",
+     "key": "Name",
+     "text": "GND",
+     "x": 810.0,
+     "y": 415.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U2.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U2.2",
+     "key": "Name",
+     "text": "D0",
+     "x": 785.0,
+     "y": 405.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U2.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U2.3",
+     "key": "Name",
+     "text": "D1",
+     "x": 785.0,
+     "y": 395.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U2.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U2.4",
+     "key": "Name",
+     "text": "CH_V3",
+     "x": 810.0,
+     "y": 385.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U2.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U2.5",
+     "key": "Name",
+     "text": "UD_P",
+     "x": 785.0,
+     "y": 375.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U2.5",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U2.6",
+     "key": "Name",
+     "text": "UD_N",
+     "x": 785.0,
+     "y": 365.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U2.6",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U2.13",
+     "key": "Name",
+     "text": "DTR",
+     "x": 935.0,
+     "y": 385.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U2.13",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U2.16",
+     "key": "Name",
+     "text": "+5V",
+     "x": 910.0,
+     "y": 415.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U2.16",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C1.1",
+     "key": "Name",
+     "text": "CH_V3",
+     "x": 725.0,
+     "y": 470.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C1.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C1.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 675.0,
+     "y": 470.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C1.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C6.1",
+     "key": "Name",
+     "text": "+5V",
+     "x": 975.0,
+     "y": 420.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C6.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C6.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 1025.0,
+     "y": 420.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C6.2",
+     "parentKind": "wire"
+    }
+   ],
+   "rects": [],
+   "texts": []
+  },
+  "P2": {
+   "uuid": "0603b73e03590200",
+   "name": "电源与复位指示",
+   "cur": {
+    "uuid": "0603b73e03590200",
+    "name": "电源与复位指示"
+   },
+   "comps": [
+    {
+     "id": "c43d36406083d353",
+     "des": "U3",
+     "name": "={Manufacturer Part}",
+     "x": 220,
+     "y": 420,
+     "rotation": 0,
+     "bbox": [
+      -50,
+      -20,
+      40,
+      20
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "ADJ(GND)",
+       "x": 160,
+       "y": 430,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "VOUT",
+       "x": 160,
+       "y": 420,
+       "nc": false
+      },
+      {
+       "n": "3",
+       "name": "VIN",
+       "x": 160,
+       "y": 410,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "VOUT",
+       "x": 270,
+       "y": 420,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       170,
+       440,
+       180.0,
+       450.0
+      ],
+      [
+       170,
+       390,
+       225.0,
+       400.0
+      ]
+     ]
+    },
+    {
+     "id": "c536c2c9879f7822",
+     "des": "D1",
+     "name": "={Manufacturer Part}",
+     "x": 110,
+     "y": 440,
+     "rotation": 0,
+     "bbox": [
+      -5.5,
+      -8.5,
+      6.5,
+      7.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "A",
+       "x": 90,
+       "y": 440,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "K",
+       "x": 130,
+       "y": 440,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       105,
+       450,
+       115.0,
+       460.0
+      ],
+      [
+       105,
+       425,
+       125.0,
+       435.0
+      ]
+     ]
+    },
+    {
+     "id": "e4964c59dd2c8054",
+     "des": "C7",
+     "name": "CL21A106KAYNNNE_C2922480",
+     "x": 110,
+     "y": 340,
+     "rotation": 180,
+     "bbox": [
+      -10.5,
+      -8.5,
+      10.5,
+      8.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 130,
+       "y": 340,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 90,
+       "y": 340,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       100,
+       350,
+       110.0,
+       360.0
+      ]
+     ]
+    },
+    {
+     "id": "a0cb6f2430e5a60f",
+     "des": "SW1",
+     "name": "={Manufacturer Part}",
+     "x": 480,
+     "y": 420,
+     "rotation": 0,
+     "bbox": [
+      -10.5,
+      -10.5,
+      10.5,
+      20.5
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "B",
+       "x": 500,
+       "y": 430,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "A",
+       "x": 460,
+       "y": 430,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "D",
+       "x": 500,
+       "y": 400,
+       "nc": false
+      },
+      {
+       "n": "3",
+       "name": "C",
+       "x": 460,
+       "y": 400,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       470,
+       430,
+       485.0,
+       440.0
+      ],
+      [
+       470,
+       390,
+       540.0,
+       400.0
+      ]
+     ]
+    },
+    {
+     "id": "3d574f503a8d2f9e",
+     "des": "R5",
+     "name": "={Value}",
+     "x": 420,
+     "y": 430,
+     "rotation": 180,
+     "bbox": [
+      -10,
+      -4,
+      10,
+      4
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "2",
+       "x": 400,
+       "y": 430,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "1",
+       "x": 440,
+       "y": 430,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       410,
+       435,
+       420.0,
+       445.0
+      ],
+      [
+       410,
+       415,
+       431.0,
+       425.0
+      ]
+     ]
+    },
+    {
+     "id": "322736b9f4959871",
+     "des": "C5",
+     "name": "={Value}",
+     "x": 420,
+     "y": 350,
+     "rotation": 0,
+     "bbox": [
+      -10.5,
+      -8.5,
+      10.5,
+      8.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 400,
+       "y": 350,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 440,
+       "y": 350,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       410,
+       360,
+       420.0,
+       370.0
+      ],
+      [
+       410,
+       330,
+       435.0,
+       340.0
+      ]
+     ]
+    },
+    {
+     "id": "fe1e6f85f1d6abb8",
+     "des": "R6",
+     "name": "={Value}",
+     "x": 700,
+     "y": 390,
+     "rotation": 0,
+     "bbox": [
+      -10,
+      -4,
+      10,
+      4
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "2",
+       "x": 720,
+       "y": 390,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "1",
+       "x": 680,
+       "y": 390,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       690,
+       395,
+       700.0,
+       405.0
+      ],
+      [
+       690,
+       375,
+       706.0,
+       385.0
+      ]
+     ]
+    },
+    {
+     "id": "4b0c537525f53a42",
+     "des": "LED1",
+     "name": "={Manufacturer Part}",
+     "x": 770,
+     "y": 390,
+     "rotation": 180,
+     "bbox": [
+      -5.5,
+      -8.5,
+      15.5,
+      17.5
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "A",
+       "x": 750,
+       "y": 390,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "K",
+       "x": 790,
+       "y": 390,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       755,
+       410,
+       775.0,
+       420.0
+      ],
+      [
+       755,
+       370,
+       795.0,
+       380.0
+      ]
+     ]
+    },
+    {
+     "id": "72dca07e82013723",
+     "des": "LED2",
+     "name": "={Manufacturer Part}",
+     "x": 950,
+     "y": 390,
+     "rotation": 180,
+     "bbox": [
+      -15.5,
+      -13.5,
+      5.5,
+      12.5
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "K",
+       "x": 930,
+       "y": 395,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "A",
+       "x": 970,
+       "y": 395,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       945,
+       405,
+       965.0,
+       415.0
+      ],
+      [
+       945,
+       365,
+       985.0,
+       375.0
+      ]
+     ]
+    },
+    {
+     "id": "db0308e21867f071",
+     "des": "R7",
+     "name": "={Value}",
+     "x": 1030,
+     "y": 400,
+     "rotation": 180,
+     "bbox": [
+      -10,
+      -4,
+      10,
+      4
+     ],
+     "pins": [
+      {
+       "n": "2",
+       "name": "2",
+       "x": 1010,
+       "y": 400,
+       "nc": false
+      },
+      {
+       "n": "1",
+       "name": "1",
+       "x": 1050,
+       "y": 400,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       1020,
+       405,
+       1030.0,
+       415.0
+      ],
+      [
+       1020,
+       385,
+       1036.0,
+       395.0
+      ]
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "syn:U3.1",
+     "net": "GND",
+     "segs": [
+      [
+       160,
+       430,
+       150.0,
+       430.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U3.2",
+     "net": "+3V3",
+     "segs": [
+      [
+       160,
+       420,
+       150.0,
+       420.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U3.3",
+     "net": "+5V",
+     "segs": [
+      [
+       160,
+       410,
+       150.0,
+       410.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U3.4",
+     "net": "+3V3",
+     "segs": [
+      [
+       270,
+       420,
+       280.0,
+       420.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:D1.1",
+     "net": "VIN",
+     "segs": [
+      [
+       90,
+       440,
+       30.0,
+       440.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:D1.2",
+     "net": "+5V",
+     "segs": [
+      [
+       130,
+       440,
+       140.0,
+       440.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C7.1",
+     "net": "+3V3",
+     "segs": [
+      [
+       130,
+       340,
+       140.0,
+       340.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C7.2",
+     "net": "GND",
+     "segs": [
+      [
+       90,
+       340,
+       80.0,
+       340.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:SW1.2",
+     "net": "RESET",
+     "segs": [
+      [
+       500,
+       430,
+       510.0,
+       430.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:SW1.1",
+     "net": "RESET",
+     "segs": [
+      [
+       460,
+       430,
+       450.0,
+       430.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:SW1.4",
+     "net": "GND",
+     "segs": [
+      [
+       500,
+       400,
+       510.0,
+       400.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:SW1.3",
+     "net": "GND",
+     "segs": [
+      [
+       460,
+       400,
+       450.0,
+       400.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R5.2",
+     "net": "+5V",
+     "segs": [
+      [
+       400,
+       430,
+       340.0,
+       430.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R5.1",
+     "net": "RESET",
+     "segs": [
+      [
+       440,
+       430,
+       450.0,
+       430.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C5.1",
+     "net": "DTR",
+     "segs": [
+      [
+       400,
+       350,
+       340.0,
+       350.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C5.2",
+     "net": "RESET",
+     "segs": [
+      [
+       440,
+       350,
+       450.0,
+       350.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R6.2",
+     "net": "PWR_LED",
+     "segs": [
+      [
+       720,
+       390,
+       730.0,
+       390.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R6.1",
+     "net": "+5V",
+     "segs": [
+      [
+       680,
+       390,
+       620.0,
+       390.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:LED1.2",
+     "net": "PWR_LED",
+     "segs": [
+      [
+       750,
+       390,
+       740.0,
+       390.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:LED1.1",
+     "net": "GND",
+     "segs": [
+      [
+       790,
+       390,
+       800.0,
+       390.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:LED2.2",
+     "net": "GND",
+     "segs": [
+      [
+       930,
+       395,
+       920.0,
+       395.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:LED2.1",
+     "net": "D13_LED",
+     "segs": [
+      [
+       970,
+       395,
+       980.0,
+       395.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R7.2",
+     "net": "D13_LED",
+     "segs": [
+      [
+       1010,
+       400,
+       1000.0,
+       400.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:R7.1",
+     "net": "D13",
+     "segs": [
+      [
+       1050,
+       400,
+       1110.0,
+       400.0
+      ]
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "synL:U3.1",
+     "key": "Name",
+     "text": "GND",
+     "x": 155.0,
+     "y": 430.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U3.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U3.2",
+     "key": "Name",
+     "text": "+3V3",
+     "x": 155.0,
+     "y": 420.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U3.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U3.3",
+     "key": "Name",
+     "text": "+5V",
+     "x": 155.0,
+     "y": 410.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U3.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U3.4",
+     "key": "Name",
+     "text": "+3V3",
+     "x": 275.0,
+     "y": 420.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U3.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:D1.1",
+     "key": "Name",
+     "text": "VIN",
+     "x": 60.0,
+     "y": 440.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:D1.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:D1.2",
+     "key": "Name",
+     "text": "+5V",
+     "x": 135.0,
+     "y": 440.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:D1.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C7.1",
+     "key": "Name",
+     "text": "+3V3",
+     "x": 135.0,
+     "y": 340.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C7.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C7.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 85.0,
+     "y": 340.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C7.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:SW1.2",
+     "key": "Name",
+     "text": "RESET",
+     "x": 505.0,
+     "y": 430.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:SW1.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:SW1.1",
+     "key": "Name",
+     "text": "RESET",
+     "x": 455.0,
+     "y": 430.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:SW1.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:SW1.4",
+     "key": "Name",
+     "text": "GND",
+     "x": 505.0,
+     "y": 400.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:SW1.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:SW1.3",
+     "key": "Name",
+     "text": "GND",
+     "x": 455.0,
+     "y": 400.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:SW1.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R5.2",
+     "key": "Name",
+     "text": "+5V",
+     "x": 370.0,
+     "y": 430.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R5.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R5.1",
+     "key": "Name",
+     "text": "RESET",
+     "x": 445.0,
+     "y": 430.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R5.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C5.1",
+     "key": "Name",
+     "text": "DTR",
+     "x": 370.0,
+     "y": 350.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C5.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C5.2",
+     "key": "Name",
+     "text": "RESET",
+     "x": 445.0,
+     "y": 350.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C5.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R6.2",
+     "key": "Name",
+     "text": "PWR_LED",
+     "x": 725.0,
+     "y": 390.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R6.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R6.1",
+     "key": "Name",
+     "text": "+5V",
+     "x": 650.0,
+     "y": 390.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R6.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:LED1.2",
+     "key": "Name",
+     "text": "PWR_LED",
+     "x": 745.0,
+     "y": 390.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:LED1.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:LED1.1",
+     "key": "Name",
+     "text": "GND",
+     "x": 795.0,
+     "y": 390.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:LED1.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:LED2.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 925.0,
+     "y": 395.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:LED2.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:LED2.1",
+     "key": "Name",
+     "text": "D13_LED",
+     "x": 975.0,
+     "y": 395.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:LED2.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R7.2",
+     "key": "Name",
+     "text": "D13_LED",
+     "x": 1005.0,
+     "y": 400.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R7.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:R7.1",
+     "key": "Name",
+     "text": "D13",
+     "x": 1080.0,
+     "y": 400.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:R7.1",
+     "parentKind": "wire"
+    }
+   ],
+   "rects": [],
+   "texts": []
+  },
+  "P3": {
+   "uuid": "602cb164be67eaef",
+   "name": "主控晶振排针",
+   "cur": {
+    "uuid": "602cb164be67eaef",
+    "name": "主控晶振排针"
+   },
+   "comps": [
+    {
+     "id": "a4bda0ea62bf3cac",
+     "des": "C3",
+     "name": "={Value}",
+     "x": 90,
+     "y": 570,
+     "rotation": 180,
+     "bbox": [
+      -5.5,
+      -8.5,
+      5.5,
+      8.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 105,
+       "y": 570,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 75,
+       "y": 570,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       85,
+       580,
+       95.0,
+       590.0
+      ],
+      [
+       85,
+       550,
+       105.0,
+       560.0
+      ]
+     ]
+    },
+    {
+     "id": "087f55e6a1e84b88",
+     "des": "Y1",
+     "name": "={Value}",
+     "x": 150,
+     "y": 570,
+     "rotation": 0,
+     "bbox": [
+      -10.5,
+      -7.5,
+      10.5,
+      7.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "OSC1",
+       "x": 130,
+       "y": 570,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "OSC2",
+       "x": 170,
+       "y": 570,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       140,
+       580,
+       150.0,
+       590.0
+      ],
+      [
+       140,
+       555,
+       165.0,
+       565.0
+      ]
+     ]
+    },
+    {
+     "id": "32e46a299efc3292",
+     "des": "C4",
+     "name": "={Value}",
+     "x": 210,
+     "y": 570,
+     "rotation": 0,
+     "bbox": [
+      -5.5,
+      -8.5,
+      5.5,
+      8.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 195,
+       "y": 570,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 225,
+       "y": 570,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       205,
+       580,
+       215.0,
+       590.0
+      ],
+      [
+       205,
+       550,
+       225.0,
+       560.0
+      ]
+     ]
+    },
+    {
+     "id": "c3f2f9f4fd524674",
+     "des": "U1",
+     "name": "={Manufacturer Part}",
+     "x": 730,
+     "y": 580,
+     "rotation": 0,
+     "bbox": [
+      -160,
+      -85,
+      160,
+      85
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "(PCINT19/OC2B/INT1)PD3",
+       "x": 560,
+       "y": 655,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "(PCINT20/XCK/T0)PD4",
+       "x": 560,
+       "y": 645,
+       "nc": false
+      },
+      {
+       "n": "3",
+       "name": "GND",
+       "x": 560,
+       "y": 635,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "VCC",
+       "x": 560,
+       "y": 625,
+       "nc": false
+      },
+      {
+       "n": "5",
+       "name": "GND",
+       "x": 560,
+       "y": 615,
+       "nc": false
+      },
+      {
+       "n": "6",
+       "name": "VCC",
+       "x": 560,
+       "y": 605,
+       "nc": false
+      },
+      {
+       "n": "7",
+       "name": "(PCINT6/XTAL1/TOSC1)PB6",
+       "x": 560,
+       "y": 595,
+       "nc": false
+      },
+      {
+       "n": "8",
+       "name": "(PCINT7/XTAL2/TOSC2)PB7",
+       "x": 560,
+       "y": 585,
+       "nc": false
+      },
+      {
+       "n": "9",
+       "name": "(PCINT21/OC0B/T1)PD5",
+       "x": 560,
+       "y": 575,
+       "nc": false
+      },
+      {
+       "n": "10",
+       "name": "(PCINT22/OC0A/AIN0)PD6",
+       "x": 560,
+       "y": 565,
+       "nc": false
+      },
+      {
+       "n": "11",
+       "name": "(PCINT23/AIN1)PD7",
+       "x": 560,
+       "y": 555,
+       "nc": false
+      },
+      {
+       "n": "12",
+       "name": "(PCINT0/CLKO/ICP1)PB0",
+       "x": 560,
+       "y": 545,
+       "nc": false
+      },
+      {
+       "n": "13",
+       "name": "(PCINT1/OC1A)PB1",
+       "x": 560,
+       "y": 535,
+       "nc": false
+      },
+      {
+       "n": "14",
+       "name": "(PCINT2/SS#/OC1B)PB2",
+       "x": 560,
+       "y": 525,
+       "nc": false
+      },
+      {
+       "n": "15",
+       "name": "(PCINT3/OC2A/MOSI)PB3",
+       "x": 560,
+       "y": 515,
+       "nc": false
+      },
+      {
+       "n": "16",
+       "name": "(PCINT4/MISO)PB4",
+       "x": 560,
+       "y": 505,
+       "nc": false
+      },
+      {
+       "n": "17",
+       "name": "PB5(SCK/PCINT5)",
+       "x": 900,
+       "y": 505,
+       "nc": false
+      },
+      {
+       "n": "18",
+       "name": "AVCC",
+       "x": 900,
+       "y": 515,
+       "nc": false
+      },
+      {
+       "n": "19",
+       "name": "ADC6",
+       "x": 900,
+       "y": 525,
+       "nc": true
+      },
+      {
+       "n": "20",
+       "name": "AREF",
+       "x": 900,
+       "y": 535,
+       "nc": false
+      },
+      {
+       "n": "21",
+       "name": "GND",
+       "x": 900,
+       "y": 545,
+       "nc": false
+      },
+      {
+       "n": "22",
+       "name": "ADC7",
+       "x": 900,
+       "y": 555,
+       "nc": true
+      },
+      {
+       "n": "23",
+       "name": "PC0(ADC0/PCINT8)",
+       "x": 900,
+       "y": 565,
+       "nc": false
+      },
+      {
+       "n": "24",
+       "name": "PC1(ADC1/PCINT9)",
+       "x": 900,
+       "y": 575,
+       "nc": false
+      },
+      {
+       "n": "25",
+       "name": "PC2(ADC2/PCINT10)",
+       "x": 900,
+       "y": 585,
+       "nc": false
+      },
+      {
+       "n": "26",
+       "name": "PC3(ADC3/PCINT11)",
+       "x": 900,
+       "y": 595,
+       "nc": false
+      },
+      {
+       "n": "27",
+       "name": "PC4(ADC4/SDA/PCINT12)",
+       "x": 900,
+       "y": 605,
+       "nc": false
+      },
+      {
+       "n": "28",
+       "name": "PC5(ADC5/SCL/PCINT13)",
+       "x": 900,
+       "y": 615,
+       "nc": false
+      },
+      {
+       "n": "29",
+       "name": "PC6(RESET#/PCINT14)",
+       "x": 900,
+       "y": 625,
+       "nc": false
+      },
+      {
+       "n": "30",
+       "name": "PD0(RXD/PCINT16)",
+       "x": 900,
+       "y": 635,
+       "nc": false
+      },
+      {
+       "n": "31",
+       "name": "PD1(TXD/PCINT17)",
+       "x": 900,
+       "y": 645,
+       "nc": false
+      },
+      {
+       "n": "32",
+       "name": "PD2(INT0/PCINT18)",
+       "x": 900,
+       "y": 655,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       570,
+       665,
+       580.0,
+       675.0
+      ],
+      [
+       570,
+       485,
+       635.0,
+       495.0
+      ]
+     ]
+    },
+    {
+     "id": "c418c2a936ae817b",
+     "des": "C8",
+     "name": "={Value}",
+     "x": 450,
+     "y": 630,
+     "rotation": 180,
+     "bbox": [
+      -10.5,
+      -8.5,
+      10.5,
+      8.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 470,
+       "y": 630,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 430,
+       "y": 630,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       440,
+       640,
+       450.0,
+       650.0
+      ],
+      [
+       440,
+       610,
+       465.0,
+       620.0
+      ]
+     ]
+    },
+    {
+     "id": "fed685fcb9abe34a",
+     "des": "C2",
+     "name": "={Value}",
+     "x": 1020,
+     "y": 550,
+     "rotation": 0,
+     "bbox": [
+      -10.5,
+      -8.5,
+      10.5,
+      8.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 1000,
+       "y": 550,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 1040,
+       "y": 550,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       1010,
+       560,
+       1020.0,
+       570.0
+      ],
+      [
+       1010,
+       530,
+       1035.0,
+       540.0
+      ]
+     ]
+    },
+    {
+     "id": "a4725e7c7747b68c",
+     "des": "C9",
+     "name": "={Value}",
+     "x": 1020,
+     "y": 480,
+     "rotation": 0,
+     "bbox": [
+      -10.5,
+      -8.5,
+      10.5,
+      8.5
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 1000,
+       "y": 480,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 1040,
+       "y": 480,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       1010,
+       490,
+       1020.0,
+       500.0
+      ],
+      [
+       1010,
+       460,
+       1035.0,
+       470.0
+      ]
+     ]
+    },
+    {
+     "id": "c6d258deefa80a87",
+     "des": "J2",
+     "name": "={Manufacturer Part}",
+     "x": 450,
+     "y": 230,
+     "rotation": 0,
+     "bbox": [
+      -10,
+      -45,
+      10,
+      45
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 430,
+       "y": 265,
+       "nc": true
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 430,
+       "y": 255,
+       "nc": false
+      },
+      {
+       "n": "3",
+       "name": "3",
+       "x": 430,
+       "y": 245,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "4",
+       "x": 430,
+       "y": 235,
+       "nc": false
+      },
+      {
+       "n": "5",
+       "name": "5",
+       "x": 430,
+       "y": 225,
+       "nc": false
+      },
+      {
+       "n": "6",
+       "name": "6",
+       "x": 430,
+       "y": 215,
+       "nc": false
+      },
+      {
+       "n": "7",
+       "name": "7",
+       "x": 430,
+       "y": 205,
+       "nc": false
+      },
+      {
+       "n": "8",
+       "name": "8",
+       "x": 430,
+       "y": 195,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       440,
+       275,
+       450.0,
+       285.0
+      ],
+      [
+       440,
+       175,
+       505.0,
+       185.0
+      ]
+     ]
+    },
+    {
+     "id": "3cd31184fec82fcb",
+     "des": "J3",
+     "name": "={Manufacturer Part}",
+     "x": 560,
+     "y": 230,
+     "rotation": 0,
+     "bbox": [
+      -10,
+      -35,
+      10,
+      35
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 540,
+       "y": 255,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 540,
+       "y": 245,
+       "nc": false
+      },
+      {
+       "n": "3",
+       "name": "3",
+       "x": 540,
+       "y": 235,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "4",
+       "x": 540,
+       "y": 225,
+       "nc": false
+      },
+      {
+       "n": "5",
+       "name": "5",
+       "x": 540,
+       "y": 215,
+       "nc": false
+      },
+      {
+       "n": "6",
+       "name": "6",
+       "x": 540,
+       "y": 205,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       550,
+       265,
+       560.0,
+       275.0
+      ],
+      [
+       550,
+       185,
+       615.0,
+       195.0
+      ]
+     ]
+    },
+    {
+     "id": "7484c1d08db25070",
+     "des": "J4",
+     "name": "={Manufacturer Part}",
+     "x": 680,
+     "y": 230,
+     "rotation": 0,
+     "bbox": [
+      -10,
+      -45,
+      10,
+      45
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 660,
+       "y": 265,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 660,
+       "y": 255,
+       "nc": false
+      },
+      {
+       "n": "3",
+       "name": "3",
+       "x": 660,
+       "y": 245,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "4",
+       "x": 660,
+       "y": 235,
+       "nc": false
+      },
+      {
+       "n": "5",
+       "name": "5",
+       "x": 660,
+       "y": 225,
+       "nc": false
+      },
+      {
+       "n": "6",
+       "name": "6",
+       "x": 660,
+       "y": 215,
+       "nc": false
+      },
+      {
+       "n": "7",
+       "name": "7",
+       "x": 660,
+       "y": 205,
+       "nc": false
+      },
+      {
+       "n": "8",
+       "name": "8",
+       "x": 660,
+       "y": 195,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       670,
+       275,
+       680.0,
+       285.0
+      ],
+      [
+       670,
+       175,
+       735.0,
+       185.0
+      ]
+     ]
+    },
+    {
+     "id": "c96211969b900e5e",
+     "des": "J5",
+     "name": "={Manufacturer Part}",
+     "x": 790,
+     "y": 230,
+     "rotation": 0,
+     "bbox": [
+      -10,
+      -55,
+      10,
+      55
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 770,
+       "y": 275,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 770,
+       "y": 265,
+       "nc": false
+      },
+      {
+       "n": "3",
+       "name": "3",
+       "x": 770,
+       "y": 255,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "4",
+       "x": 770,
+       "y": 245,
+       "nc": false
+      },
+      {
+       "n": "5",
+       "name": "5",
+       "x": 770,
+       "y": 235,
+       "nc": false
+      },
+      {
+       "n": "6",
+       "name": "6",
+       "x": 770,
+       "y": 225,
+       "nc": false
+      },
+      {
+       "n": "7",
+       "name": "7",
+       "x": 770,
+       "y": 215,
+       "nc": false
+      },
+      {
+       "n": "8",
+       "name": "8",
+       "x": 770,
+       "y": 205,
+       "nc": false
+      },
+      {
+       "n": "9",
+       "name": "9",
+       "x": 770,
+       "y": 195,
+       "nc": false
+      },
+      {
+       "n": "10",
+       "name": "10",
+       "x": 770,
+       "y": 185,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       780,
+       285,
+       790.0,
+       295.0
+      ],
+      [
+       780,
+       165,
+       845.0,
+       175.0
+      ]
+     ]
+    },
+    {
+     "id": "df19e2f07471ae29",
+     "des": "J6",
+     "name": "={Manufacturer Part}",
+     "x": 580,
+     "y": 100,
+     "rotation": 0,
+     "bbox": [
+      -10,
+      -20,
+      10,
+      20
+     ],
+     "pins": [
+      {
+       "n": "1",
+       "name": "1",
+       "x": 560,
+       "y": 110,
+       "nc": false
+      },
+      {
+       "n": "6",
+       "name": "6",
+       "x": 600,
+       "y": 90,
+       "nc": false
+      },
+      {
+       "n": "3",
+       "name": "3",
+       "x": 560,
+       "y": 100,
+       "nc": false
+      },
+      {
+       "n": "4",
+       "name": "4",
+       "x": 600,
+       "y": 100,
+       "nc": false
+      },
+      {
+       "n": "5",
+       "name": "5",
+       "x": 560,
+       "y": 90,
+       "nc": false
+      },
+      {
+       "n": "2",
+       "name": "2",
+       "x": 600,
+       "y": 110,
+       "nc": false
+      }
+     ],
+     "text_rects": [
+      [
+       570,
+       120,
+       580.0,
+       130.0
+      ],
+      [
+       570,
+       70,
+       650.0,
+       80.0
+      ]
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "syn:C3.1",
+     "net": "XTAL1",
+     "segs": [
+      [
+       105,
+       570,
+       115.0,
+       570.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C3.2",
+     "net": "GND",
+     "segs": [
+      [
+       75,
+       570,
+       65.0,
+       570.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:Y1.1",
+     "net": "XTAL1",
+     "segs": [
+      [
+       130,
+       570,
+       120.0,
+       570.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:Y1.2",
+     "net": "XTAL2",
+     "segs": [
+      [
+       170,
+       570,
+       180.0,
+       570.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C4.1",
+     "net": "XTAL2",
+     "segs": [
+      [
+       195,
+       570,
+       185.0,
+       570.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C4.2",
+     "net": "GND",
+     "segs": [
+      [
+       225,
+       570,
+       235.0,
+       570.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.1",
+     "net": "D3",
+     "segs": [
+      [
+       560,
+       655,
+       500.0,
+       655.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.2",
+     "net": "D4",
+     "segs": [
+      [
+       560,
+       645,
+       500.0,
+       645.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.3",
+     "net": "GND",
+     "segs": [
+      [
+       560,
+       635,
+       550.0,
+       635.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.4",
+     "net": "+5V",
+     "segs": [
+      [
+       560,
+       625,
+       550.0,
+       625.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.5",
+     "net": "GND",
+     "segs": [
+      [
+       560,
+       615,
+       550.0,
+       615.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.6",
+     "net": "+5V",
+     "segs": [
+      [
+       560,
+       605,
+       550.0,
+       605.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.7",
+     "net": "XTAL1",
+     "segs": [
+      [
+       560,
+       595,
+       500.0,
+       595.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.8",
+     "net": "XTAL2",
+     "segs": [
+      [
+       560,
+       585,
+       500.0,
+       585.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.9",
+     "net": "D5",
+     "segs": [
+      [
+       560,
+       575,
+       500.0,
+       575.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.10",
+     "net": "D6",
+     "segs": [
+      [
+       560,
+       565,
+       500.0,
+       565.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.11",
+     "net": "D7",
+     "segs": [
+      [
+       560,
+       555,
+       500.0,
+       555.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.12",
+     "net": "D8",
+     "segs": [
+      [
+       560,
+       545,
+       500.0,
+       545.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.13",
+     "net": "D9",
+     "segs": [
+      [
+       560,
+       535,
+       500.0,
+       535.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.14",
+     "net": "D10",
+     "segs": [
+      [
+       560,
+       525,
+       500.0,
+       525.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.15",
+     "net": "D11",
+     "segs": [
+      [
+       560,
+       515,
+       500.0,
+       515.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.16",
+     "net": "D12",
+     "segs": [
+      [
+       560,
+       505,
+       500.0,
+       505.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.17",
+     "net": "D13",
+     "segs": [
+      [
+       900,
+       505,
+       960.0,
+       505.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.18",
+     "net": "+5V",
+     "segs": [
+      [
+       900,
+       515,
+       910.0,
+       515.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.20",
+     "net": "AREF",
+     "segs": [
+      [
+       900,
+       535,
+       910.0,
+       535.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.21",
+     "net": "GND",
+     "segs": [
+      [
+       900,
+       545,
+       910.0,
+       545.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.23",
+     "net": "A0",
+     "segs": [
+      [
+       900,
+       565,
+       960.0,
+       565.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.24",
+     "net": "A1",
+     "segs": [
+      [
+       900,
+       575,
+       960.0,
+       575.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.25",
+     "net": "A2",
+     "segs": [
+      [
+       900,
+       585,
+       960.0,
+       585.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.26",
+     "net": "A3",
+     "segs": [
+      [
+       900,
+       595,
+       960.0,
+       595.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.27",
+     "net": "A4",
+     "segs": [
+      [
+       900,
+       605,
+       960.0,
+       605.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.28",
+     "net": "A5",
+     "segs": [
+      [
+       900,
+       615,
+       960.0,
+       615.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.29",
+     "net": "RESET",
+     "segs": [
+      [
+       900,
+       625,
+       960.0,
+       625.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.30",
+     "net": "D0",
+     "segs": [
+      [
+       900,
+       635,
+       960.0,
+       635.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.31",
+     "net": "D1",
+     "segs": [
+      [
+       900,
+       645,
+       960.0,
+       645.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:U1.32",
+     "net": "D2",
+     "segs": [
+      [
+       900,
+       655,
+       960.0,
+       655.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C8.1",
+     "net": "+5V",
+     "segs": [
+      [
+       470,
+       630,
+       480.0,
+       630.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C8.2",
+     "net": "GND",
+     "segs": [
+      [
+       430,
+       630,
+       420.0,
+       630.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C2.1",
+     "net": "AREF",
+     "segs": [
+      [
+       1000,
+       550,
+       990.0,
+       550.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C2.2",
+     "net": "GND",
+     "segs": [
+      [
+       1040,
+       550,
+       1050.0,
+       550.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C9.1",
+     "net": "+5V",
+     "segs": [
+      [
+       1000,
+       480,
+       990.0,
+       480.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:C9.2",
+     "net": "GND",
+     "segs": [
+      [
+       1040,
+       480,
+       1050.0,
+       480.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J2.2",
+     "net": "+5V",
+     "segs": [
+      [
+       430,
+       255,
+       420.0,
+       255.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J2.3",
+     "net": "RESET",
+     "segs": [
+      [
+       430,
+       245,
+       420.0,
+       245.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J2.4",
+     "net": "+3V3",
+     "segs": [
+      [
+       430,
+       235,
+       370.0,
+       235.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J2.5",
+     "net": "+5V",
+     "segs": [
+      [
+       430,
+       225,
+       420.0,
+       225.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J2.6",
+     "net": "GND",
+     "segs": [
+      [
+       430,
+       215,
+       420.0,
+       215.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J2.7",
+     "net": "GND",
+     "segs": [
+      [
+       430,
+       205,
+       420.0,
+       205.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J2.8",
+     "net": "VIN",
+     "segs": [
+      [
+       430,
+       195,
+       370.0,
+       195.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J3.1",
+     "net": "A0",
+     "segs": [
+      [
+       540,
+       255,
+       480.0,
+       255.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J3.2",
+     "net": "A1",
+     "segs": [
+      [
+       540,
+       245,
+       480.0,
+       245.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J3.3",
+     "net": "A2",
+     "segs": [
+      [
+       540,
+       235,
+       480.0,
+       235.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J3.4",
+     "net": "A3",
+     "segs": [
+      [
+       540,
+       225,
+       480.0,
+       225.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J3.5",
+     "net": "A4",
+     "segs": [
+      [
+       540,
+       215,
+       530.0,
+       215.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J3.6",
+     "net": "A5",
+     "segs": [
+      [
+       540,
+       205,
+       530.0,
+       205.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J4.1",
+     "net": "D0",
+     "segs": [
+      [
+       660,
+       265,
+       600.0,
+       265.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J4.2",
+     "net": "D1",
+     "segs": [
+      [
+       660,
+       255,
+       600.0,
+       255.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J4.3",
+     "net": "D2",
+     "segs": [
+      [
+       660,
+       245,
+       600.0,
+       245.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J4.4",
+     "net": "D3",
+     "segs": [
+      [
+       660,
+       235,
+       600.0,
+       235.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J4.5",
+     "net": "D4",
+     "segs": [
+      [
+       660,
+       225,
+       600.0,
+       225.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J4.6",
+     "net": "D5",
+     "segs": [
+      [
+       660,
+       215,
+       600.0,
+       215.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J4.7",
+     "net": "D6",
+     "segs": [
+      [
+       660,
+       205,
+       600.0,
+       205.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J4.8",
+     "net": "D7",
+     "segs": [
+      [
+       660,
+       195,
+       600.0,
+       195.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.1",
+     "net": "D8",
+     "segs": [
+      [
+       770,
+       275,
+       710.0,
+       275.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.2",
+     "net": "D9",
+     "segs": [
+      [
+       770,
+       265,
+       710.0,
+       265.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.3",
+     "net": "D10",
+     "segs": [
+      [
+       770,
+       255,
+       710.0,
+       255.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.4",
+     "net": "D11",
+     "segs": [
+      [
+       770,
+       245,
+       760.0,
+       245.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.5",
+     "net": "D12",
+     "segs": [
+      [
+       770,
+       235,
+       760.0,
+       235.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.6",
+     "net": "D13",
+     "segs": [
+      [
+       770,
+       225,
+       760.0,
+       225.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.7",
+     "net": "GND",
+     "segs": [
+      [
+       770,
+       215,
+       760.0,
+       215.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.8",
+     "net": "AREF",
+     "segs": [
+      [
+       770,
+       205,
+       710.0,
+       205.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.9",
+     "net": "A4",
+     "segs": [
+      [
+       770,
+       195,
+       760.0,
+       195.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J5.10",
+     "net": "A5",
+     "segs": [
+      [
+       770,
+       185,
+       760.0,
+       185.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J6.1",
+     "net": "D12",
+     "segs": [
+      [
+       560,
+       110,
+       550.0,
+       110.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J6.6",
+     "net": "GND",
+     "segs": [
+      [
+       600,
+       90,
+       610.0,
+       90.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J6.3",
+     "net": "D13",
+     "segs": [
+      [
+       560,
+       100,
+       550.0,
+       100.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J6.4",
+     "net": "D11",
+     "segs": [
+      [
+       600,
+       100,
+       610.0,
+       100.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J6.5",
+     "net": "RESET",
+     "segs": [
+      [
+       560,
+       90,
+       550.0,
+       90.0
+      ]
+     ]
+    },
+    {
+     "id": "syn:J6.2",
+     "net": "+5V",
+     "segs": [
+      [
+       600,
+       110,
+       610.0,
+       110.0
+      ]
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "synL:C3.1",
+     "key": "Name",
+     "text": "XTAL1",
+     "x": 110.0,
+     "y": 570.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C3.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C3.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 70.0,
+     "y": 570.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C3.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:Y1.1",
+     "key": "Name",
+     "text": "XTAL1",
+     "x": 125.0,
+     "y": 570.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:Y1.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:Y1.2",
+     "key": "Name",
+     "text": "XTAL2",
+     "x": 175.0,
+     "y": 570.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:Y1.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C4.1",
+     "key": "Name",
+     "text": "XTAL2",
+     "x": 190.0,
+     "y": 570.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C4.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C4.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 230.0,
+     "y": 570.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C4.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.1",
+     "key": "Name",
+     "text": "D3",
+     "x": 530.0,
+     "y": 655.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.2",
+     "key": "Name",
+     "text": "D4",
+     "x": 530.0,
+     "y": 645.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.3",
+     "key": "Name",
+     "text": "GND",
+     "x": 555.0,
+     "y": 635.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.4",
+     "key": "Name",
+     "text": "+5V",
+     "x": 555.0,
+     "y": 625.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.5",
+     "key": "Name",
+     "text": "GND",
+     "x": 555.0,
+     "y": 615.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.5",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.6",
+     "key": "Name",
+     "text": "+5V",
+     "x": 555.0,
+     "y": 605.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.6",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.7",
+     "key": "Name",
+     "text": "XTAL1",
+     "x": 530.0,
+     "y": 595.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.7",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.8",
+     "key": "Name",
+     "text": "XTAL2",
+     "x": 530.0,
+     "y": 585.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.8",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.9",
+     "key": "Name",
+     "text": "D5",
+     "x": 530.0,
+     "y": 575.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.9",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.10",
+     "key": "Name",
+     "text": "D6",
+     "x": 530.0,
+     "y": 565.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.10",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.11",
+     "key": "Name",
+     "text": "D7",
+     "x": 530.0,
+     "y": 555.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.11",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.12",
+     "key": "Name",
+     "text": "D8",
+     "x": 530.0,
+     "y": 545.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.12",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.13",
+     "key": "Name",
+     "text": "D9",
+     "x": 530.0,
+     "y": 535.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.13",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.14",
+     "key": "Name",
+     "text": "D10",
+     "x": 530.0,
+     "y": 525.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.14",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.15",
+     "key": "Name",
+     "text": "D11",
+     "x": 530.0,
+     "y": 515.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.15",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.16",
+     "key": "Name",
+     "text": "D12",
+     "x": 530.0,
+     "y": 505.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.16",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.17",
+     "key": "Name",
+     "text": "D13",
+     "x": 930.0,
+     "y": 505.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.17",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.18",
+     "key": "Name",
+     "text": "+5V",
+     "x": 905.0,
+     "y": 515.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.18",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.20",
+     "key": "Name",
+     "text": "AREF",
+     "x": 905.0,
+     "y": 535.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.20",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.21",
+     "key": "Name",
+     "text": "GND",
+     "x": 905.0,
+     "y": 545.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.21",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.23",
+     "key": "Name",
+     "text": "A0",
+     "x": 930.0,
+     "y": 565.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.23",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.24",
+     "key": "Name",
+     "text": "A1",
+     "x": 930.0,
+     "y": 575.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.24",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.25",
+     "key": "Name",
+     "text": "A2",
+     "x": 930.0,
+     "y": 585.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.25",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.26",
+     "key": "Name",
+     "text": "A3",
+     "x": 930.0,
+     "y": 595.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.26",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.27",
+     "key": "Name",
+     "text": "A4",
+     "x": 930.0,
+     "y": 605.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.27",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.28",
+     "key": "Name",
+     "text": "A5",
+     "x": 930.0,
+     "y": 615.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.28",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.29",
+     "key": "Name",
+     "text": "RESET",
+     "x": 930.0,
+     "y": 625.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.29",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.30",
+     "key": "Name",
+     "text": "D0",
+     "x": 930.0,
+     "y": 635.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.30",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.31",
+     "key": "Name",
+     "text": "D1",
+     "x": 930.0,
+     "y": 645.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.31",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:U1.32",
+     "key": "Name",
+     "text": "D2",
+     "x": 930.0,
+     "y": 655.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:U1.32",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C8.1",
+     "key": "Name",
+     "text": "+5V",
+     "x": 475.0,
+     "y": 630.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C8.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C8.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 425.0,
+     "y": 630.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C8.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C2.1",
+     "key": "Name",
+     "text": "AREF",
+     "x": 995.0,
+     "y": 550.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C2.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C2.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 1045.0,
+     "y": 550.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C2.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C9.1",
+     "key": "Name",
+     "text": "+5V",
+     "x": 995.0,
+     "y": 480.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C9.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:C9.2",
+     "key": "Name",
+     "text": "GND",
+     "x": 1045.0,
+     "y": 480.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:C9.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J2.2",
+     "key": "Name",
+     "text": "+5V",
+     "x": 425.0,
+     "y": 255.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J2.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J2.3",
+     "key": "Name",
+     "text": "RESET",
+     "x": 425.0,
+     "y": 245.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J2.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J2.4",
+     "key": "Name",
+     "text": "+3V3",
+     "x": 400.0,
+     "y": 235.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J2.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J2.5",
+     "key": "Name",
+     "text": "+5V",
+     "x": 425.0,
+     "y": 225.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J2.5",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J2.6",
+     "key": "Name",
+     "text": "GND",
+     "x": 425.0,
+     "y": 215.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J2.6",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J2.7",
+     "key": "Name",
+     "text": "GND",
+     "x": 425.0,
+     "y": 205.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J2.7",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J2.8",
+     "key": "Name",
+     "text": "VIN",
+     "x": 400.0,
+     "y": 195.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J2.8",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J3.1",
+     "key": "Name",
+     "text": "A0",
+     "x": 510.0,
+     "y": 255.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J3.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J3.2",
+     "key": "Name",
+     "text": "A1",
+     "x": 510.0,
+     "y": 245.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J3.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J3.3",
+     "key": "Name",
+     "text": "A2",
+     "x": 510.0,
+     "y": 235.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J3.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J3.4",
+     "key": "Name",
+     "text": "A3",
+     "x": 510.0,
+     "y": 225.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J3.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J3.5",
+     "key": "Name",
+     "text": "A4",
+     "x": 535.0,
+     "y": 215.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J3.5",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J3.6",
+     "key": "Name",
+     "text": "A5",
+     "x": 535.0,
+     "y": 205.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J3.6",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J4.1",
+     "key": "Name",
+     "text": "D0",
+     "x": 630.0,
+     "y": 265.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J4.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J4.2",
+     "key": "Name",
+     "text": "D1",
+     "x": 630.0,
+     "y": 255.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J4.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J4.3",
+     "key": "Name",
+     "text": "D2",
+     "x": 630.0,
+     "y": 245.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J4.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J4.4",
+     "key": "Name",
+     "text": "D3",
+     "x": 630.0,
+     "y": 235.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J4.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J4.5",
+     "key": "Name",
+     "text": "D4",
+     "x": 630.0,
+     "y": 225.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J4.5",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J4.6",
+     "key": "Name",
+     "text": "D5",
+     "x": 630.0,
+     "y": 215.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J4.6",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J4.7",
+     "key": "Name",
+     "text": "D6",
+     "x": 630.0,
+     "y": 205.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J4.7",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J4.8",
+     "key": "Name",
+     "text": "D7",
+     "x": 630.0,
+     "y": 195.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J4.8",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.1",
+     "key": "Name",
+     "text": "D8",
+     "x": 740.0,
+     "y": 275.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.2",
+     "key": "Name",
+     "text": "D9",
+     "x": 740.0,
+     "y": 265.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.2",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.3",
+     "key": "Name",
+     "text": "D10",
+     "x": 740.0,
+     "y": 255.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.4",
+     "key": "Name",
+     "text": "D11",
+     "x": 765.0,
+     "y": 245.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.5",
+     "key": "Name",
+     "text": "D12",
+     "x": 765.0,
+     "y": 235.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.5",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.6",
+     "key": "Name",
+     "text": "D13",
+     "x": 765.0,
+     "y": 225.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.6",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.7",
+     "key": "Name",
+     "text": "GND",
+     "x": 765.0,
+     "y": 215.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.7",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.8",
+     "key": "Name",
+     "text": "AREF",
+     "x": 740.0,
+     "y": 205.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.8",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.9",
+     "key": "Name",
+     "text": "A4",
+     "x": 765.0,
+     "y": 195.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.9",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J5.10",
+     "key": "Name",
+     "text": "A5",
+     "x": 765.0,
+     "y": 185.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J5.10",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J6.1",
+     "key": "Name",
+     "text": "D12",
+     "x": 555.0,
+     "y": 110.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J6.1",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J6.6",
+     "key": "Name",
+     "text": "GND",
+     "x": 605.0,
+     "y": 90.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J6.6",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J6.3",
+     "key": "Name",
+     "text": "D13",
+     "x": 555.0,
+     "y": 100.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J6.3",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J6.4",
+     "key": "Name",
+     "text": "D11",
+     "x": 605.0,
+     "y": 100.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J6.4",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J6.5",
+     "key": "Name",
+     "text": "RESET",
+     "x": 555.0,
+     "y": 90.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J6.5",
+     "parentKind": "wire"
+    },
+    {
+     "id": "synL:J6.2",
+     "key": "Name",
+     "text": "+5V",
+     "x": 605.0,
+     "y": 110.0,
+     "rot": 0,
+     "visible": true,
+     "parent": "syn:J6.2",
+     "parentKind": "wire"
+    }
+   ],
+   "rects": [],
+   "texts": []
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "P1",
+  "moved": 8,
+  "moveErr": [],
+  "created": 18,
+  "keptCreated": 7,
+  "keptErr": [],
+  "routeErr": [],
+  "steps": [],
+  "act": true,
+  "page": "USB输入与串口",
+  "curUuid": "1ea7c759aced6d86",
+  "open": "1ea7c759aced6d86@50890104b60a4ad58b9ec7504028c606",
+  "ready": true,
+  "wiresBefore": 6,
+  "wireDel": true,
+  "wiresAfterDel": 1,
+  "wiresAfter": 16,
+  "expected": 25,
+  "drcN": 10,
+  "drcHead": [
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME"
+  ],
+  "save": true
+ },
+ "logs": [],
+ "durationMs": 36984
+}

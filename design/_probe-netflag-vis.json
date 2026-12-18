@@ -1,0 +1,63 @@
+{
+ "ok": true,
+ "value": {
+  "before": [
+   "3d733bcf991bf7df"
+  ],
+  "made": [
+   {
+    "id": "28afc4e211a8112b",
+    "spec": [
+     "Ground",
+     "GND",
+     200,
+     400,
+     0
+    ]
+   },
+   {
+    "id": "24d0b66ef7b53a2b",
+    "spec": [
+     "Ground",
+     "GND",
+     300,
+     400,
+     180
+    ]
+   },
+   {
+    "id": "58b3e7c00cf9ba85",
+    "spec": [
+     "Power",
+     "+5V",
+     400,
+     400,
+     0
+    ]
+   },
+   {
+    "id": "460acafd0e5ad9c9",
+    "spec": [
+     "Power",
+     "+5V",
+     500,
+     400,
+     180
+    ]
+   },
+   {
+    "id": "aa24a65b4c8627d2",
+    "spec": [
+     "Power",
+     "+3V3",
+     600,
+     400,
+     0
+    ]
+   }
+  ],
+  "save": true
+ },
+ "logs": [],
+ "durationMs": 7790
+}

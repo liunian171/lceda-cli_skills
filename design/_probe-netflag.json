@@ -1,0 +1,156 @@
+{
+ "ok": true,
+ "value": {
+  "steps": [],
+  "cur": "项目明细表",
+  "before": [
+   {
+    "id": "3d733bcf991bf7df",
+    "type": "sheet",
+    "x": 0,
+    "y": 0
+   }
+  ],
+  "nl0_keys": 30,
+  "nl0_gnd": null,
+  "g": {
+   "id": "48239548df452e30",
+   "keys": [
+    "async",
+    "primitiveType",
+    "primitiveId",
+    "componentType",
+    "x",
+    "y",
+    "subPartName",
+    "rotation",
+    "mirror",
+    "addIntoBom",
+    "addIntoPcb",
+    "net",
+    "component",
+    "symbol",
+    "footprint",
+    "designator",
+    "name",
+    "uniqueId",
+    "manufacturer",
+    "manufacturerId",
+    "supplier",
+    "supplierId",
+    "otherProperty"
+   ],
+   "getState_PrimitiveId": "48239548df452e30",
+   "getState_ComponentType": "netflag",
+   "getState_Name": "GND",
+   "getState_X": 200,
+   "getState_Y": 400,
+   "getState_Rotation": 0,
+   "getState_Mirror": false,
+   "getState_Net": "GND",
+   "getState_AddIntoBom": true,
+   "getState_AddIntoPcb": true,
+   "getState_Symbol": {
+    "uuid": "37fee6f8b4d9518f",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "name": "Ground-GND"
+   },
+   "pins": [
+    {
+     "async": true,
+     "primitiveType": "ComponentPin",
+     "x": 200,
+     "y": 400,
+     "pinNumber": "1",
+     "pinName": "Pin1",
+     "rotation": 90,
+     "pinLength": 10,
+     "pinColor": null,
+     "pinShape": "None",
+     "pinType": "IN",
+     "primitiveId": "48239548df452e30-e15",
+     "otherProperty": {},
+     "noConnected": false
+    }
+   ]
+  },
+  "p": {
+   "id": "82562202e168de8f",
+   "getState_ComponentType": "netflag",
+   "getState_Name": "+5V",
+   "getState_X": 300,
+   "getState_Y": 400,
+   "getState_Rotation": 0,
+   "getState_Net": "+5V",
+   "pins": [
+    {
+     "async": true,
+     "primitiveType": "ComponentPin",
+     "x": 300,
+     "y": 400,
+     "pinNumber": "1",
+     "pinName": "Pin1",
+     "rotation": 270,
+     "pinLength": 5,
+     "pinColor": null,
+     "pinShape": "None",
+     "pinType": "IN",
+     "primitiveId": "82562202e168de8f-e11",
+     "otherProperty": {},
+     "noConnected": false
+    }
+   ]
+  },
+  "g180": {
+   "id": "406855e9700bde9e",
+   "pins": [
+    {
+     "async": true,
+     "primitiveType": "ComponentPin",
+     "x": 400,
+     "y": 400,
+     "pinNumber": "1",
+     "pinName": "Pin1",
+     "rotation": 270,
+     "pinLength": 10,
+     "pinColor": null,
+     "pinShape": "None",
+     "pinType": "IN",
+     "primitiveId": "406855e9700bde9e-e15",
+     "otherProperty": {},
+     "noConnected": false
+    }
+   ]
+  },
+  "nl1_keys": 30,
+  "nl1_added": [],
+  "nl1_gnd": [
+   "gge1",
+   "gge2",
+   "gge5",
+   "gge6",
+   "gge9"
+  ],
+  "drcN": 10,
+  "drcHead": [
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME",
+   "warn:ONENETNAME"
+  ],
+  "del": false,
+  "after": [
+   "3d733bcf991bf7df",
+   "48239548df452e30",
+   "82562202e168de8f",
+   "406855e9700bde9e"
+  ],
+  "save": true
+ },
+ "logs": [],
+ "durationMs": 10020
+}

@@ -1,0 +1,260 @@
+{
+ "ok": true,
+ "value": {
+  "total": 10,
+  "byType": {
+   "warn": 10
+  },
+  "items": [
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "DTR、DTR",
+     "primitives": [
+      {
+       "primitiveId": "970e9a16bb8c326b",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N776"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "+5V、+5V",
+     "primitives": [
+      {
+       "primitiveId": "dfbb6387058749ee",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N782"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "CC1、CC1",
+     "primitives": [
+      {
+       "primitiveId": "a3dbdb54b15c3864",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N784"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "CC2、CC2",
+     "primitives": [
+      {
+       "primitiveId": "9f72312c5f993c94",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N785"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "GND、GND",
+     "primitives": [
+      {
+       "primitiveId": "762eb99fe2ea54af",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N786"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "USB_DN、USB_DN",
+     "primitives": [
+      {
+       "primitiveId": "65360a5aa0b07258",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N787"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "USB_DP、USB_DP",
+     "primitives": [
+      {
+       "primitiveId": "afd039f5f6c08ec0",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N788"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "+5V、+5V",
+     "primitives": [
+      {
+       "primitiveId": "7138b9e2503bac34",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N789"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "CH_V3、CH_V3",
+     "primitives": [
+      {
+       "primitiveId": "88974c4886f995e6",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N790"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ONENETNAME",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "GND、GND",
+     "primitives": [
+      {
+       "primitiveId": "7838d264207e8de2",
+       "sheet": "1ea7c759aced6d86",
+       "name": "$1N791"
+      }
+     ]
+    }
+   }
+  ],
+  "wireNets": [
+   {
+    "id": "970e9a16bb8c326b",
+    "net": "DTR"
+   },
+   {
+    "id": "b61cf7423d11c087",
+    "net": "UD_P"
+   },
+   {
+    "id": "7092c3a9fd44d12e",
+    "net": "UD_N"
+   },
+   {
+    "id": "f10469ba04f9583d",
+    "net": "D0"
+   },
+   {
+    "id": "c54f7cc4cc2e567c",
+    "net": "D1"
+   },
+   {
+    "id": "6960a460ce0a4abc",
+    "net": "UD_P"
+   },
+   {
+    "id": "dfbb6387058749ee",
+    "net": "+5V"
+   },
+   {
+    "id": "ac905212f0a3f4fc",
+    "net": "UD_N"
+   },
+   {
+    "id": "a3dbdb54b15c3864",
+    "net": "CC1"
+   },
+   {
+    "id": "9f72312c5f993c94",
+    "net": "CC2"
+   },
+   {
+    "id": "762eb99fe2ea54af",
+    "net": "GND"
+   },
+   {
+    "id": "65360a5aa0b07258",
+    "net": "USB_DN"
+   },
+   {
+    "id": "afd039f5f6c08ec0",
+    "net": "USB_DP"
+   },
+   {
+    "id": "7138b9e2503bac34",
+    "net": "+5V"
+   },
+   {
+    "id": "88974c4886f995e6",
+    "net": "CH_V3"
+   },
+   {
+    "id": "7838d264207e8de2",
+    "net": "GND"
+   }
+  ],
+  "emptyNetWires": []
+ },
+ "logs": [],
+ "durationMs": 1875
+}

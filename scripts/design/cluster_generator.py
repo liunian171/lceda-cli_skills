@@ -31,10 +31,26 @@
   - nets[] 为 {name, members:["REF.pin",...]}；生成器校验成员存在且同一引脚不属两网。
   - wires[] 每项是一条连通无环树；生成器校验 5 栅格/正交/非零/无重复段/组内 T 接必须拆段/
     组间不重叠不接触。运行时每组只调用一次 sch_PrimitiveWire.create(完整 segments, net)。
-  - flags[].showName 显式布尔；缺省时 Power 默认 true、其余默认 false 并给出 warning。
-  - labels[] 指定导线组 Name 的最终锚点；wire 组可选 labelAt/showName（schema 可选字段）也支持。
-  - 框内留白默认 margin=20（可用 spec.margin 覆盖）；越框是 error。
-  - lcsc 为 null/缺失时生成失败（MISSING_LCSC）：第一版 CREATE 只走 lib_Device.getByLcscIds(lcsc)。
+   - flags[].showName 显式布尔；缺省时 Power 默认 true、其余默认 false 并给出 warning。
+   - labels[] 指定导线组 Name 的最终锚点；wire 组可选 labelAt/showName（schema 可选字段）也支持。
+   - 框内留白默认 margin=20（可用 spec.margin 覆盖）；越框是 error。
+   - lcsc 为 null/缺失时生成失败（MISSING_LCSC）：第一版 CREATE 只走 lib_Device.getByLcscIds(lcsc)。
+  - L-077 扩展（全部可选，缺省与旧版行为兼容）：
+    - ncPins: ["REF.pin", ...] 显式 NC 引脚；规范化 SPEC 保留 ncPins，并派生 netMembers
+      ({net: [REF.pin,...]}) 供模板的静态 preflight 使用；NC 脚不得入网/落在导线端点/线段上。
+    - components[].internalConnectedPins: [["1","2"],["3","4"]] 内部短接组；每组至多一个脚入网，
+      其余脚必须列入 ncPins；同一导线组不得接触同组两个脚。
+    - wires[].note: 多段导线组的理由/拓扑证据；单脚—单 flag 组若有折线或长度 <20 直接报错
+      （FLAG_UNNECESSARY_DOGLEG / FLAG_STUB_TOO_SHORT）；其他多段树缺 note 只给 warning。
+    - 新增静态断言（与 scripts/lib/preflight.js 同名规则）：FLAG_BODY_OVERLAPS_WIRE、
+      SAME_COMPONENT_PIN_SHORT、CAP_NOT_VERTICAL / CAP_POLARITY_REVERSED、
+      NC_PIN_IN_NET / NC_PIN_ON_WIRE / NC_UNKNOWN_PIN / NC_PIN_DUPLICATE / NC_PIN_FORMAT、
+      INTERNAL_SHORT_MULTIPLE_CONNECTED / INTERNAL_SHORT_PIN_NOT_NC /
+      INTERNAL_SHORT_SAME_WIRE_GROUP / INTERNAL_SHORT_UNKNOWN_PIN / INTERNAL_SHORT_BAD_META。
+      （NC 重复码在 JS/Python 统一为 NC_PIN_DUPLICATE。）
+    - 模板 CREATE 在 add 器件 + 引脚回读校验后逐个调用 eda.sch_SourcePin.setNoConnect
+      （primitiveId=器件 id，pinId=引脚 primitiveId，实测已是 "<compId>-<pinSuffix>" 全串），
+      等待后回读 noConnected；KEEP 只读核对；NC 脚不建线、不计入 nets。
 
 退出码: 0 = 生成成功（含 --compose 成功）；1 = 规格/模板/compose 失败；2 = CLI 用法错误。
 """
@@ -168,6 +184,27 @@ def _rotate_ccw(dx, dy, rotation):
     if r == 270:
         return dy, -dx
     return dx, dy
+
+
+def _flag_body_dir(flag_type, rotation):
+    """L-077 本体半平面方向：Power rot0 +y；Ground 类 rot0 -y；按 R_ccw(rotation) 旋转。"""
+    bx, by = (0.0, 1.0) if flag_type == "Power" else (0.0, -1.0)
+    r = int(rotation or 0) % 360
+    if r == 90:
+        return -by, bx
+    if r == 180:
+        return -bx, -by
+    if r == 270:
+        return by, -bx
+    return bx, by
+
+
+def _is_ground_net(name, explicit_ground=None):
+    """GND/地类网络判定：显式 ground 类型/地类 flag 网络，或名字含 GND/VSS/GROUND/EARTH。"""
+    s = str(name or "").upper()
+    if explicit_ground and name in explicit_ground:
+        return True
+    return any(tok in s for tok in ("GND", "VSS", "GROUND", "EARTH"))
 
 
 # --------------------------------------------------------------------------- #
@@ -401,6 +438,44 @@ def normalize_and_validate(raw):
 
         kind = _infer_kind(ref, part_key, rc.get("kind"))
         pins = norm_pins(rc.get("pins"), ref)
+        # L-077: optional internal-short metadata (e.g. 4-pin tact switch: [["1","2"],["3","4"]]).
+        raw_icp = rc.get("internalConnectedPins")
+        internal_groups: list[list[str]] = []
+        if raw_icp is None:
+            internal_groups = []
+        elif not isinstance(raw_icp, (list, tuple)):
+            err("INTERNAL_SHORT_BAD_META", f"component {ref}: internalConnectedPins must be an array of pin groups")
+        else:
+            known_pin_names = {p["n"] for p in pins}
+            seen_icp: set[str] = set()
+            for gi, raw_group in enumerate(raw_icp):
+                if not isinstance(raw_group, (list, tuple)) or len(raw_group) < 2:
+                    err("INTERNAL_SHORT_BAD_META", f"component {ref}: internalConnectedPins[{gi}] must be an array of at least 2 pin numbers", raw_group)
+                    continue
+                grp: list[str] = []
+                bad = False
+                for raw_p in raw_group:
+                    if raw_p is None or isinstance(raw_p, bool) or not str(raw_p).strip():
+                        err("INTERNAL_SHORT_BAD_META", f"component {ref}: internalConnectedPins[{gi}] has an empty/invalid pin number")
+                        bad = True
+                        continue
+                    pn = str(raw_p).strip()
+                    if pn in grp or pn in seen_icp:
+                        err("INTERNAL_SHORT_BAD_META", f"component {ref}: pin {pn} appears more than once in internalConnectedPins", {"pin": pn})
+                        bad = True
+                        continue
+                    if pn not in known_pin_names:
+                        err("INTERNAL_SHORT_UNKNOWN_PIN", f"component {ref}: internalConnectedPins references unknown pin {pn}", {"ref": ref, "pin": pn})
+                        bad = True
+                        continue
+                    grp.append(pn)
+                if bad or len(grp) < 2:
+                    if not bad:
+                        err("INTERNAL_SHORT_BAD_META", f"component {ref}: internalConnectedPins[{gi}] must list at least 2 distinct known pins")
+                    continue
+                for pn in grp:
+                    seen_icp.add(pn)
+                internal_groups.append(grp)
         world_pins = []
         for p in pins:
             rdx, rdy = _rotate_ccw(float(p["x"]), float(p["y"]), rotation)
@@ -420,6 +495,7 @@ def normalize_and_validate(raw):
             "kind": kind,
             "pins": pins,
             "worldPins": world_pins,
+            "internalConnectedPins": internal_groups,
         }
         components.append(comp)
         if ref not in comp_by_ref:
@@ -428,6 +504,7 @@ def normalize_and_validate(raw):
     # ---- nets ----
     net_names: list[str] = []
     net_members: dict[str, list] = {}
+    net_type_by_name: dict[str, str] = {}
     raw_nets = raw.get("nets")
     nets_declared = raw_nets is not None
     if raw_nets is None:
@@ -445,6 +522,8 @@ def normalize_and_validate(raw):
                     err("BAD_FIELD", f"nets[{i}].members must be an array of 'REF.pin'")
                     members = []
                 net_members[nm.strip()] = list(members or [])
+                if isinstance(rn.get("type"), str):
+                    net_type_by_name[nm.strip()] = rn["type"]
             else:
                 err("BAD_FIELD", f"nets[{i}] must be {{name, members}} or a string")
                 continue
@@ -475,6 +554,33 @@ def normalize_and_validate(raw):
                 err("NET_MEMBER_CONFLICT", f"pin {m} is in both net {owner} and net {nm}")
             else:
                 pin_owner[(ref, pin)] = nm
+
+    # ---- ncPins（L-077：显式 No-Connect 引脚，REF.pin）----
+    nc_pins: list[str] = []
+    raw_nc = raw.get("ncPins")
+    if raw_nc is None:
+        nc_pins = []
+    elif not isinstance(raw_nc, list):
+        err("BAD_FIELD", "spec.ncPins must be an array of 'REF.pin' strings")
+    else:
+        seen_nc: set[str] = set()
+        for i, item in enumerate(raw_nc):
+            if not isinstance(item, str) or item.count(".") != 1 or not all(part.strip() for part in item.split(".", 1)):
+                err("NC_PIN_FORMAT", f"ncPins[{i}] {item!r} must be 'REF.pin'")
+                continue
+            ref, pin = (part.strip() for part in item.split(".", 1))
+            key = f"{ref}.{pin}"
+            if key in seen_nc:
+                err("NC_PIN_DUPLICATE", f"ncPins lists {key} more than once")
+                continue
+            seen_nc.add(key)
+            comp = comp_by_ref.get(ref)
+            if comp is None or not any(p["n"] == pin for p in comp["pins"]):
+                err("NC_UNKNOWN_PIN", f"ncPins entry {key} references unknown component pin")
+                continue
+            if (ref, pin) in pin_owner:
+                err("NC_PIN_IN_NET", f"ncPins entry {key} is also a member of net {pin_owner[(ref, pin)]}")
+            nc_pins.append(key)
 
     # ---- wires ----
     wires: list[dict] = []
@@ -536,7 +642,17 @@ def normalize_and_validate(raw):
             else:
                 seen_segments[sk] = key
             segs.append([x1, y1, x2, y2])
-        wires.append({"key": key, "net": net, "segments": segs})
+        note_raw = rw.get("note")
+        note = ""
+        if note_raw is not None:
+            if isinstance(note_raw, str):
+                note = note_raw.strip()
+            else:
+                err("BAD_FIELD", f"wire group {key} note must be a string")
+        wire_out = {"key": key, "net": net, "segments": segs}
+        if note:
+            wire_out["note"] = note
+        wires.append(wire_out)
 
     wire_by_key = {g["key"]: g for g in wires}
 
@@ -807,6 +923,165 @@ def normalize_and_validate(raw):
         if k in flag_seen:
             err("LABEL_PIN_COINCIDENT", f"label {l['net']} @({k[0]},{k[1]}) coincides with netflag pin {flag_seen[k]}")
 
+    # ---- L-077 新静态断言（与 scripts/lib/preflight.js 同名规则；errors 非空即不生成输出） ----
+    world_pos_by_pin: dict[tuple[str, str], tuple] = {}
+    pin_label_by_coord: dict[tuple, str] = {}
+    for c in components:
+        for p in c["worldPins"]:
+            world_pos_by_pin[(c["ref"], p["n"])] = (p["x"], p["y"])
+            pin_label_by_coord.setdefault((p["x"], p["y"]), f"{c['ref']}.{p['n']}")
+
+    # (b) 同一器件两引脚不得由同一段导线直接相连（EDA 会丢弃这种段）
+    for g in wires:
+        for si, s in enumerate(g["segments"]):
+            la = pin_label_by_coord.get((s[0], s[1]))
+            lb = pin_label_by_coord.get((s[2], s[3]))
+            if la and lb and la.split(".", 1)[0] == lb.split(".", 1)[0] and la != lb:
+                err("SAME_COMPONENT_PIN_SHORT",
+                    f"wire group {g['key']} seg[{si}] directly connects {la} to {lb} on the same component (EDA discards this segment)",
+                    {"group": g["key"], "seg": si, "pins": [la, lb]})
+
+    # (d) NC 引脚不得被任何导线触碰（端点或线段中段）；内部短接 canonical + 余脚必须显式 NC
+    nc_set = set(nc_pins)
+    for key in nc_pins:
+        ref, pin = key.split(".", 1)
+        pos = world_pos_by_pin.get((ref, pin))
+        if pos is None:
+            continue
+        for g in wires:
+            if any(_point_on_segment(pos[0], pos[1], s) for s in g["segments"]):
+                err("NC_PIN_ON_WIRE", f"NC pin {key} @({pos[0]},{pos[1]}) is touched by wire group {g['key']}",
+                    {"pin": key, "wire": g["key"]})
+    for c in components:
+        for grp in c.get("internalConnectedPins", []):
+            ref = c["ref"]
+            connected = [p for p in grp if (ref, p) in pin_owner]
+            if len(connected) > 1:
+                err("INTERNAL_SHORT_MULTIPLE_CONNECTED",
+                    f"component {ref}: internal-short group {grp} has {len(connected)} pins in nets ({', '.join(connected)}); wire ONE representative pin and mark the others NC",
+                    {"ref": ref, "group": grp, "connected": [f"{ref}.{p}" for p in connected]})
+            for p in grp:
+                if p not in connected and f"{ref}.{p}" not in nc_set:
+                    err("INTERNAL_SHORT_PIN_NOT_NC",
+                        f"component {ref}: internal-short pin {p} is neither connected nor explicitly NC (add {ref}.{p} to ncPins)",
+                        {"ref": ref, "group": grp, "pin": f"{ref}.{p}"})
+            for g in wires:
+                hits = []
+                for p in grp:
+                    wp = world_pos_by_pin.get((ref, p))
+                    if wp is not None and any(_point_on_segment(wp[0], wp[1], s) for s in g["segments"]):
+                        hits.append(p)
+                if len(hits) > 1:
+                    err("INTERNAL_SHORT_SAME_WIRE_GROUP",
+                        f"wire group {g['key']} touches {len(hits)} pins ({', '.join(hits)}) of internal-short group {grp} on {ref}",
+                        {"ref": ref, "group": grp, "pins": hits, "wire": g["key"]})
+
+    # (a) netflag 本体不得与锚点处同组来线同侧（压线/同侧违例：sign(Py-ay) == sign(bodyDir.y)）
+    for f in flags:
+        bx, by = _flag_body_dir(f["type"], f["rot"])
+        ax, ay = float(f["x"]), float(f["y"])
+        for g in wires:
+            if f["net"] and g["net"] and f["net"] != g["net"]:
+                continue
+            for si, s in enumerate(g["segments"]):
+                x1, y1, x2, y2 = (float(v) for v in s)
+                if abs(x1 - ax) < EPS and abs(y1 - ay) < EPS:
+                    px, py = x2, y2
+                elif abs(x2 - ax) < EPS and abs(y2 - ay) < EPS:
+                    px, py = x1, y1
+                else:
+                    continue
+                dx, dy = px - ax, py - ay
+                if abs(dx) < EPS and abs(dy) < EPS:
+                    continue
+                overlaps = False
+                if abs(dx) < EPS:
+                    if abs(by) > EPS and abs(dy) > EPS and (dy > 0) == (by > 0):
+                        overlaps = True
+                elif abs(dy) < EPS:
+                    if abs(bx) > EPS and abs(dx) > EPS and (dx > 0) == (bx > 0):
+                        overlaps = True
+                if overlaps:
+                    err("FLAG_BODY_OVERLAPS_WIRE",
+                        f"flag {f['key']} ({f['type']} rot{f['rot']}) body overlaps incoming wire of group {g['key']} seg[{si}] at ({f['x']},{f['y']})",
+                        {"flag": f["key"], "type": f["type"], "rot": f["rot"], "anchor": {"x": f["x"], "y": f["y"]},
+                         "bodyDir": {"x": bx, "y": by}, "wire": g["key"], "seg": si,
+                         "incomingFrom": {"x": px, "y": py}})
+
+    # (c) 电容极性：按 worldPins + nets 判，非地端须在 GND 端上方且同 x（不只看 rot）
+    explicit_ground = {nm for nm, t in net_type_by_name.items()
+                       if str(t).lower() in ("ground", "gnd", "earth", "power_ground")}
+    explicit_ground |= {f["net"] for f in flags if f["type"] in ("Ground", "AnalogGround", "ProtectGround")}
+    for c in components:
+        if c["kind"] != "cap":
+            continue
+        wp = c["worldPins"]
+        for gp in wp:
+            gnet = pin_owner.get((c["ref"], gp["n"]))
+            if not gnet or not _is_ground_net(gnet, explicit_ground):
+                continue
+            for np in wp:
+                if np["n"] == gp["n"]:
+                    continue
+                nnet = pin_owner.get((c["ref"], np["n"]))
+                if not nnet or _is_ground_net(nnet, explicit_ground):
+                    continue
+                if abs(float(np["x"]) - float(gp["x"])) > EPS:
+                    err("CAP_NOT_VERTICAL",
+                        f"cap {c['ref']}: non-ground pin {np['n']} ({nnet}) and ground pin {gp['n']} ({gnet}) do not share the same x",
+                        {"ref": c["ref"],
+                         "nonGroundPin": {"n": np["n"], "x": np["x"], "y": np["y"], "net": nnet},
+                         "groundPin": {"n": gp["n"], "x": gp["x"], "y": gp["y"], "net": gnet}})
+                if float(np["y"]) <= float(gp["y"]) + EPS:
+                    err("CAP_POLARITY_REVERSED",
+                        f"cap {c['ref']}: non-ground pin {np['n']} ({nnet}) y={np['y']} must be ABOVE ground pin {gp['n']} ({gnet}) y={gp['y']}",
+                        {"ref": c["ref"],
+                         "nonGroundPin": {"n": np["n"], "x": np["x"], "y": np["y"], "net": nnet},
+                         "groundPin": {"n": gp["n"], "x": gp["x"], "y": gp["y"], "net": gnet}})
+
+    # (e) 单脚—单 flag 直连 / 折线理由
+    allowed_note_re = re.compile(r"(避障|障碍|多脚|汇树|分支|合流|母线|共用|拓扑|绕行|avoid|obstacle|branch|tree|bus|topology)", re.I)
+    banned_note_re = re.compile(r"(对齐|美观|躲字|好看|align|aesthetic)", re.I)
+    for g in wires:
+        segs = g["segments"]
+        if not segs:
+            continue
+        ep = set()
+        for s in segs:
+            ep.add((s[0], s[1]))
+            ep.add((s[2], s[3]))
+        pins_at: list[str] = []
+        for pt in ep:
+            lbl = pin_label_by_coord.get(pt)
+            if lbl and lbl not in pins_at:
+                pins_at.append(lbl)
+        flags_at = [f for f in flags if (f["x"], f["y"]) in ep
+                    and (not f["net"] or not g["net"] or f["net"] == g["net"])]
+        single_pin = len(pins_at) == 1
+        single_flag = len(flags_at) == 1
+        if len(segs) > 1:
+            if single_pin and single_flag:
+                err("FLAG_UNNECESSARY_DOGLEG",
+                    f"wire group {g['key']} connects single pin {pins_at[0]} to single flag {flags_at[0]['key']} with {len(segs)} segments; use ONE straight segment (rule 15)",
+                    {"group": g["key"], "pin": pins_at[0], "flag": flags_at[0]["key"], "segments": len(segs)})
+            else:
+                note = str(g.get("note", "")).strip()
+                if not note:
+                    warn("DOGLEG_NOTE_MISSING",
+                         f"wire group {g['key']} has {len(segs)} segments; document the allowed reason (rule 15 ①~④) in wires[].note",
+                         {"group": g["key"]})
+                elif banned_note_re.search(note) and not allowed_note_re.search(note):
+                    warn("DOGLEG_NOTE_WEAK",
+                         f"wire group {g['key']} note {note!r} is only cosmetic; cite a topology/obstacle reason (rule 15 ①~④)",
+                         {"group": g["key"], "note": note})
+        elif single_pin and single_flag:
+            s = segs[0]
+            length = abs(float(s[2]) - float(s[0])) + abs(float(s[3]) - float(s[1]))
+            if length < 20 - EPS:
+                err("FLAG_STUB_TOO_SHORT",
+                    f"wire group {g['key']}: single pin {pins_at[0]} -> flag {flags_at[0]['key']} length {_clean_num(length)} < 20",
+                    {"group": g["key"], "pin": pins_at[0], "length": _clean_num(length)})
+
     # ---- 朝向（AGENTS 18；与 preflight.assertOrientations 同规则） ----
     for c in components:
         r, kind = c["rotation"], c["kind"]
@@ -847,6 +1122,9 @@ def normalize_and_validate(raw):
         "box": box,
         "margin": margin,
         "nets": net_names,
+        "netMembers": {nm: list(net_members.get(nm, [])) for nm in net_names if nm in net_members},
+        "netTypes": {nm: net_type_by_name[nm] for nm in net_names if nm in net_type_by_name},
+        "ncPins": nc_pins,
         "components": components,
         "wires": wires,
         "flags": flags,

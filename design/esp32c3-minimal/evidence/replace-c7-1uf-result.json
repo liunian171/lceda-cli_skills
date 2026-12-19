@@ -1,0 +1,129 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "steps": [
+   {
+    "k": "before",
+    "old": {
+     "id": "c3ce24f291bad163",
+     "x": 380,
+     "y": 530,
+     "rot": 90
+    },
+    "supplier": "C1591",
+    "value": "100nF"
+   },
+   {
+    "k": "add",
+    "ok": true,
+    "ret": {
+     "primitiveId": "2e1f276aa311b4d1",
+     "designator": "C7"
+    }
+   },
+   {
+    "k": "pinsRaw",
+    "pins": [
+     {
+      "keys": [
+       "async",
+       "primitiveType",
+       "x",
+       "y",
+       "pinNumber",
+       "pinName",
+       "rotation",
+       "pinLength",
+       "pinColor",
+       "pinShape",
+       "pinType",
+       "primitiveId",
+       "otherProperty",
+       "noConnected"
+      ],
+      "n": "2",
+      "name": "2",
+      "x": 380,
+      "y": 550,
+      "noConnect": false
+     },
+     {
+      "keys": [
+       "async",
+       "primitiveType",
+       "x",
+       "y",
+       "pinNumber",
+       "pinName",
+       "rotation",
+       "pinLength",
+       "pinColor",
+       "pinShape",
+       "pinType",
+       "primitiveId",
+       "otherProperty",
+       "noConnected"
+      ],
+      "n": "1",
+      "name": "1",
+      "x": 380,
+      "y": 510,
+      "noConnect": false
+     }
+    ]
+   },
+   {
+    "k": "attrs",
+    "attrs": [
+     {
+      "id": "5bce85a1474be191",
+      "key": "Designator",
+      "value": "C7",
+      "vis": true
+     },
+     {
+      "id": "dec25c4e5c0c25c3",
+      "key": "Supplier Part",
+      "value": "C15849",
+      "vis": null
+     },
+     {
+      "id": "6dd53d4ca22a3a29",
+      "key": "Manufacturer Part",
+      "value": "CL10A105KB8NNNC",
+      "vis": null
+     },
+     {
+      "id": "9944ba3648efe969",
+      "key": "Value",
+      "value": "1uF",
+      "vis": null
+     },
+     {
+      "id": "f14f15a40b4007ac",
+      "key": "Name",
+      "value": "={Value}",
+      "vis": true
+     }
+    ]
+   },
+   {
+    "k": "save",
+    "r": true
+   },
+   {
+    "k": "after",
+    "newCompId": "2e1f276aa311b4d1",
+    "pinNet": {
+     "1": "EN",
+     "2": "GND"
+    },
+    "drc": []
+   }
+  ],
+  "errors": []
+ },
+ "logs": [],
+ "durationMs": 10970
+}

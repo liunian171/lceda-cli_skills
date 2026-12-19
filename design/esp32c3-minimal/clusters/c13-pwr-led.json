@@ -1,0 +1,158 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "c13-pwr-led",
+  "name": "3.3V 电源指示",
+  "page": 1,
+  "pageName": "USB-C供电与LDO",
+  "title": "绿色 LED1 与 1kΩ 限流 R5；+3V3 → R5 → LED1 → GND",
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "pageUuid": "01e8a8f033fb9259",
+  "schematicName": "Schematic1",
+  "box": [
+    620,
+    60,
+    1130,
+    300
+  ],
+  "margin": 20,
+  "components": [
+    {
+      "ref": "R5",
+      "partKey": "RES_1K",
+      "lcsc": "C21190",
+      "name": "0603WAF1001T5E",
+      "x": 700,
+      "y": 160,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    },
+    {
+      "ref": "LED1",
+      "partKey": "LED_GREEN",
+      "lcsc": "C12624",
+      "name": "KT-0603G",
+      "x": 820,
+      "y": 160,
+      "rotation": 180,
+      "pins": [
+        {
+          "n": "2",
+          "name": "A",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "K",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "+3V3",
+      "members": [
+        "R5.1"
+      ]
+    },
+    {
+      "name": "LED_PWR",
+      "members": [
+        "R5.2",
+        "LED1.2"
+      ]
+    },
+    {
+      "name": "GND",
+      "members": [
+        "LED1.1"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "key": "g_3v3_pwrled",
+      "net": "+3V3",
+      "segments": [
+        [
+          650,
+          160,
+          680,
+          160
+        ]
+      ]
+    },
+    {
+      "key": "g_led_pwr",
+      "net": "LED_PWR",
+      "segments": [
+        [
+          720,
+          160,
+          800,
+          160
+        ]
+      ]
+    },
+    {
+      "key": "g_gnd_pwrled",
+      "net": "GND",
+      "segments": [
+        [
+          840,
+          160,
+          880,
+          160
+        ]
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "key": "f_3v3_pwrled",
+      "type": "Power",
+      "net": "+3V3",
+      "x": 650,
+      "y": 160,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_gnd_pwrled",
+      "type": "Ground",
+      "net": "GND",
+      "x": 880,
+      "y": 160,
+      "rot": 0,
+      "showName": true
+    }
+  ],
+  "labels": [
+    {
+      "wire": "g_led_pwr",
+      "net": "LED_PWR",
+      "x": 760,
+      "y": 160,
+      "rot": 0
+    }
+  ]
+}

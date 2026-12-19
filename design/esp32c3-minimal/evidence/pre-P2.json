@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "esp32c3-pre-P2",
+  "ts": 1797711050041,
+  "page": {
+   "uuid": "ba72b7c35aca512b",
+   "name": "主控与下载复位"
+  },
+  "doc": {
+   "wireCount": 0,
+   "segCount": 0,
+   "componentCount": 1,
+   "labelCount": 0,
+   "netCount": 0,
+   "connCount": 0
+  },
+  "netMap": {},
+  "wires": [],
+  "labels": [],
+  "comps": [
+   {
+    "id": "4908c9bc5502b8f5"
+   }
+  ],
+  "drc": {
+   "total": 0,
+   "byType": {}
+  }
+ },
+ "logs": [],
+ "durationMs": 1862
+}

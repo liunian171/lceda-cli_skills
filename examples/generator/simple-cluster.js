@@ -6,7 +6,7 @@
  *
  * cluster: led_indicator — LED 指示簇（+5V → R1 → LED1 → GND）
  * source spec: simple-cluster.json
- * normalized spec sha256: 3c324452f3c545caaf20f913ca29daff5824d2b2a62404557ae4b82101bce2cc
+ * normalized spec sha256: aab0a5c74e56bf29ebc5c8959bb178a9f13b22f36c76b435f195e918ae774b2e
  * target: page='P1' pageName='P1' pageUuid=None projectId=None
  * counts: components=2 wireGroups=3 segments=3 flags=2 labels=1
  *
@@ -36,18 +36,26 @@
  *   3. 若本簇 ref 已存在：进入 KEEP 只读校验（位置/旋转/LCSC、源 LINE 组、Name 可见性/位置、netflag、DRC），
  *      不创建、不修改、不 save；只存在部分 ref 时记 PARTIAL_EXISTING_REFS 并返回。
  *   4. 否则 CREATE：静态 preflight（5 栅格、组连通树/正交/无重复段、计划内组间冲突、与既有源 LINE 冲突、
- *      引脚/标签重合、netflag 类型/锚点/不压引脚、朝向、框内边界）→ errors 非空直接返回，不写不 save。
+ *      引脚/标签重合、netflag 类型/锚点/不压引脚/本体背向来线、单脚—单 flag 直连、朝向与电容极性、
+ *      同器件两脚直连段、内部短接 canonical + ncPins、框内边界）→ errors 非空直接返回，不写不 save。
  *   5. 先解析全部 LCSC 器件（dev 为 null 立即中止，不创建任何器件）→ 逐个 add → 回读 id/位置/引脚并
  *      对照生成器写入的 worldPins（= 器件锚点 + R_ccw(rotation)·未旋转符号引脚偏移）；不一致则中止（不建线、不建 flag、不 save）。
+ *   5b. 有 ncPins 时，在引脚校验通过后逐个调用 eda.sch_SourcePin.setNoConnect({
+ *      projectId, schematicName, pageName, primitiveId: 器件 id, pinId: 引脚 primitiveId, noConnect: true })；
+ *      实测 pin.primitiveId 已是 "<compId>-<pinSuffix>" 全串（与 set-nc.js / DRC 的 primitives[].primitiveId 同格式），
+ *      若只拿到后缀则补 "<compId>-"；拿不到时回退 sch_SourcePin.getGeometry。等待后回读 noConnected：
+ *      false/缺失 → NC_READBACK_MISMATCH；pin 对象两种字段都没有 → warning NC_READBACK_UNAVAILABLE（仅依赖返回值 ok）。
+ *      NC 脚不建网、不连线、不计入 nets。
  *   6. 每组导线只调用一次 eda.sch_PrimitiveWire.create(完整 segments 数组, net)；
  *      每个 netflag 调用一次 eda.sch_PrimitiveComponent.createNetFlag(type, net, x, y, rot, false)。
  *   7. 导线自动 Name：有 label 的组按 labels 的 {x,y,rot} 用 Attribute.modify 显示并挪位，其余隐藏；
  *      netflag 的 Name 按 showName 显式显示/隐藏（Ground 默认隐藏，由生成器写入显式布尔）。
  *   8. 回读 Name → save() → 等待 → 回读 source LINE 段数/网名、Name 数量与可见性、netflag 位置/引脚、
- *      器件回读、DRC（与写前对比，新增 DRC 记 DRC_NEW）→ 返回结构化结果 out。
+ *      器件回读、NC 脚 noConnected、DRC（与写前对比，新增 DRC 记 DRC_NEW）→ 返回结构化结果 out。
  *
  * 返回结果：{ ok, mode:'CREATE'|'KEEP'|'PREFLIGHT_FAILED', aborted, saved, errors[], warnings[],
- *   cluster, page, before, existing, created, nameOps, flagNameOps, readback{components,groups,flags,labels},
+ *   cluster, page, before, existing, created, nameOps, flagNameOps, ncOps, ncReadback,
+ *   readback{components,groups,flags,labels,ncPins},
  *   keep?, preflight, drc, steps, totalMs }。errors[] 非空即未通过；ok:true 仅当 CREATE 已 save 且回读一致，
  *   或 KEEP 校验全部通过。
  */
@@ -73,6 +81,23 @@
   const normRot = (r) => ((Number(r || 0) % 360) + 360) % 360;
   const onGrid = (n) => Math.abs(Number(n) / GRID - Math.round(Number(n) / GRID)) < EPS;
   const segPts = (s) => [{ x: Number(s[0]), y: Number(s[1]) }, { x: Number(s[2]), y: Number(s[3]) }];
+
+  // L-077: netflag body half-plane direction in EDA world coordinates (y grows upward on screen).
+  // rot0: Power body extends +y (pin at bottom); all Ground-like flags extend -y (pin at top).
+  // rot 90/180/270 rotate the base vector by R_ccw(rot): R90(x,y)=(-y,x), R180=(-x,-y), R270=(y,-x).
+  function flagBodyDir(type, rot) {
+    const base = type === 'Power' ? [0, 1] : [0, -1];
+    const r = normRot(rot);
+    if (r === 90) return [-base[1], base[0]];
+    if (r === 180) return [base[0] === 0 ? 0 : -base[0], base[1] === 0 ? 0 : -base[1]];
+    if (r === 270) return [base[1], base[0] === 0 ? 0 : -base[0]];
+    return base;
+  }
+
+  function isGroundNetName(name) {
+    const s = String(name == null ? '' : name).toUpperCase();
+    return /GND|VSS|GROUND|EARTH/.test(s);
+  }
 
   function pointOnSegment(p, s) {
     const x1 = Number(s[0]), y1 = Number(s[1]), x2 = Number(s[2]), y2 = Number(s[3]);
@@ -206,6 +231,7 @@
 
     // ⑥ 符号：类型/朝向；锚点必须落在某根新线端点；不得与器件引脚坐标重合
     function assertSymbols(flags = [], wireEndpoints = [], componentPins = []) {
+      const wireGroups = arguments.length >= 4 && Array.isArray(arguments[3]) ? arguments[3] : null;
       const allowed = new Set(['Power', 'Ground', 'AnalogGround', 'ProtectGround']);
       const pinKeys = new Set(componentPins.map((p) => KEY(p.x, p.y)));
       const endKeys = new Set(wireEndpoints.map((p) => KEY(p.x, p.y)));
@@ -215,6 +241,296 @@
         if (!onGrid(f.x) || !onGrid(f.y)) err('FLAG_OFF_GRID', `flag ${f.key || f.net} off grid`, { x: f.x, y: f.y });
         if (!endKeys.has(KEY(f.x, f.y))) err('FLAG_NOT_ON_WIRE_ENDPOINT', `flag ${f.key || f.net} @(${f.x},${f.y}) not a new-wire endpoint`);
         if (pinKeys.has(KEY(f.x, f.y))) err('FLAG_PIN_COINCIDES_COMPONENT_PIN', `flag ${f.key || f.net} pin coincides with component pin`, { x: f.x, y: f.y });
+      }
+      // L-077 ⑩: when wire groups are supplied, the flag body must face away from every incoming wire segment.
+      // Backward compatibility: 3-argument callers keep the old behaviour (no direction check).
+      if (wireGroups) assertFlagDirections(flags, wireGroups);
+    }
+
+    function groupSegs(g) {
+      return Array.isArray(g && g.segs) ? g.segs : (Array.isArray(g && g.segments) ? g.segments : []);
+    }
+    function compRef(c) {
+      if (!c) return '';
+      if (c.ref != null) return String(c.ref);
+      if (c.des != null) return String(c.des);
+      if (c.designator != null) return String(c.designator);
+      return '';
+    }
+    function buildPinNets(nets) {
+      const map = {};
+      if (Array.isArray(nets)) {
+        for (const n of (nets || [])) {
+          if (!n) continue;
+          const name = n.name == null ? '' : String(n.name);
+          if (!name) continue;
+          for (const m of (n.members || [])) if (m != null && m !== '') map[String(m)] = name;
+        }
+      } else if (nets && typeof nets === 'object') {
+        for (const k of Object.keys(nets)) {
+          const v = nets[k];
+          if (v == null || v === '') continue;
+          map[String(k)] = Array.isArray(v) ? (v.length ? String(v[0]) : '') : String(v);
+          if (map[String(k)] === '') delete map[String(k)];
+        }
+      }
+      return map;
+    }
+
+    // L-077 ⑩: netflag body half-plane must not contain the incoming wire (any segment of the same-net group).
+    // Criterion for a vertical incoming segment P->A: sign(P.y - A.y) == sign(bodyDir.y) => overlap.
+    // (A wire below the anchor, P.y < A.y, is on the -y side; Power rot0 body is on the +y side => OK.)
+    // Horizontal incoming segments are only checked against non-vertical body vectors (rot 90/270).
+    function assertFlagDirections(flags = [], wireGroups = []) {
+      const gs = Array.isArray(wireGroups) ? wireGroups : [];
+      for (const f of flags) {
+        if (!f) continue;
+        const ax = Number(f.x), ay = Number(f.y);
+        if (!Number.isFinite(ax) || !Number.isFinite(ay)) continue;
+        const b = flagBodyDir(f.type, f.rot);
+        for (const g of gs) {
+          if (!g) continue;
+          if (f.net != null && g.net != null && String(f.net) !== String(g.net)) continue;
+          const segs = groupSegs(g);
+          for (let si = 0; si < segs.length; si++) {
+            const s = segs[si];
+            if (!Array.isArray(s) || s.length < 4) continue;
+            const x1 = Number(s[0]), y1 = Number(s[1]), x2 = Number(s[2]), y2 = Number(s[3]);
+            let px, py;
+            if (Math.abs(x1 - ax) < EPS && Math.abs(y1 - ay) < EPS) { px = x2; py = y2; }
+            else if (Math.abs(x2 - ax) < EPS && Math.abs(y2 - ay) < EPS) { px = x1; py = y1; }
+            else continue;
+            const dx = px - ax, dy = py - ay;
+            if (Math.abs(dx) < EPS && Math.abs(dy) < EPS) continue;
+            let overlaps = false;
+            if (Math.abs(dx) < EPS) {
+              if (b[1] !== 0 && Math.sign(dy) === Math.sign(b[1])) overlaps = true;
+            } else if (Math.abs(dy) < EPS) {
+              if (b[0] !== 0 && Math.sign(dx) === Math.sign(b[0])) overlaps = true;
+            }
+            if (overlaps) {
+              err('FLAG_BODY_OVERLAPS_WIRE', `flag ${f.key || f.net} (${f.type} rot${normRot(f.rot)}) body overlaps incoming wire of group ${g.key || '?'} seg[${si}] at (${ax},${ay})`, {
+                flag: f.key || f.net, type: f.type, rot: normRot(f.rot), anchor: { x: ax, y: ay },
+                bodyDir: { x: b[0], y: b[1] }, wire: g.key, seg: si, incomingFrom: { x: px, y: py },
+              });
+            }
+          }
+        }
+      }
+    }
+
+    // L-077: no wire segment may directly join two different pins of the same component (EDA drops such a segment).
+    function assertSameComponentPinSegments(groups = [], comps = []) {
+      const at = new Map();
+      for (const c of (comps || [])) {
+        if (!c) continue;
+        const ref = compRef(c);
+        for (const p of (c.worldPins || c.pins || [])) {
+          if (!p || p.x == null || p.y == null) continue;
+          const k = KEY(p.x, p.y);
+          if (!at.has(k)) at.set(k, []);
+          at.get(k).push({ ref, pin: String(p.n) });
+        }
+      }
+      for (const g of (groups || [])) {
+        const segs = groupSegs(g);
+        for (let i = 0; i < segs.length; i++) {
+          const s = segs[i];
+          if (!Array.isArray(s) || s.length < 4) continue;
+          const a = at.get(KEY(s[0], s[1])) || [];
+          const b = at.get(KEY(s[2], s[3])) || [];
+          for (const pa of a) for (const pb of b) {
+            if (pa.ref === pb.ref && pa.pin !== pb.pin) {
+              err('SAME_COMPONENT_PIN_SHORT', `wire group ${g.key || '?'} seg[${i}] directly connects ${pa.ref}.${pa.pin} to ${pb.ref}.${pb.pin} on the same component (EDA discards this segment)`, {
+                group: g.key, seg: i, ref: pa.ref, pins: [pa.pin, pb.pin],
+              });
+            }
+          }
+        }
+      }
+    }
+
+    // L-077 ⑫: capacitor polarity is decided by world pins + nets, not by rotation alone.
+    // When one pin is on a ground-class net and another pin is on a non-ground net, the non-ground pin
+    // must be vertically above the ground pin (world y greater) and both pins must share x.
+    function assertCapPolarity(comps = [], nets = [], groundNets = null) {
+      const pinNets = buildPinNets(nets);
+      const explicitGround = new Set();
+      if (groundNets instanceof Set || Array.isArray(groundNets)) for (const n of groundNets) explicitGround.add(String(n));
+      const isGround = (name) => isGroundNetName(name) || explicitGround.has(String(name));
+      for (const c of (comps || [])) {
+        if (!c) continue;
+        const kind = String(c.kind == null ? '' : c.kind).toLowerCase();
+        if (!(kind === 'cap' || kind === 'capacitor' || kind === 'decoupling_cap')) continue;
+        const ref = compRef(c);
+        const pins = (c.worldPins || []).filter((p) => p && Number.isFinite(Number(p.x)) && Number.isFinite(Number(p.y)));
+        if (pins.length < 2) continue;
+        for (const gp of pins) {
+          const gnet = pinNets[`${ref}.${gp.n}`];
+          if (!gnet || !isGround(gnet)) continue;
+          for (const np of pins) {
+            if (np === gp || String(np.n) === String(gp.n)) continue;
+            const nnet = pinNets[`${ref}.${np.n}`];
+            if (!nnet || isGround(nnet)) continue;
+            if (Math.abs(Number(np.x) - Number(gp.x)) > EPS) {
+              err('CAP_NOT_VERTICAL', `cap ${ref}: non-ground pin ${np.n} (${nnet}) and ground pin ${gp.n} (${gnet}) do not share the same x (world pins must be vertical)`, {
+                ref, nonGroundPin: { n: String(np.n), x: Number(np.x), y: Number(np.y), net: nnet },
+                groundPin: { n: String(gp.n), x: Number(gp.x), y: Number(gp.y), net: gnet },
+              });
+            }
+            if (Number(np.y) <= Number(gp.y) + EPS) {
+              err('CAP_POLARITY_REVERSED', `cap ${ref}: non-ground pin ${np.n} (${nnet}) y=${np.y} must be ABOVE ground pin ${gp.n} (${gnet}) y=${gp.y}`, {
+                ref, nonGroundPin: { n: String(np.n), x: Number(np.x), y: Number(np.y), net: nnet },
+                groundPin: { n: String(gp.n), x: Number(gp.x), y: Number(gp.y), net: gnet },
+              });
+            }
+          }
+        }
+      }
+    }
+
+    // L-077 ⑬: explicit no-connect pins must reference existing pins, must not be in any net,
+    // and no wire may touch their world pin position.
+    function assertNcPins(comps = [], nets = [], ncPins = [], groups = []) {
+      const pinNets = buildPinNets(nets);
+      const list = Array.isArray(ncPins) ? ncPins : (ncPins instanceof Set ? [...ncPins] : []);
+      const pinPos = new Map();
+      for (const c of (comps || [])) {
+        if (!c) continue;
+        const ref = compRef(c);
+        for (const p of (c.worldPins || [])) {
+          if (!p || p.x == null || p.y == null) continue;
+          pinPos.set(`${ref}.${p.n}`, { x: Number(p.x), y: Number(p.y) });
+        }
+      }
+      const seen = new Set();
+      for (const raw of list) {
+        const k = String(raw);
+        if (seen.has(k)) { err('NC_PIN_DUPLICATE', `ncPins lists ${k} more than once`); continue; }
+        seen.add(k);
+        const parts = k.split('.');
+        if (parts.length !== 2 || !parts[0] || !parts[1]) {
+          err('NC_PIN_FORMAT', `ncPins entry ${k} must be "REF.pin"`);
+          continue;
+        }
+        if (pinPos.size && !pinPos.has(k)) {
+          err('NC_UNKNOWN_PIN', `ncPins entry ${k} does not match any component pin`, { pin: k });
+          continue;
+        }
+        if (Object.prototype.hasOwnProperty.call(pinNets, k)) {
+          err('NC_PIN_IN_NET', `ncPins entry ${k} is also a member of net ${pinNets[k]}`, { pin: k, net: pinNets[k] });
+        }
+        const pos = pinPos.get(k);
+        if (pos) {
+          for (const g of (groups || [])) {
+            const segs = groupSegs(g);
+            let touched = false;
+            for (const s of segs) {
+              if (Array.isArray(s) && s.length >= 4 && pointOnSegment(pos, s)) { touched = true; break; }
+            }
+            if (touched) err('NC_PIN_ON_WIRE', `NC pin ${k} @(${pos.x},${pos.y}) is touched by wire group ${g.key || '?'}`, { pin: k, wire: g.key });
+          }
+        }
+      }
+    }
+
+    // L-077 ⑬: internal-short metadata ([["1","2"],["3","4"]]): at most one pin per group may be in nets;
+    // every other pin of the group must be explicitly NC; a single wire group must not touch two group pins.
+    function assertInternalShortPins(comps = [], nets = [], ncPins = [], groups = []) {
+      const pinNets = buildPinNets(nets);
+      const ncSet = new Set((Array.isArray(ncPins) ? ncPins : (ncPins instanceof Set ? [...ncPins] : [])).map(String));
+      for (const c of (comps || [])) {
+        if (!c) continue;
+        const meta = c.internalConnectedPins;
+        if (!Array.isArray(meta) || meta.length === 0) continue;
+        const ref = compRef(c);
+        const worldPins = (c.worldPins || []).filter((p) => p && p.x != null && p.y != null);
+        const posByPin = new Map(worldPins.map((p) => [String(p.n), { x: Number(p.x), y: Number(p.y) }]));
+        const seenPins = new Set();
+        for (let gi = 0; gi < meta.length; gi++) {
+          const rawGroup = meta[gi];
+          if (!Array.isArray(rawGroup) || rawGroup.length < 2) {
+            err('INTERNAL_SHORT_BAD_META', `component ${ref}: internalConnectedPins[${gi}] must be an array of at least 2 pin numbers`, { ref, group: rawGroup });
+            continue;
+          }
+          const grp = rawGroup.map(String);
+          let bad = false;
+          for (const p of grp) {
+            if (seenPins.has(p)) { err('INTERNAL_SHORT_BAD_META', `component ${ref}: pin ${p} appears more than once in internalConnectedPins`, { ref, pin: p }); bad = true; }
+            seenPins.add(p);
+            if (worldPins.length && !posByPin.has(p)) { err('INTERNAL_SHORT_UNKNOWN_PIN', `component ${ref}: internalConnectedPins references unknown pin ${p}`, { ref, pin: p }); bad = true; }
+          }
+          if (bad) continue;
+          const connected = grp.filter((p) => Object.prototype.hasOwnProperty.call(pinNets, `${ref}.${p}`) && pinNets[`${ref}.${p}`]);
+          if (connected.length > 1) {
+            err('INTERNAL_SHORT_MULTIPLE_CONNECTED', `component ${ref}: internal-short group [${grp.join(',')}] has ${connected.length} pins in nets (${connected.join(',')}); wire ONE representative pin and mark the others NC`, {
+              ref, group: grp, connected: connected.map((p) => `${ref}.${p}`), nets: connected.map((p) => pinNets[`${ref}.${p}`]),
+            });
+          }
+          for (const p of grp) {
+            const inNet = connected.indexOf(p) >= 0;
+            const isNc = ncSet.has(`${ref}.${p}`);
+            if (!inNet && !isNc) {
+              err('INTERNAL_SHORT_PIN_NOT_NC', `component ${ref}: internal-short pin ${p} is neither connected nor explicitly NC (add ${ref}.${p} to ncPins)`, { ref, group: grp, pin: `${ref}.${p}` });
+            }
+          }
+          for (const g of (groups || [])) {
+            const segs = groupSegs(g);
+            const hits = grp.filter((p) => {
+              const wp = posByPin.get(p);
+              return !!wp && segs.some((s) => Array.isArray(s) && s.length >= 4 && pointOnSegment(wp, s));
+            });
+            if (hits.length > 1) {
+              err('INTERNAL_SHORT_SAME_WIRE_GROUP', `wire group ${g.key || '?'} touches ${hits.length} pins (${hits.join(',')}) of internal-short group [${grp.join(',')}] on ${ref}`, { ref, group: grp, pins: hits, wire: g.key });
+            }
+          }
+        }
+      }
+    }
+
+    // L-077 ⑪/⑭: a wire group with exactly ONE component pin and ONE netflag must be one straight
+    // segment (length >= 20). Bent single-pin/single-flag groups are errors (FLAG_UNNECESSARY_DOGLEG).
+    // Other multi-segment groups (multi-pin trees) are allowed by topology; a missing/cosmetic note warns.
+    function assertFlagStubs(flags = [], groups = [], comps = []) {
+      const pinKeys = new Map();
+      for (const c of (comps || [])) {
+        if (!c) continue;
+        const ref = compRef(c);
+        for (const p of (c.worldPins || c.pins || [])) {
+          if (!p || p.x == null || p.y == null) continue;
+          pinKeys.set(KEY(p.x, p.y), `${ref}.${p.n}`);
+        }
+      }
+      for (const g of (groups || [])) {
+        const segs = groupSegs(g);
+        if (!segs.length) continue;
+        const ep = new Set();
+        for (const s of segs) {
+          if (Array.isArray(s) && s.length >= 4) { ep.add(KEY(s[0], s[1])); ep.add(KEY(s[2], s[3])); }
+        }
+        const pinsAt = [];
+        for (const k of ep) if (pinKeys.has(k) && pinsAt.indexOf(pinKeys.get(k)) < 0) pinsAt.push(pinKeys.get(k));
+        const flagsAt = (flags || []).filter((f) => f && ep.has(KEY(f.x, f.y)) && (f.net == null || g.net == null || String(f.net) === String(g.net)));
+        const singlePin = pinsAt.length === 1, singleFlag = flagsAt.length === 1;
+        if (segs.length > 1) {
+          if (singlePin && singleFlag) {
+            err('FLAG_UNNECESSARY_DOGLEG', `wire group ${g.key || '?'} connects single pin ${pinsAt[0]} to single flag ${flagsAt[0].key || flagsAt[0].net} with ${segs.length} segments; use ONE straight segment (rule 15)`, {
+              group: g.key, pin: pinsAt[0], flag: flagsAt[0].key || null, segments: segs.length,
+            });
+          } else {
+            const note = String(g.note == null ? '' : g.note).trim();
+            const allowed = /(避障|障碍|多脚|汇树|分支|合流|母线|共用|拓扑|绕行|avoid|obstacle|branch|tree|bus|topology)/i.test(note);
+            const banned = /(对齐|美观|躲字|好看|align|aesthetic)/i.test(note);
+            if (!note) warn('DOGLEG_NOTE_MISSING', `wire group ${g.key || '?'} has ${segs.length} segments; document the allowed reason (rule 15 ①~④) in wires[].note`, { group: g.key });
+            else if (!allowed && banned) warn('DOGLEG_NOTE_WEAK', `wire group ${g.key || '?'} note "${note}" is only cosmetic; cite a topology/obstacle reason (rule 15 ①~④)`, { group: g.key, note });
+          }
+        } else if (singlePin && singleFlag) {
+          const s = segs[0];
+          const len = Math.abs(Number(s[2]) - Number(s[0])) + Math.abs(Number(s[3]) - Number(s[1]));
+          if (len < 20 - EPS) {
+            err('FLAG_STUB_TOO_SHORT', `wire group ${g.key || '?'}: single pin ${pinsAt[0]} -> flag ${flagsAt[0].key || flagsAt[0].net} length ${len} < 20`, { group: g.key, pin: pinsAt[0], length: len });
+          }
+        }
       }
     }
 
@@ -253,11 +569,13 @@
     return {
       errors, warnings, err, warn, assertGridPoints, assertWireGroups, assertWireConflicts,
       assertCoincidence, assertSymbols, assertOrientations, assertLabels, assertColumn, assertInsideBox,
+      assertFlagDirections, assertSameComponentPinSegments, assertCapPolarity, assertNcPins,
+      assertInternalShortPins, assertFlagStubs,
       summary: () => ({ ok: errors.length === 0, errors, warnings }),
     };
   }
 
-  return { createPreflight, pointOnSegment, collinearOverlap, onGrid, normRot };
+  return { createPreflight, pointOnSegment, collinearOverlap, onGrid, normRot, flagBodyDir, isGroundNetName };
 });
 
 const SPEC = {
@@ -281,6 +599,24 @@ const SPEC = {
     "LED_A",
     "GND"
   ],
+  "netMembers": {
+    "+5V": [
+      "R1.1"
+    ],
+    "LED_A": [
+      "R1.2",
+      "LED1.2"
+    ],
+    "GND": [
+      "LED1.1"
+    ]
+  },
+  "netTypes": {
+    "+5V": "power",
+    "LED_A": "signal",
+    "GND": "ground"
+  },
+  "ncPins": [],
   "components": [
     {
       "ref": "R1",
@@ -314,7 +650,8 @@ const SPEC = {
           "x": 200,
           "y": 180
         }
-      ]
+      ],
+      "internalConnectedPins": []
     },
     {
       "ref": "LED1",
@@ -348,7 +685,8 @@ const SPEC = {
           "x": 260,
           "y": 180
         }
-      ]
+      ],
+      "internalConnectedPins": []
     }
   ],
   "wires": [
@@ -533,9 +871,33 @@ async function readState() {
   return { ws, cs, attrs, srcGroups };
 }
 
+const pinRawId = (p) => { const v = val(p, 'primitiveId', 'getState_PrimitiveId'); return v == null ? '' : String(v); };
+const pinNcState = (p) => {
+  const v = val(p, 'noConnected', 'getState_NoConnected');
+  return v === true ? true : (v === false ? false : null);
+};
+// Real EDA getAllPinsByPrimitiveId() returns pin.primitiveId already as "<compId>-<pinSuffix>" (e.g. "280e05fd932d6c8c-e3"),
+// the same full string that set-nc.js feeds to setNoConnect as pinId. Be tolerant if only the suffix is exposed.
+const pinIdFor = (componentId, pin) => {
+  const raw = pinRawId(pin);
+  if (!raw) return null;
+  return raw.indexOf(componentId + '-') === 0 ? raw : (componentId + '-' + raw);
+};
+const splitPinRef = (s) => {
+  const k = String(s == null ? '' : s);
+  const i = k.indexOf('.');
+  return i < 0 ? [k, ''] : [k.slice(0, i), k.slice(i + 1)];
+};
+
 async function readPins(componentId) {
   const ps = (await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(componentId)) || [];
-  return ps.map((p) => ({ n: String(p.pinNumber ?? p.number ?? p.n ?? ''), x: num(p.x), y: num(p.y) }));
+  return ps.map((p) => ({
+    n: String(p.pinNumber ?? p.number ?? p.n ?? ''),
+    x: num(p.x),
+    y: num(p.y),
+    primitiveId: pinRawId(p),
+    nc: pinNcState(p),
+  }));
 }
 
 const drcSig = (d) => JSON.stringify({
@@ -645,7 +1007,14 @@ try {
   const plannedLabels = (SPEC.labels || []).map((l) => ({ x: l.x, y: l.y, net: l.net, text: l.net }));
   const wireEndpoints = SPEC.wires.flatMap((g) => g.segments.flatMap((s) => [{ x: s[0], y: s[1] }, { x: s[2], y: s[3] }]));
   // preflight 的组结构字段名是 segs（schema 的 wires[].segments 在这里做一次适配）
-  const pfGroups = SPEC.wires.map((g) => ({ key: g.key, net: g.net, segs: g.segments }));
+  const pfGroups = SPEC.wires.map((g) => ({ key: g.key, net: g.net, segs: g.segments, note: g.note }));
+  const netsDetailed = Object.keys(SPEC.netMembers || {}).map((nm) => ({ name: nm, members: SPEC.netMembers[nm] || [] }));
+  const netTypes = SPEC.netTypes || {};
+  const groundNets = [...new Set([
+    ...(SPEC.flags || []).filter((f) => f && f.type !== 'Power').map((f) => f.net),
+    ...Object.keys(netTypes).filter((nm) => ['ground', 'gnd', 'earth', 'power_ground'].indexOf(String(netTypes[nm]).toLowerCase()) >= 0),
+  ])];
+  const ncList = Array.isArray(SPEC.ncPins) ? SPEC.ncPins : [];
   const allPlannedPoints = [
     ...SPEC.components.map((c) => ({ x: c.x, y: c.y, label: c.ref })),
     ...plannedPins,
@@ -660,9 +1029,14 @@ try {
     pf.assertWireConflicts([g], others);
   }
   pf.assertOrientations(SPEC.components.map((c) => ({ des: c.ref, rot: c.rotation, kind: c.kind })));
+  pf.assertSameComponentPinSegments(pfGroups, SPEC.components);
+  pf.assertCapPolarity(SPEC.components, netsDetailed, groundNets);
+  pf.assertNcPins(SPEC.components, netsDetailed, ncList, pfGroups);
+  pf.assertInternalShortPins(SPEC.components, netsDetailed, ncList, pfGroups);
+  pf.assertFlagStubs(SPEC.flags, pfGroups, SPEC.components);
   pf.assertCoincidence(plannedPins, []);
   pf.assertLabels(plannedLabels);
-  pf.assertSymbols(SPEC.flags, wireEndpoints, plannedPins);
+  pf.assertSymbols(SPEC.flags, wireEndpoints, plannedPins, pfGroups);
   pf.assertInsideBox(allPlannedPoints, SPEC.box, SPEC.margin, SPEC.id);
   {
     const pk = new Set(plannedPins.map((p) => `${p.x},${p.y}`));
@@ -697,7 +1071,7 @@ try {
       if (live.length > 1) pf.err('DUPLICATE_EXISTING_REF', `${live.length} existing components use designator ${c.ref}`);
       keepComponents.push({ ref: c.ref, present: true, id: cid, x: compX(lc), y: compY(lc), rot: compRot(lc), posOk, lcsc: lcscLive, lcscOk, duplicateCount: live.length });
     }
-    out.keep = { components: keepComponents, wires: [], flags: [], labels: [] };
+    out.keep = { components: keepComponents, wires: [], flags: [], labels: [], ncPins: [] };
 
     const srcEntries = Object.entries(st0.srcGroups);
     for (const g of SPEC.wires) {
@@ -725,6 +1099,32 @@ try {
       if (!ok) pf.err('KEEP_FLAG_MISMATCH', `KEEP: flag ${f.key} (${f.type} ${f.net} @${f.x},${f.y} rot${normRot(f.rot)}) not found exactly once (found ${hits.length})`);
       if (ok && !nameOk) pf.err('KEEP_FLAG_NAME_MISMATCH', `KEEP: flag ${f.key} (${f.type} ${f.net}) Name visibility mismatch (showName=${!!f.showName})`, names);
       out.keep.flags.push({ key: f.key, type: f.type, net: f.net, ok, nameOk, id: fid, names });
+    }
+    // KEEP: read-only verification of explicit No-Connect pins (pin.noConnected / getState_NoConnected()).
+    for (const refPin of ncList) {
+      const parts = splitPinRef(refPin);
+      const ref = parts[0], pinNo = parts[1];
+      const live = (existingDesignators[ref] || [])[0];
+      const cid = live ? compId(live) : null;
+      let pin = null;
+      if (cid) {
+        try { const ps = await readPins(cid); pin = ps.find((p) => p.n === pinNo) || null; } catch (e) { pin = null; }
+      }
+      const state = pin ? pin.nc : null;
+      let ok;
+      if (!cid || !pin) {
+        ok = false;
+        pf.err('KEEP_NC_MISMATCH', `KEEP: NC pin ${refPin} not found on existing component ${ref}`, { ref, pin: pinNo });
+      } else if (state === true) {
+        ok = true;
+      } else if (state === false) {
+        ok = false;
+        pf.err('KEEP_NC_MISMATCH', `KEEP: existing pin ${refPin} has noConnected=false; expected explicit NC`);
+      } else {
+        ok = true;
+        pf.warn('NC_READBACK_UNAVAILABLE', `KEEP: NC pin ${refPin}: pin object exposes neither noConnected nor getState_NoConnected; NC state cannot be read back`);
+      }
+      out.keep.ncPins.push({ pin: refPin, componentId: cid, noConnected: state, ok });
     }
     out.keepVerified = pf.errors.length === 0;
     out.drc = {
@@ -845,6 +1245,93 @@ try {
   }
   mark('pinVerify', { ok: true });
 
+  // ---------- 6b. explicit No-Connect pins: sch_SourcePin.setNoConnect + noConnected readback ----------
+  const schematicForNc = SPEC.schematicName || 'Schematic1';
+  out.ncOps = [];
+  out.ncReadback = [];
+  if (ncList.length) {
+    let ncFailed = false;
+    for (const refPin of ncList) {
+      const parts = splitPinRef(refPin);
+      const ref = parts[0], pinNo = parts[1];
+      const cc = out.created.components.find((c) => c.ref === ref && c.id);
+      if (!cc) { pf.err('NC_COMPONENT_MISSING', `NC pin ${refPin}: component ${ref} was not created`); ncFailed = true; continue; }
+      let ps = [];
+      try { ps = await readPins(cc.id); }
+      catch (e) { pf.err('NC_PIN_READ_FAILED', `NC pin ${refPin}: readPins failed: ${String((e && e.message) || e).slice(0, 160)}`); ncFailed = true; continue; }
+      const pin = ps.find((p) => p.n === pinNo);
+      let pinId = pin ? pinIdFor(cc.id, pin) : null;
+      if (!pinId) {
+        // Fallback for an API shape where getAllPinsByPrimitiveId() omits pin.primitiveId: sch_SourcePin.getGeometry() lists pinId per pinNumber.
+        try {
+          const g = await eda.sch_SourcePin.getGeometry({ projectId: pid, schematicName: schematicForNc, pageName, primitiveId: cc.id });
+          const arr = g && (g.value || g.data || g);
+          if (Array.isArray(arr)) {
+            const hit = arr.find((x) => String(x.pinNumber ?? x.number ?? x.n ?? '') === pinNo);
+            if (hit && hit.pinId) {
+              const raw = String(hit.pinId);
+              pinId = raw.indexOf(cc.id + '-') === 0 ? raw : (cc.id + '-' + raw);
+            }
+          }
+        } catch (e) { /* reported below */ }
+      }
+      if (!pinId) {
+        pf.err('NC_PIN_ID_UNRESOLVED', `NC pin ${refPin}: cannot resolve pinId (pin.primitiveId missing and getGeometry fallback returned nothing)`);
+        ncFailed = true;
+        continue;
+      }
+      let r = null, err = null;
+      try {
+        r = await eda.sch_SourcePin.setNoConnect({
+          projectId: pid, schematicName: schematicForNc, pageName,
+          primitiveId: String(cc.id), pinId, noConnect: true,
+        });
+      } catch (e) { err = String((e && e.message) || e).slice(0, 240); }
+      const okRet = !err && !(r && r.ok === false);
+      let ret = null;
+      try { ret = r === undefined ? null : JSON.parse(JSON.stringify(r)); } catch (e) { ret = String(r).slice(0, 200); }
+      out.ncOps.push({ pin: refPin, ref, componentId: String(cc.id), pinId, ok: okRet, ret, err: err || null });
+      if (!okRet) {
+        pf.err('NC_SET_FAILED', `NC pin ${refPin}: sch_SourcePin.setNoConnect failed: ${err || JSON.stringify(r).slice(0, 200)}`);
+        ncFailed = true;
+        break;
+      }
+      await sleep(220);
+    }
+    await sleep(900);
+    await eda.sch_Document.waitForAllDocsConsistent().catch(() => null);
+    mark('setNc', { count: out.ncOps.length, failed: ncFailed });
+    if (ncFailed || pf.errors.length) {
+      out.aborted = true; out.abortReason = 'NC_SET_FAILED'; out.save = false;
+      return finish();
+    }
+    // Read back after the SourcePin write has settled (no wires/save yet).
+    let ncVerifyFailed = false;
+    for (const op of out.ncOps) {
+      const pinNo = splitPinRef(op.pin)[1];
+      let ps = [];
+      try { ps = await readPins(op.componentId); } catch (e) { ps = []; }
+      const pin = ps.find((p) => p.n === pinNo);
+      const state = pin ? pin.nc : null;
+      let ok;
+      if (state === true) ok = true;
+      else if (state === null) {
+        ok = op.ok;
+        pf.warn('NC_READBACK_UNAVAILABLE', `NC pin ${op.pin}: pin object exposes neither noConnected nor getState_NoConnected; relying on setNoConnect return ok`);
+      } else {
+        ok = false;
+        pf.err('NC_READBACK_MISMATCH', `NC pin ${op.pin} readback noConnected=${state}; expected true`, { pin: op.pin, componentId: op.componentId });
+        ncVerifyFailed = true;
+      }
+      out.ncReadback.push({ pin: op.pin, componentId: op.componentId, pinId: op.pinId, noConnected: state, ok });
+    }
+    mark('ncReadback', { ok: !ncVerifyFailed, count: out.ncReadback.length });
+    if (ncVerifyFailed || pf.errors.length) {
+      out.aborted = true; out.abortReason = 'NC_VERIFY_FAILED'; out.save = false;
+      return finish();
+    }
+  }
+
   // ---------- 7. create wire groups: ONE create(segments, net) call per group ----------
   const wireIdByKey = {};
   let wireFailed = false;
@@ -963,7 +1450,23 @@ try {
   const st2 = await readState();
   out.after = { components: st2.cs.length, wires: st2.ws.length, attrs: st2.attrs.length };
   let okAllGroups = true, okAllFlags = true, okAllComponents = true;
-  out.readback = { components: [], groups: [], flags: [], labels: [] };
+  let okAllNc = true;
+  out.readback = { components: [], groups: [], flags: [], labels: [], ncPins: [] };
+
+  // NC pins: post-save readback of noConnected (NC pins are never part of any wire group / net).
+  for (const op of (out.ncOps || [])) {
+    const pinNo = splitPinRef(op.pin)[1];
+    let ps = [];
+    try { ps = await readPins(op.componentId); } catch (e) { ps = []; }
+    const pin = ps.find((p) => p.n === pinNo);
+    const state = pin ? pin.nc : null;
+    let ok;
+    if (state === true) ok = true;
+    else if (state === null) { ok = true; pf.warn('NC_READBACK_UNAVAILABLE', `NC pin ${op.pin}: post-save pin object exposes neither noConnected nor getState_NoConnected`); }
+    else { ok = false; pf.err('NC_READBACK_MISMATCH', `NC pin ${op.pin} post-save readback noConnected=${state}; expected true`, { pin: op.pin, componentId: op.componentId }); }
+    if (!ok) okAllNc = false;
+    out.readback.ncPins.push({ pin: op.pin, componentId: op.componentId, pinId: op.pinId, noConnected: state, ok });
+  }
 
   for (const cc of out.created.components) {
     const live = st2.cs.find((c) => compId(c) === cc.id);
@@ -1021,7 +1524,8 @@ try {
   out.okAllGroups = okAllGroups;
   out.okAllFlags = okAllFlags;
   out.okAllComponents = okAllComponents;
-  mark('readback', { okAllGroups, okAllFlags, okAllComponents });
+  out.okAllNc = okAllNc;
+  mark('readback', { okAllGroups, okAllFlags, okAllComponents, okAllNc });
 
   const drcAfterRun = await runDrc();
   if (drcAfterRun.ok) {

@@ -1,0 +1,190 @@
+{
+ "ok": true,
+ "value": {
+  "steps": [
+   {
+    "k": "closeP1",
+    "closed": true
+   },
+   {
+    "k": "renameP1",
+    "r": true
+   },
+   {
+    "k": "createRename",
+    "uuid": "88902fbb7c8eba23",
+    "name": "主控与下载复位",
+    "r": true
+   },
+   {
+    "k": "createRename",
+    "uuid": "394c8e9db00ce82c",
+    "name": "扩展排针与指示",
+    "r": true
+   },
+   {
+    "k": "createRename",
+    "uuid": "4476396133677876",
+    "name": "项目明细表",
+    "r": true
+   }
+  ],
+  "writeCalls": [
+   {
+    "mid": "modifySchematicPageTitleBlock",
+    "pageUuid": "01e8a8f033fb9259",
+    "value": false,
+    "r": true
+   },
+   {
+    "mid": "save",
+    "pageUuid": "01e8a8f033fb9259",
+    "r": true
+   },
+   {
+    "mid": "modifySchematicPageName",
+    "pageUuid": "01e8a8f033fb9259",
+    "name": "USB-C供电与LDO",
+    "r": true
+   },
+   {
+    "mid": "createSchematicPage",
+    "ret": "88902fbb7c8eba23",
+    "wantedName": "主控与下载复位"
+   },
+   {
+    "mid": "modifySchematicPageName",
+    "pageUuid": "88902fbb7c8eba23",
+    "name": "主控与下载复位",
+    "r": true
+   },
+   {
+    "mid": "createSchematicPage",
+    "ret": "394c8e9db00ce82c",
+    "wantedName": "扩展排针与指示"
+   },
+   {
+    "mid": "modifySchematicPageName",
+    "pageUuid": "394c8e9db00ce82c",
+    "name": "扩展排针与指示",
+    "r": true
+   },
+   {
+    "mid": "createSchematicPage",
+    "ret": "4476396133677876",
+    "wantedName": "项目明细表"
+   },
+   {
+    "mid": "modifySchematicPageName",
+    "pageUuid": "4476396133677876",
+    "name": "项目明细表",
+    "r": true
+   },
+   {
+    "mid": "modifySchematicPageTitleBlock",
+    "pageUuid": "01e8a8f033fb9259",
+    "name": "USB-C供电与LDO",
+    "value": false,
+    "r": true
+   },
+   {
+    "mid": "save",
+    "pageUuid": "01e8a8f033fb9259",
+    "name": "USB-C供电与LDO",
+    "r": true
+   },
+   {
+    "mid": "modifySchematicPageTitleBlock",
+    "pageUuid": "88902fbb7c8eba23",
+    "name": "主控与下载复位",
+    "value": false,
+    "r": true
+   },
+   {
+    "mid": "save",
+    "pageUuid": "88902fbb7c8eba23",
+    "name": "主控与下载复位",
+    "r": true
+   },
+   {
+    "mid": "modifySchematicPageTitleBlock",
+    "pageUuid": "394c8e9db00ce82c",
+    "name": "扩展排针与指示",
+    "value": false,
+    "r": true
+   },
+   {
+    "mid": "save",
+    "pageUuid": "394c8e9db00ce82c",
+    "name": "扩展排针与指示",
+    "r": true
+   },
+   {
+    "mid": "modifySchematicPageTitleBlock",
+    "pageUuid": "4476396133677876",
+    "name": "项目明细表",
+    "value": true,
+    "r": true
+   },
+   {
+    "mid": "save",
+    "pageUuid": "4476396133677876",
+    "name": "项目明细表",
+    "r": true
+   }
+  ],
+  "errors": [],
+  "ok": true,
+  "expectedProjectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "current": {
+   "uuid": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "friendlyName": "ESP32-C3 最小系统板 · 原理图",
+   "name": "/ESP32-C3 最小系统板 · 原理图"
+  },
+  "schematicUuid": "89f2512ebeedd9aa",
+  "beforePages": [
+   {
+    "uuid": "01e8a8f033fb9259",
+    "name": "P1",
+    "showTitleBlock": true,
+    "parentSchematicUuid": "89f2512ebeedd9aa"
+   }
+  ],
+  "finalPages": [
+   {
+    "uuid": "01e8a8f033fb9259",
+    "name": "USB-C供电与LDO",
+    "showTitleBlock": false,
+    "pageNo": null,
+    "parentSchematicUuid": "89f2512ebeedd9aa"
+   },
+   {
+    "uuid": "88902fbb7c8eba23",
+    "name": "主控与下载复位",
+    "showTitleBlock": false,
+    "pageNo": null,
+    "parentSchematicUuid": "89f2512ebeedd9aa"
+   },
+   {
+    "uuid": "394c8e9db00ce82c",
+    "name": "扩展排针与指示",
+    "showTitleBlock": false,
+    "pageNo": null,
+    "parentSchematicUuid": "89f2512ebeedd9aa"
+   },
+   {
+    "uuid": "4476396133677876",
+    "name": "项目明细表",
+    "showTitleBlock": true,
+    "pageNo": null,
+    "parentSchematicUuid": "89f2512ebeedd9aa"
+   }
+  ],
+  "activeAfter": {
+   "name": "USB-C供电与LDO",
+   "tab": "01e8a8f033fb9259@d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa"
+  }
+ },
+ "logs": [],
+ "durationMs": 23323
+}

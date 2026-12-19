@@ -3,7 +3,7 @@
 | 项 | 值 |
 |---|---|
 | 文档编号 | REQ-C2P-001 |
-| 版本 | v1.0 草案 |
+| 版本 | v1.1 草案（2026-12-20 L-077 规范修订同步：netflag 朝向/直连优先、内部短接代表脚+NC、电容按 world pin/网络判极性、真落盘≠可读性/极性合格） |
 | 日期 | 2026-12-20 |
 | 状态 | 待用户确认；对应 **E37**（未开始 · 不自动执行） |
 | 首个试点 | USB 拓展坞原件 `c963cd81…` 的**副本**（不是原件本体） |
@@ -112,7 +112,9 @@
 - **按功能簇分页**：优先按功能、信号流、供电域划分；不按坐标网格机械切页。
 - **每页 2~3 簇**：单簇独占一页允许；不把单簇拆成多页；不超过 3 簇/页（除非用户明确要求）。
 - **跨页网络最小化**：能用同页直连的就不跨页；跨页只保留必要的电源/地/总线/接口信号。
-- **去耦跟随 IC**：去耦/滤波电容与对应 IC 同页，不单独拆走；电源符号/地符号遵循硬约束 15/17（Power/Ground、就近/同侧）。
+- **去耦跟随 IC**：去耦/滤波电容与对应 IC 同页，不单独拆走；电源符号/地符号遵循硬约束 15/17（Power/Ground、就近/同侧）。**电容极性按实际 world pin 与网络判定（AGENTS 18）**：非地端（+5V/+3V3/EN 等）在上、GND 在下；本库 `pin1=(-20,0)` 需 `rot270` 才 pin1 朝上，电容挂在电源轨下方。分页重排不得把电容翻成 GND 在上；翻正须同时下移本体 40 保持非地端引脚在电源轨上，不能只改 rot。
+- **netflag 朝向与直连优先（AGENTS 15/17，L-077）**：单脚—单 flag 默认单段直线，flag 本体必须背向最后一段来线（竖直来线按来向选 `rot0/180`，不得一律 rot0）；折线仅用于同网多脚汇树/分支、避障、共用电源符号/母线且直连迫使绕行等情形，并须记录理由。分页时不得为标签成列/躲字/“整齐”加折线，也不得为共用 1 个符号把不同侧 GND 长绕线硬串。
+- **内部短接引脚 canonical（AGENTS 17，L-077）**：四脚轻触按键 SW1/SW2 的 1–2、3–4 各自内部短接；每组只取一个代表脚入网（SW1.1=EN、SW1.3=GND；SW2.1=IO9、SW2.3=GND），同组余脚显式 NC（`ncPins` + 落盘 `setNoConnect` 回读），外部不得重复并线/桥接。分页复制/重排不得丢失 NC 属性，也不得把 NC 脚重新写入 `nets[]`；expected 连接数按 canonical 计（内部短接余脚不计入必需连接）。
 - **网络名不变**：跨页不得重命名网络；不得通过改名“制造”连通；必须用全局同名标签/netflag。
 - **页名唯一且可读**：功能名 + 对象，如 `USB-C输入与主控`、`下游USB口`；页序按阅读/信号流顺序。
 - **标题栏**：电路页 `showTitleBlock=false`；只保留一张专用明细页 `showTitleBlock=true`（硬约束 13）。
@@ -158,11 +160,11 @@
 | FR-04 | 写前生成副本并保存完整备份；原件保持只读 | 副本 UUID/路径、备份校验；原件快照对比 |
 | FR-05 | 分页落地使用已实测的 E22 路径：`copySchematicPage` + 前端 Primitive 删除/移动/创建 + 保存；ONLINE 不得用不持久的 Source 写 | 应用 JSON、回读源数据、save true |
 | FR-06 | 副本位号必须映射回 `orig_des`；位号全局唯一；值/封装/属性不被分页改动 | 位号清单对比；`orig_des` 映射表 |
-| FR-07 | 跨页网络必须用全局同名标签/netflag；网络名不变；电源/地遵循 netflag 规则 | 跨页网络表；`netMap` 逐键 0 diff |
+| FR-07 | 跨页网络必须用全局同名标签/netflag；网络名不变；电源/地遵循 netflag 规则（单脚—单 flag 直连、本体背向来线、就近/同侧）；内部短接脚按代表脚入网+余脚显式 NC，外部不并线 | 跨页网络表；`netMap` 逐键 0 diff；AGENTS 15/17/19⑩⑪⑬ |
 | FR-08 | 分页后页名/页序/标题栏符合约束 13；电路页隐藏明细表，专用明细页保留 | `getSchematicPageInfo().showTitleBlock`；重开复核 |
-| FR-09 | 运行全量验收：`netMap`、DRC、`wire-audit`、`wire-graph-audit`、`check-coincide`、`blind-check`、`round-accept`、`renderRegion`、重开 | 证据 JSON/PNG；`round-accept` PASS 或仅登记已知存量 |
-| FR-10 | 页面内标签成列/成行、无重合、不压字、不悬空；导线几何按源 LINE 审计 | `blind-check`、`wire-audit`、`graph`、`coincide`、渲染 |
-| FR-11 | 生成器/脚本可重复执行或明确前置检查；失败不落盘、可回滚 | `preflight errors=[]`；幂等/恢复记录 |
+| FR-09 | 运行全量验收：`netMap`、DRC、`wire-audit`、`wire-graph-audit`、`check-coincide`、`blind-check`、`round-accept`、`renderRegion`、重开；**并叠加 L-077 可读性/极性/内部短接机判（AGENTS 19 ⑩~⑮）** | 证据 JSON/PNG；`round-accept` PASS 或仅登记已知存量；新机判 0 违例；**真落盘/DRC 0/netMap 一致 ≠ 可读性/极性合格** |
+| FR-10 | 页面内标签成列/成行、无重合、不压字、不悬空；导线几何按源 LINE 审计；netflag 本体不压线、单脚—单 flag 为单段直线（折线有理由）；电容非地端在上、GND 在下 | `blind-check`、`wire-audit`、`graph`、`coincide`、新 preflight/审计、渲染目检 |
+| FR-11 | 生成器/脚本可重复执行或明确前置检查；失败不落盘、可回滚；preflight 覆盖 5 栅格/正交/组语义/冲突/重合/符号朝向/电容极性/直连/内部短接+NC/折线理由 | `preflight errors=[]`；幂等/恢复记录；AGENTS 19 |
 | FR-12 | 文档回写：方法、坑、案例、证据和待办编号 | `docs/log.md`、`execution-plan.md`、`cli-playbook.md`/方法文档、`pending-flows.md`、`scripts/README.md` |
 
 ## 9. `page-plan.json` 建议 schema
@@ -242,7 +244,7 @@
 3. `wire-audit` / `wire-graph-audit` / `check-coincide` 全 0（已知非缺陷按历史记录 WARN 并说明）；
 4. `blind-check` B2~B5 为 0；B1 仅允许已知 netflag Name 伪影；
 5. 页名/页序/标题栏符合约束 13；`showTitleBlock` 只有专用明细页 true；
-6. `renderRegion` 目检无压线、标签成列/成行、页面留白足够；
+6. `renderRegion` 目检无压线、标签成列/成行、页面留白足够；并逐项确认：netflag 本体背向来线、单脚—单 flag 直连无无理由折线、去耦/滤波电容非地端在上且 GND 在下（本库 `pin1=(-20,0)` 时 `rot270`）、四脚内部短接按键仅代表脚入网且余脚显式 NC、无外部并线；
 7. 重开复核（新会话/重开页）计数、DRC、netMap 一致；
 8. 原件未被修改；副本可回滚；证据完整；
 9. 方法/坑/案例回写文档。
@@ -287,6 +289,10 @@
 | 写超时/并发 | 残线/叠 Name | 单写者、整折线一次 create、超时只读探测 |
 | 历史 `SCHEMA_REQUIRED` | 误判写坏 | 采用 `--lenient true`；严格计数不得新增 |
 | 过度分页 | 页数多、跨页标签多 | 每页 2~3 簇；先 2 页试点，不追求页数 |
+| netflag 本体压来线 / 单脚加折线（L-077） | DRC 0、netMap 正确仍不可读 | 按 AGENTS 15/17：本体背向最后一段来线；单脚—单 flag 单段直线，折线须有拓扑/避障理由并记录 |
+| 四脚按键内部短接脚被外部并线（L-077） | 冗余连接、桥接段被 EDA 丢弃风险 | 登记 `internalConnectedPins`；每组代表脚入网+余脚显式 NC；外部不并线；按 AGENTS 17/19⑬ 机判 |
+| 电容 rot90 上下颠倒（L-077） | GND 在上、正端在下，极性不合格 | 按 world pin 与网络判极性；本库 pin1=(-20,0) 用 rot270，挂电源轨下方；翻正同时下移 40，不能只改 rot（AGENTS 18/19⑫） |
+| `expected` 自证循环（L-077） | 生成器把内部短接余脚都写进 nets，gate 奖励错误布线 | expected 按 canonical 连接生成（内部短接余脚不计入必需连接）；独立审计四类缺陷 |
 
 **待用户确认：**
 

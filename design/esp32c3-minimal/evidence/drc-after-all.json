@@ -1,0 +1,66 @@
+{
+ "ok": true,
+ "value": {
+  "total": 2,
+  "byType": {
+   "warn": 2
+  },
+  "items": [
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "ATTRMATCHCODE",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "ATTRMATCHCODE",
+     "primitives": [
+      {
+       "primitiveId": "c8d4fb6e8f0ffda7",
+       "sheet": "668acfa8456ee81d",
+       "name": "C1($1I13)"
+      },
+      {
+       "primitiveId": "b0c849df4c9ce9a0",
+       "sheet": "668acfa8456ee81d",
+       "name": "C2($1I16)"
+      },
+      {
+       "primitiveId": "20d16cea05737e8e",
+       "sheet": "ba72b7c35aca512b",
+       "name": "C5($2I5)"
+      }
+     ]
+    }
+   },
+   {
+    "type": "warn",
+    "desc": null,
+    "rule": "CHECKFLOATPIN",
+    "pid": null,
+    "raw": {
+     "type": "warn",
+     "rule": "CHECKFLOATPIN",
+     "primitives": [
+      {
+       "primitiveId": "a87a5a464f3dc150-e19",
+       "sheet": "668acfa8456ee81d",
+       "designator": "J1",
+       "name": "B8"
+      },
+      {
+       "primitiveId": "a87a5a464f3dc150-e35",
+       "sheet": "668acfa8456ee81d",
+       "designator": "J1",
+       "name": "A8"
+      }
+     ]
+    }
+   }
+  ],
+  "wireNets": [],
+  "emptyNetWires": []
+ },
+ "logs": [],
+ "durationMs": 1322
+}

@@ -39,14 +39,38 @@ python scripts/design/schema_validate.py examples/requirements examples/selectio
 - 一个 `cluster` 的 `wires` 中每个条目是一棵连通树；`segments` 为 `[x1,y1,x2,y2]` 列表，端点落 5 栅格。
 - `nets[].members` 用 `REF.pin`；每个 pin 只属于一个 net。
 - 电源/地用 `flags`（`Power`/`Ground`/`AnalogGround`/`ProtectGround`），信号网用 `labels`。
-- 电容（`kind=cap`）旋转 90/270，电阻/二极管/LED 0/180；`cluster_generator` 会在落盘前断言。
+- **电容极性按 world pin 判定（L-077）**：`selection_to_wiring` 对 `kind=cap` 保持竖直
+  （`rotation` 90/270），并让 **pin 1 在屏幕上方（world y 更大）**：按未旋转符号的
+  `pin1.x`/`pin2.x` 相对位置选——pin 1 在左（`pin1.x < pin2.x`，本库
+  `pin1=(-20,0)`/`pin2=(20,0)`）用 **rot270**（`R270(-20,0)=(0,+20)`，pin 1 在上、pin 2 在下）；
+  pin 1 在右（`pin1.x > pin2.x`）用 **rot90**。不再默认 rot90（旧默认会把本库电容 pin 1 放到
+  `(0,-20)` 屏幕下方、GND 在上）。省略 rotation 或请求 0/180 都归一为正确的朝上竖直方向；
+  显式请求 90/270 但方向反极性的（如本库电容请求 90）会被纠正为朝上方向，并在 `warnings[]`
+  记一条 `cap_polarity_corrected`（含 `ref/requested/rotation`），不产生反极性输出、不进
+  `unresolved`。缺 pin 1/2 或 `pin1.x == pin2.x`（如合成例子中本来已竖直的 `(0,-15)/(0,15)`）
+  没有左右信息，保留兼容回退：显式 90/270 保留，否则 90。电阻/二极管/LED 0/180；
+  `validate_plan` 会检查该 pin1-up 方向，`cluster_generator` 落盘前另有极性断言（见其实现）。
+- **netflag 自动放置（L-077）**：特殊网每簇恰 1 个 flag。flag 的 `rot` 按锚点处**最后一段来线**
+  选，使符号本体在来线反侧：竖直来线时 `Power` rot0 本体 +y（朝上）/ rot180 本体 −y（朝下）；
+  `Ground`/`AnalogGround`/`ProtectGround` rot0 本体 −y / rot180 本体 +y；水平来线保持默认竖直
+  rot0（本体与来线垂直）。即线在锚点下方→本体朝上（Power rot0 / Ground 类 rot180）；线在锚点
+  上方→本体朝下（Power rot180 / Ground 类 rot0）。**单脚 + 单 flag** 的 WIRE 组固定为一条与引脚
+  同 x 或同 y 的正交直线段（默认 20 单位，长度 ≥20，两端恰为引脚与 flag），不产生无理由折线；
+  无法直放时该网进 `unresolved`（`flag_placement_failed`），不会退化成折线。多脚电源/地树由
+  树上引一条直线 stub 挂 flag（必要时直接把 flag 放到已有空闲线端），同样按来线选 rot。`validate_plan` 对
+  flag 本体同侧/水平来线非 rot0、单脚直连的多段或过短 stub 报错。
 
 ## 已实测与未实测
 
 - 已实测（离线）：`tests/test_schema_validate.py` 174、`tests/test_requirements_selection.py` 17、
-  `tests/test_selection_to_wiring.py` 20、`tests/test_cluster_to_pages.py` 19、
+  `tests/test_selection_to_wiring.py` 23、`tests/test_cluster_to_pages.py` 19、
   `tests/test_cluster_generator.py` 29（含 Node mock EDA 状态机）。
 - `examples/pipeline/ldo-led` 与 `examples/pipeline/uno-like-clustered` 由 `run_pipeline.py` 生成并通过 schema 校验。
+- **L-077 行为变化/示例状态**：`examples/wiring` 三份合成例子的电容引脚是已竖直的 `(0,-15)/(0,15)`，
+  走 legacy 回退，输出保持不变；`examples/pipeline/ldo-led` 使用真实库电容 `(-20,0)/(20,0)`，重新
+  生成后 C1/C2 为 rot270（旧 committed `wiring-plan.json` 是 rot90 的历史派生产物，需由 lead 授权
+  后重生成），布线为 tier-2 允许交叉、`unresolved=0`。旧输入若显式写 `rotation:90` 会给电容带来
+  `cap_polarity_corrected` warning；依赖“显式 90 保持 90”的调用方需按新语义调整。
 - **未实测**：`cluster_generator` 产出的 apply JS 尚未在真实 `lceda-pro` 会话执行（只做了离线
   mock EDA）；实际落盘前必须在副本上按 `snapshot → apply → 回读 → DRC → gate` 验收。
 - `selection_to_wiring` 的密集布线允许在 Tier-2 使用无节点的异网正交交叉（记录为 `wiringCrossings`），

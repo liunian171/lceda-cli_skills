@@ -1,0 +1,380 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "c12-ldo",
+  "name": "5V→3.3V 稳压与输入/输出去耦",
+  "page": 1,
+  "pageName": "USB-C供电与LDO",
+  "title": "AMS1117-3.3；U2.3=VIN/+5V，U2.2/U2.4=VOUT/+3V3，U2.1=GND；C1/C3 输入、C2/C4 输出去耦竖放",
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "pageUuid": "01e8a8f033fb9259",
+  "schematicName": "Schematic1",
+  "box": [
+    20,
+    480,
+    790,
+    760
+  ],
+  "margin": 20,
+  "components": [
+    {
+      "ref": "C1",
+      "partKey": "CAP_10U",
+      "lcsc": "C2922480",
+      "name": "CL21A106KAYNNNE_C2922480",
+      "x": 220,
+      "y": 570,
+      "rotation": 270,
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "partKey": "CAP_100N",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "x": 260,
+      "y": 570,
+      "rotation": 270,
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "partKey": "LDO",
+      "lcsc": "C2891839",
+      "name": "AMS1117-3.3",
+      "x": 430,
+      "y": 600,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "1",
+          "name": "ADJ(GND)",
+          "x": -60,
+          "y": 10,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "VOUT",
+          "x": -60,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "3",
+          "name": "VIN",
+          "x": -60,
+          "y": -10,
+          "side": "left"
+        },
+        {
+          "n": "4",
+          "name": "VOUT",
+          "x": 50,
+          "y": 0,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "partKey": "CAP_10U",
+      "lcsc": "C2922480",
+      "name": "CL21A106KAYNNNE_C2922480",
+      "x": 600,
+      "y": 580,
+      "rotation": 270,
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "ref": "C4",
+      "partKey": "CAP_100N",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "x": 640,
+      "y": 580,
+      "rotation": 270,
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "+5V",
+      "members": [
+        "C1.1",
+        "C3.1",
+        "U2.3"
+      ]
+    },
+    {
+      "name": "+3V3",
+      "members": [
+        "C2.1",
+        "C4.1",
+        "U2.2",
+        "U2.4"
+      ]
+    },
+    {
+      "name": "GND",
+      "members": [
+        "C1.2",
+        "C3.2",
+        "U2.1",
+        "C2.2",
+        "C4.2"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "key": "g_in_5v",
+      "net": "+5V",
+      "segments": [
+        [
+          130,
+          590,
+          220,
+          590
+        ],
+        [
+          220,
+          590,
+          260,
+          590
+        ],
+        [
+          260,
+          590,
+          370,
+          590
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_in_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          220,
+          550,
+          260,
+          550
+        ],
+        [
+          220,
+          550,
+          190,
+          550
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_ldo_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          370,
+          610,
+          370,
+          680
+        ]
+      ]
+    },
+    {
+      "key": "g_out_3v3",
+      "net": "+3V3",
+      "segments": [
+        [
+          370,
+          600,
+          340,
+          600
+        ],
+        [
+          340,
+          600,
+          340,
+          730
+        ],
+        [
+          340,
+          730,
+          570,
+          730
+        ],
+        [
+          570,
+          730,
+          570,
+          600
+        ],
+        [
+          570,
+          600,
+          600,
+          600
+        ],
+        [
+          480,
+          600,
+          570,
+          600
+        ],
+        [
+          600,
+          600,
+          640,
+          600
+        ],
+        [
+          640,
+          600,
+          740,
+          600
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_out_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          600,
+          560,
+          640,
+          560
+        ],
+        [
+          640,
+          560,
+          700,
+          560
+        ],
+        [
+          700,
+          560,
+          700,
+          530
+        ],
+        [
+          700,
+          530,
+          740,
+          530
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    }
+  ],
+  "flags": [
+    {
+      "key": "f_in_5v",
+      "type": "Power",
+      "net": "+5V",
+      "x": 130,
+      "y": 590,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_in_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 190,
+      "y": 550,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_ldo_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 370,
+      "y": 680,
+      "rot": 180,
+      "showName": true
+    },
+    {
+      "key": "f_out_3v3",
+      "type": "Power",
+      "net": "+3V3",
+      "x": 740,
+      "y": 600,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_out_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 740,
+      "y": 530,
+      "rot": 0,
+      "showName": true
+    }
+  ],
+  "labels": []
+}

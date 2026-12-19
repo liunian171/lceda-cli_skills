@@ -1,0 +1,1667 @@
+{
+ "ok": true,
+ "value": {
+  "pid": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "pages": {
+   "P1": [
+    {
+     "id": "32cecc7ea2099d66",
+     "ctype": "sheet",
+     "net": "",
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "b90905db38d2ab59",
+       "key": "Name",
+       "val": "",
+       "x": null,
+       "y": 0,
+       "rot": null,
+       "vis": null
+      }
+     ]
+    },
+    {
+     "id": "a87a5a464f3dc150",
+     "des": "J1",
+     "ctype": "part",
+     "net": "",
+     "x": 100,
+     "y": 220,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "d5c23326e082f8dc",
+       "key": "Designator",
+       "val": "J1",
+       "x": 60,
+       "y": 290,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "c7d9c78688947c9b",
+       "key": "Name",
+       "val": "={Manufacturer Part}",
+       "x": 60,
+       "y": 130,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "5be59963e58f8745",
+     "des": "R1",
+     "ctype": "part",
+     "net": "",
+     "x": 300,
+     "y": 370,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "97dc4361cf34bf36",
+       "key": "Designator",
+       "val": "R1",
+       "x": 290,
+       "y": 375,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "760b7abaae792366",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 290,
+       "y": 355,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "c6b6f8c96d4abbe8",
+     "des": "R2",
+     "ctype": "part",
+     "net": "",
+     "x": 300,
+     "y": 410,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "d816a471e9c8da60",
+       "key": "Designator",
+       "val": "R2",
+       "x": 290,
+       "y": 415,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "e253995a43ba5be4",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 290,
+       "y": 395,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "a1aac82b0fb50e27",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 70,
+     "y": 120,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "b0ded20bcc9fd268",
+       "key": "Name",
+       "val": "GND",
+       "x": 70,
+       "y": 145,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "49fab0ed19f67ba4",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 70,
+       "y": 145,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "bd58c40e29f35a79",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 70,
+     "y": 320,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "1940e5ad3ed50a61",
+       "key": "Name",
+       "val": "GND",
+       "x": 70,
+       "y": 295,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "2a568b2251e60768",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 70,
+       "y": 295,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "5dad26790ba0e1bf",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 200,
+     "y": 145,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "e95f8c7d73004911",
+       "key": "Name",
+       "val": "GND",
+       "x": 200,
+       "y": 170,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "0b2a8fca44b2a481",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 200,
+       "y": 170,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "0d42f6ff93fcec89",
+     "ctype": "netflag",
+     "net": "+5V",
+     "x": 240,
+     "y": 150,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "ddb824f25ae6a908",
+       "key": "Name",
+       "val": "+5V",
+       "x": 240,
+       "y": 160,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "614afedbc351eb52",
+       "key": "Global Net Name",
+       "val": "+5V",
+       "x": 240,
+       "y": 160,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "c61d0c4e73e67b82",
+     "ctype": "netflag",
+     "net": "+5V",
+     "x": 230,
+     "y": 310,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "26bfe12b32874d1f",
+       "key": "Name",
+       "val": "+5V",
+       "x": 230,
+       "y": 320,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "de59af4661722525",
+       "key": "Global Net Name",
+       "val": "+5V",
+       "x": 230,
+       "y": 320,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "6aa01f8d6f7c2b76",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 180,
+     "y": 310,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "00be746005538216",
+       "key": "Name",
+       "val": "GND",
+       "x": 180,
+       "y": 285,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "fc051ccc4c14e1f9",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 180,
+       "y": 285,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "3fd61e1e88e5fffb",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 350,
+     "y": 370,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "182793d20afca3ac",
+       "key": "Name",
+       "val": "GND",
+       "x": 350,
+       "y": 345,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "fbb521e811bc19bc",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 350,
+       "y": 345,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "ce359a750f742f9e",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 350,
+     "y": 410,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "0943a84cb8c6b138",
+       "key": "Name",
+       "val": "GND",
+       "x": 350,
+       "y": 385,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "f042e065e2b0c14b",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 350,
+       "y": 385,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "c8d4fb6e8f0ffda7",
+     "des": "C1",
+     "ctype": "part",
+     "net": "",
+     "x": 220,
+     "y": 610,
+     "rot": 90,
+     "attrs": [
+      {
+       "id": "7da3690d9ef81a42",
+       "key": "Name",
+       "val": "={Value}",
+       "x": null,
+       "y": 0,
+       "rot": 0,
+       "vis": false
+      },
+      {
+       "id": "8c2e72025b412977",
+       "key": "Designator",
+       "val": "C1",
+       "x": 235,
+       "y": 610,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "c33c6f9f5213b8bd",
+     "des": "C3",
+     "ctype": "part",
+     "net": "",
+     "x": 260,
+     "y": 610,
+     "rot": 90,
+     "attrs": [
+      {
+       "id": "bd58b24e3075d1ce",
+       "key": "Designator",
+       "val": "C3",
+       "x": 275,
+       "y": 610,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "e094d19c785389e3",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 275,
+       "y": 600,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "2c3a6e2bd4338522",
+     "des": "U2",
+     "ctype": "part",
+     "net": "",
+     "x": 430,
+     "y": 600,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "b0791e7e7beb2818",
+       "key": "Designator",
+       "val": "U2",
+       "x": 380,
+       "y": 620,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "809dad314c29b0b8",
+       "key": "Name",
+       "val": "={Manufacturer Part}",
+       "x": 380,
+       "y": 570,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "b0c849df4c9ce9a0",
+     "des": "C2",
+     "ctype": "part",
+     "net": "",
+     "x": 600,
+     "y": 620,
+     "rot": 90,
+     "attrs": [
+      {
+       "id": "f985a415e7873db4",
+       "key": "Name",
+       "val": "={Value}",
+       "x": null,
+       "y": 0,
+       "rot": 0,
+       "vis": false
+      },
+      {
+       "id": "8ddeca0fcbde22db",
+       "key": "Designator",
+       "val": "C2",
+       "x": 615,
+       "y": 620,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "7f30ffcf23617498",
+     "des": "C4",
+     "ctype": "part",
+     "net": "",
+     "x": 640,
+     "y": 620,
+     "rot": 90,
+     "attrs": [
+      {
+       "id": "5dee398c72551ea0",
+       "key": "Designator",
+       "val": "C4",
+       "x": 655,
+       "y": 620,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "9757cb1003da6ea3",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 655,
+       "y": 610,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "b32a8c6638729bad",
+     "ctype": "netflag",
+     "net": "+5V",
+     "x": 130,
+     "y": 590,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "fc68ab0f32bfa844",
+       "key": "Name",
+       "val": "+5V",
+       "x": 130,
+       "y": 600,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "e0cfa2ceafbfc607",
+       "key": "Global Net Name",
+       "val": "+5V",
+       "x": 130,
+       "y": 600,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "643bed97ae18d8f0",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 190,
+     "y": 630,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "f3c98dc39d3fceef",
+       "key": "Name",
+       "val": "GND",
+       "x": 190,
+       "y": 605,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "6819fb1985f66774",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 190,
+       "y": 605,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "992b34f2577addac",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 370,
+     "y": 660,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "ed3039f889bb3d26",
+       "key": "Name",
+       "val": "GND",
+       "x": 370,
+       "y": 635,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "fb7a12351dbda572",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 370,
+       "y": 635,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "1b1b24c00be0cea9",
+     "ctype": "netflag",
+     "net": "+3V3",
+     "x": 680,
+     "y": 600,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "52eb962166cce5c4",
+       "key": "Name",
+       "val": "+3V3",
+       "x": 680,
+       "y": 610,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "d283cd6721b411c6",
+       "key": "Global Net Name",
+       "val": "+3V3",
+       "x": 680,
+       "y": 610,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "60a102ac9f5a22a6",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 680,
+     "y": 640,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "8b625d0622d3a450",
+       "key": "Name",
+       "val": "GND",
+       "x": 680,
+       "y": 615,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "67ace65757a60a1f",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 680,
+       "y": 615,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "123d91ab44fb2401",
+     "des": "R5",
+     "ctype": "part",
+     "net": "",
+     "x": 700,
+     "y": 160,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "032885157b2b6909",
+       "key": "Designator",
+       "val": "R5",
+       "x": 690,
+       "y": 165,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "9ea2cab71ce5f817",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 690,
+       "y": 145,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "8701a1c4136475d4",
+     "des": "LED1",
+     "ctype": "part",
+     "net": "",
+     "x": 820,
+     "y": 160,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "5d65d23dffe0532d",
+       "key": "Designator",
+       "val": "LED1",
+       "x": 815,
+       "y": 180,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "126fc0dfe73c0b61",
+       "key": "Name",
+       "val": "={Manufacturer Part}",
+       "x": 815,
+       "y": 140,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "df6e12325c7d0060",
+     "ctype": "netflag",
+     "net": "+3V3",
+     "x": 650,
+     "y": 160,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "7f92b614ecb00c47",
+       "key": "Name",
+       "val": "+3V3",
+       "x": 650,
+       "y": 170,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "99347261ddb94b39",
+       "key": "Global Net Name",
+       "val": "+3V3",
+       "x": 650,
+       "y": 170,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "9fe3df19d3925837",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 880,
+     "y": 160,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "5685a1b9c60fd221",
+       "key": "Name",
+       "val": "GND",
+       "x": 880,
+       "y": 135,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "5f4ee26dac0bd2af",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 880,
+       "y": 135,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    }
+   ],
+   "P2": [
+    {
+     "id": "4908c9bc5502b8f5",
+     "ctype": "sheet",
+     "net": "",
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "e26a4f0962c38d29",
+       "key": "Name",
+       "val": "",
+       "x": null,
+       "y": 0,
+       "rot": null,
+       "vis": null
+      }
+     ]
+    },
+    {
+     "id": "8e822c852bb49c2d",
+     "des": "R3",
+     "ctype": "part",
+     "net": "",
+     "x": 880,
+     "y": 160,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "e7c3b61984033b36",
+       "key": "Designator",
+       "val": "R3",
+       "x": 870,
+       "y": 165,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "2ff247efd752dc7f",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 870,
+       "y": 145,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "e7e2efd66a8d4f85",
+     "des": "R4",
+     "ctype": "part",
+     "net": "",
+     "x": 880,
+     "y": 210,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "d25dd99db201e681",
+       "key": "Designator",
+       "val": "R4",
+       "x": 870,
+       "y": 215,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "6ab9279617107f39",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 870,
+       "y": 195,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "0b87a196d98b25d2",
+     "des": "U1",
+     "ctype": "part",
+     "net": "",
+     "x": 320,
+     "y": 250,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "92a2b8406299aa7e",
+       "key": "Designator",
+       "val": "U1",
+       "x": 290,
+       "y": 305,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "5a6de41b5b18fd23",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 290,
+       "y": 185,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "20d16cea05737e8e",
+     "des": "C5",
+     "ctype": "part",
+     "net": "",
+     "x": 300,
+     "y": 160,
+     "rot": 90,
+     "attrs": [
+      {
+       "id": "eb5016b0cef7dc24",
+       "key": "Name",
+       "val": "={Value}",
+       "x": null,
+       "y": 0,
+       "rot": 0,
+       "vis": false
+      },
+      {
+       "id": "da6edcabcfda753f",
+       "key": "Designator",
+       "val": "C5",
+       "x": 315,
+       "y": 160,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "fa8318b75362a00f",
+     "des": "C6",
+     "ctype": "part",
+     "net": "",
+     "x": 340,
+     "y": 160,
+     "rot": 90,
+     "attrs": [
+      {
+       "id": "b2142b3389e5115e",
+       "key": "Designator",
+       "val": "C6",
+       "x": 355,
+       "y": 160,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "2e024182c6be550a",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 355,
+       "y": 150,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "b3d21ab6cf0b46b9",
+     "ctype": "netflag",
+     "net": "+3V3",
+     "x": 380,
+     "y": 140,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "ed06ce633faea2a8",
+       "key": "Name",
+       "val": "+3V3",
+       "x": 380,
+       "y": 150,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "fe678a48d8a1898b",
+       "key": "Global Net Name",
+       "val": "+3V3",
+       "x": 380,
+       "y": 150,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "7c00f6d92f8186b8",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 260,
+     "y": 180,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "697b26ee3d521ad8",
+       "key": "Name",
+       "val": "GND",
+       "x": 260,
+       "y": 155,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "355aa66d2fc99966",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 260,
+       "y": 155,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "ed0b4fedd10106d3",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 250,
+     "y": 190,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "78fbd2e0771e43be",
+       "key": "Name",
+       "val": "GND",
+       "x": 250,
+       "y": 215,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "0789c7d08847f921",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 250,
+       "y": 215,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "2f6eab8dc52e58a2",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 400,
+     "y": 320,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "f50531ee2efa6b06",
+       "key": "Name",
+       "val": "GND",
+       "x": 400,
+       "y": 295,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "a8a8595b14719e50",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 400,
+       "y": 295,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "07dd509fd46883f8",
+     "des": "SW1",
+     "ctype": "part",
+     "net": "",
+     "x": 140,
+     "y": 580,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "96de918c7fcdd7e6",
+       "key": "Designator",
+       "val": "SW1",
+       "x": 130,
+       "y": 605,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "9801bf481f3d7145",
+       "key": "Name",
+       "val": "={Manufacturer Part}",
+       "x": 130,
+       "y": 550,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "b7186b530aba7e7b",
+     "des": "R7",
+     "ctype": "part",
+     "net": "",
+     "x": 280,
+     "y": 520,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "36194ecb97d5368e",
+       "key": "Designator",
+       "val": "R7",
+       "x": 270,
+       "y": 525,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "fa175c0658b89c76",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 270,
+       "y": 505,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "c3ce24f291bad163",
+     "des": "C7",
+     "ctype": "part",
+     "net": "",
+     "x": 380,
+     "y": 530,
+     "rot": 90,
+     "attrs": [
+      {
+       "id": "2eb1128ca1960da0",
+       "key": "Designator",
+       "val": "C7",
+       "x": 395,
+       "y": 530,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "b428e843bba4573a",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 395,
+       "y": 520,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "993537fc0019d341",
+     "des": "SW2",
+     "ctype": "part",
+     "net": "",
+     "x": 140,
+     "y": 680,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "b64561898740c98f",
+       "key": "Designator",
+       "val": "SW2",
+       "x": 130,
+       "y": 705,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "27eff35f728049d2",
+       "key": "Name",
+       "val": "={Manufacturer Part}",
+       "x": 130,
+       "y": 650,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "b051352f07abb52f",
+     "des": "R10",
+     "ctype": "part",
+     "net": "",
+     "x": 280,
+     "y": 640,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "040555fec2344f39",
+       "key": "Designator",
+       "val": "R10",
+       "x": 270,
+       "y": 645,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "f63aa486f6f34741",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 270,
+       "y": 625,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "5e61a63e2a47d147",
+     "des": "R8",
+     "ctype": "part",
+     "net": "",
+     "x": 500,
+     "y": 490,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "5b78e3e4c8375988",
+       "key": "Designator",
+       "val": "R8",
+       "x": 490,
+       "y": 495,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "df332d182b01421e",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 490,
+       "y": 475,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "5f4d7c96d8193dbd",
+     "des": "R9",
+     "ctype": "part",
+     "net": "",
+     "x": 500,
+     "y": 580,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "30ad56cf08aec481",
+       "key": "Designator",
+       "val": "R9",
+       "x": 490,
+       "y": 585,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "1b3ad95f36a700d0",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 490,
+       "y": 565,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "ee3a407968427c8b",
+     "ctype": "netflag",
+     "net": "+3V3",
+     "x": 230,
+     "y": 500,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "95407c0ac516cb17",
+       "key": "Name",
+       "val": "+3V3",
+       "x": 230,
+       "y": 510,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "0de597e85dfa3c45",
+       "key": "Global Net Name",
+       "val": "+3V3",
+       "x": 230,
+       "y": 510,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "c12fbf80e191cc14",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 380,
+     "y": 580,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "8ee1d30d00559364",
+       "key": "Name",
+       "val": "GND",
+       "x": 380,
+       "y": 555,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "f2b3e5a70b40843b",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 380,
+       "y": 555,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "dd43c303834ec331",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 200,
+     "y": 540,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "a82ce4ed4ce36d62",
+       "key": "Name",
+       "val": "GND",
+       "x": 200,
+       "y": 515,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "2413e8c57b237aee",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 200,
+       "y": 515,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "a2eb924db51ca29d",
+     "ctype": "netflag",
+     "net": "+3V3",
+     "x": 230,
+     "y": 620,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "70823a56e870ce8a",
+       "key": "Name",
+       "val": "+3V3",
+       "x": 230,
+       "y": 630,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "a1d2a0430546bb53",
+       "key": "Global Net Name",
+       "val": "+3V3",
+       "x": 230,
+       "y": 630,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "6951e330f68a2d7c",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 200,
+     "y": 640,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "173d60a28680ccb7",
+       "key": "Name",
+       "val": "GND",
+       "x": 200,
+       "y": 615,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "3b17623622786da7",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 200,
+       "y": 615,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "10f1e23480724c77",
+     "ctype": "netflag",
+     "net": "+3V3",
+     "x": 440,
+     "y": 470,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "290688a584f7f3d0",
+       "key": "Name",
+       "val": "+3V3",
+       "x": 440,
+       "y": 480,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "75b3b622703e3681",
+       "key": "Global Net Name",
+       "val": "+3V3",
+       "x": 440,
+       "y": 480,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    }
+   ],
+   "P3": [
+    {
+     "id": "91972347c520c510",
+     "ctype": "sheet",
+     "net": "",
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "c4972eb218e200b0",
+       "key": "Name",
+       "val": "",
+       "x": null,
+       "y": 0,
+       "rot": null,
+       "vis": null
+      }
+     ]
+    },
+    {
+     "id": "bc05680626cf302d",
+     "des": "J2",
+     "ctype": "part",
+     "net": "",
+     "x": 250,
+     "y": 280,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "ee3b3e396d50d691",
+       "key": "Designator",
+       "val": "J2",
+       "x": 240,
+       "y": 335,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "ca177c9d37e7de85",
+       "key": "Name",
+       "val": "={Manufacturer Part}",
+       "x": 240,
+       "y": 215,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "3197b9db8b9ba1aa",
+     "ctype": "netflag",
+     "net": "+5V",
+     "x": 300,
+     "y": 210,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "1a804f1c7167fd7e",
+       "key": "Name",
+       "val": "+5V",
+       "x": 300,
+       "y": 220,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "36ff6690228195b1",
+       "key": "Global Net Name",
+       "val": "+5V",
+       "x": 300,
+       "y": 220,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "eab3bb53ffb59101",
+     "ctype": "netflag",
+     "net": "+3V3",
+     "x": 330,
+     "y": 225,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "cd87fea11ef6c564",
+       "key": "Name",
+       "val": "+3V3",
+       "x": 330,
+       "y": 235,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "f6a18e3aa2c3981e",
+       "key": "Global Net Name",
+       "val": "+3V3",
+       "x": 330,
+       "y": 235,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "f55cab16fe7f37c3",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 400,
+     "y": 255,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "23b93de64de58ba7",
+       "key": "Name",
+       "val": "GND",
+       "x": 400,
+       "y": 280,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "b31ea474b33b81b5",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 400,
+       "y": 280,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "2f4718b8e2fd804d",
+     "des": "J3",
+     "ctype": "part",
+     "net": "",
+     "x": 820,
+     "y": 280,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "785fcd0474c51c57",
+       "key": "Designator",
+       "val": "J3",
+       "x": 810,
+       "y": 325,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "a89931086e640b3b",
+       "key": "Name",
+       "val": "={Manufacturer Part}",
+       "x": 810,
+       "y": 225,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "1f550083b0630f93",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 980,
+     "y": 245,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "beaf2f1a01881af9",
+       "key": "Name",
+       "val": "GND",
+       "x": 980,
+       "y": 270,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "8690c8628274944b",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 980,
+       "y": 270,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    },
+    {
+     "id": "b17d9245ac54b2b8",
+     "des": "R6",
+     "ctype": "part",
+     "net": "",
+     "x": 240,
+     "y": 560,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "b9df17bfdeff2421",
+       "key": "Designator",
+       "val": "R6",
+       "x": 230,
+       "y": 565,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "fd5427fbaedc6c5c",
+       "key": "Name",
+       "val": "={Value}",
+       "x": 230,
+       "y": 545,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "4258daf09b54665d",
+     "des": "LED2",
+     "ctype": "part",
+     "net": "",
+     "x": 340,
+     "y": 560,
+     "rot": 180,
+     "attrs": [
+      {
+       "id": "150aaba97df422ce",
+       "key": "Designator",
+       "val": "LED2",
+       "x": 335,
+       "y": 580,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "7cb3162f49f98593",
+       "key": "Name",
+       "val": "={Manufacturer Part}",
+       "x": 335,
+       "y": 540,
+       "rot": 0,
+       "vis": true
+      }
+     ]
+    },
+    {
+     "id": "444f82b74645898c",
+     "ctype": "netflag",
+     "net": "GND",
+     "x": 400,
+     "y": 560,
+     "rot": 0,
+     "attrs": [
+      {
+       "id": "321dfea8c4255938",
+       "key": "Name",
+       "val": "GND",
+       "x": 400,
+       "y": 535,
+       "rot": 0,
+       "vis": true
+      },
+      {
+       "id": "8ef0f2eb15473312",
+       "key": "Global Net Name",
+       "val": "GND",
+       "x": 400,
+       "y": 535,
+       "rot": 0,
+       "vis": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "logs": [],
+ "durationMs": 2921
+}

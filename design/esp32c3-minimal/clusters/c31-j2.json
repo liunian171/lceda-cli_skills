@@ -1,0 +1,365 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "c31-j2",
+  "name": "J2 扩展排针（电源/控制/IO0–IO5）",
+  "page": 3,
+  "pageName": "扩展排针与指示",
+  "title": "1x10 排针 PZ254V-11-10P（C492409，rot180，引脚朝右）；引脚顺序：+5V,+3V3,GND,EN,IO0..IO5",
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "pageUuid": "394c8e9db00ce82c",
+  "schematicName": "Schematic1",
+  "box": [
+    60,
+    70,
+    560,
+    390
+  ],
+  "margin": 20,
+  "components": [
+    {
+      "ref": "J2",
+      "partKey": "HDR_10",
+      "lcsc": "C492409",
+      "name": "PZ254V-11-10P",
+      "x": 250,
+      "y": 280,
+      "rotation": 180,
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 45,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": -20,
+          "y": 35,
+          "side": "left"
+        },
+        {
+          "n": "3",
+          "name": "3",
+          "x": -20,
+          "y": 25,
+          "side": "left"
+        },
+        {
+          "n": "4",
+          "name": "4",
+          "x": -20,
+          "y": 15,
+          "side": "left"
+        },
+        {
+          "n": "5",
+          "name": "5",
+          "x": -20,
+          "y": 5,
+          "side": "left"
+        },
+        {
+          "n": "6",
+          "name": "6",
+          "x": -20,
+          "y": -5,
+          "side": "left"
+        },
+        {
+          "n": "7",
+          "name": "7",
+          "x": -20,
+          "y": -15,
+          "side": "left"
+        },
+        {
+          "n": "8",
+          "name": "8",
+          "x": -20,
+          "y": -25,
+          "side": "left"
+        },
+        {
+          "n": "9",
+          "name": "9",
+          "x": -20,
+          "y": -35,
+          "side": "left"
+        },
+        {
+          "n": "10",
+          "name": "10",
+          "x": -20,
+          "y": -45,
+          "side": "left"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "+5V",
+      "members": [
+        "J2.1"
+      ]
+    },
+    {
+      "name": "+3V3",
+      "members": [
+        "J2.2"
+      ]
+    },
+    {
+      "name": "GND",
+      "members": [
+        "J2.3"
+      ]
+    },
+    {
+      "name": "EN",
+      "members": [
+        "J2.4"
+      ]
+    },
+    {
+      "name": "IO0",
+      "members": [
+        "J2.5"
+      ]
+    },
+    {
+      "name": "IO1",
+      "members": [
+        "J2.6"
+      ]
+    },
+    {
+      "name": "IO2",
+      "members": [
+        "J2.7"
+      ]
+    },
+    {
+      "name": "IO3",
+      "members": [
+        "J2.8"
+      ]
+    },
+    {
+      "name": "IO4",
+      "members": [
+        "J2.9"
+      ]
+    },
+    {
+      "name": "IO5",
+      "members": [
+        "J2.10"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "key": "g_j2_5v",
+      "net": "+5V",
+      "segments": [
+        [
+          270,
+          235,
+          330,
+          235
+        ]
+      ]
+    },
+    {
+      "key": "g_j2_3v3",
+      "net": "+3V3",
+      "segments": [
+        [
+          270,
+          245,
+          360,
+          245
+        ]
+      ]
+    },
+    {
+      "key": "g_j2_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          270,
+          255,
+          400,
+          255
+        ]
+      ]
+    },
+    {
+      "key": "g_j2_en",
+      "net": "EN",
+      "segments": [
+        [
+          270,
+          265,
+          370,
+          265
+        ]
+      ]
+    },
+    {
+      "key": "g_j2_io0",
+      "net": "IO0",
+      "segments": [
+        [
+          270,
+          275,
+          370,
+          275
+        ]
+      ]
+    },
+    {
+      "key": "g_j2_io1",
+      "net": "IO1",
+      "segments": [
+        [
+          270,
+          285,
+          370,
+          285
+        ]
+      ]
+    },
+    {
+      "key": "g_j2_io2",
+      "net": "IO2",
+      "segments": [
+        [
+          270,
+          295,
+          370,
+          295
+        ]
+      ]
+    },
+    {
+      "key": "g_j2_io3",
+      "net": "IO3",
+      "segments": [
+        [
+          270,
+          305,
+          370,
+          305
+        ]
+      ]
+    },
+    {
+      "key": "g_j2_io4",
+      "net": "IO4",
+      "segments": [
+        [
+          270,
+          315,
+          370,
+          315
+        ]
+      ]
+    },
+    {
+      "key": "g_j2_io5",
+      "net": "IO5",
+      "segments": [
+        [
+          270,
+          325,
+          370,
+          325
+        ]
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "key": "f_j2_5v",
+      "type": "Power",
+      "net": "+5V",
+      "x": 330,
+      "y": 235,
+      "rot": 180,
+      "showName": true
+    },
+    {
+      "key": "f_j2_3v3",
+      "type": "Power",
+      "net": "+3V3",
+      "x": 360,
+      "y": 245,
+      "rot": 180,
+      "showName": true
+    },
+    {
+      "key": "f_j2_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 400,
+      "y": 255,
+      "rot": 180,
+      "showName": true
+    }
+  ],
+  "labels": [
+    {
+      "wire": "g_j2_en",
+      "net": "EN",
+      "x": 370,
+      "y": 265,
+      "rot": 0
+    },
+    {
+      "wire": "g_j2_io0",
+      "net": "IO0",
+      "x": 370,
+      "y": 275,
+      "rot": 0
+    },
+    {
+      "wire": "g_j2_io1",
+      "net": "IO1",
+      "x": 370,
+      "y": 285,
+      "rot": 0
+    },
+    {
+      "wire": "g_j2_io2",
+      "net": "IO2",
+      "x": 370,
+      "y": 295,
+      "rot": 0
+    },
+    {
+      "wire": "g_j2_io3",
+      "net": "IO3",
+      "x": 370,
+      "y": 305,
+      "rot": 0
+    },
+    {
+      "wire": "g_j2_io4",
+      "net": "IO4",
+      "x": 370,
+      "y": 315,
+      "rot": 0
+    },
+    {
+      "wire": "g_j2_io5",
+      "net": "IO5",
+      "x": 370,
+      "y": 325,
+      "rot": 0
+    }
+  ]
+}

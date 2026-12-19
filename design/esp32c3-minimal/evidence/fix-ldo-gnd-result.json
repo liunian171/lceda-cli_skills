@@ -1,0 +1,29 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "steps": [
+   {
+    "k": "new",
+    "wire": "abe746482e6b510b",
+    "flag": "116967b7c0b3ab59",
+    "wireName": {
+     "x": 370,
+     "y": 645
+    },
+    "flagName": {
+     "x": 370,
+     "y": 655
+    }
+   },
+   {
+    "k": "save",
+    "r": true
+   }
+  ],
+  "errors": [],
+  "drc": []
+ },
+ "logs": [],
+ "durationMs": 5844
+}

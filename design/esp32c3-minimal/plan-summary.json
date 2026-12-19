@@ -1,0 +1,99 @@
+{
+  "ok": true,
+  "clusterCount": 9,
+  "clusters": [
+    {
+      "id": "c11-usbc",
+      "page": 1,
+      "components": 3,
+      "nets": 6,
+      "wires": 16,
+      "flags": 8,
+      "labels": 8
+    },
+    {
+      "id": "c12-ldo",
+      "page": 1,
+      "components": 5,
+      "nets": 3,
+      "wires": 5,
+      "flags": 5,
+      "labels": 0
+    },
+    {
+      "id": "c13-pwr-led",
+      "page": 1,
+      "components": 2,
+      "nets": 3,
+      "wires": 3,
+      "flags": 2,
+      "labels": 1
+    },
+    {
+      "id": "c21-mcu",
+      "page": 2,
+      "components": 3,
+      "nets": 18,
+      "wires": 20,
+      "flags": 4,
+      "labels": 16
+    },
+    {
+      "id": "c22-rst-boot",
+      "page": 2,
+      "components": 7,
+      "nets": 6,
+      "wires": 10,
+      "flags": 6,
+      "labels": 4
+    },
+    {
+      "id": "c23-usb-series",
+      "page": 2,
+      "components": 2,
+      "nets": 4,
+      "wires": 4,
+      "flags": 0,
+      "labels": 4
+    },
+    {
+      "id": "c31-j2",
+      "page": 3,
+      "components": 1,
+      "nets": 10,
+      "wires": 10,
+      "flags": 3,
+      "labels": 7
+    },
+    {
+      "id": "c32-j3",
+      "page": 3,
+      "components": 1,
+      "nets": 8,
+      "wires": 8,
+      "flags": 1,
+      "labels": 7
+    },
+    {
+      "id": "c33-user-led",
+      "page": 3,
+      "components": 2,
+      "nets": 3,
+      "wires": 3,
+      "flags": 1,
+      "labels": 2
+    }
+  ],
+  "componentCount": 26,
+  "netCount": 25,
+  "connCount": 97,
+  "ncPins": [
+    "J1.A8",
+    "J1.B8",
+    "SW1.2",
+    "SW1.4",
+    "SW2.2",
+    "SW2.4"
+  ],
+  "errors": []
+}

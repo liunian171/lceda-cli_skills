@@ -1540,6 +1540,8 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - 接口：`sch_PrimitiveComponent.create(type, net, x, y, rot)` / `createNetFlag(type, net, x, y, rot, visible)`（P63/P67）。
 - 验收：`netMap` 该网成员集合正确 + DRC 0 + `check-coincide` 0 + 渲染目检（Ground 文字中心 `y0−25`，P67）。
 
+> **L-077 更正（2026-12-20）**：上面“独立符号 rot0 / 20 单位短线”只是当时默认写法，不是通用规则。按 AGENTS 15（L-077 修订）：单脚—单 flag 默认**单段直线**（长度 ≥20），且 **flag 本体必须背向最后一段来线**——竖直来线时来线自下而上用 `Power rot0`/`Ground rot180`，自上而下用 `Power rot180`/`Ground rot0`，不能一律 rot0；水平来线默认 Power rot0/Ground rot0 本体与来线垂直。多脚共享符号按 AGENTS 17，详见 P86 更正。
+
 **佐证来源**：用户截图（EasyEDA Pro 网络标识菜单 5 项）；`lceda-pro doc api --class-name ESCH_SourcePrimitiveComponentNetFlagType` 返回 4 值 `Power / Ground / AnalogGround / ProtectGround` 及朝向说明（`rotation=0` 时 Power 朝上引脚在下、三个地朝下引脚在上）；P63/P67 实测记录。存量工程（UNO R3）目前只用过 `Ground`(GND) 与原有 `Power`(+5V)，`AnalogGround`/`ProtectGround`/`VCC` 尚未在工程里建过。
 
 **P69 · 分支 WIRE 组：多段同网 create 语义、源数据真 LINE、网格与审计口径（2026-12-19，L-058）★写入/读取坑**
@@ -1654,6 +1656,8 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 
 **判读要点**：① 电源网（含 VIN）一律 `Power` 符号：引脚 → 20 单位短线 → 符号锚点；短线 net 写网名、自动 Name 隐藏，符号 Name 可见（Power rot0 文字中心 `y+10`，Ground rot0 `y−25`）。② GND 不再追求整簇一个符号：同侧小树共享、异侧/远处各自独立（`Ground` 符号互相靠 Global Net Name 连通）；避免长绕线。③ 旋转电容 `modify(id,{x,y,rotation:270})` 后引脚/Designator 自动重排，必须回读实际引脚再定线；滤波电容竖放、电阻横放。④ 整折线一次 `create(segs, net)`（链状，线经过引脚/拐点都行）写完后仍须隐藏导线自动 Name、别动符号 Name。
 
+> **L-077 更正**：本表③“pin1(150,320) rot90（上）/pin2(150,280) rot270（下）”的括注是旧稿笔误，以坐标为准：该库 `pin1=(-20,0)`，`rot270` 后 pin1 在上（`(150,320)`，y 更大）、pin2 在下（`(150,280)`）；`rot90` 相反（pin1 在下）。判读要点①“20 单位短线 rot0”与④“折线”是当时写法：现按 AGENTS 15/17，单脚—单 flag 默认单段直线、flag 本体背向最后一段来线，折线须有多脚树/避障/共用母线等理由；见 P86 更正。
+
 **佐证**：`design/uno-u3-opt3-p2.json`、`design/snapshots/{pre,after}-u3-opt2.json`、`design/uno-u3-opt2-after-{audit,graph,coincide}.json`、`design/uno-u3-opt2-accept.json`、`design/shots/uno-u3-opt2-after-{closeup,cluster3,full}.png`；`AGENTS.md` 15/17/18；`docs/usb-interface-wiring.md`；`docs/log.md` L-062；E31/B-12。
 
 
@@ -1668,12 +1672,17 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 | ③ | 组语义 | 16 | 每组首段带 `net`、并入段不传 `net`；一棵树恰 1 条隐藏 Name（`valueVisible=false`） | 同网二次传 net → DRC `ONENETNAME`（P69） |
 | ④ | 冲突 | 16 | 新线端点/线段不得与既有导线端点重合或接触 | 静默并入旧组、叠加 Name；替换必须先 `remove`（L-061 并发事故） |
 | ⑤ | 重合 | 11 | 任意两引脚、任意两标签不得 `Δx=0 且 Δy=0`（共行/共列允许） | 叠字/复活；`check-coincide.js` pin/label 非空即违例 |
-| ⑥ | 符号 | 15/17 | netflag 朝向正确、文字偏移符合（Power rot0 文字 `y+10`、Ground rot0 `y−25`、rot180 `y+25`）、符号 pin 不压器件引脚 | 文字压线/压器件；符号 pin 与引脚重合（约束 11） |
-| ⑦ | 朝向 | 18 | 滤波/去耦电容竖直（rot90/270）、电阻/二极管横向（新画/重画适用） | 存量不追溯（E31）；重画簇按新规范 |
+| ⑥ | 符号 | 15/17 | netflag 类型/rot 枚举、文字偏移符合（Power rot0 文字 `y+10`、Ground rot0 `y−25`、rot180 `y+25`）、符号 pin 不压器件引脚；**本体背向最后一段来线**：竖直来线通过条件 `sign(ay−Py)==sign(bodyDir.y)`（等价 `sign(Py−ay)==−sign(bodyDir.y)`；压线/同侧违例 `sign(Py−ay)==sign(bodyDir.y)`，即 `P` 与本体同侧）（bodyDir：Power rot0 +1/rot180 −1；Ground rot0 −1/rot180 +1），同组任一段不得伸入本体半平面（L-077） | 文字压线/压器件；符号 pin 与引脚重合（约束 11）；旧版不查本体-来线，L-077 审查 30 个 flag 中 12 个同侧压线仍 DRC 0 放行 |
+| ⑦ | 朝向 | 18 | 滤波/去耦电容竖直（两 world pin 同 `x`）、电阻/二极管横向（新画/重画适用）；**极性另按 world pin 与网络判**（见⑪）：非地端在上、GND 在下 | 旧版只判 `rot∈{90,270}`，放行 ESP32-C3 7/7 电容 rot90 颠倒；存量不追溯（E31），重画簇按新规范 |
 | ⑧ | 标签成列 | 14 | 同列 `x` 相同、`y` 间距 10、落 5 栅格 | `blind-check.py` B4 `COLUMN_IRREGULAR` |
 | ⑨ | 不越框 | 12 | 器件/导线/标签落所属分区框内并留边距 | 视觉压框、跨簇；渲染目检不通过 |
+| ⑩ | 直连优先（L-077） | 15/17 | WIRE 组恰含 1 个器件引脚 + 1 个 netflag 时 `segments.length==1`、正交、与引脚同 `x` 或同 `y`、端点=引脚 world 与 flag anchor、长度 ≥20 | 旧版无此断言，ESP32-C3 有 10 个“单引脚→单 netflag”组加无功能折线（+4 组冗余双引脚组，共 14 个简化机会） |
+| ⑪ | 电容极性（L-077） | 18 | 去耦/滤波电容一端接 GND 类网络时两 world pin 同 `x`，非地端 `y >` GND 端 `y`，GND 符号在电容下方；非地端优先与电源轨同高直连、本体在轨下方（L-070）；本库 `pin1=(-20,0)` 非地端=pin1 须 `rot270`（`rot90` 即颠倒） | 只改 rot 不改锚点会对调 pin1/pin2 网络；L-077 审查 C1–C7 全部 rot90 → pin1(+5V/+3V3/EN) 在下、GND 在上 |
+| ⑫ | 内部短接 canonical+NC（L-077） | 17 | `internalConnectedPins` 每组至多一个成员在 `nets[]`；入网组的余脚在 `ncPins` 且落盘 `setNoConnect` 回读 `noConnected`；NC 不入网/不作导线端点；同组两脚不得同网或同 WIRE 组 | 旧 schema/生成器无 NC 字段，四脚按键 4 个内部短接脚被外部并线（101 连接含 4 个重复内部连接）；expected 自证循环 |
+| ⑬ | 折线理由（L-077） | 15 | 任何 `segments.length>1` 的 WIRE 组须在 `wires[].note`/审查清单给出允许条件 ①~④ 及障碍/拓扑证据；单脚—单 flag 无理由折线一律失败 | 仅写“对齐/美观/躲字”不算理由；标签成列只约束信号 Name 标签，不约束 netflag |
+| ⑭ | 验收口径（L-077） | 19 | DRC 0 + `netMap` 与 expected 一致 + `round-accept` PASS 不等于合格；须同时过 ⑥⑦⑩~⑬ 与渲染目检；expected 按 canonical 生成 | L-076 终态四页 DRC 0/netMap 一致/gate PASS，但 L-077 审查仍读出 12 flag 压线、7/7 电容颠倒、10 处折线、4 个冗余内部连接 |
 
-**写法约定**：断言失败写入 `errors[]`（含坐标与规则号）并 `return`，不 `create`、不 `save`；`invoke` 返回 `ok:true` 不代表通过——必须 `errors.length===0` 且回读校验（源 LINE 段数 / 网名 / Name 数 / DRC / `save()` 返回值）一致。现状：断言散在 `scripts/build/uno-u3-opt3-p2.js`、`b02_build.js` 等脚本内，共享模块未抽出 → **E32**（未开始 · 不自动执行）。
+**写法约定**：断言失败写入 `errors[]`（含坐标与规则号）并 `return`，不 `create`、不 `save`；`invoke` 返回 `ok:true` 不代表通过——必须 `errors.length===0` 且回读校验（源 LINE 段数 / 网名 / Name 数 / DRC / `save()` 返回值）一致。现状：共享断言模块已于 L-069 抽出（`scripts/lib/preflight.js`，E32 完成）；**L-077 新增的 ⑥⑦⑩~⑭ 属 2026-12-20 规范修订，对应 preflight/schema/生成器整改另行验收，未落地前不得宣称已有这些断言**（旧 preflight 只查 rot 枚举，曾放行 7/7 电容颠倒与 12 个 flag 压线）。
 
 **佐证**：`experiments/openskill-unor3/scripts/b02_build.js`（`seg()` 内 5 栅格断言；b01→b02 修正记录见其 `REPORT.md`）；`scripts/build/uno-u3-opt3-p2.js`；`AGENTS.md` §四 19；`docs/log.md` L-064。
 
@@ -1743,6 +1752,8 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - **EDA API 限制（本轮实测）**：`Wire.create` 对「单节点四岔十字（deg4：上下左右四段交于同一点）」返回 `CREATE_FAILED → create failed!`。首轮 live 尝试直接把 9 段树（在原三岔点加左支线）传给 `create` 失败，旧线已删，临时 state 变 `wire14/conn133/DRC2`；立即从本轮前备份恢复并重开，在临时副本复测：四岔 9 段仍失败；把标签支线从三岔下移变成新 T 节点成功，但最终采用上述 8 段：在 `(420,480)` 分 SW1 两臂，使 `(380,550)` 保持三岔。**改这类拓扑前先备份；失败立即恢复；先隔离副本试验，不在活工程反复删建。**
 - **验收读数（反馈版）**：P1 `25 wire/43 seg/20 comp/32 label/38 net/137 conn/DRC1`；P2 `15/55/21/24/38/137/DRC1`；graph 几何全0、mid0；coincide ok；`uno-feedback-p1-accept.json`/`uno-feedback-p2-accept.json` 均 **PASS 0 issues**；截图 `uno-feedback-e31-p1-closeup.png` / `uno-feedback-e30-c4.png` 目检：C6上端与U2.16同一水平直连且+5V在右；RESET标签独立在左支线、主干语义清晰。
 
+> **L-077 更正（2026-12-20）**：① 本条的 C6/C7 `rot270` 方向正确（`pin1=(-20,0)`，`rot270` 后 pin1 在上：C6 pin1 y=415 > pin2 y=375；C7 pin1 y=320 > pin2 y=280）；**`rot90` 则是 pin1 朝下**，不能把 rot90 当 pin1 朝上（ESP32-C3 7/7 电容 rot90 全部 GND 在上即反例，见 P86 更正）。② 本条 RESET 树把 SW1.1 与 SW1.2 两脚都外部并线，是 UNO 历史拓扑，只作多分支专用支线示意；四脚轻触按键 1–2、3–4 内部短接，新规范按 AGENTS 17 每组只取一个代表脚入网、同组余脚显式 NC，不得照抄该两臂分支。专用支线规则仍适用于其他多分支网络。
+
 ---
 
 **P82 · 双主机本地 UUID / `ATTRMATCHCODE` 的 `Name` 根因 / `format validate` 历史最小记录（2026-12-20 L-071）★本地模式★属性★格式校验**
@@ -1776,6 +1787,8 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - **E36 标签收口**：P3 只挪 4 个标签（x=910/920，其余 10 个 x=930 等距），不挪器件/导线；blind B1~B5 全 0、gate PASS、netMap/wires 全等；`renderRegion` 目检。证据 `design/local-migration/e36-summary.json`、`design/shots/uno-e36-*`。
 - **未做/边界**：E37 USB 拓展坞副本试点仍未开始；真实 EDA 写入未验收；复用模块库按用户要求延后；catalog 的封装/料号补全仍是 E10/E16。
 
+> **L-077 更正（2026-12-20）**：上面“电容 90/270、电源/地每簇 1 个 netflag”是 L-075 当时实现，不是朝向/极性规范。L-077 审查确认：`selection_to_wiring` 默认 `cap → rot90` 与本库 `pin1=(-20,0)` 组合使 pin1 朝下（极性颠倒）；自动放置的 netflag 未按“本体背向来线”检查；单脚—单 flag 也未强制单段直线。以 AGENTS 15/17/18/19 与 P86 更正为准；代码整改另行验收，未验收前不得把 P85 旧默认当规范范例。
+
 ---
 
 **P84 · 簇→页整理（Cluster → Pages）设计要求（2026-12-20 L-073，文档）**
@@ -1783,3 +1796,44 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - 已新增 `docs/cluster-to-pages-design.md`（REQ-C2P-001 v1.0 草案），把“原件功能簇→多图页”的经验整理为设计要求：范围/非目标、角色与安全边界、输入输出、分页规则（每页 2~3 簇、跨页网络最小、去耦跟随 IC、标题栏约束 13、位号 `orig_des` 映射）、`page-plan` schema、FR/NFR、验收标准、USB 拓展坞 2 页试点和风险清单。
 - 边界：原件只读、副本执行、E37 未开始·不自动执行；当前 `HALF_OFFLINE` 且本地 `cloud-backups` 只有 manifest 时，先确认可导出当前原件整包，不用旧备份替代。首个试点只做只读评估与 `page-plan` 草案，用户确认后才写副本。
 - 相关：`docs/execution-plan.md` E37、`docs/pending-flows.md` B-17、`AGENTS.md` 文档地图、`docs/log.md` L-073。
+
+---
+
+**P86 · ESP32-C3 新工程真实落盘：通用 cluster_generator 首次真实验收与 6 个新坑（2026-12-20 L-076；L-077 更正 P86-1/P86-7：真落盘≠可读性/极性合格）★真实落盘★簇生成器**
+
+- **里程碑**：`cluster_generator.py` + `cluster-apply.src.js` 生成的 apply JS 首次在**真实独立工程**执行（此前仅 mock）：新工程 `ESP32-C3 最小系统板 · 原理图`（UUID `d800722d3977…`），9 簇、26 个真实 LCSC 器件、25 网/101 引脚连接、3 张电路页 + 1 张明细页。最终四页 `netMap` 与离线 expected **逐键一致**，DRC 0，P1–P3 `round-accept --max-drc 0` PASS；生成期 preflight 未放行任何非法规格。证据 `design/esp32c3-minimal/evidence/{apply-*,final/*}`。
+- **P86-1 同器件两引脚直连段会被 `Wire.create` 丢弃（实测保留；推荐做法按 L-077 更正）**：c22 首次写入时，EN/GND 树中画了 SW1.2→SW1.1、SW1.3→SW1.4 等同器件相邻脚之间的直接线段，`create` 返回成功但读回缺这些段，且 DRC 报 `SW1.1/SW1.4/SW2.1/SW2.4 CHECKFLOATPIN`。**实测结论不变：不要把同器件两脚之间的直连段当作可靠中继。**
+  - **首选（内部短接 canonical，L-077 更正）**：先按数据手册/实测确认器件内部短接组。TS-1187A-B-A-B 四脚轻触按键 **1–2 内部短接、3–4 内部短接**（SW1/SW2 同）：每组只取**一个代表脚**入网——SW1.1=EN、SW1.3=GND；SW2.1=IO9、SW2.3=GND；同组余脚 **SW1.2/SW1.4/SW2.2/SW2.4 显式 NC**（`sch_SourcePin.setNoConnect`，回读 `noConnected`；簇规格记入 `ncPins`）。**外部不得再并线/桥接**，同组两脚不得同时写入 `nets[]` 或同一 WIRE 组。这样根本不需要同器件两脚直连或离脚桥接；L-077 审查估算（**未实施**）连接数 101→97、显式 NC 2→6、可删 4 个按键侧桥接分支。规范见 AGENTS 17/19⑬、`docs/generic-schematic-format.md` 2.2/3.3。
+  - **最后手段（off-pin 桥接，不再是通用推荐）**：仅当同器件两脚**并非内部短接**却必须外部同网（或该内部组因故无法用 NC 表达）时才用——各脚先引到离引脚节点（off-pin node）再过桥（旧例：SW 两脚各竖引 20 到 y=610，再以 10 单位横桥相连）；桥节点不得落引脚，避免无分支共线冗余节点（EDA 合并段 → generator `GROUP_READBACK` 段数不等）。旧稿把 off-pin 桥接写成通用解法，遗漏了内部短接代表脚+NC 这一更根本的减线规则，现更正推荐顺序：**内部短接代表脚+NC ≫ off-pin 桥接（仅非同内部组/最后手段）**。
+  - 生成期检查：ESP32 专用离线规划器已有“同器件两脚直连段”自检，但共享 `preflight.js`/通用流水线此前没有（L-077 审查）；应提升为共享断言（共享 preflight 整改另行验收，未验收前不得宣称已有）。
+- **P86-2 `sch_PrimitiveComponent.modify` 不能改 netflag**：对 Power/Ground 调 `modify(id,{rotation})` 抛“仅当器件类型为元件时允许使用该函数进行修改”。netflag 要移动/转朝向：删旧 flag `sch_PrimitiveComponent.delete(id)`，用 `sch_PrimitiveComponent.createNetFlag(type,net,x,y,rot,false)` 重建，找其 `Name` 属性 `valueVisible:true`；相关导线端也需删除重建，不能只改 `Wire` 或只挪文字。
+- **P86-3 只挪可见 Name 不够**：`wire-audit.js` 的 `diffNetRectHits` 仍按 netflag 的 `Global Net Name` 属性坐标报异网压线；只 `modify(Name x/y)` 后仍报旧位置。要么同步移动 `Global Net Name` 的坐标（并确认符号也一起移动），要么优先按 P86-2 整组重建。最终采用重建符号/线端并保留默认名称偏移，避免“文字漂浮”。
+- **P86-4 隐藏 wire Name 与可见 Ground Name 会算标签重合**：P1 U2.1 短线 [370,610→370,660] 的自动隐藏 Name 中点 (370,635) 与 Ground@(370,660) 的 Name (370,635) 重合，`check-coincide` 判违规。把短线延到 (370,680) 并 Ground 同点，隐藏 Name 中点 (370,645) 与可见名 (370,655) 错开即可。判据：`check-coincide ok:true`，不要只看 `wire-audit`。
+- **P86-5 删除唯一 Ground 后重接的 wire 可能变 `net:''`**：P2 U1.9 GND 的旧 Ground 删除重建成 rot0 后，原 wire 快照 `net:''`（即使新 Ground Global Net Name 已把它拉进 GND 网表）；`wire-audit` `emptyNetWires` 非空、盲检 B5 `UNNAMED=1`，`round-accept` FAIL。重建该 wire 时显式 `sch_PrimitiveWire.create(segs,'GND')` 并隐藏其 Name 后恢复。判据：`netMap` 正确还不够，必须 `emptyNetWires=[]`/B5=0。
+- **P86-6 `showTitleBlock` 策略会被后续写盘重置**：`prepare-pages` 时 `modifySchematicPageTitleBlock(false)+save()` 回读 false，但在全部簇/保存之后重开，四页均回 true。**在全部电气与文字写入完成后**再运行 `finalize-titleblocks`（activate→`modifySchematicPageTitleBlock(want)`→save→回读），然后关闭重开确认 P1–P3 false/P4 true；仅当次回读不可信。另：`modifySchematicPageName` 需先关闭新页标签、`getSchematicPageInfo().showTitleBlock` 以重开回读为准。
+- **其它实数**：新建本地工程 `dmt_Project.createProject(friendly,asciiName,workspacePath,undefined,desc)` → UUID 为新 `.eprj3` 路径派生、默认自动建 `Board1/Schematic1/P1` 与 PCB1；`lib_Device.batchSearchDevices` 实际报 `SYS_ApiError: result.lists is not an array`，单查用 `lib_Device.search`+`getByLcscIds`；`C2922480` 10µF 的 `ATTRMATCHCODE` 仍用 E34 配方：`Name`→`={Value}`；C7 EN 电容按官方 WROOM-02 v1.7 数据手册 §9 推荐从 100nF 换成 C15849 1µF，`sch_SourcePrimitiveComponent.add` 在相同 (380,530) rot90 回读 pin1=EN/pin2=GND，netMap 不变。**注（L-077）**：此处 `(380,530) rot90` 是审查前的落盘状态，正是问题④的实例（rot90 使 pin1 在锚点下方、GND 在上），不是朝向/极性范例；按 AGENTS 18 应 rot270 且本体下移 40 保持 pin1 在 EN 轨，并重画 GND 支路（未实施）。
+- **验收补充**：源码真几何 `wire-graph-audit`、`check-coincide`、`blind-check`、`round-accept` 与最终真实 GUI 截图（仅 P4 显示明细表）需配套；`renderRegion` 不画图框。证据 `design/esp32c3-minimal/final-verification.json`、`design/esp32c3-minimal/README.md`、`docs/build-journal-esp32c3-minimal.md`。未做/未验：PCB、热、EMI/ESD、BOM/制造导出（B-19/E40，未开始·不自动执行）。
+- **P86-7 真落盘 ≠ 可读性/极性合格（2026-12-20 L-077 审查；本轮只修订规范，未实施工程修复）**：L-076 里程碑的“四页 `netMap` 与 expected 逐键一致 + DRC 0 + P1–P3 `round-accept --max-drc 0` PASS”只证明**写入通路可用、网表与生成器自算的 expected 一致**，不证明图纸合格。审查 [`design/esp32c3-minimal/review/REVIEW.md`](../design/esp32c3-minimal/review/REVIEW.md)（机判明细 `review/findings.json`、`review/current-P*.json`）在同一终态读出四类交付缺陷：
+  - ① **netflag 压线**：30 个 netflag 中 **12 个**本体与最后一段竖直来线同侧（`+3V3` 4、`+5V` 2、`GND` 6；P1 5 / P2 5 / P3 2），旧 preflight 只查 rot 枚举/锚点不查本体-来线；
+  - ② **内部短接脚外部并线**：SW1/SW2 把内部短接的 1–2、3–4 分别并入 EN/IO9/GND，共 101 连接中 **4 个是重复内部连接**；旧 schema/生成器无 NC 字段，P86-1 旧稿还把 off-pin 桥接当推荐；
+  - ③ **单脚—单 flag 多余折线**：**10 个**“单引脚→单 netflag”WIRE 组带无功能拐点（P1×4、P2×4、P3×2；例 R7.1/R10.1 的 +3V3、J1 的 VBUS/GND、J2.1/J2.2），加上按键/壳地双引脚冗余组另有 4 组，共 14 个简化机会；根因是旧规范只写“20 单位短线”没有直连优先/折线例外界定，生成器为对齐/躲字手工加直角；
+  - ④ **电容极性颠倒**：**7/7** 电容（C1–C7）全部 `rot90`，`pin1=(-20,0)` 经 `R90` 到 `(0,-20)`（锚点下方），故 pin1（+5V/+3V3/EN）在下、pin2（GND）在上，GND 在电容上方；旧 preflight 只接受 `rot∈{90,270}` 放行，`selection_to_wiring` 默认也是 90。
+  - **结论与更正**：`expected-netmap` 来自同一设计输入/生成器，生成器把 SW 四脚都写进 nets，expected 就要求 101 连接——**expected 一致不能自证设计精简/可读/极性正确**；必须按 canonical 连接生成 expected（内部短接余脚不计入必需连接），并新增 ①~④ 机判（AGENTS 19 ⑩~⑮）与渲染目检。P86 的 L-076 里程碑只能表述为“真实落盘通路首次验收通过，随后 L-077 审查登记四类交付缺陷”；**截至 L-077 工程/生成器/审计工具尚未实施修复，本 playbook 修订也不代表已修复**。审查报告明确只登记、不改工程/脚本/规范，规范修订与整改包（A 工程修复 / B 文档 / C 脚本测试）另行验收。
+
+---
+
+**P87 · L-078 四类反馈真实整改通过：共享 preflight/生成器/流水线补强后的实测（2026-12-20）★真实落盘★新审计**
+
+- **结果**：用户批准 E41 A/B/C 并让多子代理并行后，lead 备份并同路径重建独立工程（UUID 仍 `d800722d…`，四页 UUID 重发，见 README），用补强后的 `cluster_generator.py` 真实落盘 9 簇。最终 **26 件 / 25 网 / 97 canonical 连接 / 6 显式 NC / DRC 0**；`round-accept --max-drc 0 --allow-net-diff 4` 三页 PASS，实际 diff **3 键**仅为移除 SW1.2、SW1.4、SW2.4、SW2.2（EN/GND/IO9 各去重）。四页重开后 `doc/netMap/wires` 与关前逐字节相等。证据 `design/esp32c3-minimal/evidence/e41-final/*`、`final-verification.json`。
+- **规范实现（已不是仅文档）**：`scripts/lib/preflight.js` 导出 assertFlagDirections / assertSameComponentPinSegments / assertCapPolarity / assertNcPins / assertInternalShortPins / assertFlagStubs；`assertSymbols(..., wireGroups)` 可选查方向。schema 新增可选 `ncPins`、`components[].internalConnectedPins`、`wires[].note`；cluster_generator 保留这些字段并镜像静态校验，SPEC 增 `netMembers/netTypes/ncPins/internalConnectedPins`。`templates/cluster-apply.src.js` 的 CREATE 在 add 器件与引脚核对后对 `ncPins` 自动 `eda.sch_SourcePin.setNoConnect({projectId, schematicName, pageName, primitiveId:器件id, pinId:完整 pin primitiveId})` 并回读 `noConnected`；KEEP 只读验证；NC 不入网/不建线。实测 c22 的 4 个 NC 与 c11 的 2 个 NC 均回读 true；`pin.primitiveId` 实际形如 `<compId>-eN`。
+- **极性/朝向实践**：`src/selection_to_wiring.py` 默认电容 rot270（按 pin1/pin2 x 关系决定），显式反极性自动纠正+warning；ESP32 c12/c21/c22 的 C1–C7 改 rot270 并锚点下移 40，pin1 仍留在各电源/EN 轨 y（C1/C3 590、C2/C4 600、C5/C6 140、C7 510），pin2 GND 在下（550/560/100/470）并下挂 Ground；本库 `pin1=(-20,0)` 的 R90→(0,-20) 确实朝下，不能把它当朝上。最终 live C1–C7 全 `nonGroundAboveGround=True`。
+- **flag 朝向与直连**：c11 J1 的四条电源/地脚改单段水平直连，壳体多脚小树按来向上/下选 Ground rot0/180；c22 R7/R10 +3V3 水平直连、C7 GND 直下、SW1.3 GND 直下、SW2.3 GND 向左直连；c21 U1.9/EP 水平直连；c31 J2 +5V/+3V3 同行水平直连且 Power rot180（避免让下方 GND 来线穿本体）。最终 30 个 flag 中 flagOverlap **12→0**，21 个单脚+单 flag 组全部单段直连。
+- **内部短接 NC**：SW1/SW2 四个内部组每组仅代表脚 1/3 入网，2/4 脚显式 NC，删除外部桥接；101→97、NC 2→6；无同器件直连段；`assertInternalShortPins`/validator 已机器校验。**P86-1 的 off-pin 桥接只保留为非同内部组/最后手段，不再是推荐做法。**
+- **独立活页审计**：新增 `scripts/audit/esp32c3-e41-probe.js`（只读 getAll/getAllPinsByPrimitiveId 得 flags/caps/world pins/noConnected）+ `scripts/audit/esp32c3_e41_audit.py`。最终 `e41-audit.json`/`e41-audit-reopen.json`：flagOverlap 0、flagDoglegViolations 0、capPolarityViolations 0、internalShortViolations 0、actualNc 恰 6；不仅依赖生成器自评。DRC/netMap/gate 之外必须叠加此类语义审计（P86-7 的教训）。
+- **新实测坑（L-078）**：
+  1. `wire-audit.labels.diffNetRectHit` 能抓到**隐藏/可见 Ground Name 文字框压异网导线**：draft1 P2 `SW2.3 GND@(120,640) rot0` 的名称框(120,615)压到 EN 水平线 y=610；把 GND 改为向左单段 `Ground@(80,660)` 后归 0。仅看 `pins.midCross`、coincide、DRC 不会报；布局前后都要跑完整 wire-audit 并看 label 项。
+  2. 同路径重建工程后页 UUID 会变化；gen 页表、annotate/finalize/fix-name-attrs/polish 等脚本的 PAGE 常量都要同步。重建后默认页也可能要等 `waitForReady`+延时才可列出（否则 `getAllSchematicPagesInfo` 空、误报 TARGET_PROJECT_MISMATCH）。
+  3. 重开 headless 后直接 `getSchematicPageInfo(uuid)` 曾返回 undefined（页未activate/时序），可靠做法：等待 `dmt_Project.waitForReady()` + ~1.2s 后用 `getAllSchematicPagesInfo()` 找对应 uuid（该列表含 name/showTitleBlock）；再逐页 snapshot 验证计数/网表。关闭重开后的 `showTitleBlock` 仅 P4 true。
+  4. 可见窗口刚开时直接 `zoomToAllPrimitives` 可能不生效/停在异常放大（实测 P2 238% 局部图）；先 `lceda-pro activate` 置前，再按页 `openDocument→waitReady→activateDocument→sleep→zoomToAllPrimitives`，约3s 后截图，四页恢复 70% 全页。抓错/局部图要删掉重拍，不拿局部图当全页证据。
+  5. 读回 NC 的 `pin.primitiveId` 是带组件前缀的完整 pinId（`<compId>-eN`），`setNoConnect` 的 `primitiveId` 参数应传器件 id，`pinId` 传完整 pin primitiveId；模板已从回读 pin 对象取，不手抄。
+- **范围/边界**：A 只改 ESP32-C3 自有工程（原 UNO 未动）；C2 未重生成 `examples/pipeline/ldo-led` committed 旧 rot90 产物（动态 plan test 通过），属遗留示例边界；PCB/热/EMC/ESD/制造仍 E40/B-19 未开始。全量离线 `python -m unittest discover -s tests -p "test_*.py"` **296 OK**、Node preflight PASS。最终 GUI 四页 + `renderRegion` 四页在 `design/esp32c3-minimal/shots/`。

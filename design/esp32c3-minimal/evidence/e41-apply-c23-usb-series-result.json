@@ -1,0 +1,760 @@
+{
+ "ok": true,
+ "value": {
+  "kind": "cluster-apply",
+  "generator": "scripts/design/cluster_generator.py",
+  "schema": "lceda-cluster-spec-v1",
+  "cluster": {
+   "id": "c23-usb-series",
+   "name": "原生 USB D+/D− 22Ω 串阻"
+  },
+  "mode": "CREATE",
+  "aborted": false,
+  "saved": true,
+  "errors": [],
+  "warnings": [],
+  "steps": [
+   {
+    "k": "preflightStatic",
+    "ms": 1304,
+    "errors": 0
+   },
+   {
+    "k": "preflightLive",
+    "ms": 1312,
+    "errors": 0
+   },
+   {
+    "k": "devices",
+    "ms": 1513,
+    "resolved": 2
+   },
+   {
+    "k": "createdComponents",
+    "ms": 3096,
+    "count": 2
+   },
+   {
+    "k": "pinVerify",
+    "ms": 3375,
+    "ok": true
+   },
+   {
+    "k": "createdWires",
+    "ms": 5119,
+    "count": 4
+   },
+   {
+    "k": "createdFlags",
+    "ms": 6034,
+    "count": 0
+   },
+   {
+    "k": "nameOps",
+    "ms": 7558,
+    "count": 4
+   },
+   {
+    "k": "preSaveVerify",
+    "ms": 7771,
+    "ok": true
+   },
+   {
+    "k": "saved",
+    "ms": 10155,
+    "save": true
+   },
+   {
+    "k": "readback",
+    "ms": 10448,
+    "okAllGroups": true,
+    "okAllFlags": true,
+    "okAllComponents": true,
+    "okAllNc": true
+   },
+   {
+    "k": "drc",
+    "ms": 10640,
+    "after": 11,
+    "newCount": 0
+   }
+  ],
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "page": {
+   "uuid": "88902fbb7c8eba23",
+   "name": "主控与下载复位",
+   "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "pageName": "主控与下载复位"
+  },
+  "activation": {
+   "tab": "88902fbb7c8eba23@d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "open": "88902fbb7c8eba23@d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "ready": true,
+   "activate": true
+  },
+  "before": {
+   "components": 21,
+   "wires": 30,
+   "attrs": 654
+  },
+  "existing": {
+   "refs": [],
+   "count": 0,
+   "total": 2
+  },
+  "drcBefore": 13,
+  "preflight": {
+   "ok": true,
+   "errors": [],
+   "warnings": []
+  },
+  "created": {
+   "components": [
+    {
+     "ref": "R3",
+     "id": "8cd789d759cccd4a",
+     "lcsc": "C23345",
+     "name": "0603WAF220JT5E",
+     "x": 880,
+     "y": 160,
+     "rotation": 0,
+     "ok": true
+    },
+    {
+     "ref": "R4",
+     "id": "eb0a631b1bf4250d",
+     "lcsc": "C23345",
+     "name": "0603WAF220JT5E",
+     "x": 880,
+     "y": 210,
+     "rotation": 0,
+     "ok": true
+    }
+   ],
+   "wires": [
+    {
+     "key": "g_dp_in",
+     "net": "USB_DP_IN",
+     "id": "d56c26355e357921",
+     "segmentCount": 1,
+     "segments": [
+      [
+       800,
+       160,
+       860,
+       160
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_dp_out",
+     "net": "USB_DP",
+     "id": "04376ca26b241d71",
+     "segmentCount": 1,
+     "segments": [
+      [
+       900,
+       160,
+       960,
+       160
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_dm_in",
+     "net": "USB_DM_IN",
+     "id": "6934f2389e993b23",
+     "segmentCount": 1,
+     "segments": [
+      [
+       800,
+       210,
+       860,
+       210
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_dm_out",
+     "net": "USB_DM",
+     "id": "12af86dd44dae653",
+     "segmentCount": 1,
+     "segments": [
+      [
+       900,
+       210,
+       960,
+       210
+      ]
+     ],
+     "err": null
+    }
+   ],
+   "flags": []
+  },
+  "ncOps": [],
+  "ncReadback": [],
+  "flagNameOps": [],
+  "nameOps": [
+   {
+    "key": "g_dp_in",
+    "attrId": "6791c0251e080284",
+    "text": "USB_DP_IN",
+    "patch": {
+     "valueVisible": true,
+     "x": 800,
+     "y": 160,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 800,
+     "y": 160,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "USB_DP_IN",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "d56c26355e357921",
+     "primitiveId": "6791c0251e080284"
+    },
+    "err": null
+   },
+   {
+    "key": "g_dp_out",
+    "attrId": "d052e1d7b92a764b",
+    "text": "USB_DP",
+    "patch": {
+     "valueVisible": true,
+     "x": 960,
+     "y": 160,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 960,
+     "y": 160,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "USB_DP",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "04376ca26b241d71",
+     "primitiveId": "d052e1d7b92a764b"
+    },
+    "err": null
+   },
+   {
+    "key": "g_dm_in",
+    "attrId": "e14302752d1d60d0",
+    "text": "USB_DM_IN",
+    "patch": {
+     "valueVisible": true,
+     "x": 800,
+     "y": 210,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 800,
+     "y": 210,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "USB_DM_IN",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "6934f2389e993b23",
+     "primitiveId": "e14302752d1d60d0"
+    },
+    "err": null
+   },
+   {
+    "key": "g_dm_out",
+    "attrId": "a6c3ee6038229a51",
+    "text": "USB_DM",
+    "patch": {
+     "valueVisible": true,
+     "x": 960,
+     "y": 210,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 960,
+     "y": 210,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "USB_DM",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "12af86dd44dae653",
+     "primitiveId": "a6c3ee6038229a51"
+    },
+    "err": null
+   }
+  ],
+  "preSaveChecks": {
+   "groups": [
+    {
+     "key": "g_dp_in",
+     "id": "d56c26355e357921",
+     "ok": true,
+     "names": [
+      {
+       "id": "6791c0251e080284",
+       "value": "USB_DP_IN",
+       "vis": true,
+       "x": 800,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dp_out",
+     "id": "04376ca26b241d71",
+     "ok": true,
+     "names": [
+      {
+       "id": "d052e1d7b92a764b",
+       "value": "USB_DP",
+       "vis": true,
+       "x": 960,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dm_in",
+     "id": "6934f2389e993b23",
+     "ok": true,
+     "names": [
+      {
+       "id": "e14302752d1d60d0",
+       "value": "USB_DM_IN",
+       "vis": true,
+       "x": 800,
+       "y": 210,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dm_out",
+     "id": "12af86dd44dae653",
+     "ok": true,
+     "names": [
+      {
+       "id": "a6c3ee6038229a51",
+       "value": "USB_DM",
+       "vis": true,
+       "x": 960,
+       "y": 210,
+       "rot": 0
+      }
+     ]
+    }
+   ],
+   "flags": []
+  },
+  "save": true,
+  "saveRaw": true,
+  "after": {
+   "components": 23,
+   "wires": 34,
+   "attrs": 736
+  },
+  "readback": {
+   "components": [
+    {
+     "ref": "R3",
+     "id": "8cd789d759cccd4a",
+     "ok": true,
+     "x": 880,
+     "y": 160,
+     "rot": 0
+    },
+    {
+     "ref": "R4",
+     "id": "eb0a631b1bf4250d",
+     "ok": true,
+     "x": 880,
+     "y": 210,
+     "rot": 0
+    }
+   ],
+   "groups": [
+    {
+     "key": "g_dp_in",
+     "net": "USB_DP_IN",
+     "id": "d56c26355e357921",
+     "expectedSegs": [
+      [
+       800,
+       160,
+       860,
+       160
+      ]
+     ],
+     "actualSegs": [
+      [
+       860,
+       160,
+       800,
+       160
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "USB_DP_IN"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "6791c0251e080284",
+       "value": "USB_DP_IN",
+       "vis": true,
+       "x": 800,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dp_out",
+     "net": "USB_DP",
+     "id": "04376ca26b241d71",
+     "expectedSegs": [
+      [
+       900,
+       160,
+       960,
+       160
+      ]
+     ],
+     "actualSegs": [
+      [
+       960,
+       160,
+       900,
+       160
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "USB_DP"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "d052e1d7b92a764b",
+       "value": "USB_DP",
+       "vis": true,
+       "x": 960,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dm_in",
+     "net": "USB_DM_IN",
+     "id": "6934f2389e993b23",
+     "expectedSegs": [
+      [
+       800,
+       210,
+       860,
+       210
+      ]
+     ],
+     "actualSegs": [
+      [
+       860,
+       210,
+       800,
+       210
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "USB_DM_IN"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "e14302752d1d60d0",
+       "value": "USB_DM_IN",
+       "vis": true,
+       "x": 800,
+       "y": 210,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dm_out",
+     "net": "USB_DM",
+     "id": "12af86dd44dae653",
+     "expectedSegs": [
+      [
+       900,
+       210,
+       960,
+       210
+      ]
+     ],
+     "actualSegs": [
+      [
+       960,
+       210,
+       900,
+       210
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "USB_DM"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "a6c3ee6038229a51",
+       "value": "USB_DM",
+       "vis": true,
+       "x": 960,
+       "y": 210,
+       "rot": 0
+      }
+     ]
+    }
+   ],
+   "flags": [],
+   "labels": [
+    {
+     "net": "USB_DP_IN",
+     "wire": "g_dp_in",
+     "x": 800,
+     "y": 160,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "USB_DP",
+     "wire": "g_dp_out",
+     "x": 960,
+     "y": 160,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "USB_DM_IN",
+     "wire": "g_dm_in",
+     "x": 800,
+     "y": 210,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "USB_DM",
+     "wire": "g_dm_out",
+     "x": 960,
+     "y": 210,
+     "rot": 0,
+     "ok": true
+    }
+   ],
+   "ncPins": []
+  },
+  "okAllGroups": true,
+  "okAllFlags": true,
+  "okAllComponents": true,
+  "okAllNc": true,
+  "drc": {
+   "before": 13,
+   "after": 11,
+   "items": [
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "cea2b45a4816fc32",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N19"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "72aad9fec811340c",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N17"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "b96648e1e9781f7c",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N10"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "c88d3bac432388cb",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N9"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "90b0d70eeb5cc9d1",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N8"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "5f39c41ffcddb686",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N7"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "9e98856aeb261e1c",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N12"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "c13441dd2d7c6b6f",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N20"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "7088957e03396caa",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N13"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "1461b30efcc6fd80",
+       "sheet": "88902fbb7c8eba23",
+       "name": "$2N14"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "ATTRMATCHCODE",
+     "primitives": [
+      {
+       "primitiveId": "e406a421b19771d1",
+       "sheet": "01e8a8f033fb9259",
+       "name": "C1($1I13)"
+      },
+      {
+       "primitiveId": "1dc9d2290f499e00",
+       "sheet": "01e8a8f033fb9259",
+       "name": "C2($1I16)"
+      },
+      {
+       "primitiveId": "1eb6bf34d60e856b",
+       "sheet": "88902fbb7c8eba23",
+       "name": "C5($2I3)"
+      }
+     ]
+    }
+   ],
+   "newItems": []
+  },
+  "ok": true,
+  "totalMs": 10640
+ },
+ "logs": [],
+ "durationMs": 10649
+}

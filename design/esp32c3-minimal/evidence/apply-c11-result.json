@@ -1,0 +1,2862 @@
+{
+ "ok": true,
+ "value": {
+  "kind": "cluster-apply",
+  "generator": "scripts/design/cluster_generator.py",
+  "schema": "lceda-cluster-spec-v1",
+  "cluster": {
+   "id": "c11-usbc",
+   "name": "USB-C 输入与 CC 识别"
+  },
+  "mode": "CREATE",
+  "aborted": false,
+  "saved": true,
+  "errors": [
+   {
+    "rule": "DRC_NEW",
+    "msg": "1 new DRC item(s) after apply",
+    "detail": [
+     {
+      "type": "warn",
+      "rule": "CHECKFLOATPIN",
+      "primitives": [
+       {
+        "primitiveId": "a87a5a464f3dc150-e19",
+        "sheet": "668acfa8456ee81d",
+        "designator": "J1",
+        "name": "B8"
+       },
+       {
+        "primitiveId": "a87a5a464f3dc150-e35",
+        "sheet": "668acfa8456ee81d",
+        "designator": "J1",
+        "name": "A8"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "warnings": [],
+  "steps": [
+   {
+    "k": "preflightStatic",
+    "ms": 1166,
+    "errors": 0
+   },
+   {
+    "k": "preflightLive",
+    "ms": 1167,
+    "errors": 0
+   },
+   {
+    "k": "devices",
+    "ms": 2728,
+    "resolved": 3
+   },
+   {
+    "k": "createdComponents",
+    "ms": 5042,
+    "count": 3
+   },
+   {
+    "k": "pinVerify",
+    "ms": 5100,
+    "ok": true
+   },
+   {
+    "k": "createdWires",
+    "ms": 9640,
+    "count": 16
+   },
+   {
+    "k": "createdFlags",
+    "ms": 13530,
+    "count": 8
+   },
+   {
+    "k": "nameOps",
+    "ms": 16831,
+    "count": 22
+   },
+   {
+    "k": "preSaveVerify",
+    "ms": 16915,
+    "ok": true
+   },
+   {
+    "k": "saved",
+    "ms": 19252,
+    "save": true
+   },
+   {
+    "k": "readback",
+    "ms": 19332,
+    "okAllGroups": true,
+    "okAllFlags": true,
+    "okAllComponents": true
+   },
+   {
+    "k": "drc",
+    "ms": 19488,
+    "after": 12,
+    "newCount": 1
+   }
+  ],
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "page": {
+   "uuid": "668acfa8456ee81d",
+   "name": "USB-C供电与LDO",
+   "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "pageName": "USB-C供电与LDO"
+  },
+  "activation": {
+   "tab": "668acfa8456ee81d@d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "open": "668acfa8456ee81d@d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "ready": true,
+   "activate": true
+  },
+  "before": {
+   "components": 1,
+   "wires": 0,
+   "attrs": 32
+  },
+  "existing": {
+   "refs": [],
+   "count": 0,
+   "total": 3
+  },
+  "drcBefore": 13,
+  "preflight": {
+   "ok": false,
+   "errors": [
+    {
+     "rule": "DRC_NEW",
+     "msg": "1 new DRC item(s) after apply",
+     "detail": [
+      {
+       "type": "warn",
+       "rule": "CHECKFLOATPIN",
+       "primitives": [
+        {
+         "primitiveId": "a87a5a464f3dc150-e19",
+         "sheet": "668acfa8456ee81d",
+         "designator": "J1",
+         "name": "B8"
+        },
+        {
+         "primitiveId": "a87a5a464f3dc150-e35",
+         "sheet": "668acfa8456ee81d",
+         "designator": "J1",
+         "name": "A8"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "warnings": []
+  },
+  "created": {
+   "components": [
+    {
+     "ref": "J1",
+     "id": "a87a5a464f3dc150",
+     "lcsc": "C9900216560",
+     "name": "Type-C-16P",
+     "x": 100,
+     "y": 220,
+     "rotation": 180,
+     "ok": true
+    },
+    {
+     "ref": "R1",
+     "id": "5be59963e58f8745",
+     "lcsc": "C23186",
+     "name": "0603WAF5101T5E",
+     "x": 300,
+     "y": 370,
+     "rotation": 0,
+     "ok": true
+    },
+    {
+     "ref": "R2",
+     "id": "c6b6f8c96d4abbe8",
+     "lcsc": "C23186",
+     "name": "0603WAF5101T5E",
+     "x": 300,
+     "y": 410,
+     "rotation": 0,
+     "ok": true
+    }
+   ],
+   "wires": [
+    {
+     "key": "g_shell_top",
+     "net": "GND",
+     "id": "6eaf6f8efa7c1cb3",
+     "segmentCount": 4,
+     "segments": [
+      [
+       70,
+       140,
+       70,
+       130
+      ],
+      [
+       70,
+       130,
+       70,
+       120
+      ],
+      [
+       80,
+       140,
+       80,
+       130
+      ],
+      [
+       80,
+       130,
+       70,
+       130
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_shell_bottom",
+     "net": "GND",
+     "id": "dcad6576613e3777",
+     "segmentCount": 4,
+     "segments": [
+      [
+       70,
+       290,
+       70,
+       305
+      ],
+      [
+       70,
+       305,
+       70,
+       320
+      ],
+      [
+       80,
+       290,
+       80,
+       305
+      ],
+      [
+       80,
+       305,
+       70,
+       305
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_a1b12",
+     "net": "GND",
+     "id": "647f38239185d824",
+     "segmentCount": 2,
+     "segments": [
+      [
+       130,
+       160,
+       200,
+       160
+      ],
+      [
+       200,
+       160,
+       200,
+       145
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_a4b9",
+     "net": "+5V",
+     "id": "c9f310c4f2b2f7ab",
+     "segmentCount": 2,
+     "segments": [
+      [
+       130,
+       170,
+       240,
+       170
+      ],
+      [
+       240,
+       170,
+       240,
+       150
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_b4a9",
+     "net": "+5V",
+     "id": "67ee9cd45720c9c9",
+     "segmentCount": 3,
+     "segments": [
+      [
+       130,
+       260,
+       200,
+       260
+      ],
+      [
+       200,
+       260,
+       200,
+       310
+      ],
+      [
+       200,
+       310,
+       230,
+       310
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_b1a12",
+     "net": "GND",
+     "id": "d7669c8d6b086ebc",
+     "segmentCount": 2,
+     "segments": [
+      [
+       130,
+       270,
+       180,
+       270
+      ],
+      [
+       180,
+       270,
+       180,
+       310
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_cc1_stub",
+     "net": "CC1",
+     "id": "67a3de64a2891700",
+     "segmentCount": 1,
+     "segments": [
+      [
+       130,
+       190,
+       170,
+       190
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_dm2_stub",
+     "net": "USB_DM_IN",
+     "id": "1bdabb1a7f0fe9ae",
+     "segmentCount": 1,
+     "segments": [
+      [
+       130,
+       200,
+       170,
+       200
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_dp1_stub",
+     "net": "USB_DP_IN",
+     "id": "6f67344013ad33d8",
+     "segmentCount": 1,
+     "segments": [
+      [
+       130,
+       210,
+       170,
+       210
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_dm1_stub",
+     "net": "USB_DM_IN",
+     "id": "2af9474561e25b9c",
+     "segmentCount": 1,
+     "segments": [
+      [
+       130,
+       220,
+       170,
+       220
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_dp2_stub",
+     "net": "USB_DP_IN",
+     "id": "3848e059b8c0af0c",
+     "segmentCount": 1,
+     "segments": [
+      [
+       130,
+       230,
+       170,
+       230
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_cc2_stub",
+     "net": "CC2",
+     "id": "da147cc7ace8804a",
+     "segmentCount": 3,
+     "segments": [
+      [
+       130,
+       250,
+       150,
+       250
+      ],
+      [
+       150,
+       250,
+       150,
+       240
+      ],
+      [
+       150,
+       240,
+       170,
+       240
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_r1_cc",
+     "net": "CC1",
+     "id": "a4cadac8d7675007",
+     "segmentCount": 1,
+     "segments": [
+      [
+       240,
+       370,
+       280,
+       370
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_r1_cc_gnd",
+     "net": "GND",
+     "id": "843b5d6fa322f08f",
+     "segmentCount": 1,
+     "segments": [
+      [
+       320,
+       370,
+       350,
+       370
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_r2_cc",
+     "net": "CC2",
+     "id": "808cf70242179a8a",
+     "segmentCount": 1,
+     "segments": [
+      [
+       240,
+       410,
+       280,
+       410
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_r2_cc_gnd",
+     "net": "GND",
+     "id": "bc44e07abcf3f86e",
+     "segmentCount": 1,
+     "segments": [
+      [
+       320,
+       410,
+       350,
+       410
+      ]
+     ],
+     "err": null
+    }
+   ],
+   "flags": [
+    {
+     "key": "f_shell_top",
+     "type": "Ground",
+     "net": "GND",
+     "x": 70,
+     "y": 120,
+     "rot": 180,
+     "showName": true,
+     "id": "a1aac82b0fb50e27",
+     "err": null
+    },
+    {
+     "key": "f_shell_bottom",
+     "type": "Ground",
+     "net": "GND",
+     "x": 70,
+     "y": 320,
+     "rot": 0,
+     "showName": true,
+     "id": "bd58c40e29f35a79",
+     "err": null
+    },
+    {
+     "key": "f_a1b12",
+     "type": "Ground",
+     "net": "GND",
+     "x": 200,
+     "y": 145,
+     "rot": 180,
+     "showName": true,
+     "id": "5dad26790ba0e1bf",
+     "err": null
+    },
+    {
+     "key": "f_a4b9",
+     "type": "Power",
+     "net": "+5V",
+     "x": 240,
+     "y": 150,
+     "rot": 0,
+     "showName": true,
+     "id": "0d42f6ff93fcec89",
+     "err": null
+    },
+    {
+     "key": "f_b4a9",
+     "type": "Power",
+     "net": "+5V",
+     "x": 230,
+     "y": 310,
+     "rot": 0,
+     "showName": true,
+     "id": "c61d0c4e73e67b82",
+     "err": null
+    },
+    {
+     "key": "f_b1a12",
+     "type": "Ground",
+     "net": "GND",
+     "x": 180,
+     "y": 310,
+     "rot": 0,
+     "showName": true,
+     "id": "6aa01f8d6f7c2b76",
+     "err": null
+    },
+    {
+     "key": "f_r1_cc_gnd",
+     "type": "Ground",
+     "net": "GND",
+     "x": 350,
+     "y": 370,
+     "rot": 0,
+     "showName": true,
+     "id": "3fd61e1e88e5fffb",
+     "err": null
+    },
+    {
+     "key": "f_r2_cc_gnd",
+     "type": "Ground",
+     "net": "GND",
+     "x": 350,
+     "y": 410,
+     "rot": 0,
+     "showName": true,
+     "id": "ce359a750f742f9e",
+     "err": null
+    }
+   ]
+  },
+  "flagNameOps": [
+   {
+    "key": "f_shell_top",
+    "attrId": "b0ded20bcc9fd268",
+    "value": "GND",
+    "from": false,
+    "to": true,
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 70,
+     "y": 145,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": 5,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "a1aac82b0fb50e27",
+     "primitiveId": "b0ded20bcc9fd268"
+    },
+    "err": null
+   },
+   {
+    "key": "f_shell_bottom",
+    "attrId": "1940e5ad3ed50a61",
+    "value": "GND",
+    "from": false,
+    "to": true,
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 70,
+     "y": 295,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": 5,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "bd58c40e29f35a79",
+     "primitiveId": "1940e5ad3ed50a61"
+    },
+    "err": null
+   },
+   {
+    "key": "f_a1b12",
+    "attrId": "e95f8c7d73004911",
+    "value": "GND",
+    "from": false,
+    "to": true,
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 200,
+     "y": 170,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": 5,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "5dad26790ba0e1bf",
+     "primitiveId": "e95f8c7d73004911"
+    },
+    "err": null
+   },
+   {
+    "key": "f_b1a12",
+    "attrId": "00be746005538216",
+    "value": "GND",
+    "from": false,
+    "to": true,
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 180,
+     "y": 285,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": 5,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "6aa01f8d6f7c2b76",
+     "primitiveId": "00be746005538216"
+    },
+    "err": null
+   },
+   {
+    "key": "f_r1_cc_gnd",
+    "attrId": "182793d20afca3ac",
+    "value": "GND",
+    "from": false,
+    "to": true,
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 350,
+     "y": 345,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": 5,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "3fd61e1e88e5fffb",
+     "primitiveId": "182793d20afca3ac"
+    },
+    "err": null
+   },
+   {
+    "key": "f_r2_cc_gnd",
+    "attrId": "0943a84cb8c6b138",
+    "value": "GND",
+    "from": false,
+    "to": true,
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 350,
+     "y": 385,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": 5,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "ce359a750f742f9e",
+     "primitiveId": "0943a84cb8c6b138"
+    },
+    "err": null
+   }
+  ],
+  "nameOps": [
+   {
+    "key": "g_shell_top",
+    "attrId": "6bb9f9cd0e27f53a",
+    "text": "GND",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 75,
+     "y": 130,
+     "rotation": null,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "6eaf6f8efa7c1cb3",
+     "primitiveId": "6bb9f9cd0e27f53a"
+    },
+    "err": null
+   },
+   {
+    "key": "g_shell_bottom",
+    "attrId": "f7af71039b563814",
+    "text": "GND",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 75,
+     "y": 305,
+     "rotation": null,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "dcad6576613e3777",
+     "primitiveId": "f7af71039b563814"
+    },
+    "err": null
+   },
+   {
+    "key": "g_a1b12",
+    "attrId": "2db6c5d6d6c1a3b3",
+    "text": "GND",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 165,
+     "y": 160,
+     "rotation": null,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "647f38239185d824",
+     "primitiveId": "2db6c5d6d6c1a3b3"
+    },
+    "err": null
+   },
+   {
+    "key": "g_a4b9",
+    "attrId": "a9342672d0ea080d",
+    "text": "+5V",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 185,
+     "y": 170,
+     "rotation": null,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "+5V",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "c9f310c4f2b2f7ab",
+     "primitiveId": "a9342672d0ea080d"
+    },
+    "err": null
+   },
+   {
+    "key": "g_b4a9",
+    "attrId": "a0691ee2961c2341",
+    "text": "+5V",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 200,
+     "y": 285,
+     "rotation": 90,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "+5V",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "67ee9cd45720c9c9",
+     "primitiveId": "a0691ee2961c2341"
+    },
+    "err": null
+   },
+   {
+    "key": "g_b1a12",
+    "attrId": "f769d17a1a97d81a",
+    "text": "GND",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 155,
+     "y": 270,
+     "rotation": null,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "d7669c8d6b086ebc",
+     "primitiveId": "f769d17a1a97d81a"
+    },
+    "err": null
+   },
+   {
+    "key": "g_cc1_stub",
+    "attrId": "cff2e869ff14f136",
+    "text": "CC1",
+    "patch": {
+     "valueVisible": true,
+     "x": 170,
+     "y": 190,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 170,
+     "y": 190,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "CC1",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "67a3de64a2891700",
+     "primitiveId": "cff2e869ff14f136"
+    },
+    "err": null
+   },
+   {
+    "key": "g_dm2_stub",
+    "attrId": "15920fff7ce2395e",
+    "text": "USB_DM_IN",
+    "patch": {
+     "valueVisible": true,
+     "x": 170,
+     "y": 200,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 170,
+     "y": 200,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "USB_DM_IN",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "1bdabb1a7f0fe9ae",
+     "primitiveId": "15920fff7ce2395e"
+    },
+    "err": null
+   },
+   {
+    "key": "g_dp1_stub",
+    "attrId": "9998ef7949f687e2",
+    "text": "USB_DP_IN",
+    "patch": {
+     "valueVisible": true,
+     "x": 170,
+     "y": 210,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 170,
+     "y": 210,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "USB_DP_IN",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "6f67344013ad33d8",
+     "primitiveId": "9998ef7949f687e2"
+    },
+    "err": null
+   },
+   {
+    "key": "g_dm1_stub",
+    "attrId": "d0980e6bb6e1199e",
+    "text": "USB_DM_IN",
+    "patch": {
+     "valueVisible": true,
+     "x": 170,
+     "y": 220,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 170,
+     "y": 220,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "USB_DM_IN",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "2af9474561e25b9c",
+     "primitiveId": "d0980e6bb6e1199e"
+    },
+    "err": null
+   },
+   {
+    "key": "g_dp2_stub",
+    "attrId": "ad4817bc8160679f",
+    "text": "USB_DP_IN",
+    "patch": {
+     "valueVisible": true,
+     "x": 170,
+     "y": 230,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 170,
+     "y": 230,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "USB_DP_IN",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "3848e059b8c0af0c",
+     "primitiveId": "ad4817bc8160679f"
+    },
+    "err": null
+   },
+   {
+    "key": "g_cc2_stub",
+    "attrId": "cdb117c822b92140",
+    "text": "CC2",
+    "patch": {
+     "valueVisible": true,
+     "x": 170,
+     "y": 240,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 170,
+     "y": 240,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "CC2",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "da147cc7ace8804a",
+     "primitiveId": "cdb117c822b92140"
+    },
+    "err": null
+   },
+   {
+    "key": "g_r1_cc",
+    "attrId": "4dae180533fba086",
+    "text": "CC1",
+    "patch": {
+     "valueVisible": true,
+     "x": 240,
+     "y": 370,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 240,
+     "y": 370,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "CC1",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "a4cadac8d7675007",
+     "primitiveId": "4dae180533fba086"
+    },
+    "err": null
+   },
+   {
+    "key": "g_r1_cc_gnd",
+    "attrId": "e6099d5492d172c4",
+    "text": "GND",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 335,
+     "y": 370,
+     "rotation": null,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "843b5d6fa322f08f",
+     "primitiveId": "e6099d5492d172c4"
+    },
+    "err": null
+   },
+   {
+    "key": "g_r2_cc",
+    "attrId": "ba55f4d6e8017801",
+    "text": "CC2",
+    "patch": {
+     "valueVisible": true,
+     "x": 240,
+     "y": 410,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 240,
+     "y": 410,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "CC2",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "808cf70242179a8a",
+     "primitiveId": "ba55f4d6e8017801"
+    },
+    "err": null
+   },
+   {
+    "key": "g_r2_cc_gnd",
+    "attrId": "f150f6958fd00d23",
+    "text": "GND",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 335,
+     "y": 410,
+     "rotation": null,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "bc44e07abcf3f86e",
+     "primitiveId": "f150f6958fd00d23"
+    },
+    "err": null
+   }
+  ],
+  "preSaveChecks": {
+   "groups": [
+    {
+     "key": "g_shell_top",
+     "id": "6eaf6f8efa7c1cb3",
+     "ok": true,
+     "names": [
+      {
+       "id": "6bb9f9cd0e27f53a",
+       "value": "GND",
+       "vis": false,
+       "x": 75,
+       "y": 130,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_shell_bottom",
+     "id": "dcad6576613e3777",
+     "ok": true,
+     "names": [
+      {
+       "id": "f7af71039b563814",
+       "value": "GND",
+       "vis": false,
+       "x": 75,
+       "y": 305,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_a1b12",
+     "id": "647f38239185d824",
+     "ok": true,
+     "names": [
+      {
+       "id": "2db6c5d6d6c1a3b3",
+       "value": "GND",
+       "vis": false,
+       "x": 165,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_a4b9",
+     "id": "c9f310c4f2b2f7ab",
+     "ok": true,
+     "names": [
+      {
+       "id": "a9342672d0ea080d",
+       "value": "+5V",
+       "vis": false,
+       "x": 185,
+       "y": 170,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_b4a9",
+     "id": "67ee9cd45720c9c9",
+     "ok": true,
+     "names": [
+      {
+       "id": "a0691ee2961c2341",
+       "value": "+5V",
+       "vis": false,
+       "x": 200,
+       "y": 285,
+       "rot": 90
+      }
+     ]
+    },
+    {
+     "key": "g_b1a12",
+     "id": "d7669c8d6b086ebc",
+     "ok": true,
+     "names": [
+      {
+       "id": "f769d17a1a97d81a",
+       "value": "GND",
+       "vis": false,
+       "x": 155,
+       "y": 270,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_cc1_stub",
+     "id": "67a3de64a2891700",
+     "ok": true,
+     "names": [
+      {
+       "id": "cff2e869ff14f136",
+       "value": "CC1",
+       "vis": true,
+       "x": 170,
+       "y": 190,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dm2_stub",
+     "id": "1bdabb1a7f0fe9ae",
+     "ok": true,
+     "names": [
+      {
+       "id": "15920fff7ce2395e",
+       "value": "USB_DM_IN",
+       "vis": true,
+       "x": 170,
+       "y": 200,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dp1_stub",
+     "id": "6f67344013ad33d8",
+     "ok": true,
+     "names": [
+      {
+       "id": "9998ef7949f687e2",
+       "value": "USB_DP_IN",
+       "vis": true,
+       "x": 170,
+       "y": 210,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dm1_stub",
+     "id": "2af9474561e25b9c",
+     "ok": true,
+     "names": [
+      {
+       "id": "d0980e6bb6e1199e",
+       "value": "USB_DM_IN",
+       "vis": true,
+       "x": 170,
+       "y": 220,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dp2_stub",
+     "id": "3848e059b8c0af0c",
+     "ok": true,
+     "names": [
+      {
+       "id": "ad4817bc8160679f",
+       "value": "USB_DP_IN",
+       "vis": true,
+       "x": 170,
+       "y": 230,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_cc2_stub",
+     "id": "da147cc7ace8804a",
+     "ok": true,
+     "names": [
+      {
+       "id": "cdb117c822b92140",
+       "value": "CC2",
+       "vis": true,
+       "x": 170,
+       "y": 240,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_r1_cc",
+     "id": "a4cadac8d7675007",
+     "ok": true,
+     "names": [
+      {
+       "id": "4dae180533fba086",
+       "value": "CC1",
+       "vis": true,
+       "x": 240,
+       "y": 370,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_r1_cc_gnd",
+     "id": "843b5d6fa322f08f",
+     "ok": true,
+     "names": [
+      {
+       "id": "e6099d5492d172c4",
+       "value": "GND",
+       "vis": false,
+       "x": 335,
+       "y": 370,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_r2_cc",
+     "id": "808cf70242179a8a",
+     "ok": true,
+     "names": [
+      {
+       "id": "ba55f4d6e8017801",
+       "value": "CC2",
+       "vis": true,
+       "x": 240,
+       "y": 410,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_r2_cc_gnd",
+     "id": "bc44e07abcf3f86e",
+     "ok": true,
+     "names": [
+      {
+       "id": "f150f6958fd00d23",
+       "value": "GND",
+       "vis": false,
+       "x": 335,
+       "y": 410,
+       "rot": 0
+      }
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "key": "f_shell_top",
+     "ok": true,
+     "names": [
+      {
+       "id": "b0ded20bcc9fd268",
+       "value": "GND",
+       "vis": true,
+       "x": 70,
+       "y": 145,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_shell_bottom",
+     "ok": true,
+     "names": [
+      {
+       "id": "1940e5ad3ed50a61",
+       "value": "GND",
+       "vis": true,
+       "x": 70,
+       "y": 295,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_a1b12",
+     "ok": true,
+     "names": [
+      {
+       "id": "e95f8c7d73004911",
+       "value": "GND",
+       "vis": true,
+       "x": 200,
+       "y": 170,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_a4b9",
+     "ok": true,
+     "names": [
+      {
+       "id": "ddb824f25ae6a908",
+       "value": "+5V",
+       "vis": true,
+       "x": 240,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_b4a9",
+     "ok": true,
+     "names": [
+      {
+       "id": "26bfe12b32874d1f",
+       "value": "+5V",
+       "vis": true,
+       "x": 230,
+       "y": 320,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_b1a12",
+     "ok": true,
+     "names": [
+      {
+       "id": "00be746005538216",
+       "value": "GND",
+       "vis": true,
+       "x": 180,
+       "y": 285,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_r1_cc_gnd",
+     "ok": true,
+     "names": [
+      {
+       "id": "182793d20afca3ac",
+       "value": "GND",
+       "vis": true,
+       "x": 350,
+       "y": 345,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_r2_cc_gnd",
+     "ok": true,
+     "names": [
+      {
+       "id": "0943a84cb8c6b138",
+       "value": "GND",
+       "vis": true,
+       "x": 350,
+       "y": 385,
+       "rot": 0
+      }
+     ]
+    }
+   ]
+  },
+  "save": true,
+  "saveRaw": true,
+  "after": {
+   "components": 12,
+   "wires": 16,
+   "attrs": 306
+  },
+  "readback": {
+   "components": [
+    {
+     "ref": "J1",
+     "id": "a87a5a464f3dc150",
+     "ok": true,
+     "x": 100,
+     "y": 220,
+     "rot": 180
+    },
+    {
+     "ref": "R1",
+     "id": "5be59963e58f8745",
+     "ok": true,
+     "x": 300,
+     "y": 370,
+     "rot": 0
+    },
+    {
+     "ref": "R2",
+     "id": "c6b6f8c96d4abbe8",
+     "ok": true,
+     "x": 300,
+     "y": 410,
+     "rot": 0
+    }
+   ],
+   "groups": [
+    {
+     "key": "g_shell_top",
+     "net": "GND",
+     "id": "6eaf6f8efa7c1cb3",
+     "expectedSegs": [
+      [
+       70,
+       140,
+       70,
+       130
+      ],
+      [
+       70,
+       130,
+       70,
+       120
+      ],
+      [
+       80,
+       140,
+       80,
+       130
+      ],
+      [
+       80,
+       130,
+       70,
+       130
+      ]
+     ],
+     "actualSegs": [
+      [
+       70,
+       130,
+       80,
+       130
+      ],
+      [
+       80,
+       130,
+       80,
+       140
+      ],
+      [
+       70,
+       120,
+       70,
+       130
+      ],
+      [
+       70,
+       140,
+       70,
+       130
+      ]
+     ],
+     "segCount": 4,
+     "srcNets": [
+      "GND"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "6bb9f9cd0e27f53a",
+       "value": "GND",
+       "vis": false,
+       "x": 75,
+       "y": 130,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_shell_bottom",
+     "net": "GND",
+     "id": "dcad6576613e3777",
+     "expectedSegs": [
+      [
+       70,
+       290,
+       70,
+       305
+      ],
+      [
+       70,
+       305,
+       70,
+       320
+      ],
+      [
+       80,
+       290,
+       80,
+       305
+      ],
+      [
+       80,
+       305,
+       70,
+       305
+      ]
+     ],
+     "actualSegs": [
+      [
+       70,
+       305,
+       80,
+       305
+      ],
+      [
+       80,
+       305,
+       80,
+       290
+      ],
+      [
+       70,
+       290,
+       70,
+       305
+      ],
+      [
+       70,
+       320,
+       70,
+       305
+      ]
+     ],
+     "segCount": 4,
+     "srcNets": [
+      "GND"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "f7af71039b563814",
+       "value": "GND",
+       "vis": false,
+       "x": 75,
+       "y": 305,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_a1b12",
+     "net": "GND",
+     "id": "647f38239185d824",
+     "expectedSegs": [
+      [
+       130,
+       160,
+       200,
+       160
+      ],
+      [
+       200,
+       160,
+       200,
+       145
+      ]
+     ],
+     "actualSegs": [
+      [
+       200,
+       145,
+       200,
+       160
+      ],
+      [
+       200,
+       160,
+       130,
+       160
+      ]
+     ],
+     "segCount": 2,
+     "srcNets": [
+      "GND"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "2db6c5d6d6c1a3b3",
+       "value": "GND",
+       "vis": false,
+       "x": 165,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_a4b9",
+     "net": "+5V",
+     "id": "c9f310c4f2b2f7ab",
+     "expectedSegs": [
+      [
+       130,
+       170,
+       240,
+       170
+      ],
+      [
+       240,
+       170,
+       240,
+       150
+      ]
+     ],
+     "actualSegs": [
+      [
+       240,
+       150,
+       240,
+       170
+      ],
+      [
+       240,
+       170,
+       130,
+       170
+      ]
+     ],
+     "segCount": 2,
+     "srcNets": [
+      "+5V"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "a9342672d0ea080d",
+       "value": "+5V",
+       "vis": false,
+       "x": 185,
+       "y": 170,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_b4a9",
+     "net": "+5V",
+     "id": "67ee9cd45720c9c9",
+     "expectedSegs": [
+      [
+       130,
+       260,
+       200,
+       260
+      ],
+      [
+       200,
+       260,
+       200,
+       310
+      ],
+      [
+       200,
+       310,
+       230,
+       310
+      ]
+     ],
+     "actualSegs": [
+      [
+       230,
+       310,
+       200,
+       310
+      ],
+      [
+       200,
+       310,
+       200,
+       260
+      ],
+      [
+       200,
+       260,
+       130,
+       260
+      ]
+     ],
+     "segCount": 3,
+     "srcNets": [
+      "+5V"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "a0691ee2961c2341",
+       "value": "+5V",
+       "vis": false,
+       "x": 200,
+       "y": 285,
+       "rot": 90
+      }
+     ]
+    },
+    {
+     "key": "g_b1a12",
+     "net": "GND",
+     "id": "d7669c8d6b086ebc",
+     "expectedSegs": [
+      [
+       130,
+       270,
+       180,
+       270
+      ],
+      [
+       180,
+       270,
+       180,
+       310
+      ]
+     ],
+     "actualSegs": [
+      [
+       180,
+       310,
+       180,
+       270
+      ],
+      [
+       180,
+       270,
+       130,
+       270
+      ]
+     ],
+     "segCount": 2,
+     "srcNets": [
+      "GND"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "f769d17a1a97d81a",
+       "value": "GND",
+       "vis": false,
+       "x": 155,
+       "y": 270,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_cc1_stub",
+     "net": "CC1",
+     "id": "67a3de64a2891700",
+     "expectedSegs": [
+      [
+       130,
+       190,
+       170,
+       190
+      ]
+     ],
+     "actualSegs": [
+      [
+       170,
+       190,
+       130,
+       190
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "CC1"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "cff2e869ff14f136",
+       "value": "CC1",
+       "vis": true,
+       "x": 170,
+       "y": 190,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dm2_stub",
+     "net": "USB_DM_IN",
+     "id": "1bdabb1a7f0fe9ae",
+     "expectedSegs": [
+      [
+       130,
+       200,
+       170,
+       200
+      ]
+     ],
+     "actualSegs": [
+      [
+       170,
+       200,
+       130,
+       200
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "USB_DM_IN"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "15920fff7ce2395e",
+       "value": "USB_DM_IN",
+       "vis": true,
+       "x": 170,
+       "y": 200,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dp1_stub",
+     "net": "USB_DP_IN",
+     "id": "6f67344013ad33d8",
+     "expectedSegs": [
+      [
+       130,
+       210,
+       170,
+       210
+      ]
+     ],
+     "actualSegs": [
+      [
+       170,
+       210,
+       130,
+       210
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "USB_DP_IN"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "9998ef7949f687e2",
+       "value": "USB_DP_IN",
+       "vis": true,
+       "x": 170,
+       "y": 210,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dm1_stub",
+     "net": "USB_DM_IN",
+     "id": "2af9474561e25b9c",
+     "expectedSegs": [
+      [
+       130,
+       220,
+       170,
+       220
+      ]
+     ],
+     "actualSegs": [
+      [
+       170,
+       220,
+       130,
+       220
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "USB_DM_IN"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "d0980e6bb6e1199e",
+       "value": "USB_DM_IN",
+       "vis": true,
+       "x": 170,
+       "y": 220,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_dp2_stub",
+     "net": "USB_DP_IN",
+     "id": "3848e059b8c0af0c",
+     "expectedSegs": [
+      [
+       130,
+       230,
+       170,
+       230
+      ]
+     ],
+     "actualSegs": [
+      [
+       170,
+       230,
+       130,
+       230
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "USB_DP_IN"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "ad4817bc8160679f",
+       "value": "USB_DP_IN",
+       "vis": true,
+       "x": 170,
+       "y": 230,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_cc2_stub",
+     "net": "CC2",
+     "id": "da147cc7ace8804a",
+     "expectedSegs": [
+      [
+       130,
+       250,
+       150,
+       250
+      ],
+      [
+       150,
+       250,
+       150,
+       240
+      ],
+      [
+       150,
+       240,
+       170,
+       240
+      ]
+     ],
+     "actualSegs": [
+      [
+       170,
+       240,
+       150,
+       240
+      ],
+      [
+       150,
+       240,
+       150,
+       250
+      ],
+      [
+       150,
+       250,
+       130,
+       250
+      ]
+     ],
+     "segCount": 3,
+     "srcNets": [
+      "CC2"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "cdb117c822b92140",
+       "value": "CC2",
+       "vis": true,
+       "x": 170,
+       "y": 240,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_r1_cc",
+     "net": "CC1",
+     "id": "a4cadac8d7675007",
+     "expectedSegs": [
+      [
+       240,
+       370,
+       280,
+       370
+      ]
+     ],
+     "actualSegs": [
+      [
+       280,
+       370,
+       240,
+       370
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "CC1"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "4dae180533fba086",
+       "value": "CC1",
+       "vis": true,
+       "x": 240,
+       "y": 370,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_r1_cc_gnd",
+     "net": "GND",
+     "id": "843b5d6fa322f08f",
+     "expectedSegs": [
+      [
+       320,
+       370,
+       350,
+       370
+      ]
+     ],
+     "actualSegs": [
+      [
+       350,
+       370,
+       320,
+       370
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "GND"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "e6099d5492d172c4",
+       "value": "GND",
+       "vis": false,
+       "x": 335,
+       "y": 370,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_r2_cc",
+     "net": "CC2",
+     "id": "808cf70242179a8a",
+     "expectedSegs": [
+      [
+       240,
+       410,
+       280,
+       410
+      ]
+     ],
+     "actualSegs": [
+      [
+       280,
+       410,
+       240,
+       410
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "CC2"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "ba55f4d6e8017801",
+       "value": "CC2",
+       "vis": true,
+       "x": 240,
+       "y": 410,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_r2_cc_gnd",
+     "net": "GND",
+     "id": "bc44e07abcf3f86e",
+     "expectedSegs": [
+      [
+       320,
+       410,
+       350,
+       410
+      ]
+     ],
+     "actualSegs": [
+      [
+       350,
+       410,
+       320,
+       410
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "GND"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "f150f6958fd00d23",
+       "value": "GND",
+       "vis": false,
+       "x": 335,
+       "y": 410,
+       "rot": 0
+      }
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "key": "f_shell_top",
+     "id": "a1aac82b0fb50e27",
+     "type": "Ground",
+     "net": "GND",
+     "ok": true,
+     "x": 70,
+     "y": 120,
+     "rot": 180,
+     "pin": {
+      "x": 70,
+      "y": 120
+     },
+     "names": [
+      {
+       "id": "b0ded20bcc9fd268",
+       "value": "GND",
+       "vis": true,
+       "x": 70,
+       "y": 145,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_shell_bottom",
+     "id": "bd58c40e29f35a79",
+     "type": "Ground",
+     "net": "GND",
+     "ok": true,
+     "x": 70,
+     "y": 320,
+     "rot": 0,
+     "pin": {
+      "x": 70,
+      "y": 320
+     },
+     "names": [
+      {
+       "id": "1940e5ad3ed50a61",
+       "value": "GND",
+       "vis": true,
+       "x": 70,
+       "y": 295,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_a1b12",
+     "id": "5dad26790ba0e1bf",
+     "type": "Ground",
+     "net": "GND",
+     "ok": true,
+     "x": 200,
+     "y": 145,
+     "rot": 180,
+     "pin": {
+      "x": 200,
+      "y": 145
+     },
+     "names": [
+      {
+       "id": "e95f8c7d73004911",
+       "value": "GND",
+       "vis": true,
+       "x": 200,
+       "y": 170,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_a4b9",
+     "id": "0d42f6ff93fcec89",
+     "type": "Power",
+     "net": "+5V",
+     "ok": true,
+     "x": 240,
+     "y": 150,
+     "rot": 0,
+     "pin": {
+      "x": 240,
+      "y": 150
+     },
+     "names": [
+      {
+       "id": "ddb824f25ae6a908",
+       "value": "+5V",
+       "vis": true,
+       "x": 240,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_b4a9",
+     "id": "c61d0c4e73e67b82",
+     "type": "Power",
+     "net": "+5V",
+     "ok": true,
+     "x": 230,
+     "y": 310,
+     "rot": 0,
+     "pin": {
+      "x": 230,
+      "y": 310
+     },
+     "names": [
+      {
+       "id": "26bfe12b32874d1f",
+       "value": "+5V",
+       "vis": true,
+       "x": 230,
+       "y": 320,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_b1a12",
+     "id": "6aa01f8d6f7c2b76",
+     "type": "Ground",
+     "net": "GND",
+     "ok": true,
+     "x": 180,
+     "y": 310,
+     "rot": 0,
+     "pin": {
+      "x": 180,
+      "y": 310
+     },
+     "names": [
+      {
+       "id": "00be746005538216",
+       "value": "GND",
+       "vis": true,
+       "x": 180,
+       "y": 285,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_r1_cc_gnd",
+     "id": "3fd61e1e88e5fffb",
+     "type": "Ground",
+     "net": "GND",
+     "ok": true,
+     "x": 350,
+     "y": 370,
+     "rot": 0,
+     "pin": {
+      "x": 350,
+      "y": 370
+     },
+     "names": [
+      {
+       "id": "182793d20afca3ac",
+       "value": "GND",
+       "vis": true,
+       "x": 350,
+       "y": 345,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_r2_cc_gnd",
+     "id": "ce359a750f742f9e",
+     "type": "Ground",
+     "net": "GND",
+     "ok": true,
+     "x": 350,
+     "y": 410,
+     "rot": 0,
+     "pin": {
+      "x": 350,
+      "y": 410
+     },
+     "names": [
+      {
+       "id": "0943a84cb8c6b138",
+       "value": "GND",
+       "vis": true,
+       "x": 350,
+       "y": 385,
+       "rot": 0
+      }
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "net": "CC1",
+     "wire": "g_cc1_stub",
+     "x": 170,
+     "y": 190,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "USB_DM_IN",
+     "wire": "g_dm2_stub",
+     "x": 170,
+     "y": 200,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "USB_DP_IN",
+     "wire": "g_dp1_stub",
+     "x": 170,
+     "y": 210,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "USB_DM_IN",
+     "wire": "g_dm1_stub",
+     "x": 170,
+     "y": 220,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "USB_DP_IN",
+     "wire": "g_dp2_stub",
+     "x": 170,
+     "y": 230,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "CC2",
+     "wire": "g_cc2_stub",
+     "x": 170,
+     "y": 240,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "CC1",
+     "wire": "g_r1_cc",
+     "x": 240,
+     "y": 370,
+     "rot": 0,
+     "ok": true
+    },
+    {
+     "net": "CC2",
+     "wire": "g_r2_cc",
+     "x": 240,
+     "y": 410,
+     "rot": 0,
+     "ok": true
+    }
+   ]
+  },
+  "okAllGroups": true,
+  "okAllFlags": true,
+  "okAllComponents": true,
+  "drc": {
+   "before": 13,
+   "after": 12,
+   "items": [
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "916352c297f9b6b3",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N23"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "f731ad583fab5d5d",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N21"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "2c26905bfd5f649d",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N14"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "9f6510a01500d9ba",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N13"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "eac4d1c94c0b7b5b",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N12"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "b97ac133bbea9bf5",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N11"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "27e3d4f455155912",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N16"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "2edbe16d999abc9e",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N24"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "71d59493ecdb2a75",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N17"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "SHOWDANDLING",
+     "primitives": [
+      {
+       "primitiveId": "fabe86327057ffd2",
+       "sheet": "ba72b7c35aca512b",
+       "name": "$2N18"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "ATTRMATCHCODE",
+     "primitives": [
+      {
+       "primitiveId": "20d16cea05737e8e",
+       "sheet": "ba72b7c35aca512b",
+       "name": "C5($2I5)"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "CHECKFLOATPIN",
+     "primitives": [
+      {
+       "primitiveId": "a87a5a464f3dc150-e19",
+       "sheet": "668acfa8456ee81d",
+       "designator": "J1",
+       "name": "B8"
+      },
+      {
+       "primitiveId": "a87a5a464f3dc150-e35",
+       "sheet": "668acfa8456ee81d",
+       "designator": "J1",
+       "name": "A8"
+      }
+     ]
+    }
+   ],
+   "newItems": [
+    {
+     "type": "warn",
+     "rule": "CHECKFLOATPIN",
+     "primitives": [
+      {
+       "primitiveId": "a87a5a464f3dc150-e19",
+       "sheet": "668acfa8456ee81d",
+       "designator": "J1",
+       "name": "B8"
+      },
+      {
+       "primitiveId": "a87a5a464f3dc150-e35",
+       "sheet": "668acfa8456ee81d",
+       "designator": "J1",
+       "name": "A8"
+      }
+     ]
+    }
+   ]
+  },
+  "ok": false,
+  "totalMs": 19488
+ },
+ "logs": [],
+ "durationMs": 19494
+}

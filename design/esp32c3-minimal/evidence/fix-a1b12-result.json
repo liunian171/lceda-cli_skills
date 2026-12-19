@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "steps": [
+   {
+    "k": "new",
+    "wire": "e95b9ed5ee093ef6",
+    "flag": "5c762c06d51121e9",
+    "nameX": 200,
+    "nameY": 120
+   },
+   {
+    "k": "save",
+    "r": true
+   }
+  ],
+  "errors": [],
+  "drc": []
+ },
+ "logs": [],
+ "durationMs": 5420
+}

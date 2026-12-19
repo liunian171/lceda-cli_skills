@@ -1,0 +1,646 @@
+{
+ "ok": true,
+ "value": {
+  "kind": "cluster-apply",
+  "generator": "scripts/design/cluster_generator.py",
+  "schema": "lceda-cluster-spec-v1",
+  "cluster": {
+   "id": "c13-pwr-led",
+   "name": "3.3V 电源指示"
+  },
+  "mode": "CREATE",
+  "aborted": false,
+  "saved": true,
+  "errors": [],
+  "warnings": [],
+  "steps": [
+   {
+    "k": "preflightStatic",
+    "ms": 1210,
+    "errors": 0
+   },
+   {
+    "k": "preflightLive",
+    "ms": 1216,
+    "errors": 0
+   },
+   {
+    "k": "devices",
+    "ms": 1402,
+    "resolved": 2
+   },
+   {
+    "k": "createdComponents",
+    "ms": 3279,
+    "count": 2
+   },
+   {
+    "k": "pinVerify",
+    "ms": 3527,
+    "ok": true
+   },
+   {
+    "k": "createdWires",
+    "ms": 5033,
+    "count": 3
+   },
+   {
+    "k": "createdFlags",
+    "ms": 7206,
+    "count": 2
+   },
+   {
+    "k": "nameOps",
+    "ms": 8774,
+    "count": 4
+   },
+   {
+    "k": "preSaveVerify",
+    "ms": 8973,
+    "ok": true
+   },
+   {
+    "k": "saved",
+    "ms": 11376,
+    "save": true
+   },
+   {
+    "k": "readback",
+    "ms": 11568,
+    "okAllGroups": true,
+    "okAllFlags": true,
+    "okAllComponents": true,
+    "okAllNc": true
+   },
+   {
+    "k": "drc",
+    "ms": 11701,
+    "after": 1,
+    "newCount": 0
+   }
+  ],
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "page": {
+   "uuid": "01e8a8f033fb9259",
+   "name": "USB-C供电与LDO",
+   "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "pageName": "USB-C供电与LDO"
+  },
+  "activation": {
+   "tab": "01e8a8f033fb9259@d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "open": "01e8a8f033fb9259@d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+   "ready": true,
+   "activate": true
+  },
+  "before": {
+   "components": 22,
+   "wires": 21,
+   "attrs": 558
+  },
+  "existing": {
+   "refs": [],
+   "count": 0,
+   "total": 2
+  },
+  "drcBefore": 1,
+  "preflight": {
+   "ok": true,
+   "errors": [],
+   "warnings": []
+  },
+  "created": {
+   "components": [
+    {
+     "ref": "R5",
+     "id": "6f2d1ed0df6bccf5",
+     "lcsc": "C21190",
+     "name": "0603WAF1001T5E",
+     "x": 700,
+     "y": 160,
+     "rotation": 0,
+     "ok": true
+    },
+    {
+     "ref": "LED1",
+     "id": "2a05695c801ae689",
+     "lcsc": "C12624",
+     "name": "KT-0603G",
+     "x": 820,
+     "y": 160,
+     "rotation": 180,
+     "ok": true
+    }
+   ],
+   "wires": [
+    {
+     "key": "g_3v3_pwrled",
+     "net": "+3V3",
+     "id": "88bdc61171de323a",
+     "segmentCount": 1,
+     "segments": [
+      [
+       650,
+       160,
+       680,
+       160
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_led_pwr",
+     "net": "LED_PWR",
+     "id": "dee6ce396c08e77b",
+     "segmentCount": 1,
+     "segments": [
+      [
+       720,
+       160,
+       800,
+       160
+      ]
+     ],
+     "err": null
+    },
+    {
+     "key": "g_gnd_pwrled",
+     "net": "GND",
+     "id": "a73884d4595b7113",
+     "segmentCount": 1,
+     "segments": [
+      [
+       840,
+       160,
+       880,
+       160
+      ]
+     ],
+     "err": null
+    }
+   ],
+   "flags": [
+    {
+     "key": "f_3v3_pwrled",
+     "type": "Power",
+     "net": "+3V3",
+     "x": 650,
+     "y": 160,
+     "rot": 0,
+     "showName": true,
+     "id": "5320f4842722ec9d",
+     "err": null
+    },
+    {
+     "key": "f_gnd_pwrled",
+     "type": "Ground",
+     "net": "GND",
+     "x": 880,
+     "y": 160,
+     "rot": 0,
+     "showName": true,
+     "id": "2633ff5880e2bca5",
+     "err": null
+    }
+   ]
+  },
+  "ncOps": [],
+  "ncReadback": [],
+  "flagNameOps": [
+   {
+    "key": "f_gnd_pwrled",
+    "attrId": "baa940b924ef4a0d",
+    "value": "GND",
+    "from": false,
+    "to": true,
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 880,
+     "y": 135,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": 5,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "2633ff5880e2bca5",
+     "primitiveId": "baa940b924ef4a0d"
+    },
+    "err": null
+   }
+  ],
+  "nameOps": [
+   {
+    "key": "g_3v3_pwrled",
+    "attrId": "943fa8a8ba649cfb",
+    "text": "+3V3",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 665,
+     "y": 160,
+     "rotation": null,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "+3V3",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "88bdc61171de323a",
+     "primitiveId": "943fa8a8ba649cfb"
+    },
+    "err": null
+   },
+   {
+    "key": "g_led_pwr",
+    "attrId": "15d623032fe616a4",
+    "text": "LED_PWR",
+    "patch": {
+     "valueVisible": true,
+     "x": 760,
+     "y": 160,
+     "rotation": 0
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 760,
+     "y": 160,
+     "rotation": 0,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "LED_PWR",
+     "keyVisible": false,
+     "valueVisible": true,
+     "parentPrimitiveId": "dee6ce396c08e77b",
+     "primitiveId": "15d623032fe616a4"
+    },
+    "err": null
+   },
+   {
+    "key": "g_gnd_pwrled",
+    "attrId": "c0c896c859f5595f",
+    "text": "GND",
+    "patch": {
+     "valueVisible": false
+    },
+    "r": {
+     "async": true,
+     "primitiveType": "Attribute",
+     "x": 860,
+     "y": 160,
+     "rotation": null,
+     "color": null,
+     "fontName": null,
+     "fontSize": null,
+     "bold": null,
+     "italic": null,
+     "underLine": null,
+     "alignMode": null,
+     "fillColor": null,
+     "key": "Name",
+     "value": "GND",
+     "keyVisible": false,
+     "valueVisible": false,
+     "parentPrimitiveId": "a73884d4595b7113",
+     "primitiveId": "c0c896c859f5595f"
+    },
+    "err": null
+   }
+  ],
+  "preSaveChecks": {
+   "groups": [
+    {
+     "key": "g_3v3_pwrled",
+     "id": "88bdc61171de323a",
+     "ok": true,
+     "names": [
+      {
+       "id": "943fa8a8ba649cfb",
+       "value": "+3V3",
+       "vis": false,
+       "x": 665,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_led_pwr",
+     "id": "dee6ce396c08e77b",
+     "ok": true,
+     "names": [
+      {
+       "id": "15d623032fe616a4",
+       "value": "LED_PWR",
+       "vis": true,
+       "x": 760,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_gnd_pwrled",
+     "id": "a73884d4595b7113",
+     "ok": true,
+     "names": [
+      {
+       "id": "c0c896c859f5595f",
+       "value": "GND",
+       "vis": false,
+       "x": 860,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "key": "f_3v3_pwrled",
+     "ok": true,
+     "names": [
+      {
+       "id": "26757e9ed9464a6c",
+       "value": "+3V3",
+       "vis": true,
+       "x": 650,
+       "y": 170,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_gnd_pwrled",
+     "ok": true,
+     "names": [
+      {
+       "id": "baa940b924ef4a0d",
+       "value": "GND",
+       "vis": true,
+       "x": 880,
+       "y": 135,
+       "rot": 0
+      }
+     ]
+    }
+   ]
+  },
+  "save": true,
+  "saveRaw": true,
+  "after": {
+   "components": 26,
+   "wires": 24,
+   "attrs": 669
+  },
+  "readback": {
+   "components": [
+    {
+     "ref": "R5",
+     "id": "6f2d1ed0df6bccf5",
+     "ok": true,
+     "x": 700,
+     "y": 160,
+     "rot": 0
+    },
+    {
+     "ref": "LED1",
+     "id": "2a05695c801ae689",
+     "ok": true,
+     "x": 820,
+     "y": 160,
+     "rot": 180
+    }
+   ],
+   "groups": [
+    {
+     "key": "g_3v3_pwrled",
+     "net": "+3V3",
+     "id": "88bdc61171de323a",
+     "expectedSegs": [
+      [
+       650,
+       160,
+       680,
+       160
+      ]
+     ],
+     "actualSegs": [
+      [
+       680,
+       160,
+       650,
+       160
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "+3V3"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "943fa8a8ba649cfb",
+       "value": "+3V3",
+       "vis": false,
+       "x": 665,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_led_pwr",
+     "net": "LED_PWR",
+     "id": "dee6ce396c08e77b",
+     "expectedSegs": [
+      [
+       720,
+       160,
+       800,
+       160
+      ]
+     ],
+     "actualSegs": [
+      [
+       800,
+       160,
+       720,
+       160
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "LED_PWR"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "15d623032fe616a4",
+       "value": "LED_PWR",
+       "vis": true,
+       "x": 760,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "g_gnd_pwrled",
+     "net": "GND",
+     "id": "a73884d4595b7113",
+     "expectedSegs": [
+      [
+       840,
+       160,
+       880,
+       160
+      ]
+     ],
+     "actualSegs": [
+      [
+       880,
+       160,
+       840,
+       160
+      ]
+     ],
+     "segCount": 1,
+     "srcNets": [
+      "GND"
+     ],
+     "wireOk": true,
+     "nameOk": true,
+     "names": [
+      {
+       "id": "c0c896c859f5595f",
+       "value": "GND",
+       "vis": false,
+       "x": 860,
+       "y": 160,
+       "rot": 0
+      }
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "key": "f_3v3_pwrled",
+     "id": "5320f4842722ec9d",
+     "type": "Power",
+     "net": "+3V3",
+     "ok": true,
+     "x": 650,
+     "y": 160,
+     "rot": 0,
+     "pin": {
+      "x": 650,
+      "y": 160
+     },
+     "names": [
+      {
+       "id": "26757e9ed9464a6c",
+       "value": "+3V3",
+       "vis": true,
+       "x": 650,
+       "y": 170,
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "key": "f_gnd_pwrled",
+     "id": "2633ff5880e2bca5",
+     "type": "Ground",
+     "net": "GND",
+     "ok": true,
+     "x": 880,
+     "y": 160,
+     "rot": 0,
+     "pin": {
+      "x": 880,
+      "y": 160
+     },
+     "names": [
+      {
+       "id": "baa940b924ef4a0d",
+       "value": "GND",
+       "vis": true,
+       "x": 880,
+       "y": 135,
+       "rot": 0
+      }
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "net": "LED_PWR",
+     "wire": "g_led_pwr",
+     "x": 760,
+     "y": 160,
+     "rot": 0,
+     "ok": true
+    }
+   ],
+   "ncPins": []
+  },
+  "okAllGroups": true,
+  "okAllFlags": true,
+  "okAllComponents": true,
+  "okAllNc": true,
+  "drc": {
+   "before": 1,
+   "after": 1,
+   "items": [
+    {
+     "type": "warn",
+     "rule": "ATTRMATCHCODE",
+     "primitives": [
+      {
+       "primitiveId": "e406a421b19771d1",
+       "sheet": "01e8a8f033fb9259",
+       "name": "C1($1I13)"
+      },
+      {
+       "primitiveId": "1dc9d2290f499e00",
+       "sheet": "01e8a8f033fb9259",
+       "name": "C2($1I16)"
+      }
+     ]
+    }
+   ],
+   "newItems": []
+  },
+  "ok": true,
+  "totalMs": 11702
+ },
+ "logs": [],
+ "durationMs": 11712
+}

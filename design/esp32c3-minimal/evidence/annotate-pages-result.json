@@ -1,0 +1,370 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "steps": [
+   {
+    "k": "save",
+    "page": "P1",
+    "r": true
+   },
+   {
+    "k": "save",
+    "page": "P2",
+    "r": true
+   },
+   {
+    "k": "save",
+    "page": "P3",
+    "r": true
+   },
+   {
+    "k": "save",
+    "page": "P4",
+    "r": true
+   }
+  ],
+  "errors": [],
+  "pages": [
+   {
+    "tag": "P1",
+    "uuid": "668acfa8456ee81d",
+    "boxes": [
+     {
+      "id": "a063b1fc893a02b7",
+      "cluster": "c12",
+      "box": [
+       20,
+       480,
+       790,
+       760
+      ]
+     },
+     {
+      "id": "cff78538439f0cce",
+      "cluster": "c11",
+      "box": [
+       20,
+       60,
+       590,
+       455
+      ]
+     },
+     {
+      "id": "2816211b9e66a574",
+      "cluster": "c13",
+      "box": [
+       620,
+       60,
+       1130,
+       300
+      ]
+     }
+    ],
+    "title": "bec83111e2967e14",
+    "notes": [
+     {
+      "role": "clusterTitle",
+      "id": "fc5d7e453dfb8c86",
+      "text": "1  5V→3.3V 稳压与去耦 · U2"
+     },
+     {
+      "role": "clusterTitle",
+      "id": "e9a624d1b4f03902",
+      "text": "2  USB-C 输入与 CC 识别 · J1"
+     },
+     {
+      "role": "clusterTitle",
+      "id": "d89a5fa662a42059",
+      "text": "3  3.3V 电源指示 · LED1"
+     },
+     {
+      "role": "notesTitle",
+      "id": "ea7a98880098d3a8",
+      "text": "设计说明（P1）"
+     },
+     {
+      "role": "note",
+      "id": "b5b0f65e7b944a64",
+      "text": "1. USB-C 仅作 5V 输入与原生 USB 入口。"
+     },
+     {
+      "role": "note",
+      "id": "22772dfc0bf93010",
+      "text": "2. CC1/CC2 各经 5.1kΩ 下拉到 GND。"
+     },
+     {
+      "role": "note",
+      "id": "be83fdbe02870af2",
+      "text": "3. SBU1/SBU2 未用，已显式标记 NC。"
+     },
+     {
+      "role": "note",
+      "id": "d4f0a7c3fff64031",
+      "text": "4. U2 输入/输出各 10µF + 100nF 去耦。"
+     },
+     {
+      "role": "note",
+      "id": "9adf0759ededcd0d",
+      "text": "5. D+/D− 经 22Ω 串阻接 U1 原生 USB。"
+     },
+     {
+      "role": "note",
+      "id": "76d5bb2e65f54ab8",
+      "text": "6. 电源与地用 Power/Ground 符号表示。"
+     }
+    ]
+   },
+   {
+    "tag": "P2",
+    "uuid": "ba72b7c35aca512b",
+    "boxes": [
+     {
+      "id": "60c8560c3eb8d71e",
+      "cluster": "c22",
+      "box": [
+       20,
+       430,
+       660,
+       740
+      ]
+     },
+     {
+      "id": "ed6a9bdb25cca50a",
+      "cluster": "c21",
+      "box": [
+       20,
+       60,
+       660,
+       400
+      ]
+     },
+     {
+      "id": "8d1422b4d013bbf4",
+      "cluster": "c23",
+      "box": [
+       690,
+       60,
+       1130,
+       300
+      ]
+     }
+    ],
+    "title": "08d6583f3c64f6e5",
+    "notes": [
+     {
+      "role": "clusterTitle",
+      "id": "b7464e97b8134799",
+      "text": "4  复位、下载与 Strapping 上拉"
+     },
+     {
+      "role": "clusterTitle",
+      "id": "9ea825220142460c",
+      "text": "5  ESP32-C3-WROOM-02-N4 主控与去耦"
+     },
+     {
+      "role": "clusterTitle",
+      "id": "a83d50ebc2755747",
+      "text": "6  原生 USB 串阻 · R3/R4"
+     },
+     {
+      "role": "notesTitle",
+      "id": "66c12c57458eba89",
+      "text": "设计说明（P2）"
+     },
+     {
+      "role": "note",
+      "id": "d23236103b4db1d3",
+      "text": "1. U1 为 ESP32-C3-WROOM-02-N4（4MB Flash）。"
+     },
+     {
+      "role": "note",
+      "id": "cd836c29251419a3",
+      "text": "2. C5/C6 为 U1 的 3.3V 去耦，应靠近 3V3 脚。"
+     },
+     {
+      "role": "note",
+      "id": "bc65b83a89498487",
+      "text": "3. EN：R7 10kΩ 上拉、C7 1µF 对地（手册 §9）；RESET 拉低。"
+     },
+     {
+      "role": "note",
+      "id": "8e1c9a2d04eadcba",
+      "text": "4. BOOT：按键将 IO9 拉低；IO9 常态 10kΩ 上拉。"
+     },
+     {
+      "role": "note",
+      "id": "27e5ddb692c71f6c",
+      "text": "5. IO2/IO8 为 Strapping 引脚，各 10kΩ 上拉。"
+     },
+     {
+      "role": "note",
+      "id": "ff9a77c7f1ec7d7a",
+      "text": "6. 原生 USB：IO18=D−、IO19=D+，各串 22Ω。"
+     },
+     {
+      "role": "note",
+      "id": "63f03069505a4397",
+      "text": "7. 天线净空与 PCB 布局待 PCB 阶段验证。"
+     }
+    ]
+   },
+   {
+    "tag": "P3",
+    "uuid": "5b869a2dce54fc2d",
+    "boxes": [
+     {
+      "id": "4fbe1828f75e8d91",
+      "cluster": "c33",
+      "box": [
+       50,
+       430,
+       610,
+       660
+      ]
+     },
+     {
+      "id": "7476c4751cb70f53",
+      "cluster": "c31",
+      "box": [
+       60,
+       70,
+       560,
+       390
+      ]
+     },
+     {
+      "id": "230c062c205ab34d",
+      "cluster": "c32",
+      "box": [
+       650,
+       70,
+       1130,
+       390
+      ]
+     }
+    ],
+    "title": "2cf1892b0d62392b",
+    "notes": [
+     {
+      "role": "clusterTitle",
+      "id": "9fa6720dcd26462f",
+      "text": "7  用户指示 LED（IO3）"
+     },
+     {
+      "role": "clusterTitle",
+      "id": "49b0c8efaa180259",
+      "text": "8  J2 扩展排针（1×10）"
+     },
+     {
+      "role": "clusterTitle",
+      "id": "7ce8f436ae778bdc",
+      "text": "9  J3 扩展排针（1×8）"
+     },
+     {
+      "role": "notesTitle",
+      "id": "c2f57cfe069c4ee2",
+      "text": "排针定义与说明"
+     },
+     {
+      "role": "note",
+      "id": "960defa875c53f65",
+      "text": "J2（1×10）：1=+5V，2=+3V3，3=GND，4=EN"
+     },
+     {
+      "role": "note",
+      "id": "37322664a09eb0e0",
+      "text": "5=IO0，6=IO1，7=IO2，8=IO3，9=IO4，10=IO5"
+     },
+     {
+      "role": "note",
+      "id": "1b5d4ec6a463a973",
+      "text": "J3（1×8）：1=GND，2=IO6，3=IO7，4=IO8"
+     },
+     {
+      "role": "note",
+      "id": "79258ef679850d39",
+      "text": "5=IO9，6=IO10，7=RXD，8=TXD"
+     },
+     {
+      "role": "note",
+      "id": "10da3e8e678eb73f",
+      "text": "用户 LED2：IO3 高电平点亮，限流 R6=1kΩ。"
+     },
+     {
+      "role": "note",
+      "id": "40961e5380abf3c9",
+      "text": "LED1 为 +3V3 电源指示灯（见 P1）。"
+     },
+     {
+      "role": "note",
+      "id": "44c9435c2a939fd4",
+      "text": "RXD/TXD 为 UART0 接口（3.3V 逻辑）。"
+     }
+    ]
+   },
+   {
+    "tag": "P4",
+    "uuid": "aee268e585e4d853",
+    "title": "e1a7b3c375d10b45",
+    "notes": [
+     {
+      "id": "e1a7b3c375d10b45",
+      "text": "ESP32-C3 最小系统板 · P4  项目明细表"
+     },
+     {
+      "id": "d744ed8536c84dcd",
+      "text": "本页为全原理图唯一显示明细表的专用页；P1–P3 电路页已隐藏明细表，整页版心用于电路布局。"
+     },
+     {
+      "id": "9f06ea04dca18767",
+      "text": "设计明细"
+     },
+     {
+      "id": "4228141e26128793",
+      "text": "主控：ESP32-C3-WROOM-02-N4（C2934560），3.3V 供电，内置 4MB Flash 与 PCB 天线。"
+     },
+     {
+      "id": "9aa137aab399e2a1",
+      "text": "供电：USB-C 5V → AMS1117-3.3（C2891839）→ 3.3V；输入/输出各 10µF + 100nF 去耦。"
+     },
+     {
+      "id": "a655ed51adbcf253",
+      "text": "USB：Type-C 16P（C9900216560），CC1/CC2 各 5.1kΩ 下拉；D+/D− 各 22Ω 串阻。"
+     },
+     {
+      "id": "9dc35cc63427b7a0",
+      "text": "下载与复位：原生 USB（IO18=D−、IO19=D+）；RESET 拉低 EN；BOOT 拉低 IO9。"
+     },
+     {
+      "id": "0c5a09a32b06eb2b",
+      "text": "Strapping：IO2/IO8/IO9 各 10kΩ 上拉；EN 配 10kΩ 上拉 + 1µF 对地（手册 §9 推荐）。"
+     },
+     {
+      "id": "0761b91642f3e4fe",
+      "text": "扩展：J2 1×10（+5V/+3V3/GND/EN/IO0–IO5）；J3 1×8（GND/IO6–IO10/RXD/TXD）。"
+     },
+     {
+      "id": "2d9e2de20f1f73ac",
+      "text": "指示：LED1 绿色 3.3V 电源指示；LED2 红色 IO3 用户指示；限流电阻均为 1kΩ。"
+     },
+     {
+      "id": "d95e1cdf02be7316",
+      "text": "未用：USB-C SBU1/SBU2 显式 NC；其余器件引脚均进入网表。"
+     },
+     {
+      "id": "6f23bb198c254f1c",
+      "text": "边界：本页仅对应原理图设计；PCB 布局布线、天线净空与制造文件尚未实施/验证。"
+     },
+     {
+      "id": "340e67341e9cf781",
+      "text": "设计工具：嘉立创EDA专业版 4.1.128；通用簇级流水线 + 真实库器件实测落盘。"
+     }
+    ]
+   }
+  ],
+  "drc": []
+ },
+ "logs": [],
+ "durationMs": 107042
+}

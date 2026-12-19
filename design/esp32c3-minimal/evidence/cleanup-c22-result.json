@@ -1,0 +1,93 @@
+{
+ "ok": true,
+ "value": {
+  "pid": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "page": "ba72b7c35aca512b",
+  "wires": 10,
+  "components": 7,
+  "flags": 6,
+  "steps": [
+   {
+    "k": "deleteWires",
+    "ret": true
+   },
+   {
+    "k": "delFlag",
+    "id": "3bc82ee383eea1e4",
+    "r": true
+   },
+   {
+    "k": "delFlag",
+    "id": "3436a75483e945ff",
+    "r": true
+   },
+   {
+    "k": "delFlag",
+    "id": "1824fd4a2d869b70",
+    "r": true
+   },
+   {
+    "k": "delFlag",
+    "id": "23ec9cda78e18c59",
+    "r": true
+   },
+   {
+    "k": "delFlag",
+    "id": "1a8ef1153b79ab93",
+    "r": true
+   },
+   {
+    "k": "delFlag",
+    "id": "983742b24b7da315",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "id": "ed7c94cf5c85508e",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "id": "52a6adcd98e610cf",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "id": "ba68337fa3da91df",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "id": "3de7735fd2134e1e",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "id": "fa2a03dafde3702e",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "id": "87b4013cb03eb685",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "id": "603e37ee3d68599c",
+    "r": true
+   },
+   {
+    "k": "save",
+    "ret": true
+   }
+  ],
+  "errors": [],
+  "after": {
+   "wires": 24,
+   "components": 10
+  },
+  "ok": false
+ },
+ "logs": [],
+ "durationMs": 6145
+}

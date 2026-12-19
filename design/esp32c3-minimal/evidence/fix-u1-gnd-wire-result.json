@@ -1,0 +1,30 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "steps": [
+   {
+    "k": "newWire",
+    "id": "b52146c4e20ac1e3",
+    "nameId": "09ee80b86c5c2018",
+    "name": "GND"
+   },
+   {
+    "k": "save",
+    "r": true
+   }
+  ],
+  "errors": [],
+  "old": {
+   "id": "60570b84a1fe2a9c",
+   "net": ""
+  },
+  "after": {
+   "id": "b52146c4e20ac1e3",
+   "net": "GND"
+  },
+  "drc": []
+ },
+ "logs": [],
+ "durationMs": 4951
+}

@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "esp32c3-pre-P4",
+  "ts": 1797711060883,
+  "page": {
+   "uuid": "aee268e585e4d853",
+   "name": "项目明细表"
+  },
+  "doc": {
+   "wireCount": 0,
+   "segCount": 0,
+   "componentCount": 1,
+   "labelCount": 0,
+   "netCount": 0,
+   "connCount": 0
+  },
+  "netMap": {},
+  "wires": [],
+  "labels": [],
+  "comps": [
+   {
+    "id": "1269b1dc3a444c83"
+   }
+  ],
+  "drc": {
+   "total": 0,
+   "byType": {}
+  }
+ },
+ "logs": [],
+ "durationMs": 1780
+}

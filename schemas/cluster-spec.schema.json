@@ -77,6 +77,12 @@
       "items": { "$ref": "#/$defs/label" },
       "description": "网络标签（文本 Name）；锚点落 5 栅格，不得两两重合。"
     },
+    "ncPins": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/member" },
+      "description": "可选（L-077）：显式不接（No-Connect）的引脚列表，字符串 REF.pin（如 [\"SW1.2\",\"SW1.4\"]）。NC 引脚不得出现在 nets[].members 或任何导线端点；cluster 生成器 CREATE 时对每个 NC 脚调用 sch_SourcePin.setNoConnect 并回读 noConnected，KEEP 时只读核对。不写此字段时行为与旧版完全一致。"
+    },
     "title": {
       "type": "string",
       "description": "可选：簇标题/注释。"
@@ -132,6 +138,16 @@
           "minItems": 1,
           "items": { "$ref": "#/$defs/pin" },
           "description": "引脚清单。pin.x/pin.y 是【未旋转的符号库偏移】（与 selection.pins、probeD 相同，不随 rotation 改写）；世界坐标 = 器件锚点 (x,y) + R_ccw(rotation)·(pin.x,pin.y)，R(90)(x,y)=(-y,x)、R(180)=(-x,-y)、R(270)=(y,-x)。该约定已用 design/uno-mp-geom-v6-virtual.json 的 150 个实测引脚验证（C5 @(420,570) rot270，pin1 相对 (-20,0) → 世界 (420,590)）。n 在器件内唯一。"
+        },
+        "internalConnectedPins": {
+          "type": "array",
+          "description": "可选（L-077）：器件数据手册/实测确认的内部短接引脚组，每组是至少 2 个引脚号（字符串，与 pins[].n 一致），如 TS-1187A-B-A-B 四脚按键的 [[\"1\",\"2\"],[\"3\",\"4\"]] 表示 1–2、3–4 各自内部短接。约束：同一组至多一个成员出现在 nets[]（其余成员须列入 ncPins 并显式落 NC）；不得有两个成员落在同一导线组；未确认内部短接的器件不得填写。不写此字段时不做内部短接约束。",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          }
         }
       },
       "additionalProperties": true
@@ -218,6 +234,10 @@
         "labelAt": {
           "type": ["object", "null"],
           "description": "可选：生成器提示——标签锚点 {x,y,rot}。"
+        },
+        "note": {
+          "type": "string",
+          "description": "可选（L-077）：多段导线组（或单脚—单 flag 折线例外）的理由与拓扑/障碍证据；须引用允许条件 ①~④ 之一，只写“对齐/美观/躲字”不算理由。单脚—单 flag 组默认必须单段直连（长度 ≥20），折线报 FLAG_UNNECESSARY_DOGLEG。"
         }
       },
       "additionalProperties": true
@@ -257,7 +277,7 @@
         },
         "rot": {
           "enum": [0, 90, 180, 270],
-          "description": "符号旋转：Power 朝上 rot=0、引脚在下；Ground 类朝下 rot=0、引脚在上（rot180 反向）。"
+          "description": "符号旋转：Power 朝上 rot=0（本体 +y）、引脚在下；Ground/AnalogGround/ProtectGround 朝下 rot=0（本体 −y）、引脚在上；rot180 反向；rot90/270 本体转向水平。L-077：本体不得与锚点处同组来线同侧（竖直来线按 sign(Py−ay)==sign(bodyDir.y) 判压线 FLAG_BODY_OVERLAPS_WIRE）；水平来线对 rot0/180 竖立符号不判压线。"
         },
         "showName": {
           "type": "boolean",

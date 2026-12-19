@@ -54,6 +54,9 @@
 | **E36** | **P3 标签列对齐（存量 B4 `COLUMN_IRREGULAR`）**（审查登记） | E33/L-071 | L-075 已收口：仅移动 4 个标签（D13/+5V → x=910，AREF/GND → x=920；其余 10 个保留 x=930 等距列），y 不变、仍在各自导线上；保存 true，四页 DRC 0，`netMap`/wires 全等，blind B1~B5 全 0，`round-accept --max-drc 0` PASS，`renderRegion` 目检通过。未移动器件/导线。 | 快照/审计/验收/截图 | B4=0、netMap 逐键 0 diff、coincide ok、渲染无压字 | **已完成（L-075）** | `design/local-migration/e36-summary.json`、`after-e36-P3.json`、`e36-*-P3.json`、`design/shots/uno-e36-*`；L-075 |
 | **E37** | **簇→页整理方法论与 USB 拓展坞副本试点**（新，待用户主导） | E22/L-071 | 现状：USB 拓展坞原件 52 器件 / 57 导线 / 20 网络 / 86 连接，单页；UNO R3 E22 已证明多图页可行。待做：按 `docs/cluster-to-pages-design.md`（REQ-C2P-001）先只读盘点原件 → `cluster-map` / `page-plan` 草案；用户确认后在**副本**上做 2 页试点（P1 USB-C输入与主控/电源/指示，P2 下游USB口）；验收并沉淀通用生成器/案例。原件只读，E37 未开始·不自动执行 | 设计要求文档 + cluster-map/page-plan + 副本分页 + 验收证据 + 通用化 | 设计要求文档评审通过；试点 netMap 逐键 0 diff、DRC 0、graph/coincide 0、页名/标题栏/渲染/重开通过；原件未改 | **未开始 · 不自动执行** | `docs/cluster-to-pages-design.md`；L-073 |
 | **E38** | **通用簇级原理图流水线（schema + 需求→选型 + 选型→布线 + 簇→页 + 簇级生成器）**（L-075） | E32/E36/E37设计 | 从 UNO R3 专用脚本抽取通用输入：`lceda-requirements-v1` → `lceda-selection-v1` → `lceda-wiring-plan-v1`（每簇 `lceda-cluster-spec-v1`）→ `lceda-cluster-to-pages-v1` → 单簇 `apply.src.js/.js`；目录 `scripts/design/`、`schemas/`、`tests/`、`examples/pipeline/`。已用 `ldo-led` 5 件/4 网全通和 `uno-like-clustered` 30 件/8 簇/84 簇内网 0 unresolved 生成验证；schema 校验 30/30（1 expected warning）。 | 7 个 schema + 校验器 + 4 阶段脚本 + 编排器 + 目录/示例/测试 | 所有测试通过；`run_pipeline.py` 可复现生成每簇 JS；真实 EDA 写入仍待副本验收（T5 仅 mock） | **已完成（离线工具链，L-075）** | `scripts/design/README.md`、`docs/generic-schematic-format.md`、`examples/pipeline/`、L-075 |
+| **E39** | **ESP32-C3 最小系统板原理图（独立新工程）**（L-076） | E38 后续/用户指令 | 完整读文档 → 真实库选型/几何 → 新建独立工程 4 页 → 离线手排 9 簇（26 真实器件） → `cluster_generator.py` 生成真实 apply → 逐簇真写 → 修复实测坑 → 注释/标题栏 → 关闭重开验收。 | `projects/ESP32-C3 最小系统板 · 原理图/`；`design/esp32c3-minimal/`（README、BOM、9 簇 spec/apply、证据、8 张 PNG）；`scripts/build/esp32c3-*` + `gen_esp32c3_minimal.py`；`docs/build-journal-esp32c3-minimal.md`。 | 25 网/101 连接与离线 expected 逐键一致；4 页 DRC 0；P1–P3 gate PASS；wire/graph/coincide/blind B2–B5 0；重开 P1–P3 隐藏明细表、P4 显示；原 UNO 未改。 | **已完成（L-076）** | `design/esp32c3-minimal/final-verification.json`、`docs/log.md` L-076、P86 |
+| **E40** | **ESP32-C3 最小系统板后续硬件/制造签核**（新，待用户主导） | E39 | 待做：封装/3D 与官方硬件设计指南逐项复核；PCB 布局与天线净空；5V→3.3V 热降额与实测（AMS1117 在 0.5A 约 0.85W 耗散、LDO 选型复评）；USB ESD/TVS/保险丝/浪涌与眼图；BOM/制造文件导出；样机上电时序、EN RC 实测、USB 下载、RF/热像。 | 硬件评审清单 + PCB/制造包 + 样机测试报告 | 热/EMC/ESD 和量产签核通过；本轮不自动开始 | **未开始 · 不自动执行** | `pending-flows.md` B-19；`design/esp32c3-minimal/README.md §5` |
+| **E41** | **ESP32-C3 原理图四类用户反馈整改 + 规范/脚本补强**（L-077 审查 → **L-078 已完成**） | E39/L-077 | 用户反馈：① GND/+5V 网络符号默认方向导致符号压线；② SW1/SW2 四脚按键 1–2、3–4 分别内部短接，外部不要并线、未用脚可 NC；③ R7/R10 的 +3V3 端与 J1 的 VBUS/GND 可直连，需定义折线例外；④ 7 只电容全部 rot90 导致 GND 在上/正端在下（应 rot270、挂电源轨下方）。**L-078 已执行 A/B/C**：同路径干净重建并逐簇真实 apply；文档/规范修订；preflight/cluster schema/generator/模板/selection_to_wiring/测试补齐；新独立审计通过。 | 最终工程 + `design/esp32c3-minimal/README.md`、`final-verification.json`、`evidence/e41-final/*`、8 张最终 PNG；AGENTS/generic/P86/P87；`scripts/lib/preflight.js`、`cluster_generator.py`、`selection_to_wiring.py`、`scripts/audit/esp32c3_e41_*` | **已达成（L-078）**：25 网/97 canonical 连接、6 NC、四页 DRC 0、三页 gate PASS（diff 仅预期 4 脚去重）、新审计 0 违例（flag 压线/折线/电容极性/内部短接），重开四页 doc/netMap/wires 全等，GUI 4 页；296 离线测试 OK。未做 PCB/热/制造（仍 E40）。 | **已完成（L-078）** | `design/esp32c3-minimal/final-verification.json`；`evidence/e41-final/{accept-P*,e41-audit*,reopen-*}`；`docs/log.md` L-078；P87 |
 
 > E16 是 E13~E15 的**上游**（选型不定就没有原理图可审），但编号按用户列举顺序排；实际投入可先做 E16。
 
@@ -476,3 +479,40 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 - **簇级生成器（T5）**：`cluster_generator.py` + `scripts/templates/cluster-apply.src.js` 把单个 cluster spec 生成可 review 的 `.src.js/.js`；包含 preflight 断言、一次 `Wire.create(segments, net)`、netflag、标签、save/回读/DRC、KEEP/CREATE 幂等；29 测试（含 Node mock EDA）通过。**未在真实 EDA 会话执行生成的 apply JS**，真实落盘前需副本验收。
 - **编排与示例**：`scripts/design/run_pipeline.py` 串起 requirements→selection→wiring-plan→page-plan→clusters→每簇 JS；`examples/pipeline/ldo-led` 5 件/1 簇/4 网全通、生成 c1 JS；`examples/pipeline/uno-like-clustered` 30 件/8 簇/84 簇内网/3 页，8 个簇 JS 全部生成 ok。`schema_validate.py --recursive examples`：30 文件 30 PASS、0 error、1 expected warning（unroutable TRAP_NET）。
 - **状态**：E36 已完成；E38 通用离线流水线完成；E37（USB 拓展坞副本试点）仍未开始；复用模块库未做（按用户要求等前面完成）。新限制登记 `pending-flows.md` B-18。
+
+---
+
+## 21. ESP32-C3 最小系统板原理图落地（2026-12-20，L-076 / E39）
+
+**用户指令**：阅读当前项目全部文档，按现有经沉淀/验证的脚本设计 ESP32-C3 最小系统板原理图。
+
+- **独立工程**：在仓库 `projects/ESP32-C3 最小系统板 · 原理图/` 新建；本地 UUID `d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa`；未改 UNO R3 原件。
+- **设计**：26 个真实 LCSC 器件、25 网络/101 连接、3 张电路页（USB-C供电与LDO / 主控与下载复位 / 扩展排针与指示）+ P4 项目明细表；9 个功能簇；USB-C 5V→AMS1117-3.3；ESP32-C3-WROOM-02-N4 原生 USB（IO18/IO19，22Ω）；RESET=EN、BOOT=IO9；IO2/IO8/IO9 10kΩ 上拉；EN RC 按官方手册 §9 取 10kΩ+1µF（C7=C15849）；J2 1×10/J3 1×8 扩展；SBU1/2 显式 NC。
+- **实现**：`scripts/build/gen_esp32c3_minimal.py` 从真实库几何生成 9 个 `lceda-cluster-spec-v1`；`cluster_generator.py` + compose 产出真实 apply JS；逐簇真写。过程中实测并修复：EDA 丢弃同器件两脚直连段、netflag 不可 `Component.modify`、隐藏 `Global Net Name` 旧坐标使 wire-audit 报压线、隐藏 wire Name 与 Ground Name 坐标重合、删除唯一 Ground 后 wire 变空 net、标题栏策略被后续写盘重置等；新增 P86 记录。
+- **验收**：四页最终 `snapshot.js` 均 `netMap` 与 `expected-netmap.json` 逐键一致（25/101）、DRC 0；P1/P2/P3 `round-accept.py --max-drc 0` 均 PASS；wire-audit/graph/coincide 全 0；关闭重开 `reopen-probe-final3.json` 证实 P1–P3 `showTitleBlock=false`、P4 `true` 且持久化；真实 GUI 截图 P1–P4 与 `renderRegion` PNG 在 `design/esp32c3-minimal/shots/`。
+- **交付/边界**：见 `design/esp32c3-minimal/README.md`、`bom.csv`、`final-verification.json`、`docs/build-journal-esp32c3-minimal.md`、L-076、P86。**仅完成原理图**；PCB/天线净空、热降额（AMS1117 约 0.85W@0.5A 待核）、USB ESD/浪涌、BOM/制造导出、样机实测登记 **B-19/E40（未开始·不自动执行）**。
+
+---
+
+## 22. L-077 用户反馈审查：四类原理图可读性/器件语义缺陷（只登记）
+
+用户指出 ESP32-C3 原理图四类问题，本轮只读复核全部成立，且当前工程与 L-076 终态一致（非用户改坏）：
+
+1. **netflag 压线**：30 个 flag 中 12 个本体与锚点竖直来线同侧（GND 6、+3V3 4、+5V 2）；根因是 `preflight.assertSymbols` 只查锚点/rot 枚举，不查来线与本体半平面。
+2. **按键内部短接被外部并线**：SW1/SW2 的 1–2、3–4 各自内部短接；当前四脚全入网，4 个冗余连接（101 vs 应 97），显式 NC 仅 2 个。根因是 cluster-spec/generator 无 NC 支持、共享 preflight 无内部短接语义、P86-1 的 off-pin 桥接建议遗漏更根本的“代表脚+NC”。
+3. **可直连的 flag 被加折线**：10 个单引脚→单 flag 组出现无意义折线（J1 四脚、U1.9/EP、R7/R10 的 +3V3、J2 的 +5V/+3V3）；另有 4 组因冗余并线而成为双引脚。根因是规范/断言无“直连优先、折线例外”和来线方向规则。
+4. **7/7 电容上下颠倒**：全部 rot90，pin1（+5V/+3V3/EN）在屏幕 y 低于 pin2（GND）；库电容 pin1=(-20,0)，应 rot270 才 pin1 朝上。根因是 ESP32 生成器硬编码 rot90、通用 `selection_to_wiring` 默认 90 且注释错误、`preflight.assertOrientations` 只查 90/270 不查网络极性。
+
+**规范/脚本缺口**：现有 DRC/netMap/gate 全部通过仍漏四类问题，需新增“本体背向来线/电容极性/内部短接 NC/直连优先”机判；expected-netmap 自证循环应改用 canonical 连接数（97）；P86-1 待更正；共享 preflight 应纳入同器件直连段检查。建议整改包 A（当前工程按簇重画）+ B（AGENTS/generic/P86 规范）+ C（schema/preflight/generator/selection_to_wiring/审计/测试）见 `design/esp32c3-minimal/review/REVIEW.md`。本轮未改工程、生成脚本或 AGENTS；登记 **E41 / B-20（未开始·不自动执行）**，等用户选定再执行。
+
+---
+
+## 23. L-078 E41 整改执行结果（A/B/C 三包完成，用户已批准多子代理并行）
+
+用户回复“可以，然后多个子代理一起来提高效率”。Lead 负责 A；`docs-rules-agent`（B）、`preflight-gen-agent`（C1）、`wiring-agent`（C2）并行完成后由 lead 集成、真实落盘与独立验收。
+
+- **A 当前工程**：备份到 `design/backups/esp32c3-pre-e41/`；关闭旧会话后**同路径重建**，新工程 UUID 不变 `d800722d…`，四页新 UUID `01e8a8f033fb9259 / 88902fbb7c8eba23 / 394c8e9db00ce82c / 4476396133677876`。`scripts/build/gen_esp32c3_minimal.py` + 9 个 apply 重生成；最终 **26 件/25 网/97 canonical 连接/6 NC/30 flag**。全部簇真实落盘，NC 自动 `setNoConnect` 并回读 true（J1.A8/B8、SW1.2/SW1.4、SW2.2/SW2.4）；C1/C2/C5 `Name`→`={Value}` 后 DRC0；最终包括 `f_sw2_gnd@(80,660)` 向左直连（修 draft `diffNetRectHit=1`）。最终快照 P1 24/66/26/32、P2 34/74/23/45、P3 21/21/10/25、P4 0/0/1/0（wire/seg/comp/label），四页 97 连接、DRC0、netMap 与 expected 逐键全等。
+- **B 规范**：AGENTS 14/15/17/18/19/21 增补可机判条款；generic v1.3、cluster-to-pages v1.1；P86-1 更正为内部短接代表脚+NC 优先，P86-7 记录 L-077 审查；P87 记录 L-078 真实验收结果与边界。
+- **C 工具**：`preflight.js` 新增 flag 本体-来线、同器件直连段、电容 world-pin 极性、NC、内部短接、flag 直连/折线理由等接口并写测试；schema 增 `ncPins`/`internalConnectedPins`/`wire.note`；`cluster_generator.py`+模板支持自动 NC 落盘与 KEEP/回读，重生成 generator 示例；`selection_to_wiring.py` 电容默认 90→270（按 pin x 几何），flag 来线朝向/单脚直连，避免再生成同缺陷；`scripts/design/README.md` 同步。
+- **独立验收**：`round-accept --max-drc 0 --allow-net-diff 4` 三页 PASS；实际 diffKeys=3 仅为 SW1.2/SW1.4/SW2.2/SW2.4 冗余内部脚移除。wire-audit/graph/coincide 全 0（最终 P2 `diffNetRectHit=0`）。新增 `scripts/audit/esp32c3-e41-probe.js` + `esp32c3_e41_audit.py`：**flagOverlap 12→0、单脚 flag 折线 0（21 个全部直连）、电容极性违例 7→0、内部短接冗余 4→0**；实际 NC 6 且均不在 netMap。关闭重开：四页 doc/netMap/wires 逐字节相等，showTitleBlock 仅 P4 true；`e41-audit-reopen.json` ok true。真实 GUI 四页重新采集，最终 renderRegion 四页重拍。
+- **测试/状态**：`node scripts/lib/preflight.test.cjs` PASS；全量 unittest **296 OK**（PowerShell stderr 显示噪声非 Python 失败）；`final-verification.json`、`design/esp32c3-minimal/README.md`、构建日志 §6、L-078、P87 更新；E41 完成、B-20 收口；仍不做 PCB/热/EMC/制造（E40/B-19 未开始）。通用流水线 committed `examples/pipeline/ldo-led` 旧 rot90 派生文件未重生成，动态 plan 测试通过，边界已记 README §5。

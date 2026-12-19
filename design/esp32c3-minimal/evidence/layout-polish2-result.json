@@ -1,0 +1,62 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "steps": [
+   {
+    "k": "moveAttr",
+    "id": "d283cd6721b411c6",
+    "label": "P1 +3V3 LDO Global Net Name",
+    "x": 750,
+    "y": 610
+   },
+   {
+    "k": "moveAttr",
+    "id": "67ace65757a60a1f",
+    "label": "P1 GND LDO Global Net Name",
+    "x": 750,
+    "y": 665
+   },
+   {
+    "k": "moveAttr",
+    "id": "0b2a8fca44b2a481",
+    "label": "P1 GND A1B12 Global Net Name",
+    "x": 270,
+    "y": 170
+   },
+   {
+    "k": "saveP1",
+    "r": true
+   },
+   {
+    "k": "moveAttr",
+    "id": "fe678a48d8a1898b",
+    "label": "P2 +3V3 MCU Global Net Name",
+    "x": 450,
+    "y": 150
+   },
+   {
+    "k": "moveAttr",
+    "id": "0789c7d08847f921",
+    "label": "P2 GND U1.9 Global Net Name",
+    "x": 250,
+    "y": 165
+   },
+   {
+    "k": "moveAttr",
+    "id": "3b17623622786da7",
+    "label": "P2 GND SW2 Global Net Name",
+    "x": 125,
+    "y": 615
+   },
+   {
+    "k": "saveP2",
+    "r": true
+   }
+  ],
+  "errors": [],
+  "drc": []
+ },
+ "logs": [],
+ "durationMs": 6687
+}

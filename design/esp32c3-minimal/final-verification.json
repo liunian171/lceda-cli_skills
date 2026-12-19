@@ -1,0 +1,582 @@
+{
+  "project": {
+    "uuid": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+    "friendlyName": "ESP32-C3 最小系统板 · 原理图",
+    "path": "projects/ESP32-C3 最小系统板 · 原理图/ESP32-C3 最小系统板 · 原理图.eprj3"
+  },
+  "summary": {
+    "components": 26,
+    "nets": 25,
+    "pinConnections": 97,
+    "previousPinConnections": 101,
+    "expectedNetmapExact": true,
+    "drcTotal": 0,
+    "netflags": 30,
+    "ncPins": [
+      "J1.A8",
+      "J1.B8",
+      "SW1.2",
+      "SW1.4",
+      "SW2.2",
+      "SW2.4"
+    ],
+    "previousNcPins": [
+      "J1.A8",
+      "J1.B8"
+    ],
+    "internalShortGroups": {
+      "SW1": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ],
+      "SW2": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ]
+    },
+    "c7": {
+      "lcsc": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "value": "1uF",
+      "pins": {
+        "EN": "C7.1",
+        "GND": "C7.2"
+      }
+    }
+  },
+  "pages": [
+    {
+      "tag": "P1",
+      "page": {
+        "uuid": "01e8a8f033fb9259",
+        "name": "USB-C供电与LDO"
+      },
+      "doc": {
+        "wireCount": 24,
+        "segCount": 66,
+        "componentCount": 26,
+        "labelCount": 32,
+        "netCount": 25,
+        "connCount": 97
+      },
+      "drc": {
+        "total": 0,
+        "byType": {}
+      }
+    },
+    {
+      "tag": "P2",
+      "page": {
+        "uuid": "88902fbb7c8eba23",
+        "name": "主控与下载复位"
+      },
+      "doc": {
+        "wireCount": 34,
+        "segCount": 74,
+        "componentCount": 23,
+        "labelCount": 45,
+        "netCount": 25,
+        "connCount": 97
+      },
+      "drc": {
+        "total": 0,
+        "byType": {}
+      }
+    },
+    {
+      "tag": "P3",
+      "page": {
+        "uuid": "394c8e9db00ce82c",
+        "name": "扩展排针与指示"
+      },
+      "doc": {
+        "wireCount": 21,
+        "segCount": 21,
+        "componentCount": 10,
+        "labelCount": 25,
+        "netCount": 25,
+        "connCount": 97
+      },
+      "drc": {
+        "total": 0,
+        "byType": {}
+      }
+    },
+    {
+      "tag": "P4",
+      "page": {
+        "uuid": "4476396133677876",
+        "name": "项目明细表"
+      },
+      "doc": {
+        "wireCount": 0,
+        "segCount": 0,
+        "componentCount": 1,
+        "labelCount": 0,
+        "netCount": 25,
+        "connCount": 97
+      },
+      "drc": {
+        "total": 0,
+        "byType": {}
+      }
+    }
+  ],
+  "gates": {
+    "P1": {
+      "verdict": "PASS",
+      "issues": [],
+      "netmapDiff": {
+        "addedNets": [],
+        "removedNets": [],
+        "changedNets": [
+          {
+            "net": "EN",
+            "plus": [],
+            "minus": [
+              "SW1.2"
+            ]
+          },
+          {
+            "net": "GND",
+            "plus": [],
+            "minus": [
+              "SW1.4",
+              "SW2.4"
+            ]
+          },
+          {
+            "net": "IO9",
+            "plus": [],
+            "minus": [
+              "SW2.2"
+            ]
+          }
+        ],
+        "diffKeys": 3
+      },
+      "allowedNetDiff": 4
+    },
+    "P2": {
+      "verdict": "PASS",
+      "issues": [],
+      "netmapDiff": {
+        "addedNets": [],
+        "removedNets": [],
+        "changedNets": [
+          {
+            "net": "EN",
+            "plus": [],
+            "minus": [
+              "SW1.2"
+            ]
+          },
+          {
+            "net": "GND",
+            "plus": [],
+            "minus": [
+              "SW1.4",
+              "SW2.4"
+            ]
+          },
+          {
+            "net": "IO9",
+            "plus": [],
+            "minus": [
+              "SW2.2"
+            ]
+          }
+        ],
+        "diffKeys": 3
+      },
+      "allowedNetDiff": 4
+    },
+    "P3": {
+      "verdict": "PASS",
+      "issues": [],
+      "netmapDiff": {
+        "addedNets": [],
+        "removedNets": [],
+        "changedNets": [
+          {
+            "net": "EN",
+            "plus": [],
+            "minus": [
+              "SW1.2"
+            ]
+          },
+          {
+            "net": "GND",
+            "plus": [],
+            "minus": [
+              "SW1.4",
+              "SW2.4"
+            ]
+          },
+          {
+            "net": "IO9",
+            "plus": [],
+            "minus": [
+              "SW2.2"
+            ]
+          }
+        ],
+        "diffKeys": 3
+      },
+      "allowedNetDiff": 4
+    }
+  },
+  "audits": {
+    "P1": {
+      "wireAudit": {
+        "overlap": [
+          0,
+          0
+        ],
+        "tJunction": [
+          0,
+          0
+        ],
+        "endpointDiff": 0,
+        "crossing": [
+          0,
+          0
+        ],
+        "midCross": 0,
+        "diffPairShort": 0,
+        "labelDangling": 0,
+        "diffNetRectHit": 0,
+        "declaredButMissing": [],
+        "emptyNetWires": []
+      },
+      "graph": {
+        "nonOrthogonal": 0,
+        "multiNetGroups": 0,
+        "overlap": {
+          "same": 0,
+          "diff": 0,
+          "diffItems": []
+        },
+        "tJunction": {
+          "same": 0,
+          "diff": 0,
+          "diffItems": [],
+          "sameItems": []
+        },
+        "endpoint": {
+          "same": 0,
+          "diff": 0,
+          "items": []
+        },
+        "crossing": {
+          "same": 0,
+          "diff": 0,
+          "items": []
+        },
+        "pins": {
+          "total": 51,
+          "endpointContacts": 49,
+          "midContacts": 0,
+          "midItems": []
+        }
+      },
+      "coincideOk": true
+    },
+    "P2": {
+      "wireAudit": {
+        "overlap": [
+          0,
+          0
+        ],
+        "tJunction": [
+          0,
+          0
+        ],
+        "endpointDiff": 0,
+        "crossing": [
+          0,
+          0
+        ],
+        "midCross": 0,
+        "diffPairShort": 0,
+        "labelDangling": 0,
+        "diffNetRectHit": 0,
+        "declaredButMissing": [],
+        "emptyNetWires": []
+      },
+      "graph": {
+        "nonOrthogonal": 0,
+        "multiNetGroups": 0,
+        "overlap": {
+          "same": 0,
+          "diff": 0,
+          "diffItems": []
+        },
+        "tJunction": {
+          "same": 0,
+          "diff": 0,
+          "diffItems": [],
+          "sameItems": []
+        },
+        "endpoint": {
+          "same": 0,
+          "diff": 0,
+          "items": []
+        },
+        "crossing": {
+          "same": 0,
+          "diff": 0,
+          "items": []
+        },
+        "pins": {
+          "total": 55,
+          "endpointContacts": 51,
+          "midContacts": 0,
+          "midItems": []
+        }
+      },
+      "coincideOk": true
+    },
+    "P3": {
+      "wireAudit": {
+        "overlap": [
+          0,
+          0
+        ],
+        "tJunction": [
+          0,
+          0
+        ],
+        "endpointDiff": 0,
+        "crossing": [
+          0,
+          0
+        ],
+        "midCross": 0,
+        "diffPairShort": 0,
+        "labelDangling": 0,
+        "diffNetRectHit": 0,
+        "declaredButMissing": [],
+        "emptyNetWires": []
+      },
+      "graph": {
+        "nonOrthogonal": 0,
+        "multiNetGroups": 0,
+        "overlap": {
+          "same": 0,
+          "diff": 0,
+          "diffItems": []
+        },
+        "tJunction": {
+          "same": 0,
+          "diff": 0,
+          "diffItems": [],
+          "sameItems": []
+        },
+        "endpoint": {
+          "same": 0,
+          "diff": 0,
+          "items": []
+        },
+        "crossing": {
+          "same": 0,
+          "diff": 0,
+          "items": []
+        },
+        "pins": {
+          "total": 27,
+          "endpointContacts": 27,
+          "midContacts": 0,
+          "midItems": []
+        }
+      },
+      "coincideOk": true
+    }
+  },
+  "e41IndependentAudit": {
+    "ok": true,
+    "errors": [],
+    "actualNc": [
+      "J1.A8",
+      "J1.B8",
+      "SW1.2",
+      "SW1.4",
+      "SW2.2",
+      "SW2.4"
+    ],
+    "totalFlagOverlap": 0,
+    "totalFlagDoglegViolations": 0,
+    "totalCapPolarityViolations": 0,
+    "totalInternalShortViolations": 0,
+    "totalSinglePinFlagGroups": 21
+  },
+  "reopen": {
+    "project": {
+      "uuid": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+      "friendlyName": "ESP32-C3 最小系统板 · 原理图"
+    },
+    "pages": [
+      {
+        "tag": "P1",
+        "uuid": "01e8a8f033fb9259",
+        "name": "USB-C供电与LDO",
+        "showTitleBlock": false,
+        "pageNo": null
+      },
+      {
+        "tag": "P2",
+        "uuid": "88902fbb7c8eba23",
+        "name": "主控与下载复位",
+        "showTitleBlock": false,
+        "pageNo": null
+      },
+      {
+        "tag": "P3",
+        "uuid": "394c8e9db00ce82c",
+        "name": "扩展排针与指示",
+        "showTitleBlock": false,
+        "pageNo": null
+      },
+      {
+        "tag": "P4",
+        "uuid": "4476396133677876",
+        "name": "项目明细表",
+        "showTitleBlock": true,
+        "pageNo": null
+      }
+    ],
+    "drc": {
+      "P1": {
+        "total": 0,
+        "byType": {}
+      },
+      "P2": {
+        "total": 0,
+        "byType": {}
+      },
+      "P3": {
+        "total": 0,
+        "byType": {}
+      },
+      "P4": {
+        "total": 0,
+        "byType": {}
+      }
+    },
+    "snapshotsEqualPreClose": {
+      "P1": {
+        "doc": true,
+        "netMap": true,
+        "wires": true
+      },
+      "P2": {
+        "doc": true,
+        "netMap": true,
+        "wires": true
+      },
+      "P3": {
+        "doc": true,
+        "netMap": true,
+        "wires": true
+      },
+      "P4": {
+        "doc": true,
+        "netMap": true,
+        "wires": true
+      }
+    }
+  },
+  "shots": [
+    {
+      "file": "final-P1.png",
+      "bytes": 177795,
+      "sha256": "cc95fc502fb86529c0c1db07ed8cea78999f299d23b87d35b79581e55d30d4b8"
+    },
+    {
+      "file": "final-P2.png",
+      "bytes": 211920,
+      "sha256": "3941f48e54139d4aa4ffbe6b7d317fe1c357321b7bdd5bfae1342ba063006126"
+    },
+    {
+      "file": "final-P3.png",
+      "bytes": 159770,
+      "sha256": "a3e1e7b0dec193d4f2d7c23dd89a104dd072e7b9caf348c6717b2ab167f4d44c"
+    },
+    {
+      "file": "final-P4.png",
+      "bytes": 250801,
+      "sha256": "3a005e0f862a4710ca62a237c0e41ceb7cfbafb522e627935d949428474568d0"
+    },
+    {
+      "file": "gui-P1.png",
+      "bytes": 203489,
+      "sha256": "b02d62806f3305dc60f042b1f37b30f0e4891518ac5e0a3661d181bde54196d5"
+    },
+    {
+      "file": "gui-P2.png",
+      "bytes": 222724,
+      "sha256": "bdb8bbf380e0ec3fc1cf9cbdee66aef90737deae51f87610be234073356dc1c1"
+    },
+    {
+      "file": "gui-P3.png",
+      "bytes": 186965,
+      "sha256": "68b807502addef0086399778403638c76c53debdb844c26854882fcbdf6a81e0"
+    },
+    {
+      "file": "gui-P4.png",
+      "bytes": 269138,
+      "sha256": "8f004aed891bac57b9897214e4d5b111d2bced5f4e9724f3b5d898224fb64ca4"
+    }
+  ],
+  "reviewFixes": {
+    "originalDefects": {
+      "flagBodyOverlapsWire": 12,
+      "switchRedundantConnections": 4,
+      "dogleggedSinglePinFlagGroups": 10,
+      "invertedCapacitors": 7
+    },
+    "remaining": {
+      "flagBodyOverlapsWire": 0,
+      "switchRedundantConnections": 0,
+      "dogleggedSinglePinFlagGroups": 0,
+      "invertedCapacitors": 0
+    },
+    "canonicalNetMapMigration": {
+      "minus": {
+        "EN": [
+          "SW1.2"
+        ],
+        "GND": [
+          "SW1.4",
+          "SW2.4"
+        ],
+        "IO9": [
+          "SW2.2"
+        ]
+      },
+      "explanation": "SW1/SW2 内部短接组仅保留代表脚 1/3 入网；2/4 脚显式 NC，因此 101→97、NC 2→6。"
+    }
+  },
+  "unverified": [
+    "未做嘉立创 BOM/制造文件导出或官方器件库/封装三维核验",
+    "仅完成原理图；PCB 布局布线、天线净空、射频/电源完整性、热降额、EMC、浪涌/ESD 实测未做",
+    "AMS1117-3.3 在 5V→3.3V/0.5A 时约 0.85W 热耗散、USB-C 输入未加 ESD/保险丝、USB D+/D− 22Ω 为常用保护取值而非手册强制；均留待 PCB/硬件评审",
+    "通用流水线中的 ldo-led committed wiring-plan 示例未重生成（旧 rot90 派生产物，不影响本 ESP32-C3 工程）；examples/wiring 合成夹具保持不变；以 registry/generator 测试为准"
+  ],
+  "tests": {
+    "nodePreflight": "PASS (evidence/e41-final/preflight-test.txt)",
+    "pythonUnittest": "296 tests OK (evidence/e41-final/unittest.log)"
+  }
+}

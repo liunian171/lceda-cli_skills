@@ -1,0 +1,77 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "files": [
+    {
+      "path": "design\\esp32c3-minimal\\clusters\\c11-usbc.json",
+      "schema": "lceda-cluster-spec-v1",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "design\\esp32c3-minimal\\clusters\\c12-ldo.json",
+      "schema": "lceda-cluster-spec-v1",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "design\\esp32c3-minimal\\clusters\\c13-pwr-led.json",
+      "schema": "lceda-cluster-spec-v1",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "design\\esp32c3-minimal\\clusters\\c21-mcu.json",
+      "schema": "lceda-cluster-spec-v1",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "design\\esp32c3-minimal\\clusters\\c22-rst-boot.json",
+      "schema": "lceda-cluster-spec-v1",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "design\\esp32c3-minimal\\clusters\\c23-usb-series.json",
+      "schema": "lceda-cluster-spec-v1",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "design\\esp32c3-minimal\\clusters\\c31-j2.json",
+      "schema": "lceda-cluster-spec-v1",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "design\\esp32c3-minimal\\clusters\\c32-j3.json",
+      "schema": "lceda-cluster-spec-v1",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "design\\esp32c3-minimal\\clusters\\c33-user-led.json",
+      "schema": "lceda-cluster-spec-v1",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "crossChecks": [],
+  "summary": {
+    "files": 9,
+    "passed": 9,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "changes": [
+   {
+    "key": "Designator",
+    "id": "65401992d899d466",
+    "from": [
+     60,
+     290
+    ],
+    "to": [
+     150,
+     305
+    ],
+    "ok": true
+   },
+   {
+    "key": "Name",
+    "id": "544eafa67807d362",
+    "from": [
+     60,
+     130
+    ],
+    "to": [
+     150,
+     110
+    ],
+    "ok": true
+   }
+  ],
+  "errors": [],
+  "drc": [],
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 3048
+}

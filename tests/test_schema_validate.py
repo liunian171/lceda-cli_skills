@@ -199,7 +199,7 @@ def make_pipeline_run():
                 "js": "clusters/c-led.js",
                 "ok": True,
                 "errors": [],
-                "counts": {"components": 2, "wireGroups": 3, "segments": 4, "flags": 2, "labels": 1},
+                "counts": {"components": 2, "wireGroups": 3, "segments": 3, "flags": 2, "labels": 1},
             },
             {
                 "id": "c-conn",
@@ -258,11 +258,11 @@ def make_cluster_led():
         "wires": [
             {"key": "w_r1_5v", "net": "+5V", "segments": [[40, 60, 20, 60]]},
             {"key": "w_led_a", "net": "LED_A", "segments": [[80, 60, 100, 60]]},
-            {"key": "w_gnd", "net": "GND", "segments": [[140, 60, 160, 60], [160, 60, 160, 40]]},
+            {"key": "w_gnd", "net": "GND", "segments": [[140, 60, 160, 60]]},
         ],
         "flags": [
             {"key": "F_5V", "type": "Power", "net": "+5V", "x": 20, "y": 60, "rot": 0, "showName": True},
-            {"key": "F_GND", "type": "Ground", "net": "GND", "x": 160, "y": 40, "rot": 0, "showName": True},
+            {"key": "F_GND", "type": "Ground", "net": "GND", "x": 160, "y": 60, "rot": 0, "showName": True},
         ],
         "labels": [
             {"net": "LED_A", "x": 90, "y": 60, "rot": 0},
@@ -306,6 +306,50 @@ def make_cluster_conn():
             {"key": "F_GND_2", "type": "Ground", "net": "GND", "x": 20, "y": 50, "rot": 0, "showName": True},
         ],
         "labels": [],
+    }
+
+
+def make_cluster_nc():
+    """Optional L-077 fields: ncPins + components[].internalConnectedPins (4-pin tact switch canonical)."""
+    return {
+        "schema": "lceda-cluster-spec-v1",
+        "id": "c-sw-nc",
+        "name": "按键簇（内部短接 + NC）",
+        "page": 1,
+        "pageName": "P1",
+        "box": [0, 0, 200, 160],
+        "components": [
+            {
+                "ref": "SW1",
+                "partKey": "SW_TACT_4P",
+                "lcsc": None,
+                "name": "四脚轻触按键",
+                "x": 80,
+                "y": 80,
+                "rotation": 0,
+                "internalConnectedPins": [["1", "2"], ["3", "4"]],
+                "pins": [
+                    {"n": "1", "x": -20, "y": 20, "side": "left"},
+                    {"n": "2", "x": 20, "y": 20, "side": "right"},
+                    {"n": "3", "x": -20, "y": -20, "side": "left"},
+                    {"n": "4", "x": 20, "y": -20, "side": "right"},
+                ],
+            }
+        ],
+        "nets": [
+            {"name": "+5V", "members": ["SW1.1"]},
+            {"name": "GND", "members": ["SW1.3"]},
+        ],
+        "wires": [
+            {"key": "w_sw1", "net": "+5V", "segments": [[20, 100, 60, 100]]},
+            {"key": "w_sw3", "net": "GND", "segments": [[20, 60, 60, 60]]},
+        ],
+        "flags": [
+            {"key": "F_5V", "type": "Power", "net": "+5V", "x": 20, "y": 100, "rot": 0, "showName": True},
+            {"key": "F_GND", "type": "Ground", "net": "GND", "x": 20, "y": 60, "rot": 0, "showName": True},
+        ],
+        "labels": [],
+        "ncPins": ["SW1.2", "SW1.4"],
     }
 
 
@@ -463,6 +507,32 @@ class SchemaFileTests(unittest.TestCase):
         self.assertIn("未旋转", pins_desc)
         self.assertIn("R(270)", pins_desc)
 
+    def test_l077_optional_nc_and_internal_short_fields_in_schema(self):
+        cluster = json.loads((SCHEMA_DIR / "cluster-spec.schema.json").read_text(encoding="utf-8"))
+        # top-level optional ncPins: unique "REF.pin" strings (same member pattern as nets[].members)
+        self.assertIn("ncPins", cluster["properties"])
+        self.assertNotIn("ncPins", cluster["required"])
+        self.assertEqual(cluster["properties"]["ncPins"]["type"], "array")
+        self.assertTrue(cluster["properties"]["ncPins"]["uniqueItems"])
+        self.assertEqual(cluster["properties"]["ncPins"]["items"], {"$ref": "#/$defs/member"})
+        # component-level optional internalConnectedPins: array of arrays of pin-number strings (>=2, unique)
+        comp = cluster["$defs"]["component"]
+        self.assertIn("internalConnectedPins", comp["properties"])
+        self.assertNotIn("internalConnectedPins", comp["required"])
+        icp = comp["properties"]["internalConnectedPins"]
+        self.assertEqual(icp["type"], "array")
+        self.assertEqual(icp["items"]["type"], "array")
+        self.assertEqual(icp["items"]["minItems"], 2)
+        self.assertTrue(icp["items"]["uniqueItems"])
+        self.assertEqual(icp["items"]["items"]["type"], "string")
+        # wire.note is accepted for multi-segment justification
+        self.assertEqual(cluster["$defs"]["wire"]["properties"]["note"]["type"], "string")
+        # all pre-existing required lists stay unchanged (backward compatibility)
+        self.assertEqual(
+            set(cluster["$defs"]["component"]["required"]),
+            {"ref", "partKey", "name", "x", "y", "rotation", "pins"},
+        )
+
 
 # ---------------------------------------------------------------------------
 # 2. Valid minimal examples
@@ -484,6 +554,20 @@ class ValidExampleTests(unittest.TestCase):
         report = check(make_cluster_led())
         self.assertTrue(report["ok"], report["files"][0]["errors"])
         self.assertEqual(report["summary"]["warnings"], 0, report["files"][0]["warnings"])
+
+    def test_valid_cluster_with_nc_and_internal_short_metadata(self):
+        cluster = make_cluster_nc()
+        cluster["wires"][0]["note"] = "rule15-①: multi-pin same-net tree"  # optional note accepted
+        report = check(cluster)
+        self.assertTrue(report["ok"], report["files"][0]["errors"])
+        self.assertEqual(report["summary"]["warnings"], 0, report["files"][0]["warnings"])
+
+    def test_valid_wiring_plan_with_nc_cluster(self):
+        wiring = make_wiring_plan()
+        wiring["clusters"].append(make_cluster_nc())
+        # page-plan cross checks are not involved when only the wiring plan is validated
+        report = check(wiring)
+        self.assertTrue(report["ok"], report["files"][0]["errors"])
 
     def test_valid_wiring_plan(self):
         report = check(make_wiring_plan())
@@ -732,6 +816,38 @@ class SchemaRejectionTests(unittest.TestCase):
         report = check(wiring)
         self.assertIn("schema.required", file_rules(report))
         self.assertTrue(any("'schema'" in m for m in file_messages(report)))
+
+    def test_l077_nc_pins_and_internal_short_schema_rejections(self):
+        cases = []
+
+        def add(name, rule, fn):
+            cases.append((name, rule, fn))
+
+        def cluster():
+            return make_cluster_nc()
+
+        add("ncPins must be an array", "schema.type", lambda c: c.__setitem__("ncPins", "SW1.2"))
+        add("ncPins entry must be REF.pin", "schema.pattern", lambda c: c.__setitem__("ncPins", ["SW1-2"]))
+        add("ncPins entry must be a string", "schema.type", lambda c: c.__setitem__("ncPins", [2]))
+        add("ncPins entries must be unique", "schema.uniqueItems", lambda c: c.__setitem__("ncPins", ["SW1.2", "SW1.2"]))
+        add("internal group needs at least two pins", "schema.minItems",
+            lambda c: c["components"][0].__setitem__("internalConnectedPins", [["1"]]))
+        add("internal group pins must be strings", "schema.type",
+            lambda c: c["components"][0].__setitem__("internalConnectedPins", [[1, 2]]))
+        add("internal group pins must be unique", "schema.uniqueItems",
+            lambda c: c["components"][0].__setitem__("internalConnectedPins", [["1", "1"]]))
+        add("internalConnectedPins must be an array of arrays", "schema.type",
+            lambda c: c["components"][0].__setitem__("internalConnectedPins", ["1", "2"]))
+        add("wire note must be a string", "schema.type",
+            lambda c: c["wires"][0].__setitem__("note", ["对齐"]))
+
+        for name, expected_rule, fn in cases:
+            with self.subTest(case=name):
+                c = cluster()
+                fn(c)
+                report = check(c)
+                self.assertFalse(report["ok"], name)
+                self.assertIn(expected_rule, file_rules(report), name)
 
 
 # ---------------------------------------------------------------------------
@@ -1662,7 +1778,7 @@ class PipelineRunTests(unittest.TestCase):
 
     def test_pipeline_run_generated_counts_mismatch_warns(self):
         summary = make_pipeline_run()
-        summary["generated"][0]["counts"]["segments"] = 5  # actual 4
+        summary["generated"][0]["counts"]["segments"] = 5  # actual 3
         report = sv.run_validation([str(self.write_pipeline_dir(summary))], schema_dir=SCHEMA_DIR)
         self.assertTrue(report["ok"], cross_rules(report))
         self.assertIn("cross.pipelinerun_generated_counts", cross_rules(report, "warnings"))

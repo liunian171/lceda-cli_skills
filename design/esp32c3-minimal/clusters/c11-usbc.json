@@ -1,0 +1,624 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "c11-usbc",
+  "name": "USB-C 输入与 CC 识别",
+  "page": 1,
+  "pageName": "USB-C供电与LDO",
+  "title": "USB-C 16P 供电/原生 USB 入口；CC1/CC2 各自 5.1kΩ 下拉；未用 SBU 标 NC",
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "pageUuid": "01e8a8f033fb9259",
+  "schematicName": "Schematic1",
+  "box": [
+    20,
+    60,
+    590,
+    455
+  ],
+  "margin": 20,
+  "components": [
+    {
+      "ref": "J1",
+      "partKey": "USB_C",
+      "lcsc": "C9900216560",
+      "name": "Type-C-16P",
+      "x": 100,
+      "y": 220,
+      "rotation": 180,
+      "pins": [
+        {
+          "n": "3",
+          "name": "3",
+          "x": 30,
+          "y": -70,
+          "side": "bottom"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": 20,
+          "y": 80,
+          "side": "top"
+        },
+        {
+          "n": "4",
+          "name": "4",
+          "x": 30,
+          "y": 80,
+          "side": "top"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": -70,
+          "side": "bottom"
+        },
+        {
+          "n": "B8",
+          "name": "SBU2",
+          "x": -30,
+          "y": 40,
+          "side": "left"
+        },
+        {
+          "n": "B7",
+          "name": "DN2",
+          "x": -30,
+          "y": 20,
+          "side": "left"
+        },
+        {
+          "n": "B6",
+          "name": "DP2",
+          "x": -30,
+          "y": -10,
+          "side": "left"
+        },
+        {
+          "n": "B5",
+          "name": "CC2",
+          "x": -30,
+          "y": -30,
+          "side": "left"
+        },
+        {
+          "n": "A8",
+          "name": "SBU1",
+          "x": -30,
+          "y": -20,
+          "side": "left"
+        },
+        {
+          "n": "A7",
+          "name": "DN1",
+          "x": -30,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "A6",
+          "name": "DP1",
+          "x": -30,
+          "y": 10,
+          "side": "left"
+        },
+        {
+          "n": "A5",
+          "name": "CC1",
+          "x": -30,
+          "y": 30,
+          "side": "left"
+        },
+        {
+          "n": "B1A12",
+          "name": "GND",
+          "x": -30,
+          "y": -50,
+          "side": "left"
+        },
+        {
+          "n": "B4A9",
+          "name": "VBUS",
+          "x": -30,
+          "y": -40,
+          "side": "left"
+        },
+        {
+          "n": "A4B9",
+          "name": "VBUS",
+          "x": -30,
+          "y": 50,
+          "side": "left"
+        },
+        {
+          "n": "A1B12",
+          "name": "GND",
+          "x": -30,
+          "y": 60,
+          "side": "left"
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "partKey": "RES_5K1",
+      "lcsc": "C23186",
+      "name": "0603WAF5101T5E",
+      "x": 300,
+      "y": 370,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "partKey": "RES_5K1",
+      "lcsc": "C23186",
+      "name": "0603WAF5101T5E",
+      "x": 300,
+      "y": 410,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "+5V",
+      "members": [
+        "J1.A4B9",
+        "J1.B4A9"
+      ]
+    },
+    {
+      "name": "GND",
+      "members": [
+        "J1.1",
+        "J1.2",
+        "J1.3",
+        "J1.4",
+        "J1.A1B12",
+        "J1.B1A12",
+        "R1.2",
+        "R2.2"
+      ]
+    },
+    {
+      "name": "CC1",
+      "members": [
+        "J1.A5",
+        "R1.1"
+      ]
+    },
+    {
+      "name": "CC2",
+      "members": [
+        "J1.B5",
+        "R2.1"
+      ]
+    },
+    {
+      "name": "USB_DP_IN",
+      "members": [
+        "J1.A6",
+        "J1.B6"
+      ]
+    },
+    {
+      "name": "USB_DM_IN",
+      "members": [
+        "J1.A7",
+        "J1.B7"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "key": "g_shell_top",
+      "net": "GND",
+      "segments": [
+        [
+          70,
+          140,
+          70,
+          130
+        ],
+        [
+          70,
+          130,
+          70,
+          120
+        ],
+        [
+          80,
+          140,
+          80,
+          130
+        ],
+        [
+          80,
+          130,
+          70,
+          130
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_shell_bottom",
+      "net": "GND",
+      "segments": [
+        [
+          70,
+          290,
+          70,
+          305
+        ],
+        [
+          70,
+          305,
+          70,
+          320
+        ],
+        [
+          80,
+          290,
+          80,
+          305
+        ],
+        [
+          80,
+          305,
+          70,
+          305
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_a1b12",
+      "net": "GND",
+      "segments": [
+        [
+          130,
+          160,
+          200,
+          160
+        ]
+      ]
+    },
+    {
+      "key": "g_a4b9",
+      "net": "+5V",
+      "segments": [
+        [
+          130,
+          170,
+          210,
+          170
+        ]
+      ]
+    },
+    {
+      "key": "g_b4a9",
+      "net": "+5V",
+      "segments": [
+        [
+          130,
+          260,
+          210,
+          260
+        ]
+      ]
+    },
+    {
+      "key": "g_b1a12",
+      "net": "GND",
+      "segments": [
+        [
+          130,
+          270,
+          280,
+          270
+        ]
+      ]
+    },
+    {
+      "key": "g_cc1_stub",
+      "net": "CC1",
+      "segments": [
+        [
+          130,
+          190,
+          170,
+          190
+        ]
+      ]
+    },
+    {
+      "key": "g_dm2_stub",
+      "net": "USB_DM_IN",
+      "segments": [
+        [
+          130,
+          200,
+          170,
+          200
+        ]
+      ]
+    },
+    {
+      "key": "g_dp1_stub",
+      "net": "USB_DP_IN",
+      "segments": [
+        [
+          130,
+          210,
+          170,
+          210
+        ]
+      ]
+    },
+    {
+      "key": "g_dm1_stub",
+      "net": "USB_DM_IN",
+      "segments": [
+        [
+          130,
+          220,
+          170,
+          220
+        ]
+      ]
+    },
+    {
+      "key": "g_dp2_stub",
+      "net": "USB_DP_IN",
+      "segments": [
+        [
+          130,
+          230,
+          170,
+          230
+        ]
+      ]
+    },
+    {
+      "key": "g_cc2_stub",
+      "net": "CC2",
+      "segments": [
+        [
+          130,
+          250,
+          150,
+          250
+        ],
+        [
+          150,
+          250,
+          150,
+          240
+        ],
+        [
+          150,
+          240,
+          170,
+          240
+        ]
+      ],
+      "note": "信号 Name 标签成列专用支线（CC2，允许按 14 对齐；不涉及 netflag）"
+    },
+    {
+      "key": "g_r1_cc",
+      "net": "CC1",
+      "segments": [
+        [
+          240,
+          370,
+          280,
+          370
+        ]
+      ]
+    },
+    {
+      "key": "g_r1_cc_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          320,
+          370,
+          350,
+          370
+        ]
+      ]
+    },
+    {
+      "key": "g_r2_cc",
+      "net": "CC2",
+      "segments": [
+        [
+          240,
+          410,
+          280,
+          410
+        ]
+      ]
+    },
+    {
+      "key": "g_r2_cc_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          320,
+          410,
+          350,
+          410
+        ]
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "key": "f_shell_top",
+      "type": "Ground",
+      "net": "GND",
+      "x": 70,
+      "y": 120,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_shell_bottom",
+      "type": "Ground",
+      "net": "GND",
+      "x": 70,
+      "y": 320,
+      "rot": 180,
+      "showName": true
+    },
+    {
+      "key": "f_a1b12",
+      "type": "Ground",
+      "net": "GND",
+      "x": 200,
+      "y": 160,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_a4b9",
+      "type": "Power",
+      "net": "+5V",
+      "x": 210,
+      "y": 170,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_b4a9",
+      "type": "Power",
+      "net": "+5V",
+      "x": 210,
+      "y": 260,
+      "rot": 180,
+      "showName": true
+    },
+    {
+      "key": "f_b1a12",
+      "type": "Ground",
+      "net": "GND",
+      "x": 280,
+      "y": 270,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_r1_cc_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 350,
+      "y": 370,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_r2_cc_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 350,
+      "y": 410,
+      "rot": 0,
+      "showName": true
+    }
+  ],
+  "labels": [
+    {
+      "wire": "g_cc1_stub",
+      "net": "CC1",
+      "x": 170,
+      "y": 190,
+      "rot": 0
+    },
+    {
+      "wire": "g_dm2_stub",
+      "net": "USB_DM_IN",
+      "x": 170,
+      "y": 200,
+      "rot": 0
+    },
+    {
+      "wire": "g_dp1_stub",
+      "net": "USB_DP_IN",
+      "x": 170,
+      "y": 210,
+      "rot": 0
+    },
+    {
+      "wire": "g_dm1_stub",
+      "net": "USB_DM_IN",
+      "x": 170,
+      "y": 220,
+      "rot": 0
+    },
+    {
+      "wire": "g_dp2_stub",
+      "net": "USB_DP_IN",
+      "x": 170,
+      "y": 230,
+      "rot": 0
+    },
+    {
+      "wire": "g_cc2_stub",
+      "net": "CC2",
+      "x": 170,
+      "y": 240,
+      "rot": 0
+    },
+    {
+      "wire": "g_r1_cc",
+      "net": "CC1",
+      "x": 240,
+      "y": 370,
+      "rot": 0
+    },
+    {
+      "wire": "g_r2_cc",
+      "net": "CC2",
+      "x": 240,
+      "y": 410,
+      "rot": 0
+    }
+  ],
+  "ncPins": [
+    "J1.A8",
+    "J1.B8"
+  ]
+}

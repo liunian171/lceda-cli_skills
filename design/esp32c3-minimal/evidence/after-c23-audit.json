@@ -1,0 +1,78 @@
+{
+ "ok": true,
+ "value": {
+  "doc": {
+   "wireCount": 4,
+   "rawWireCount": 4,
+   "segCount": 4,
+   "sourceSegCount": 4,
+   "geometrySource": "source-LINE",
+   "badShape": [],
+   "componentCount": 2,
+   "netCount": 4,
+   "netlistError": null
+  },
+  "overlap": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "same": [],
+   "diff": []
+  },
+  "tJunction": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "same": [],
+   "diff": []
+  },
+  "endpoint": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "diff": []
+  },
+  "pins": {
+   "pinTotal": 4,
+   "midCrossCount": 0,
+   "midCross": [],
+   "suspectMergeCount": 0,
+   "suspectMerge": []
+  },
+  "crossing": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "diff": [],
+   "same": []
+  },
+  "labels": {
+   "count": 0,
+   "danglingCount": 0,
+   "dangling": [],
+   "diffNetRectHitCount": 0,
+   "diffNetRectHits": [],
+   "rows": []
+  },
+  "wireNetVsNetlist": {
+   "declaredButMissing": [],
+   "emptyNetWires": []
+  },
+  "diffPairShort": {
+   "count": 0,
+   "items": []
+  },
+  "netMap": {
+   "USB_DP_IN": [
+    "R3.1"
+   ],
+   "USB_DP": [
+    "R3.2"
+   ],
+   "USB_DM_IN": [
+    "R4.1"
+   ],
+   "USB_DM": [
+    "R4.2"
+   ]
+  }
+ },
+ "logs": [],
+ "durationMs": 1351
+}

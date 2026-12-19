@@ -711,3 +711,25 @@ netMap 逐键差异: 0
 | `design/cluster_generator.py` + `templates/cluster-apply.src.js` | 单个 cluster spec → 可 review 的 `.src.js/.js`（preflight、CREATE/KEEP、save/回读/DRC；真实 EDA 未实测） |
 | `design/run_pipeline.py` | 四阶段编排 + 每簇 JS 生成 |
 | `design/schema_validate.py` | 7 个 schema 的纯 stdlib 校验 + 跨文件检查（`--recursive`） |
+
+## ESP32-C3 最小系统板（2026-12-20，L-076 / E39 → L-078 / E41 整改后终版）
+
+项目文档与证据入口：[design/esp32c3-minimal/README.md](../design/esp32c3-minimal/README.md)、[final-verification.json](../design/esp32c3-minimal/final-verification.json)。以下脚本只针对新建的独立 ESP32-C3 工程（UUID `d800722d…`），不改 UNO R3。
+
+| 文件 | 用途 / 状态 |
+|---|---|
+| `build/gen_esp32c3_minimal.py` | 离线规划：读真实 `library-geometry-probe.json`，生成 9 个 `lceda-cluster-spec-v1`、`expected-netmap.json`、`plan-summary.json`；内置网格/连通/同器件两脚直连段/引脚压线/框内断言外，**L-078 增** 电容 world-pin 极性、内部短接 canonical+NC、flag 本体-来线半平面、单脚-单 flag 必须单段直连、多段 note 自检。最终 **26 器件/25 网/97 连接/6 NC**，自检 errors=[] |
+| `build/esp32c3-create-project.js` | 新建同名独立本地工程（`dmt_Project.createProject`；在 bare headless 里运行，随后用 `lceda-pro open --path` 打开）；L-078 同路径重建约 15s 内完成，原工程备份在 `design/backups/esp32c3-pre-e41/` |
+| `build/esp32c3_invoke.py` | 用 `--args-file` 的 JSON 调 `lceda-pro invoke` 并保存原始信封；规避 PowerShell 剥引号导致的 `INVALID_ARGS` |
+| `build/esp32c3-prepare-pages.js` | 新工程准备 4 页、中文页名、明细表初设（注意最终须再跑 finalize） |
+| `build/esp32c3-fix-name-attrs.js` | 3 颗 10µF（C2922480）的 `Name` 字面量→`={Value}`（与 E34 同根因） |
+| `build/esp32c3-polish-design.js` | 动态定位 J1，把 Designator/Name(Value) 文字放到 (150,305)/(150,110)（L-078 下移 Name 给新 GND 文字留空）；不依赖硬编码属性 id |
+| `build/esp32c3-replace-c7-1uf.js` | 过程脚本（一次性）：把初稿 C7 100nF C1591 换成 C15849 1µF（官方 §9 推荐），同位置 rot90；回读 EN/GND；最终从零生成器直接选 CAP_1U，无需运行 |
+| `build/esp32c3-finalize-titleblocks.js` | 全部写入完成后固化 `showTitleBlock`（P1–P3 false、P4 true）并逐页 save/回读；重开验证必需 |
+| `build/esp32c3-annotate-pages.js` | 写矩形分区框、页/簇标题、设计说明与 P4 明细页文字（可重跑；删旧文本/框再建） |
+| `build/esp32c3-zoom-page.js` | 可见窗口验收辅助：打开/激活页并 `zoomToAllPrimitives`（只视图，不写工程）；API 当前页回读与真实画面可能受多窗口/旧帧影响，需看返回与截图 |
+| `build/esp32c3_window_capture.py` | 只截本任务 EDA 窗口：Windows 下用正确的 64 位 `SetWindowPos` argtypes 临时置顶后按窗口 bbox 抓取，避免 `gui-shot.py` 全屏抓到桌面其他应用；未授予仅窗口级截图时用此脚本（替代旧 `PrintWindow` 返回旧帧） |
+| `audit/esp32c3-reopen-pages-info.js` | 重开持久化只读探针：`waitForReady` 后取 `getAllSchematicPagesInfo()` 的 name/showTitleBlock（L-078 实测：重开 headless 时直接按 uuid 调 `getSchematicPageInfo` 可能 undefined）；最终 false/false/false/true |
+| `audit/esp32c3-e41-probe.js` + `audit/esp32c3_e41_audit.py` | L-078 新语义独立审计：只读活页组件/引脚/NC + snapshot，机判 flagOverlap（12→0）、单脚单 flag 折线（0；21 组全直连）、电容非地端在 GND 上方（7/7→0）、内部短接每组≤1 入网脚+6 NC，并核对 25 网/97 连接。输出 `evidence/e41-final/e41-audit*.json` |
+
+对应簇规格/apply/证据在 `design/esp32c3-minimal/`；L-078 最终证据在 `design/esp32c3-minimal/evidence/e41-final/`。最终执行顺序与复现步骤见该目录 README §4（**同路径重建后页 UUID 会变化，PAGE 常量需同步；最终页 UUID 见 README §1**）。L-076 中间尝试（一次性清理 c22、早期文字 polish、固定 ID flag 重定位、修 a1b12/U2 GND/U1 GND 线、c22 首败等）的结果 JSON 保留作历史；失败原因见 P86。L-078 新增失败/修正（旧 pageUuid 致 c11 `NOT_ACTIVE`；draft P2 `diffNetRectHit=1` 后改 SW2 GND 向左直连；旧队列/缩放截图作废重拍）见 P87 与 `docs/build-journal-esp32c3-minimal.md` §6。

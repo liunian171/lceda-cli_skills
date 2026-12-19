@@ -4,7 +4,7 @@
  *
  * cluster: led_indicator — LED 指示簇（+5V → R1 → LED1 → GND）
  * source spec: simple-cluster.json
- * normalized spec sha256: 3c324452f3c545caaf20f913ca29daff5824d2b2a62404557ae4b82101bce2cc
+ * normalized spec sha256: aab0a5c74e56bf29ebc5c8959bb178a9f13b22f36c76b435f195e918ae774b2e
  * target: page='P1' pageName='P1' pageUuid=None projectId=None
  * counts: components=2 wireGroups=3 segments=3 flags=2 labels=1
  *
@@ -34,18 +34,26 @@
  *   3. 若本簇 ref 已存在：进入 KEEP 只读校验（位置/旋转/LCSC、源 LINE 组、Name 可见性/位置、netflag、DRC），
  *      不创建、不修改、不 save；只存在部分 ref 时记 PARTIAL_EXISTING_REFS 并返回。
  *   4. 否则 CREATE：静态 preflight（5 栅格、组连通树/正交/无重复段、计划内组间冲突、与既有源 LINE 冲突、
- *      引脚/标签重合、netflag 类型/锚点/不压引脚、朝向、框内边界）→ errors 非空直接返回，不写不 save。
+ *      引脚/标签重合、netflag 类型/锚点/不压引脚/本体背向来线、单脚—单 flag 直连、朝向与电容极性、
+ *      同器件两脚直连段、内部短接 canonical + ncPins、框内边界）→ errors 非空直接返回，不写不 save。
  *   5. 先解析全部 LCSC 器件（dev 为 null 立即中止，不创建任何器件）→ 逐个 add → 回读 id/位置/引脚并
  *      对照生成器写入的 worldPins（= 器件锚点 + R_ccw(rotation)·未旋转符号引脚偏移）；不一致则中止（不建线、不建 flag、不 save）。
+ *   5b. 有 ncPins 时，在引脚校验通过后逐个调用 eda.sch_SourcePin.setNoConnect({
+ *      projectId, schematicName, pageName, primitiveId: 器件 id, pinId: 引脚 primitiveId, noConnect: true })；
+ *      实测 pin.primitiveId 已是 "<compId>-<pinSuffix>" 全串（与 set-nc.js / DRC 的 primitives[].primitiveId 同格式），
+ *      若只拿到后缀则补 "<compId>-"；拿不到时回退 sch_SourcePin.getGeometry。等待后回读 noConnected：
+ *      false/缺失 → NC_READBACK_MISMATCH；pin 对象两种字段都没有 → warning NC_READBACK_UNAVAILABLE（仅依赖返回值 ok）。
+ *      NC 脚不建网、不连线、不计入 nets。
  *   6. 每组导线只调用一次 eda.sch_PrimitiveWire.create(完整 segments 数组, net)；
  *      每个 netflag 调用一次 eda.sch_PrimitiveComponent.createNetFlag(type, net, x, y, rot, false)。
  *   7. 导线自动 Name：有 label 的组按 labels 的 {x,y,rot} 用 Attribute.modify 显示并挪位，其余隐藏；
  *      netflag 的 Name 按 showName 显式显示/隐藏（Ground 默认隐藏，由生成器写入显式布尔）。
  *   8. 回读 Name → save() → 等待 → 回读 source LINE 段数/网名、Name 数量与可见性、netflag 位置/引脚、
- *      器件回读、DRC（与写前对比，新增 DRC 记 DRC_NEW）→ 返回结构化结果 out。
+ *      器件回读、NC 脚 noConnected、DRC（与写前对比，新增 DRC 记 DRC_NEW）→ 返回结构化结果 out。
  *
  * 返回结果：{ ok, mode:'CREATE'|'KEEP'|'PREFLIGHT_FAILED', aborted, saved, errors[], warnings[],
- *   cluster, page, before, existing, created, nameOps, flagNameOps, readback{components,groups,flags,labels},
+ *   cluster, page, before, existing, created, nameOps, flagNameOps, ncOps, ncReadback,
+ *   readback{components,groups,flags,labels,ncPins},
  *   keep?, preflight, drc, steps, totalMs }。errors[] 非空即未通过；ok:true 仅当 CREATE 已 save 且回读一致，
  *   或 KEEP 校验全部通过。
  */
@@ -72,6 +80,24 @@ const SPEC = {
     "LED_A",
     "GND"
   ],
+  "netMembers": {
+    "+5V": [
+      "R1.1"
+    ],
+    "LED_A": [
+      "R1.2",
+      "LED1.2"
+    ],
+    "GND": [
+      "LED1.1"
+    ]
+  },
+  "netTypes": {
+    "+5V": "power",
+    "LED_A": "signal",
+    "GND": "ground"
+  },
+  "ncPins": [],
   "components": [
     {
       "ref": "R1",
@@ -105,7 +131,8 @@ const SPEC = {
           "x": 200,
           "y": 180
         }
-      ]
+      ],
+      "internalConnectedPins": []
     },
     {
       "ref": "LED1",
@@ -139,7 +166,8 @@ const SPEC = {
           "x": 260,
           "y": 180
         }
-      ]
+      ],
+      "internalConnectedPins": []
     }
   ],
   "wires": [
@@ -324,9 +352,33 @@ async function readState() {
   return { ws, cs, attrs, srcGroups };
 }
 
+const pinRawId = (p) => { const v = val(p, 'primitiveId', 'getState_PrimitiveId'); return v == null ? '' : String(v); };
+const pinNcState = (p) => {
+  const v = val(p, 'noConnected', 'getState_NoConnected');
+  return v === true ? true : (v === false ? false : null);
+};
+// Real EDA getAllPinsByPrimitiveId() returns pin.primitiveId already as "<compId>-<pinSuffix>" (e.g. "280e05fd932d6c8c-e3"),
+// the same full string that set-nc.js feeds to setNoConnect as pinId. Be tolerant if only the suffix is exposed.
+const pinIdFor = (componentId, pin) => {
+  const raw = pinRawId(pin);
+  if (!raw) return null;
+  return raw.indexOf(componentId + '-') === 0 ? raw : (componentId + '-' + raw);
+};
+const splitPinRef = (s) => {
+  const k = String(s == null ? '' : s);
+  const i = k.indexOf('.');
+  return i < 0 ? [k, ''] : [k.slice(0, i), k.slice(i + 1)];
+};
+
 async function readPins(componentId) {
   const ps = (await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(componentId)) || [];
-  return ps.map((p) => ({ n: String(p.pinNumber ?? p.number ?? p.n ?? ''), x: num(p.x), y: num(p.y) }));
+  return ps.map((p) => ({
+    n: String(p.pinNumber ?? p.number ?? p.n ?? ''),
+    x: num(p.x),
+    y: num(p.y),
+    primitiveId: pinRawId(p),
+    nc: pinNcState(p),
+  }));
 }
 
 const drcSig = (d) => JSON.stringify({
@@ -436,7 +488,14 @@ try {
   const plannedLabels = (SPEC.labels || []).map((l) => ({ x: l.x, y: l.y, net: l.net, text: l.net }));
   const wireEndpoints = SPEC.wires.flatMap((g) => g.segments.flatMap((s) => [{ x: s[0], y: s[1] }, { x: s[2], y: s[3] }]));
   // preflight 的组结构字段名是 segs（schema 的 wires[].segments 在这里做一次适配）
-  const pfGroups = SPEC.wires.map((g) => ({ key: g.key, net: g.net, segs: g.segments }));
+  const pfGroups = SPEC.wires.map((g) => ({ key: g.key, net: g.net, segs: g.segments, note: g.note }));
+  const netsDetailed = Object.keys(SPEC.netMembers || {}).map((nm) => ({ name: nm, members: SPEC.netMembers[nm] || [] }));
+  const netTypes = SPEC.netTypes || {};
+  const groundNets = [...new Set([
+    ...(SPEC.flags || []).filter((f) => f && f.type !== 'Power').map((f) => f.net),
+    ...Object.keys(netTypes).filter((nm) => ['ground', 'gnd', 'earth', 'power_ground'].indexOf(String(netTypes[nm]).toLowerCase()) >= 0),
+  ])];
+  const ncList = Array.isArray(SPEC.ncPins) ? SPEC.ncPins : [];
   const allPlannedPoints = [
     ...SPEC.components.map((c) => ({ x: c.x, y: c.y, label: c.ref })),
     ...plannedPins,
@@ -451,9 +510,14 @@ try {
     pf.assertWireConflicts([g], others);
   }
   pf.assertOrientations(SPEC.components.map((c) => ({ des: c.ref, rot: c.rotation, kind: c.kind })));
+  pf.assertSameComponentPinSegments(pfGroups, SPEC.components);
+  pf.assertCapPolarity(SPEC.components, netsDetailed, groundNets);
+  pf.assertNcPins(SPEC.components, netsDetailed, ncList, pfGroups);
+  pf.assertInternalShortPins(SPEC.components, netsDetailed, ncList, pfGroups);
+  pf.assertFlagStubs(SPEC.flags, pfGroups, SPEC.components);
   pf.assertCoincidence(plannedPins, []);
   pf.assertLabels(plannedLabels);
-  pf.assertSymbols(SPEC.flags, wireEndpoints, plannedPins);
+  pf.assertSymbols(SPEC.flags, wireEndpoints, plannedPins, pfGroups);
   pf.assertInsideBox(allPlannedPoints, SPEC.box, SPEC.margin, SPEC.id);
   {
     const pk = new Set(plannedPins.map((p) => `${p.x},${p.y}`));
@@ -488,7 +552,7 @@ try {
       if (live.length > 1) pf.err('DUPLICATE_EXISTING_REF', `${live.length} existing components use designator ${c.ref}`);
       keepComponents.push({ ref: c.ref, present: true, id: cid, x: compX(lc), y: compY(lc), rot: compRot(lc), posOk, lcsc: lcscLive, lcscOk, duplicateCount: live.length });
     }
-    out.keep = { components: keepComponents, wires: [], flags: [], labels: [] };
+    out.keep = { components: keepComponents, wires: [], flags: [], labels: [], ncPins: [] };
 
     const srcEntries = Object.entries(st0.srcGroups);
     for (const g of SPEC.wires) {
@@ -516,6 +580,32 @@ try {
       if (!ok) pf.err('KEEP_FLAG_MISMATCH', `KEEP: flag ${f.key} (${f.type} ${f.net} @${f.x},${f.y} rot${normRot(f.rot)}) not found exactly once (found ${hits.length})`);
       if (ok && !nameOk) pf.err('KEEP_FLAG_NAME_MISMATCH', `KEEP: flag ${f.key} (${f.type} ${f.net}) Name visibility mismatch (showName=${!!f.showName})`, names);
       out.keep.flags.push({ key: f.key, type: f.type, net: f.net, ok, nameOk, id: fid, names });
+    }
+    // KEEP: read-only verification of explicit No-Connect pins (pin.noConnected / getState_NoConnected()).
+    for (const refPin of ncList) {
+      const parts = splitPinRef(refPin);
+      const ref = parts[0], pinNo = parts[1];
+      const live = (existingDesignators[ref] || [])[0];
+      const cid = live ? compId(live) : null;
+      let pin = null;
+      if (cid) {
+        try { const ps = await readPins(cid); pin = ps.find((p) => p.n === pinNo) || null; } catch (e) { pin = null; }
+      }
+      const state = pin ? pin.nc : null;
+      let ok;
+      if (!cid || !pin) {
+        ok = false;
+        pf.err('KEEP_NC_MISMATCH', `KEEP: NC pin ${refPin} not found on existing component ${ref}`, { ref, pin: pinNo });
+      } else if (state === true) {
+        ok = true;
+      } else if (state === false) {
+        ok = false;
+        pf.err('KEEP_NC_MISMATCH', `KEEP: existing pin ${refPin} has noConnected=false; expected explicit NC`);
+      } else {
+        ok = true;
+        pf.warn('NC_READBACK_UNAVAILABLE', `KEEP: NC pin ${refPin}: pin object exposes neither noConnected nor getState_NoConnected; NC state cannot be read back`);
+      }
+      out.keep.ncPins.push({ pin: refPin, componentId: cid, noConnected: state, ok });
     }
     out.keepVerified = pf.errors.length === 0;
     out.drc = {
@@ -636,6 +726,93 @@ try {
   }
   mark('pinVerify', { ok: true });
 
+  // ---------- 6b. explicit No-Connect pins: sch_SourcePin.setNoConnect + noConnected readback ----------
+  const schematicForNc = SPEC.schematicName || 'Schematic1';
+  out.ncOps = [];
+  out.ncReadback = [];
+  if (ncList.length) {
+    let ncFailed = false;
+    for (const refPin of ncList) {
+      const parts = splitPinRef(refPin);
+      const ref = parts[0], pinNo = parts[1];
+      const cc = out.created.components.find((c) => c.ref === ref && c.id);
+      if (!cc) { pf.err('NC_COMPONENT_MISSING', `NC pin ${refPin}: component ${ref} was not created`); ncFailed = true; continue; }
+      let ps = [];
+      try { ps = await readPins(cc.id); }
+      catch (e) { pf.err('NC_PIN_READ_FAILED', `NC pin ${refPin}: readPins failed: ${String((e && e.message) || e).slice(0, 160)}`); ncFailed = true; continue; }
+      const pin = ps.find((p) => p.n === pinNo);
+      let pinId = pin ? pinIdFor(cc.id, pin) : null;
+      if (!pinId) {
+        // Fallback for an API shape where getAllPinsByPrimitiveId() omits pin.primitiveId: sch_SourcePin.getGeometry() lists pinId per pinNumber.
+        try {
+          const g = await eda.sch_SourcePin.getGeometry({ projectId: pid, schematicName: schematicForNc, pageName, primitiveId: cc.id });
+          const arr = g && (g.value || g.data || g);
+          if (Array.isArray(arr)) {
+            const hit = arr.find((x) => String(x.pinNumber ?? x.number ?? x.n ?? '') === pinNo);
+            if (hit && hit.pinId) {
+              const raw = String(hit.pinId);
+              pinId = raw.indexOf(cc.id + '-') === 0 ? raw : (cc.id + '-' + raw);
+            }
+          }
+        } catch (e) { /* reported below */ }
+      }
+      if (!pinId) {
+        pf.err('NC_PIN_ID_UNRESOLVED', `NC pin ${refPin}: cannot resolve pinId (pin.primitiveId missing and getGeometry fallback returned nothing)`);
+        ncFailed = true;
+        continue;
+      }
+      let r = null, err = null;
+      try {
+        r = await eda.sch_SourcePin.setNoConnect({
+          projectId: pid, schematicName: schematicForNc, pageName,
+          primitiveId: String(cc.id), pinId, noConnect: true,
+        });
+      } catch (e) { err = String((e && e.message) || e).slice(0, 240); }
+      const okRet = !err && !(r && r.ok === false);
+      let ret = null;
+      try { ret = r === undefined ? null : JSON.parse(JSON.stringify(r)); } catch (e) { ret = String(r).slice(0, 200); }
+      out.ncOps.push({ pin: refPin, ref, componentId: String(cc.id), pinId, ok: okRet, ret, err: err || null });
+      if (!okRet) {
+        pf.err('NC_SET_FAILED', `NC pin ${refPin}: sch_SourcePin.setNoConnect failed: ${err || JSON.stringify(r).slice(0, 200)}`);
+        ncFailed = true;
+        break;
+      }
+      await sleep(220);
+    }
+    await sleep(900);
+    await eda.sch_Document.waitForAllDocsConsistent().catch(() => null);
+    mark('setNc', { count: out.ncOps.length, failed: ncFailed });
+    if (ncFailed || pf.errors.length) {
+      out.aborted = true; out.abortReason = 'NC_SET_FAILED'; out.save = false;
+      return finish();
+    }
+    // Read back after the SourcePin write has settled (no wires/save yet).
+    let ncVerifyFailed = false;
+    for (const op of out.ncOps) {
+      const pinNo = splitPinRef(op.pin)[1];
+      let ps = [];
+      try { ps = await readPins(op.componentId); } catch (e) { ps = []; }
+      const pin = ps.find((p) => p.n === pinNo);
+      const state = pin ? pin.nc : null;
+      let ok;
+      if (state === true) ok = true;
+      else if (state === null) {
+        ok = op.ok;
+        pf.warn('NC_READBACK_UNAVAILABLE', `NC pin ${op.pin}: pin object exposes neither noConnected nor getState_NoConnected; relying on setNoConnect return ok`);
+      } else {
+        ok = false;
+        pf.err('NC_READBACK_MISMATCH', `NC pin ${op.pin} readback noConnected=${state}; expected true`, { pin: op.pin, componentId: op.componentId });
+        ncVerifyFailed = true;
+      }
+      out.ncReadback.push({ pin: op.pin, componentId: op.componentId, pinId: op.pinId, noConnected: state, ok });
+    }
+    mark('ncReadback', { ok: !ncVerifyFailed, count: out.ncReadback.length });
+    if (ncVerifyFailed || pf.errors.length) {
+      out.aborted = true; out.abortReason = 'NC_VERIFY_FAILED'; out.save = false;
+      return finish();
+    }
+  }
+
   // ---------- 7. create wire groups: ONE create(segments, net) call per group ----------
   const wireIdByKey = {};
   let wireFailed = false;
@@ -754,7 +931,23 @@ try {
   const st2 = await readState();
   out.after = { components: st2.cs.length, wires: st2.ws.length, attrs: st2.attrs.length };
   let okAllGroups = true, okAllFlags = true, okAllComponents = true;
-  out.readback = { components: [], groups: [], flags: [], labels: [] };
+  let okAllNc = true;
+  out.readback = { components: [], groups: [], flags: [], labels: [], ncPins: [] };
+
+  // NC pins: post-save readback of noConnected (NC pins are never part of any wire group / net).
+  for (const op of (out.ncOps || [])) {
+    const pinNo = splitPinRef(op.pin)[1];
+    let ps = [];
+    try { ps = await readPins(op.componentId); } catch (e) { ps = []; }
+    const pin = ps.find((p) => p.n === pinNo);
+    const state = pin ? pin.nc : null;
+    let ok;
+    if (state === true) ok = true;
+    else if (state === null) { ok = true; pf.warn('NC_READBACK_UNAVAILABLE', `NC pin ${op.pin}: post-save pin object exposes neither noConnected nor getState_NoConnected`); }
+    else { ok = false; pf.err('NC_READBACK_MISMATCH', `NC pin ${op.pin} post-save readback noConnected=${state}; expected true`, { pin: op.pin, componentId: op.componentId }); }
+    if (!ok) okAllNc = false;
+    out.readback.ncPins.push({ pin: op.pin, componentId: op.componentId, pinId: op.pinId, noConnected: state, ok });
+  }
 
   for (const cc of out.created.components) {
     const live = st2.cs.find((c) => compId(c) === cc.id);
@@ -812,7 +1005,8 @@ try {
   out.okAllGroups = okAllGroups;
   out.okAllFlags = okAllFlags;
   out.okAllComponents = okAllComponents;
-  mark('readback', { okAllGroups, okAllFlags, okAllComponents });
+  out.okAllNc = okAllNc;
+  mark('readback', { okAllGroups, okAllFlags, okAllComponents, okAllNc });
 
   const drcAfterRun = await runDrc();
   if (drcAfterRun.ok) {

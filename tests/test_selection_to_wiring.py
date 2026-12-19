@@ -126,6 +126,32 @@ def infer_kind(comp):
     return None
 
 
+def flag_body_sign(flag_type, rot):
+    """Independent mirror of L-077 body geometry: +1 body extends +y (up), -1 down, None horizontal.
+
+    Power rot0 body +y / rot180 body -y; Ground/AnalogGround/ProtectGround rot0 body -y /
+    rot180 body +y (measured EDA geometry, AGENTS 15).
+    """
+    r = int(rot) % 360
+    if r == 0:
+        return 1 if flag_type == "Power" else -1
+    if r == 180:
+        return -1 if flag_type == "Power" else 1
+    return None
+
+
+def flag_incoming_points(segments, x, y):
+    """Other endpoints of every wire segment of the group that lands on anchor (x, y)."""
+    out = []
+    for s in segments:
+        sx1, sy1, sx2, sy2 = s
+        if (sx1, sy1) == (x, y) and (sx2, sy2) != (x, y):
+            out.append((sx2, sy2))
+        elif (sx2, sy2) == (x, y) and (sx1, sy1) != (x, y):
+            out.append((sx1, sy1))
+    return out
+
+
 def assert_clean_plan(tc, plan, selection=None):
     """Independent full re-check of a wiring plan (plus module validator == [])."""
     tc.assertEqual(plan["schema"], "lceda-wiring-plan-v1")
@@ -377,7 +403,8 @@ def assert_clean_plan(tc, plan, selection=None):
                 tc.assertIn(req, f)
             tc.assertIn(f["type"], FLAG_TYPES)
             tc.assertIn(f["net"], net_members)
-            tc.assertEqual(f["rot"], 0)
+            # L-077: rot 0 or 180 depending on the last wire segment; never a blind rot0.
+            tc.assertIn(f["rot"], (0, 180), f"flag {f['key']} rot {f.get('rot')!r} not in (0, 180)")
             tc.assertIs(f["showName"], True)
             tc.assertEqual(f["x"] % GRID, 0)
             tc.assertEqual(f["y"] % GRID, 0)
@@ -388,6 +415,30 @@ def assert_clean_plan(tc, plan, selection=None):
             tc.assertNotIn((f["x"], f["y"]), flag_points, "two flags coincide")
             flag_points.add((f["x"], f["y"]))
             flag_nets.append(f["net"])
+            # body must be on the opposite side of every vertical incoming segment at the
+            # anchor; a horizontal incoming segment keeps the upright default rot 0.
+            segs = next(w for w in cl["wires"] if w["net"] == f["net"])["segments"]
+            incoming = flag_incoming_points(segs, f["x"], f["y"])
+            tc.assertEqual(len(incoming), 1,
+                           f"flag {f['key']} must terminate the wire group (one incoming segment), "
+                           f"got {incoming}")
+            ix, iy = incoming[0]
+            if ix == f["x"]:
+                wire_side = 1 if iy > f["y"] else -1
+                body = flag_body_sign(f["type"], f["rot"])
+                tc.assertIsNotNone(body, f"flag {f['key']} with a vertical wire must use rot 0/180")
+                tc.assertEqual(
+                    body, -wire_side,
+                    f"flag {f['key']} ({f['type']} rot {f['rot']}) body side {body:+d} is on the same "
+                    f"side as its vertical incoming wire at ({f['x']},{f['y']}) from ({ix},{iy})",
+                )
+            else:
+                tc.assertEqual(iy, f["y"], f"flag {f['key']} incoming segment is neither horizontal nor vertical")
+                tc.assertEqual(
+                    f["rot"], 0,
+                    f"flag {f['key']} with a horizontal incoming wire must keep the upright rot 0, "
+                    f"got {f['rot']}",
+                )
         tc.assertEqual(len(flag_nets), len(set(flag_nets)), "at most one flag per net per cluster")
         for name in net_members:
             kind = net_types.get(name, stw.classify_net(name))
@@ -397,6 +448,29 @@ def assert_clean_plan(tc, plan, selection=None):
             else:
                 tc.assertEqual(flag_nets.count(name), 0,
                                f"signal net {name!r} must not have a netflag")
+
+        # L-077: single pin + single netflag => one straight orthogonal segment aligned
+        # with the pin, endpoints exactly pin & flag, length >= 20 (no dog-leg).
+        flag_by_net = {f["net"]: f for f in cl["flags"]}
+        wire_by_net = {w["net"]: w for w in cl["wires"]}
+        for net, f in flag_by_net.items():
+            if len(net_members.get(net, [])) != 1:
+                continue
+            pin_ref, pin_n = net_members[net][0].rsplit(".", 1)
+            pin_pt = abs_pins[(pin_ref, pin_n)]
+            w = wire_by_net[net]
+            tc.assertEqual(len(w["segments"]), 1,
+                           f"single pin + single flag net {net!r} must be one straight segment, "
+                           f"got {w['segments']}")
+            sx1, sy1, sx2, sy2 = w["segments"][0]
+            tc.assertTrue(sx1 == sx2 or sy1 == sy2, f"single-pin flag net {net!r} segment not orthogonal")
+            tc.assertEqual({(sx1, sy1), (sx2, sy2)}, {tuple(pin_pt), (f["x"], f["y"])},
+                           f"single-pin flag net {net!r} segment endpoints must be exactly the pin "
+                           f"{pin_pt} and flag ({f['x']},{f['y']})")
+            tc.assertTrue(pin_pt[0] == f["x"] or pin_pt[1] == f["y"],
+                          f"single-pin flag net {net!r} must be aligned with its pin (same x or same y)")
+            tc.assertGreaterEqual(abs(sx2 - sx1) + abs(sy2 - sy1), 20,
+                                  f"single-pin flag net {net!r} stub must be >= 20 units")
 
         # ---- labels ----------------------------------------------------------
         label_points = set()
@@ -537,7 +611,10 @@ class SelectionToWiringTests(unittest.TestCase):
         for w in cl["wires"]:
             self.assertGreater(len(w["segments"]), 0)
 
-        # AGENTS 18 / T5 preflight: decoupling cap C1 is vertical (rotation 90), R1 horizontal
+        # AGENTS 18 / T5 preflight: C1 is vertical, R1 horizontal.  This synthetic fixture
+        # has pins already vertical (0,-15)/(0,15) with pin1.x == pin2.x, so it uses the
+        # documented legacy fallback (rot90); the library-style left/right pin pair is
+        # covered in test_21/test_19 (pin1 left -> rot270).
         self.assertEqual(comps["C1"]["rotation"], 90)
         self.assertEqual(comps["C1"].get("kind"), "cap")
         self.assertEqual(comps["R1"]["rotation"], 0)
@@ -1211,6 +1288,18 @@ class SelectionToWiringTests(unittest.TestCase):
         label = cl["labels"][0]
         sig_ends = {(s[0], s[1]) for s in sig["segments"]} | {(s[2], s[3]) for s in sig["segments"]}
         self.assertIn((label["x"], label["y"]), sig_ends)
+        # single pin + single flag (C1.1 -> +3V3 Power): one straight aligned stub,
+        # endpoints exactly pin and flag, length >= 20, no dog-leg.
+        pins_abs = absolute_pins(cl)
+        c1p1 = pins_abs[("C1", "1")]
+        plus = next(w for w in cl["wires"] if w["net"] == "+3V3")
+        flag = next(f for f in cl["flags"] if f["net"] == "+3V3")
+        self.assertEqual(len(plus["segments"]), 1, plus["segments"])
+        sx1, sy1, sx2, sy2 = plus["segments"][0]
+        self.assertEqual({(sx1, sy1), (sx2, sy2)}, {c1p1, (flag["x"], flag["y"])})
+        self.assertTrue(sx1 == sx2 or sy1 == sy2)
+        self.assertTrue(c1p1[0] == flag["x"] or c1p1[1] == flag["y"])
+        self.assertGreaterEqual(abs(sx2 - sx1) + abs(sy2 - sy1), 20)
         assert_clean_plan(self, plan, sel)
 
     # ---- 18. optional integration with T1's schema validator --------------
@@ -1248,7 +1337,8 @@ class SelectionToWiringTests(unittest.TestCase):
                 # requested 270 -> kept (vertical)
                 _comp("C2", "C_100N", "C-100N", [
                     _pin(1, "1", -20, 0, "left"), _pin(2, "2", 20, 0, "right")], [-10, -10, 10, 10], "capacitor", rotation=270),
-                # requested 180 -> forced to 90 (cap must be vertical)
+                # requested 180 -> normalised to upright vertical 270 for this left/right cap
+                # (pin1=(-20,0) is left of pin2=(20,0): rot270 keeps pin 1 up; rot90 would be pin1-down)
                 _comp("C3", "C_100N", "C-100N", [
                     _pin(1, "1", -20, 0, "left"), _pin(2, "2", 20, 0, "right")], [-10, -10, 10, 10], "cap", rotation=180),
                 # generic part with rotation 90 -> honoured
@@ -1278,7 +1368,7 @@ class SelectionToWiringTests(unittest.TestCase):
         self.assertEqual(by_ref["C1"]["rotation"], 90)
         self.assertEqual(by_ref["C1"].get("kind"), "cap")
         self.assertEqual(by_ref["C2"]["rotation"], 270)
-        self.assertEqual(by_ref["C3"]["rotation"], 90)
+        self.assertEqual(by_ref["C3"]["rotation"], 270)
         self.assertEqual(by_ref["R2"]["rotation"], 0)
         self.assertEqual(by_ref["D1"]["rotation"], 0)
         self.assertEqual(by_ref["LED2"]["rotation"], 0)
@@ -1298,6 +1388,29 @@ class SelectionToWiringTests(unittest.TestCase):
         c2 = by_ref["C2"]
         self.assertEqual(stw.absolute_pin_position(c2, c2["pins"][0]), (c2["x"], c2["y"] + 20))
         self.assertEqual(stw.absolute_pin_position(c2, c2["pins"][1]), (c2["x"], c2["y"] - 20))
+        # C3 was requested as 180 and normalised to rot270: pin 1 is on the upper side
+        # (world y larger than pin 2), pin 2 below; both world pins share x.
+        c3 = by_ref["C3"]
+        c3p1 = stw.absolute_pin_position(c3, c3["pins"][0])
+        c3p2 = stw.absolute_pin_position(c3, c3["pins"][1])
+        self.assertEqual(c3p1[0], c3["x"])
+        self.assertEqual(c3p2[0], c3["x"])
+        self.assertGreater(c3p1[1], c3p2[1])
+        # explicitly requesting the pin1-down vertical rotation is corrected + warned
+        sel_bad = copy.deepcopy(sel)
+        for comp in sel_bad["components"]:
+            if comp["ref"] == "C2":
+                comp["rotation"] = 90
+        plan_bad = stw.plan(sel_bad)
+        self.assertEqual(plan_bad["unresolved"], [], plan_bad["unresolved"])
+        bad_c2 = next(c for c in plan_bad["clusters"][0]["components"] if c["ref"] == "C2")
+        self.assertEqual(bad_c2["rotation"], 270)
+        pol = [w for w in plan_bad["warnings"] if w.get("kind") == "cap_polarity_corrected"]
+        self.assertEqual([(w["ref"], w["requested"], w["rotation"]) for w in pol], [("C2", 90, 270)])
+        bp1 = stw.absolute_pin_position(bad_c2, bad_c2["pins"][0])
+        bp2 = stw.absolute_pin_position(bad_c2, bad_c2["pins"][1])
+        self.assertGreater(bp1[1], bp2[1])
+        assert_clean_plan(self, plan_bad, sel_bad)
         assert_clean_plan(self, plan, sel)
 
     # ---- 20. T5 preflight accepts the ldo-led pipeline plan ----------------
@@ -1313,12 +1426,255 @@ class SelectionToWiringTests(unittest.TestCase):
         self.assertEqual(len(plan["clusters"]), 1)
         cl = plan["clusters"][0]
         by_ref = {c["ref"]: c for c in cl["components"]}
-        self.assertEqual(by_ref["C1"]["rotation"], 90)
-        self.assertEqual(by_ref["C2"]["rotation"], 90)
+        # ldo-led selection uses the real library capacitor (pin1=(-20,0), pin2=(20,0)):
+        # the upright vertical rotation is 270 (pin 1 at anchor.y+20, above pin 2).
+        for ref in ("C1", "C2"):
+            cap = by_ref[ref]
+            self.assertEqual(cap["rotation"], 270, ref)
+            p1 = stw.absolute_pin_position(cap, cap["pins"][0])
+            p2 = stw.absolute_pin_position(cap, cap["pins"][1])
+            self.assertEqual(p1[0], p2[0], f"{ref} world pins must share x (vertical)")
+            self.assertEqual(p1[0], cap["x"])
+            self.assertGreater(p1[1], p2[1], f"{ref}: pin 1 (non-ground side) must be above pin 2")
+            self.assertGreater(p1[1], cap["y"])
+            self.assertLess(p2[1], cap["y"])
+        # pin 1 of C1 is on +5V, pin 1 of C2 is on +3V3 (both non-ground / upper side)
+        pin_net = {m: n["name"] for n in cl["nets"] for m in n["members"]}
+        self.assertEqual(pin_net["C1.1"], "+5V")
+        self.assertEqual(pin_net["C1.2"], "GND")
+        self.assertEqual(pin_net["C2.1"], "+3V3")
+        self.assertEqual(pin_net["C2.2"], "GND")
+        for f in cl["flags"]:
+            # all ldo-led flag stubs are horizontal -> default upright rot 0, never a blind value
+            self.assertEqual(f["rot"], 0, f)
         spec, errors, warnings = cg.normalize_and_validate(cl)
         self.assertEqual(errors, [], f"T5 preflight rejects the ldo-led cluster: {errors}")
         self.assertEqual(len(spec["components"]), 5)
         assert_clean_plan(self, plan, sel)
+
+    # ---- 21. capacitor default polarity: pin 1 on the upper side (L-077) ----
+    def _cap_plan(self, pins, rotation=None, ref="C1", role="decoupling-cap"):
+        comp = _comp(ref, "C_100N", "C-100N", pins, [-10, -10, 10, 10], role)
+        if rotation is not None:
+            comp["rotation"] = rotation
+        sel = {
+            "schema": "lceda-selection-v1",
+            "requirementsId": "req-cap",
+            "components": [comp],
+            "nets": [
+                {"name": "+5V", "members": [f"{ref}.1"], "type": "power"},
+                {"name": "GND", "members": [f"{ref}.2"], "type": "ground"},
+            ],
+        }
+        return stw.plan(sel), sel
+
+    def test_21_capacitor_default_rotation_keeps_pin1_up(self):
+        lib_pins = [_pin(1, "1", -20, 0, "left"), _pin(2, "2", 20, 0, "right")]
+        mirrored_pins = [_pin(1, "1", 20, 0, "right"), _pin(2, "2", -20, 0, "left")]
+        # pure helpers: pin1 left -> 270, pin1 right -> 90; no x ordering -> None
+        self.assertEqual(stw.pin1_upside_rotation(lib_pins), 270)
+        self.assertEqual(stw.pin1_upside_rotation(mirrored_pins), 90)
+        self.assertIsNone(stw.pin1_upside_rotation([_pin(1, "1", 0, -15), _pin(2, "2", 0, 15)]))
+        self.assertIsNone(stw.pin1_upside_rotation([_pin(1, "1", -20, 0)]))
+        # rotation math: R270(-20,0)=(0,+20) is up; R90(-20,0)=(0,-20) is down
+        self.assertEqual(stw.rotate_offset(-20, 0, 270), (0, 20))
+        self.assertEqual(stw.rotate_offset(-20, 0, 90), (0, -20))
+        self.assertEqual(stw.rotate_offset(20, 0, 90), (0, 20))
+
+        # default (no rotation key) on the library symbol -> rot270, pin1 up, pin2 down
+        plan, sel = self._cap_plan(lib_pins)
+        self.assertEqual(plan["unresolved"], [], plan["unresolved"])
+        self.assertEqual(plan["warnings"], [])
+        cl = plan["clusters"][0]
+        c = cl["components"][0]
+        self.assertEqual(c["rotation"], 270)
+        p1 = stw.absolute_pin_position(c, c["pins"][0])
+        p2 = stw.absolute_pin_position(c, c["pins"][1])
+        self.assertGreater(p1[1], p2[1], "pin 1 must be above pin 2 (larger world y)")
+        self.assertEqual(p1[1], c["y"] + 20)
+        self.assertEqual(p2[1], c["y"] - 20)
+        self.assertEqual(p1[0], p2[0])
+        self.assertEqual(cl["nets"][0]["name"], "+5V")
+        self.assertEqual(cl["nets"][0]["members"], ["C1.1"])
+        assert_clean_plan(self, plan, sel)
+
+        # mirrored symbol (pin1 on the right, +x) -> rot90, still pin1 up / pin2 down
+        plan_m, sel_m = self._cap_plan(mirrored_pins, ref="C2")
+        c_m = plan_m["clusters"][0]["components"][0]
+        self.assertEqual(c_m["rotation"], 90)
+        m1 = stw.absolute_pin_position(c_m, c_m["pins"][0])
+        m2 = stw.absolute_pin_position(c_m, c_m["pins"][1])
+        self.assertEqual(m1[0], m2[0])
+        self.assertEqual(m1[1], c_m["y"] + 20)
+        self.assertEqual(m2[1], c_m["y"] - 20)
+        self.assertGreater(m1[1], m2[1])
+        assert_clean_plan(self, plan_m, sel_m)
+
+        # explicit 270 on the library symbol is already upright: kept, no correction warning
+        plan270, _ = self._cap_plan(lib_pins, rotation=270)
+        self.assertEqual(plan270["clusters"][0]["components"][0]["rotation"], 270)
+        self.assertFalse(any(w.get("kind") == "cap_polarity_corrected" for w in plan270["warnings"]))
+        # explicit 0 / 180 -> normalised to the upright vertical rotation 270 (no polarity warning)
+        for req in (0, 180):
+            with self.subTest(requested=req):
+                pr, _ = self._cap_plan(lib_pins, rotation=req)
+                cr = pr["clusters"][0]["components"][0]
+                self.assertEqual(cr["rotation"], 270)
+                self.assertFalse(any(w.get("kind") == "cap_polarity_corrected" for w in pr["warnings"]))
+        # explicit reversed vertical request 90 on the library symbol -> corrected to 270 + warning
+        plan90, sel90 = self._cap_plan(lib_pins, rotation=90)
+        self.assertEqual(plan90["unresolved"], [])
+        c90 = plan90["clusters"][0]["components"][0]
+        self.assertEqual(c90["rotation"], 270)
+        pol = [w for w in plan90["warnings"] if w.get("kind") == "cap_polarity_corrected"]
+        self.assertEqual(len(pol), 1, plan90["warnings"])
+        self.assertEqual((pol[0]["ref"], pol[0]["requested"], pol[0]["rotation"]), ("C1", 90, 270))
+        q1 = stw.absolute_pin_position(c90, c90["pins"][0])
+        q2 = stw.absolute_pin_position(c90, c90["pins"][1])
+        self.assertGreater(q1[1], q2[1])
+        assert_clean_plan(self, plan90, sel90)
+        # mirrored symbol: explicit 270 is the reversed direction -> corrected to 90 + warning
+        plan_m270, sel_m270 = self._cap_plan(mirrored_pins, rotation=270, ref="C2")
+        self.assertEqual(plan_m270["clusters"][0]["components"][0]["rotation"], 90)
+        pol2 = [w for w in plan_m270["warnings"] if w.get("kind") == "cap_polarity_corrected"]
+        self.assertEqual([(w["ref"], w["requested"], w["rotation"]) for w in pol2], [("C2", 270, 90)])
+        assert_clean_plan(self, plan_m270, sel_m270)
+        # the legacy fallback is still explicit for symbols without left/right pin ordering
+        legacy_pins = [_pin(1, "1", 0, -15, "top"), _pin(2, "2", 0, 15, "bottom")]
+        for req, expected in ((None, 90), (270, 270), (90, 90), (180, 90)):
+            pins = legacy_pins
+            direct = stw.resolve_rotation("cap", 0 if req is None else req, pins)
+            self.assertEqual(direct, expected, f"legacy cap requested={req}")
+
+    # ---- 22. single-pin flag: straight stub + body opposite to the wire ----
+    def _single_pin_flag_plan(self, pin_x, pin_y, side, net, net_type):
+        sel = {
+            "schema": "lceda-selection-v1",
+            "requirementsId": "req-single-flag",
+            "components": [
+                _comp("J1", "J_TEST", "TEST-CONN", [_pin(1, "P1", pin_x, pin_y, side)], [-5, -5, 5, 5]),
+            ],
+            "nets": [{"name": net, "members": ["J1.1"], "type": net_type}],
+        }
+        return stw.plan(sel), sel
+
+    def test_22_single_pin_flag_straight_stub_and_body_orientation(self):
+        # (pin_x, pin_y, side, net, net_type, flag_type, expected_rot, orientation, sign)
+        # side follows SIDE_DIR: left=(-x), right=(+x), top=(0,-1) (stub down in y), bottom=(0,+1) (stub up).
+        # The pin sits on the matching edge of the body so the preferred outward stub is free.
+        cases = [
+            (-20, 0, "left", "GND", "ground", "Ground", 0, "H", -1),
+            (-20, 0, "left", "+5V", "power", "Power", 0, "H", -1),
+            (20, 0, "right", "GND", "ground", "Ground", 0, "H", 1),
+            (20, 0, "right", "+5V", "power", "Power", 0, "H", 1),
+            (0, -20, "top", "GND", "ground", "Ground", 0, "V", -1),
+            (0, -20, "top", "+5V", "power", "Power", 180, "V", -1),
+            (0, 20, "bottom", "GND", "ground", "Ground", 180, "V", 1),
+            (0, 20, "bottom", "+5V", "power", "Power", 0, "V", 1),
+        ]
+        for pin_x, pin_y, side, net, net_type, ftype, exp_rot, orient, sign in cases:
+            with self.subTest(side=side, net=net):
+                plan, sel = self._single_pin_flag_plan(pin_x, pin_y, side, net, net_type)
+                self.assertEqual(plan["unresolved"], [], plan["unresolved"])
+                self.assertEqual(plan["warnings"], [])
+                cl = plan["clusters"][0]
+                pin_pt = absolute_pins(cl)[("J1", "1")]
+                self.assertEqual(len(cl["flags"]), 1)
+                self.assertEqual(len(cl["wires"]), 1)
+                f = cl["flags"][0]
+                self.assertEqual((f["type"], f["net"], f["rot"]), (ftype, net, exp_rot))
+                self.assertIs(f["showName"], True)
+                w = cl["wires"][0]
+                segs = w["segments"]
+                self.assertEqual(len(segs), 1,
+                                 f"single pin + single flag must be one straight stub, got {segs}")
+                sx1, sy1, sx2, sy2 = segs[0]
+                self.assertTrue(sx1 == sx2 or sy1 == sy2, f"segment not orthogonal: {segs[0]}")
+                self.assertEqual({(sx1, sy1), (sx2, sy2)}, {pin_pt, (f["x"], f["y"])})
+                self.assertEqual(abs(sx2 - sx1) + abs(sy2 - sy1), 20, "default direct stub should be 20 units")
+                if orient == "H":
+                    self.assertEqual(pin_pt[1], f["y"])
+                    self.assertEqual(f["x"] - pin_pt[0], sign * 20)
+                else:
+                    self.assertEqual(pin_pt[0], f["x"])
+                    self.assertEqual(f["y"] - pin_pt[1], sign * 20)
+                    # the flag body extends on the side away from the incoming wire (== stub outward sign)
+                    wire_side = 1 if pin_pt[1] > f["y"] else -1
+                    self.assertEqual(wire_side, -sign)
+                    self.assertEqual(flag_body_sign(f["type"], f["rot"]), -wire_side)
+                    self.assertEqual(flag_body_sign(f["type"], f["rot"]), sign)
+                self.assertEqual(stw.validate_plan(plan, sel), [])
+                assert_clean_plan(self, plan, sel)
+
+    # ---- 23. validator catches reversed flag body, pin1-down caps, bent/too-short stubs ----
+    def test_23_validator_rejects_polarity_orientation_and_dogleg_violations(self):
+        # vertical single-pin Power flag pointing down: correct rot is 180; rot 0 overlaps the wire
+        plan_p, sel_p = self._single_pin_flag_plan(0, -20, "top", "+5V", "power")
+        good = copy.deepcopy(plan_p)
+        self.assertEqual(good["clusters"][0]["flags"][0]["rot"], 180)
+        self.assertEqual(stw.validate_plan(good, sel_p), [])
+        bad = copy.deepcopy(good)
+        bad["clusters"][0]["flags"][0]["rot"] = 0
+        errs = stw.validate_plan(bad, sel_p)
+        self.assertTrue(any("same side as the vertical incoming wire" in e for e in errs), errs)
+        self.assertTrue(any("rot180" in e for e in errs), errs)
+
+        # vertical single-pin Ground flag pointing down: correct rot 0; rot 180 overlaps the wire
+        plan_g, sel_g = self._single_pin_flag_plan(0, -20, "top", "GND", "ground")
+        self.assertEqual(plan_g["clusters"][0]["flags"][0]["rot"], 0)
+        self.assertEqual(stw.validate_plan(plan_g, sel_g), [])
+        bad = copy.deepcopy(plan_g)
+        bad["clusters"][0]["flags"][0]["rot"] = 180
+        errs = stw.validate_plan(bad, sel_g)
+        self.assertTrue(any("same side as the vertical incoming wire" in e for e in errs), errs)
+
+        # horizontal incoming wire requires the default upright rot 0
+        plan_h, sel_h = self._single_pin_flag_plan(-20, 0, "left", "GND", "ground")
+        self.assertEqual(plan_h["clusters"][0]["flags"][0]["rot"], 0)
+        bad = copy.deepcopy(plan_h)
+        bad["clusters"][0]["flags"][0]["rot"] = 180
+        errs = stw.validate_plan(bad, sel_h)
+        self.assertTrue(any("horizontal incoming wire" in e and "requires netflag rot 0" in e for e in errs), errs)
+
+        # single-pin stub too short (10 < 20)
+        cl = plan_h["clusters"][0]
+        pin_pt = absolute_pins(cl)[("J1", "1")]
+        f_ok = cl["flags"][0]
+        bad = copy.deepcopy(plan_h)
+        bcl = bad["clusters"][0]
+        bcl["wires"][0]["segments"] = [[pin_pt[0], pin_pt[1], pin_pt[0] - 10, pin_pt[1]]]
+        bcl["flags"][0]["x"] = pin_pt[0] - 10
+        bcl["flags"][0]["y"] = pin_pt[1]
+        bcl["flags"][0]["rot"] = 0
+        errs = stw.validate_plan(bad, sel_h)
+        self.assertTrue(any("single-pin flag net" in e and "too short" in e and "10 < 20" in e for e in errs), errs)
+
+        # single-pin net bent into two segments (dog-leg) with a correctly oriented flag
+        bad = copy.deepcopy(plan_h)
+        bcl = bad["clusters"][0]
+        bx, by = pin_pt[0] - 10, pin_pt[1]
+        fx, fy = bx, by + 10
+        bcl["wires"][0]["segments"] = [
+            [pin_pt[0], pin_pt[1], bx, by],
+            [bx, by, fx, fy],
+        ]
+        bcl["flags"][0].update({"x": fx, "y": fy, "rot": 180})
+        errs = stw.validate_plan(bad, sel_h)
+        self.assertTrue(any("must be a single straight segment" in e and "got 2 segments" in e for e in errs), errs)
+        self.assertFalse(any("same side" in e for e in errs),
+                         f"dog-leg test flag orientation itself should be valid: {errs}")
+
+        # capacitor requested/flipped to the pin1-down rotation 90 on the library symbol
+        lib_pins = [_pin(1, "1", -20, 0, "left"), _pin(2, "2", 20, 0, "right")]
+        plan_cap, sel_cap = self._cap_plan(lib_pins)
+        self.assertEqual(stw.validate_plan(plan_cap, sel_cap), [])
+        bad = copy.deepcopy(plan_cap)
+        bad["clusters"][0]["components"][0]["rotation"] = 90
+        errs = stw.validate_plan(bad, sel_cap)
+        self.assertTrue(
+            any("capacitor rotation 90 puts pin 1 below pin 2" in e and "use rot270" in e for e in errs),
+            errs,
+        )
 
 
 if __name__ == "__main__":

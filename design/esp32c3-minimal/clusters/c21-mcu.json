@@ -1,0 +1,755 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "c21-mcu",
+  "name": "ESP32-C3-WROOM-02-N4 主控与去耦",
+  "page": 2,
+  "pageName": "主控与下载复位",
+  "title": "真实库符号 U1（C2934560）；IO18=USB_DM/IO19=USB_DP；C5 10uF、C6 100nF 实线去耦；EP 接地",
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "pageUuid": "88902fbb7c8eba23",
+  "schematicName": "Schematic1",
+  "box": [
+    20,
+    15,
+    660,
+    380
+  ],
+  "margin": 20,
+  "components": [
+    {
+      "ref": "U1",
+      "partKey": "MODULE_WROOM02",
+      "lcsc": "C2934560",
+      "name": "ESP32-C3-WROOM-02-N4",
+      "x": 320,
+      "y": 250,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "19",
+          "name": "EP",
+          "x": 40,
+          "y": 45,
+          "side": "right"
+        },
+        {
+          "n": "18",
+          "name": "IO0",
+          "x": 40,
+          "y": 35,
+          "side": "right"
+        },
+        {
+          "n": "17",
+          "name": "IO1",
+          "x": 40,
+          "y": 25,
+          "side": "right"
+        },
+        {
+          "n": "16",
+          "name": "IO2",
+          "x": 40,
+          "y": 15,
+          "side": "right"
+        },
+        {
+          "n": "15",
+          "name": "IO3",
+          "x": 40,
+          "y": 5,
+          "side": "right"
+        },
+        {
+          "n": "14",
+          "name": "IO19",
+          "x": 40,
+          "y": -5,
+          "side": "right"
+        },
+        {
+          "n": "13",
+          "name": "IO18",
+          "x": 40,
+          "y": -15,
+          "side": "right"
+        },
+        {
+          "n": "12",
+          "name": "TXD",
+          "x": 40,
+          "y": -25,
+          "side": "right"
+        },
+        {
+          "n": "11",
+          "name": "RXD",
+          "x": 40,
+          "y": -35,
+          "side": "right"
+        },
+        {
+          "n": "10",
+          "name": "IO10",
+          "x": 40,
+          "y": -45,
+          "side": "right"
+        },
+        {
+          "n": "9",
+          "name": "GND",
+          "x": -40,
+          "y": -45,
+          "side": "left"
+        },
+        {
+          "n": "8",
+          "name": "IO9",
+          "x": -40,
+          "y": -35,
+          "side": "left"
+        },
+        {
+          "n": "7",
+          "name": "IO8",
+          "x": -40,
+          "y": -25,
+          "side": "left"
+        },
+        {
+          "n": "6",
+          "name": "IO7",
+          "x": -40,
+          "y": -15,
+          "side": "left"
+        },
+        {
+          "n": "5",
+          "name": "IO6",
+          "x": -40,
+          "y": -5,
+          "side": "left"
+        },
+        {
+          "n": "4",
+          "name": "IO5",
+          "x": -40,
+          "y": 5,
+          "side": "left"
+        },
+        {
+          "n": "3",
+          "name": "IO4",
+          "x": -40,
+          "y": 15,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "EN",
+          "x": -40,
+          "y": 25,
+          "side": "left"
+        },
+        {
+          "n": "1",
+          "name": "3V3",
+          "x": -40,
+          "y": 35,
+          "side": "left"
+        }
+      ]
+    },
+    {
+      "ref": "C5",
+      "partKey": "CAP_10U",
+      "lcsc": "C2922480",
+      "name": "CL21A106KAYNNNE_C2922480",
+      "x": 300,
+      "y": 120,
+      "rotation": 270,
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "ref": "C6",
+      "partKey": "CAP_100N",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "x": 340,
+      "y": 120,
+      "rotation": 270,
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "+3V3",
+      "members": [
+        "U1.1",
+        "C5.1",
+        "C6.1"
+      ]
+    },
+    {
+      "name": "GND",
+      "members": [
+        "U1.9",
+        "U1.19",
+        "C5.2",
+        "C6.2"
+      ]
+    },
+    {
+      "name": "EN",
+      "members": [
+        "U1.2"
+      ]
+    },
+    {
+      "name": "IO9",
+      "members": [
+        "U1.8"
+      ]
+    },
+    {
+      "name": "IO8",
+      "members": [
+        "U1.7"
+      ]
+    },
+    {
+      "name": "IO7",
+      "members": [
+        "U1.6"
+      ]
+    },
+    {
+      "name": "IO6",
+      "members": [
+        "U1.5"
+      ]
+    },
+    {
+      "name": "IO5",
+      "members": [
+        "U1.4"
+      ]
+    },
+    {
+      "name": "IO4",
+      "members": [
+        "U1.3"
+      ]
+    },
+    {
+      "name": "IO10",
+      "members": [
+        "U1.10"
+      ]
+    },
+    {
+      "name": "RXD",
+      "members": [
+        "U1.11"
+      ]
+    },
+    {
+      "name": "TXD",
+      "members": [
+        "U1.12"
+      ]
+    },
+    {
+      "name": "USB_DM",
+      "members": [
+        "U1.13"
+      ]
+    },
+    {
+      "name": "USB_DP",
+      "members": [
+        "U1.14"
+      ]
+    },
+    {
+      "name": "IO3",
+      "members": [
+        "U1.15"
+      ]
+    },
+    {
+      "name": "IO2",
+      "members": [
+        "U1.16"
+      ]
+    },
+    {
+      "name": "IO1",
+      "members": [
+        "U1.17"
+      ]
+    },
+    {
+      "name": "IO0",
+      "members": [
+        "U1.18"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "key": "g_3v3_mcu",
+      "net": "+3V3",
+      "segments": [
+        [
+          280,
+          285,
+          190,
+          285
+        ],
+        [
+          190,
+          285,
+          190,
+          140
+        ],
+        [
+          190,
+          140,
+          300,
+          140
+        ],
+        [
+          300,
+          140,
+          340,
+          140
+        ],
+        [
+          340,
+          140,
+          450,
+          140
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_gnd_c5c6",
+      "net": "GND",
+      "segments": [
+        [
+          300,
+          100,
+          340,
+          100
+        ],
+        [
+          300,
+          100,
+          260,
+          100
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_gnd_u1_pin9",
+      "net": "GND",
+      "segments": [
+        [
+          280,
+          205,
+          210,
+          205
+        ]
+      ]
+    },
+    {
+      "key": "g_gnd_ep",
+      "net": "GND",
+      "segments": [
+        [
+          360,
+          295,
+          400,
+          295
+        ]
+      ]
+    },
+    {
+      "key": "g_lbl_io9",
+      "net": "IO9",
+      "segments": [
+        [
+          280,
+          215,
+          220,
+          215
+        ]
+      ]
+    },
+    {
+      "key": "g_lbl_io8",
+      "net": "IO8",
+      "segments": [
+        [
+          280,
+          225,
+          220,
+          225
+        ]
+      ]
+    },
+    {
+      "key": "g_lbl_io7",
+      "net": "IO7",
+      "segments": [
+        [
+          280,
+          235,
+          220,
+          235
+        ]
+      ]
+    },
+    {
+      "key": "g_lbl_io6",
+      "net": "IO6",
+      "segments": [
+        [
+          280,
+          245,
+          220,
+          245
+        ]
+      ]
+    },
+    {
+      "key": "g_lbl_io5",
+      "net": "IO5",
+      "segments": [
+        [
+          280,
+          255,
+          220,
+          255
+        ]
+      ]
+    },
+    {
+      "key": "g_lbl_io4",
+      "net": "IO4",
+      "segments": [
+        [
+          280,
+          265,
+          220,
+          265
+        ]
+      ]
+    },
+    {
+      "key": "g_lbl_en",
+      "net": "EN",
+      "segments": [
+        [
+          280,
+          275,
+          220,
+          275
+        ]
+      ]
+    },
+    {
+      "key": "g_rlbl_io10",
+      "net": "IO10",
+      "segments": [
+        [
+          360,
+          205,
+          440,
+          205
+        ]
+      ]
+    },
+    {
+      "key": "g_rlbl_rxd",
+      "net": "RXD",
+      "segments": [
+        [
+          360,
+          215,
+          440,
+          215
+        ]
+      ]
+    },
+    {
+      "key": "g_rlbl_txd",
+      "net": "TXD",
+      "segments": [
+        [
+          360,
+          225,
+          440,
+          225
+        ]
+      ]
+    },
+    {
+      "key": "g_rlbl_usb_dm",
+      "net": "USB_DM",
+      "segments": [
+        [
+          360,
+          235,
+          440,
+          235
+        ]
+      ]
+    },
+    {
+      "key": "g_rlbl_usb_dp",
+      "net": "USB_DP",
+      "segments": [
+        [
+          360,
+          245,
+          440,
+          245
+        ]
+      ]
+    },
+    {
+      "key": "g_rlbl_io3",
+      "net": "IO3",
+      "segments": [
+        [
+          360,
+          255,
+          440,
+          255
+        ]
+      ]
+    },
+    {
+      "key": "g_rlbl_io2",
+      "net": "IO2",
+      "segments": [
+        [
+          360,
+          265,
+          440,
+          265
+        ]
+      ]
+    },
+    {
+      "key": "g_rlbl_io1",
+      "net": "IO1",
+      "segments": [
+        [
+          360,
+          275,
+          440,
+          275
+        ]
+      ]
+    },
+    {
+      "key": "g_rlbl_io0",
+      "net": "IO0",
+      "segments": [
+        [
+          360,
+          285,
+          440,
+          285
+        ]
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "key": "f_3v3_mcu",
+      "type": "Power",
+      "net": "+3V3",
+      "x": 450,
+      "y": 140,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_gnd_c5c6",
+      "type": "Ground",
+      "net": "GND",
+      "x": 260,
+      "y": 100,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_gnd_u1_pin9",
+      "type": "Ground",
+      "net": "GND",
+      "x": 210,
+      "y": 205,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_gnd_ep",
+      "type": "Ground",
+      "net": "GND",
+      "x": 400,
+      "y": 295,
+      "rot": 180,
+      "showName": true
+    }
+  ],
+  "labels": [
+    {
+      "wire": "g_lbl_io9",
+      "net": "IO9",
+      "x": 220,
+      "y": 215,
+      "rot": 0
+    },
+    {
+      "wire": "g_lbl_io8",
+      "net": "IO8",
+      "x": 220,
+      "y": 225,
+      "rot": 0
+    },
+    {
+      "wire": "g_lbl_io7",
+      "net": "IO7",
+      "x": 220,
+      "y": 235,
+      "rot": 0
+    },
+    {
+      "wire": "g_lbl_io6",
+      "net": "IO6",
+      "x": 220,
+      "y": 245,
+      "rot": 0
+    },
+    {
+      "wire": "g_lbl_io5",
+      "net": "IO5",
+      "x": 220,
+      "y": 255,
+      "rot": 0
+    },
+    {
+      "wire": "g_lbl_io4",
+      "net": "IO4",
+      "x": 220,
+      "y": 265,
+      "rot": 0
+    },
+    {
+      "wire": "g_lbl_en",
+      "net": "EN",
+      "x": 220,
+      "y": 275,
+      "rot": 0
+    },
+    {
+      "wire": "g_rlbl_io10",
+      "net": "IO10",
+      "x": 440,
+      "y": 205,
+      "rot": 0
+    },
+    {
+      "wire": "g_rlbl_rxd",
+      "net": "RXD",
+      "x": 440,
+      "y": 215,
+      "rot": 0
+    },
+    {
+      "wire": "g_rlbl_txd",
+      "net": "TXD",
+      "x": 440,
+      "y": 225,
+      "rot": 0
+    },
+    {
+      "wire": "g_rlbl_usb_dm",
+      "net": "USB_DM",
+      "x": 440,
+      "y": 235,
+      "rot": 0
+    },
+    {
+      "wire": "g_rlbl_usb_dp",
+      "net": "USB_DP",
+      "x": 440,
+      "y": 245,
+      "rot": 0
+    },
+    {
+      "wire": "g_rlbl_io3",
+      "net": "IO3",
+      "x": 440,
+      "y": 255,
+      "rot": 0
+    },
+    {
+      "wire": "g_rlbl_io2",
+      "net": "IO2",
+      "x": 440,
+      "y": 265,
+      "rot": 0
+    },
+    {
+      "wire": "g_rlbl_io1",
+      "net": "IO1",
+      "x": 440,
+      "y": 275,
+      "rot": 0
+    },
+    {
+      "wire": "g_rlbl_io0",
+      "net": "IO0",
+      "x": 440,
+      "y": 285,
+      "rot": 0
+    }
+  ]
+}

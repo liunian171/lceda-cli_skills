@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "steps": [
+   {
+    "k": "moveAttr",
+    "id": "d5c23326e082f8dc",
+    "label": "P1 J1 Designator",
+    "x": 180,
+    "y": 335,
+    "r": "J1"
+   },
+   {
+    "k": "moveAttr",
+    "id": "c7d9c78688947c9b",
+    "label": "P1 J1 Name/Value",
+    "x": 270,
+    "y": 110,
+    "r": "={Manufacturer Part}"
+   },
+   {
+    "k": "moveAttr",
+    "id": "52eb962166cce5c4",
+    "label": "P1 +3V3(LDO out) Name",
+    "x": 750,
+    "y": 610,
+    "r": "+3V3"
+   },
+   {
+    "k": "moveAttr",
+    "id": "8b625d0622d3a450",
+    "label": "P1 GND(LDO out) Name",
+    "x": 750,
+    "y": 665,
+    "r": "GND"
+   },
+   {
+    "k": "moveAttr",
+    "id": "e95f8c7d73004911",
+    "label": "P1 GND(A1B12) Name",
+    "x": 270,
+    "y": 170,
+    "r": "GND"
+   },
+   {
+    "k": "saveP1",
+    "r": true
+   },
+   {
+    "k": "moveAttr",
+    "id": "ed06ce633faea2a8",
+    "label": "P2 +3V3(MCU decap) Name",
+    "x": 450,
+    "y": 150,
+    "r": "+3V3"
+   },
+   {
+    "k": "moveAttr",
+    "id": "78fbd2e0771e43be",
+    "label": "P2 GND(U1.9) Name",
+    "x": 250,
+    "y": 165,
+    "r": "GND"
+   },
+   {
+    "k": "moveAttr",
+    "id": "173d60a28680ccb7",
+    "label": "P2 GND(SW2) Name",
+    "x": 90,
+    "y": 615,
+    "r": "GND"
+   },
+   {
+    "k": "saveP2",
+    "r": true
+   }
+  ],
+  "errors": [],
+  "drc": []
+ },
+ "logs": [],
+ "durationMs": 7939
+}

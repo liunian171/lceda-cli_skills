@@ -1,0 +1,596 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "c22-rst-boot",
+  "name": "复位、下载模式与 Strapping 上拉",
+  "page": 2,
+  "pageName": "主控与下载复位",
+  "title": "EN：10kΩ 上拉 + 1µF 对地（数据手册 §9 推荐 RC）+ RESET；IO9：10kΩ 上拉 + BOOT；IO2/IO8 各 10kΩ 上拉；SW1/SW2 内部 1–2、3–4 各自短接，各取 1/3 脚入网、2/4 脚显式 NC",
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "pageUuid": "88902fbb7c8eba23",
+  "schematicName": "Schematic1",
+  "box": [
+    20,
+    410,
+    660,
+    740
+  ],
+  "margin": 20,
+  "components": [
+    {
+      "ref": "SW1",
+      "partKey": "SW",
+      "lcsc": "C318884",
+      "name": "TS-1187A-B-A-B",
+      "x": 140,
+      "y": 580,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "B",
+          "x": 20,
+          "y": 10,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "A",
+          "x": -20,
+          "y": 10,
+          "side": "left"
+        },
+        {
+          "n": "4",
+          "name": "D",
+          "x": 20,
+          "y": -20,
+          "side": "right"
+        },
+        {
+          "n": "3",
+          "name": "C",
+          "x": -20,
+          "y": -20,
+          "side": "left"
+        }
+      ],
+      "internalConnectedPins": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ]
+    },
+    {
+      "ref": "R7",
+      "partKey": "RES_10K",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "x": 280,
+      "y": 520,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    },
+    {
+      "ref": "C7",
+      "partKey": "CAP_1U",
+      "lcsc": "C15849",
+      "name": "CL10A105KB8NNNC",
+      "x": 380,
+      "y": 490,
+      "rotation": 270,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    },
+    {
+      "ref": "SW2",
+      "partKey": "SW",
+      "lcsc": "C318884",
+      "name": "TS-1187A-B-A-B",
+      "x": 140,
+      "y": 680,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "B",
+          "x": 20,
+          "y": 10,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "A",
+          "x": -20,
+          "y": 10,
+          "side": "left"
+        },
+        {
+          "n": "4",
+          "name": "D",
+          "x": 20,
+          "y": -20,
+          "side": "right"
+        },
+        {
+          "n": "3",
+          "name": "C",
+          "x": -20,
+          "y": -20,
+          "side": "left"
+        }
+      ],
+      "internalConnectedPins": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ]
+    },
+    {
+      "ref": "R10",
+      "partKey": "RES_10K",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "x": 280,
+      "y": 640,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    },
+    {
+      "ref": "R8",
+      "partKey": "RES_10K",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "x": 500,
+      "y": 490,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    },
+    {
+      "ref": "R9",
+      "partKey": "RES_10K",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "x": 500,
+      "y": 580,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "+3V3",
+      "members": [
+        "R7.1",
+        "R10.1",
+        "R8.1",
+        "R9.1"
+      ]
+    },
+    {
+      "name": "GND",
+      "members": [
+        "SW1.3",
+        "C7.2",
+        "SW2.3"
+      ]
+    },
+    {
+      "name": "EN",
+      "members": [
+        "R7.2",
+        "C7.1",
+        "SW1.1"
+      ]
+    },
+    {
+      "name": "IO9",
+      "members": [
+        "R10.2",
+        "SW2.1"
+      ]
+    },
+    {
+      "name": "IO8",
+      "members": [
+        "R8.2"
+      ]
+    },
+    {
+      "name": "IO2",
+      "members": [
+        "R9.2"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "key": "g_en",
+      "net": "EN",
+      "segments": [
+        [
+          300,
+          520,
+          330,
+          520
+        ],
+        [
+          330,
+          520,
+          330,
+          510
+        ],
+        [
+          330,
+          510,
+          380,
+          510
+        ],
+        [
+          330,
+          510,
+          310,
+          510
+        ],
+        [
+          330,
+          520,
+          330,
+          610
+        ],
+        [
+          330,
+          610,
+          100,
+          610
+        ],
+        [
+          100,
+          610,
+          100,
+          590
+        ],
+        [
+          100,
+          590,
+          120,
+          590
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_r7_pwr",
+      "net": "+3V3",
+      "segments": [
+        [
+          260,
+          520,
+          230,
+          520
+        ]
+      ]
+    },
+    {
+      "key": "g_c7_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          380,
+          470,
+          380,
+          450
+        ]
+      ]
+    },
+    {
+      "key": "g_sw1_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          120,
+          560,
+          120,
+          540
+        ]
+      ]
+    },
+    {
+      "key": "g_io9_boot",
+      "net": "IO9",
+      "segments": [
+        [
+          300,
+          640,
+          330,
+          640
+        ],
+        [
+          330,
+          640,
+          360,
+          640
+        ],
+        [
+          330,
+          640,
+          330,
+          710
+        ],
+        [
+          330,
+          710,
+          100,
+          710
+        ],
+        [
+          100,
+          710,
+          100,
+          690
+        ],
+        [
+          100,
+          690,
+          120,
+          690
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_r10_pwr",
+      "net": "+3V3",
+      "segments": [
+        [
+          260,
+          640,
+          230,
+          640
+        ]
+      ]
+    },
+    {
+      "key": "g_sw2_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          120,
+          660,
+          80,
+          660
+        ]
+      ]
+    },
+    {
+      "key": "g_strap_pwr",
+      "net": "+3V3",
+      "segments": [
+        [
+          480,
+          490,
+          440,
+          490
+        ],
+        [
+          480,
+          580,
+          440,
+          580
+        ],
+        [
+          440,
+          490,
+          440,
+          580
+        ],
+        [
+          440,
+          490,
+          440,
+          470
+        ]
+      ],
+      "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）"
+    },
+    {
+      "key": "g_r8_io8",
+      "net": "IO8",
+      "segments": [
+        [
+          520,
+          490,
+          550,
+          490
+        ]
+      ]
+    },
+    {
+      "key": "g_r9_io2",
+      "net": "IO2",
+      "segments": [
+        [
+          520,
+          580,
+          550,
+          580
+        ]
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "key": "f_r7_pwr",
+      "type": "Power",
+      "net": "+3V3",
+      "x": 230,
+      "y": 520,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_c7_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 380,
+      "y": 450,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_sw1_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 120,
+      "y": 540,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_r10_pwr",
+      "type": "Power",
+      "net": "+3V3",
+      "x": 230,
+      "y": 640,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_sw2_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 80,
+      "y": 660,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "f_strap_pwr",
+      "type": "Power",
+      "net": "+3V3",
+      "x": 440,
+      "y": 470,
+      "rot": 180,
+      "showName": true
+    }
+  ],
+  "labels": [
+    {
+      "wire": "g_en",
+      "net": "EN",
+      "x": 310,
+      "y": 510,
+      "rot": 0
+    },
+    {
+      "wire": "g_io9_boot",
+      "net": "IO9",
+      "x": 360,
+      "y": 640,
+      "rot": 0
+    },
+    {
+      "wire": "g_r8_io8",
+      "net": "IO8",
+      "x": 550,
+      "y": 490,
+      "rot": 0
+    },
+    {
+      "wire": "g_r9_io2",
+      "net": "IO2",
+      "x": 550,
+      "y": 580,
+      "rot": 0
+    }
+  ],
+  "ncPins": [
+    "SW1.2",
+    "SW1.4",
+    "SW2.2",
+    "SW2.4"
+  ]
+}

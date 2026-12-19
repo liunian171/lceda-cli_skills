@@ -31,8 +31,19 @@ selection JSON::
   from the pin extents (plus a small body pad).
 * ``rotation`` (optional, 0/90/180/270) is normalised to AGENTS constraint 18 / T5
   preflight: capacitor-like parts (ref ``C*`` / partKey ``C_*``/``CAP*`` / role or name
-  containing cap/capacitor) are placed **vertical (rotation 90**, or 270 when requested);
-  resistor/diode/LED-like parts are placed horizontal (0/180); other parts honour the
+  containing cap/capacitor) are placed **vertical (rotation 90/270) with pin 1 on the
+  upper side**.  Larger world y is higher on screen in this EDA frame, so a library
+  capacitor with ``pin1=(-20,0)`` and ``pin2=(+20,0)`` is placed **rot270**:
+  ``R270(-20,0)=(0,+20)`` puts pin 1 at ``anchor.y+20`` (up) and pin 2 at
+  ``anchor.y-20`` (down); the old default rot90 put pin 1 at ``(0,-20)`` (down).
+  The upright rotation is derived from the unrotated symbol: pin 1 left of pin 2
+  (``pin1.x < pin2.x``) -> 270, pin 1 right of pin 2 (``pin1.x > pin2.x``) -> 90.
+  An explicit 90/270 request that would put pin 1 below pin 2 is corrected to the
+  upright rotation and reported as a ``cap_polarity_corrected`` warning; 0/180 requests
+  are normalised to the upright vertical rotation.  Symbols without a left/right pin
+  ordering (missing pin 1/2 or ``pin1.x == pin2.x``, e.g. a synthetic symbol whose pins
+  are already vertical) keep the legacy fallback (requested 90/270 kept, else 90).
+  Resistor/diode/LED-like parts are placed horizontal (0/180); other parts honour the
   requested rotation (default 0).  Anything not in 0/90/180/270 is rejected into
   ``unresolved``.  The emitted ``pins[].x/y`` stay the UNROTATED symbol offsets; world
   pin = anchor + R_ccw(rotation)·(pin.x, pin.y) with R(90)(x,y)=(-y,x).
@@ -72,8 +83,15 @@ Wiring rules implemented here
   different nets on disjoint cells (no overlap, no crossing), never passes through an
   unrelated pin or a component body, and keeps every pin's escape cell free for its net.
 * Power/Ground/AnalogGround/ProtectGround nets get exactly one netflag per net per
-  cluster (``showName: true``, rot 0) at a wire endpoint reached by a short stub; they
-  never get plain Name labels.
+  cluster (``showName: true``) at a wire endpoint reached by a straight stub, and
+  never a plain Name label.  The flag rotation is chosen from the last wire segment at
+  the anchor so the symbol body is on the opposite side of the wire: ``Power`` rot0
+  body +y (up) / rot180 body -y; ``Ground``/``AnalogGround``/``ProtectGround`` rot0
+  body -y / rot180 body +y; a horizontal incoming wire keeps the default upright
+  ``rot0``.  A single-pin flag net is always a single straight segment aligned with
+  the pin (``segments.length == 1``, length >= 20, no dog-leg); multi-pin power/ground
+  trees hang their flag from a straight stub off the tree (or, as a last resort, from
+  an existing free wire leaf) with the same body-opposite-to-wire rule.
 * signal nets get one Name label on their wire (grid-aligned, never on a pin / flag /
   other label); a stub is added when the tree has no free non-pin vertex.
 * routing is two-tier: tier 1 keeps every net on disjoint cells (no crossings at all);
@@ -209,20 +227,119 @@ def infer_component_kind(
     return None
 
 
-def resolve_rotation(kind: Optional[str], requested: Any) -> int:
-    """Normalise the placement rotation to AGENTS 18 (caps vertical, R/D/LED horizontal).
+def _symbol_pin_xy(pin: Any) -> Tuple[float, float]:
+    if isinstance(pin, dict):
+        return float(pin.get("x", 0)), float(pin.get("y", 0))
+    return float(getattr(pin, "x")), float(getattr(pin, "y"))
 
-    * cap: 90 (pin1 up, pin2 down for the usual left/right pin pair) unless the input
-      already asks for 90/270;
+
+def pin1_upside_rotation(pins: Optional[Sequence[Any]]) -> Optional[int]:
+    """Vertical rotation (90 or 270) that puts pin 1 above pin 2, or ``None``.
+
+    "Above" means a larger world y (screen top in this EDA's y-up frame):
+    ``world = anchor + R_ccw(rotation)·pin``.
+
+    * ``pin1.x < pin2.x`` (pin 1 on the left, -x; e.g. the library capacitor
+      ``pin1=(-20,0)``, ``pin2=(+20,0)``): **rot270** -> ``R270(-20,0)=(0,+20)``,
+      pin 1 sits at ``anchor.y+20`` (up) and pin 2 at ``anchor.y-20`` (down).
+    * ``pin1.x > pin2.x`` (pin 1 on the right, +x): **rot90** ->
+      ``R90(+20,0)=(0,+20)``, pin 1 up, pin 2 down.
+
+    Returns ``None`` when pins 1/2 are missing, have equal x (no left/right ordering,
+    e.g. a synthetic symbol whose pins are already vertical), or when neither
+    vertical rotation puts pin 1 higher.
+    """
+    if not pins:
+        return None
+    by_n: Dict[str, Any] = {}
+    for p in pins:
+        n = p.get("n") if isinstance(p, dict) else getattr(p, "n", None)
+        if n is not None:
+            by_n.setdefault(str(n), p)
+    if "1" not in by_n or "2" not in by_n:
+        return None
+    x1, y1 = _symbol_pin_xy(by_n["1"])
+    x2, y2 = _symbol_pin_xy(by_n["2"])
+    if x1 < x2:
+        order: Tuple[int, ...] = (270, 90)
+    elif x1 > x2:
+        order = (90, 270)
+    else:
+        return None
+    for rot in order:
+        _, wy1 = rotate_offset(x1, y1, rot)
+        _, wy2 = rotate_offset(x2, y2, rot)
+        if wy1 > wy2:
+            return rot
+    return None
+
+
+def resolve_rotation(
+    kind: Optional[str], requested: Any, pins: Optional[Sequence[Any]] = None
+) -> int:
+    """Normalise the placement rotation to AGENTS 18 (caps upright vertical, R/D/LED horizontal).
+
+    * cap: vertical 90/270 with **pin 1 on the upper side** (larger world y; larger y
+      is higher on screen in this EDA's frame).  The upright rotation comes from the
+      unrotated symbol pins via :func:`pin1_upside_rotation`: pin 1 left of pin 2
+      (``pin1.x < pin2.x``) -> 270, pin 1 right of pin 2 -> 90.  For the usual library
+      capacitor ``pin1=(-20,0)``/``pin2=(+20,0)`` this is **rot270** (``pin1`` at
+      ``anchor.y+20``, ``pin2`` at ``anchor.y-20``) -- rot90 would put pin 1 below
+      pin 2.  Default (0/180/omitted) and explicit requests are normalised to that
+      upright rotation; an explicit request for the reversed vertical direction
+      (e.g. 90 for the library symbol) is corrected to the upright one, and the
+      caller records a ``cap_polarity_corrected`` warning.  Symbols without a
+      left/right pin ordering (``pins`` is None/empty, pin 1 or 2 missing, or
+      ``pin1.x == pin2.x``) keep the legacy fallback: honour an explicit 90/270,
+      otherwise 90.
     * resistor / diode / led: 0 unless the input already asks for 0/180;
     * anything else: honour 0/90/180/270 as given (default 0).
     """
     r = int(round(float(requested))) % 360
     if kind == "cap":
-        return r if r in (90, 270) else 90
+        upright = pin1_upside_rotation(pins)
+        if upright is None:
+            return r if r in (90, 270) else 90
+        return upright
     if kind in ("resistor", "diode", "led"):
         return r if r in (0, 180) else 0
     return r
+
+
+def flag_body_direction(flag_type: str, rot: int) -> Optional[int]:
+    """Symbol-body side along y for a netflag rotation: +1 up (+y), -1 down (-y), None if horizontal.
+
+    Measured EDA geometry (L-062/L-077): ``Power`` rot0 body +y (up, pin below) and
+    rot180 body -y; ``Ground``/``AnalogGround``/``ProtectGround`` rot0 body -y (down,
+    pin above) and rot180 body +y.  Other rotations (90/270) have no vertical body
+    side and return ``None`` (they need a render check).
+    """
+    r = int(rot) % 360
+    positive = flag_type == "Power"
+    if r == 0:
+        return 1 if positive else -1
+    if r == 180:
+        return -1 if positive else 1
+    return None
+
+
+def flag_rotation_for_incoming(flag_type: str, outward_y: int) -> int:
+    """Rotation that keeps the netflag body on the opposite side of the last wire segment.
+
+    ``outward_y`` is the signed y direction pointing from the flag anchor *away from
+    the wire* (the direction the symbol body should extend): for a straight stub use
+    the stub direction's y component; for a flag placed directly on an existing wire
+    leaf use ``anchor.y - neighbour.y``.  Use 0 for a horizontal incoming wire, which
+    keeps the default upright rotation 0 (Power body up / Ground body down; the body
+    is perpendicular to the wire and the anchor stays the outermost connection point).
+    """
+    if outward_y == 0:
+        return 0
+    body_positive = outward_y > 0
+    if flag_type == "Power":
+        return 0 if body_positive else 180
+    return 180 if body_positive else 0
+
 
 def _is_num(v: Any) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v))
@@ -493,7 +610,7 @@ def _normalize(
         seen_refs.add(ref)
 
         # rotation: 0/90/180/270 are supported; AGENTS 18 orientation is enforced:
-        # caps vertical (90/270), resistor/diode/led horizontal (0/180).
+        # caps vertical (90/270) with pin 1 on the upper side, resistor/diode/led horizontal.
         rotation_raw = rc.get("rotation", 0)
         rot_ok = _is_num(rotation_raw) and abs(float(rotation_raw) - round(float(rotation_raw))) < 1e-9
         rotation_req = int(round(float(rotation_raw))) % 360 if rot_ok else None
@@ -514,7 +631,6 @@ def _normalize(
             str(rc.get("name") or ""),
             rc.get("kind"),
         )
-        rotation = resolve_rotation(kind, rotation_req)
 
         raw_pins = rc.get("pins")
         if not isinstance(raw_pins, list):
@@ -565,6 +681,27 @@ def _normalize(
         if bad is not None:
             unresolved.append({"kind": "invalid_pins", "reason": f"component {ref}: {bad}", "ref": ref})
             continue
+
+        # AGENTS 18: caps are vertical AND pin 1 is on the upper side (larger world y).
+        # The upright rotation depends on the symbol pin layout, so it is resolved here,
+        # after the pins are known: pin 1 left of pin 2 -> 270, pin 1 right of pin 2 -> 90.
+        rotation = resolve_rotation(kind, rotation_req, pins if kind == "cap" else None)
+        if kind == "cap":
+            upright = pin1_upside_rotation(pins)
+            if upright is not None and rotation_req in (90, 270) and rotation_req != upright:
+                warnings.append(
+                    {
+                        "kind": "cap_polarity_corrected",
+                        "reason": (
+                            f"component {ref}: requested rotation {rotation_req} would put pin 1 below "
+                            f"pin 2 (pin-1-down); corrected to {rotation} to keep pin 1 on the upper side "
+                            f"(pin1.x relative to pin2.x selects 270/90)"
+                        ),
+                        "ref": ref,
+                        "requested": rotation_req,
+                        "rotation": rotation,
+                    }
+                )
 
         bbox = _parse_bbox(rc.get("bbox"))
         if rc.get("bbox") is not None and bbox is None:
@@ -1089,25 +1226,43 @@ class _ClusterRouter:
         tree_edges: Set[Edge],
         terminals: Sequence[Cell],
         net_name: str,
+        flag_type: str,
         blocked: Set[Cell],
         existing_points: Set[Cell],
         crossing_cells: Optional[Set[Cell]] = None,
         lengths: Sequence[int] = (20, 15, 10, 5),
-    ) -> Optional[Tuple[Cell, Set[Cell], Set[Edge]]]:
+    ) -> Optional[Tuple[Cell, Set[Cell], Set[Edge], int]]:
+        """Attach the netflag to the routed tree and pick its rotation.
+
+        The flag is placed at the end of a straight single-segment stub whenever one
+        fits (preferred: outward from a pin / wire end / tree vertex).  Its rotation is
+        derived from the direction of that stub so the symbol body extends away from
+        the wire.  A single-pin flag net is stricter: only straight stubs of length
+        >= 20 are accepted (no 5..15-unit stubs, no fallback onto a bent path), which
+        guarantees the single pin -> single flag WIRE group is one straight segment.
+        Multi-pin trees may fall back to an existing non-pin wire leaf, again with the
+        rotation chosen opposite to that leaf's incoming segment.
+        """
         crossing_cells = crossing_cells or set()
+        single_pin = len(terminals) == 1
+        if single_pin:
+            lengths = (20, 25, 30, 35, 40, 45, 50, 55, 60)
         for start, d in self._stub_candidates(tree_cells, tree_edges, terminals, crossing_cells):
             for length in lengths:
                 cells = self._stub_cells(start, d, length, net_name, tree_cells, blocked, existing_points)
                 if cells is None:
                     continue
-                return cells[-1], set(cells), self._make_stub(start, cells)
+                rot = flag_rotation_for_incoming(flag_type, d[1])
+                return cells[-1], set(cells), self._make_stub(start, cells), rot
         # fallback: a wire leaf that is not a pin is already a wire endpoint
         adj = _tree_adj(tree_edges)
         for c in sorted(tree_cells):
             if c in self.all_pin_cells or c in existing_points or c in crossing_cells:
                 continue
-            if len(adj.get(c, [])) == 1:
-                return c, set(), set()
+            nbs = adj.get(c, [])
+            if len(nbs) == 1:
+                out_y = c[1] - nbs[0][1]
+                return c, set(), set(), flag_rotation_for_incoming(flag_type, out_y)
         return None
 
     def _place_label(
@@ -1232,7 +1387,7 @@ class _ClusterRouter:
 
         if net.flag_type is not None:
             res = self._place_flag(
-                tree_cells, tree_edges, terminals, net_name, used, existing_points, set()
+                tree_cells, tree_edges, terminals, net_name, net.flag_type, used, existing_points, set()
             )
             if res is None:
                 return {
@@ -1250,7 +1405,7 @@ class _ClusterRouter:
                         }
                     ],
                 }
-            end, cells, edges = res
+            end, cells, edges, flag_rot = res
             tree_cells |= cells
             tree_edges |= edges
             new_cells |= cells
@@ -1261,7 +1416,7 @@ class _ClusterRouter:
                     "net": net_name,
                     "x": int(end[0] * self.grid),
                     "y": int(end[1] * self.grid),
-                    "rot": 0,
+                    "rot": int(flag_rot),
                     "showName": True,
                 }
             )
@@ -1447,7 +1602,8 @@ class _ClusterRouter:
 
         if net.flag_type is not None:
             res = self._place_flag(
-                tree_cells, tree_edges, terminals, net_name, blocked, existing_points, crossing_cells
+                tree_cells, tree_edges, terminals, net_name, net.flag_type, blocked, existing_points,
+                crossing_cells
             )
             if res is None:
                 return {
@@ -1465,7 +1621,7 @@ class _ClusterRouter:
                         }
                     ],
                 }
-            end, cells, edges = res
+            end, cells, edges, flag_rot = res
             tree_cells |= cells
             tree_edges |= edges
             flags.append(
@@ -1475,7 +1631,7 @@ class _ClusterRouter:
                     "net": net_name,
                     "x": int(end[0] * self.grid),
                     "y": int(end[1] * self.grid),
-                    "rot": 0,
+                    "rot": int(flag_rot),
                     "showName": True,
                 }
             )
@@ -2055,10 +2211,15 @@ def validate_plan(
         interior-to-interior crossings (no junction; reported in ``summary.crossings``)
       * no wire passes through an unrelated pin; no coincident absolute pins
       * components on grid, no overlap (rotated footprints), rotation 0/90/180/270 with
-        AGENTS 18 orientation (caps 90/270, R/D/LED 0/180), relative pins unchanged,
+        AGENTS 18 orientation (caps 90/270 with pin 1 up when the pins have a left/right
+        ordering, R/D/LED 0/180), relative pins unchanged,
         world pin = anchor + R_ccw(rotation)·pin
-      * flags: allowed type, one per special net, on a wire endpoint, not on a pin, no
-        plain labels on special nets; labels on grid, on their wire, unique, not on pins
+      * flags: allowed type, one per special net, on a wire endpoint, not on a pin,
+        rotation chosen so the symbol body is on the opposite side of every vertical
+        incoming wire at the anchor (horizontal incoming wire -> rot 0), a single-pin
+        net with one flag is one straight orthogonal segment of length >= 20 between the
+        pin and the flag, no plain labels on special nets; labels on grid, on their
+        wire, unique, not on pins
       * everything inside the box with a margin
     """
     errors: List[str] = []
@@ -2234,6 +2395,17 @@ def validate_plan(
                     errors.append(f"{pw} ({ref}.{n}): absolute pin ({ax},{ay}) outside box margin")
                 xs.append(rx)
                 ys.append(ry)
+
+            if kind == "cap" and rot in (90, 270) and isinstance(pins, list):
+                upright = pin1_upside_rotation(pins)
+                if upright is not None and rot != upright:
+                    y1 = pin_abs.get((ref, "1"), (None, None))[1]
+                    y2 = pin_abs.get((ref, "2"), (None, None))[1]
+                    errors.append(
+                        f"{cw} ({ref}): capacitor rotation {rot} puts pin 1 below pin 2 "
+                        f"(pin1 world y {y1} <= pin2 world y {y2}); use rot{upright} so pin 1 is on "
+                        f"the upper side (AGENTS 18)"
+                    )
 
             if ref in sel_by_ref:
                 sel_rel: Dict[str, Tuple[Any, Any]] = {}
@@ -2526,6 +2698,7 @@ def validate_plan(
         flag_keys: Set[str] = set()
         flag_count: Dict[str, int] = {}
         flag_points: Set[Tuple[float, float]] = set()
+        flag_anchors: Dict[str, List[Tuple[float, float]]] = {}
         for fi, f in enumerate(flags):
             fw = f"{where}.flags[{fi}]"
             if not isinstance(f, dict):
@@ -2573,8 +2746,46 @@ def validate_plan(
                     errors.append(f"{fw}: flag anchor ({x},{y}) lies strictly inside a segment, not at an endpoint")
             if cell in pin_cells:
                 errors.append(f"{fw}: flag anchor ({x},{y}) coincides with component pin {pin_cells[cell]}")
+            # L-077: the symbol body must sit on the opposite side of every vertical
+            # incoming wire at the anchor (body: Power rot0 +y / rot180 -y; ground family
+            # rot0 -y / rot180 +y).  A horizontal incoming wire keeps the default rot 0.
+            rot_val = f.get("rot")
+            if (
+                isinstance(rot_val, int)
+                and not isinstance(rot_val, bool)
+                and rot_val in (0, 90, 180, 270)
+                and typ in FLAG_TYPES
+            ):
+                body = flag_body_direction(typ, rot_val)
+                ax, ay = float(x), float(y)
+                for s in wire_by_net.get(net, {}).get("segments", []):
+                    if not (isinstance(s, (list, tuple)) and len(s) == 4 and all(_is_num(v) for v in s)):
+                        continue
+                    x1, y1, x2, y2 = (float(v) for v in s)
+                    if x1 == ax and y1 == ay:
+                        px, py = x2, y2
+                    elif x2 == ax and y2 == ay:
+                        px, py = x1, y1
+                    else:
+                        continue
+                    if px == ax and py != ay:
+                        wire_side = 1 if py > ay else -1
+                        if body is not None and body == wire_side:
+                            errors.append(
+                                f"{fw}: netflag {typ} rot {rot_val} at ({x},{y}) has its body on the same "
+                                f"side as the vertical incoming wire from ({int(px)},{int(py)}) "
+                                f"(AGENTS 15/19-10); flip to rot{180 - rot_val} so the body faces away "
+                                f"from the wire"
+                            )
+                    elif py == ay and px != ax:
+                        if rot_val != 0:
+                            errors.append(
+                                f"{fw}: horizontal incoming wire at ({x},{y}) requires netflag rot 0 "
+                                f"(upright body perpendicular to the wire, AGENTS 15), got rot {rot_val}"
+                            )
             flag_count[net] = flag_count.get(net, 0) + 1
             flag_points.add((x, y))
+            flag_anchors.setdefault(net, []).append((x, y))
             expected_type = net_kind(net)
             if expected_type in FLAG_TYPES:
                 if typ != expected_type:
@@ -2637,6 +2848,56 @@ def validate_plan(
                     errors.append(f"{where}: special net {name!r} needs exactly one netflag, found {cnt}")
             elif cnt != 0:
                 errors.append(f"{where}: signal net {name!r} must not have a netflag")
+
+        # L-077: a WIRE group with exactly one component pin and one netflag must be a
+        # single straight, orthogonal segment of length >= 20 between pin and flag.
+        for net, anchors in flag_anchors.items():
+            members = net_members.get(net, [])
+            if len(members) != 1 or len(anchors) != 1:
+                continue
+            ref, pn = members[0]
+            px, py = pin_abs[(ref, pn)]
+            fx, fy = anchors[0]
+            w = wire_by_net.get(net)
+            if not isinstance(w, dict):
+                continue
+            segs = w.get("segments") or []
+            if len(segs) != 1:
+                errors.append(
+                    f"{where}: single-pin net {net!r} with one netflag at ({fx},{fy}) must be a single "
+                    f"straight segment (AGENTS 15/19-11), got {len(segs)} segments"
+                )
+                continue
+            s = segs[0]
+            if not (isinstance(s, (list, tuple)) and len(s) == 4 and all(_is_num(v) for v in s)):
+                continue
+            sx1, sy1, sx2, sy2 = (float(v) for v in s)
+            if not (sx1 == sx2 or sy1 == sy2):
+                errors.append(
+                    f"{where}: single-pin net {net!r} with one netflag is not an orthogonal straight "
+                    f"segment: {list(s)} (AGENTS 15/19-11)"
+                )
+                continue
+            ends_set = {(sx1, sy1), (sx2, sy2)}
+            pin_pt = (float(px), float(py))
+            flag_pt = (float(fx), float(fy))
+            if ends_set != {pin_pt, flag_pt}:
+                errors.append(
+                    f"{where}: single-pin net {net!r} with one netflag must run exactly from pin "
+                    f"{ref}.{pn} {pin_pt} to flag {flag_pt} (AGENTS 15/19-11), got endpoints "
+                    f"{sorted(ends_set)}"
+                )
+            if not (px == fx or py == fy):
+                errors.append(
+                    f"{where}: single-pin flag net {net!r} wire must be aligned with its pin "
+                    f"(same x or same y): pin {ref}.{pn} ({px},{py}) vs flag ({fx},{fy})"
+                )
+            length = abs(sx2 - sx1) + abs(sy2 - sy1)
+            if length < 20:
+                errors.append(
+                    f"{where}: single-pin flag net {net!r} stub is too short ({length:g} < 20) "
+                    f"(AGENTS 15/19-11)"
+                )
 
     return errors
 

@@ -1,0 +1,156 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "c33-user-led",
+  "name": "用户指示 LED（IO3）",
+  "page": 3,
+  "pageName": "扩展排针与指示",
+  "title": "IO3 → R6 1kΩ → 红色 LED2 → GND；LED2 rot180 使阳极在左、阴极在右",
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "pageUuid": "394c8e9db00ce82c",
+  "schematicName": "Schematic1",
+  "box": [
+    50,
+    430,
+    610,
+    660
+  ],
+  "margin": 20,
+  "components": [
+    {
+      "ref": "R6",
+      "partKey": "RES_1K",
+      "lcsc": "C21190",
+      "name": "0603WAF1001T5E",
+      "x": 240,
+      "y": 560,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ]
+    },
+    {
+      "ref": "LED2",
+      "partKey": "LED_RED",
+      "lcsc": "C2286",
+      "name": "KT-0603R",
+      "x": 340,
+      "y": 560,
+      "rotation": 180,
+      "pins": [
+        {
+          "n": "2",
+          "name": "K",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "1",
+          "name": "A",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "IO3",
+      "members": [
+        "R6.1"
+      ]
+    },
+    {
+      "name": "LED_USER",
+      "members": [
+        "R6.2",
+        "LED2.1"
+      ]
+    },
+    {
+      "name": "GND",
+      "members": [
+        "LED2.2"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "key": "g_io3_led",
+      "net": "IO3",
+      "segments": [
+        [
+          160,
+          560,
+          220,
+          560
+        ]
+      ]
+    },
+    {
+      "key": "g_led_user",
+      "net": "LED_USER",
+      "segments": [
+        [
+          260,
+          560,
+          320,
+          560
+        ]
+      ]
+    },
+    {
+      "key": "g_gnd_userled",
+      "net": "GND",
+      "segments": [
+        [
+          360,
+          560,
+          400,
+          560
+        ]
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "key": "f_gnd_userled",
+      "type": "Ground",
+      "net": "GND",
+      "x": 400,
+      "y": 560,
+      "rot": 0,
+      "showName": true
+    }
+  ],
+  "labels": [
+    {
+      "wire": "g_io3_led",
+      "net": "IO3",
+      "x": 160,
+      "y": 560,
+      "rot": 0
+    },
+    {
+      "wire": "g_led_user",
+      "net": "LED_USER",
+      "x": 290,
+      "y": 560,
+      "rot": 0
+    }
+  ]
+}

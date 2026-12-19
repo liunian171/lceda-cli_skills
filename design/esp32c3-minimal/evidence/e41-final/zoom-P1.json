@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "value": {
+  "uuid": "01e8a8f033fb9259",
+  "name": "USB-C供电与LDO",
+  "showTitleBlock": false,
+  "ready": true
+ },
+ "logs": [],
+ "durationMs": 2665
+}

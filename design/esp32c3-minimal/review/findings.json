@@ -1,0 +1,764 @@
+{
+  "currentStateMatchesFinal": true,
+  "issue1_flagBodyOverlapsWire": {
+    "count": 12,
+    "byNet": {
+      "+3V3": 4,
+      "+5V": 2,
+      "GND": 6
+    },
+    "items": [
+      {
+        "page": "P1",
+        "net": "GND",
+        "flagId": "a1aac82b0fb50e27",
+        "anchor": [
+          70,
+          120
+        ],
+        "rot": 180,
+        "wireId": "6eaf6f8efa7c1cb3",
+        "wireTo": [
+          70,
+          130
+        ],
+        "bodySide": "+y"
+      },
+      {
+        "page": "P1",
+        "net": "GND",
+        "flagId": "bd58c40e29f35a79",
+        "anchor": [
+          70,
+          320
+        ],
+        "rot": 0,
+        "wireId": "dcad6576613e3777",
+        "wireTo": [
+          70,
+          305
+        ],
+        "bodySide": "-y"
+      },
+      {
+        "page": "P1",
+        "net": "GND",
+        "flagId": "6aa01f8d6f7c2b76",
+        "anchor": [
+          180,
+          310
+        ],
+        "rot": 0,
+        "wireId": "d7669c8d6b086ebc",
+        "wireTo": [
+          180,
+          270
+        ],
+        "bodySide": "-y"
+      },
+      {
+        "page": "P1",
+        "net": "GND",
+        "flagId": "116967b7c0b3ab59",
+        "anchor": [
+          370,
+          680
+        ],
+        "rot": 0,
+        "wireId": "abe746482e6b510b",
+        "wireTo": [
+          370,
+          610
+        ],
+        "bodySide": "-y"
+      },
+      {
+        "page": "P1",
+        "net": "+5V",
+        "flagId": "0d42f6ff93fcec89",
+        "anchor": [
+          240,
+          150
+        ],
+        "rot": 0,
+        "wireId": "c9f310c4f2b2f7ab",
+        "wireTo": [
+          240,
+          170
+        ],
+        "bodySide": "+y"
+      },
+      {
+        "page": "P2",
+        "net": "GND",
+        "flagId": "2f6eab8dc52e58a2",
+        "anchor": [
+          400,
+          320
+        ],
+        "rot": 0,
+        "wireId": "15e65973f064af8c",
+        "wireTo": [
+          400,
+          295
+        ],
+        "bodySide": "-y"
+      },
+      {
+        "page": "P2",
+        "net": "GND",
+        "flagId": "c12fbf80e191cc14",
+        "anchor": [
+          380,
+          580
+        ],
+        "rot": 0,
+        "wireId": "0a132a11e61deb1d",
+        "wireTo": [
+          380,
+          550
+        ],
+        "bodySide": "-y"
+      },
+      {
+        "page": "P2",
+        "net": "+3V3",
+        "flagId": "ee3a407968427c8b",
+        "anchor": [
+          230,
+          500
+        ],
+        "rot": 0,
+        "wireId": "0cdf3b6c3b938a64",
+        "wireTo": [
+          230,
+          520
+        ],
+        "bodySide": "+y"
+      },
+      {
+        "page": "P2",
+        "net": "+3V3",
+        "flagId": "a2eb924db51ca29d",
+        "anchor": [
+          230,
+          620
+        ],
+        "rot": 0,
+        "wireId": "341a1b208f68a9ab",
+        "wireTo": [
+          230,
+          640
+        ],
+        "bodySide": "+y"
+      },
+      {
+        "page": "P2",
+        "net": "+3V3",
+        "flagId": "10f1e23480724c77",
+        "anchor": [
+          440,
+          470
+        ],
+        "rot": 0,
+        "wireId": "0b69bd0995626a27",
+        "wireTo": [
+          440,
+          490
+        ],
+        "bodySide": "+y"
+      },
+      {
+        "page": "P3",
+        "net": "+5V",
+        "flagId": "3197b9db8b9ba1aa",
+        "anchor": [
+          300,
+          210
+        ],
+        "rot": 0,
+        "wireId": "9cb60bfd8e185228",
+        "wireTo": [
+          300,
+          235
+        ],
+        "bodySide": "+y"
+      },
+      {
+        "page": "P3",
+        "net": "+3V3",
+        "flagId": "eab3bb53ffb59101",
+        "anchor": [
+          330,
+          225
+        ],
+        "rot": 0,
+        "wireId": "9114062b1e6f49a3",
+        "wireTo": [
+          330,
+          245
+        ],
+        "bodySide": "+y"
+      }
+    ]
+  },
+  "issue2_internalShortPins": {
+    "switches": [
+      {
+        "ref": "SW1",
+        "internalGroups": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        "currentlyNetted": {
+          "1": "EN",
+          "2": "EN",
+          "3": "GND",
+          "4": "GND"
+        },
+        "suggestedCanonical": {
+          "1": "EN",
+          "3": "GND",
+          "2": "NC",
+          "4": "NC"
+        }
+      },
+      {
+        "ref": "SW2",
+        "internalGroups": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        "currentlyNetted": {
+          "1": "IO9",
+          "2": "IO9",
+          "3": "GND",
+          "4": "GND"
+        },
+        "suggestedCanonical": {
+          "1": "IO9",
+          "3": "GND",
+          "2": "NC",
+          "4": "NC"
+        }
+      }
+    ],
+    "currentConnectionCount": 101,
+    "expectedAfterUsingOnePinPerInternalGroup": 97,
+    "expectedNcPinsAfter": [
+      "J1.A8",
+      "J1.B8",
+      "SW1.2",
+      "SW1.4",
+      "SW2.2",
+      "SW2.4"
+    ],
+    "note": "1-2 / 3-4 internally shorted per user; do not externally bridge; unused pin explicitly NC"
+  },
+  "issue3_unnecessaryDoglegToFlag": {
+    "singlePinOnlyBentGroups": 10,
+    "items": [
+      {
+        "page": "P1",
+        "net": "GND",
+        "flagId": "6aa01f8d6f7c2b76",
+        "anchor": [
+          180,
+          310
+        ],
+        "rot": 0,
+        "wireId": "d7669c8d6b086ebc",
+        "pin": "J1.B1A12",
+        "segments": [
+          [
+            180,
+            310,
+            180,
+            270
+          ],
+          [
+            180,
+            270,
+            180,
+            270
+          ],
+          [
+            180,
+            270,
+            130,
+            270
+          ]
+        ]
+      },
+      {
+        "page": "P1",
+        "net": "GND",
+        "flagId": "5c762c06d51121e9",
+        "anchor": [
+          200,
+          145
+        ],
+        "rot": 0,
+        "wireId": "e95b9ed5ee093ef6",
+        "pin": "J1.A1B12",
+        "segments": [
+          [
+            200,
+            145,
+            200,
+            160
+          ],
+          [
+            200,
+            160,
+            200,
+            160
+          ],
+          [
+            200,
+            160,
+            130,
+            160
+          ]
+        ]
+      },
+      {
+        "page": "P1",
+        "net": "+5V",
+        "flagId": "0d42f6ff93fcec89",
+        "anchor": [
+          240,
+          150
+        ],
+        "rot": 0,
+        "wireId": "c9f310c4f2b2f7ab",
+        "pin": "J1.A4B9",
+        "segments": [
+          [
+            240,
+            150,
+            240,
+            170
+          ],
+          [
+            240,
+            170,
+            240,
+            170
+          ],
+          [
+            240,
+            170,
+            130,
+            170
+          ]
+        ]
+      },
+      {
+        "page": "P1",
+        "net": "+5V",
+        "flagId": "c61d0c4e73e67b82",
+        "anchor": [
+          230,
+          310
+        ],
+        "rot": 0,
+        "wireId": "67ee9cd45720c9c9",
+        "pin": "J1.B4A9",
+        "segments": [
+          [
+            230,
+            310,
+            200,
+            310
+          ],
+          [
+            200,
+            310,
+            200,
+            310
+          ],
+          [
+            200,
+            310,
+            200,
+            260
+          ],
+          [
+            200,
+            260,
+            200,
+            260
+          ],
+          [
+            200,
+            260,
+            130,
+            260
+          ]
+        ]
+      },
+      {
+        "page": "P2",
+        "net": "GND",
+        "flagId": "2f6eab8dc52e58a2",
+        "anchor": [
+          400,
+          320
+        ],
+        "rot": 0,
+        "wireId": "15e65973f064af8c",
+        "pin": "U1.19",
+        "segments": [
+          [
+            400,
+            320,
+            400,
+            295
+          ],
+          [
+            400,
+            295,
+            400,
+            295
+          ],
+          [
+            400,
+            295,
+            360,
+            295
+          ]
+        ]
+      },
+      {
+        "page": "P2",
+        "net": "GND",
+        "flagId": "ac4336a7347a99ca",
+        "anchor": [
+          250,
+          190
+        ],
+        "rot": 0,
+        "wireId": "b52146c4e20ac1e3",
+        "pin": "U1.9",
+        "segments": [
+          [
+            250,
+            190,
+            250,
+            205
+          ],
+          [
+            250,
+            205,
+            250,
+            205
+          ],
+          [
+            250,
+            205,
+            280,
+            205
+          ]
+        ]
+      },
+      {
+        "page": "P2",
+        "net": "+3V3",
+        "flagId": "ee3a407968427c8b",
+        "anchor": [
+          230,
+          500
+        ],
+        "rot": 0,
+        "wireId": "0cdf3b6c3b938a64",
+        "pin": "R7.1",
+        "segments": [
+          [
+            230,
+            500,
+            230,
+            520
+          ],
+          [
+            230,
+            520,
+            230,
+            520
+          ],
+          [
+            230,
+            520,
+            260,
+            520
+          ]
+        ]
+      },
+      {
+        "page": "P2",
+        "net": "+3V3",
+        "flagId": "a2eb924db51ca29d",
+        "anchor": [
+          230,
+          620
+        ],
+        "rot": 0,
+        "wireId": "341a1b208f68a9ab",
+        "pin": "R10.1",
+        "segments": [
+          [
+            230,
+            620,
+            230,
+            640
+          ],
+          [
+            230,
+            640,
+            230,
+            640
+          ],
+          [
+            230,
+            640,
+            260,
+            640
+          ]
+        ]
+      },
+      {
+        "page": "P3",
+        "net": "+5V",
+        "flagId": "3197b9db8b9ba1aa",
+        "anchor": [
+          300,
+          210
+        ],
+        "rot": 0,
+        "wireId": "9cb60bfd8e185228",
+        "pin": "J2.1",
+        "segments": [
+          [
+            300,
+            210,
+            300,
+            235
+          ],
+          [
+            300,
+            235,
+            300,
+            235
+          ],
+          [
+            300,
+            235,
+            270,
+            235
+          ]
+        ]
+      },
+      {
+        "page": "P3",
+        "net": "+3V3",
+        "flagId": "eab3bb53ffb59101",
+        "anchor": [
+          330,
+          225
+        ],
+        "rot": 0,
+        "wireId": "9114062b1e6f49a3",
+        "pin": "J2.2",
+        "segments": [
+          [
+            330,
+            225,
+            330,
+            245
+          ],
+          [
+            330,
+            245,
+            330,
+            245
+          ],
+          [
+            330,
+            245,
+            270,
+            245
+          ]
+        ]
+      }
+    ],
+    "additionalBentGroupsAfterIssue2": [
+      "P1 J1 shell GND groups g_shell_top/g_shell_bottom (2 pins each now)",
+      "P2 SW1/SW2 GND groups g_sw1_gnd/g_sw2_gnd (2 pins each now)"
+    ],
+    "multiPinBentGroupsRequiringJustification": [
+      "P1 g_out_3v3 (shared by U2.2/U2.4 and C2/C4)",
+      "P2 g_strap_pwr (shared R8/R9)",
+      "P2 g_3v3_mcu (shared U1.1/C5/C6)"
+    ]
+  },
+  "issue4_capacitorsInverted": {
+    "count": 7,
+    "allRot90": true,
+    "allPin1BelowGnd": true,
+    "items": [
+      {
+        "ref": "C1",
+        "page": "USB-C供电与LDO",
+        "anchor": [
+          220,
+          610
+        ],
+        "rotation": 90,
+        "pin1": [
+          220,
+          590
+        ],
+        "net1": "+5V",
+        "pin2": [
+          220,
+          630
+        ],
+        "net2": "GND",
+        "pin1AbovePin2": false
+      },
+      {
+        "ref": "C3",
+        "page": "USB-C供电与LDO",
+        "anchor": [
+          260,
+          610
+        ],
+        "rotation": 90,
+        "pin1": [
+          260,
+          590
+        ],
+        "net1": "+5V",
+        "pin2": [
+          260,
+          630
+        ],
+        "net2": "GND",
+        "pin1AbovePin2": false
+      },
+      {
+        "ref": "C2",
+        "page": "USB-C供电与LDO",
+        "anchor": [
+          600,
+          620
+        ],
+        "rotation": 90,
+        "pin1": [
+          600,
+          600
+        ],
+        "net1": "+3V3",
+        "pin2": [
+          600,
+          640
+        ],
+        "net2": "GND",
+        "pin1AbovePin2": false
+      },
+      {
+        "ref": "C4",
+        "page": "USB-C供电与LDO",
+        "anchor": [
+          640,
+          620
+        ],
+        "rotation": 90,
+        "pin1": [
+          640,
+          600
+        ],
+        "net1": "+3V3",
+        "pin2": [
+          640,
+          640
+        ],
+        "net2": "GND",
+        "pin1AbovePin2": false
+      },
+      {
+        "ref": "C5",
+        "page": "主控与下载复位",
+        "anchor": [
+          300,
+          160
+        ],
+        "rotation": 90,
+        "pin1": [
+          300,
+          140
+        ],
+        "net1": "+3V3",
+        "pin2": [
+          300,
+          180
+        ],
+        "net2": "GND",
+        "pin1AbovePin2": false
+      },
+      {
+        "ref": "C6",
+        "page": "主控与下载复位",
+        "anchor": [
+          340,
+          160
+        ],
+        "rotation": 90,
+        "pin1": [
+          340,
+          140
+        ],
+        "net1": "+3V3",
+        "pin2": [
+          340,
+          180
+        ],
+        "net2": "GND",
+        "pin1AbovePin2": false
+      },
+      {
+        "ref": "C7",
+        "page": "主控与下载复位",
+        "anchor": [
+          380,
+          530
+        ],
+        "rotation": 90,
+        "pin1": [
+          380,
+          510
+        ],
+        "net1": "EN",
+        "pin2": [
+          380,
+          550
+        ],
+        "net2": "GND",
+        "pin1AbovePin2": false
+      }
+    ],
+    "expected": "cap pin1 (power/signal) at higher screen y than pin2 (GND); standard rot270 for these left/right-pin symbols; decoupling cap should hang below its power rail"
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "esp32c3-pre-P3",
+  "ts": 1797711056634,
+  "page": {
+   "uuid": "5b869a2dce54fc2d",
+   "name": "扩展排针与指示"
+  },
+  "doc": {
+   "wireCount": 0,
+   "segCount": 0,
+   "componentCount": 1,
+   "labelCount": 0,
+   "netCount": 0,
+   "connCount": 0
+  },
+  "netMap": {},
+  "wires": [],
+  "labels": [],
+  "comps": [
+   {
+    "id": "91972347c520c510"
+   }
+  ],
+  "drc": {
+   "total": 0,
+   "byType": {}
+  }
+ },
+ "logs": [],
+ "durationMs": 1874
+}

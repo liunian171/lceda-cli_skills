@@ -51,8 +51,9 @@ const code = fs.readFileSync(composedPath, 'utf8');
 const PINS_BY_LCSC = {
   C21190: [{ n: '1', x: -20, y: 0 }, { n: '2', x: 20, y: 0 }],
   C12624: [{ n: '1', x: -20, y: 0 }, { n: '2', x: 20, y: 0 }],
+  C318884: [{ n: '1', x: -20, y: 20 }, { n: '2', x: 20, y: 20 }, { n: '3', x: -20, y: -20 }, { n: '4', x: 20, y: -20 }],
 };
-const DEV_NAMES = { C21190: '0603WAF1001T5E', C12624: 'KT-0603G' };
+const DEV_NAMES = { C21190: '0603WAF1001T5E', C12624: 'KT-0603G', C318884: 'TS-1187A-B-A-B' };
 
 function rot(dx, dy, r) {
   r = ((Number(r) % 360) + 360) % 360;
@@ -64,7 +65,7 @@ function rot(dx, dy, r) {
 
 function makeMock(opts = {}) {
   const state = { comps: [], wires: [], attrs: [], nextId: 1, saveCount: 0, drcItems: (opts.drcBefore || []).slice() };
-  const calls = { componentAdd: [], wireCreate: [], netFlagCreate: [], attrModify: [], save: 0, drc: 0 };
+  const calls = { componentAdd: [], wireCreate: [], netFlagCreate: [], attrModify: [], ncSet: [], save: 0, drc: 0 };
   const nextId = (p) => p + (state.nextId++);
   let srcSeq = 1;
 
@@ -74,9 +75,9 @@ function makeMock(opts = {}) {
     const id = nextId('c');
     const lcsc = String(args.libraryUuid || '').replace(/^lib-/, '');
     const basePins = (opts.pinsByLcsc && opts.pinsByLcsc[lcsc]) || PINS_BY_LCSC[lcsc] || [];
-    const pins = basePins.map((p) => {
+    const pins = basePins.map((p, pi) => {
       const [rx, ry] = rot(p.x, p.y, args.rotation || 0);
-      return { pinNumber: p.n, x: args.x + rx, y: args.y + ry };
+      return { pinNumber: p.n, x: args.x + rx, y: args.y + ry, primitiveId: id + '-e' + (pi + 1), noConnected: false };
     });
     state.comps.push({ primitiveId: id, componentType: 'component', designator: args.designator, x: args.x, y: args.y, rotation: args.rotation || 0, pins, lcsc });
     state.attrs.push({ primitiveId: nextId('a'), parentPrimitiveId: id, key: 'Supplier Part', value: lcsc, valueVisible: true, x: args.x, y: args.y, rotation: 0 });
@@ -138,7 +139,10 @@ function makeMock(opts = {}) {
       })),
       getAllPinsByPrimitiveId: async (id) => {
         const c = state.comps.find((x) => x.primitiveId === id);
-        return c ? c.pins.map((p) => ({ ...p })) : [];
+        return c ? c.pins.map((p) => ({
+          pinNumber: p.pinNumber, x: p.x, y: p.y,
+          primitiveId: p.primitiveId, noConnected: p.noConnected === true,
+        })) : [];
       },
       createNetFlag: async (type, net, x, y, r, visible) => {
         calls.netFlagCreate.push({ type, net, x, y, rot: r, visible });
@@ -146,6 +150,28 @@ function makeMock(opts = {}) {
         state.comps.push({ primitiveId: id, componentType: 'netflag', net, x, y, rotation: r, pins: [{ pinNumber: '1', x, y }] });
         state.attrs.push({ primitiveId: nextId('a'), parentPrimitiveId: id, key: 'Name', value: net, valueVisible: type === 'Power', x, y, rotation: 0 });
         return { primitiveId: id };
+      },
+    },
+    sch_SourcePin: {
+      setNoConnect: async (args) => {
+        calls.ncSet.push(JSON.parse(JSON.stringify(args)));
+        const comp = state.comps.find((c) => c.primitiveId === args.primitiveId);
+        if (opts.failNcThrowFor && comp && comp.pins.some((p) => p.primitiveId === args.pinId && opts.failNcThrowFor.includes(comp.designator + '.' + p.pinNumber))) {
+          throw new Error('mock setNoConnect throw');
+        }
+        const pin = comp && comp.pins.find((p) => p.primitiveId === args.pinId);
+        if (!comp || !pin) return { ok: false, error: { code: 'PIN_NOT_FOUND', message: 'mock pin not found for ' + args.pinId } };
+        const refPin = comp.designator + '.' + pin.pinNumber;
+        if (opts.failNcFor && opts.failNcFor.includes(refPin)) {
+          return { ok: false, error: { code: 'SET_NC_FAILED', message: 'mock nc failure for ' + refPin } };
+        }
+        if (!(opts.ncNoOpFor && opts.ncNoOpFor.includes(refPin))) pin.noConnected = args.noConnect !== false;
+        return { ok: true, value: { primitiveId: args.primitiveId, pinId: args.pinId, noConnect: pin.noConnected } };
+      },
+      getGeometry: async (args) => {
+        const comp = state.comps.find((c) => c.primitiveId === args.primitiveId);
+        if (!comp) return { ok: false, value: [] };
+        return { ok: true, value: comp.pins.map((p) => ({ pinNumber: p.pinNumber, pinId: p.primitiveId })) };
       },
     },
     sch_PrimitiveWire: {
@@ -210,6 +236,9 @@ const out = { scenario };
         : scenario === 'drc_new' ? { drcAfter: [{ type: 'warn', rule: 'NEW_RULE', net: 'LED_A', primitives: ['x'] }] }
           : scenario === 'page_mismatch' ? { pageName: 'P9' }
             : scenario === 'wire_fail' ? { failWireAt: 1 }
+              : scenario === 'nc_fail' ? { failNcFor: ['SW1.2'] }
+                : scenario === 'nc_throw' ? { failNcThrowFor: ['SW1.4'] }
+                  : scenario === 'nc_readback_false' ? { ncNoOpFor: ['SW1.2'] }
               : {},
   );
   try {
@@ -222,12 +251,16 @@ const out = { scenario };
     comps: mock.state.comps.length, wires: mock.state.wires.length, attrs: mock.state.attrs.length, saves: mock.state.saveCount,
   };
 
-  if (scenario === 'keep' || scenario === 'keep_tampered') {
+  if (scenario === 'keep' || scenario === 'keep_tampered' || scenario === 'keep_nc' || scenario === 'keep_nc_tampered') {
     if (scenario === 'keep_tampered') {
       const led = mock.state.comps.find((c) => c.designator === 'LED1');
       led.x += 20;
       const lab = mock.state.attrs.find((a) => a.key === 'Name' && a.value === 'LED_A');
       lab.x += 10;
+    }
+    if (scenario === 'keep_nc_tampered') {
+      const sw = mock.state.comps.find((c) => c.designator === 'SW1');
+      sw.pins.find((p) => p.pinNumber === '2').noConnected = false;
     }
     try {
       out.second = await runner(mock.eda);
@@ -237,7 +270,7 @@ const out = { scenario };
     out.callsAfterSecond = JSON.parse(JSON.stringify(mock.calls));
   }
   out.finalState = {
-    comps: mock.state.comps.map((c) => ({ id: c.primitiveId, type: c.componentType, des: c.designator || null, net: c.net || null, x: c.x, y: c.y, rot: c.rotation })),
+    comps: mock.state.comps.map((c) => ({ id: c.primitiveId, type: c.componentType, des: c.designator || null, net: c.net || null, x: c.x, y: c.y, rot: c.rotation, pins: (c.pins || []).map((p) => ({ n: p.pinNumber, id: p.primitiveId || null, nc: p.noConnected === true })) })),
     wires: mock.state.wires.map((w) => ({ id: w.primitiveId, net: w.net, segs: w.segs })),
     attrs: mock.state.attrs.map((a) => ({ id: a.primitiveId, parent: a.parentPrimitiveId, key: a.key, value: a.value, vis: a.valueVisible, x: a.x, y: a.y, rot: a.rotation })),
     saves: mock.state.saveCount,
@@ -257,6 +290,93 @@ def run_cli(*args, cwd=None):
 
 def load_example_raw():
     return json.loads(EXAMPLE_SPEC.read_text(encoding="utf-8"))
+
+
+def load_nc_raw():
+    """4-pin tact switch with internal shorts [["1","2"],["3","4"]]: representative pins wired, the others explicit NC."""
+    return {
+        "schema": "lceda-cluster-spec-v1",
+        "id": "sw_nc",
+        "name": "内部短接按键 + 显式 NC 簇",
+        "page": 1,
+        "pageName": "P1",
+        "schematicName": "Schematic1",
+        "box": [80, 80, 300, 220],
+        "components": [
+            {
+                "ref": "SW1",
+                "partKey": "SW_TACT_4P",
+                "lcsc": "C318884",
+                "name": "TS-1187A-B-A-B",
+                "x": 200,
+                "y": 150,
+                "rotation": 0,
+                "role": "trigger switch",
+                "internalConnectedPins": [["1", "2"], ["3", "4"]],
+                "pins": [
+                    {"n": "1", "x": -20, "y": 20},
+                    {"n": "2", "x": 20, "y": 20},
+                    {"n": "3", "x": -20, "y": -20},
+                    {"n": "4", "x": 20, "y": -20},
+                ],
+            }
+        ],
+        "nets": [
+            {"name": "+5V", "members": ["SW1.1"], "type": "power"},
+            {"name": "GND", "members": ["SW1.3"], "type": "ground"},
+        ],
+        "wires": [
+            {"key": "w_sw1", "net": "+5V", "segments": [[140, 170, 180, 170]]},
+            {"key": "w_sw3", "net": "GND", "segments": [[140, 130, 180, 130]]},
+        ],
+        "flags": [
+            {"key": "f_5v", "type": "Power", "net": "+5V", "x": 140, "y": 170, "rot": 0, "showName": True},
+            {"key": "f_gnd", "type": "Ground", "net": "GND", "x": 140, "y": 130, "rot": 0, "showName": True},
+        ],
+        "labels": [],
+        "ncPins": ["SW1.2", "SW1.4"],
+    }
+
+
+def load_cap_raw():
+    """Vertical decoupling cap rot270: pin1 (160,160) +5V above pin2 (160,120) GND; two straight flag stubs."""
+    return {
+        "schema": "lceda-cluster-spec-v1",
+        "id": "cap_pol",
+        "name": "去耦电容极性",
+        "page": 1,
+        "pageName": "P1",
+        "box": [60, 60, 260, 220],
+        "components": [
+            {
+                "ref": "C1",
+                "partKey": "C_100N",
+                "lcsc": "C1591",
+                "name": "100nF",
+                "x": 160,
+                "y": 140,
+                "rotation": 270,
+                "kind": "cap",
+                "pins": [
+                    {"n": "1", "x": -20, "y": 0},
+                    {"n": "2", "x": 20, "y": 0},
+                ],
+            }
+        ],
+        "nets": [
+            {"name": "+5V", "members": ["C1.1"], "type": "power"},
+            {"name": "GND", "members": ["C1.2"], "type": "ground"},
+        ],
+        "wires": [
+            {"key": "w_c1_5v", "net": "+5V", "segments": [[160, 160, 160, 200]]},
+            {"key": "w_c1_gnd", "net": "GND", "segments": [[160, 120, 160, 80]]},
+        ],
+        "flags": [
+            {"key": "f_5v", "type": "Power", "net": "+5V", "x": 160, "y": 200, "rot": 0, "showName": True},
+            {"key": "f_gnd", "type": "Ground", "net": "GND", "x": 160, "y": 80, "rot": 0, "showName": True},
+        ],
+        "labels": [],
+    }
 
 
 def embedded_spec(src_text: str):
@@ -300,6 +420,42 @@ class TestSpecNormalization(unittest.TestCase):
         self.assertEqual([(f["key"], f["type"], f["showName"]) for f in spec["flags"]],
                          [("f_5v", "Power", True), ("f_gnd", "Ground", True)])
         self.assertEqual(spec["labels"], [{"net": "LED_A", "x": 230, "y": 180, "rot": 0, "wire": "w_led_a"}])
+        # L-077 optional fields are always present in normalized output (empty by default = backward compatible)
+        self.assertEqual(spec["ncPins"], [])
+        self.assertEqual(spec["netMembers"], {"+5V": ["R1.1"], "LED_A": ["R1.2", "LED1.2"], "GND": ["LED1.1"]})
+        self.assertEqual([c["internalConnectedPins"] for c in spec["components"]], [[], []])
+
+    def test_nc_and_internal_metadata_are_preserved(self):
+        raw = load_nc_raw()
+        spec, errors, warnings = cg.normalize_and_validate(raw)
+        self.assertEqual(errors, [], errors)
+        self.assertEqual(warnings, [])
+        self.assertEqual(spec["ncPins"], ["SW1.2", "SW1.4"])
+        self.assertEqual(spec["netMembers"], {"+5V": ["SW1.1"], "GND": ["SW1.3"]})
+        sw = spec["components"][0]
+        self.assertEqual(sw["internalConnectedPins"], [["1", "2"], ["3", "4"]])
+        # pins stay in the unrotated symbol frame; worldPins are what the checks/runtime use
+        self.assertEqual([(p["n"], p["x"], p["y"]) for p in sw["worldPins"]],
+                         [("1", 180, 170), ("2", 220, 170), ("3", 180, 130), ("4", 220, 130)])
+        # NC pins are not members of any net in the normalized output
+        members = {m for ms in spec["netMembers"].values() for m in ms}
+        self.assertEqual(members, {"SW1.1", "SW1.3"})
+        self.assertFalse(any(nc in members for nc in spec["ncPins"]))
+
+    def test_valid_cap_polarity_and_note_survive_normalization(self):
+        spec, errors, warnings = cg.normalize_and_validate(load_cap_raw())
+        self.assertEqual(errors, [], errors)
+        self.assertEqual(warnings, [])
+        c1 = spec["components"][0]
+        self.assertEqual(c1["kind"], "cap")
+        self.assertEqual([(p["n"], p["x"], p["y"]) for p in c1["worldPins"]], [("1", 160, 160), ("2", 160, 120)])
+        # wires[].note is preserved for multi-segment justification / review
+        raw = load_nc_raw()
+        raw["wires"][0]["note"] = "rule15-①: multi-pin same-net tree"
+        spec, errors, _warnings = cg.normalize_and_validate(raw)
+        self.assertEqual(errors, [], errors)
+        self.assertEqual(spec["wires"][0]["note"], "rule15-①: multi-pin same-net tree")
+        self.assertNotIn("note", spec["wires"][1])
 
     def test_rotation_math(self):
         self.assertEqual(cg._rotate_ccw(20, 0, 0), (20, 0))
@@ -374,6 +530,84 @@ class TestSpecNormalization(unittest.TestCase):
                 _spec, errors, _warnings = mut(fn)
                 rules = {e["rule"] for e in errors}
                 self.assertIn(expected_rule, rules, f"{name}: expected {expected_rule}, got {sorted(rules)}")
+
+    def test_l077_new_negative_rules(self):
+        cases = []
+
+        def add(name, rule, base, fn):
+            cases.append((name, rule, base, fn))
+
+        def nc(fn):
+            raw = load_nc_raw()
+            fn(raw)
+            return raw
+
+        def ex(fn):
+            raw = load_example_raw()
+            fn(raw)
+            return raw
+
+        def cap(fn):
+            raw = load_cap_raw()
+            fn(raw)
+            return raw
+
+        add("nc pin also in net", "NC_PIN_IN_NET", nc, lambda r: r["nets"][1]["members"].append("SW1.4"))
+        add("nc unknown pin", "NC_UNKNOWN_PIN", nc, lambda r: r["ncPins"].append("SW1.9"))
+        add("nc duplicate", "NC_PIN_DUPLICATE", nc, lambda r: r["ncPins"].append("SW1.2"))
+        add("nc bad format", "NC_PIN_FORMAT", nc, lambda r: r["ncPins"].append("SW1"))
+        add("nc touched by wire", "NC_PIN_ON_WIRE", nc, lambda r: r["wires"].append({"key": "w_nc", "net": "GND", "segments": [[220, 170, 220, 150]]}))
+        add("internal short two pins in nets", "INTERNAL_SHORT_MULTIPLE_CONNECTED", nc,
+            lambda r: (r["nets"][0].__setitem__("members", ["SW1.1", "SW1.2"]), r.__setitem__("ncPins", ["SW1.4"])))
+        add("internal short leftover pin not NC", "INTERNAL_SHORT_PIN_NOT_NC", nc, lambda r: r.__setitem__("ncPins", ["SW1.2"]))
+        add("internal short two pins in one wire group", "INTERNAL_SHORT_SAME_WIRE_GROUP", nc,
+            lambda r: r["wires"][0].__setitem__("segments", [[140, 170, 180, 170], [180, 170, 180, 190], [180, 190, 220, 190], [220, 190, 220, 170]]))
+        add("internal short unknown pin", "INTERNAL_SHORT_UNKNOWN_PIN", nc,
+            lambda r: r["components"][0].__setitem__("internalConnectedPins", [["1", "9"], ["3", "4"]]))
+        add("internal short bad meta", "INTERNAL_SHORT_BAD_META", nc,
+            lambda r: r["components"][0].__setitem__("internalConnectedPins", [["1"], ["3", "4"]]))
+        add("same component pin direct segment", "SAME_COMPONENT_PIN_SHORT", ex,
+            lambda r: r["wires"][2].__setitem__("segments", [[300, 180, 260, 180]]))
+        add("cap polarity reversed (rot90 world pins)", "CAP_POLARITY_REVERSED", cap,
+            lambda r: r["components"][0].__setitem__("rotation", 90))
+        add("cap horizontal world pins", "CAP_NOT_VERTICAL", cap,
+            lambda r: r["components"][0].__setitem__("rotation", 0))
+        add("flag body overlaps incoming vertical wire", "FLAG_BODY_OVERLAPS_WIRE", nc,
+            lambda r: r["wires"][0].__setitem__("segments", [[140, 190, 140, 170]]))
+        add("single pin single flag dogleg", "FLAG_UNNECESSARY_DOGLEG", nc,
+            lambda r: r["wires"][0].__setitem__("segments", [[180, 170, 160, 170], [160, 170, 160, 150], [160, 150, 140, 150], [140, 150, 140, 170]]))
+        add("single pin single flag stub shorter than 20", "FLAG_STUB_TOO_SHORT", nc,
+            lambda r: (r["flags"][0].__setitem__("x", 170), r["wires"][0].__setitem__("segments", [[170, 170, 180, 170]])))
+
+        for name, expected_rule, base, fn in cases:
+            with self.subTest(case=name):
+                _spec, errors, _warnings = cg.normalize_and_validate(base(fn))
+                rules = {e["rule"] for e in errors}
+                self.assertIn(expected_rule, rules, f"{name}: expected {expected_rule}, got {sorted(rules)}")
+
+    def test_note_only_cosmetic_dogleg_warns_for_multi_pin_tree(self):
+        # Two pins + one flag tree with 3 segments: missing note is a warning (not an error), cosmetic note is weak.
+        raw = load_cap_raw()
+        raw["components"].append({
+            "ref": "R1", "partKey": "R_1K", "lcsc": "C21190", "name": "1k", "x": 160, "y": 180, "rotation": 0,
+            "kind": "resistor", "pins": [{"n": "1", "x": -20, "y": 0}, {"n": "2", "x": 20, "y": 0}],
+        })
+        # R1 rot0 world pins: 1=(140,180), 2=(180,180). Wire +5V tree: R1.2(180,180)+C1.1(160,160) -> flag(160,200)
+        raw["nets"][0]["members"] = ["C1.1", "R1.2"]
+        raw["wires"][0] = {"key": "w_c1_5v", "net": "+5V", "segments": [[160, 160, 160, 180], [160, 180, 180, 180], [160, 180, 160, 200]]}
+        spec, errors, warnings = cg.normalize_and_validate(raw)
+        self.assertEqual(errors, [], errors)
+        self.assertIn("DOGLEG_NOTE_MISSING", [w["rule"] for w in warnings])
+        raw["wires"][0]["note"] = "对齐"
+        _spec, errors, warnings = cg.normalize_and_validate(raw)
+        self.assertEqual(errors, [], errors)
+        self.assertIn("DOGLEG_NOTE_WEAK", [w["rule"] for w in warnings])
+        raw["wires"][0]["note"] = "rule15-①: multi-pin same-net tree (C1.1 + R1.2 shared +5V)"
+        spec, errors, warnings = cg.normalize_and_validate(raw)
+        self.assertEqual(errors, [], errors)
+        self.assertNotIn("DOGLEG_NOTE_MISSING", [w["rule"] for w in warnings])
+        self.assertNotIn("DOGLEG_NOTE_WEAK", [w["rule"] for w in warnings])
+        self.assertEqual(spec["wires"][0]["note"], "rule15-①: multi-pin same-net tree (C1.1 + R1.2 shared +5V)")
 
     def test_label_off_wire_is_warning_not_error(self):
         raw = load_example_raw()
@@ -464,6 +698,19 @@ class TestGenerateAndCompose(unittest.TestCase):
             "FLAG_READBACK",
             "DRC_NEW",
             "out.saved = saveOk",
+            # L-077 new static preflight + NC write/readback hooks
+            "pf.assertSymbols(SPEC.flags, wireEndpoints, plannedPins, pfGroups)",
+            "pf.assertSameComponentPinSegments(pfGroups, SPEC.components)",
+            "pf.assertCapPolarity(SPEC.components, netsDetailed, groundNets)",
+            "pf.assertNcPins(SPEC.components, netsDetailed, ncList, pfGroups)",
+            "pf.assertInternalShortPins(SPEC.components, netsDetailed, ncList, pfGroups)",
+            "pf.assertFlagStubs(SPEC.flags, pfGroups, SPEC.components)",
+            "eda.sch_SourcePin.setNoConnect({",
+            "NC_SET_FAILED",
+            "NC_READBACK_MISMATCH",
+            "NC_READBACK_UNAVAILABLE",
+            "KEEP_NC_MISMATCH",
+            "out.ncOps.push(",
         ]:
             self.assertIn(needle, src, f"missing in generated src: {needle}")
 
@@ -760,6 +1007,114 @@ class TestMockRuntime(unittest.TestCase):
         flags = {f["key"]: f for f in r["readback"]["flags"]}
         self.assertTrue(flags["f_5v"]["names"][0]["vis"])
         self.assertFalse(flags["f_gnd"]["names"][0]["vis"])
+
+    # ------------------------------------------------------------------ #
+    # L-077: explicit NC pins + internal-short metadata at runtime (mock EDA only)
+    # ------------------------------------------------------------------ #
+    def generate_composed(self, name, raw):
+        spec_path = self.tmp / f"{name}.json"
+        spec_path.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+        src = self.tmp / f"{name}.src.js"
+        js = self.tmp / f"{name}.js"
+        proc = run_cli("--spec", spec_path, "--out", src, "--compose", js)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        summary = json.loads(proc.stdout)
+        self.assertTrue(summary["ok"], summary)
+        return src, js, summary
+
+    def test_create_sets_nc_pins_after_pin_verify_and_reads_back(self):
+        src, js, _summary = self.generate_composed("sw-nc", load_nc_raw())
+        d = self.run_scenario("create", composed=js)
+        r = d["first"]
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(r["mode"], "CREATE")
+        self.assertTrue(r["saved"])
+        self.assertFalse(r["aborted"])
+        self.assertEqual(r["errors"], [])
+        self.assertEqual([c["ref"] for c in r["created"]["components"]], ["SW1"])
+        comp_id = r["created"]["components"][0]["id"]
+        self.assertEqual([o["pin"] for o in r["ncOps"]], ["SW1.2", "SW1.4"])
+        self.assertTrue(all(o["ok"] for o in r["ncOps"]))
+        self.assertTrue(all(o["componentId"] == comp_id for o in r["ncOps"]))
+        # pin.primitiveId is already "<compId>-eN" in the mock (same full format as real EDA / set-nc.js pinId)
+        self.assertEqual([o["pinId"] for o in r["ncOps"]], [comp_id + "-e2", comp_id + "-e4"])
+        calls = d["callsAfterFirst"]
+        self.assertEqual(len(calls["ncSet"]), 2)
+        for call, op in zip(calls["ncSet"], r["ncOps"]):
+            self.assertEqual(call["projectId"], "mock-project-uuid")
+            self.assertEqual(call["schematicName"], "Schematic1")
+            self.assertEqual(call["pageName"], "P1")
+            self.assertEqual(call["primitiveId"], comp_id)
+            self.assertEqual(call["pinId"], op["pinId"])
+            self.assertIs(call["noConnect"], True)
+        # NC pins never get wires or nets: only the two representative-pin flag stubs are created
+        self.assertEqual([w["net"] for w in calls["wireCreate"]], ["+5V", "GND"])
+        self.assertEqual([w["segs"] for w in calls["wireCreate"]], [[[140, 170, 180, 170]], [[140, 130, 180, 130]]])
+        self.assertEqual([f["net"] for f in calls["netFlagCreate"]], ["+5V", "GND"])
+        self.assertEqual(calls["save"], 1)
+        self.assertTrue(r["okAllNc"])
+        self.assertEqual([(x["pin"], x["noConnected"], x["ok"]) for x in r["readback"]["ncPins"]],
+                         [("SW1.2", True, True), ("SW1.4", True, True)])
+        self.assertEqual(r["drc"], {"before": 0, "after": 0, "items": [], "newItems": []})
+        fs = d["finalState"]
+        sw = [c for c in fs["comps"] if c["des"] == "SW1"][0]
+        self.assertEqual({p["n"]: p["nc"] for p in sw["pins"]}, {"1": False, "2": True, "3": False, "4": True})
+        # The generated SPEC carries ncPins / internalConnectedPins / netMembers (NC pins not in netMembers)
+        emb = embedded_spec(src.read_text(encoding="utf-8"))
+        norm, errors, _warnings = cg.normalize_and_validate(load_nc_raw())
+        self.assertEqual(errors, [])
+        self.assertEqual(emb, norm)
+        self.assertEqual(emb["ncPins"], ["SW1.2", "SW1.4"])
+        self.assertEqual(emb["components"][0]["internalConnectedPins"], [["1", "2"], ["3", "4"]])
+        self.assertEqual(emb["netMembers"], {"+5V": ["SW1.1"], "GND": ["SW1.3"]})
+
+    def test_keep_verifies_nc_readonly_and_detects_tampering(self):
+        _src, js, _summary = self.generate_composed("sw-nc", load_nc_raw())
+        d = self.run_scenario("keep_nc", composed=js)
+        first, second = d["first"], d["second"]
+        self.assertTrue(first["ok"], first["errors"])
+        self.assertTrue(second["ok"], second["errors"])
+        self.assertEqual(second["mode"], "KEEP")
+        self.assertTrue(second["keepVerified"])
+        self.assertFalse(second["saved"])
+        self.assertEqual([(n["pin"], n["noConnected"], n["ok"]) for n in second["keep"]["ncPins"]],
+                         [("SW1.2", True, True), ("SW1.4", True, True)])
+        self.assertEqual(len(d["callsAfterSecond"]["ncSet"]), 2)  # KEEP never re-writes NC
+        self.assertEqual(d["callsAfterSecond"]["save"], 1)
+        self.assertEqual(d["callsAfterSecond"]["wireCreate"], d["callsAfterFirst"]["wireCreate"])
+        self.assertEqual(d["callsAfterSecond"]["componentAdd"], d["callsAfterFirst"]["componentAdd"])
+
+        d2 = self.run_scenario("keep_nc_tampered", composed=js)
+        self.assertTrue(d2["first"]["ok"], d2["first"]["errors"])
+        second2 = d2["second"]
+        self.assertFalse(second2["ok"])
+        self.assertEqual(second2["mode"], "KEEP")
+        self.assertFalse(second2["keepVerified"])
+        self.assertIn("KEEP_NC_MISMATCH", {e["rule"] for e in second2["errors"]})
+        self.assertEqual(len(d2["callsAfterSecond"]["ncSet"]), 2)
+        self.assertEqual(d2["callsAfterSecond"]["save"], 1)
+
+    def test_nc_failures_abort_before_wires_and_save(self):
+        _src, js, _summary = self.generate_composed("sw-nc", load_nc_raw())
+        for scenario, rule, expected_nc_calls in [
+            ("nc_fail", "NC_SET_FAILED", 1),
+            ("nc_throw", "NC_SET_FAILED", 2),
+            ("nc_readback_false", "NC_READBACK_MISMATCH", 2),
+        ]:
+            with self.subTest(scenario=scenario):
+                d = self.run_scenario(scenario, composed=js)
+                r = d["first"]
+                self.assertFalse(r["ok"])
+                self.assertTrue(r["aborted"])
+                self.assertFalse(r["saved"])
+                self.assertIn(rule, {e["rule"] for e in r["errors"]})
+                calls = self.call_counts(d["callsAfterFirst"])
+                self.assertEqual(calls["componentAdd"], 1)
+                self.assertEqual(calls["ncSet"], expected_nc_calls)
+                self.assertEqual(calls["wireCreate"], 0)
+                self.assertEqual(calls["netFlagCreate"], 0)
+                self.assertEqual(calls["save"], 0)
+                self.assertEqual(d["stateAfterFirst"]["wires"], 0)
 
 
 if __name__ == "__main__":

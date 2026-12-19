@@ -441,3 +441,42 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 - **B-12 / E31（C1/C6 竖放）已收口**：`design/uno-c1c6-accept.json` PASS，blind B4=0；final snapshot `local-after-e31-p1.json`（25 wire/47 API seg/20 comp/32 label/38 net/137 conn/DRC1 warn）；图见 `design/shots/uno-e31-*`。
 - **B-13 / E32（共享断言/模板）已完成**：`scripts/lib/preflight.js` + `preflight.test.cjs` PASS + composer + template。
 - **B-14 / E34** L-072 已修：C6/C7 `Name`→`={Value}`，四页 DRC 0，netMap/wires 全等；证据 `e34-apply-result.json`、`after-e34-P*`。B-15/E35 采用 `--lenient` 口径。B-16/E36 L-075 已收口。
+
+---
+
+## T. ESP32-C3 最小系统板原理图收尾后的未验项（2026-12-20，L-076）
+
+### B-19 · ESP32-C3 原理图已验收，但 PCB/热/EMC/制造未做 → E40
+
+**现象/边界**（只登记，不自动修）：独立新工程 `ESP32-C3 最小系统板 · 原理图`（UUID `d800722d…`）的 4 页原理图已完成；26 个真实 LCSC 器件、25 网络/101 连接、四页 DRC 0、P1–P3 `round-accept` PASS、重开持久化与 GUI 图框/明细表策略通过。证据 `design/esp32c3-minimal/final-verification.json`、`docs/log.md` L-076。但仅验证了原理图数据与 EDA 行为：
+
+1. 未做 PCB 布局布线、射频/天线净空、参考平面、EMC/ESD/浪涌、USB 眼图或样机上电/下载/RF/热实测；WROOM-02 天线 net keepout 仅作为后续 PCB 要求记录。
+2. AMS1117-3.3 在 5V→3.3V/0.5A（模组手册写外部供电应可 0.5A）时约 0.85W 热耗散需热降额/铜皮或重新选型评估；目前只根据 1A 标称选型，不是热签核。
+3. USB-C VBUS 输入未加 PTC/防倒灌，CC/DP/DM 未加 ESD/TVS；22Ω 为常用串阻取值，不是 USB 眼图通过依据。
+4. 未做嘉立创 BOM/制造文件/Gerber/坐标/3D 导出与封装签核；`bom.csv` 仅真实料号映射的工程 BOM；`B-18/E38` 的通用流水线其他限制仍未逐项关闭。
+5. C7=1µF（C15849）按 WROOM-02 数据手册 §9 的 EN RC 推荐更换并回读 EN/GND 正确；该 RC 实际上电时序未在样机实测。
+
+**出处**：`design/esp32c3-minimal/README.md §5`、`design/esp32c3-minimal/final-verification.json`（`unverified`）、`docs/build-journal-esp32c3-minimal.md` 审查五问、L-076。
+**引出待解决流程**：**E40 · ESP32-C3 最小系统板后续硬件/制造签核**。状态：**未开始 · 不自动执行**，等用户选定后再做 PCB/热/ESD/制造等。
+
+---
+
+## U. ESP32-C3 原理图用户反馈审查（2026-12-20，L-077）
+
+### B-20 · 四类原理图可读性/器件语义缺陷 + 规范/脚本缺口 → E41
+
+**现象（只登记，未修复）**：当前工程（与 L-076 终态一致）存在用户指出的四类问题，且上轮 DRC/netMap/gate 全部通过仍未拦住：
+
+1. **netflag 默认方向压线**：30 个 netflag 中 12 个的符号本体与锚点处竖直来线同侧（GND 6、+3V3 4、+5V 2）；`preflight.assertSymbols` 不查来线/本体半平面，wire-audit/coincide 也不查。例 GND@(70,120) rot180、GND@(370,680) rot0、+5V@(240,150) rot0、+3V3@(230,500) rot0。
+2. **内部短接按键被外部并线**：SW1/SW2 的 1–2、3–4 分别内部短接；当前 SW1/SW2 四脚全部进网，共 4 个冗余引脚连接（101 vs canonical 97），显式 NC 仅 J1.A8/B8。cluster-spec/cluster_generator 无 NC 字段，P86-1 将“离脚节点桥接”写成推荐规避，共享 preflight 无“同器件两脚直连段丢弃”检查（只在 ESP32 专用 gen 有）。
+3. **可直连 flag 被加折线**：10 个单引脚+单 flag 组无谓折线：J1.B1A12/A1B12/A4B9/B4A9、U1.9/U1.19、R7.1/R10.1 的 +3V3、J2.1 +5V/J2.2 +3V3；另有 4 组由冗余并线造成的双脚组（SW1/SW2 GND、J1 上下壳 GND）。规范未定义“直连优先/折线例外”；AGENTS 15/17 只写短线+符号，P81 标签成列被误用为 flag 绕行理由。
+4. **7/7 电容上下颠倒**：C1–C7 全 rot90，pin1（+5V/+3V3/EN）在 y-up 画布上低于 pin2（GND），GND 在上；库 cap pin1=(-20,0)，正确应为 rot270。根因：ESP32 gen 硬编码 90、通用 `selection_to_wiring.resolve_rotation` 默认 90 且注释写“pin1 up”与 R90 公式相反、`preflight.assertOrientations` 只查 90/270 不查网络极性。
+
+**系统缺口**：expected-netmap 来自同一设计输入，自证循环把冗余 4 脚固化为“正确 101”；缺可读性/极性的机判和 NC/internalConnectedPins 元数据；P86-1 需要撤回/更正；文档 AGENTS 18/P81 与 generic 默认 rot90 冲突。
+
+**出处**：`design/esp32c3-minimal/review/{REVIEW.md,findings.json,current-P*.json,current-flags.json}`、`docs/log.md` L-077、P86（待更正）。
+**引出待解决流程**：**E41 · 四类问题整改 + 规范/脚本补强**（建议包 A 当前工程按簇重画到 97 连接/6 NC + B 修订 AGENTS 15/17/18/19 / generic / P86 + C 补 schema/preflight/generator/审计/测试并重建证据）。状态：**未开始 · 不自动执行**，等用户选定后再做。
+
+### B-20 收口（2026-12-20，L-078；用户批准 E41 A/B/C 并多子代理并行）
+
+用户回复“可以，然后多个子代理一起来提高效率”。E41 已执行并由 lead 集成验收：当前工程备份后同路径干净重建，四页真实落盘，**25 网 / 97 canonical 连接 / 6 NC / DRC 0**；`round-accept --max-drc 0 --allow-net-diff 4` 三页 PASS（diff 仅预期移除 SW 冗余 4 脚）；独立 live 审计 flagOverlap 12→0、单脚 flag 折线 0、电容极性违例 7→0、内部短接冗余 4→0；重开四页 doc/netMap/wires 全等，GUI 最终 4 页；Node preflight PASS、Python 全量 296 tests OK。规范 AGENTS/generic/P86/P87 与 preflight/schema/generator/selection_to_wiring/README 均已更新。产出见 `design/esp32c3-minimal/final-verification.json`、`evidence/e41-final/*`、README、构建日志 §6、L-078、P87。**状态：E41 已完成；B-20 收口。** 仍未做的事项保留在 B-19/E40（PCB/热/EMC/ESD/制造）。通用流水线 committed `examples/pipeline/ldo-led` 旧 rot90 派生文件未重生成（动态测试通过），作为遗留边界记 README §5。

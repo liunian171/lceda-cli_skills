@@ -1,0 +1,297 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "c32-j3",
+  "name": "J3 扩展排针（GND/IO6–IO10/UART）",
+  "page": 3,
+  "pageName": "扩展排针与指示",
+  "title": "1x8 排针 PZ254V-11-08P（C492407，rot180，引脚朝右）；引脚顺序：GND,IO6,IO7,IO8,IO9,IO10,RXD,TXD",
+  "projectId": "d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa",
+  "pageUuid": "394c8e9db00ce82c",
+  "schematicName": "Schematic1",
+  "box": [
+    650,
+    70,
+    1130,
+    390
+  ],
+  "margin": 20,
+  "components": [
+    {
+      "ref": "J3",
+      "partKey": "HDR_8",
+      "lcsc": "C492407",
+      "name": "PZ254V-11-08P",
+      "x": 820,
+      "y": 280,
+      "rotation": 180,
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 35,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": -20,
+          "y": 25,
+          "side": "left"
+        },
+        {
+          "n": "3",
+          "name": "3",
+          "x": -20,
+          "y": 15,
+          "side": "left"
+        },
+        {
+          "n": "4",
+          "name": "4",
+          "x": -20,
+          "y": 5,
+          "side": "left"
+        },
+        {
+          "n": "5",
+          "name": "5",
+          "x": -20,
+          "y": -5,
+          "side": "left"
+        },
+        {
+          "n": "6",
+          "name": "6",
+          "x": -20,
+          "y": -15,
+          "side": "left"
+        },
+        {
+          "n": "7",
+          "name": "7",
+          "x": -20,
+          "y": -25,
+          "side": "left"
+        },
+        {
+          "n": "8",
+          "name": "8",
+          "x": -20,
+          "y": -35,
+          "side": "left"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "GND",
+      "members": [
+        "J3.1"
+      ]
+    },
+    {
+      "name": "IO6",
+      "members": [
+        "J3.2"
+      ]
+    },
+    {
+      "name": "IO7",
+      "members": [
+        "J3.3"
+      ]
+    },
+    {
+      "name": "IO8",
+      "members": [
+        "J3.4"
+      ]
+    },
+    {
+      "name": "IO9",
+      "members": [
+        "J3.5"
+      ]
+    },
+    {
+      "name": "IO10",
+      "members": [
+        "J3.6"
+      ]
+    },
+    {
+      "name": "RXD",
+      "members": [
+        "J3.7"
+      ]
+    },
+    {
+      "name": "TXD",
+      "members": [
+        "J3.8"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "key": "g_j3_gnd",
+      "net": "GND",
+      "segments": [
+        [
+          840,
+          245,
+          980,
+          245
+        ]
+      ]
+    },
+    {
+      "key": "g_j3_io6",
+      "net": "IO6",
+      "segments": [
+        [
+          840,
+          255,
+          930,
+          255
+        ]
+      ]
+    },
+    {
+      "key": "g_j3_io7",
+      "net": "IO7",
+      "segments": [
+        [
+          840,
+          265,
+          930,
+          265
+        ]
+      ]
+    },
+    {
+      "key": "g_j3_io8",
+      "net": "IO8",
+      "segments": [
+        [
+          840,
+          275,
+          930,
+          275
+        ]
+      ]
+    },
+    {
+      "key": "g_j3_io9",
+      "net": "IO9",
+      "segments": [
+        [
+          840,
+          285,
+          930,
+          285
+        ]
+      ]
+    },
+    {
+      "key": "g_j3_io10",
+      "net": "IO10",
+      "segments": [
+        [
+          840,
+          295,
+          930,
+          295
+        ]
+      ]
+    },
+    {
+      "key": "g_j3_rxd",
+      "net": "RXD",
+      "segments": [
+        [
+          840,
+          305,
+          930,
+          305
+        ]
+      ]
+    },
+    {
+      "key": "g_j3_txd",
+      "net": "TXD",
+      "segments": [
+        [
+          840,
+          315,
+          930,
+          315
+        ]
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "key": "f_j3_gnd",
+      "type": "Ground",
+      "net": "GND",
+      "x": 980,
+      "y": 245,
+      "rot": 180,
+      "showName": true
+    }
+  ],
+  "labels": [
+    {
+      "wire": "g_j3_io6",
+      "net": "IO6",
+      "x": 930,
+      "y": 255,
+      "rot": 0
+    },
+    {
+      "wire": "g_j3_io7",
+      "net": "IO7",
+      "x": 930,
+      "y": 265,
+      "rot": 0
+    },
+    {
+      "wire": "g_j3_io8",
+      "net": "IO8",
+      "x": 930,
+      "y": 275,
+      "rot": 0
+    },
+    {
+      "wire": "g_j3_io9",
+      "net": "IO9",
+      "x": 930,
+      "y": 285,
+      "rot": 0
+    },
+    {
+      "wire": "g_j3_io10",
+      "net": "IO10",
+      "x": 930,
+      "y": 295,
+      "rot": 0
+    },
+    {
+      "wire": "g_j3_rxd",
+      "net": "RXD",
+      "x": 930,
+      "y": 305,
+      "rot": 0
+    },
+    {
+      "wire": "g_j3_txd",
+      "net": "TXD",
+      "x": 930,
+      "y": 315,
+      "rot": 0
+    }
+  ]
+}

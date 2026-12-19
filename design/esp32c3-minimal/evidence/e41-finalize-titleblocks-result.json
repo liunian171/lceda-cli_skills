@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "pages": [
+   {
+    "tag": "P1",
+    "name": "USB-C供电与LDO",
+    "before": true,
+    "want": false,
+    "mod": true,
+    "save": true,
+    "after": false
+   },
+   {
+    "tag": "P2",
+    "name": "主控与下载复位",
+    "before": true,
+    "want": false,
+    "mod": true,
+    "save": true,
+    "after": false
+   },
+   {
+    "tag": "P3",
+    "name": "扩展排针与指示",
+    "before": true,
+    "want": false,
+    "mod": true,
+    "save": true,
+    "after": false
+   },
+   {
+    "tag": "P4",
+    "name": "项目明细表",
+    "before": true,
+    "want": true,
+    "mod": null,
+    "save": true,
+    "after": true
+   }
+  ],
+  "errors": []
+ },
+ "logs": [],
+ "durationMs": 13426
+}

@@ -1,0 +1,450 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "steps": [
+   {
+    "k": "delWire",
+    "key": "g_out_3v3",
+    "id": "0a96d8d37e827a2a",
+    "r": true
+   },
+   {
+    "k": "delWire",
+    "key": "g_out_gnd",
+    "id": "c390ff0ae2ce17a8",
+    "r": true
+   },
+   {
+    "k": "delWire",
+    "key": "g_a1b12",
+    "id": "647f38239185d824",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "key": "f_out_3v3",
+    "id": "1b1b24c00be0cea9",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "key": "f_out_gnd",
+    "id": "60a102ac9f5a22a6",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "key": "f_a1b12",
+    "id": "5dad26790ba0e1bf",
+    "r": true
+   },
+   {
+    "k": "hideWireName",
+    "key": "g_out_3v3",
+    "wireId": "73992731fbac415a",
+    "attrId": "f0aab18473c2b26b"
+   },
+   {
+    "k": "showFlagName",
+    "key": "f_out_3v3",
+    "flagId": "67cad7250d960d4a",
+    "attrId": "113b34c2674d5730",
+    "x": 740,
+    "y": 610
+   },
+   {
+    "k": "hideWireName",
+    "key": "g_out_gnd",
+    "wireId": "582b91251a94f883",
+    "attrId": "cca2c574dfb6411b"
+   },
+   {
+    "k": "showFlagName",
+    "key": "f_out_gnd",
+    "flagId": "f9b3d103ebb8e0bd",
+    "attrId": "2b6657573bf206e4",
+    "x": 740,
+    "y": 665
+   },
+   {
+    "k": "hideWireName",
+    "key": "g_a1b12",
+    "wireId": "f83544fd576081a6",
+    "attrId": "1a2731a90441ab26"
+   },
+   {
+    "k": "showFlagName",
+    "key": "f_a1b12",
+    "flagId": "f499c95fc51b54da",
+    "attrId": "cadfcbbab600b90a",
+    "x": 270,
+    "y": 170
+   },
+   {
+    "k": "movedJ1Attrs"
+   },
+   {
+    "k": "saveP1",
+    "r": true
+   },
+   {
+    "k": "delWire",
+    "key": "g_3v3_mcu",
+    "id": "cb659d04d023e824",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "key": "f_3v3_mcu",
+    "id": "b3d21ab6cf0b46b9",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "key": "f_gnd_u1_pin9",
+    "id": "ed0b4fedd10106d3",
+    "r": true
+   },
+   {
+    "k": "delWire",
+    "key": "g_sw2_gnd",
+    "id": "feabbe0dfdf32747",
+    "r": true
+   },
+   {
+    "k": "delComp",
+    "key": "f_sw2_gnd",
+    "id": "6951e330f68a2d7c",
+    "r": true
+   },
+   {
+    "k": "hideWireName",
+    "key": "g_3v3_mcu",
+    "wireId": "03551fc1d43e6b22",
+    "attrId": "da1748303693c51c"
+   },
+   {
+    "k": "showFlagName",
+    "key": "f_3v3_mcu",
+    "flagId": "50b1da17c704f58f",
+    "attrId": "6f19dad120053a0d",
+    "x": 450,
+    "y": 150
+   },
+   {
+    "k": "showFlagName",
+    "key": "f_gnd_u1_pin9",
+    "flagId": "ac4336a7347a99ca",
+    "attrId": "48cb46c4089c61be",
+    "x": 250,
+    "y": 165
+   },
+   {
+    "k": "hideWireName",
+    "key": "g_sw2_gnd",
+    "wireId": "cb07b76b94c70f89",
+    "attrId": "d94e13c3ec81b00a"
+   },
+   {
+    "k": "showFlagName",
+    "key": "f_sw2_gnd",
+    "flagId": "9da1e756e6c1e816",
+    "attrId": "be0666f3b884a26a",
+    "x": 60,
+    "y": 615
+   },
+   {
+    "k": "saveP2",
+    "r": true
+   }
+  ],
+  "errors": [],
+  "created": {
+   "wires": [
+    {
+     "key": "g_out_3v3",
+     "id": "73992731fbac415a",
+     "net": "+3V3",
+     "segs": [
+      [
+       370,
+       600,
+       340,
+       600
+      ],
+      [
+       340,
+       600,
+       340,
+       730
+      ],
+      [
+       340,
+       730,
+       570,
+       730
+      ],
+      [
+       570,
+       730,
+       570,
+       600
+      ],
+      [
+       570,
+       600,
+       600,
+       600
+      ],
+      [
+       480,
+       600,
+       570,
+       600
+      ],
+      [
+       600,
+       600,
+       640,
+       600
+      ],
+      [
+       640,
+       600,
+       740,
+       600
+      ]
+     ]
+    },
+    {
+     "key": "g_out_gnd",
+     "id": "582b91251a94f883",
+     "net": "GND",
+     "segs": [
+      [
+       600,
+       640,
+       640,
+       640
+      ],
+      [
+       640,
+       640,
+       700,
+       640
+      ],
+      [
+       700,
+       640,
+       700,
+       690
+      ],
+      [
+       700,
+       690,
+       740,
+       690
+      ]
+     ]
+    },
+    {
+     "key": "g_a1b12",
+     "id": "f83544fd576081a6",
+     "net": "GND",
+     "segs": [
+      [
+       130,
+       160,
+       270,
+       160
+      ],
+      [
+       270,
+       160,
+       270,
+       145
+      ]
+     ]
+    },
+    {
+     "key": "g_3v3_mcu",
+     "id": "03551fc1d43e6b22",
+     "net": "+3V3",
+     "segs": [
+      [
+       280,
+       285,
+       190,
+       285
+      ],
+      [
+       190,
+       285,
+       190,
+       140
+      ],
+      [
+       190,
+       140,
+       300,
+       140
+      ],
+      [
+       300,
+       140,
+       340,
+       140
+      ],
+      [
+       340,
+       140,
+       450,
+       140
+      ]
+     ]
+    },
+    {
+     "key": "g_sw2_gnd",
+     "id": "cb07b76b94c70f89",
+     "net": "GND",
+     "segs": [
+      [
+       120,
+       660,
+       120,
+       640
+      ],
+      [
+       160,
+       660,
+       160,
+       640
+      ],
+      [
+       120,
+       640,
+       160,
+       640
+      ],
+      [
+       120,
+       640,
+       60,
+       640
+      ]
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "key": "f_out_3v3",
+     "id": "67cad7250d960d4a",
+     "type": "Power",
+     "net": "+3V3",
+     "x": 740,
+     "y": 600,
+     "rot": 0
+    },
+    {
+     "key": "f_out_gnd",
+     "id": "f9b3d103ebb8e0bd",
+     "type": "Ground",
+     "net": "GND",
+     "x": 740,
+     "y": 690,
+     "rot": 0
+    },
+    {
+     "key": "f_a1b12",
+     "id": "f499c95fc51b54da",
+     "type": "Ground",
+     "net": "GND",
+     "x": 270,
+     "y": 145,
+     "rot": 180
+    },
+    {
+     "key": "f_3v3_mcu",
+     "id": "50b1da17c704f58f",
+     "type": "Power",
+     "net": "+3V3",
+     "x": 450,
+     "y": 140,
+     "rot": 0
+    },
+    {
+     "key": "f_gnd_u1_pin9",
+     "id": "ac4336a7347a99ca",
+     "type": "Ground",
+     "net": "GND",
+     "x": 250,
+     "y": 190,
+     "rot": 0
+    },
+    {
+     "key": "f_sw2_gnd",
+     "id": "9da1e756e6c1e816",
+     "type": "Ground",
+     "net": "GND",
+     "x": 60,
+     "y": 640,
+     "rot": 0
+    }
+   ]
+  },
+  "removed": {
+   "wires": [
+    {
+     "key": "g_out_3v3",
+     "id": "0a96d8d37e827a2a"
+    },
+    {
+     "key": "g_out_gnd",
+     "id": "c390ff0ae2ce17a8"
+    },
+    {
+     "key": "g_a1b12",
+     "id": "647f38239185d824"
+    },
+    {
+     "key": "g_3v3_mcu",
+     "id": "cb659d04d023e824"
+    },
+    {
+     "key": "g_sw2_gnd",
+     "id": "feabbe0dfdf32747"
+    }
+   ],
+   "flags": [
+    {
+     "key": "f_out_3v3",
+     "id": "1b1b24c00be0cea9"
+    },
+    {
+     "key": "f_out_gnd",
+     "id": "60a102ac9f5a22a6"
+    },
+    {
+     "key": "f_a1b12",
+     "id": "5dad26790ba0e1bf"
+    },
+    {
+     "key": "f_3v3_mcu",
+     "id": "b3d21ab6cf0b46b9"
+    },
+    {
+     "key": "f_gnd_u1_pin9",
+     "id": "ed0b4fedd10106d3"
+    },
+    {
+     "key": "f_sw2_gnd",
+     "id": "6951e330f68a2d7c"
+    }
+   ]
+  },
+  "drc": []
+ },
+ "logs": [],
+ "durationMs": 14841
+}

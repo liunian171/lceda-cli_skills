@@ -2,13 +2,13 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | v1.2（2026-12-20；新增 `lceda-connections-v1` 显式连接规格、`lceda-pipeline-run-v1` 运行摘要） |
+| 版本 | v1.3（2026-12-20；L-077 规范修订：netflag 本体背向来线、单脚—单 flag 直连优先、内部短接代表脚+NC、电容按 world pin/网络判极性；对应 AGENTS 15/17/18/19 增补。v1.2 新增 `lceda-connections-v1`、`lceda-pipeline-run-v1`） |
 | 目的 | 把 UNO R3 专用经验抽成**通用输入格式**：任何原理图都能按 `requirements → selection → wiring-plan → 簇级生成器 → page-plan` 走同一条流水线 |
 | Schema | [`schemas/requirements.schema.json`](../schemas/requirements.schema.json)、[`selection.schema.json`](../schemas/selection.schema.json)、[`connections.schema.json`](../schemas/connections.schema.json)、[`cluster-spec.schema.json`](../schemas/cluster-spec.schema.json)、[`wiring-plan.schema.json`](../schemas/wiring-plan.schema.json)、[`page-plan.schema.json`](../schemas/page-plan.schema.json)、[`pipeline-run.schema.json`](../schemas/pipeline-run.schema.json)（JSON Schema draft 2020-12） |
 | 校验器 | [`scripts/design/schema_validate.py`](../scripts/design/schema_validate.py)（纯 Python 标准库，不依赖 `jsonschema`） |
 | 测试 | [`tests/test_schema_validate.py`](../tests/test_schema_validate.py)（195 个用例，`python tests/test_schema_validate.py`） |
 | 相关设计 | [`docs/cluster-to-pages-design.md`](cluster-to-pages-design.md) 第 9 节（page-plan 语义）、[`AGENTS.md`](../AGENTS.md) 硬约束 11~21、[`scripts/lib/preflight.js`](../scripts/lib/preflight.js)、[`scripts/templates/cluster-generator.src.js`](../scripts/templates/cluster-generator.src.js) |
-| 状态 | 格式 + 校验器已实现并测试；**校验通过 ≠ 可写入 EDA**（见第 7 节安全边界）。T1 只读，未调用任何 EDA 写接口 |
+| 状态 | 格式 + 校验器已实现并测试；**校验通过 ≠ 可写入 EDA，更 ≠ 可读性/极性合格**（见第 6 节安全边界与 L-077 审查）。T1 只读，未调用任何 EDA 写接口；v1.3 的几何/极性/NC 条款属规范先行，schema/生成器/preflight 落地状态以整改验收为准 |
 
 > 本文是**数据契约**，不是执行授权。任何写工程的动作仍须用户确认、只在副本上、写前快照、写后回读验收。
 
@@ -58,7 +58,8 @@
   R(270) (x, y) = ( y, -x)
   ```
 
-  实测依据：`design/uno-mp-geom-v6-virtual.json` 的 150 个已放置引脚 **150/150** 满足该式。例：`C5 @(420,570) rot270`，pin1 相对 `(-20,0)` → 世界 `(420,590)`；`C6 @(1000,395) rot270`，pin1 → `(1000,415)`。
+- 实测依据：`design/uno-mp-geom-v6-virtual.json` 的 150 个已放置引脚 **150/150** 满足该式。例：`C5 @(420,570) rot270`，pin1 相对 `(-20,0)` → 世界 `(420,590)`；`C6 @(1000,395) rot270`，pin1 → `(1000,415)`。
+- **电容方向实例（L-077 实测，务必按公式、不要凭记忆）**：本库电容 `pin1=(-20,0)`、`pin2=(20,0)`：`rot90` → pin1 `(0,-20)`（锚点**下方**、屏幕下方）、pin2 `(0,+20)`（上方）；`rot270` → pin1 `(0,+20)`（**上方**）、pin2 `(0,-20)`（下方）。所以“pin1 朝上”要用 **`rot270`**，`rot90` 是 pin1 朝下（GND 在上、非地端正端在下，极性颠倒）。ESP32-C3 审查中 C1–C7 共 7/7 只电容因统一 `rot90` 全部反接。仅把 90 改 270 且保持锚点会对调 pin1/pin2 所接网络；应把本体下移 40（如 C1 `(220,610) rot90` → `(220,570) rot270`，pin1 仍 `(220,590)` 留在 +5V 轨）。
 - 引脚绝对端点（`anchor + R·pin`）不在 5 栅格 → **warning**（`cluster.pin_grid`）；两个引脚绝对坐标重合 → **error**（`cluster.pin_coincide`，AGENTS 11）。
 - `rotation` / `flags[].rot` / `labels[].rot` 取值 `0 | 90 | 180 | 270`。
 
@@ -69,6 +70,7 @@
 - 跨页 / 跨簇同名网络按 EDA 全局网络名连通；**分页不得改网络名**（page-plan 的 `crossPageNets` 只能引用已有名字）。
 - 同一约定也用于 `requirements.connections`、`selection.nets` 与独立的 `lceda-connections-v1` 文档（`connections.schema.json`）：`{name, members:["REF.pin",...], type?}`；成员存在性在对应阶段校验（selection/connections 指向器件引脚，requirements 阶段只查格式）。
 - 校验器**不**自动推导连通性（见 6.5）：`members` 是声明，不是从几何算出来的。
+- **内部短接引脚与 NC（L-077）**：器件引脚若在器件内部短接（如 TS-1187A-B-A-B 四脚轻触按键：1–2、3–4 各自一组），须在 `components[].internalConnectedPins` 登记（如 `[["1","2"],["3","4"]]`）；`nets[].members` 每组只列**一个代表脚**（SW1.1=EN、SW1.3=GND；SW2.1=IO9、SW2.3=GND），同组余脚（SW1.2/SW1.4/SW2.2/SW2.4）列入 `ncPins` 并显式落 `setNoConnect`，**不得把同组两脚都写入同一网络，也不得外部并线/桥接**。NC 脚不参与 `nets`、不得作为导线端点。无内部短接证据的器件不得假设内部短接；同器件两脚并非内部组却必须外部同网时，按 playbook P86-1 最后手段（off-pin 桥接）处理并写明理由。`ncPins`/`internalConnectedPins` 为推荐扩展字段，schema/生成器支持以 L-077 整改验收为准。
 
 ### 2.3 导线 `wires[] = {key, net, segments: [[x1,y1,x2,y2], ...]}`
 
@@ -77,24 +79,27 @@
 - 禁止（error）：重复段（`cluster.segment_duplicate`）、共线重叠（`cluster.segment_overlap`）、**某段端点落在另一段内部**（`cluster.endpoint_on_segment`，T 接 / 短路——分支点必须拆成段端点）、环（`cluster.wire_cycle`）、组不连通（`cluster.wire_disconnected`）。
 - 垂直相交但交点不是任何一段的端点 → 视为无电气接触的交叉，允许（UNO 基线有 8 处已知交叉）。
 - 与生成器的关系（AGENTS 16）：每棵树**首段带 `net`，其余并入段不传 `net`**；整折线一次 `create(segs, net)`；一棵树恰 1 个隐藏 Name（由生成器处理，不在 schema 中重复表达）。
+- **单脚—单 flag 直连优先（L-077）**：一个 `wires[]` 条目若只含 1 个器件引脚与 1 个 netflag，默认必须为**单段直线**：与引脚同 `x`（竖直）或同 `y`（水平）、长度 ≥20、两端点恰为引脚 world 坐标与 flag 锚点，并满足 2.4 的朝向规则。**折线仅允许**：① 同网多脚汇树/分支/合流（≥2 个器件引脚或 ≥2 个需共母线的接点）；② 避障（器件本体/异网引脚/既有异网导线/框边限制）；③ 共用电源/地符号且直连会迫使其他同网脚绕行（须按 AGENTS 17 就近/同侧评估）；④ 共用母线/符号拓扑本身需要。任何折线须在 `wires[].note` 写明允许条件与障碍/拓扑证据；不得为标签成列、躲字或“整齐”加折线（应移动 flag/无源文字或改直连方向）。
 
 ### 2.4 netflag `flags[] = {key, type, net, x, y, rot, showName}`
 
 | 字段 | 约定 |
 |---|---|
 | `type` | `Power`（电源，含 VCC/+5V/+3V3/VIN 等母线）· `Ground` · `AnalogGround` · `ProtectGround` |
-| `rot` | Power rot=0 朝上、引脚在下；Ground 类 rot=0 朝下、引脚在上（rot180 反向）；0/90/180/270 |
+| `rot` | Power `rot0` 本体向 +y（朝上、引脚在下）、`rot180` 本体向 −y（朝下、引脚在上）；Ground 类 `rot0` 本体向 −y（朝下、引脚在上）、`rot180` 本体向 +y（朝上、引脚在下）；0/90/180/270。**最终以“本体背向最后一段来线”判定（见下），不能只看默认 rot0** |
 | `showName` | 布尔；Ground 需显式 `true`；Power 按页面规范（生成器决定可见性，不靠默认值） |
 | `x,y` | 5 栅格；**必须是同网某条 wire 的端点**（`cluster.flag_anchor`），且**不得与任何器件引脚绝对坐标重合**（`cluster.flag_pin_coincide`） |
 | 其它 | `key` 唯一；两个 flag 不得同坐标（`cluster.flag_coincide`）；`net` 必须在 `nets[]` |
 
-电源/地放置规范仍按 AGENTS 15/17：电源同网多脚优先导线成树 + 共享 1 个 `Power`；地就近/同侧各自独立 `Ground` 靠 Global Net Name 连通；不得用普通文本标签代替 netflag。
+**朝向判据（L-077 机判）**：取锚点 `A=(ax,ay)` 处同 WIRE 组的最后一段来线 `P→A`（`P` 为另一端）。竖直来线：`Py<ay`（线在锚点下方、自下而上）→ 本体须朝上：`Power rot0` / `Ground rot180`；`Py>ay`（线在锚点上方、自上而下）→ 本体须朝下：`Power rot180` / `Ground rot0`。**通过条件（本体背向来线）`sign(ay−Py)==sign(bodyDir.y)`，等价于 `sign(Py−ay)==−sign(bodyDir.y)`；压线/同侧违例条件 `sign(Py−ay)==sign(bodyDir.y)`（`P` 与本体在锚点同侧）**；`bodyDir`：Power rot0 `+1` / rot180 `−1`；Ground（含 Analog/Protect）rot0 `−1` / rot180 `+1`。同一锚点多段汇接时任一段不得伸入本体半平面。水平来线（`Py==ay`）：本体竖直（默认 Power rot0 朝上 / Ground rot0 朝下）与来线垂直，不算同侧压线；锚点仍是符号最外端连接点。反例：GND 线从下方上来却用 rot0；Power 线从上方下来却用 rot0。其他旋转或特殊几何须渲染目检并在 `flags[].note` 记录。
+
+电源/地放置规范仍按 AGENTS 15/17：电源同网多脚优先导线成树 + 共享 1 个 `Power`；地就近/同侧各自独立 `Ground` 靠 Global Net Name 连通；不得用普通文本标签代替 netflag。单脚接单 flag 仍必须单段直线（2.3）；共用符号不得成为加折线的理由。
 
 ### 2.5 网络标签 `labels[] = {net, x, y, rot}`
 
 - 5 栅格；`net` 必须在 `nets[]`；`rot` ∈ 0/90/180/270。
 - 两个标签不得坐标重合（`cluster.label_coincide`，error）；标签压器件引脚 / flag → warning；标签不在同网导线上 → warning（`cluster.label_off_wire`）。
-- 标签成列/成行（AGENTS 14）、多分支网络专用 stub（AGENTS 21）、不压字不越框由生成器 preflight 与渲染目检负责；schema 只保证坐标与网名可判。
+- 标签成列/成行（AGENTS 14）、多分支网络专用 stub（AGENTS 21）、不压字不越框由生成器 preflight 与渲染目检负责；schema 只保证坐标与网名可判。**成列/成行只约束信号 Name 标签；Power/Ground netflag 不参与标签列对齐，不得为对齐在 flag 前加折线（AGENTS 15/17）**。
 
 ### 2.6 分区框 `box = [x1,y1,x2,y2]`
 
@@ -161,11 +166,13 @@
 | `components[]` | `ref`, `partKey`, `name`, `x`, `y`, `rotation`, `pins[]` | `lcsc`, `role`, 扩展 |
 | `pins[]` | `n`, `x`, `y` | `name`, `side` |
 | `nets[]` | `name`, `members[]` | `type` |
-| `wires[]` | `key`, `net`, `segments[]`（每段 4 个数字） | `showName`, `labelAt`, 扩展 |
-| `flags[]` | `key`, `type`, `net`, `x`, `y`, `rot`, `showName` | 扩展 |
+| `wires[]` | `key`, `net`, `segments[]`（每段 4 个数字） | `showName`, `labelAt`, `note`（折线理由/障碍或拓扑证据，L-077）, 扩展 |
+| `flags[]` | `key`, `type`, `net`, `x`, `y`, `rot`, `showName` | `note`（特殊旋转/目检说明）, 扩展 |
 | `labels[]` | `net`, `x`, `y`, `rot` | 扩展（如 `key`, `align`） |
+| `ncPins[]`（L-077 推荐扩展，可选） | — | 显式 NC 的 `REF.pin` 数组（如 `["SW1.2","SW1.4","SW2.2","SW2.4"]`）；不得出现在 `nets[].members`/导线端点；落盘须 `setNoConnect` 回读（AGENTS 17/19⑬） |
+| `components[].internalConnectedPins`（L-077 推荐扩展，可选） | — | 内部短接组，如 `[["1","2"],["3","4"]]`；每组至多一个脚入网（AGENTS 17/19⑬） |
 
-语义规则见第 2 节；错误/告警清单见 6.2。
+语义规则见第 2 节；错误/告警清单见 6.2。`ncPins` / `internalConnectedPins` 的 schema 声明与生成器/回读支持以 L-077 整改验收为准；在落地前可先作为扩展字段记录，但不得据此宣称已由 schema 强制。
 
 ### 3.4 `lceda-wiring-plan-v1`（[`wiring-plan.schema.json`](../schemas/wiring-plan.schema.json)）
 
@@ -353,11 +360,11 @@
       "wires": [
         {"key": "w_r1_5v", "net": "+5V", "segments": [[40, 60, 20, 60]]},
         {"key": "w_led_a", "net": "LED_A", "segments": [[80, 60, 100, 60]]},
-        {"key": "w_gnd", "net": "GND", "segments": [[140, 60, 160, 60], [160, 60, 160, 40]]}
+        {"key": "w_gnd", "net": "GND", "segments": [[140, 60, 160, 60]]}
       ],
       "flags": [
         {"key": "F_5V", "type": "Power", "net": "+5V", "x": 20, "y": 60, "rot": 0, "showName": true},
-        {"key": "F_GND", "type": "Ground", "net": "GND", "x": 160, "y": 40, "rot": 0, "showName": true}
+        {"key": "F_GND", "type": "Ground", "net": "GND", "x": 160, "y": 60, "rot": 0, "showName": true}
       ],
       "labels": [{"net": "LED_A", "x": 90, "y": 60, "rot": 0}]
     },
@@ -385,7 +392,9 @@
 }
 ```
 
-坐标自检：R1.1 世界 `(40,60)` = 导线 `w_r1_5v` 起点；R1.2 `(80,60)` ↔ D1.1 `(100,60)` 由 `w_led_a` 相连；D1.2 `(140,60)` → `(160,60)` → `(160,40)` = `F_GND` 锚点；`F_5V` 锚点 `(20,60)` 是 `w_r1_5v` 端点且不压器件引脚；标签 `(90,60)` 在 `w_led_a` 上。
+坐标自检：R1.1 世界 `(40,60)` = 导线 `w_r1_5v` 起点；R1.2 `(80,60)` ↔ D1.1 `(100,60)` 由 `w_led_a` 相连；D1.2 `(140,60)` → `(160,60)` = `F_GND` 锚点（单段直连，水平来线、Ground rot0 本体朝下，不与来线同侧）；`F_5V` 锚点 `(20,60)` 是 `w_r1_5v` 端点且不压器件引脚；标签 `(90,60)` 在 `w_led_a` 上。
+
+> L-077 修订说明：本示例 `w_gnd` 已由旧两段折线改为单段直连（`D1.2(140,60)→F_GND(160,60)`），以符合“单脚—单 flag 默认单段直线”；`tests/test_schema_validate.py` 的 `make_cluster_led()` 夹具同步由测试 owner 负责（若某时点仍保留旧折线 `[[140,60,160,60],[160,60,160,40]]`、`F_GND@(160,40)`，那只是 schema 结构回归数据，不代表推荐布线）。
 
 ### 4.5 `05-page-plan.json`
 
@@ -505,8 +514,8 @@ python scripts/design/schema_validate.py --recursive examples               # �
 
 1. **格式与校验通过只是离线第一道闸**，不代表可写入 EDA、不代表业务成功；`invoke` 的 `ok:true` 也只代表 JS 跑完。
 2. **原件只读、写操作只在副本**；写前必须有完整备份 + `snapshot.js` 四件套基线 + `page-plan` 预检；单写者串行、不并发写；用户确认后才执行（E37 未授权前只读）。
-3. **生成期断言先于写**（AGENTS 19/20）：任何落盘脚本在调用 `create/modify/save` 前必须用 `scripts/lib/preflight.js` 断言 5 栅格、正交非零、组语义（首段带 net/并入段不带）、冲突、重合、符号（类型/朝向/锚点）、朝向（电容竖直、电阻横向）、标签成列、不越框；`errors[]` 非空立即中止（不 create、不 save）。本校验器**不替代** preflight，只做更早的离线 schema/语义拦截。
-4. **写后必须回读验收**：源 LINE 真几何（`wire-graph-audit.js`）、`wire-audit.js`、`check-coincide`、`blind-check`、`round-accept.py`、`netMap` 逐键 diff、DRC、`renderRegion` 目检、重开复核；写操作后立即回读不可信（Source 异步 1~2 秒）。
+3. **生成期断言先于写**（AGENTS 19/20）：任何落盘脚本在调用 `create/modify/save` 前必须用 `scripts/lib/preflight.js` 断言 5 栅格、正交非零、组语义（首段带 net/并入段不带）、冲突、重合、符号（类型/rot 枚举/文字偏移/锚点）、朝向（电容竖直、电阻横向）、标签成列、不越框；并按 L-077 增补断言 **netflag 本体背向最后一段来线、单脚—单 flag 单段直线、电容按 world pin 与网络判极性（非地端在上、GND 在下）、内部短接 canonical+NC 回读、折线理由**（AGENTS 19 ⑩~⑮）；`errors[]` 非空立即中止（不 create、不 save）。本校验器**不替代** preflight，只做更早的离线 schema/语义拦截；上述新增断言的共享实现以整改验收为准。
+4. **写后必须回读验收**：源 LINE 真几何（`wire-graph-audit.js`）、`wire-audit.js`、`check-coincide`、`blind-check`、`round-accept.py`、`netMap` 逐键 diff、DRC、`renderRegion` 目检、重开复核；写操作后立即回读不可信（Source 异步 1~2 秒）。**L-077：真落盘 ≠ 可读性/极性合格**——`netMap` 与 expected 一致 + DRC 0 + `round-accept` PASS 仍可能同时存在 flag 本体压线、电容上下颠倒、无意义折线、内部短接脚外部并线；必须叠加 ⑩~⑭ 机判与渲染目检，且 expected 连接数按 canonical（内部短接余脚不计入必需连接）生成，避免 expected 自证循环。审查证据见 `design/esp32c3-minimal/review/REVIEW.md`。
 5. **不修改用户原始工程、不自动执行 E37 或任何新 E 编号、不虚构 API**；`AnalogGround`/`ProtectGround` 写入与几何未实测（E26），落盘前先探针。
 6. **不编造料号**：`lcsc` 无证据写 `null` 或记入 `unresolved`；`C000000` 只能作明确标注的示例占位。
 7. T1 本次只新增 `schemas/`、`scripts/design/schema_validate.py`、`tests/test_schema_validate.py`、`docs/generic-schematic-format.md`；未改 EDA 工程、未改 `docs/log.md` / `docs/execution-plan.md` / `docs/cli-playbook.md` / 其他 agent 文件。
@@ -559,6 +568,7 @@ python scripts/design/schema_validate.py --recursive examples               # �
 - 校验器不验证「wire 首端是否正好落在引脚世界坐标上」；这依赖 T4 抽取与 T5 生成期断言 + 落盘后 `wire-audit`/`netMap`/DRC 验收。
 - 跨页网络清单必须由 wiring-plan 实算（成员出现在 ≥2 页）后写入 page-plan；校验器只做 warning 级一致性检查。
 - 未验证：真实 EDA 写入（T1 只读）；T2~T5 的端到端联合运行由 lead 集成验收。
+- **L-077 规范修订（v1.3）的落地边界**：`ncPins`/`internalConnectedPins` 的 schema 字段、共享 preflight 的 flag 本体/直连/电容极性/内部短接检查、`selection_to_wiring` 电容默认方向（旧默认 `rot90` 与本库 `pin1=(-20,0)` 组合会 pin1 朝下）与示例夹具同步，均属另行整改验收项；在这些实现验收前，schema 校验 PASS 不代表上述条款已检查。本轮仅修订规范文档，ESP32-C3 工程未修复（L-077 审查结论）。
 
 ### 7.5 联调实测（2026-12-20，只读）
 

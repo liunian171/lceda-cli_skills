@@ -1,0 +1,154 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "esp32c3-after-c23",
+  "ts": 1797711090872,
+  "page": {
+   "uuid": "ba72b7c35aca512b",
+   "name": "主控与下载复位"
+  },
+  "doc": {
+   "wireCount": 4,
+   "segCount": 4,
+   "componentCount": 3,
+   "labelCount": 6,
+   "netCount": 4,
+   "connCount": 4
+  },
+  "netMap": {
+   "USB_DP_IN": [
+    "R3.1"
+   ],
+   "USB_DP": [
+    "R3.2"
+   ],
+   "USB_DM_IN": [
+    "R4.1"
+   ],
+   "USB_DM": [
+    "R4.2"
+   ]
+  },
+  "wires": [
+   {
+    "id": "3dafab1b82655a3e",
+    "net": "USB_DP_IN",
+    "segs": [
+     [
+      860,
+      160,
+      800,
+      160
+     ]
+    ]
+   },
+   {
+    "id": "b558630d6c8853e2",
+    "net": "USB_DP",
+    "segs": [
+     [
+      960,
+      160,
+      900,
+      160
+     ]
+    ]
+   },
+   {
+    "id": "7559d63e205c00b2",
+    "net": "USB_DM_IN",
+    "segs": [
+     [
+      860,
+      210,
+      800,
+      210
+     ]
+    ]
+   },
+   {
+    "id": "ccbd408b209ce38a",
+    "net": "USB_DM",
+    "segs": [
+     [
+      960,
+      210,
+      900,
+      210
+     ]
+    ]
+   }
+  ],
+  "labels": [
+   {
+    "id": "2ff247efd752dc7f",
+    "key": "Name",
+    "text": "={Value}",
+    "x": 870,
+    "y": 145,
+    "parent": "8e822c852bb49c2d"
+   },
+   {
+    "id": "6ab9279617107f39",
+    "key": "Name",
+    "text": "={Value}",
+    "x": 870,
+    "y": 195,
+    "parent": "e7e2efd66a8d4f85"
+   },
+   {
+    "id": "db0b7e2503c6812c",
+    "key": "Name",
+    "text": "USB_DP_IN",
+    "x": 800,
+    "y": 160,
+    "parent": "3dafab1b82655a3e"
+   },
+   {
+    "id": "37a67d016278d79f",
+    "key": "Name",
+    "text": "USB_DP",
+    "x": 960,
+    "y": 160,
+    "parent": "b558630d6c8853e2"
+   },
+   {
+    "id": "a42ca6ffe59d8049",
+    "key": "Name",
+    "text": "USB_DM_IN",
+    "x": 800,
+    "y": 210,
+    "parent": "7559d63e205c00b2"
+   },
+   {
+    "id": "d61d68aaad83a008",
+    "key": "Name",
+    "text": "USB_DM",
+    "x": 960,
+    "y": 210,
+    "parent": "ccbd408b209ce38a"
+   }
+  ],
+  "comps": [
+   {
+    "id": "4908c9bc5502b8f5"
+   },
+   {
+    "id": "8e822c852bb49c2d",
+    "des": "R3"
+   },
+   {
+    "id": "e7e2efd66a8d4f85",
+    "des": "R4"
+   }
+  ],
+  "drc": {
+   "total": 4,
+   "byType": {
+    "warn": 4
+   }
+  }
+ },
+ "logs": [],
+ "durationMs": 1352
+}

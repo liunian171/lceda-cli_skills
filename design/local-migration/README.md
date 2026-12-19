@@ -9,11 +9,13 @@
 |---|---|
 | 来源备份 | `design/cloud-backups/20261219-201640/50890104__Arduino UNO R3 最小系统板 · 原理图.epro2`（1,365,286 B） |
 | 原云端工程 UUID | `50890104b60a4ad58b9ec7504028c606`（仅作来源标识） |
-| 新本地工程 UUID | `0fe460a73ae2be7d0ed879ec539371010c3682b490a3a44bfbf89568915cd49b`（本地路径的 SHA-256；不是云端 UUID） |
-| 本地工程目录 | `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local\Arduino UNO R3 最小系统板 · 原理图` |
+| 新本地工程 UUID（当前） | `06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881`（当前路径的本地 SHA-256；P0 后目录被移动） |
+| 本地工程目录（当前） | `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图` |
 | 本地工程索引 | 同目录 `Arduino UNO R3 最小系统板 · 原理图.eprj3` |
 | 导入接口 | `sys_FileManager.importProjectByProjectFile(file, 'EasyEDA Pro', {importOption:'ImportDocument'}, {operation:'Offline Client Local Path', folderPath})` |
 | 脚本 | `scripts/backup/import-cloud-backup-to-local.js`（新建副本，不覆盖同名工程） |
+
+> **路径更正（L-069）**：P0 导入时目录在 `...\LCEDA_WorkSpace\UNO-R3-local\...`，本地 UUID 为 `0fe460a7…`；随后用户把工程移动到 `LCEDA_WorkSpace` 根下，客户端按新路径重算本地 UUID 为 `06510fed…`。活动树 4 页与原内容一致，P0 基线/P1/P2 精确等价结果仍成立；后续快照均使用新 UUID。`summary.json` 的 `previousLocalProject` 保留旧值。
 
 导入前只为读取备份把 `.epro2` 暂存到 EDA 可访问目录（`getEdaPath()\wb-backups\`）；导入后已删除暂存件。
 

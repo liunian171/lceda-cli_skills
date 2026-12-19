@@ -161,7 +161,7 @@ getProjectFileByProjectUuid → .epro2 → base64 → 本地解码
 | 版本 | JLCEDA Pro **4.1.128**.eafc08c8（buildId `v41.2.1-jlc-sa-win-x64.6`，**SaaS 版**） |
 | CLI | 内置于客户端，`lceda-pro.exe`；已加入用户级 PATH |
 | 运行模式 | **HALF_OFFLINE**（2026-12-19 起，`mode query` / L-068）→ 工程在本地，支持云端系统库 |
-| 当前本地工程 | `0fe460a7…`（本地 UUID）→ `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local\Arduino UNO R3 最小系统板 · 原理图`；来源为云端 `50890104…` 的 2026-12-19 备份 |
+| 当前本地工程 | `06510fed…`（本地 UUID；P0 后目录移动，UUID 随路径重算）→ `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`；来源为云端 `50890104…` 的 2026-12-19 备份 |
 | Skill | `~/.workbuddy/skills/easyeda-cli/`（用户级） |
 
 > 历史（2026-12-19 前）：ONLINE 模式下 `getProjectsPaths` / `copyProject` 等本地/离线接口不可用，工程走云端 UUID 寻址；切到 HALF_OFFLINE 后以本地工程路径/本地 UUID 为准。旧云端备份仍保留在 `design/cloud-backups/`。

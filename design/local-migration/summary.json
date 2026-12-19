@@ -9,10 +9,10 @@
     "cloudProjectUuid": "50890104b60a4ad58b9ec7504028c606"
   },
   "localProject": {
-    "uuid": "0fe460a73ae2be7d0ed879ec539371010c3682b490a3a44bfbf89568915cd49b",
+    "uuid": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
     "name": "Arduino UNO R3 最小系统板 · 原理图",
-    "path": "D:\\666WorkSpace\\LCEDA_WorkSpace\\UNO-R3-local\\Arduino UNO R3 最小系统板 · 原理图",
-    "projectFile": "D:\\666WorkSpace\\LCEDA_WorkSpace\\UNO-R3-local\\Arduino UNO R3 最小系统板 · 原理图\\Arduino UNO R3 最小系统板 · 原理图.eprj3",
+    "path": "D:\\666WorkSpace\\LCEDA_WorkSpace\\Arduino UNO R3 最小系统板 · 原理图",
+    "projectFile": "D:\\666WorkSpace\\LCEDA_WorkSpace\\Arduino UNO R3 最小系统板 · 原理图\\Arduino UNO R3 最小系统板 · 原理图.eprj3",
     "activeSchematicUuid": "eb8c348139fa9967",
     "activePcbUuid": "fe8c60b4ce2be218",
     "pages": [
@@ -179,6 +179,19 @@
     "P1/P2 的 wire/label/component ID 集合、导线几何、netMap 与云端旧快照逐项相等；仅 DRC 基线由云端按页 0 条变为本地项目级 1 条 warn。",
     "P1/P2/P3/P4 的本地 netMap 均为 38 nets / 137 connections。",
     "ATTRMATCHCODE 为本地导入后新暴露的 warn（C6/C7），未自动修复，登记为待用户决定。",
-    "目录内保留 11 个 .esch2/2 个 .ecfg 等导入附带文件，但活动工程树只含 4 个图页；不得按文件名直接批量改源文件。"
-  ]
+    "目录内保留 11 个 .esch2/2 个 .ecfg 等导入附带文件，但活动工程树只含 4 个图页；不得按文件名直接批量改源文件。",
+    "P0 之后工程目录被移动到 LCEDA_WorkSpace 根下，本地 UUID 改为 06510fed…；页面 UUID 与内容未变，后续快照均用新 PID。"
+  ],
+  "previousLocalProject": {
+    "uuid": "0fe460a73ae2be7d0ed879ec539371010c3682b490a3a44bfbf89568915cd49b",
+    "path": "D:\\666WorkSpace\\LCEDA_WorkSpace\\UNO-R3-local\\Arduino UNO R3 最小系统板 · 原理图"
+  },
+  "pathChange": {
+    "when": "2026-12-19 P0 后 / E30-E31 前",
+    "from": "D:\\666WorkSpace\\LCEDA_WorkSpace\\UNO-R3-local\\Arduino UNO R3 最小系统板 · 原理图",
+    "to": "D:\\666WorkSpace\\LCEDA_WorkSpace\\Arduino UNO R3 最小系统板 · 原理图",
+    "fromUuid": "0fe460a73ae2be7d0ed879ec539371010c3682b490a3a44bfbf89568915cd49b",
+    "toUuid": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+    "note": "用户移动/重命名本地工程目录；活动树 4 页与原内容一致，P0 基线与 P1/P2 精确等价结论仍成立。新 UUID 是本地绝对路径 SHA-256。"
+  }
 }

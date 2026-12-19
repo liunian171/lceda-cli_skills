@@ -2,7 +2,7 @@
 
 本文件是本工作区（`D:\666WorkSpace\LCEDA\lceda-cli_skills`）的**协作契约**。任何 AI 进入本目录做任务前，先读本文件，再读 `docs/` 下对应文档。
 
-> **当前环境（2026-12-19，L-068）**：运行模式为 `HALF_OFFLINE`；活动工程是本地 `.eprj3` 副本 `0fe460a7…`，位于 `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local\Arduino UNO R3 最小系统板 · 原理图`；本地基线/差异见 `design/local-migration/README.md`。
+> **当前环境（2026-12-19，L-069）**：运行模式为 `HALF_OFFLINE`；活动工程是本地 `.eprj3` 副本 `06510fed…`（P0 后用户移动目录，UUID 随路径重算），位于 `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`；本地基线/差异见 `design/local-migration/README.md`。
 
 ---
 
@@ -173,12 +173,12 @@
    - 滤波/去耦电容（C1/C6/C7 等）优先 `rotation=90/270` 使两脚沿竖直方向：电源脚朝芯片/上方，地脚朝下就近接 `Ground` 符号；参考 P2 U3 簇 `C7 @(150,300) rot270`：pin1(150,320) 接 `+3V3`、pin2(150,280) 就近 `Ground`@(150,260)（L-062）；
    - 电阻、二极管等通常横向（`rotation=0/180`，如 USB 簇 R1~R4 rot180 按连接器脚行对齐）；
    - `sch_PrimitiveComponent.modify(id,{x,y,rotation})` 旋转后引脚坐标与属性文字位置随旋转变化（C7 旋 270 后 Designator 自动到 (165,300)），须按旋转后的实际引脚重取坐标并渲染目检（约束 15/17）；
-   - 存量横向滤波电容**不追溯强改**（P1 C1/C6、P2 C5 等留待重排时按本规范，归 E31 / B-12）。
+   - 存量横向滤波电容已由 **E31（L-069）** 收口：P1 C1/C6 已竖放（rot270），P2 C5 随 E30 重画已竖放；后续新重排同类元件按本条执行。
 19. **生成期断言（落盘前自检，2026-12-19 起）**：
    - 任何写操作脚本（`scripts/build/*`、`scripts/fix/*`）必须在**落盘前**用断言校验硬约束中可机判的条目，断言失败即中止（`errors[]` 非空、不 `create`、不 `save`）；不得依赖事后 `round-accept` / 审计才暴露问题（源头：开源 skill `b02_build.js` 的 `seg()` 5 栅格断言，b01 一次就报出 `off-grid seg 72,525`）；
    - 最小断言集（括号内为对应硬约束）：① **5 栅格**：器件/符号/线段端点 `x%5==0 且 y%5==0`（16，违者 `NETOBJECTONGRID`）；② **正交非零**：每段 `x1==x2 || y1==y2`、长度 >0、无重复段；③ **组语义**：每组首段带 `net`、并入段不传 `net`，一棵树恰 1 条隐藏 Name（16）；④ **冲突**：新线端点/线段不得与既有导线端点重合或接触，替换须先 `remove`（16）；⑤ **重合**：任意两引脚、任意两标签不得 `Δx=0 且 Δy=0`（11，共行/共列允许）；⑥ **符号**：netflag 朝向与文字偏移（`Power` rot0 文字 `y+10`、`Ground` rot0 `y−25`、rot180 `y+25`），符号 pin 不压器件引脚（15/17）；⑦ **朝向**：滤波/去耦电容竖直（rot90/270）、电阻/二极管横向（18，新画/重画适用）；⑧ **标签成列**：同列 `x` 相同、`y` 间距 10、落 5 栅格（14）；⑨ **不越框**：器件/导线/标签落所属分区框内并留边距（12）；
    - 断言失败输出可读的 `errors[]`（含坐标与规则号）；`invoke` 的 `ok:true` 不等于通过，须 `errors.length===0` 且**回读校验**（源 LINE 段数/网名/Name 数/DRC/save）一致才算落盘成功；
-   - 共享断言模块尚未抽出（目前散在 `uno-u3-opt3-p2.js`、`b02_build.js` 等脚本内），归 **E32**（未开始 · 不自动执行）。
+   - 共享断言模块已于 2026-12-19 L-069 抽出：`scripts/lib/preflight.js` + 自测 `scripts/lib/preflight.test.cjs` PASS；composer `scripts/lib/compose_code_file.py` 把 `// @@include ../lib/preflight.js` 内联到 apply 脚本；模板 `scripts/templates/cluster-generator.src.js`；E30/E31 均接入。E32 已完成。
 20. **整图/整簇生成器优先于增量补丁（2026-12-19 起）**：
    - 适用：空白页/新工程从零绘制、整簇重画（如 E30 的 P2 c4/c5）、模块实例化；不适用：只挪标签/改文字等零网表风险的小改（走 `move-netlabel.js` 一类增量脚本）；
    - 生成器形态：一份脚本内含 **器件表 → 线段表 → 符号表 → 端口表 → 属性表**，开头显式清理本簇旧物（旧线/旧符号/旧标签），整折线一次 `create(segs, net)` 落盘（约束 16），内置约束 19 断言，结尾回读校验 + DRC + `save()`；可整脚本重跑（幂等、可复现），出错整簇重来而不是逐根打补丁；
@@ -231,7 +231,7 @@
 | 原件 USB拓展坞 | `c963cd81…` | 根目录 | **正式基线工程**：用户指定修复原件，已完成命名/NC/重画/盲检；基线 `design/snapshots/after-blind-fix.json`（57 导线 / 171 段 / 20 网络 / 86 连接 / DRC 0） |
 | AI测试副本 | `d458c680…` | 文件夹「USB拓展坞·AI副本」`f76c0bd8…` | 用户改线致短路，AI 手工修复未完全成功（GND 少 8 脚），**已损坏，勿作基线**；保留可追溯，可随时移回根目录 |
 | 修复验证副本 | `460ca605…` | 同上文件夹 | 早期从 `.epro2` 备份重导入的验证副本（旧基线 57/173/20/86，DRC 1 warn），**已归档只读、不再作为实验对象** |
-| **UNO R3 最小系统板（本地活动副本）** | `0fe460a7…`（来源云端 `50890104…`） | `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local\Arduino UNO R3 最小系统板 · 原理图` | **2026-12-19 本地迁移完成（L-068）**：4 图页、38 网络 / 137 连接，本地基线 `design/local-migration/README.md`；本地项目级 DRC 1 warn `ATTRMATCHCODE`（C6/C7，B-14/E34）；只有原理图，无 PCB |
+| **UNO R3 最小系统板（本地活动副本）** | `06510fed…`（来源云端 `50890104…`） | `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图` | **2026-12-19 本地迁移 + E30/E31/E32 完成（L-069）**：4 图页、38 网络 / 137 连接；P1 25 wire/32 label，P2 15 wire/24 label，DRC 仍仅本地基线 1 warn `ATTRMATCHCODE`（E34）；只有原理图，无 PCB |
 
 > 另有 `a42bff1b` **H750VBT拓展板**，是另一个工程，不要与 USB 拓展坞混淆。
 
@@ -266,25 +266,27 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 任何改动后，这六个数里**网络数、引脚连接数不能少**，其余五项不能增。
 比 `netMap` 用 `python scripts/audit/diff-nets.py <base> <after> --rename '...'`（`--rename` 的值必须单引号，`$1N` 会被 shell 展开）。
 
-### 未做清单（截至 L-064，2026-12-19；全部待用户主导，**不自动执行**）
+### 未做清单（截至 L-069，2026-12-19；已完成的 E30/E31/E32 见执行表，其余全部待用户主导，**不自动执行**）
 
 > 来源：`docs/execution-plan.md` E 表（未开始项）+ `docs/pending-flows.md` B 条目 + 本轮开源 skill 对照结论（L-063/L-064）。编号与 E 表、B 条目互指，开工前先查对应条目。
 
 **A. 工具链收尾（直接影响后续每轮效率）**
 
-- **E32** · 生成期断言共享 preflight 模块 + 整簇生成器模板化（约束 19/20；本轮只落规范，代码未落，B-13）
+- ~~**E32** · 生成期断言共享 preflight 模块 + 整簇生成器模板化~~（**已完成 L-069**：`scripts/lib/preflight.js`、composer、`scripts/templates/cluster-generator.src.js`，E30/E31 均接入）
 - **E29** · `apply-netflag-groups.js` 超时/并发改造（逐段 create → 整折线一次 create + 防重入 + 耗时控制，B-10）
 - **E27** · `wire-audit.js` 适配分支 WIRE 组（`pins.midCross` 伪几何，B-8）
 - **E28** · `align-labels.js` 写路径实测 + gate FAIL 负例（B-9）
 - **E26** · netflag 四类型写入补齐探针（VCC / AnalogGround / ProtectGround 写入与几何未实测，B-7）
 - **E23** · ONENETNAME 根因（同一导线挂两个同名 Name，B-4）
+- **E34** · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7，B-14；需用户定是否标准化）
+- **E35** · P1 `.esch2` `format validate` 的 110 条 `SCHEMA_REQUIRED`（L-069 发现，E31 前已存在、数量不变，B-15）
 - **E20** · 文字与图形冲突检查（B-1）
 - **E13** 剩余：标签重叠的纯语义判据（已测清，缺自动判据）
 
 **B. 存量布局返工（按硬约束 14~18/20）**
 
-- **E30** · P2 c4/c5 整簇重画（复位 SW1/R5/C5、状态指示 LED1/R6/R7/LED2；含存量 B3 `GND@(440,420)` vs `RESET@(395,420)`；建议按约束 20 整簇生成器执行，B-11）
-- **E31** · 存量横向滤波电容按新朝向重排（P1 C1/C6 等；P2 C5 并入 E30，B-12）
+- ~~**E30** · P2 c4/c5 整簇重画~~（**已完成 L-069**：15 wire/55 seg/21 comp，graph 全 0，B3 CLASH 0，`round-accept` PASS `--max-drc 1`）
+- ~~**E31** · 存量横向滤波电容按新朝向重排（P1 C1/C6 等）~~（**已完成 L-069**：C1/C6 rot270，25 wire/47 seg，B4=0，`round-accept` PASS `--max-drc 1`）
 - **E24** · USB 簇 v8 收口（B-5）
 - **E21** 剩余：同网多段合并为直观连线（P1/P2 第一版已落盘，P3 未走；E19 局部平移仅 U2 组验证）
 

@@ -572,3 +572,30 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 | 方法集缺什么？ | 已回写 `docs/cli-playbook.md` P79（导入参数、本地 UUID、活动树/非活动文件、基线、DRC 差异）、scripts/README 导入脚本、AGENTS 环境/工程、competition 运行环境、execution-plan E33/E34+§16/17、pending B-14。 |
 | 产物有副作用吗？ | 只在 `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local` 新建本地工程副本；没改云端、没改旧备份、没改图元/器件属性；临时暂存已在收尾删除；本地项目级 warn 保留登记不修。 |
 | 留了什么给人？ | `design/local-migration/README.md`、`summary.json`、四页 baseline、import/open/DRC 证据；脚本 `scripts/backup/import-cloud-backup-to-local.js`；待用户决定 E34。 |
+
+---
+
+### 33. 本地 HALF_OFFLINE 执行 E32/E30/E31（2026-12-19，L-069；身份 1+2，执行 → 审查）
+
+#### 33.1 过程因果链
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 因此下一步 |
+|---|---|---|---|---|
+| 用户同意继续；先看当前工程状态 | 会话可能随窗口重启失效 | `mode query`/`session list` 发现新 sid 与路径移动；读 tree | HALF_OFFLINE, `06510fed…`, 4 页；旧 P0 路径失效 | 更新路径/UUID 文档；用当前 PID |
+| 要减少失败重绘，先把断言抽出来 | 约束19 九类；E30/E31 都要 preflight | 写 `scripts/lib/preflight.js` UMD + selftest；composer 内联 prelude；模板 | `preflight.test.cjs` PASS；compose 可用；两个 src 语法 OK | E30 用整簇生成器 |
+| E30 c4/c5 旧线乱且 B3 clash，如何收口 | pre snapshot、旧 wire IDs、引脚 coords | 删9旧线、移/旋6器件、建10组20段/5 flag；Ground Name 补显式可见 | 15/55/21/24/38/137 DRC1warn；netMap0；graph全0；B4 0；round-accept PASS；render通过 | 记录 E30 完成 |
+| E31 C1/C6 竖放但不压线 | C1 rot180、C6 rot0、U2引脚/现有列；预过 §18 | C1 x735 rot270 → render 发现文字压 UD_P/N；最后改 x690 重接；CH_V3 Name 775→785 | 25/47/20/32/38/137；netMap0；B4 0；round PASS；render通过 | 收口；登记 format validate 新发现 |
+| 本地文件的额外校验要不要信？ | format validate P1 `ok:false` 110条 | 对照 E31 前备份同量同位置=同模式；P2 ok true | 证明非本轮新增、EDA仍可读 | 登记 B-15/E35，不自动修 |
+| 有哪些是未验证/待用户？ | 审查五问 | 汇总文档/证据/清理 | E34/C6C7 warn 未处理；其他待办保留 | 提交 |
+
+#### 33.2 审查五问
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | E30/E31 各 pre/post snapshot、netMap diff、graph/coincide/accept PASS、render PNG；E32 preflight selftest PASS + generator preflight errors=[]；`design/local-migration/e30-e31-result.json` 汇总。 |
+| 哪些是推断没实测？ | ① E34 C6/C7 标准化根因仍未查；② E35 110条 SCHEMA_REQUIRED 根因未查（仅确认非本轮新增）；③ E30/E31 的生成器只在本机当前 P1/P2 执行过，未做另一工程移植实测；④ 生成器首版+定点修正，未从零重放第二遍干净验证（源码已更新为最终目标）。 |
+| 方法集缺什么？ | 已写 P80：本地 UUID 随路径变化、Ground flag Name 默认隐藏、自动 label=第一段中点需按既有列调、旋转后文字避让需目检、`format validate`预存问题。scripts README 记录 preflight/composer/generator；E30/E31/E32 状态、E35/B-15 登记。 |
+| 产物有副作用吗？ | 只写本地副本 P1/P2；未动云端；P3/P4 未动；netMap 38网/137连接逐键一致；DRC仍1个本地基线warn（未增）；额外删除旧 wire/flag 及新增线均源 LINE 回读一致；临时文件清理。 |
+| 留了什么给人？ | 生成器源码+compose 产物+preflight+测试+模板；pre/post快照、audit/graph/coincide/accept、局部截图、汇总 json、日志；未解决 E34/E35 已登记。 |
+
+**33.3 重开复核**：新 headless session `180d61c5…` 从磁盘 `.eprj3` 重读 P1/P2，doc 与 final 快照相同、`netMap`/wire IDs 相等、DRC 仍各1 warn；随后关闭会话。

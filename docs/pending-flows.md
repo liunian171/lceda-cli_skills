@@ -384,3 +384,23 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 **具体出处**：`design/local-migration/drc-detail.json`、`c6c7-attrs.json`、`baseline-P{1..4}.json`、`summary.json`、`README.md`；`docs/cli-playbook.md` P79；`docs/log.md` L-068。
 
 **引出待解决流程**：**E34 · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7）定位与处置**——查根因、确认本地 DRC 是否项目级汇总、由用户决定是否运行器件标准化；不自动修改属性。状态：**未开始 · 不自动执行**。
+
+---
+
+## P. 本地模式 E30/E31/E32 收口（2026-12-19，L-069）
+
+### B-15 · P1 `.esch2` 的 format validate 110 条 SCHEMA_REQUIRED（E31 前已存在）→ E35
+
+**现象**（只登记，不修）：
+1. `lceda-pro format validate` 对 P2 修改后的 `电源与复位指示.esch2` 返回 `ok:true`（warning COMPANION_MISSING CANVAS 1、info REF_UNVERIFIABLE 1）。
+2. 同命令对 P1 当前 `USB输入与串口.esch2` 返回 `ok:false`: **110 条 SCHEMA_REQUIRED**（11 个 ATTR 各缺 keyVisible/valueVisible/rotation/color/fillColor/fontFamily/fontSize/underline/italic/fontWeight/align 共 11 字段）+ 1 warning CANVAS + 1 info REF_UNVERIFIABLE。
+3. 对照 E31 前临时备份的同一文件：同样 110 条、首条 fileLine=3962、字节 752345→759425；错误数量/位置模式不变，**非 E31 写入新增**。EDA live API 可读、save true、渲染正常。
+**出处**：`design/snapshots/local-{pre,after}-e31-p1.json`、`docs/log.md` L-069、E31 前备份对照（仅过程验证，收尾清理）。
+**引出待解决流程**：**E35 · P1 `.esch2` format validate 110 条 SCHEMA_REQUIRED 根因**。状态：**未开始 · 不自动执行**。
+
+### 本轮已收口
+
+- **B-11 / E30（P2 c4/c5）已收口**：`design/uno-c4c5-accept.json` PASS，B3=0；final snapshot `local-after-e30-p2.json`（15 wire/55 API seg/21 comp/24 label/38 net/137 conn/DRC1 warn）；图见 `design/shots/uno-e30-*`。
+- **B-12 / E31（C1/C6 竖放）已收口**：`design/uno-c1c6-accept.json` PASS，blind B4=0；final snapshot `local-after-e31-p1.json`（25 wire/47 API seg/20 comp/32 label/38 net/137 conn/DRC1 warn）；图见 `design/shots/uno-e31-*`。
+- **B-13 / E32（共享断言/模板）已完成**：`scripts/lib/preflight.js` + `preflight.test.cjs` PASS + composer + template。
+- **B-14 / E34** 保持未开始，不改 C6/C7 属性；本地 DRC 1 warn 作为基线，通过 `round-accept --max-drc 1` 验收。

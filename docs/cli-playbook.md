@@ -1719,3 +1719,15 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - **边界**：本轮是导入副本，不改云端工程、不覆盖旧备份；`dmt_Project.getCurrentProjectInfo()` 活动树还有 `PCB1`（空）和 `Panel 主控与晶振排针`，未改动。临时暂存从 EDA 目录删除；证据保留 `design/local-migration/`。
 
 **佐证**：`design/local-migration/{import-uno-r3-local,open-local-project,baseline-P1,baseline-P2,baseline-P3,baseline-P4,drc-detail,c6c7-attrs,summary}.json`、`design/local-migration/README.md`；`scripts/backup/import-cloud-backup-to-local.js`；`docs/log.md` L-068。
+
+---
+
+**P80 · 本地 HALF_OFFLINE 整簇重画经验（E30/E31，2026-12-19 L-069）★避坑★本地绘制**
+
+- **运行中的本地 UUID 随路径变化**：P0 后工程目录被移动到 `LCEDA_WorkSpace` 根下，`dmt_Project.getCurrentProjectInfo().uuid` 从 `0fe460a7…` 变为 `06510fed…`（本地 UUID = 绝对路径 SHA-256）；活动页 UUID 不变。脚本/快照须每次从当前项目读 PID，不沿用旧快照里的 projectId。
+- **`createNetFlag(type,net,x,y,rot,false)` 对 Ground 的 Name 默认不可见**：本轮新 Ground `nameAttrs.vis=false`，Power 仍是 true；需要显式 `sch_PrimitiveAttribute.modify(nameId,{valueVisible:true})` 才显示 `GND` 文本。此时坐标保持自动 `y0−25`（例 (440,385)/(870,595)/(1100,425)）。改后再回读、重渲染。
+- **自动网络标签 = 第一段中点，不等于“对齐”**：E31 的新 CH_V3 首段 815→735 中点是 775，原来 U2 左列 UD_N365/UD_P375/CH_V3 385/D1 395/D0 405 都 x=785；生成后 blind B4 `COLUMN_IRREGULAR`（gaps 10,20,10）1 条。将 CH_V3 Name 平挪到 (785,385)（仍在 wire 上）→ B4 0、gate PASS。E30 的 RESET auto 400,460，改为与 DTR 同排 y=590（RESET 380,590；DTR 450,590）。
+- **旋转后器件文字会自动挪位，可能压线**：C1 rot270 在 x=735 时自动 Designator/Name 到 (750,365)/(750,355)，与 UD_P(y375,x755..815)/UD_N(y365) 导线区域冲突，renderRegion 局部图直接看出；把 C1 移到 x690 后文字到 x705、导线端点 x690，完全避开，视觉通过。**旋转后必须重读 Designator/Name 位置并看局部图，不能只看引脚。**
+- **整簇生成器实测**：E30 一轮约 44.7s（预检 2.9s → 删旧9线 → 移/旋6件 → 10组20段 create → 5个 flag → 名称处理 → 回读 44.6s）；E31 约 31.2s。比旧 `apply-netflag-groups.js` 逐段慢路径稳定；所有线坐标/器件中心先断言。v1 结果中的小偏差（Ground 文本隐藏、C1位置）均已由更新后生成器/复测覆盖，最终以 final snapshot/accept 为准。
+- **本地验收口径**：本地 DRC 始终 1 warn `ATTRMATCHCODE` (C6/C7，E34 基线)；`round-accept.py --max-drc 1` 应 PASS。`wire-audit.pins.midCross` 仍是分支组旧伪值（E30 22 条；E31 14 条），以 `wire-graph-audit` 的 `pins.midContacts=0` 为准（E27 未修）。blind B1 11 条是可见 netflag Name 的伪影（非导线悬空）。E31 的 `labels_coarse_box_hits` 1 条（GND@740,390 粗框 vs CH_V3）是 P67/B-6 同类假阳性，渲染目检无压字。
+- **`format validate` 只作结构辅助**：P2 当前 `ok:true`（warning CANVAS/info）；P1 `ok:false` 110 条 `SCHEMA_REQUIRED` 在 E31 前备份已存在（同量、首条 fileLine3962），不是本轮写坏，登记 E35；EDA live API 读/写/渲染正常。不要因本地已有坏记录误判本轮失败，也不要据此自动改源。

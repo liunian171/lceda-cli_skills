@@ -672,7 +672,7 @@ netMap 逐键差异: 0
 | 增量补丁边界 | 仅用于零网表小改（挪标签/改文字/单线替换），必须先 `snapshot.js` 存基线并 `netMap` 逐键比对 |
 | 参考样板 | `scripts/build/uno-u3-opt3-p2.js`（整簇重建 + 5 组整折线）；外部对照 `experiments/openskill-unor3/scripts/b02_build.js`（`seg()` 5 栅格断言） |
 
-共享断言模块尚未抽出（E32，未开始 · 不自动执行）；抽出前各 build 脚本自行内联断言并输出 `errors[]`。
+共享断言模块已于 2026-12-19 L-069 落地：`scripts/lib/preflight.js`（E32 完成）；生成器源码用 `// @@include ../lib/preflight.js`，经 `scripts/lib/compose_code_file.py` 内联成单文件再 invoke。模板见 `scripts/templates/cluster-generator.src.js`。
 
 ## backup/ · 在线工程本地备份（2026-12-19，L-067）
 
@@ -683,3 +683,15 @@ netMap 逐键差异: 0
 | `audit/list-projects.js` | 工程/文件夹盘点；新增显式 `teamUuid` 与按文件夹反查成员。在线实测团队 `5dfafee35c5745c38792b26fb6191e2f`：29 工程、7 文件夹 | `getProjectInfo.folderUuid` 为空时，逐个 `getAllProjectsUuid(teamUuid, folderUuid)` 合并 `folders[].members`；本次据此确认 6 个引用工程所在文件夹，未导出另外 23 个无关工程 |
 
 **P78 两个坑（实测）**：① 新脚本旧版时间戳 `toISOString().replace(/[-:T]/g,'').slice(0,15)` 会把毫秒前的 `.` 留在目录名尾部；Windows 资源管理器/PowerShell 常规路径无法稳定访问，已改 `slice(0,14)`，本次已生成目录用 Python `\\?\` 扩展路径复制后清理。② 本机 Windows PowerShell 向 `lceda-pro.exe` 传 `--args '<合法 JSON>'` 连续三次均返回 `INVALID_ARGS: --args is not valid JSON`；同一脚本用 Python `subprocess.run([... '--args', json.dumps({"teamUuid":"..."})])` 实测成功（`projects=29/folders=7`），故是 PowerShell 这条传参路径的问题，CLI `--args` 本身可用（P78）。
+
+## lib/ · 生成期断言与整簇生成器（2026-12-19，L-069）
+
+| 文件 | 用途 / 实测 |
+|---|---|
+| `lib/preflight.js` | UMD 共享断言模块（Node require 与 EDA code-file 内联两用）：5 栅格、正交非零/组连通树/无重复段、与现有线冲突、引脚/标签重合、netflag 类型与锚点、电容/电阻朝向、标签栅格、框内边界；`errors[]` 为空才允许调用写 API。`node scripts/lib/preflight.test.cjs` → **PASS** |
+| `lib/compose_code_file.py` | 把 src.js 里的 `// @@include <相对路径>` 递归内联生成单文件 apply JS（`lceda-pro invoke` 只读一个 code-file）；不改 .src.js、必须重新 compose 后再运行 |
+| `templates/cluster-generator.src.js` | 整簇生成器模板：SPEC 数据表（remove/moves/expectedPins/flags/groups/boxes）+ buildPreflight 结构 + 必跑验收清单；实际工作样板见两份 build `.src.js` |
+| `build/uno-c4c5-apply-p2.src.js` → `.js` | **E30** P2 c4/c5 整簇重画：移/旋 R5/C5/R6/R7/LED1/LED2，建 10 组 20 段线（RESET 8 段树、GND 4 段树等）+5 Power/Ground symbol；预检 errors=0；原 14→15 wire，netMap 不变，`round-accept --max-drc 1` PASS；截图 `design/shots/uno-e30-*` |
+| `build/uno-c1c6-opt-apply-p1.src.js` → `.js` | **E31** P1 C1/C6 竖放重排：C1→(690,365) rot270，C6→(1000,415) rot270；旧 4 线/2 GND flag → 4 组 7 段新线 +2 GND flag；C1 在 x735 时文字压 UD_P/UD_N，改 x690 后目检通过；CH_V3 标签放既有 x785 列；25 wire/47 seg，netMap 不变，gate PASS |
+
+生成命令：`python scripts/lib/compose_code_file.py scripts/build/uno-c4c5-apply-p2.src.js scripts/build/uno-c4c5-apply-p2.js`；E31 同理。证据：`design/uno-c4c5-accept.json`、`design/uno-c1c6-accept.json`、`design/local-migration/e30-e31-result.json`；新发现/坑见 `docs/cli-playbook.md` P80。

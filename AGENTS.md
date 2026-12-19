@@ -1,6 +1,8 @@
 # AGENTS.md
 
-本文件是本工作区（`D:\666Workplace\LCEDA-Pro`）的**协作契约**。任何 AI 进入本目录做任务前，先读本文件，再读 `docs/` 下对应文档。
+本文件是本工作区（`D:\666WorkSpace\LCEDA\lceda-cli_skills`）的**协作契约**。任何 AI 进入本目录做任务前，先读本文件，再读 `docs/` 下对应文档。
+
+> **当前环境（2026-12-19，L-068）**：运行模式为 `HALF_OFFLINE`；活动工程是本地 `.eprj3` 副本 `0fe460a7…`，位于 `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local\Arduino UNO R3 最小系统板 · 原理图`；本地基线/差异见 `design/local-migration/README.md`。
 
 ---
 
@@ -229,7 +231,7 @@
 | 原件 USB拓展坞 | `c963cd81…` | 根目录 | **正式基线工程**：用户指定修复原件，已完成命名/NC/重画/盲检；基线 `design/snapshots/after-blind-fix.json`（57 导线 / 171 段 / 20 网络 / 86 连接 / DRC 0） |
 | AI测试副本 | `d458c680…` | 文件夹「USB拓展坞·AI副本」`f76c0bd8…` | 用户改线致短路，AI 手工修复未完全成功（GND 少 8 脚），**已损坏，勿作基线**；保留可追溯，可随时移回根目录 |
 | 修复验证副本 | `460ca605…` | 同上文件夹 | 早期从 `.epro2` 备份重导入的验证副本（旧基线 57/173/20/86，DRC 1 warn），**已归档只读、不再作为实验对象** |
-| **UNO R3 最小系统板** | `50890104…` | 根目录 | **新建工程**，CLI 从零绘制，30 器件 / 137 导线 / 38 网络 / 137 连接 / DRC 0；只有原理图，无 PCB |
+| **UNO R3 最小系统板（本地活动副本）** | `0fe460a7…`（来源云端 `50890104…`） | `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local\Arduino UNO R3 最小系统板 · 原理图` | **2026-12-19 本地迁移完成（L-068）**：4 图页、38 网络 / 137 连接，本地基线 `design/local-migration/README.md`；本地项目级 DRC 1 warn `ATTRMATCHCODE`（C6/C7，B-14/E34）；只有原理图，无 PCB |
 
 > 另有 `a42bff1b` **H750VBT拓展板**，是另一个工程，不要与 USB 拓展坞混淆。
 

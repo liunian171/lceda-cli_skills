@@ -1,0 +1,2 @@
+﻿
+{"ok":true,"value":{"total":1,"byType":{"warn":1},"items":[{"type":"warn","desc":null,"rule":"ATTRMATCHCODE","pid":null,"raw":{"type":"warn","rule":"ATTRMATCHCODE","primitives":[{"primitiveId":"36b1359f3c7c1c69","sheet":"1ea7c759aced6d86","name":"C6($1I42)"},{"primitiveId":"e4964c59dd2c8054","sheet":"0603b73e03590200","name":"C7($16I43)"}]}}],"wireNets":[],"emptyNetWires":[]},"logs":[],"durationMs":1865}

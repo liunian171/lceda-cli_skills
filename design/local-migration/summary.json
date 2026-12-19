@@ -1,0 +1,184 @@
+{
+  "schema": "lceda-local-migration-v1",
+  "date": "2026-12-19",
+  "mode": "HALF_OFFLINE",
+  "sourceBackup": {
+    "path": "design/cloud-backups/20261219-201640/50890104__Arduino UNO R3 最小系统板 · 原理图.epro2",
+    "bytes": 1365286,
+    "sha256": "2726763ab25f42e226e2c1a2810028ce3332327443d8b4a1cad71acb369ef796",
+    "cloudProjectUuid": "50890104b60a4ad58b9ec7504028c606"
+  },
+  "localProject": {
+    "uuid": "0fe460a73ae2be7d0ed879ec539371010c3682b490a3a44bfbf89568915cd49b",
+    "name": "Arduino UNO R3 最小系统板 · 原理图",
+    "path": "D:\\666WorkSpace\\LCEDA_WorkSpace\\UNO-R3-local\\Arduino UNO R3 最小系统板 · 原理图",
+    "projectFile": "D:\\666WorkSpace\\LCEDA_WorkSpace\\UNO-R3-local\\Arduino UNO R3 最小系统板 · 原理图\\Arduino UNO R3 最小系统板 · 原理图.eprj3",
+    "activeSchematicUuid": "eb8c348139fa9967",
+    "activePcbUuid": "fe8c60b4ce2be218",
+    "pages": [
+      {
+        "uuid": "1ea7c759aced6d86",
+        "name": "USB输入与串口",
+        "showTitleBlock": false
+      },
+      {
+        "uuid": "0603b73e03590200",
+        "name": "电源与复位指示",
+        "showTitleBlock": false
+      },
+      {
+        "uuid": "602cb164be67eaef",
+        "name": "主控晶振排针",
+        "showTitleBlock": false
+      },
+      {
+        "uuid": "0fd386047b36706a",
+        "name": "项目明细表",
+        "showTitleBlock": true
+      }
+    ],
+    "activePanel": "5d031bf1b4a5fc95 主控与晶振排针",
+    "format": "eprj3"
+  },
+  "baseline": {
+    "P1": {
+      "doc": {
+        "wireCount": 25,
+        "segCount": 43,
+        "componentCount": 20,
+        "labelCount": 32,
+        "netCount": 38,
+        "connCount": 137
+      },
+      "drc": {
+        "total": 1,
+        "byType": {
+          "warn": 1
+        }
+      },
+      "page": {
+        "uuid": "1ea7c759aced6d86",
+        "name": "USB输入与串口"
+      }
+    },
+    "P2": {
+      "doc": {
+        "wireCount": 14,
+        "segCount": 86,
+        "componentCount": 16,
+        "labelCount": 23,
+        "netCount": 38,
+        "connCount": 137
+      },
+      "drc": {
+        "total": 1,
+        "byType": {
+          "warn": 1
+        }
+      },
+      "page": {
+        "uuid": "0603b73e03590200",
+        "name": "电源与复位指示"
+      }
+    },
+    "P3": {
+      "doc": {
+        "wireCount": 79,
+        "segCount": 79,
+        "componentCount": 13,
+        "labelCount": 91,
+        "netCount": 38,
+        "connCount": 137
+      },
+      "drc": {
+        "total": 1,
+        "byType": {
+          "warn": 1
+        }
+      },
+      "page": {
+        "uuid": "602cb164be67eaef",
+        "name": "主控晶振排针"
+      }
+    },
+    "P4": {
+      "doc": {
+        "wireCount": 0,
+        "segCount": 0,
+        "componentCount": 1,
+        "labelCount": 0,
+        "netCount": 38,
+        "connCount": 137
+      },
+      "drc": {
+        "total": 1,
+        "byType": {
+          "warn": 1
+        }
+      },
+      "page": {
+        "uuid": "0fd386047b36706a",
+        "name": "项目明细表"
+      }
+    }
+  },
+  "comparison": {
+    "P1": {
+      "oldSnapshot": "after-usbgnd-merge.json",
+      "netMapEqual": true,
+      "wireIdsEqual": true,
+      "wireSegsEqual": true,
+      "labelIdsEqual": true,
+      "compIdsEqual": true,
+      "labelParentEqual": true,
+      "wireCount": 25
+    },
+    "P3_netMapEqualCloudAfterU3": true,
+    "P2": {
+      "oldSnapshot": "after-u3-opt2.json",
+      "netMapEqual": true,
+      "wireIdsEqual": true,
+      "wireSegsEqual": true,
+      "labelIdsEqual": true,
+      "compIdsEqual": true,
+      "labelParentEqual": true,
+      "wireCount": 14
+    }
+  },
+  "drcDetail": {
+    "total": 1,
+    "byType": {
+      "warn": 1
+    },
+    "items": [
+      {
+        "type": "warn",
+        "desc": null,
+        "rule": "ATTRMATCHCODE",
+        "pid": null,
+        "raw": {
+          "type": "warn",
+          "rule": "ATTRMATCHCODE",
+          "primitives": [
+            {
+              "primitiveId": "36b1359f3c7c1c69",
+              "sheet": "1ea7c759aced6d86",
+              "name": "C6($1I42)"
+            },
+            {
+              "primitiveId": "e4964c59dd2c8054",
+              "sheet": "0603b73e03590200",
+              "name": "C7($16I43)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "P1/P2 的 wire/label/component ID 集合、导线几何、netMap 与云端旧快照逐项相等；仅 DRC 基线由云端按页 0 条变为本地项目级 1 条 warn。",
+    "P1/P2/P3/P4 的本地 netMap 均为 38 nets / 137 connections。",
+    "ATTRMATCHCODE 为本地导入后新暴露的 warn（C6/C7），未自动修复，登记为待用户决定。",
+    "目录内保留 11 个 .esch2/2 个 .ecfg 等导入附带文件，但活动工程树只含 4 个图页；不得按文件名直接批量改源文件。"
+  ]
+}

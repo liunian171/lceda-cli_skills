@@ -1,0 +1,57 @@
+# 本地模式迁移与基线（2026-12-19，L-068）
+
+当前客户端运行模式：`HALF_OFFLINE`（CLI `mode query` 实测）。
+主工程从只读备份导入为**新的本地 `.eprj3` 副本**，没有改云端工程，也没有覆盖任何旧备份。
+
+## 导入来源与结果
+
+| 项 | 值 |
+|---|---|
+| 来源备份 | `design/cloud-backups/20261219-201640/50890104__Arduino UNO R3 最小系统板 · 原理图.epro2`（1,365,286 B） |
+| 原云端工程 UUID | `50890104b60a4ad58b9ec7504028c606`（仅作来源标识） |
+| 新本地工程 UUID | `0fe460a73ae2be7d0ed879ec539371010c3682b490a3a44bfbf89568915cd49b`（本地路径的 SHA-256；不是云端 UUID） |
+| 本地工程目录 | `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local\Arduino UNO R3 最小系统板 · 原理图` |
+| 本地工程索引 | 同目录 `Arduino UNO R3 最小系统板 · 原理图.eprj3` |
+| 导入接口 | `sys_FileManager.importProjectByProjectFile(file, 'EasyEDA Pro', {importOption:'ImportDocument'}, {operation:'Offline Client Local Path', folderPath})` |
+| 脚本 | `scripts/backup/import-cloud-backup-to-local.js`（新建副本，不覆盖同名工程） |
+
+导入前只为读取备份把 `.epro2` 暂存到 EDA 可访问目录（`getEdaPath()\wb-backups\`）；导入后已删除暂存件。
+
+## 活动工程树
+
+`Board1`（`c8e41e34fb8970bd`）下 `Schematic1`（`eb8c348139fa9967`）有 4 个活动图页，另有空 PCB1 `fe8c60b4ce2be218` 与 Panel `5d031bf1b4a5fc95 主控与晶振排针`：
+
+| 页 | UUID | 名称 | showTitleBlock |
+|---|---|---|---|
+| P1 | `1ea7c759aced6d86` | USB输入与串口 | false |
+| P2 | `0603b73e03590200` | 电源与复位指示 | false |
+| P3 | `602cb164be67eaef` | 主控晶振排针 | false |
+| P4 | `0fd386047b36706a` | 项目明细表 | true |
+
+**导入目录的注意点**：磁盘上存在 11 个 `.esch2` / 2 个 `.ecfg`（含 `MAIN_USB_1/_2`、`P1/P2/P3` 及 `_1/_2` 等不在活动树内的文件）。活动工程树只有上述 4 页；批量体检或脚本不得直接扫描整个目录，否则会把非活动文件算进去。以工程树及 `.eprj3` 索引为准。
+
+## 本地基线
+
+`design/local-migration/baseline-P1.json` ~ `baseline-P4.json` 为 `scripts/audit/snapshot.js` 的 `value`，均用本地工程 UUID + 页 UUID 采集：
+
+| 页 | 导线 | 段(API值) | 器件 | Label | 网络 | 连接 | DRC |
+|---|---:|---:|---:|---:|---:|---:|---|
+| P1 | 25 | 43 | 20 | 32 | 38 | 137 | 1 warn |
+| P2 | 14 | 86 | 16 | 23 | 38 | 137 | 1 warn |
+| P3 | 79 | 79 | 13 | 91 | 38 | 137 | 1 warn |
+| P4 | 0 | 0 | 1 | 0 | 38 | 137 | 1 warn |
+
+- P1/P2/P3/P4 的 `netMap` 逐键一致：38 网 / 137 连接。
+- 用导入前的云端快照对比：P1 ↔ `design/snapshots/after-usbgnd-merge.json`（导线 ID/几何/网络/label id+parent/器件 id 全部一致）；P2 ↔ `design/snapshots/after-u3-opt2.json`（同上全部一致）；P3 的 `netMap` 与云端旧快照一致。
+- 自动对比明细见 `summary.json`。
+
+## 本地 DRC 的已知差异（未修，待用户决定）
+
+导入后 4 个页面的 `sch_Drc.check(true,false,true)` 均返回 **1 条 `warn: ATTRMATCHCODE`**，涉及：
+
+- P1 `C6`（`36b1359f3c7c1c69`）
+- P2 `C7`（`e4964c59dd2c8054`）
+
+官方说明：`ATTRMATCHCODE` 属器件标准化检查（元件属性与供应商编号不匹配，warn，默认启用）。导入前后元器件属性记录都显示两颗均为 `Supplier Part=C2922480` / `Manufacturer Part=CL21A106KAYNNNE`，不是导入过程改值；旧云端**按页**快照 DRC=0，而本地 DRC 报的是跨页项目级结果。根因/是否标准化修正尚未验证，**本轮不自动改器件属性**，已登记 `pending-flows.md` B-14 → E34。
+
+> 本地验收阈值需要更新：新改动应对着本地基线做**条目集合 diff**，不能直接拿云端“每页 0 warn”当本地基线。若目标仍是 0 warn，必须先单独处理 C6/C7 标准化项。

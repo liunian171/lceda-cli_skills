@@ -369,3 +369,18 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 **出处**：`AGENTS.md` §四 19/20；`docs/cli-playbook.md` P76/P77；`scripts/README.md` 生成器与生成期断言约定；`docs/log.md` L-064。
 
 **引出待解决流程**：**E32 · 抽出共享生成期断言（preflight）模块并接入现有 build/fix 脚本；把整簇生成器模板化**（输入器件表/线段表/符号表/端口表/属性表 + 簇清理清单，输出 `errors[]` 与回读校验；E30 按此模板执行）；状态：**未开始 · 不自动执行**。
+
+---
+
+## O. 本地模式迁移新暴露（2026-12-19，L-068）
+
+### B-14 · HALF_OFFLINE 本地项目级 DRC 多出 1 条 `ATTRMATCHCODE` warn（C6/C7）→ E34
+
+**现象**（只登记，不修复）：
+1. 本地导入后四页 `sch_Drc.check(true,false,true)` 都返回 `total=1`、`byType={warn:1}`，详细条目 `rule=ATTRMATCHCODE`，`primitives=[C6(36b1359f3c7c1c69, sheet 1ea7c759aced6d86), C7(e4964c59dd2c8054, sheet 0603b73e03590200)]`。
+2. 官方 API 说明：`ATTRMATCHCODE` 属器件标准化检查（元件属性与供应商编号不匹配，warn 默认启用）。本机 P1 C6、P2 C7 的 live attrs 均见 `Device=dd558db4d8a31a26`、`Symbol=13adbb27485e7aba`、`Footprint=85f6c1cf6c9c1c46`、`Name=CL21A106KAYNNNE_C2922480`、`Supplier Part=C2922480`、`Manufacturer Part=CL21A106KAYNNNE`、`Value=10uF`，仅 `Unique ID` 分别为 `gge9`/`gge10`。导入前 `design/uno-comp-props.json` 已记录两者同 Name/同 Manufacturer Part，说明不是导入改写出来的差异；具体是哪项属性/编号不匹配、是否本地验收口径不同，未确认。
+3. 旧云端按页快照 `after-usbgnd-merge.json`/`after-u3-opt2.json` 均 DRC 0；导入本地后 `netMap` 逐键、导线 ID/几何、label ID+parent、comp ID 全部与云端一致，唯独 DRC 多此 warn。
+
+**具体出处**：`design/local-migration/drc-detail.json`、`c6c7-attrs.json`、`baseline-P{1..4}.json`、`summary.json`、`README.md`；`docs/cli-playbook.md` P79；`docs/log.md` L-068。
+
+**引出待解决流程**：**E34 · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7）定位与处置**——查根因、确认本地 DRC 是否项目级汇总、由用户决定是否运行器件标准化；不自动修改属性。状态：**未开始 · 不自动执行**。

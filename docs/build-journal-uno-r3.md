@@ -548,3 +548,27 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 **拿到什么**：规范层已落盘（无 EDA 写操作，未动工程状态）；后续脚本可依 P76 清单内联断言、依 P77 选生成器路径。
 
 **下一步**：等用户选定 E32（抽共享断言模块）或 E30（按整簇生成器重画 P2 c4/c5）再开工。
+
+---
+
+### 32. HALF_OFFLINE 本地迁移与本地基线（2026-12-19，L-068；身份 2 执行 → 审查）
+
+#### 32.1 过程因果链
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 因此下一步 |
+|---|---|---|---|---|
+| L-067 的云端备份只读，不能直接当可改工程；先确认工作树并收口 | `git status` 有 5 个修改 + 2 个未跟踪；manifest 6 包 | 复核 6/6 ZIP CRC/SHA-256/size；`git diff --check`；提交 `90fca10` | 工作树恢复干净，备份入历史 | 在本机半离线模式导入副本 |
+| 怎么把 `.epro2` 变成 `.eprj3`，而不是覆盖云端工程？ | `doc api` 查 `importProjectByProjectFile`、`Offline Client Local Path`；`getEdaPath()` 在 EDA 可读范围 | 暂存备份到 `getEdaPath()\wb-backups`，写 `import-cloud-backup-to-local.js`，`importProjectByProjectFile(... folderPath)` | 返回本地 UUID `0fe460a7…`（路径 SHA-256）；未改云端；耗时 4.1s | `openProject` 并读树 |
+| 导入后的活动工程真的是原来那四页吗？ | `openProject` true，`getCurrentProjectInfo` 树；目录列名发现 11 个 `.esch2` | 确认 Board1/Schematic1 4 页；记录非活动文件/空 PCB/Panel | 4 页与云端一致；目录有旧/非活动文件 | 用活动树筛文件，别递归扫目录 |
+| 本地图形/网表是否等价，DRC 是否仍 0？ | 需要基线；旧云端 P1/P2 快照 | 四页 `snapshot.js`（本地 projectId）；DRC 明细 + C6/C7 attrs；对旧快照逐项比较 | P1/P2 wire/label/comp ID、几何、label parent、netMap 全等；四页 netMap 38/137；DRC 却各 1 warn `ATTRMATCHCODE` C6/C7 | 不自动改属性；登记 B-14/E34；后续验收用本地基线 |
+| 之前开源 skill 在本地可借鉴什么？ | 仓库内既有 `experiments/openskill-unor3/{REPORT,LESSONS}.md`（外部 clone 已不在旧路径） | 只读梳理：生成器、断言、四阶段门禁、选型几何、渲染目检，以及其体检脚本误报坑 | 可借鉴方法与不复制边界写入 playbook P79/§17/§32 | 本地绘制首项 E30 用生成器，E31 后续；外部 skill 不放入仓库 |
+
+#### 32.2 审查五问
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | 有调用返回/文件：`design/local-migration/import-uno-r3-local.json`（`ok:true/sourceBytes:1365286/uuid:0fe460a7…/durationMs:4104`）、`open-local-project.json`（`opened:true` + 4 页树）、`baseline-P{1..4}.json`、`summary.json`、`drc-detail.json`、`c6c7-attrs.json`。 |
+| 哪些是推断没实测？ | ① C6/C7 `ATTRMATCHCODE` 的根因和“本地项目级 DRC 口径不同”只是现象归纳，未验证；② 非活动 `.esch2` 的来由未查；③ 是否本地可完全替代云端写入/上传没有在本轮测试；④ 尚未修改图元。 |
+| 方法集缺什么？ | 已回写 `docs/cli-playbook.md` P79（导入参数、本地 UUID、活动树/非活动文件、基线、DRC 差异）、scripts/README 导入脚本、AGENTS 环境/工程、competition 运行环境、execution-plan E33/E34+§16/17、pending B-14。 |
+| 产物有副作用吗？ | 只在 `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local` 新建本地工程副本；没改云端、没改旧备份、没改图元/器件属性；临时暂存已在收尾删除；本地项目级 warn 保留登记不修。 |
+| 留了什么给人？ | `design/local-migration/README.md`、`summary.json`、四页 baseline、import/open/DRC 证据；脚本 `scripts/backup/import-cloud-backup-to-local.js`；待用户决定 E34。 |

@@ -48,6 +48,8 @@
 | **E30** | **P2 c4/c5 按硬约束重画 + 标签成列（含存量 B3 GND/RESET）**（新，待用户主导） | L-061 | 现象：P2 仅 c3（U3 簇）已按 14/15/16/17 重画；c4「4 复位电路 · SW1」与 c5「5 状态指示 · LED」仍为旧图（导线乱绕、标签未成列、`8821b97cf447ff22` 源 LINE 23 段含斜段/零长重复段）；存量 B3 `CLASH_DIFF_NET`：`GND@(440,420)` vs `RESET@(395,420)`（dx=45），使 U3 轮 `round-accept.py` 唯一 FAIL。待做：按硬约束 14/15/16/17 重画两簇（**优先按约束 20 整簇生成器**：器件表→线段表→符号表→端口表→属性表 + 清理旧物 + 整折线一次 create + 生成期断言，P77/P76）；复跑验收使 B3=0、PASS | `uno-p2-c4c5-*.js` + 审计/闸门/渲染证据 | c4/c5 几何全 0、coincide ok、blind B3=0、netMap 逐键 0 diff（或显式声明预期）、round-accept PASS | **未开始 · 不自动执行**（须在 E29 完成或按约束 20 整簇生成器执行，P77） | `pending-flows.md` B-11 |
 | **E31** | **存量横向滤波电容按新朝向规范重排**（新，待用户主导） | L-062 | 现象：L-062 新规范要求滤波/去耦电容竖直摆放（rot90/270，电源脚朝上、地脚朝下就近 Ground）、电阻横向；刚改的 P2 U3 簇 C7 已竖放，但 P1 C1(rot180 横向)/C6(rot0 横向) 仍为历史横向终态、其他页电容朝向未核查（P2 C5 归 E30 一并改）。同时「地符号就近/同侧共享」为定性规则，尚无自动判据。待做：P1 C1/C6 旋竖直并按就近/同侧补 Ground 符号、重排相关导线/标签；核查其余页电容朝向；评估是否给就近地/竖放补检查项 | 重排脚本 + 审计/闸门/渲染证据 + 规范检查项评估 | C1/C6 竖放后 netMap 逐键 0 diff（或显式预期）、DRC 0、graph 全 0、coincide ok、round-accept PASS、渲染无压线 | **未开始 · 不自动执行** | `pending-flows.md` B-12 / 约束 17/18 |
 | **E32** | **生成期断言共享 preflight 模块 + 整簇生成器模板化**（新，待用户主导） | L-064 | 现象：约束 19 的 9 项断言目前散在 `uno-u3-opt3-p2.js`、`b02_build.js` 等脚本内，无共享 preflight 模块；约束 20 的整图/整簇生成器只有样板无模板。待做：抽出共享断言模块（器件表/线段表/符号表/端口表/属性表 + 簇清理清单 → `errors[]` + 回读校验），接入现有 build/fix 脚本；把整簇生成器模板化（E30 按此执行） | `scripts/lib/preflight.js`（或等价）+ 接入改造 + 样板 | 新脚本接入断言；断言负例能触发 `errors[]` 且不落盘；E30 用模板一次通过；round-accept PASS | **未开始 · 不自动执行** | `pending-flows.md` B-13 / 约束 19/20 |
+| **E33** | **本地模式迁移与重新基线**（2026-12-19，用户选定 P0） | E0 + L-067 | `mode=HALF_OFFLINE`；把 UNO R3 的 `.epro2` 备份导入为本地 `.eprj3` 新副本；`openProject` 回读活动树；四页重新采样并对照云端基线 | 本地项目 `0fe460a7…` @ `D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local\Arduino UNO R3 最小系统板 · 原理图`；`design/local-migration/*` | 活动树仍为 4 页；P1/P2 的 wire/label/comp ID、导线几何、label parent、netMap 与云端最新快照全等；P3/P4 netMap 一致 | **已完成（执行+验收）** | L-068 / P79 |
+| **E34** | **本地项目级 DRC `ATTRMATCHCODE`（C6/C7）定位与处置**（审查登记） | E33 | 本地四页 DRC 均报 1 warn：P1 C6 与 P2 C7 的属性/供应商编号标准化不匹配；旧云端按页快照 DRC 0。待查根因、确认本地 DRC 项目级校验口径，再决定是否标准化/修改属性 | 根因报告或用户确认的处置方案 | 本地新基线明确；若修改则记录预期属性差异，DRC 条目集不增、netMap 不变 | **未开始 · 不自动执行** | `pending-flows.md` B-14 |
 
 > E16 是 E13~E15 的**上游**（选型不定就没有原理图可审），但编号按用户列举顺序排；实际投入可先做 E16。
 
@@ -407,3 +409,25 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 - 方法回写：`docs/cli-playbook.md` P78；`scripts/README.md` 的 `list-projects.js`、`backup/export-cloud-projects.js`；追加 `docs/log.md` L-067。新增批量导出脚本，因其为只读下载，不涉及工程图元写操作，无 DRC/netMap 验收或 E 编号。
 - 未做/边界：未导入或覆盖任何在线/活动工程；未执行云端删除/移动。PowerShell 直传 `--args` 失败仍避开，Python 参数数组实测可用（已记 P78）。
 - **状态**：本轮完成（6 个在线工程已保存本地并校验）。
+
+---
+
+## 16. HALF_OFFLINE 本地迁移与重新基线（2026-12-19，L-068）
+
+用户选定 P0：先完成本地模式迁移与基线，并提交 L-067 的备份改动。
+
+- **L-067 提交**：核对 `design/cloud-backups/20261219-201640/manifest.json` 的 6 个包：ZIP `testzip() is None`、SHA-256 与大小全部与清单一致；`git diff --check` 通过后提交 `90fca10 chore(repo): 云端工程只读备份到本地并校验 (L-067)`。
+- **模式**：`mode query` → `HALF_OFFLINE`；`doctor` → connected true / 4.1.128；用户窗口会话 `fbcbb0aa-…` 存活。
+- **导入**：新增 `scripts/backup/import-cloud-backup-to-local.js`；先用 `sys_FileSystem.readFileFromFileSystem` 读取暂存到 `getEdaPath()\wb-backups\import-uno-r3-local.epro2` 的备份，再调用 `sys_FileManager.importProjectByProjectFile(..., 'Offline Client Local Path', folderPath)`。返回 `ok:true/sourceBytes:1365286/itemType:'Project'/uuid:'0fe460a7…'`，耗时 4104 ms。随后 `dmt_Project.openProject(localUuid)` → `opened:true`。
+- **活动树**：`Board1/Schematic1` 4 页：P1 `1ea7c759aced6d86`、P2 `0603b73e03590200`、P3 `602cb164be67eaef`、P4 `0fd386047b36706a`（标题栏仅 P4=true）。另有空 PCB1 与 Panel；目录含 11 个 `.esch2`（若干旧/非活动文件），文件级校验须以活动树为准（P79）。
+- **基线**：`snapshot.js` 四页输出 `design/local-migration/baseline-P{1..4}.json`；P1 25 wire/43 API seg/20 comp/32 label/38 net/137 conn；P2 14/86/16/23/38/137；P3 79/79/13/91/38/137；P4 0/0/1/0/38/137。
+- **对比**：P1 对 `after-usbgnd-merge.json`、P2 对 `after-u3-opt2.json`，netMap 相等且 wire（ID/几何/net）、label（ID/text/parent）、comp ID 全等；P3/P4 netMap 也等于云端 after-u3-opt2。汇总 `design/local-migration/summary.json`。
+- **新差异**：本地四页均报 1 条 `warn/ATTRMATCHCODE`：P1 C6 `36b1359f3c7c1c69` + P2 C7 `e4964c59dd2c8054`。attrs 显示两者 `Supplier Part=C2922480` / `Manufacturer Part=CL21A106KAYNNNE`；导入前属性快照也有同值，不是本轮写坏；旧云端按页 DRC 0。根因/本地 DRC 口径未确认 → B-14/E34（未开始·不自动执行）。
+- **文档**：更新 AGENTS 路径/当前环境/UNO 状态、competition 运行环境、playbook P79、scripts/README 导入脚本说明、pending B-14、E 表 E33/E34 与本 §16、L-068、build-journal §32。
+- **边界/副作用**：仅创建本地副本，未改云端工程/旧备份；未改图元属性、未自动修复 DRC warn；本地 PCB 仍空。导入暂存文件已删除，临时探针已清理。
+
+## 17. 开源 skill 本地绘制可借鉴项（本轮只读调研）
+
+- **可立即借鉴**：整簇/整页生成器（数据表 → 几何预检 → 一次 invoke → 源数据/网表/DRC/渲染回读）；生成期断言（5 栅格、正交、位号、边界等）；四阶段门禁（布局先于布线、Phase 后停等确认）；精确 MPN/LCSC 选型 + `lib_Symbol.getGeometry` 取真实引脚再排布；整页 PNG + 裁块目检；保存后重新导出再校验。
+- **本地模式新增机会**：`.eprj3` 是 JSON/文本，可直接做 Git diff、离线几何评分（`epru_reader` / `route_score` 的外部思路）、文件级 `format validate`；但导入目录有非活动 `.esch2`，文件级检查先按 `.eprj3` 的 profile/活动工程树过滤。
+- **需避坑**：外部 `check_sch_rules.py` 有 Y 轴符号、rotation 互补、多页只查最后一页等已实测坑（见 `experiments/openskill-unor3/LESSONS.md`）；不得整包复制或递归扫描非活动页。PCB 方向参考其分层、铺铜/回流、DRC 熔断等方法，具体量化阈值只在适配本地 `.eprj3` 后再纳入本项目规范。

@@ -1705,3 +1705,17 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - **边界**：本地 `.epro2` 是只读下载的备份，不是已导入的活动工程，不自动同步或替换当前工程。2026-12-19 在线验收：6 包 / 11,187,046 B，全部 CRC 通过；恢复流程本轮未做。
 
 **佐证**：`design/cloud-backups/20261219-201640/{README.md,manifest.json}`；`scripts/backup/export-cloud-projects.js`；`scripts/audit/list-projects.js`；`docs/log.md` L-067。
+
+---
+
+**P79 · HALF_OFFLINE 本地 `.eprj3` 导入与迁移基线（2026-12-19，L-068）★本地模式★导入**
+
+- **导入前确认**：`mode query` 返回 `HALF_OFFLINE`；`doctor` 的 `connected:true`；本机用户窗口会话可用。`getEdaPath()` 返回 `C:\Users\liunian\OneDrive\文档\LCEDA-Pro`。`readFileFromFileSystem` 受 EDA 目录限制（P27）：先把 `.epro2` 暂存到 `getEdaPath()\wb-backups\`，再在 JS 中读取 `File`。
+- **导入调用（实际成功）**：`sys_FileManager.importProjectByProjectFile(file, 'EasyEDA Pro', {importOption:'ImportDocument'}, {operation:'Offline Client Local Path', folderPath:'D:\\666WorkSpace\\LCEDA_WorkSpace\\UNO-R3-local'})`。返回 `itemType:'Project'`、`friendlyName:'Arduino UNO R3 最小系统板 · 原理图'`、**本地 UUID `0fe460a73ae2be7d0ed879ec539371010c3682b490a3a44bfbf89568915cd49b`**（本地绝对路径的 SHA-256，不是云端 `50890104…`）；耗时 4104 ms，`sourceBytes=1365286`，`sourceFileName` 是暂存绝对路径。脚本 `scripts/backup/import-cloud-backup-to-local.js`；导入后在 EDA 会话中 `dmt_Project.openProject(localUuid)` 返回 true。
+- **导入落盘目录**：`D:\666WorkSpace\LCEDA_WorkSpace\UNO-R3-local\Arduino UNO R3 最小系统板 · 原理图`，含同名 `.eprj3` 索引、`sch/Schematic1/{USB输入与串口,电源与复位指示,主控晶振排针,项目明细表}.esch2`、`pcb/PCB1.epcb2` 等。**目录里有 11 个 `.esch2`、2 个 `.ecfg`**（多出 `MAIN_USB_1/_2`、`P1/P2/P3`、`电源与复位指示_1/_2` 等非活动文件）；`getCurrentProjectInfo()` 的活动树 `Board1/Schematic1` 只有 4 页：P1 `1ea7…`、P2 `0603…`、P3 `602c…`、P4 `0fd3…`（P4 `showTitleBlock=true`，其余 false）。**本地做文件解析/体检时先按 `.eprj3` profile 或工程树筛活动页，禁止递归扫描目录全量。**
+- **本地基线（`snapshot.js`，均显式传本地 projectId + pageUuid）**：P1 25 wire / 43 API seg / 20 comp / 32 label / 38 net / 137 conn；P2 14 / 86 / 16 / 23 / 38 / 137；P3 79 / 79 / 13 / 91 / 38 / 137；P4 0 / 0 / 1 / 0 / 38 / 137。证据 `design/local-migration/baseline-P{1..4}.json`、`summary.json`、`README.md`。
+- **等价性对比**：P1 与导入前云端 `design/snapshots/after-usbgnd-merge.json` 的 netMap 相等，wire ID/每段几何、label ID+parent、comp ID 集合全等；P2 与 `after-u3-opt2.json` 同上全等；P3/P4 netMap 亦等于云端 after-u3-opt2。即导入保留活动页电气与几何，只是 project UUID 改为本地标识。
+- **本地 DRC 新差异（只登记，未修）**：本地 4 页 `sch_Drc.check(true,false,true)` 均返回 1 条 `warn/ATTRMATCHCODE`，涉及 P1 C6 `36b1359f3c7c1c69` 与 P2 C7 `e4964c59dd2c8054`；官方说明为器件标准化（属性与供应商编号不匹配）。导入前后 attrs 均见 `Supplier Part=C2922480` / `Manufacturer Part=CL21A106KAYNNNE`，不是导入写坏；旧云端按页快照 DRC 0。根因与标准化处置未验证 → B-14/E34。**后续本地验收用本地基线做条目集合 diff；若仍要求 DRC 0，必须先单独处理该项。**
+- **边界**：本轮是导入副本，不改云端工程、不覆盖旧备份；`dmt_Project.getCurrentProjectInfo()` 活动树还有 `PCB1`（空）和 `Panel 主控与晶振排针`，未改动。临时暂存从 EDA 目录删除；证据保留 `design/local-migration/`。
+
+**佐证**：`design/local-migration/{import-uno-r3-local,open-local-project,baseline-P1,baseline-P2,baseline-P3,baseline-P4,drc-detail,c6c7-attrs,summary}.json`、`design/local-migration/README.md`；`scripts/backup/import-cloud-backup-to-local.js`；`docs/log.md` L-068。

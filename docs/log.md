@@ -1689,3 +1689,11 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - **E35 口径**：用户确认采用 `--lenient true`，不改源文件。E34 后 strict 计数不变：P1 110 / P3 33 / P4 2、P2 0；lenient 四页 `ok:true`。证据 `design/local-migration/e35-format-validate.json`（已追加 afterE34 与 decision）。
 - **E27 wire-audit 改造**：`scripts/audit/wire-audit.js` 几何改读 `sys_FileManager.getDocumentSource('active')` 的 `LINE` 记录（按 `lineGroup` 建图）；`doc.segCount` 保留原 API 值，新增 `sourceSegCount`/`geometrySource:'source-LINE'`。单段线看两端点；多 LINE 分支组段端点均视为合法接线点（与 graph 的 pins 口径一致），仅线段中段压引脚计 `pins.midCross`；`endpointHit`/`endpointPin` 按真实节点建表；`netMap`/labels 逻辑保留。实测 P1 14→0、P2 23→0、P3 0→0、P4 0→0；overlap/tJunction/endpoint/crossing 全 0；P3/P4 单链页读数不变；netMap 全等；`round-accept --max-drc 0` P1/P2/P4 PASS（P3 仅存量 B4）。证据 `design/local-migration/e27-summary.json`、`e27-wire-audit-P{1..4}.json`。
 - **审查/状态**：E34/E35/E27 已完成；E36（P3 B4）仍未开始·不自动执行。原工程写入仅 C6/C7 的 `Name` 属性两处，未动导线/器件位置/网络；无 headless 会话残留（用户窗口保留）。`docs/execution-plan.md`、`pending-flows.md`、`cli-playbook.md` P83、`scripts/README.md`、`AGENTS.md` 与 `design/local-migration/README.md` 已同步。最终状态汇总 `design/local-migration/l072-final-state.json`（P1/P2/P4 PASS；P3 仅存量 B4 FAIL）；四页 accept 输出 `e27-accept-P{1..4}.json`。
+
+### 2026-12-20 L-073 簇→页整理（Cluster → Pages）设计要求文档
+
+**用户指令**：“这个可以写成设计要求文档”——把“以原件功能簇为依据进行分图页整理、使原理图更有条理”的方向写成设计要求。
+
+- 新增 `docs/cluster-to-pages-design.md`（REQ-C2P-001，v1.0 草案）：范围/非目标、术语、角色与安全边界（原件只读/副本执行/E37 不自动开工）、输入输出、分页规则（每页 2~3 簇、跨页网络最小化、去耦跟随 IC、标题栏约束 13、`orig_des` 位号映射）、`page-plan.json` schema、FR/NFR、验收标准、实施流程、现有工具映射、USB 拓展坞 2 页试点候选（P1 USB-C输入与主控/电源/指示，P2 下游 USB 口）、风险与待确认问题、交付物与 DoD。
+- 登记：`docs/execution-plan.md` E37（未开始 · 不自动执行）；`docs/pending-flows.md` B-17；`AGENTS.md` 文档地图与未做清单；`docs/cli-playbook.md` P84 指针。
+- 边界：本轮仅文档，不改任何工程/副本/配置；USB 拓展坞原件仍只读；当前 `HALF_OFFLINE` 且本地 `cloud-backups` 无 `.epro2` 实体，E37 执行前先确认可导出当前原件整包。E37 首个动作应是只读盘点与 `page-plan` 草案，而不是直接拆页。

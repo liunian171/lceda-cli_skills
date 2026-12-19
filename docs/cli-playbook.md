@@ -1761,3 +1761,11 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - **E27 wire-audit 改源 LINE**：`scripts/audit/wire-audit.js` 的几何不再读 `getAll().line`（分支组伪斜线），改为 `sys_FileManager.getDocumentSource('active')` 解析 `WIRE`/`LINE`/`NET` 记录；`doc.segCount` 保留原 API 段数，新增 `sourceSegCount` 与 `geometrySource:'source-LINE'`。单段线仍只看两端点；多 LINE 分支组的段端点均按合法接线点（与 `wire-graph-audit` 的 pins 口径一致），只有线段中段压引脚才计入 `pins.midCross`。实测：P1 14→0、P2 23→0、P3 0→0、P4 0→0；`netMap`、overlap/tJunction/endpoint/crossing、labels、diffPairShort 均不变；P1/P2/P4 gate PASS（P3 仅存量 B4）。
 - **E35 验收口径**：用户确认采用 `--lenient true` 处理历史最小记录，不归一化源文件。E34 后 strict：P1 110 / P3 33 / P4 2、P2 0；lenient 四页 `ok:true`。`SCHEMA_REQUIRED` 明细见 `design/local-migration/e35-format-validate.json`；不要再把 110 条误写为 11 个 ATTR（实际是 10 个 `NO_CONNECT` ATTR×11 字段）。
 - **证据**：`design/local-migration/e34-apply-result.json`、`after-e34-P{1..4}.json`、`e27-wire-audit-P{1..4}.json`、`e27-summary.json`、`e35-format-validate.json`；`docs/log.md` L-072。
+
+---
+
+**P84 · 簇→页整理（Cluster → Pages）设计要求（2026-12-20 L-073，文档）**
+
+- 已新增 `docs/cluster-to-pages-design.md`（REQ-C2P-001 v1.0 草案），把“原件功能簇→多图页”的经验整理为设计要求：范围/非目标、角色与安全边界、输入输出、分页规则（每页 2~3 簇、跨页网络最小、去耦跟随 IC、标题栏约束 13、位号 `orig_des` 映射）、`page-plan` schema、FR/NFR、验收标准、USB 拓展坞 2 页试点和风险清单。
+- 边界：原件只读、副本执行、E37 未开始·不自动执行；当前 `HALF_OFFLINE` 且本地 `cloud-backups` 只有 manifest 时，先确认可导出当前原件整包，不用旧备份替代。首个试点只做只读评估与 `page-plan` 草案，用户确认后才写副本。
+- 相关：`docs/execution-plan.md` E37、`docs/pending-flows.md` B-17、`AGENTS.md` 文档地图、`docs/log.md` L-073。

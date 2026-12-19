@@ -211,6 +211,7 @@
 | `docs/pending-flows.md` | **待解决流程 · 现象登记**：现象 + 可复查出处 + 引出哪个 E 编号；**只登记不修复** | 审查段产出，与 `execution-plan.md` 的 E 编号互指 |
 | `scripts/README.md` | **可复用操作集**：审计/修复脚本清单、调用方式、判读标准、标准闭环 | 每新增脚本就登记 |
 | `docs/usb-interface-wiring.md` | **USB-C 16P 接口簇特化布线规范**：引脚→网络表、电阻按脚行对齐、共享 netflag 组、标签列、复用流程与坑（UNO R3 P1 参数为实测参考） | 新接口簇复用/调整时对照更新 |
+| `docs/cluster-to-pages-design.md` | **簇→页整理（Cluster → Pages）设计要求**：把原件功能簇拆成多图页的输入输出、分页规则、page-plan、验收判据与 USB 拓展坞副本试点边界 | 2026-12-20 新增（E37 设计文档；未授权执行） |
 | `scripts/fix/apply-netflag-groups.js` | 共享网络标识组通用写入（首段 net、后续无 net；5 网格；源 LINE 校验；幂等 + dryRun） | 本轮新增，写前先 dryRun |
 | `scripts/fix/align-labels.js` | 网络标签成列/成行批量对齐（只挪 Name 标签；netMap 0 diff 校验；幂等 + dryRun） | 本轮新增，对齐改动专用 |
 | `scripts/audit/round-accept.py` | 一轮改动离线验收闸门（netMap/DRC/wire-audit/graph/coincide/blind 一次判 PASS/FAIL） | 改动收尾必跑 |
@@ -273,7 +274,7 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 任何改动后，这六个数里**网络数、引脚连接数不能少**，其余五项不能增。
 比 `netMap` 用 `python scripts/audit/diff-nets.py <base> <after> --rename '...'`（`--rename` 的值必须单引号，`$1N` 会被 shell 展开）。
 
-### 未做清单（截至 L-071，2026-12-20；已完成的 E30/E31/E32 见执行表，其余全部待用户主导，**不自动执行**）
+### 未做清单（截至 L-073，2026-12-20；已完成的 E30/E31/E32/E34/E35/E27 见执行表，其余全部待用户主导，**不自动执行**）
 
 > 来源：`docs/execution-plan.md` E 表（未开始项）+ `docs/pending-flows.md` B 条目 + 本轮开源 skill 对照结论（L-063/L-064）。编号与 E 表、B 条目互指，开工前先查对应条目。
 
@@ -297,6 +298,7 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 - **E24** · USB 簇 v8 收口（B-5）
 - **E21** 剩余：同网多段合并为直观连线（P1/P2 第一版已落盘，P3 未走；E19 局部平移仅 U2 组验证）
 - **E36** · P3 标签列对齐（存量 B4 `COLUMN_IRREGULAR`，B-16；L-071 登记）
+- **E37** · 簇→页整理方法论与 USB 拓展坞副本试点（B-17；设计要求见 `docs/cluster-to-pages-design.md`，未开始 · 不自动执行）
 
 **C. 工程与赛事交付（基本未开始）**
 

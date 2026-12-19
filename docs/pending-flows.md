@@ -414,6 +414,17 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 **出处**：`design/local-migration/recheck-20261220-P3.json`、`recheck-20261220-summary.json`、`docs/log.md` L-071。
 **引出待解决流程**：**E36 · P3 标签列对齐（存量 B4）**——状态：**未开始 · 不自动执行**。
 
+---
+
+## R. 簇→页整理方法缺口（2026-12-20，L-073）
+
+### B-17 · 原件功能簇→多图页整理缺少通用设计要求 → E37
+
+**现象**（只登记，不修复）：UNO R3 已通过 E22 完成多图页布局，但该经验主要是项目内的生成器/日志；对于 USB 拓展坞原件（52 器件 / 57 导线 / 20 网络 / 86 连接，单页）若要按功能簇分图页，尚缺统一的分页规则、`page-plan` 数据格式、跨页网络处理规范、标题栏/位号约束和验收清单。若直接开始拆页，容易变成一次性手工操作，且可能误改原件或引入跨页网络/位号重排问题。
+
+**出处**：`docs/cluster-to-pages-design.md`（REQ-C2P-001）；`docs/execution-plan.md` E22/E37；`docs/cli-playbook.md` P59/P60/P61；`docs/log.md` L-073。
+**引出待解决流程**：**E37 · 簇→页整理方法论与 USB 拓展坞副本试点**——先只读评估/页面规划，用户确认后再在副本执行。状态：**未开始 · 不自动执行**。
+
 ### 本轮已收口
 
 - **B-11 / E30（P2 c4/c5）已收口**：`design/uno-c4c5-accept.json` PASS，B3=0；final snapshot `local-after-e30-p2.json`（15 wire/55 API seg/21 comp/24 label/38 net/137 conn/DRC1 warn）；图见 `design/shots/uno-e30-*`。

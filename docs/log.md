@@ -1697,3 +1697,11 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 新增 `docs/cluster-to-pages-design.md`（REQ-C2P-001，v1.0 草案）：范围/非目标、术语、角色与安全边界（原件只读/副本执行/E37 不自动开工）、输入输出、分页规则（每页 2~3 簇、跨页网络最小化、去耦跟随 IC、标题栏约束 13、`orig_des` 位号映射）、`page-plan.json` schema、FR/NFR、验收标准、实施流程、现有工具映射、USB 拓展坞 2 页试点候选（P1 USB-C输入与主控/电源/指示，P2 下游 USB 口）、风险与待确认问题、交付物与 DoD。
 - 登记：`docs/execution-plan.md` E37（未开始 · 不自动执行）；`docs/pending-flows.md` B-17；`AGENTS.md` 文档地图与未做清单；`docs/cli-playbook.md` P84 指针。
 - 边界：本轮仅文档，不改任何工程/副本/配置；USB 拓展坞原件仍只读；当前 `HALF_OFFLINE` 且本地 `cloud-backups` 无 `.epro2` 实体，E37 执行前先确认可导出当前原件整包。E37 首个动作应是只读盘点与 `page-plan` 草案，而不是直接拆页。
+
+### 2026-12-20 L-074 复用模块设计与 Skill 内置引导参考文档（REQ-MOD-001）
+
+**用户指令**：把“将来 Skills 里内置已设计好的复用模块设计引导（偏文字或脚本）”的讨论和调研写成文档，后续专门设计时先看。
+
+- **新增** `docs/reusable-module-design.md`（REQ-MOD-001，v0.1 草案）：现有 `competition.md` 复用模块要求（端口定义、锚点+相对坐标 Δ、朝向规则、自检脚本、DRC 0/网表、≥2 样板模块）；外部工具调研（嘉立创EDA专业版复用模块、Altium Reuse Blocks/Snippets、KiCad Hierarchical Sheets）；仓库可复用资产（`generic-schematic-format.md`、`schemas/`、`scripts/design/`、`scripts/lib/preflight.js`、`scripts/templates/cluster-generator.src.js`、`docs/usb-interface-wiring.md`）；建议的 Skill 目录与 `guide.md`/`module.json`/可选 `generator.src.js` 结构；模块定位/适用场景/何时用/设计步骤模板；与现有 `requirements → selection → wiring-plan → cluster-generator → page-plan` 流水线的字段映射；复位模块示例与待拍板问题。
+- **同步**：`AGENTS.md` 文档地图增加该文档入口；并更正硬约束 21 的 RESET 示例：`U2.13` 属 DTR（经 `C5.1→C5.2` 耦合到 RESET），不是 RESET 成员（实测 `after-e34-P2/P3` netMap）。
+- **边界**：本轮只写文档/调研记录，未改 EDA 工程、未实现模块库、未新增 E 编号、未自动开工任何待办。文档引用的外部工具能力以官方页面为准；本仓库尚未实测 CLI/API 创建 EasyEDA 原生复用模块。

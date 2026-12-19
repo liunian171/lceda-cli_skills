@@ -186,7 +186,7 @@
    - 实测依据：开源 skill 实验 `experiments/openskill-unor3/scripts/b02_build.js`（31 器件 / 155 段 / 20 netflag / 61 NetPort / 62 属性一次生成，`errors=[]`；v1→b02 整脚本重跑只修 1 处 off-grid，像素差 2.08%）；本仓库 `scripts/build/uno-u3-opt3-p2.js`（删旧 4 线 → 5 组整折线各一次 `create` + netflag，ok true / DRC 0 / save true）；
    - 整簇重画后仍须守电气等价：`netMap` 对写前快照逐键 0 diff（或按预期迁移）+ `round-accept.py` PASS + 渲染目检；增量补丁路径必须先 `snapshot.js` 存基线并逐键比对。
 21. **多分支网络标签的专用支线（stub）规范（2026-12-19 L-070 起）**：
-   - **何时适用**：同一 WIRE 连通树在一簇内有 T 接/多级分支（3 个及以上汇接端），且网络名还要直观预示“其他簇/其他页同名会连到这里”（如 RESET 连 R5.1、C5.2、SW1.1、SW1.2，并在别处连 U2.13/J2.3/J6.5/U1.29）。此时不要把文本 Name 放在通往某个器件的单段主干中间——虽然电气上属于同一 WIRE 组，视觉上会被误读为那条支路/那个器件的专属网络名（旧 RESET 在 (380,590) 的 R5→汇接点竖段上就是反例）。
+   - **何时适用**：同一 WIRE 连通树在一簇内有 T 接/多级分支（3 个及以上汇接端），且网络名还要直观预示“其他簇/其他页同名会连到这里”（如 RESET 连 R5.1、C5.2、SW1.1、SW1.2，并在别处连 J2.3/J6.5/U1.29；U2.13 属 DTR，经 C5.1→C5.2 耦合到 RESET）。此时不要把文本 Name 放在通往某个器件的单段主干中间——虽然电气上属于同一 WIRE 组，视觉上会被误读为那条支路/那个器件的专属网络名（旧 RESET 在 (380,590) 的 R5→汇接点竖段上就是反例）。
    - **做法**：从主节点（通常是三岔汇接点）向空白侧引一段不接器件引脚的专用短支线（stub，端点落 5 栅格、不越框边距）；Name 锚点放支线末端/支线上，parent 仍是该 WIRE 组；只保留 1 个可见 Name（其余自动 Name 隐藏），不额外增加第二个网络属性。本轮：三岔点 (380,550) 向左至 (350,550)，Name=(350,550)，与 `RESET` 同 parent、netMap 不变。
    - **例外**：纯点对点（2 脚、无分支）线段可把 Name 放中点；局部、无多分支的网络无需专用支线；Power/Ground 按约束 15 用 netflag 符号，不另放文本 Name。
    - **与约束 14 的关系**：优先兼顾成列/成行；当对齐会把标签放回多支路主干、造成语义误读时，以专用支线和分支语义优先，不强挪到错误线段。
@@ -212,6 +212,7 @@
 | `scripts/README.md` | **可复用操作集**：审计/修复脚本清单、调用方式、判读标准、标准闭环 | 每新增脚本就登记 |
 | `docs/usb-interface-wiring.md` | **USB-C 16P 接口簇特化布线规范**：引脚→网络表、电阻按脚行对齐、共享 netflag 组、标签列、复用流程与坑（UNO R3 P1 参数为实测参考） | 新接口簇复用/调整时对照更新 |
 | `docs/cluster-to-pages-design.md` | **簇→页整理（Cluster → Pages）设计要求**：把原件功能簇拆成多图页的输入输出、分页规则、page-plan、验收判据与 USB 拓展坞副本试点边界 | 2026-12-20 新增（E37 设计文档；未授权执行） |
+| `docs/reusable-module-design.md` | **复用模块设计与 Skill 内置引导（REQ-MOD-001）**：现有复用模块要求、外部工具做法、仓库可复用资产、`guide.md`/`module.json`/可选生成器结构、与通用原理图流水线的映射及待拍板问题 | 后续设计复用模块库/Skill 时先读；设计参考，不是执行授权 |
 | `scripts/fix/apply-netflag-groups.js` | 共享网络标识组通用写入（首段 net、后续无 net；5 网格；源 LINE 校验；幂等 + dryRun） | 本轮新增，写前先 dryRun |
 | `scripts/fix/align-labels.js` | 网络标签成列/成行批量对齐（只挪 Name 标签；netMap 0 diff 校验；幂等 + dryRun） | 本轮新增，对齐改动专用 |
 | `scripts/audit/round-accept.py` | 一轮改动离线验收闸门（netMap/DRC/wire-audit/graph/coincide/blind 一次判 PASS/FAIL） | 改动收尾必跑 |

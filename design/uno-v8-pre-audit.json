@@ -1,0 +1,1600 @@
+{
+ "ok": true,
+ "value": {
+  "doc": {
+   "wireCount": 16,
+   "rawWireCount": 16,
+   "segCount": 110,
+   "badShape": [],
+   "componentCount": 30,
+   "netCount": 38,
+   "netlistError": null
+  },
+  "overlap": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "same": [],
+   "diff": []
+  },
+  "tJunction": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "same": [],
+   "diff": []
+  },
+  "endpoint": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "diff": []
+  },
+  "pins": {
+   "pinTotal": 44,
+   "midCrossCount": 20,
+   "midCross": [
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 4,
+     "pin": "J1.2",
+     "pinName": "2",
+     "isSymbol": false,
+     "at": [
+      380,
+      310
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 5,
+     "pin": "J1.2",
+     "pinName": "2",
+     "isSymbol": false,
+     "at": [
+      380,
+      310
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 10,
+     "pin": "J1.B1A12",
+     "pinName": "GND",
+     "isSymbol": false,
+     "at": [
+      330,
+      330
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 11,
+     "pin": "J1.B1A12",
+     "pinName": "GND",
+     "isSymbol": false,
+     "at": [
+      330,
+      330
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 20,
+     "pin": "R3.2",
+     "pinName": "2",
+     "isSymbol": false,
+     "at": [
+      180,
+      350
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 21,
+     "pin": "R3.2",
+     "pinName": "2",
+     "isSymbol": false,
+     "at": [
+      180,
+      350
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 24,
+     "pin": "R4.2",
+     "pinName": "2",
+     "isSymbol": false,
+     "at": [
+      180,
+      290
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 25,
+     "pin": "R4.2",
+     "pinName": "2",
+     "isSymbol": false,
+     "at": [
+      180,
+      290
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 34,
+     "pin": "J1.1",
+     "pinName": "1",
+     "isSymbol": false,
+     "at": [
+      380,
+      460
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 35,
+     "pin": "J1.1",
+     "pinName": "1",
+     "isSymbol": false,
+     "at": [
+      380,
+      460
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 40,
+     "pin": "J1.4",
+     "pinName": "4",
+     "isSymbol": false,
+     "at": [
+      390,
+      460
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 41,
+     "pin": "J1.4",
+     "pinName": "4",
+     "isSymbol": false,
+     "at": [
+      390,
+      460
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 41,
+     "pin": "J1.A1B12",
+     "pinName": "GND",
+     "isSymbol": false,
+     "at": [
+      330,
+      440
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "wireNet": "GND",
+     "segIdx": 42,
+     "pin": "J1.A1B12",
+     "pinName": "GND",
+     "isSymbol": false,
+     "at": [
+      330,
+      440
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "65360a5aa0b07258",
+     "wireNet": "USB_DN",
+     "segIdx": 4,
+     "pin": "J1.A7",
+     "pinName": "DN1",
+     "isSymbol": false,
+     "at": [
+      330,
+      380
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "65360a5aa0b07258",
+     "wireNet": "USB_DN",
+     "segIdx": 5,
+     "pin": "J1.A7",
+     "pinName": "DN1",
+     "isSymbol": false,
+     "at": [
+      330,
+      380
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "afd039f5f6c08ec0",
+     "wireNet": "USB_DP",
+     "segIdx": 4,
+     "pin": "J1.A6",
+     "pinName": "DP1",
+     "isSymbol": false,
+     "at": [
+      330,
+      390
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "afd039f5f6c08ec0",
+     "wireNet": "USB_DP",
+     "segIdx": 5,
+     "pin": "J1.A6",
+     "pinName": "DP1",
+     "isSymbol": false,
+     "at": [
+      330,
+      390
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "7838d264207e8de2",
+     "wireNet": "GND",
+     "segIdx": 8,
+     "pin": "C6.2",
+     "pinName": "2",
+     "isSymbol": false,
+     "at": [
+      1020,
+      420
+     ],
+     "dist": 0,
+     "atBend": false
+    },
+    {
+     "wire": "7838d264207e8de2",
+     "wireNet": "GND",
+     "segIdx": 9,
+     "pin": "C6.2",
+     "pinName": "2",
+     "isSymbol": false,
+     "at": [
+      1020,
+      420
+     ],
+     "dist": 0,
+     "atBend": false
+    }
+   ],
+   "suspectMergeCount": 8,
+   "suspectMerge": [
+    {
+     "wire": "a3dbdb54b15c3864",
+     "net": "CC1",
+     "pinNames": [
+      "CC1",
+      "1"
+     ],
+     "pins": [
+      {
+       "ref": "J1.A5",
+       "name": "CC1",
+       "how": "end"
+      },
+      {
+       "ref": "R3.1",
+       "name": "1",
+       "how": "end"
+      }
+     ]
+    },
+    {
+     "wire": "9f72312c5f993c94",
+     "net": "CC2",
+     "pinNames": [
+      "CC2",
+      "1"
+     ],
+     "pins": [
+      {
+       "ref": "J1.B5",
+       "name": "CC2",
+       "how": "end"
+      },
+      {
+       "ref": "R4.1",
+       "name": "1",
+       "how": "end"
+      }
+     ]
+    },
+    {
+     "wire": "762eb99fe2ea54af",
+     "net": "GND",
+     "pinNames": [
+      "3",
+      "2",
+      "GND",
+      "1",
+      "4"
+     ],
+     "pins": [
+      {
+       "ref": "J1.3",
+       "name": "3",
+       "how": "end"
+      },
+      {
+       "ref": "J1.2",
+       "name": "2",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.2",
+       "name": "2",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.B1A12",
+       "name": "GND",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.B1A12",
+       "name": "GND",
+       "how": "mid"
+      },
+      {
+       "ref": "R3.2",
+       "name": "2",
+       "how": "mid"
+      },
+      {
+       "ref": "R3.2",
+       "name": "2",
+       "how": "mid"
+      },
+      {
+       "ref": "R4.2",
+       "name": "2",
+       "how": "mid"
+      },
+      {
+       "ref": "R4.2",
+       "name": "2",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.1",
+       "name": "1",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.1",
+       "name": "1",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.4",
+       "name": "4",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.4",
+       "name": "4",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.A1B12",
+       "name": "GND",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.A1B12",
+       "name": "GND",
+       "how": "mid"
+      }
+     ]
+    },
+    {
+     "wire": "65360a5aa0b07258",
+     "net": "USB_DN",
+     "pinNames": [
+      "DN2",
+      "1",
+      "DN1"
+     ],
+     "pins": [
+      {
+       "ref": "J1.B7",
+       "name": "DN2",
+       "how": "end"
+      },
+      {
+       "ref": "R2.1",
+       "name": "1",
+       "how": "end"
+      },
+      {
+       "ref": "J1.A7",
+       "name": "DN1",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.A7",
+       "name": "DN1",
+       "how": "mid"
+      }
+     ]
+    },
+    {
+     "wire": "afd039f5f6c08ec0",
+     "net": "USB_DP",
+     "pinNames": [
+      "DP2",
+      "1",
+      "DP1"
+     ],
+     "pins": [
+      {
+       "ref": "J1.B6",
+       "name": "DP2",
+       "how": "end"
+      },
+      {
+       "ref": "R1.1",
+       "name": "1",
+       "how": "end"
+      },
+      {
+       "ref": "J1.A6",
+       "name": "DP1",
+       "how": "mid"
+      },
+      {
+       "ref": "J1.A6",
+       "name": "DP1",
+       "how": "mid"
+      }
+     ]
+    },
+    {
+     "wire": "7138b9e2503bac34",
+     "net": "+5V",
+     "pinNames": [
+      "VCC",
+      "1"
+     ],
+     "pins": [
+      {
+       "ref": "U2.16",
+       "name": "VCC",
+       "how": "end"
+      },
+      {
+       "ref": "C6.1",
+       "name": "1",
+       "how": "end"
+      }
+     ]
+    },
+    {
+     "wire": "88974c4886f995e6",
+     "net": "CH_V3",
+     "pinNames": [
+      "V3",
+      "1"
+     ],
+     "pins": [
+      {
+       "ref": "U2.4",
+       "name": "V3",
+       "how": "end"
+      },
+      {
+       "ref": "C1.1",
+       "name": "1",
+       "how": "end"
+      }
+     ]
+    },
+    {
+     "wire": "7838d264207e8de2",
+     "net": "GND",
+     "pinNames": [
+      "GND",
+      "2"
+     ],
+     "pins": [
+      {
+       "ref": "U2.1",
+       "name": "GND",
+       "how": "end"
+      },
+      {
+       "ref": "C1.2",
+       "name": "2",
+       "how": "end"
+      },
+      {
+       "ref": "C6.2",
+       "name": "2",
+       "how": "mid"
+      },
+      {
+       "ref": "C6.2",
+       "name": "2",
+       "how": "mid"
+      }
+     ]
+    }
+   ]
+  },
+  "crossing": {
+   "sameCount": 0,
+   "diffCount": 30,
+   "diff": [
+    {
+     "aWire": "dfbb6387058749ee",
+     "aNet": "+5V",
+     "aLine": [
+      [
+       305,
+       340
+      ],
+      [
+       305,
+       430
+      ]
+     ],
+     "bWire": "a3dbdb54b15c3864",
+     "bNet": "CC1",
+     "bLine": [
+      [
+       330,
+       410
+      ],
+      [
+       295,
+       410
+      ]
+     ]
+    },
+    {
+     "aWire": "dfbb6387058749ee",
+     "aNet": "+5V",
+     "aLine": [
+      [
+       305,
+       340
+      ],
+      [
+       305,
+       430
+      ]
+     ],
+     "bWire": "9f72312c5f993c94",
+     "bNet": "CC2",
+     "bLine": [
+      [
+       330,
+       350
+      ],
+      [
+       300,
+       350
+      ]
+     ]
+    },
+    {
+     "aWire": "dfbb6387058749ee",
+     "aNet": "+5V",
+     "aLine": [
+      [
+       305,
+       340
+      ],
+      [
+       305,
+       430
+      ]
+     ],
+     "bWire": "65360a5aa0b07258",
+     "bNet": "USB_DN",
+     "bLine": [
+      [
+       330,
+       400
+      ],
+      [
+       300,
+       400
+      ]
+     ]
+    },
+    {
+     "aWire": "dfbb6387058749ee",
+     "aNet": "+5V",
+     "aLine": [
+      [
+       305,
+       340
+      ],
+      [
+       305,
+       430
+      ]
+     ],
+     "bWire": "65360a5aa0b07258",
+     "bNet": "USB_DN",
+     "bLine": [
+      [
+       300,
+       380
+      ],
+      [
+       330,
+       380
+      ]
+     ]
+    },
+    {
+     "aWire": "dfbb6387058749ee",
+     "aNet": "+5V",
+     "aLine": [
+      [
+       305,
+       340
+      ],
+      [
+       305,
+       430
+      ]
+     ],
+     "bWire": "65360a5aa0b07258",
+     "bNet": "USB_DN",
+     "bLine": [
+      [
+       330,
+       380
+      ],
+      [
+       300,
+       400
+      ]
+     ]
+    },
+    {
+     "aWire": "dfbb6387058749ee",
+     "aNet": "+5V",
+     "aLine": [
+      [
+       305,
+       340
+      ],
+      [
+       305,
+       430
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       330,
+       370
+      ],
+      [
+       290,
+       370
+      ]
+     ]
+    },
+    {
+     "aWire": "dfbb6387058749ee",
+     "aNet": "+5V",
+     "aLine": [
+      [
+       305,
+       340
+      ],
+      [
+       305,
+       430
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       290,
+       390
+      ],
+      [
+       330,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "dfbb6387058749ee",
+     "aNet": "+5V",
+     "aLine": [
+      [
+       305,
+       340
+      ],
+      [
+       305,
+       430
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       330,
+       390
+      ],
+      [
+       290,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "a3dbdb54b15c3864",
+     "aNet": "CC1",
+     "aLine": [
+      [
+       330,
+       410
+      ],
+      [
+       295,
+       410
+      ]
+     ],
+     "bWire": "65360a5aa0b07258",
+     "bNet": "USB_DN",
+     "bLine": [
+      [
+       300,
+       400
+      ],
+      [
+       300,
+       420
+      ]
+     ]
+    },
+    {
+     "aWire": "a3dbdb54b15c3864",
+     "aNet": "CC1",
+     "aLine": [
+      [
+       295,
+       410
+      ],
+      [
+       295,
+       350
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       330,
+       370
+      ],
+      [
+       290,
+       370
+      ]
+     ]
+    },
+    {
+     "aWire": "a3dbdb54b15c3864",
+     "aNet": "CC1",
+     "aLine": [
+      [
+       295,
+       410
+      ],
+      [
+       295,
+       350
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       290,
+       390
+      ],
+      [
+       330,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "a3dbdb54b15c3864",
+     "aNet": "CC1",
+     "aLine": [
+      [
+       295,
+       410
+      ],
+      [
+       295,
+       350
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       330,
+       390
+      ],
+      [
+       290,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "a3dbdb54b15c3864",
+     "aNet": "CC1",
+     "aLine": [
+      [
+       295,
+       350
+      ],
+      [
+       220,
+       350
+      ]
+     ],
+     "bWire": "762eb99fe2ea54af",
+     "bNet": "GND",
+     "bLine": [
+      [
+       285,
+       330
+      ],
+      [
+       285,
+       370
+      ]
+     ]
+    },
+    {
+     "aWire": "a3dbdb54b15c3864",
+     "aNet": "CC1",
+     "aLine": [
+      [
+       295,
+       350
+      ],
+      [
+       220,
+       350
+      ]
+     ],
+     "bWire": "762eb99fe2ea54af",
+     "bNet": "GND",
+     "bLine": [
+      [
+       180,
+       290
+      ],
+      [
+       285,
+       440
+      ]
+     ]
+    },
+    {
+     "aWire": "9f72312c5f993c94",
+     "aNet": "CC2",
+     "aLine": [
+      [
+       300,
+       350
+      ],
+      [
+       300,
+       290
+      ]
+     ],
+     "bWire": "762eb99fe2ea54af",
+     "bNet": "GND",
+     "bLine": [
+      [
+       325,
+       330
+      ],
+      [
+       285,
+       330
+      ]
+     ]
+    },
+    {
+     "aWire": "762eb99fe2ea54af",
+     "aNet": "GND",
+     "aLine": [
+      [
+       180,
+       290
+      ],
+      [
+       285,
+       440
+      ]
+     ],
+     "bWire": "65360a5aa0b07258",
+     "bNet": "USB_DN",
+     "bLine": [
+      [
+       300,
+       420
+      ],
+      [
+       220,
+       420
+      ]
+     ]
+    },
+    {
+     "aWire": "762eb99fe2ea54af",
+     "aNet": "GND",
+     "aLine": [
+      [
+       180,
+       290
+      ],
+      [
+       285,
+       440
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       260,
+       390
+      ],
+      [
+       260,
+       480
+      ]
+     ]
+    },
+    {
+     "aWire": "762eb99fe2ea54af",
+     "aNet": "GND",
+     "aLine": [
+      [
+       285,
+       440
+      ],
+      [
+       285,
+       370
+      ]
+     ],
+     "bWire": "65360a5aa0b07258",
+     "bNet": "USB_DN",
+     "bLine": [
+      [
+       300,
+       420
+      ],
+      [
+       220,
+       420
+      ]
+     ]
+    },
+    {
+     "aWire": "762eb99fe2ea54af",
+     "aNet": "GND",
+     "aLine": [
+      [
+       285,
+       440
+      ],
+      [
+       285,
+       370
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       290,
+       390
+      ],
+      [
+       260,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "762eb99fe2ea54af",
+     "aNet": "GND",
+     "aLine": [
+      [
+       285,
+       370
+      ],
+      [
+       285,
+       440
+      ]
+     ],
+     "bWire": "65360a5aa0b07258",
+     "bNet": "USB_DN",
+     "bLine": [
+      [
+       300,
+       420
+      ],
+      [
+       220,
+       420
+      ]
+     ]
+    },
+    {
+     "aWire": "762eb99fe2ea54af",
+     "aNet": "GND",
+     "aLine": [
+      [
+       285,
+       370
+      ],
+      [
+       285,
+       440
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       290,
+       390
+      ],
+      [
+       260,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "65360a5aa0b07258",
+     "aNet": "USB_DN",
+     "aLine": [
+      [
+       300,
+       400
+      ],
+      [
+       300,
+       380
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       290,
+       390
+      ],
+      [
+       330,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "65360a5aa0b07258",
+     "aNet": "USB_DN",
+     "aLine": [
+      [
+       300,
+       400
+      ],
+      [
+       300,
+       380
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       330,
+       390
+      ],
+      [
+       290,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "65360a5aa0b07258",
+     "aNet": "USB_DN",
+     "aLine": [
+      [
+       330,
+       380
+      ],
+      [
+       300,
+       400
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       290,
+       390
+      ],
+      [
+       330,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "65360a5aa0b07258",
+     "aNet": "USB_DN",
+     "aLine": [
+      [
+       330,
+       380
+      ],
+      [
+       300,
+       400
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       330,
+       390
+      ],
+      [
+       290,
+       390
+      ]
+     ]
+    },
+    {
+     "aWire": "65360a5aa0b07258",
+     "aNet": "USB_DN",
+     "aLine": [
+      [
+       300,
+       420
+      ],
+      [
+       220,
+       420
+      ]
+     ],
+     "bWire": "afd039f5f6c08ec0",
+     "bNet": "USB_DP",
+     "bLine": [
+      [
+       260,
+       390
+      ],
+      [
+       260,
+       480
+      ]
+     ]
+    },
+    {
+     "aWire": "7138b9e2503bac34",
+     "aNet": "+5V",
+     "aLine": [
+      [
+       910,
+       415
+      ],
+      [
+       910,
+       420
+      ]
+     ],
+     "bWire": "7838d264207e8de2",
+     "bNet": "GND",
+     "bLine": [
+      [
+       1020,
+       420
+      ],
+      [
+       675,
+       415
+      ]
+     ]
+    },
+    {
+     "aWire": "88974c4886f995e6",
+     "aNet": "CH_V3",
+     "aLine": [
+      [
+       745,
+       385
+      ],
+      [
+       745,
+       470
+      ]
+     ],
+     "bWire": "7838d264207e8de2",
+     "bNet": "GND",
+     "bLine": [
+      [
+       1020,
+       420
+      ],
+      [
+       675,
+       415
+      ]
+     ]
+    },
+    {
+     "aWire": "88974c4886f995e6",
+     "aNet": "CH_V3",
+     "aLine": [
+      [
+       745,
+       385
+      ],
+      [
+       745,
+       470
+      ]
+     ],
+     "bWire": "7838d264207e8de2",
+     "bNet": "GND",
+     "bLine": [
+      [
+       675,
+       415
+      ],
+      [
+       810,
+       415
+      ]
+     ]
+    },
+    {
+     "aWire": "88974c4886f995e6",
+     "aNet": "CH_V3",
+     "aLine": [
+      [
+       745,
+       385
+      ],
+      [
+       745,
+       470
+      ]
+     ],
+     "bWire": "7838d264207e8de2",
+     "bNet": "GND",
+     "bLine": [
+      [
+       810,
+       415
+      ],
+      [
+       675,
+       415
+      ]
+     ]
+    }
+   ],
+   "same": []
+  },
+  "labels": {
+   "count": 0,
+   "danglingCount": 0,
+   "dangling": [],
+   "diffNetRectHitCount": 0,
+   "diffNetRectHits": [],
+   "rows": []
+  },
+  "wireNetVsNetlist": {
+   "declaredButMissing": [],
+   "emptyNetWires": []
+  },
+  "diffPairShort": {
+   "count": 0,
+   "items": []
+  },
+  "netMap": {
+   "GND": [
+    "C1.2",
+    "C2.2",
+    "C3.2",
+    "C4.2",
+    "C6.2",
+    "C7.2",
+    "C8.2",
+    "C9.2",
+    "J1.1",
+    "J1.2",
+    "J1.3",
+    "J1.4",
+    "J1.A1B12",
+    "J1.B1A12",
+    "J2.6",
+    "J2.7",
+    "J5.7",
+    "J6.6",
+    "LED1.1",
+    "LED2.2",
+    "R3.2",
+    "R4.2",
+    "SW1.3",
+    "SW1.4",
+    "U1.21",
+    "U1.3",
+    "U1.5",
+    "U2.1",
+    "U3.1"
+   ],
+   "USB_DN": [
+    "J1.A7",
+    "J1.B7",
+    "R2.1"
+   ],
+   "USB_DP": [
+    "J1.A6",
+    "J1.B6",
+    "R1.1"
+   ],
+   "CC2": [
+    "J1.B5",
+    "R4.1"
+   ],
+   "CC1": [
+    "J1.A5",
+    "R3.1"
+   ],
+   "+5V": [
+    "C6.1",
+    "C8.1",
+    "C9.1",
+    "D1.2",
+    "J1.A4B9",
+    "J1.B4A9",
+    "J2.2",
+    "J2.5",
+    "J6.2",
+    "R5.2",
+    "R6.1",
+    "U1.18",
+    "U1.4",
+    "U1.6",
+    "U2.16",
+    "U3.3"
+   ],
+   "D0": [
+    "J4.1",
+    "U1.30",
+    "U2.2"
+   ],
+   "D1": [
+    "J4.2",
+    "U1.31",
+    "U2.3"
+   ],
+   "CH_V3": [
+    "C1.1",
+    "U2.4"
+   ],
+   "UD_P": [
+    "R1.2",
+    "U2.5"
+   ],
+   "UD_N": [
+    "R2.2",
+    "U2.6"
+   ],
+   "DTR": [
+    "C5.1",
+    "U2.13"
+   ],
+   "VIN": [
+    "D1.1",
+    "J2.8"
+   ],
+   "+3V3": [
+    "C7.1",
+    "J2.4",
+    "U3.2",
+    "U3.4"
+   ],
+   "RESET": [
+    "C5.2",
+    "J2.3",
+    "J6.5",
+    "R5.1",
+    "SW1.1",
+    "SW1.2",
+    "U1.29"
+   ],
+   "PWR_LED": [
+    "LED1.2",
+    "R6.2"
+   ],
+   "D13_LED": [
+    "LED2.1",
+    "R7.2"
+   ],
+   "D13": [
+    "J5.6",
+    "J6.3",
+    "R7.1",
+    "U1.17"
+   ],
+   "AREF": [
+    "C2.1",
+    "J5.8",
+    "U1.20"
+   ],
+   "XTAL1": [
+    "C3.1",
+    "U1.7",
+    "Y1.1"
+   ],
+   "XTAL2": [
+    "C4.1",
+    "U1.8",
+    "Y1.2"
+   ],
+   "D3": [
+    "J4.4",
+    "U1.1"
+   ],
+   "D4": [
+    "J4.5",
+    "U1.2"
+   ],
+   "D5": [
+    "J4.6",
+    "U1.9"
+   ],
+   "D6": [
+    "J4.7",
+    "U1.10"
+   ],
+   "D7": [
+    "J4.8",
+    "U1.11"
+   ],
+   "D8": [
+    "J5.1",
+    "U1.12"
+   ],
+   "D9": [
+    "J5.2",
+    "U1.13"
+   ],
+   "D10": [
+    "J5.3",
+    "U1.14"
+   ],
+   "D11": [
+    "J5.4",
+    "J6.4",
+    "U1.15"
+   ],
+   "D12": [
+    "J5.5",
+    "J6.1",
+    "U1.16"
+   ],
+   "A0": [
+    "J3.1",
+    "U1.23"
+   ],
+   "A1": [
+    "J3.2",
+    "U1.24"
+   ],
+   "A2": [
+    "J3.3",
+    "U1.25"
+   ],
+   "A3": [
+    "J3.4",
+    "U1.26"
+   ],
+   "A4": [
+    "J3.5",
+    "J5.9",
+    "U1.27"
+   ],
+   "A5": [
+    "J3.6",
+    "J5.10",
+    "U1.28"
+   ],
+   "D2": [
+    "J4.3",
+    "U1.32"
+   ]
+  }
+ },
+ "logs": [],
+ "durationMs": 211
+}

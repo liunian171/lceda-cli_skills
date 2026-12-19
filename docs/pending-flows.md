@@ -232,3 +232,140 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 **验收标准**：全部料位有 `Supplier Part` + 关键参数 + 选型理由 + 数据手册出处；同值元件命名统一；`netMap` 逐键 0、DRC 不增；BOM 可直接导出。
 
 **状态**：未开始 · 待用户主导（与 E16 合并推进）。
+
+---
+
+## F. UNO R3 P1 USB 簇 v8（2026-12-19，L-055）
+
+### B-5 · USB 簇 v8 收口未完成：fix6 后未重渲染/未重跑 DRC、7 个 apply 脚本碎片化、草稿未清理 → 流程 E24
+
+**现象**：v8 修改（R1→DP1、R2→DN1、R3→CC1、R4→CC2；上下 GND 分网）在 fix6 移完 R1/R2 属性文字后被用户叫停；之后只跑了 wire-audit 与 check-coincide，**没有**在 fix6 后重渲染目检、也没有重跑 DRC；写入链拆成 `uno-v8-apply-p1.js` + `fix1~fix6` 共 7 个脚本；`design/_v8_*.js/.py/.json` 与 `design/shots/_v8_*.png` 草稿仍在。
+
+**具体出处**
+
+| 环节 | 证据 |
+|---|---|
+| 写前/写后审计 | `design/uno-v8-pre-audit.json`（16/110/38/137，crossing diff 30，midCross 20）→ `design/uno-v8-after-audit.json`（24/56/39/137，crossing diff 1，midCross 3，其余 0）；`design/uno-v8-after-coincide.json`（pin 44/label 24 全 0） |
+| 写入链 | `design/uno-v8-apply-p1.json`、`-fix.json`、`-fix2.json`…`-fix6.json`；fix5 `fdc31024fc6eec5c` 为最终 GND 线；fix6 `saved:true` 仅 moved 3 条属性 |
+| DRC | fix4/fix5 的 JSON 里 `drcN 0`；fix6 的 JSON 无 DRC 字段 |
+| 渲染 | 最后一张 `design/shots/uno-v8-p1-usb.png` 为 03:52（fix6 之前），fix6 后无新图 |
+| 草稿 | `git status` 未跟踪 110 项（`design/_v8_*`、`design/_b4*.txt`、`design/shots/_v8_*.png` 等） |
+
+**引出待解决流程**：**E24 · USB 簇 v8 收口**——① fix6 后 `renderRegion` 重渲染目检 R1/R2 文字是否还压线；② 重跑 DRC 确认 0；③ 把 7 个 apply 脚本合并成一个可复现脚本（AGENTS R2）；④ 清理 `design/_v8_*` 草稿（R4）；⑤ 更新 AGENTS/README 状态表。**未开始 · 不自动执行**。
+
+---
+
+## G. UNO R3 P1 USB 簇 v9（2026-12-19，L-056）
+
+### B-6 · wire-audit labels 粗框误报（GND_U2 符号文字 vs CH_V3 线）—— 已定性为非缺陷，留作检查器改进项
+
+**现象**：`design/uno-v9-after-audit.json` 的 `labels.diffNetRectHitCount=1`：GND_U2 符号的 `Global Net Name` 属性 (740,390) 用 ±9×±6 粗框估文字 → y384..396 碰 CH_V3 导线 y=385。实际渲染文字仅占 y387.6..392.4（离导线 2.6 单位），`design/shots/uno-v9-after-u2.png` 目检 CH_V3 与 GND 文字分开。
+
+**出处**：`design/uno-v9-after-audit.json` labels.rows[2]（net GND, px 740, py 415, attr 740/390, rectHit 1, diff 1, elec GND）；`design/uno-v9-after-u2.png`；playbook P67「粗估文字框误报」。
+
+**引出待解决流程**：检查器改用真实文本度量（宽≈4.5×字符数、高≈4.8，蓝字锚点左下）替代 ±9×±6 粗框 —— 归 E20（文字与图形冲突检查）产品化时一并处理。状态：未开始 · 不自动执行。
+
+---
+
+## H. 规范落地缺口（2026-12-19，L-057，硬约束 14/15 写入后）
+
+### B-7 · 硬约束 14/15 的「未实测 / 无自动校验」缺口 → 流程 E26（并挂 E20）
+
+**现象**（只登记，不修复）：
+
+1. **netflag 四类型只有两类实测**：硬约束 15 列出 `Power / Ground / AnalogGround / ProtectGround`，但工程中只建过 `Ground`(GND) 与 `Power`(+5V)；`AnalogGround`（模拟地(A)）、`ProtectGround`（保护地(P)）、`Power` 网名 `VCC` 仅由 `doc api` 枚举确认（`ESCH_SourcePrimitiveComponentNetFlagType`），**写入返回值、rot0 几何、文字中心、删除清理均未实测**。
+2. **标签对齐无自动校验**：硬约束 14 的判据 B4 `COLUMN_IRREGULAR` 只是「整齐度」提示（`blind-check.py`，按 y 间隔 >20 分连续组），且标为「整齐度，非错误」；目前没有「对齐不合格即 fail」的硬判据，也没有把存量各页标签列与「同行/同列 + 等距」逐组核对的检查脚本输出。
+3. **存量页未按约束 14 重排**：已知成列的只有晶振四网标签（`x=815`, y 340/350/360/370，L-030）；其余 P1~P3 标签分布未做对齐核查（未验证）。
+
+**出处**：`lceda-pro doc api --class-name ESCH_SourcePrimitiveComponentNetFlagType` 返回（4 值 + 朝向说明）；`docs/cli-playbook.md` P63/P67/P68 状态列；`scripts/audit/blind-check.py` B4 说明；`AGENTS.md` 硬约束 14/15；用户截图（网络标识菜单 5 项）。
+
+**引出待解决流程**：**E26 · netflag 四类型写入补齐探针**（`execution-plan.md` §0）；对齐硬判据并入 **E20** 文字/图形检查产品化。状态：未开始 · 不自动执行。
+
+---
+
+## I. UNO R3 P1 USB 优化（2026-12-19，L-058）
+
+### B-8 · 旧 `wire-audit.js` 对分支 WIRE 组的几何读数是伪值 → E27
+
+**现象**：P1 上用「首段传 net + 后续段不传 net」方式创建了 2 个分支 WIRE 组（`3abcf0303c30916b` = VCC/C6 +5V 两连段；`ddfa5755c3de6511` = J1 GND A1B12/pin1/pin4 三段树）。`sch_PrimitiveWire.getAll().line` / `getState_Line()` 对分支组把多条 LINE 子记录链式错拼，出现虚构斜线段（如 `[330,440→390,460]`、`[380,460→390,480]`）；旧 `wire-audit.js` 基于该字段算几何，报 `pins.midCross=8`（`design/uno-usb-opt2-after-audit.json`），全落在这 2 个组。渲染 `renderRegion` 与源数据 `LINE` 记录均为正确直角走线；`scripts/audit/wire-graph-audit.js` 读源 LINE 得 midContacts 0、overlap/tJunction/endpoint/crossing 全 0（`design/uno-usb-opt2-after-graph.json`）。另有同一轮中旧 audit 的 labels 粗框误报 1 条（GND_U2/CH_V3，已登记 B-6）。
+
+**出处**：`design/uno-usb-opt2-after-audit.json`（pins.midCross 8，wire 列表见 doc）；`design/uno-usb-opt2-after-graph.json`（wires 25/lines 34，真几何全 0）；`design/uno-usb-opt-fix2-p1.json`（fix2 同现象+DRC6）；`docs/cli-playbook.md` P69；`lceda-pro doc api --class-name SCH_PrimitiveWire`。
+
+**引出待解决流程**：**E27 · wire-audit.js 适配分支 WIRE 组**（改为从 `sys_FileManager.getDocumentSource` 读 LINE 按 lineGroup 建图模型，保留 netMap/labels；单链页回归不退化）。在 E27 完成前，含分支组页面以 `wire-graph-audit.js` 为几何判据。状态：未开始 · 不自动执行。
+
+---
+
+## J. 复用脚本与 USB 规范沉淀（2026-12-19，L-059）
+
+### B-9 · 泛化复用脚本仅 dryRun 验证，写路径未落盘实测 → E28
+
+**现象**（只登记，不修复）：
+
+1. 本轮新增 `scripts/fix/apply-netflag-groups.js`（共享网络组写入）与 `scripts/fix/align-labels.js`（标签对齐）为通用脚本；为不改动已验收的 P1 工程，只对 P1 终态跑了 `dryRun`（只读激活页 + 读图元/源数据 + 判定），**未执行写入分支**（remove/create/createNetFlag/modify/save）。
+2. `dryRun` 验证：`apply-netflag-groups.js` 9 组全判 `EXISTS` 且既有 group/flag id 全对上（`design/uno-usb-opt-reuse-groups-dryrun.json`）；`align-labels.js` 3 列 12 标签全判 `KEEP`（`design/uno-usb-opt-reuse-align-dryrun.json`）。`round-accept.py` 用 P1 既有终态产物跑出 PASS（`design/uno-usb-opt2-accept.json`），为离线汇总验证，不涉及写入。
+3. 新脚本写路径复用的是 fix3（`uno-usb-opt-fix3-p1.js`）与 `move-netlabel.js` 已验证的同一 API 序列，但**脚本本体**（含预检失败分支、remove、回读校验、幂等重跑）尚未在真实改动中跑过；`round-accept.py` 的 FAIL 分支（netMap 差异、B1 stale、graph 缺 `--graph` 等）仅按代码路径存在，未构造负例实测。
+
+**出处**：`design/uno-usb-opt-reuse-groups-dryrun.json`、`design/uno-usb-opt-reuse-align-dryrun.json`、`design/uno-usb-opt2-accept.json`；`scripts/fix/apply-netflag-groups.js`、`scripts/fix/align-labels.js`、`scripts/audit/round-accept.py`；playbook P70；`docs/usb-interface-wiring.md` §六；`docs/log.md` L-059。
+
+**补充（L-060，2026-12-19）**：`apply-netflag-groups.js` 的写路径已在用户主导的「下壳地并入 GND」更正里首次实写验证（`remove.wires` 删 2 根 `USB_GND` 旧线 + 重建 2 组 `GND`+`Ground` rot0；输出 `design/uno-usbgnd-merge-apply-p1.json`：`ok true/errors[]/wireOk+flagPinOk true/DRC 0/save true`；后续 `round-accept.py --allow-net-diff 2` PASS）。**仍未实测**：`align-labels.js` 写路径、`round-accept.py` 的 FAIL 负例分支（netMap 非预期差异、B1 stale、缺 graph 等）、`apply-netflag-groups.js` 的预检拒绝分支；E28 保持「未开始 · 不自动执行」。
+
+**引出待解决流程**：**E28 · 泛化复用脚本首次写路径实测**（下次新改动先用两脚本 `dryRun` 再写，落盘后跑 `snapshot/audit/graph/coincide` + `round-accept.py` + `render_page.py` 目检；有差异回写 P70）。状态：未开始 · 不自动执行（部分验证：L-060 已实写 apply 脚本）。
+
+---
+
+## K. P2 U3 簇重画（2026-12-19，L-061）
+
+### B-10 · `apply-netflag-groups.js` 活页写超时 + 超时后后台继续写 → 并发冲突 → E29
+
+**现象**（只登记，不修复）：
+1. 对 P2 3 组（~17 段）调用 `apply-netflag-groups.js`（`dryRun:false`）单次 invoke 240s 预算耗尽，返回 `REQUEST_TIMEOUT invoke timed out after 239750ms ... the code may still be running in the render`（`design/uno-u3-opt-apply-p2.json` 为错误信封）；后台脚本实际继续写入了 3 根残线 + DRC 2 warn。
+2. 超时后并发启动恢复脚本 `uno-u3-opt-apply-p2.js`，旧后台脚本仍在写 → +5V/GND 组被拆段叠 NAME（DRC 1 ONENETNAME）、旧锚点符号 `+5V@140,400`/`GND@120,270` 残留。
+3. 根因：该脚本逐段 `create([seg])` 并逐段 sleep 校验；多组多段时总耗时超过 invoke 240s；无超时检测/重入保护。自写 `uno-u3-opt-fix2-p2.js` 改为每组一次 `create(完整 seg 数组, net)`，3 组整流程 62.8s 完成、DRC 0。
+
+**出处**：`design/uno-u3-opt-apply-p2.json`（超时信封）、`design/uno-u3-opt-fix2-p2.json`（终态 ok true/DRC 0/save true）、`design/_tmp/u3_now2.json`/`u3_state3.json`（超时后状态探针，已清理）、`docs/cli-playbook.md` P74。
+
+**引出待解决流程**：**E29 · 改进 `apply-netflag-groups.js`（整折线一次 create / 防重入 / 超时探测）**——① 每组一条连通树用一次 `create(segs, net)`（分支树同样一次传整组 segs）；② 写前探测残留线/符号；③ 输出耗时与残留检测，超时场景手册化（先只读探针确认再恢复）。状态：**未开始 · 不自动执行**。
+
+---
+
+## L. P2 其余簇与验收闸门存量问题（2026-12-19，L-061 验收暴露）
+
+### B-11 · P2 c4/c5 未按规范重画，存量 B3 `GND@(440,420)` vs `RESET@(395,420)` 使 round-accept 唯一 FAIL → E30
+
+**现象**：
+1. P2 仅 c3（U3 簇）按硬约束 14/15/16/17 重画；c4「4 复位电路 · SW1」（SW1/R5/C5）与 c5「5 状态指示 · LED」（LED1/R6/R7/LED2）仍是旧图：导线多段乱绕、标签未成列、`RESET` 线含旧斜段/零长重复段（源 LINE 23 段）。
+2. `blind-check.py` 在 P2 报 B3 `CLASH_DIFF_NET`：`GND@(440,420)`（wire `cee6097c1d6b4905`）与 `RESET@(395,420)`（wire `8821b97cf447ff22`）dx=45 < 阈值，属 c4 存量（写前快照 `pre-u3-opt.json` 即存在）；本轮 U3 重画消除了另一条 pre B3（`+3V3/+5V`），c4 这条未动 → `round-accept.py` verdict FAIL（唯一 issue），其余 15 项 PASS。
+
+**出处**：`design/uno-u3-opt-accept.json`（issues: blind_b2_b5_zero CLASH 1）、`design/snapshots/pre-u3-opt.json`/`after-u3-opt.json`、`design/uno-u3-opt-after-audit.json`、`scripts/audit/blind-check.py` B3 规则。
+
+**引出待解决流程**：**E30 · P2 c4/c5 按硬约束 14/15/16/17 重画并标签成列**（复位簇 SW1/R5/C5 与状态指示簇 LED1/R6/R7/LED2）——重画后 B3 CLASH 消 0、round-accept 复跑 PASS；须在 E29 完成或继续使用整折线一次 create 脚本后执行。状态：**未开始 · 不自动执行**。
+
+---
+
+## M. 新规范落地缺口（2026-12-19，L-062）
+
+### B-12 · 新朝向/就近地规范与存量布局差异：横向滤波电容未重排 → E31
+
+**现象**（只登记，不修复）：
+1. L-062 新规范：滤波/去耦电容优先竖直摆放（rot90/270），电阻横向；地符号就近/同侧共享。刚改的 P2 U3 簇已按新规范（C7 竖放；U3.1 与 C7.2 各自 Ground）。
+2. **存量不符**：P1 C1（rot180 横向）、C6（rot0 横向）仍为历史横向终态；P2 c4 的 C5 横向（归 E30 重画时改）；其他页（P3 等）电容朝向未核查（未验证）。本轮不追溯改已验收页。
+3. 新规范地符号就近/同侧为定性原则，尚无可自动判定的「同侧」几何判据（盲检/审计只查 B3 标签重合，不检查地符号共享/距离）；仅靠渲染目检 + 人工规则。
+
+**出处**：`AGENTS.md` §四 17/18；`docs/usb-interface-wiring.md` §三 规则 5 / §五 朝向规范 / §七；`design/uno-u3-opt3-p2.json`、`design/snapshots/after-u3-opt2.json`；`docs/log.md` L-062。
+
+**引出待解决流程**：**E31 · 存量横向滤波电容按新朝向重排**（P1 C1/C6 等：旋成竖直并按就近/同侧补 Ground 符号与重排标签；netMap 逐键 0 diff、DRC 0、graph 0、渲染目检；P2 C5 并入 E30）；状态：**未开始 · 不自动执行**。
+
+
+---
+
+## N. 生成期断言与整簇生成器缺口（2026-12-19，L-064）
+
+### B-13 · 生成期断言散在各脚本、整簇生成器未模板化 → E32
+
+**现象**（只登记，不修复）：
+1. 约束 19 的 9 项断言目前分散内联在各 build 脚本（`uno-u3-opt3-p2.js` 的格点/段校验、外部 `b02_build.js` 的 `seg()` 断言），没有共享 preflight 模块；新脚本容易漏项，仍会退回到「落盘后靠 `round-accept` 才发现」。
+2. 约束 20 的整图/整簇生成器只有样板（`uno-u3-opt3-p2.js`、`b02_build.js`），没有统一模板/参数化；E30（P2 c4/c5 整簇重画）若仍用逐根删建增量脚本，会重演 L-061 的超时/并发风险。
+
+**出处**：`AGENTS.md` §四 19/20；`docs/cli-playbook.md` P76/P77；`scripts/README.md` 生成器与生成期断言约定；`docs/log.md` L-064。
+
+**引出待解决流程**：**E32 · 抽出共享生成期断言（preflight）模块并接入现有 build/fix 脚本；把整簇生成器模板化**（输入器件表/线段表/符号表/端口表/属性表 + 簇清理清单，输出 `errors[]` 与回读校验；E30 按此模板执行）；状态：**未开始 · 不自动执行**。

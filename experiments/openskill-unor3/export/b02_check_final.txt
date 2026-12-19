@@ -1,0 +1,9 @@
+[FAIL] 1_UNO_R3: 2 ERROR(s), 4 WARN(s)
+  ERROR [SCH-SH-03] Box [455,1140]x[-785,-470] overlaps A4 title block (X>=460.0, Y<=190.0) [SCH-AP-01]
+  ERROR [SCH-SH-03] Box [455,1140]x[-455,-230] overlaps A4 title block (X>=460.0, Y<=190.0) [SCH-AP-01]
+  WARN  [SCH-BX-07] Title '1. 电源与指示 (L7805 + AMS111' offset (+12,-297) != (+12,-18)
+  WARN  [SCH-BX-07] Title '2. 主控模块 (ATmega328P-PU +' offset (+12,-297) != (+12,-18)
+  WARN  [SCH-BX-07] Title '3. 串口与复位 (CH340G + 12MHz' offset (+12,-357) != (+12,-18)
+  WARN  [SCH-BX-07] Title '4. 接口排针 (D0-D13 / A0-A5 ' offset (+12,-207) != (+12,-18)
+------------------------------------------------------------
+SUMMARY: 1 sheet(s) checked | 2 ERROR(s), 4 WARN(s)

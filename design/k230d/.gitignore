@@ -1,0 +1,5 @@
+# 可由 scripts/audit/k230d-*.js|py 重建的大体积只读导出（不随仓库提交）
+dump-all.json
+netlist.json
+analysis.json
+proj-info.json

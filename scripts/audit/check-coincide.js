@@ -11,6 +11,15 @@
  * 只读：不调用任何写接口。
  */
 const args = (typeof __CLI__ !== 'undefined' && __CLI__.args) || {};
+// 可选：--args '{"pageUuid":"...","projectId":"..."}' 先激活目标页（CLI 上下文默认激活页可能与目标页不同）
+if (args.pageUuid && args.projectId) {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const TAB = String(args.pageUuid) + '@' + String(args.projectId);
+  await eda.dmt_EditorControl.openDocument(String(args.pageUuid)).catch(() => null);
+  await eda.dmt_EditorControl.waitForDocumentReady(TAB, 20000).catch(() => null);
+  await eda.dmt_EditorControl.activateDocument(TAB).catch(() => null);
+  await sleep(1200);
+}
 const TOL = Number.isFinite(Number(args.tol)) ? Number(args.tol) : 0.01;
 const INCLUDE_SYMBOLS = args.includeSymbols !== false;
 

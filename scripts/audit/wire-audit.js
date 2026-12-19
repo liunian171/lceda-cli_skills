@@ -20,6 +20,17 @@
 
 const EPS = 1e-6;
 
+// 可选：指定目标页（--args '{"pageUuid":"...","projectId":"..."}'），避免采到当前默认激活的其他页
+const __args = (typeof __CLI__ !== 'undefined' && __CLI__.args) || {};
+if (__args.pageUuid && __args.projectId) {
+  const sleep0 = (ms) => new Promise((r) => setTimeout(r, ms));
+  const TAB0 = String(__args.pageUuid) + '@' + String(__args.projectId);
+  await eda.dmt_EditorControl.openDocument(String(__args.pageUuid)).catch(() => null);
+  await eda.dmt_EditorControl.waitForDocumentReady(TAB0, 20000).catch(() => null);
+  await eda.dmt_EditorControl.activateDocument(TAB0).catch(() => null);
+  await sleep0(1200);
+}
+
 // ---------- 基础几何 ----------
 const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
 const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);

@@ -13,8 +13,24 @@
  *
  * 用法: --code-file scripts/audit/snapshot.js --args '{"tag":"before-fix"}'
  * 落盘: design/snapshots/<tag>-<ts>.json  （用 save-snapshot.py）
+ * 指定页（可选）：--args '{"tag":"before-fix","pageUuid":"1ea7c759aced6d86","projectId":"50890104b60a4ad58b9ec7504028c606"}'
+ *   → 快照前显式打开并激活该页（P1：活工程默认激活页可能不是目标页，直接采会采到别的页）
  */
 const args = (typeof __CLI__ !== 'undefined' && __CLI__.args) || {};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let pageInfo = null;
+if (args.pageUuid && args.projectId) {
+  const TAB = String(args.pageUuid) + '@' + String(args.projectId);
+  await eda.dmt_EditorControl.openDocument(String(args.pageUuid)).catch(() => null);
+  await eda.dmt_EditorControl.waitForDocumentReady(TAB, 20000).catch(() => null);
+  await eda.dmt_EditorControl.activateDocument(TAB).catch(() => null);
+  await sleep(1200);
+  const cur = await eda.dmt_Schematic.getCurrentSchematicPageInfo().catch(() => null);
+  pageInfo = cur ? { uuid: cur.uuid, name: cur.name } : null;
+  if (!cur || cur.uuid !== String(args.pageUuid)) {
+    throw new Error('NOT_ACTIVE_PAGE ' + JSON.stringify(pageInfo));
+  }
+}
 
 const toSegs = (line) => {
   if (!Array.isArray(line)) return [];
@@ -76,6 +92,7 @@ try {
 return {
   tag: args.tag || null,
   ts: Date.now(),
+  page: pageInfo,
   doc: { wireCount: wires.length, segCount: wires.reduce((s, w) => s + w.segs.length, 0),
          componentCount: comps.length, labelCount: labels.length,
          netCount: Object.keys(netMap).length,

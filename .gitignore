@@ -32,6 +32,18 @@ design/pin-dist.json
 design/restore-list.json
 design/wire-geom-check.json
 
+# 过程探测/临时脚本产物（每轮用完即弃，不进仓库）
+design/_v7_*
+design/_v8_*
+design/_b4*.txt
+design/_chk_now.json
+design/_now_all*.json
+design/_probe_*.js
+design/_probe_*.json
+design/_usb_*.json
+design/shots/_*
+scripts/audit/_*
+
 # Python
 __pycache__/
 *.pyc

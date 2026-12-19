@@ -1,0 +1,1079 @@
+{
+ "netlist": {
+  "components": 378,
+  "pins_total": 1303,
+  "pins_no_net": 53,
+  "nets_named": 209,
+  "nets_auto": 68,
+  "nets_descriptive": 141,
+  "single_pin_nets": 0,
+  "top_nets": [
+   [
+    372,
+    "GND"
+   ],
+   [
+    78,
+    "VDD_3V3"
+   ],
+   [
+    57,
+    "VDD0V8_CORE"
+   ],
+   [
+    28,
+    "VDD_5V"
+   ],
+   [
+    28,
+    "VDD_1V1"
+   ],
+   [
+    28,
+    "PRE_VDD_5V"
+   ],
+   [
+    23,
+    "VDD_1V8"
+   ],
+   [
+    17,
+    "ADC_1V8_POWER"
+   ],
+   [
+    14,
+    "PIN5V_OUT_IN+"
+   ],
+   [
+    13,
+    "CODEC_GND"
+   ],
+   [
+    12,
+    "HT6872_AGND"
+   ],
+   [
+    11,
+    "USB5V_IN+"
+   ],
+   [
+    7,
+    "DSI_VCC_LED-"
+   ],
+   [
+    7,
+    "DSI_VCC_LED+"
+   ],
+   [
+    6,
+    "USB0_P"
+   ],
+   [
+    6,
+    "USB0_N"
+   ],
+   [
+    6,
+    "BOOT0"
+   ],
+   [
+    6,
+    "AGND"
+   ],
+   [
+    6,
+    "$11N1745"
+   ],
+   [
+    5,
+    "USB0_ID"
+   ]
+  ],
+  "ground_nets": {
+   "GND": 372,
+   "CODEC_GND": 13,
+   "AGND": 6,
+   "HT6872_AGND": 12
+  },
+  "power_nets": {
+   "PRE_VDD_5V": 28,
+   "USB5V_IN+": 11,
+   "PIN5V_OUT_IN+": 14,
+   "VDD_3V3": 78,
+   "8V-24V_IN+": 4,
+   "VDD_5V": 28,
+   "VDD_1V1": 28,
+   "VDD_1V8": 23,
+   "VDD0V8_CORE": 57,
+   "ADC_1V8_POWER": 17,
+   "VAA_DDR": 3,
+   "AVDD_0V8_PLL": 3,
+   "DDR_VREF": 4,
+   "AVDD1P8_MIPI": 5,
+   "AVDD0P8_MIPI": 5,
+   "DSI_VCC_LED+": 7,
+   "DSI_VCC_LED-": 7
+  },
+  "lowercase_nets": [],
+  "special_char_nets": [
+   "$8N184",
+   "$8N1832",
+   "$8N2270",
+   "$8N2473",
+   "$8N13133",
+   "$8N13128",
+   "$11N2187",
+   "$11N1745",
+   "$11N2742",
+   "$11N2049",
+   "$11N2183",
+   "$11N2729",
+   "$7N1273",
+   "$7N1263",
+   "$7N1274",
+   "$7N1265",
+   "$7N1267",
+   "$7N1268",
+   "$7N1278",
+   "$7N1275",
+   "$7N1277",
+   "$7N1283",
+   "$7N1286",
+   "$7N1290",
+   "$7N4147",
+   "$7N13689",
+   "$1N14614",
+   "$1N14615",
+   "$1N14637",
+   "$3N3587",
+   "$3N3588",
+   "$9N9793",
+   "$9N9814",
+   "$9N9816",
+   "$9N9812",
+   "$10N1243",
+   "$12N798",
+   "$12N802",
+   "$12N791",
+   "$12N774",
+   "$12N1848",
+   "$12N1847",
+   "$13N19437",
+   "$13N5163",
+   "$13N7783",
+   "$13N19446",
+   "$13N10725",
+   "$13N10726",
+   "$13N10724",
+   "$13N10730",
+   "$13N19439",
+   "$13N19438",
+   "$13N19442",
+   "$13N19445",
+   "$13N19450",
+   "$13N19459",
+   "$13N19461",
+   "$13N19464",
+   "$13N19467",
+   "$13N19457",
+   "$13N19456",
+   "$13N19465",
+   "$13N19466",
+   "$13N19474",
+   "$15N979",
+   "$15N977",
+   "$15N12624",
+   "$15N12622"
+  ],
+  "longest_nets": [
+   "AVDD0P8_MIPI",
+   "DSI_VCC_LED+",
+   "DSI_VCC_LED-",
+   "PIN5V_OUT_IN+",
+   "ADC_1V8_POWER"
+  ],
+  "auto_net_examples": [
+   [
+    "$10N1243",
+    [
+     [
+      "D6",
+      "2",
+      "A"
+     ],
+     [
+      "L7",
+      "2",
+      "2"
+     ],
+     [
+      "U26",
+      "1",
+      "SW"
+     ]
+    ]
+   ],
+   [
+    "$11N1745",
+    [
+     [
+      "U8",
+      "3",
+      "VIN"
+     ],
+     [
+      "F1",
+      "2",
+      "2"
+     ],
+     [
+      "D3",
+      "1",
+      "C"
+     ],
+     [
+      "C13",
+      "2",
+      "2"
+     ],
+     [
+      "C14",
+      "2",
+      "2"
+     ],
+     [
+      "R14",
+      "2",
+      "2"
+     ]
+    ]
+   ],
+   [
+    "$11N2049",
+    [
+     [
+      "U8",
+      "5",
+      "EN"
+     ],
+     [
+      "R14",
+      "1",
+      "1"
+     ],
+     [
+      "R15",
+      "2",
+      "2"
+     ]
+    ]
+   ],
+   [
+    "$11N2183",
+    [
+     [
+      "U8",
+      "6",
+      "BOOT"
+     ],
+     [
+      "C12",
+      "2",
+      "2"
+     ]
+    ]
+   ],
+   [
+    "$11N2187",
+    [
+     [
+      "U8",
+      "2",
+      "SW"
+     ],
+     [
+      "L1",
+      "1",
+      "1"
+     ],
+     [
+      "C12",
+      "1",
+      "1"
+     ]
+    ]
+   ],
+   [
+    "$11N2729",
+    [
+     [
+      "R16",
+      "1",
+      "1"
+     ],
+     [
+      "C11",
+      "2",
+      "2"
+     ],
+     [
+      "R17",
+      "2",
+      "2"
+     ]
+    ]
+   ]
+  ]
+ },
+ "zero_ohm": [
+  [
+   "R11",
+   "0Ω"
+  ],
+  [
+   "R40",
+   "0Ω"
+  ],
+  [
+   "R65",
+   "0Ω"
+  ],
+  [
+   "R66",
+   "0Ω"
+  ],
+  [
+   "R64",
+   "NC/0Ω"
+  ],
+  [
+   "R93",
+   "0Ω"
+  ],
+  [
+   "R91",
+   "0Ω"
+  ],
+  [
+   "R95",
+   "0Ω"
+  ],
+  [
+   "R94",
+   "0Ω"
+  ]
+ ],
+ "nc_value_parts": [
+  [
+   "Y3",
+   "NC/26MHz",
+   "X322526MOB4SI"
+  ],
+  [
+   "C123",
+   "NC/12pF",
+   "0402CG120J500NT"
+  ],
+  [
+   "C122",
+   "NC/12pF",
+   "0402CG120J500NT"
+  ],
+  [
+   "C119",
+   "NC",
+   "GRM0335C1H100FA01D"
+  ],
+  [
+   "C120",
+   "NC",
+   "GRM0335C1H100FA01D"
+  ],
+  [
+   "R64",
+   "NC/0Ω",
+   "0201WMF0000TEE"
+  ]
+ ],
+ "supplier_part": {
+  "with": 335,
+  "without": 43
+ },
+ "test_points": {
+  "TP2": [
+   "USB5V_IN+"
+  ],
+  "TP3": [
+   "PRE_VDD_5V"
+  ],
+  "TP4": [
+   "GND"
+  ],
+  "TP6": [
+   "PIN5V_OUT_IN+"
+  ],
+  "TP1": [
+   "USB0_N"
+  ],
+  "TP5": [
+   "USB0_P"
+  ],
+  "TP7": [
+   "8V-24V_IN+"
+  ],
+  "TP13": [
+   "ADC_1V8_POWER"
+  ],
+  "TP8": [
+   "VDD_5V"
+  ],
+  "TP9": [
+   "VDD0V8_CORE"
+  ],
+  "TP10": [
+   "VDD_1V1"
+  ],
+  "TP11": [
+   "VDD_3V3"
+  ],
+  "TP12": [
+   "VDD_1V8"
+  ],
+  "TP16": [
+   "BOOT1"
+  ],
+  "TP15": [
+   "BOOT0"
+  ],
+  "TP14": [
+   "RSTN"
+  ],
+  "TP17": [
+   "PIN5V_OUT_IN+"
+  ],
+  "TP18": [
+   "GND"
+  ],
+  "TP19": [
+   "CAM2_SCL"
+  ],
+  "TP20": [
+   "CAM2_SDA"
+  ],
+  "TP21": [
+   "CAM0_SCL"
+  ],
+  "TP22": [
+   "CAM0_SDA"
+  ],
+  "TP23": [
+   "CAM1_SCL"
+  ],
+  "TP24": [
+   "CAM1_SDA"
+  ],
+  "TP25": [
+   "HDMI_CSCL"
+  ],
+  "TP26": [
+   "HDMI_CSDA"
+  ],
+  "TP27": [
+   "DSI_VCC_LED+"
+  ],
+  "TP28": [
+   "LCD_EN"
+  ]
+ },
+ "ground_ties": [
+  [
+   "R1",
+   "3.4kΩ",
+   [
+    "$8N184",
+    "GND"
+   ]
+  ],
+  [
+   "R5",
+   "5.1kΩ",
+   [
+    "TYPE-C-CC2",
+    "GND"
+   ]
+  ],
+  [
+   "R4",
+   "5.1kΩ",
+   [
+    "TYPE-C-CC1",
+    "GND"
+   ]
+  ],
+  [
+   "R7",
+   "3.4kΩ",
+   [
+    "$8N1832",
+    "GND"
+   ]
+  ],
+  [
+   "R6",
+   "10kΩ",
+   [
+    "GND",
+    "USB5V_IN+"
+   ]
+  ],
+  [
+   "R8",
+   "6.8kΩ",
+   [
+    "GND",
+    "$8N2473"
+   ]
+  ],
+  [
+   "R12",
+   "11.3kΩ",
+   [
+    "$8N13133",
+    "GND"
+   ]
+  ],
+  [
+   "R10",
+   "10kΩ",
+   [
+    "GND",
+    "USB0_ID"
+   ]
+  ],
+  [
+   "R15",
+   "105kΩ",
+   [
+    "GND",
+    "$11N2049"
+   ]
+  ],
+  [
+   "R18",
+   "13.3kΩ",
+   [
+    "GND",
+    "$11N2742"
+   ]
+  ],
+  [
+   "R24",
+   "120kΩ",
+   [
+    "$7N1267",
+    "GND"
+   ]
+  ],
+  [
+   "R27",
+   "66.5kΩ",
+   [
+    "$7N1274",
+    "GND"
+   ]
+  ],
+  [
+   "R21",
+   "100kΩ",
+   [
+    "$7N1283",
+    "GND"
+   ]
+  ],
+  [
+   "R30",
+   "100kΩ",
+   [
+    "$7N1277",
+    "GND"
+   ]
+  ],
+  [
+   "R32",
+   "4.7kΩ",
+   [
+    "$7N4147",
+    "GND"
+   ]
+  ],
+  [
+   "R41",
+   null,
+   [
+    "BOOT0",
+    "GND"
+   ]
+  ],
+  [
+   "R42",
+   null,
+   [
+    "BOOT1",
+    "GND"
+   ]
+  ],
+  [
+   "R35",
+   "200Ω",
+   [
+    "$1N14614",
+    "GND"
+   ]
+  ],
+  [
+   "R46",
+   "240Ω",
+   [
+    "GND",
+    "$3N3587"
+   ]
+  ],
+  [
+   "R48",
+   "240Ω",
+   [
+    "GND",
+    "DDR_VREF"
+   ]
+  ],
+  [
+   "R49",
+   "200Ω",
+   [
+    "GND",
+    "$9N9793"
+   ]
+  ],
+  [
+   "R60",
+   "100kΩ",
+   [
+    "GND",
+    "LCD_EN"
+   ]
+  ],
+  [
+   "R61",
+   "3.6Ω",
+   [
+    "GND",
+    "DSI_VCC_LED-"
+   ]
+  ],
+  [
+   "R63",
+   "3.6Ω",
+   [
+    "GND",
+    "DSI_VCC_LED-"
+   ]
+  ],
+  [
+   "L8",
+   "3nH",
+   [
+    "GND",
+    "$12N798"
+   ]
+  ],
+  [
+   "RF1",
+   null,
+   [
+    "$12N1848",
+    "GND",
+    "GND"
+   ]
+  ],
+  [
+   "R97",
+   "2kΩ",
+   [
+    "$13N19437",
+    "CODEC_GND"
+   ]
+  ],
+  [
+   "LED2",
+   null,
+   [
+    "GND",
+    "$13N7783"
+   ]
+  ],
+  [
+   "R78",
+   "10kΩ",
+   [
+    "GND",
+    "$13N19442"
+   ]
+  ],
+  [
+   "R83",
+   "10kΩ",
+   [
+    "GND",
+    "$13N19445"
+   ]
+  ],
+  [
+   "R87",
+   "10kΩ",
+   [
+    "GND",
+    "$13N19450"
+   ]
+  ],
+  [
+   "R92",
+   "10kΩ",
+   [
+    "$13N19459",
+    "HT6872_AGND"
+   ]
+  ],
+  [
+   "R106",
+   "10kΩ",
+   [
+    "GND",
+    "$15N977"
+   ]
+  ]
+ ],
+ "pages": {
+  "P01": {
+   "name": "Power Architecture Block",
+   "parts": 1,
+   "wires": 0,
+   "labels": 0,
+   "flags": 0,
+   "ports": 0,
+   "shorts": 0,
+   "texts": 37,
+   "rects": 16,
+   "polygons": 67,
+   "nc_pins": 0
+  },
+  "P02": {
+   "name": "Power SUPPLY USB AND PIN",
+   "parts": 74,
+   "wires": 52,
+   "labels": 17,
+   "flags": 35,
+   "ports": 2,
+   "shorts": 0,
+   "texts": 14,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 3
+  },
+  "P03": {
+   "name": "Power SUPPLY 8-24V",
+   "parts": 32,
+   "wires": 20,
+   "labels": 5,
+   "flags": 12,
+   "ports": 2,
+   "shorts": 0,
+   "texts": 5,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 0
+  },
+  "P04": {
+   "name": "Power-0V8-1V1-1V8-3V3",
+   "parts": 93,
+   "wires": 45,
+   "labels": 6,
+   "flags": 30,
+   "ports": 0,
+   "shorts": 1,
+   "texts": 8,
+   "rects": 1,
+   "polygons": 0,
+   "nc_pins": 0
+  },
+  "P05": {
+   "name": "K230D BOOT",
+   "parts": 50,
+   "wires": 63,
+   "labels": 44,
+   "flags": 20,
+   "ports": 0,
+   "shorts": 0,
+   "texts": 4,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 11
+  },
+  "P06": {
+   "name": "K230D GPIO",
+   "parts": 16,
+   "wires": 56,
+   "labels": 48,
+   "flags": 8,
+   "ports": 0,
+   "shorts": 0,
+   "texts": 0,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 0
+  },
+  "P07": {
+   "name": "K230D GPIO PINOUT",
+   "parts": 24,
+   "wires": 47,
+   "labels": 35,
+   "flags": 12,
+   "ports": 0,
+   "shorts": 0,
+   "texts": 33,
+   "rects": 12,
+   "polygons": 0,
+   "nc_pins": 1
+  },
+  "P08": {
+   "name": "K230D POWER",
+   "parts": 94,
+   "wires": 43,
+   "labels": 3,
+   "flags": 41,
+   "ports": 0,
+   "shorts": 4,
+   "texts": 0,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 0
+  },
+  "P09": {
+   "name": "INT_LPDDR4",
+   "parts": 7,
+   "wires": 3,
+   "labels": 3,
+   "flags": 3,
+   "ports": 0,
+   "shorts": 0,
+   "texts": 0,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 0
+  },
+  "P10": {
+   "name": "CSI INTERFACE",
+   "parts": 63,
+   "wires": 103,
+   "labels": 79,
+   "flags": 22,
+   "ports": 0,
+   "shorts": 12,
+   "texts": 4,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 9
+  },
+  "P11": {
+   "name": "DSI INTERFACE AND TP",
+   "parts": 47,
+   "wires": 48,
+   "labels": 24,
+   "flags": 24,
+   "ports": 0,
+   "shorts": 0,
+   "texts": 1,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 3
+  },
+  "P12": {
+   "name": "WIFI",
+   "parts": 43,
+   "wires": 33,
+   "labels": 12,
+   "flags": 15,
+   "ports": 0,
+   "shorts": 0,
+   "texts": 1,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 25
+  },
+  "P13": {
+   "name": "DBG AUDIO KEY LED",
+   "parts": 87,
+   "wires": 79,
+   "labels": 51,
+   "flags": 28,
+   "ports": 0,
+   "shorts": 3,
+   "texts": 12,
+   "rects": 3,
+   "polygons": 0,
+   "nc_pins": 0
+  },
+  "P14": {
+   "name": "TF CARD OR SDNAND",
+   "parts": 28,
+   "wires": 24,
+   "labels": 12,
+   "flags": 12,
+   "ports": 0,
+   "shorts": 0,
+   "texts": 5,
+   "rects": 1,
+   "polygons": 0,
+   "nc_pins": 1
+  },
+  "P15": {
+   "name": "FAN AND BEEP",
+   "parts": 24,
+   "wires": 15,
+   "labels": 8,
+   "flags": 9,
+   "ports": 0,
+   "shorts": 0,
+   "texts": 8,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 0
+  },
+  "P16": {
+   "name": "Screw Holes",
+   "parts": 19,
+   "wires": 18,
+   "labels": 10,
+   "flags": 9,
+   "ports": 1,
+   "shorts": 0,
+   "texts": 0,
+   "rects": 0,
+   "polygons": 0,
+   "nc_pins": 0
+  }
+ },
+ "totals": {
+  "parts": 702,
+  "wires": 649,
+  "labels": 357,
+  "flags": 280,
+  "ports": 5,
+  "shorts": 20,
+  "texts": 132,
+  "rects": 33,
+  "polygons": 67,
+  "nc_pins": 53
+ },
+ "flags_counter": [
+  [
+   "GND",
+   144
+  ],
+  [
+   "VDD_3V3",
+   35
+  ],
+  [
+   "PRE_VDD_5V",
+   11
+  ],
+  [
+   "VDD_1V8",
+   11
+  ],
+  [
+   "VDD_5V",
+   10
+  ],
+  [
+   "VDD_1V8_RTC",
+   7
+  ],
+  [
+   "HT6872_AGND",
+   7
+  ],
+  [
+   "USB5V_IN+",
+   6
+  ],
+  [
+   "PIN5V_OUT_IN+",
+   6
+  ],
+  [
+   "VDD_0V8",
+   6
+  ],
+  [
+   "VDD_1V1",
+   5
+  ],
+  [
+   "AGND",
+   5
+  ],
+  [
+   "CODEC_GND",
+   4
+  ],
+  [
+   "ADC_1V8_POWER",
+   3
+  ],
+  [
+   "VDD0V8_CORE",
+   2
+  ],
+  [
+   "VDD0V8_KPU",
+   2
+  ],
+  [
+   "VDD0V8_CPU",
+   2
+  ],
+  [
+   "VDD0V8_DDRCORE",
+   2
+  ],
+  [
+   "VAA_DDR",
+   2
+  ],
+  [
+   "DDR_VREF",
+   2
+  ],
+  [
+   "AVDD_0V8_PLL",
+   2
+  ],
+  [
+   "AVDD1P8_MIPI",
+   2
+  ],
+  [
+   "AVDD0P8_MIPI",
+   2
+  ],
+  [
+   "DSI_VCC_LED+",
+   1
+  ],
+  [
+   "DSI_VCC_LED-",
+   1
+  ]
+ ]
+}

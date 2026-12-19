@@ -1,0 +1,220 @@
+{
+ "verdict": "PASS",
+ "inputs": {
+  "pre": "design/snapshots/pre-usb-opt.json",
+  "post": "design/snapshots/after-usb-opt2.json",
+  "audit": "design/uno-usb-opt2-after-audit.json",
+  "graph": "design/uno-usb-opt2-after-graph.json",
+  "coincide": "design/uno-usb-opt2-after-coincide.json"
+ },
+ "snapshotCounts": {
+  "wireCount": {
+   "pre": 26,
+   "post": 25
+  },
+  "segCount": {
+   "pre": 38,
+   "post": 43
+  },
+  "componentCount": {
+   "pre": 12,
+   "post": 18
+  },
+  "labelCount": {
+   "pre": 32,
+   "post": 31
+  },
+  "netCount": {
+   "pre": 39,
+   "post": 39
+  },
+  "connCount": {
+   "pre": 137,
+   "post": 137
+  }
+ },
+ "netmapDiff": {
+  "addedNets": [],
+  "removedNets": [],
+  "changedNets": [],
+  "diffKeys": 0
+ },
+ "checks": {
+  "netmap_key_diff": {
+   "pass": true,
+   "detail": {
+    "diffKeys": 0,
+    "allowed": 0,
+    "addedNets": [],
+    "removedNets": [],
+    "changedNets": []
+   }
+  },
+  "drc_clean": {
+   "pass": true,
+   "detail": {
+    "pre": 0,
+    "post": 0,
+    "max": 0,
+    "postByType": {}
+   }
+  },
+  "audit_geometry_zero": {
+   "pass": true,
+   "detail": {
+    "overlap(same,diff)": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   }
+  },
+  "audit_diff_pair_short_zero": {
+   "pass": true,
+   "detail": {
+    "count": 0
+   }
+  },
+  "audit_labels_dangling_zero": {
+   "pass": true,
+   "detail": {
+    "danglingCount": 0
+   }
+  },
+  "audit_wire_net_consistent": {
+   "pass": true,
+   "detail": {
+    "declaredButMissing": [],
+    "emptyNetWires": []
+   }
+  },
+  "graph_no_error": {
+   "pass": true,
+   "detail": {
+    "err": null
+   }
+  },
+  "graph_geometry_zero": {
+   "pass": true,
+   "detail": {
+    "counts": {
+     "overlap": [
+      0,
+      0
+     ],
+     "tJunction": [
+      0,
+      0
+     ],
+     "endpoint": [
+      0,
+      0
+     ],
+     "crossing": [
+      0,
+      0
+     ]
+    },
+    "nonOrthogonal": 0
+   }
+  },
+  "graph_pins_mid_zero": {
+   "pass": true,
+   "detail": {
+    "midContacts": 0,
+    "items": []
+   }
+  },
+  "graph_single_net_per_group": {
+   "pass": true,
+   "detail": {
+    "multiNetGroups": []
+   }
+  },
+  "graph_wire_count_matches_snapshot": {
+   "pass": true,
+   "detail": {
+    "graphWires": 25,
+    "snapshotWireCount": 25,
+    "lines": 34,
+    "groupsWithLines": 25,
+    "multiLineGroups": 4
+   }
+  },
+  "coincide_ok": {
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "pinCount": 53,
+    "labelCount": 34,
+    "pinCoincidences": 0,
+    "labelCoincidences": 0
+   }
+  },
+  "blind_b2_b5_zero": {
+   "pass": true,
+   "detail": {
+    "OFFWIRE": 0,
+    "CLASH": 0,
+    "COLUMN_IRREGULAR": 0,
+    "UNNAMED": 0
+   }
+  },
+  "blind_b1_not_stale": {
+   "pass": true,
+   "detail": {
+    "orphanTotal": 9,
+    "stale": [],
+    "symbolNameArtifacts": 9,
+    "note": "netflag 符号的可见 Name 属性会被盲检列为 ORPHAN（父级为器件，非导线）；陈旧残留（父级不在器件表）判 FAIL"
+   }
+  }
+ },
+ "warnings": [
+  {
+   "check": "labels_coarse_box_hits",
+   "count": 1,
+   "note": "±9×±6 粗框命中，可能为文字真实范围不压线的误报（P67/B-6），以渲染目检为准",
+   "items": [
+    {
+     "net": "GND",
+     "x": 740,
+     "y": 390,
+     "hits": [
+      {
+       "wire": "cb70037e5a0e2e9d",
+       "net": "CH_V3",
+       "sameNet": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "check": "audit_midCross_nonzero",
+   "count": 8,
+   "note": "旧 wire-audit 对分支 WIRE 组用 getAll().line 会产生伪斜线（P69/B-8），以 graph 的 pins.midContacts 为准"
+  },
+  {
+   "check": "blind_B1_netflag_artifact",
+   "count": 9,
+   "note": "全部为现存器件的 Name 属性（netflag 符号文字），非导线标签悬空"
+  }
+ ],
+ "issues": [],
+ "blindSummary": {
+  "ORPHAN": 9
+ },
+ "renderNote": "脚本不判读渲染图；须另跑 scripts/audit/render_page.py --region ... --out design/shots/... 目检并保留截图"
+}

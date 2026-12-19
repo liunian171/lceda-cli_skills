@@ -1,0 +1,52 @@
+{
+ "ok": true,
+ "value": {
+  "moved": [
+   {
+    "id": "4d00a1e29a25136d",
+    "x": 103,
+    "y": 372,
+    "r": "{\"async\":true,\"primitiveType\":\"Attribute\",\"x\":103,\"y\":372,\"rotation\":0,\"color\":null,\"fontName\":null,\"fontSize\":null,\"bold\":null,\"italic\":null,\"underLine\":null,\"alignMode\":null,\"fillColor\":null,\"key\":\"Name\",\"value\":\"={Value}\",\"keyVisible\":null,\"valueVisible\":true,\"parentPrimitiveId\":\"1d273715423c50cf\",\"primitiveId\":\"4d00a1e29a25136d\"}"
+   },
+   {
+    "id": "0f26a2c35d853668",
+    "x": 162,
+    "y": 364,
+    "r": "{\"async\":true,\"primitiveType\":\"Attribute\",\"x\":162,\"y\":364,\"rotation\":0,\"color\":null,\"fontName\":null,\"fontSize\":null,\"bold\":false,\"italic\":false,\"underLine\":false,\"alignMode\":null,\"fillColor\":null,\"key\":\"Designator\",\"value\":\"R2\",\"keyVisible\":false,\"valueVisible\":true,\"parentPrimitiveId\":\"d84e9c782df9da41\",\"primitiveId\":\"0f26a2c35d853668\"}"
+   },
+   {
+    "id": "0fbc26c93fdaecc3",
+    "x": 190,
+    "y": 364,
+    "r": "{\"async\":true,\"primitiveType\":\"Attribute\",\"x\":190,\"y\":364,\"rotation\":0,\"color\":null,\"fontName\":null,\"fontSize\":null,\"bold\":null,\"italic\":null,\"underLine\":null,\"alignMode\":null,\"fillColor\":null,\"key\":\"Name\",\"value\":\"={Value}\",\"keyVisible\":null,\"valueVisible\":true,\"parentPrimitiveId\":\"d84e9c782df9da41\",\"primitiveId\":\"0fbc26c93fdaecc3\"}"
+   }
+  ],
+  "err": [],
+  "after": [
+   {
+    "id": "4d00a1e29a25136d",
+    "key": "Name",
+    "val": "={Value}",
+    "x": 103,
+    "y": 372
+   },
+   {
+    "id": "0f26a2c35d853668",
+    "key": "Designator",
+    "val": "R2",
+    "x": 162,
+    "y": 364
+   },
+   {
+    "id": "0fbc26c93fdaecc3",
+    "key": "Name",
+    "val": "={Value}",
+    "x": 190,
+    "y": 364
+   }
+  ],
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 2609
+}

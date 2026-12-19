@@ -146,6 +146,42 @@
    - 单独建一张专用页（本例 P4「项目明细表」`0fd386047b36706a`）保持 `showTitleBlock=true`，集中展示图框明细表（自动字段 `@Page Name=项目明细表`、`@Page No=4`、`@Page Count=4`），其余页无明细表；
    - 验收必须同时核对：四页 `getSchematicPageInfo().showTitleBlock`（仅专用页 true）、关闭重开四页计数与 DRC 0、`netMap` 逐键 0 diff、**真实 GUI 截图**（`scripts/audit/gui-shot.py`；`renderRegion` 不画图框/明细表）。详见 playbook P61 与 `design/uno-multipage-report-v5.md`。
    - 新建页改名注意：新页标签页开着时 `modifySchematicPageName` 恒返回 false，须先 `closeDocument` 关闭该标签页再改名。
+14. **网络标签对齐规范（2026-12-19 起）：同簇/同组的网络标签成列或成行对齐，列内等距**：
+   - 成列：锚点 `x` 相同，同列连续组内 `y` 等距（默认间距 10 单位、落 5 单位栅格）；成行：同 `y`、`x` 等距；竖排还是横排由该组引脚/导线走势决定；
+   - 实现顺序（风险从低到高）：**设计导线首段长度**让标签初位（= 新线首段中点，P66）落在对齐列 → 或 `Attribute.modify(id,{x,y})` / `scripts/fix/move-netlabel.js` 平挪（零网表风险）→ 重画导线后必须重读标签 id（旧 id 作废、`align` 重置，P48）；**不得为对齐移动器件/导线**；
+   - 标签仍受约束 11（两标签不得坐标重合，共行/共列允许）与约束 12（落框内、不压器件本体/引脚名/文字）约束，同网标签不得交叉；
+   - 验收：`blind-check.py` 的 B4 `COLUMN_IRREGULAR`（同列 x 散乱度 + y 间距不齐，按 y 间隔 >20 分连续组，P49）为 0 + `wire-audit` labels 无新增 + `renderRegion` 渲染目检；
+   - 存量：晶振四网标签（`x=815`，`y=340/350/360/370`，间距 10）为已实测样例（L-030）；其余页尚未按此统一重排（未验证），v7 落盘时统一对齐，不追溯扣旧账。
+15. **特殊网络用 netflag 符号规范（2026-12-19 起）：电源/地等特殊网络用 netflag 符号表达，不用普通 Name 文本标签**：
+   - 类型映射（界面菜单 ↔ `ESCH_SourcePrimitiveComponentNetFlagType`，`lceda-pro doc api --class-name ESCH_SourcePrimitiveComponentNetFlagType` 查得）：电源网（菜单 VCC(V) / +5V）→ `Power`；地（地(G)）→ `Ground`；模拟地（模拟地(A)）→ `AnalogGround`；保护地（保护地(P)）→ `ProtectGround`；
+   - 写法：每个接点 = 器件引脚 → 20 单位短线 → 独立符号（rot=0；`Power` 朝上、引脚在下；`Ground`/`AnalogGround`/`ProtectGround` 朝下、引脚在上）；符号 pin 不得与器件引脚坐标重合（约束 11）；短线 `net` 写目标网名并入网表，短线自动 Name 用 `valueVisible:false` 隐藏；符号的 `Global Net Name` 必须与目标网名逐字一致；跨页/跨簇同名 netflag 靠 `Global Net Name` 全局连通，不再补 Name 标签；**所有电源类网络（含 `VIN` 等中间电源母线，不只 VCC/+5V/+3V3）统一用 `Power` 符号**，不得用普通文本 Name 标签（L-062 实例：D1.1—`Power VIN` @(110,370)）；
+   - 接口：`sch_PrimitiveComponent.create(type, net, x, y, rot)` 或 `createNetFlag(type, net, x, y, rot, visible)`；`Power`/`Ground` 已实测（P63/P67），`AnalogGround`/`ProtectGround` 仅 API 枚举确认、写入与几何**未实测**（落盘前先探针，归 E26）；
+   - 验收：`netMap` 中该网成员集合正确（逐键 0 diff 或按预期迁移）、DRC 0、`check-coincide` 0、`renderRegion` 目检符号朝向与文字不压线（Ground 文字中心 `y0−25`，P67）。
+16. **导线连通组（WIRE 组）写入语义与真几何口径（2026-12-19 起）**：
+   - 一个 WIRE 组 = 一个物理连通树。同组多段必须按「首段 `create([seg], net)`，其余并入段 `create([seg])` **不传 net**」写入；同网再次传 net 会在同组叠加 Name → DRC `ONENETNAME`（P69）。各段须按共享端点连通顺序落盘，T 接/分支先拆段到端点；
+   - 所有坐标（器件、符号、线段端点）落 **5 单位栅格**（否则 `NETOBJECTONGRID`）；新导线不得与既有导线端点接触/重叠（会被静默并入旧组叠加 Name），替换旧线用显式 `remove + create`；
+   - **分支组（≥2 条 LINE）的 `getAll().line` / `getState_Line()` 是伪几何**（会拼出虚构斜线），几何验收一律以落盘源数据的 `LINE` 记录为准：`scripts/audit/wire-graph-audit.js`，或 `scripts/audit/round-accept.py --graph`；旧 `wire-audit.js` 的 `pins.midCross` 对分支组不作判据（E27 未修前）；
+   - 通用写入：`scripts/fix/apply-netflag-groups.js`（幂等、`dryRun` 预检、源 LINE 回读、Name 唯一并隐藏）；验收：graph 几何全 0 + 每组 Name 恰 1 条且 `valueVisible=false` + DRC 0 + `netMap` 逐键 + `round-accept.py` PASS + 渲染目检。
+17. **共享网络标识与就近接地（2026-12-19 起；2026-12-19 L-062 修订就近/同侧原则）**：
+   - **电源类（`Power`：VCC、+5V、+3V3、VIN 等）**：同网多脚优先用**实线导线连成一棵树 + 共享 1 个** `Power` 符号；不得每个接点各放一个符号，也不得用同名网络标签替代必须的实线连接——**去耦/滤波电容必须用导线直接连到目标芯片电源引脚**，仅在线上共享电源符号（例：C6.1—U2.16 直连、同组共享 1 个 `Power +5V`；U3.2—C7.1—U3.4 连树共享 1 个 `Power +3V3`）；
+   - **地类（`Ground` / `AnalogGround` / `ProtectGround`）遵循「就近 / 同侧」原则**：**同一侧或同一就近区域**的多个 GND 接点用短实线连成小树 + 共享 1 个地符号；**不同侧或相距较远的 GND 接点不共享同一个地符号**，各自就近放独立地符号，靠 `Global Net Name`（`GND`）全局连通——不得为了「同网只放 1 个符号」用长距离绕线把不同侧的 GND 硬串成一棵树（例：J1 上侧壳地 `Ground` rot180@(390,480)、下侧壳地 `Ground` rot0@(345,290)、B1A12 `Ground` rot0@(220,330) 各自独立不共享；P2 U3 簇 U3.1 左侧 `Ground`@(45,470) 与 C7.2 `Ground`@(150,260) 不共享，L-060/L-062）；
+   - 一棵小树 = 一个 WIRE 组、恰 1 个隐藏 Name；同网异地可各自独立符号（靠 `Global Net Name` 同名全局连通）；符号 pin 不得与器件引脚重合（约束 11）：引脚 → 导线 → 符号锚点落线段端点；
+   - 通用写入：`scripts/fix/apply-netflag-groups.js`；多组整折线写用一次 `create(完整折线 segs, net)`（P74）；验收：graph 真几何 0 + `check-coincide` 0 + DRC 0 + `netMap` 逐键 + 渲染目检（Ground rot0 文字 `y0−25`、rot180 文字 `y0+25`，P69；Power rot0 文字 `y0+10`）。
+18. **元件朝向规范（2026-12-19 起）：滤波/去耦电容一般竖直摆放，电阻及其他元件横向摆放**：
+   - 滤波/去耦电容（C1/C6/C7 等）优先 `rotation=90/270` 使两脚沿竖直方向：电源脚朝芯片/上方，地脚朝下就近接 `Ground` 符号；参考 P2 U3 簇 `C7 @(150,300) rot270`：pin1(150,320) 接 `+3V3`、pin2(150,280) 就近 `Ground`@(150,260)（L-062）；
+   - 电阻、二极管等通常横向（`rotation=0/180`，如 USB 簇 R1~R4 rot180 按连接器脚行对齐）；
+   - `sch_PrimitiveComponent.modify(id,{x,y,rotation})` 旋转后引脚坐标与属性文字位置随旋转变化（C7 旋 270 后 Designator 自动到 (165,300)），须按旋转后的实际引脚重取坐标并渲染目检（约束 15/17）；
+   - 存量横向滤波电容**不追溯强改**（P1 C1/C6、P2 C5 等留待重排时按本规范，归 E31 / B-12）。
+19. **生成期断言（落盘前自检，2026-12-19 起）**：
+   - 任何写操作脚本（`scripts/build/*`、`scripts/fix/*`）必须在**落盘前**用断言校验硬约束中可机判的条目，断言失败即中止（`errors[]` 非空、不 `create`、不 `save`）；不得依赖事后 `round-accept` / 审计才暴露问题（源头：开源 skill `b02_build.js` 的 `seg()` 5 栅格断言，b01 一次就报出 `off-grid seg 72,525`）；
+   - 最小断言集（括号内为对应硬约束）：① **5 栅格**：器件/符号/线段端点 `x%5==0 且 y%5==0`（16，违者 `NETOBJECTONGRID`）；② **正交非零**：每段 `x1==x2 || y1==y2`、长度 >0、无重复段；③ **组语义**：每组首段带 `net`、并入段不传 `net`，一棵树恰 1 条隐藏 Name（16）；④ **冲突**：新线端点/线段不得与既有导线端点重合或接触，替换须先 `remove`（16）；⑤ **重合**：任意两引脚、任意两标签不得 `Δx=0 且 Δy=0`（11，共行/共列允许）；⑥ **符号**：netflag 朝向与文字偏移（`Power` rot0 文字 `y+10`、`Ground` rot0 `y−25`、rot180 `y+25`），符号 pin 不压器件引脚（15/17）；⑦ **朝向**：滤波/去耦电容竖直（rot90/270）、电阻/二极管横向（18，新画/重画适用）；⑧ **标签成列**：同列 `x` 相同、`y` 间距 10、落 5 栅格（14）；⑨ **不越框**：器件/导线/标签落所属分区框内并留边距（12）；
+   - 断言失败输出可读的 `errors[]`（含坐标与规则号）；`invoke` 的 `ok:true` 不等于通过，须 `errors.length===0` 且**回读校验**（源 LINE 段数/网名/Name 数/DRC/save）一致才算落盘成功；
+   - 共享断言模块尚未抽出（目前散在 `uno-u3-opt3-p2.js`、`b02_build.js` 等脚本内），归 **E32**（未开始 · 不自动执行）。
+20. **整图/整簇生成器优先于增量补丁（2026-12-19 起）**：
+   - 适用：空白页/新工程从零绘制、整簇重画（如 E30 的 P2 c4/c5）、模块实例化；不适用：只挪标签/改文字等零网表风险的小改（走 `move-netlabel.js` 一类增量脚本）；
+   - 生成器形态：一份脚本内含 **器件表 → 线段表 → 符号表 → 端口表 → 属性表**，开头显式清理本簇旧物（旧线/旧符号/旧标签），整折线一次 `create(segs, net)` 落盘（约束 16），内置约束 19 断言，结尾回读校验 + DRC + `save()`；可整脚本重跑（幂等、可复现），出错整簇重来而不是逐根打补丁；
+   - 实测依据：开源 skill 实验 `experiments/openskill-unor3/scripts/b02_build.js`（31 器件 / 155 段 / 20 netflag / 61 NetPort / 62 属性一次生成，`errors=[]`；v1→b02 整脚本重跑只修 1 处 off-grid，像素差 2.08%）；本仓库 `scripts/build/uno-u3-opt3-p2.js`（删旧 4 线 → 5 组整折线各一次 `create` + netflag，ok true / DRC 0 / save true）；
+   - 整簇重画后仍须守电气等价：`netMap` 对写前快照逐键 0 diff（或按预期迁移）+ `round-accept.py` PASS + 渲染目检；增量补丁路径必须先 `snapshot.js` 存基线并逐键比对。
 
 ---
 
@@ -165,6 +201,10 @@
 | （后续硬件项目）`docs/build-journal-<项目>.md` | 同上格式，**一项目一份**：新项目另建，不续写本篇 | 该项目首轮绘图收尾时创建 |
 | `docs/pending-flows.md` | **待解决流程 · 现象登记**：现象 + 可复查出处 + 引出哪个 E 编号；**只登记不修复** | 审查段产出，与 `execution-plan.md` 的 E 编号互指 |
 | `scripts/README.md` | **可复用操作集**：审计/修复脚本清单、调用方式、判读标准、标准闭环 | 每新增脚本就登记 |
+| `docs/usb-interface-wiring.md` | **USB-C 16P 接口簇特化布线规范**：引脚→网络表、电阻按脚行对齐、共享 netflag 组、标签列、复用流程与坑（UNO R3 P1 参数为实测参考） | 新接口簇复用/调整时对照更新 |
+| `scripts/fix/apply-netflag-groups.js` | 共享网络标识组通用写入（首段 net、后续无 net；5 网格；源 LINE 校验；幂等 + dryRun） | 本轮新增，写前先 dryRun |
+| `scripts/fix/align-labels.js` | 网络标签成列/成行批量对齐（只挪 Name 标签；netMap 0 diff 校验；幂等 + dryRun） | 本轮新增，对齐改动专用 |
+| `scripts/audit/round-accept.py` | 一轮改动离线验收闸门（netMap/DRC/wire-audit/graph/coincide/blind 一次判 PASS/FAIL） | 改动收尾必跑 |
 | `scripts/audit/wire-audit.js` | 导线+标签综合审计（8 类问题一次出），改动后必跑 | 发现新检查项就补 |
 | `scripts/audit/snapshot.js` | 四件套快照（netMap/导线/标签 parent/DRC），改动前必跑 | — |
 | `scripts/backup/` | 工程本地备份（.epro2 整包 + 按文档拆的可 diff jsonl） | — |
@@ -224,8 +264,74 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 任何改动后，这六个数里**网络数、引脚连接数不能少**，其余五项不能增。
 比 `netMap` 用 `python scripts/audit/diff-nets.py <base> <after> --rename '...'`（`--rename` 的值必须单引号，`$1N` 会被 shell 展开）。
 
-### 未完成
+### 未做清单（截至 L-064，2026-12-19；全部待用户主导，**不自动执行**）
 
-- 网表级等价性验证（PCB DRC 报 netlist mismatch 未定性）
-- BOM 补齐（17 个料位无立创编号）
+> 来源：`docs/execution-plan.md` E 表（未开始项）+ `docs/pending-flows.md` B 条目 + 本轮开源 skill 对照结论（L-063/L-064）。编号与 E 表、B 条目互指，开工前先查对应条目。
+
+**A. 工具链收尾（直接影响后续每轮效率）**
+
+- **E32** · 生成期断言共享 preflight 模块 + 整簇生成器模板化（约束 19/20；本轮只落规范，代码未落，B-13）
+- **E29** · `apply-netflag-groups.js` 超时/并发改造（逐段 create → 整折线一次 create + 防重入 + 耗时控制，B-10）
+- **E27** · `wire-audit.js` 适配分支 WIRE 组（`pins.midCross` 伪几何，B-8）
+- **E28** · `align-labels.js` 写路径实测 + gate FAIL 负例（B-9）
+- **E26** · netflag 四类型写入补齐探针（VCC / AnalogGround / ProtectGround 写入与几何未实测，B-7）
+- **E23** · ONENETNAME 根因（同一导线挂两个同名 Name，B-4）
+- **E20** · 文字与图形冲突检查（B-1）
+- **E13** 剩余：标签重叠的纯语义判据（已测清，缺自动判据）
+
+**B. 存量布局返工（按硬约束 14~18/20）**
+
+- **E30** · P2 c4/c5 整簇重画（复位 SW1/R5/C5、状态指示 LED1/R6/R7/LED2；含存量 B3 `GND@(440,420)` vs `RESET@(395,420)`；建议按约束 20 整簇生成器执行，B-11）
+- **E31** · 存量横向滤波电容按新朝向重排（P1 C1/C6 等；P2 C5 并入 E30，B-12）
+- **E24** · USB 簇 v8 收口（B-5）
+- **E21** 剩余：同网多段合并为直观连线（P1/P2 第一版已落盘，P3 未走；E19 局部平移仅 U2 组验证）
+
+**C. 工程与赛事交付（基本未开始）**
+
+- 根 `README.md` 仍是旧 USB 拓展坞状态（E0~E12 旧进度），**未重写**为当前 UNO R3 + 硬约束 14~20 + 安装/复现/案例说明
+- **可安装 Skill 封装未做**：无 `SKILL.md` 主入口 + frontmatter + `references/` 按需模块 + install 脚本（目前只是仓库内 AGENTS + docs + scripts）
+- 无 `tests/`（≥3 个可运行测试案例）、无 `cases/` 目录、无演示视频脚本、无多模型横测记录
+- **E10** BOM 补齐（17 个料位无立创编号）、**E11** 制造文件导出、**E12** 交付打包
+- **E16** 未标准化元件选型定型；**E5** 网表等价性验证（PCB DRC 报 netlist mismatch 未定性）
+- **E4 之后 PCB 域几乎空白**（只读审计后未推进；PCB 布板/审板能力无对等物）
 - `orig-wires.json` 缺 4 根线的几何（epru `lineGroup` 只覆盖 53/57）
+- 赛事阶段：**未报名**（截止 2027-02-12）
+
+---
+
+## 七、协作反思（2026-12-19，AI 自查 · 必须遵守）
+
+> 缘起：UNO R3 P1 USB 簇 v8 修改（L-055）过程中，AI 没按开场第 7 条读 `scripts/README.md` 与 `scripts/audit/` 清单，
+> 凭记忆现造了 20+ 个 `design/_v8_*.js/.py` 探针（而 `snapshot.js`/`dump-comp-attrs.js`/`drc-dump.js`/`pin-endpoint.js` 等早已存在），
+> apply 脚本拆成 `fix1~fix6` 边试边补；用户中途三次发问「你写一堆 js 干嘛用的」，AI 仍一边回答一边继续跑审计/渲染/写文档，没有停手。
+> 用户随后叫停任务，要求把反思写进本文件。
+
+### 七.1 错误事实（不回避）
+
+1. **开场该读的没读全**：`AGENTS.md` 由系统注入，AI 把它当成「已读」；只翻了 playbook 已知坑与 execution-plan，
+   **没有读 `scripts/README.md`、没有列 `scripts/audit/` 与 `scripts/build/` 的实际清单**，凭记忆假设「只有 wire-audit.js / render_page.py」。
+2. **重复造轮子**：`_v8_pins*.js`（3 个）↔ `pin-endpoint.js`；`_v8_attrpos.js`/`_v8_attrprobe.js` ↔ `dump-comp-attrs.js`；
+   `_v8_lineprobe.js` ↔ `dump-wire-attrs.js`；`_v8_drc.js` ↔ `drc-dump.js`；pre-audit ↔ `snapshot.js`。
+3. **apply 脚本碎片化**：`uno-v8-apply-p1.js` + `fix1~fix6` 共 7 个。根因是没先查清 `sch_PrimitiveWire.create` 的线段格式（必须嵌套数组），边试边改。
+4. **用户发问时没有停**：用户问「你写一堆 js 干嘛用的」是打断信号，AI 把它当成了「边干边答」的许可，继续跑工具，直到用户连问三遍才正面回答。
+5. **把催促当成了省步骤的理由**：用户说「不要光想不做，一步一步来，调用 cli 命令行」是催「别停在计划里」，不是让 AI 跳过「先查有没有现成脚本」这一步；两者被混为一谈。
+
+### 七.2 由此新增的硬规则（每次任务适用）
+
+- **R1 · 开场「列清单」是硬动作**：动手前必须实际 `ls scripts/audit`、`ls scripts/build`、`ls scripts/fix`、读 `scripts/README.md`，
+  在回复里点名本次将复用的现成脚本（如「基线用 snapshot.js、审计用 wire-audit.js、渲染用 render_page.py」）。
+  **禁止凭记忆假设某脚本不存在**；只有确认没有对应脚本时，才允许新建，并在回复中说明「现有脚本缺 X，故新建 Y」。
+- **R2 · 一个任务一个 apply 脚本**：写入类脚本按「一轮改动一个文件」组织，命名 `uno-v<n>-apply-p<k>.js`；
+  不得把 `fix1/fix2/…` 迭代稿留在 `scripts/build/`。若必须先试 API 行为，先跑只读/最小探针确认签名与返回格式（见 playbook），再写唯一脚本。
+  写完的脚本要能一次从头复现该轮改动（幂等或自带前置检查）。
+- **R3 · 用户发问 = 立即停手**：任务执行中只要用户发来新消息（提问、质疑、打断），**先停掉正在跑的循环与工具调用**，
+  直接回答用户，不边答边跑；回答完等用户指示再继续。不得用「我先把手头这步做完再答」。
+- **R4 · 临时文件不落地或即时清理**：探针输出、一次性解析脚本一律放 `design/_tmp/` 或用完即删；
+  不得在 `design/` 根堆 `_v8_*.py` 之类草稿。审计证据（`*-audit.json`、截图）保留。
+- **R5 · 文档是给下一个 AI 的契约，不是事后补的作业**：`log.md` 每条记录要含「调用 + 返回关键字段」；
+  被只读策略拦住的写操作要在回复里明确说「未落地」，不得含糊成「已更新」。
+- **R6 · 承认错误要落到规则**：本文件每次被用户要求写入反思时，反思必须落到「可执行的规则」（如 R1~R5），而不是只写情绪或道歉。
+
+### 七.3 一句话
+
+**先读清单再动手；一个改动一个脚本；用户一开口就停手；草稿不留痕；反思要变成规则。**

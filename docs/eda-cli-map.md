@@ -237,3 +237,23 @@ GUI 里的动作「拖一段导线，让它绕开别的线」→ CLI 里拆成�
 | **USB5** | **全部 `true`（打了 NC 叉）** | **不报** |
 
 **真相**：DRC 报的那 10 个「悬空脚」，性质是**NC 标识只加在了 USB5 上**，不是四口接线接错了。四个口同料同用途，标识处理不一致——这才是真问题，而且属于 DRC 永远报不出来「为什么」的那类。
+
+---
+
+## 6. K230D 参考工程只读勘察补充（2026-12-19，L-054 / P65）`[实测]`
+
+> 工程 `c037499e554647fba12a601efb40204b`（16 页）；数据来自 `design/k230d/dump-all.json` + `netlist.json`；详见 `design/k230d/README.md`。
+
+| GUI 里看到的 | CLI 实体 / 字段 | 实测值 | 不能据此推断 |
+|---|---|---|---|
+| 电源/地符号（netflag） | `Component` 图元（`ctype='netflag'`）+ attr `Global Net Name` | 全工程 280 个（GND 144、VDD_3V3 35…）；网名 = `Global Net Name` | 不是 wire 的 `Name` 标签；符号只是视觉摆放，连通靠网名字符串 |
+| 五边形方向符号（页间接口 netport） | `Component` 图元（`ctype='netport'`） | 5 个：`PIN5V_OUT_IN+`×3、`8V-24V_IN+`×2；网名在 `Global Net Name` | 与 netflag 是两种图元；**写接口未验证** |
+| 短接标识（net tie） | `Component` 图元（`ctype='short_symbol'`，2 个引脚） | 20 个（P04×1、P08×4、P10×12、P13×3） | **它会把两个不同名的网合并成一个网**（网表里只剩其中一个名：P08 `VDD_0V8`→`VDD0V8_CORE`；P10 `I2C4_SCL`→`CAM2_SCL`）→ 网表里"少了一个网名"不等于丢网；**写接口未验证** |
+| 不贴器件（灰显 / `NC/…`） | 器件属性 `Add into BOM` = False、`Convert to PCB` = True；attr `Value` = `NC/…` | 22 个 `bom=false,pcb=true`；12 个图上写 NC | 值写 `NC` 与 BOM=False 是两回事（有些仅灰显+注释）；**写接口未验证** |
+| 测试点位号 / 值 | `Component` 图元 `ctype='part'`，位号 `TPn`；"值"是 `name_expr`（`comps[].name`），**不在 attr `Value`** | 28 个 TP；TP1 name=`USB0_N`…；TP19~TP26 name 为空 | TP 的 name 是自由文本，不必等于网表网络名（TP17 `5V` vs `PIN5V_OUT_IN+`）；网表 `props.Value` 为 None |
+| 总线 | `Bus` 图元 | 本工程 0 条；并行信号逐根网络标签 | 不能用"有没有总线"判断设计规范优劣 |
+| 器件"值"的显示 | 器件 attr `Name` = `={Value}` 或 `={Manufacturer Part}` 公式 | 实际显示值在 attr `Value` / `Manufacturer Part` | 从 Component 的 name 直接读会得到公式串 |
+| 注释文本（标题/说明/公式/待办） | `Text` 图元 | 132 条；fs 10~50；color 紫 `#9933CC`/红 `#FF0000`/绿 `#00FF00`/灰 | 颜色是视觉语义不是字段语义；不能从文本推断电气 |
+| 分区框 | `Rectangle` 图元（纯图形） | 33 个；分区框只有 5 个（P04/P14 蓝框 + P13×3），其余在 P01 框图、P07 图例 | 矩形不参与网表/DRC |
+| 架构图箭头 | `Polygon` 图元 | 67 个全在 P01 | **写接口未验证** |
+| 网表 | `SCH_Netlist.getNetlist('JLCEDA')` → `components[uid].pinInfoMap[pn].net` | 378 器件 / 1303 引脚 / 209 命名网（141 描述名 + 68 自动名）/ 53 无网络脚 | 无顶层 nets 数组；单脚网 0 个 |

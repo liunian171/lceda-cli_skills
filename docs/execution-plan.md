@@ -39,6 +39,15 @@
 | **E21** | **同网络多段合并为直观连线**（待用户主导） | E17 | 待探究：① 一网一线的折线规划（全直角，禁斜线 P31）→ ② 拐点避让引脚（`pins.midCross` 事后能查，缺事前避让）→ ③ 主干+分支的画法与 `netMap` 等价性 → ④ 总线（bus）图元是否存在及语义 → ⑤ 合并前后 `netMap` 逐键 diff | 布线范式 + 合并前后对照 | 合并后 `netMap` 逐键不变、`diffPairShort==0`、`pins.midCross==0`、网络数不减 | **进行中（第一版 route-v1：P1/P2 已落盘 DRC 0，P3 未走；v6 仅 P1 且 DRC 10 ONENETNAME，v7 返工设计中——见 L-050 / L-051 / L-053）** | `pending-flows.md` B-2 |
 | **E22** | **框约束与原理图整理**（用户已选定） | E19+E20 | ① `sch_PrimitiveRectangle` 存在（纯图形，不进 netMap/DRC）→ ② 8 个功能元件簇（核心 + 周边）重排 + 每簇一框、标题贴框上边、编号按阅读顺序 1→8 → ③ 云端重排用前端 delete/modify/create + 器件中心吸附 10 栅格（P58）→ ④ 验收：netMap 逐键 0 diff、DRC 0、P53/wire-audit 全 0、重开标签页 rects 8/texts 9/wires 137 | `design/uno-cluster-plan.json`、`design/uno-cluster-report.md`、`design/shots/uno-cluster-boxes.png`、`scripts/build/uno_cluster_layout.py`、`uno-cluster-apply-{a,b,c}.js` | 每簇有独立框且互不重叠；标题贴框上边不压图；编号顺序与阅读顺序一致；成员/桩线/标签全在框内；导出 PDF 可读（待 E11 一并验） | **已验收（第五版：明细表隐藏并集中到 P4「项目明细表」+ 三张电路页整页铺满（KEEP 取消）+ 真截图核验；第四版：按真实右下标题栏 `[561,0,1170,190]` 重排三页避让 + 真截图核验；第三版：3 图页 8 框铺满页区 + 页名已改；第二版：3 图页 8 簇 + 长桩线 + 标签位置；第一版单页 8 框已被替换；第六版 v6「核心元件为主体」仅 P1 已应用且 DRC 10 warn ONENETNAME，待返工）** | L-042 / L-043 / L-044 / L-046 / L-047 / L-048 / P58 / P59 / P60 / P61 |
 | **E23** | **ONENETNAME：同一导线挂两个同名 Name 属性**（新，待用户主导） | E21 | 现象：v6 P1 有 10 根 wire 各挂 2 个同名 Name 属性 → DRC 10 warn ONENETNAME（`DTR、DTR` 等）。已探明：一次 create 多段折线 = 1 wire + 1 Name；同网二次 create 并入同一 primitiveId 且 ONENETNAME +1；挪标签无效。待查：+5V/CC1/CC2/CH_V3 仅 1 次 create 也双 Name 的第二来源；删 Name 属性（`sch_PrimitiveAttribute.delete(id)`，非 Promise）或重建时一次 create 能否清零 | 双 Name 根因结论 + 消除手法 | v7 应用后 DRC 0、每根 wire 恰 1 个 Name 属性 | **未开始 · 不自动执行** | `pending-flows.md` B-4 |
+| **E24** | **USB 簇 v8 收口**（新，待用户主导） | E22 | 现象/进展：L-055——P1 J1 簇已对齐引脚、上下 GND 分网（GND 29→26、新增 USB_GND 3 脚、net 38→39、连接 137 不变）；fix5 后 DRC 0；fix6 移属性后未重渲染、未重跑 DRC；7 个 apply 脚本待合并、`design/_v8_*` 草稿待清理。待做：重渲染目检 R1/R2 文字、重跑 DRC、合并脚本、清理草稿、更新状态表 | 收口报告 + 单一 apply 脚本 | fix6 后 DRC 0、wire-audit netMap 逐键符合期望（GND −3 / USB_GND +3 / 其余 36 网不变）、check-coincide 0、renderRegion 目检无新增压线 | **未开始 · 不自动执行**（v9 轮已补：重渲染目检 R1/R2 文字、DRC 0 复跑，见 §7；合并脚本/清草稿仍未做） | `pending-flows.md` B-5 |
+| **E25** | **U2(CH340C) 簇 v9：C1/C6 对齐引脚 + 独立 Ground 符号**（本轮，用户 m00753） | E19/E24 | 已做（L-056）：C1→(680,385)、C6→(1000,415)；删 3 旧线建 5 线（CH_V3/+5V/GND_U2/GND_C1/GND_C6）；3 个 Ground netflag 独立符号 + 20 单位短线；GND 短线 Name 隐藏；CH_V3/+5V 标签与 C1/C6 文字挪位；单一幂等脚本 `scripts/build/uno-v9-apply-p1.js` | `design/uno-v9-apply-p1.json`、`design/uno-v9-after-audit.json`、`design/uno-v9-after-coincide.json`、`design/shots/uno-v9-after-*.png` | wire 26 / seg 38 / comp 30 / net 39 / 连接 137；overlap/tJunction/endpoint/crossing/midCross/diffPairShort 0；DRC 0；netMap 与 pre 逐键 0 diff；coincide ok；渲染目检通过（labels 粗框误报 1 条已记非缺陷） | **已完成（执行+验收）** | L-056 / P67 / build-journal §24 |
+| **E26** | **netflag 四类型写入补齐探针（VCC / AnalogGround / ProtectGround）**（新，待用户主导） | E25 | 待探究：硬约束 15 已列 4 类 `Power / Ground / AnalogGround / ProtectGround`，但工程里只实测过 `Ground`(GND) 与 `Power`(+5V)；需探针：`create('AnalogGround','AGND',x,y,0)`、`create('ProtectGround','PGND',x,y,0)`、`create('Power','VCC',x,y,0)` 是否成功、返回 `componentType/net/subPartName`、rot0 几何与文字中心、删符号清理、`Global Net Name` 是否与网表并入一致 | 探针记录（写入 playbook P68 状态列）+ 清理证实 | 四类均可建、可删；rot0 几何/文字中心实测；不残留图元、DRC 不增 | **未开始 · 不自动执行** | `pending-flows.md` B-7 |
+| **E27** | **wire-audit.js 适配分支 WIRE 组**（新，待用户主导） | E21/E25 | 现象：L-058 中共享网标的 2 个分支组在 `getAll().line` 里被序列化成含虚构斜线的链 → 旧 `wire-audit.js` `pins.midCross` 报 8 条假阳性（新脚本 `wire-graph-audit.js` 读源 LINE 为 0）。待做：把 `wire-audit.js` 的 wires 几何源改为源数据 LINE（按 lineGroup 分组图模型），引脚端点/中段、T 接、端点重合按图判定；保留 `netMap`/labels 逻辑；在单链页回归 v9/v8 读数不退化 | 升级后的 wire-audit.js + 回归对照 | 含分支组页面 midCross=0（合法分支端点不计）；单链页读数与升级前一致；`netMap` 不变 | **未开始 · 不自动执行** | `pending-flows.md` B-8 / P69 |
+| **E28** | **泛化复用脚本首次写路径实测**（新，待用户主导） | E27/L-059 | 现象：`apply-netflag-groups.js` 与 `align-labels.js` 本轮仅 `dryRun` 对照 P1 终态验证（9 组全 EXISTS、12 标签全 KEEP）；其真实写入分支（删除/创建导线、createNetFlag、Attribute.modify、save）复用 fix3/既有脚本已验证的同一 API 序列，但**新脚本本体写路径尚未落盘实测**。**进展（L-060）**：`apply-netflag-groups.js` 写路径已在 P1 下壳 GND 更正首次实写验证（remove 2 线重建 2 组 `GND`+`Ground`，回读 wireOk/flagPinOk、DRC 0、save true、round-accept PASS）；`align-labels.js` 写路径与 `round-accept.py` FAIL 负例分支仍未实测。待做：下次用 `align-labels.js` 真写 + 构造 gate 负例；若出现与旧脚本行为差异，回写 playbook P70/P72 与脚本 | 首次实测 JSON + `round-accept.py` PASS + 渲染图 | 新脚本写后 group/flag/Name/netMap/DRC 与预期一致；幂等重跑全 EXISTS/KEEP；无残留 | **未开始 · 不自动执行**（部分验证：L-060 已实写 apply 脚本） | `pending-flows.md` B-9 |
+| **E29** | **`apply-netflag-groups.js` 超时/并发改造：整折线一次 create**（新，待用户主导） | L-061/E28 | 现象：对 P2 3 组（~17 段）实写时逐段 create+sleep 超过 invoke 240s → REQUEST_TIMEOUT（后台仍继续写，留 3 根残线）；并发恢复脚本导致拆组叠 Name/旧锚点符号。待做：每组连通树改为**一次** `create(完成 segs 数组, net)`；写前只读探测残留线/符号；输出耗时与残留检测；超时/重入手册化（先只读探针确认再恢复） | 改造后的 apply 脚本 + 实写证据 | 3 组整折线一次 create 后 1 个 Name、无残线、DRC 0、save true、总耗时远低于 240s；重跑幂等 EXISTS | **未开始 · 不自动执行** | `pending-flows.md` B-10 / P74 |
+| **E30** | **P2 c4/c5 按硬约束重画 + 标签成列（含存量 B3 GND/RESET）**（新，待用户主导） | L-061 | 现象：P2 仅 c3（U3 簇）已按 14/15/16/17 重画；c4「4 复位电路 · SW1」与 c5「5 状态指示 · LED」仍为旧图（导线乱绕、标签未成列、`8821b97cf447ff22` 源 LINE 23 段含斜段/零长重复段）；存量 B3 `CLASH_DIFF_NET`：`GND@(440,420)` vs `RESET@(395,420)`（dx=45），使 U3 轮 `round-accept.py` 唯一 FAIL。待做：按硬约束 14/15/16/17 重画两簇（**优先按约束 20 整簇生成器**：器件表→线段表→符号表→端口表→属性表 + 清理旧物 + 整折线一次 create + 生成期断言，P77/P76）；复跑验收使 B3=0、PASS | `uno-p2-c4c5-*.js` + 审计/闸门/渲染证据 | c4/c5 几何全 0、coincide ok、blind B3=0、netMap 逐键 0 diff（或显式声明预期）、round-accept PASS | **未开始 · 不自动执行**（须在 E29 完成或按约束 20 整簇生成器执行，P77） | `pending-flows.md` B-11 |
+| **E31** | **存量横向滤波电容按新朝向规范重排**（新，待用户主导） | L-062 | 现象：L-062 新规范要求滤波/去耦电容竖直摆放（rot90/270，电源脚朝上、地脚朝下就近 Ground）、电阻横向；刚改的 P2 U3 簇 C7 已竖放，但 P1 C1(rot180 横向)/C6(rot0 横向) 仍为历史横向终态、其他页电容朝向未核查（P2 C5 归 E30 一并改）。同时「地符号就近/同侧共享」为定性规则，尚无自动判据。待做：P1 C1/C6 旋竖直并按就近/同侧补 Ground 符号、重排相关导线/标签；核查其余页电容朝向；评估是否给就近地/竖放补检查项 | 重排脚本 + 审计/闸门/渲染证据 + 规范检查项评估 | C1/C6 竖放后 netMap 逐键 0 diff（或显式预期）、DRC 0、graph 全 0、coincide ok、round-accept PASS、渲染无压线 | **未开始 · 不自动执行** | `pending-flows.md` B-12 / 约束 17/18 |
+| **E32** | **生成期断言共享 preflight 模块 + 整簇生成器模板化**（新，待用户主导） | L-064 | 现象：约束 19 的 9 项断言目前散在 `uno-u3-opt3-p2.js`、`b02_build.js` 等脚本内，无共享 preflight 模块；约束 20 的整图/整簇生成器只有样板无模板。待做：抽出共享断言模块（器件表/线段表/符号表/端口表/属性表 + 簇清理清单 → `errors[]` + 回读校验），接入现有 build/fix 脚本；把整簇生成器模板化（E30 按此执行） | `scripts/lib/preflight.js`（或等价）+ 接入改造 + 样板 | 新脚本接入断言；断言负例能触发 `errors[]` 且不落盘；E30 用模板一次通过；round-accept PASS | **未开始 · 不自动执行** | `pending-flows.md` B-13 / 约束 19/20 |
 
 > E16 是 E13~E15 的**上游**（选型不定就没有原理图可审），但编号按用户列举顺序排；实际投入可先做 E16。
 
@@ -101,7 +110,7 @@ UNO R3 137 导线改用 `scripts/build/uno-r3-fe-rebuild.js`（前端 `create`�
 - 仅 P1 应用（`design/apply-v6-p1.json`）：moved 8 / created 18 / keptCreated 7 / wiresBefore 6 → wiresAfterDel 1 → wiresAfter 16 / expected 25 / **drcN 10 全 warn:ONENETNAME** / save true。异常：wiresBefore 6 ≠ 上次 16；wireDel true 但 wiresAfterDel 1（未解释，未验证）。
 - 电气：`_netmap_v6.txt`（38 网/137 连接）vs `after-layout5.json` `netMap` 逐键 **0 diff**。
 - 问题：P1 10 根 wire 各挂 2 个同名 Name 属性 → 10 条 ONENETNAME（见 E23 / B-4）；目视 c1 仍乱、c2 有交叉（L-049）。
-- v7 设计（L-053，**未落盘**）：按用户新规范重排 P1 c2 / P2 c3~c5 / P3 c6~c8（J1 簇待用户专门指导）；电源网用 netflag（Ground/Power）；同簇引脚同轴直连；跨簇 stub+Name；无交叉、标签不压字；DRC 0 / netMap 0 diff / 重开验收。当前无 v7 plan/脚本。
+- v7 设计（L-053，**未落盘**）：按用户新规范重排 P1 c2 / P2 c3~c5 / P3 c6~c8（J1 簇待用户专门指导）；电源网用 netflag（`Ground`/`Power`）；同簇引脚同轴直连；跨簇 stub+Name；无交叉、标签不压字；DRC 0 / netMap 0 diff / 重开验收。当前无 v7 plan/脚本。**该口头新规范已正式化为 `AGENTS.md` 硬约束 14（网络标签对齐）+ 15（特殊网络 netflag 符号，4 类型映射），见 L-057 与 §8。**
 
 **E22 进展（2026-12-18，L-042）**：UNO R3 按功能元件簇整理完成第一版——
 - 8 簇（30/30 器件）：1 USB-C 输入(J1+R1..R4) / 2 CH340C(U2+C1,C6) / 3 5V/3.3V电源(U3+D1,C7) / 4 复位电路(SW1+R5,C5) / 5 状态指示(LED1,LED2+R6,R7) / 6 16MHz晶振(Y1+C3,C4) / 7 ATmega328P-AU主控(U1+C2,C8,C9) / 8 UNO R3 排针(J2..J6)；
@@ -252,3 +261,136 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 - 任何「已验收」必须有对应 log 条目；没有证据的结论一律标 `待验证`
 - 发现先前结论错误，在 log 里记「更正」并回写 `cli-playbook.md`
 - **统一记录格式：「CLI 要看的东西 → 实际含义 → 我能据此断言什么」**。只写「读到了 X」不算记录，必须写清 X 代表什么、以及它**不能**代表什么
+
+---
+
+## 6. E24 进展（2026-12-19，L-055 · USB 簇 v8，执行中被叫停）
+
+用户指定「对 UNO R3 的 USB 部分：元件与 J1 引脚对齐（R1 对应 DP1/DP2 → 对齐 DP1，其余类推）；J1 的 GND 用网络标签，上侧 GND 连起来、下侧 GND 连起来，上下两侧分开」。
+
+- 已做（P1 `1ea7c759aced6d86` J1 簇）：R1→DP1(A6,390)、R2→DN1(A7,380)、R3→CC1(A5,410)、R4→CC2(B5,350)，rotation 180；DP2(B6)/DN2(B7)/VBUS×2 用同名 stub；GND 上侧 3 脚并入主地、下侧 3 脚（B1A12,2,3）组成新网 `USB_GND`。
+- 读数：`design/uno-v8-pre-audit.json`（16 wire/110 seg/38 net/137 连接）→ `design/uno-v8-after-audit.json`（24 wire/56 seg/39 net/137 连接；GND 29→26；USB_GND=[J1.2,J1.3,J1.B1A12]；overlap/tJunction/endpoint/labels/diffPairShort 0；crossing diff 1 为 CH_V3×GND@(745,415) 无节点；pins.midCross 3 为同网 GND 线在 U2.1 的折点）；`uno-v8-after-coincide.json` 全 0。
+- DRC：fix4/fix5 后 0；fix6 只移属性文字，之后**未重跑 DRC**（未验证）。
+- 未做（不自动执行，归 E24）：① fix6 后重渲染目检 R1/R2 文字；② 7 个 v8 脚本合并成一个可复现 apply 脚本；③ 清理 `design/_v8_*` 草稿；④ 更新 AGENTS/README 状态表；⑤ P1 其余簇仍为 v6 状态（v8 只动 J1 簇）。
+- **状态**：v8 执行已停止（用户 m00541/m00542 叫停）；E24 **未开始 · 不自动执行**。经验已回写 playbook P66。
+
+---
+
+## 7. E25 进展（2026-12-19，L-056 · U2 CH340C 簇 v9）
+
+用户指定（延续 USB 部分）：C1/C6 对齐 U2 引脚；电容负端与 U2.1(GND) 用独立 Ground 网络标识，不用普通文本标签；同网标签不交叉。
+
+- 已做：C1→(680,385)（pin1 700,385 / pin2 660,385）、C6→(1000,415)（pin1 980,415 / pin2 1020,415）、U2 不动 (860,380)；删旧线 3 根（fdc31024fc6eec5c / 18ae329a611f2022 / 4a3dcdbb702c4feb），新建 5 根（CH_V3 700..815@385、+5V 905..980@415、GND_U2 740..815@415、GND_C1 640..660@385、GND_C6 1020..1040@415）；3 个独立 Ground 符号 @(640,385)/(1040,415)/(740,415)（netflag，rot0，pin 在短线端点，与器件引脚不重合）；GND 短线 Name 隐藏（valueVisible=false）；CH_V3 Name→(704,385)、+5V Name→(930,415)、C1/C6 文字随移。
+- 读数：`design/uno-v9-pre-audit.json`（wire 24 / seg 56 / comp 30 / net 39 / 连接 137）→ `design/uno-v9-after-audit.json`（wire 26 / seg 38 / comp 30 / net 39 / 连接 137）；overlap 0 / tJunction 0 / endpoint 0 / crossing diff 0 / midCross 0 / diffPairShort 0 / labels dangling 0；netMap 逐键 0 diff；check-coincide ok（pin 47 / label 29，0 重合）；DRC 0；save true。
+- 残留（已知非缺陷）：labels.diffNetRectHitCount=1 是 GND_U2 文字粗框(±9×±6)碰 CH_V3 线，实际文字 y387.6..392.4 离导线 2.6，渲染目检无重叠。
+- 渲染：`design/shots/uno-v9-after-u2.png`、`uno-v9-after-usb.png`、`uno-v9-after-full.png`（renderRegion）。
+- 未做（不自动执行）：`design/_tmp/v9_*` 草稿清理（R4）；E24 的 v8 脚本合并与 `_v8_*` 草稿清理；README 状态表更新。
+- **状态**：E25 **已完成（执行+验收）**；E24 仍 **未开始 · 不自动执行**（仅补做了重渲染与 DRC 复跑）。
+
+---
+
+## 8. 规范落地：硬约束 14（标签对齐）+ 15（特殊网络 netflag 符号）（2026-12-19，L-057）
+
+**缘起**：用户提问「当前规范里有没有网络标签对齐、特殊网络标签用图中符号的规范」，核查结论是两条都没有成文（只有判据/局部记录）；用户随后指示「切到 Work 模式，把这两条补成正式条款」。
+
+- **已写入 `AGENTS.md` §四**：
+  - **硬约束 14（网络标签对齐）**：同簇/同组标签成列（同 x、y 等距 10、落 5 栅格）或成行（同 y、x 等距）；先设计首段长度，或平挪标签（零网表风险）；禁止为对齐动器件/导线；验收 = B4 `COLUMN_IRREGULAR` 0 + `wire-audit` labels + 渲染目检；存量只晶振四网实测成列（`x=815`, y 340/350/360/370），其余页未统一（未验证）。
+  - **硬约束 15（特殊网络 netflag 符号）**：菜单 5 项 ↔ 4 类型——VCC(V)/+5V → `Power`、地(G) → `Ground`、模拟地(A) → `AnalogGround`、保护地(P) → `ProtectGround`；引脚→20 单位短线→独立符号 rot0；短线 `net` 写网名、自动 Name 隐藏；`Global Net Name` 逐字一致；跨页同名全局连通；验收 netMap + DRC 0 + coincide 0 + 渲染。
+- **已回写 `docs/cli-playbook.md` P68**：条文表 + 佐证来源（用户截图、`doc api --class-name ESCH_SourcePrimitiveComponentNetFlagType` 的 4 个枚举值及朝向说明、P63/P67 实测）。
+- **证据分级**：`Power`/`Ground` 有 P63/P67 实测；`AnalogGround`/`ProtectGround`/`Power`(VCC 网名) 仅 API 枚举确认，**写入/几何未实测** → 登记 `pending-flows.md` B-7，引出 **E26（未开始 · 不自动执行）**。
+- **本轮未改工程**：只改文档（AGENTS.md、cli-playbook.md、execution-plan.md、pending-flows.md、log.md、build-journal §25），未调用任何写工程接口。
+
+---
+
+## 9. UNO R3 P1 USB 部分优化（2026-12-19，L-058，用户「对USB部分进行优化」）
+
+**用户指令**：优化 USB 部分；补充要求「滤波电容 C6 还是要连到 VCC 引脚上，只是 +5V 标签共享；A1B12 和 pin1/pin4 引脚同理，共享同一个 GND 标签」。
+
+- **范围**：仅 P1 `1ea7c759aced6d86`；写前 `design/snapshots/pre-usb-opt.json`（wire 26 / net 39 / 连接 137 / DRC 0）。
+- **做了**：
+  1. 特殊网络改 netflag 符号：GND 用 `Ground`、+5V 用 `Power`；删除文本 GND/+5V 桩线；20 单位短线 + 独立符号（硬约束 15）；短线自动 Name 全隐藏。
+  2. C6.1—U2.16 用导线 W1+W2 直连（同组 `3abcf0303c30916b`，首段传 net、第二段不传 net），线上共享 1 个 `Power +5V` @(955,415)。
+  3. J1 GND 引脚 A1B12/pin1/pin4 导线相连（同组 `ddfa5755c3de6511`，三段 create，仅首段传 net），共享 1 个 `Ground GND` rot180 @(390,480)。
+  4. R3 Ground 改 rot180 @(160,410)（文字 435 不压 UD_N/USB_DP 线）；R4 GND 改 L 形线至 Ground rot0 @(140,365)（文字 340，与 +5V 分开）；B4A9 Power rot0 @(165,340)；全部坐标落 5 网格。
+  5. 标签对齐：J1 左侧 x=250（USB_GND 330、CC2 350）、x=285（USB_DP/DN 370~410 等距 10）；U2 侧 x=785 补齐 CH_V3→(785,385) 成列（365/375/385/395/405）；UD_N→(125,380)、USB_GND hook→(345,300)；R4.Name→(190,333)。
+- **验收读数**：`after-usb-opt2.json` wire 25 / 真实 LINE 34 / comp 18 / net 39 / 连接 137 / DRC 0；`netMap` 对 pre 逐键 0 diff；`check-coincide` ok（pin 53/label 34/0 重合）；`wire-graph-audit.js`（源 LINE）overlap/tJunction/endpoint/crossing 全 0、multiNetGroups []、pins midContacts 0（endpointContacts 43）；`blind-check` 仅 9 条 netflag Name B1 伪影（B2/B3/B4/B5=0）；`wire-audit` 几何项 0，midCross 8 全在 2 个分支组的 API 序列化伪斜线上（P69/B-8/E27）；渲染 `design/shots/uno-usb-opt-after-{full,labels,left,shell,c6}.png` 目检通过。
+- **脚本**：`scripts/build/uno-usb-opt-apply-p1.js`（首轮）、`uno-usb-opt-fix2-p1.js`（失败留证：DRC6）、`uno-usb-opt-fix3-p1.js`（终态）；`scripts/audit/wire-graph-audit.js`（新，分支组真几何审计）。
+- **未做（不自动执行）**：E27（把分支组真 LINE 读取并入旧 wire-audit.js）；E26（AnalogGround/ProtectGround/VCC 探针）；v8 脚本合并/草稿清理（E24）等历史项未动。
+- **状态**：本轮完成（执行+验收）；E27 新增为 **未开始 · 不自动执行**。
+
+---
+
+## 10. 本轮操作沉淀为经验/脚本/规范（2026-12-19，L-059，用户指令「总结成经验和脚本以及规范 + USB 特化布线总结」）
+
+**用户指令**：把上面过程中以后会重复出现的操作总结成对应的经验、脚本与规范；对 USB 元件的特化布线操作也做总结。本轮**只改文档/脚本并对活工程做只读 dryRun 验证，不改动 UNO R3 工程数据**。
+
+- **规范（AGENTS.md §四 新增 16/17）**：
+  - **16 · 导线连通组（WIRE 组）写入语义与真几何口径**：首段 `create([seg],net)`、后续并入段不传 net；T/分支拆段到端点；全部坐标 5 网格；新线不得接触既有线；分支组 `getAll().line` 为伪几何，几何验收以源 `LINE`（`wire-graph-audit.js` / `round-accept.py --graph`）为准；通用写入 `apply-netflag-groups.js`。
+  - **17 · 共享网络标识**：同网多脚（电容↔VCC、连接器多 GND 脚）实线连树 + 共享 1 个 netflag；去耦/滤波电容必须导线直连目标芯片电源脚，仅线上共享符号；同网异地可各自符号靠 Global Net Name 连通；符号锚点不与器件引脚重合。
+- **USB-C 16P 特化布线规范（新文档 `docs/usb-interface-wiring.md`，并列入 AGENTS §五 文档地图）**：J1 pin→net 表（DP1/DP2、DN1/DN2 同网；CC1/CC2 独立；VBUS×2；上壳 GND(pin1/4/A1B12) 与下壳 USB_GND(pin2/3/B1A12) 按设计分网；SBU NC）；电阻按脚 y 行对齐（R1/R2 22Ω、R3/R4 5.1k，rot180 pin1 朝连接器，同网第二焊盘不摆第二颗电阻）；共享符号拓扑（VCC/C6 树 `3abcf0303c30916b` + Power@955,415；J1 GND 树 `ddfa5755c3de6511` + Ground rot180@390,480；R3/R4 接地；B4A9/A4B9 各自 Power）；标签列（x=250 / x=285 / x=785，等距 10）；U2 侧配套（C1/C6/U2.1 接地、UD_P/UD_N/CH_V3/D0/D1/DTR）；7 步复用流程、坑清单、终态证据索引。
+- **脚本（3 个通用复用脚本 + 证据）**：
+  - `scripts/fix/apply-netflag-groups.js`：共享网络组参数化写入（树连通/5 网格/flag 锚点/引脚重合/既有线接触预检；`remove` 清理；源 LINE 回读；Name 唯一隐藏；幂等 + `dryRun`）。
+  - `scripts/fix/align-labels.js`：标签成列/成行批量对齐（只改 Name 属性；`netMap` 0 diff、parent 不变、无标签重合、DRC 不增；幂等 + `dryRun`）。
+  - `scripts/audit/round-accept.py`：单命令验收闸门（netMap/DRC/wire-audit/graph/coincide/blind 一次 PASS/FAIL，B1 按父级是否为现存器件分类，粗框/旧 midCross 记 WARN）。
+  - **验证（只读）**：`apply-netflag-groups.js` 对 P1 终态 9 组 `dryRun` → 9/9 `EXISTS`、group/flag id 全对、0 错误（`design/uno-usb-opt-reuse-groups-dryrun.json`）；`align-labels.js` 对 P1 三列 12 标签 `dryRun` → 12/12 `KEEP`（`design/uno-usb-opt-reuse-align-dryrun.json`）；`round-accept.py` 对 P1 既有终态产物 → **PASS**（14 项检查通过、2 WARN、0 issues；`design/uno-usb-opt2-accept.json`）。
+- **经验（playbook 新增 P70/P71）**：P70 三脚本用法/参数/幂等/证据/组合范式；P71 USB-C 簇特化范式汇总（指向 `docs/usb-interface-wiring.md`）。
+- **未做/待用户**：新脚本**写路径**未单独落盘实测 → 登记 `pending-flows.md` B-9 → **E28（未开始 · 不自动执行）**；E27（旧 wire-audit 适配分支组）、E26（netflag 两类型探针）未动；历史 E24（v8 脚本合并/草稿）未动。
+- **状态**：本轮文档/脚本沉淀完成；工程数据零改动。
+
+---
+
+## 11. 更正：USB 下壳地并入主地 GND + 旋转提醒（2026-12-19，L-060，用户纠错）
+
+**用户指令**：指出 `docs/usb-interface-wiring.md` 的「下侧壳地 USB_GND 独立成网」是之前 AI 理解错了——下侧壳地依旧是 GND，和上侧壳地一样；电阻模板规则要补充「符号朝向若旋转，引脚/文字偏移随之变化」的提醒说明。
+
+- **范围**：仅 P1 `1ea7c759aced6d86`；写前基线 `design/snapshots/pre-usbgnd-merge.json`（25 wire / 43 seg / comp 18 / label 32 / net 39 / conn 137 / DRC 0）。
+- **做了**：
+  1. 工具前置：CLI 默认激活页可能非目标页（直接 snapshot 采到「电源与复位指示」13 wire/11 comp）→ 给 `snapshot.js`/`wire-audit.js`/`check-coincide.js`/`wire-graph-audit.js` 加可选 `pageUuid`+`projectId` 先激活（缺省不变），随后重采 P1 正确基线。
+  2. `apply-netflag-groups.js` 真实写入（E28 的 apply 写路径首次实测）：`remove.wires` 删 2 根 `USB_GND` 旧线 → 同几何重建 2 组 `GND`+`Ground` rot0：B1A12 `Ground`@(220,330)（组 `5d3a0b6a1409f338`）、pin2/pin3 钩形组 `Ground`@(345,290)（组 `9086a4f28fcb36d4`）；旧 `USB_GND` 标签随旧线删除、自动 Name 隐藏。`dryRun` 2 组 `CREATE_GROUP`、`dryRun:false` `ok true/errors[]/DRC 0/save true`（`design/uno-usbgnd-merge-apply-p1.json`）。
+  3. 文档更正：`docs/usb-interface-wiring.md` 改为上下壳同属 GND（pin2/pin3/B1A12 改 Ground 符号与坐标），§二 增「规则 5 旋转提醒」，§三/§四/§六/§七/§八 同步；playbook P66 加更正注、P71 更新、新增 P72；scripts/README、本 §11、pending B-9、journal §28、log L-060。
+- **验收读数**：`after-usbgnd-merge.json` P1 25 wire / 43 seg / comp 20 / label 32 / **net 38 / conn 137 / DRC 0**；netMap 仅预期差异（`GND` +J1.2/J1.3/J1.B1A12 26→29、`USB_GND` 删除、其余 37 网不变）；`check-coincide` ok（pin 55/label 36/0 重合）；`wire-graph-audit` 真几何全 0、pins 55 endpoint45 mid0、wires25/lines34；`blind-check` 仅 11 条 B1 netflag Name 伪影（B2~B5=0）；`round-accept.py --allow-net-diff 2` → **PASS**（14 PASS / 3 WARN / 0 issues；`design/uno-usbgnd-merge-accept.json`）；渲染 `design/shots/uno-usbgnd-merge-after-{top,left,full}.png` 目检无压字/压线。
+- **未做（不自动执行）**：E26（AnalogGround/ProtectGround/VCC 探针）；E27（旧 wire-audit 分支组几何）；E28 剩项（`align-labels.js` 写路径、gate FAIL 负例）；E24 历史项。
+- **状态**：本轮完成（执行+审查+文档回写）。
+
+---
+
+## 12. P2 U3 簇按规范重画 + USB 文档坐标相对化（2026-12-19，L-061）
+
+**用户指令**：① USB 规范中的坐标要加相对坐标信息（换工程仍可用）；② 根据设计规范修改 U3 簇。
+
+- **范围**：仅 P2 `0603b73e03590200` c3 簇「3 5V / 3.3V 电源 · U3」；写前基线 `design/snapshots/pre-u3-opt.json`（wire 13 / seg 99 / comp 11 / label 22 / net 38 / conn 137 / DRC 0）。
+- **做了**：
+  1. `docs/usb-interface-wiring.md` 全表坐标加相对锚点 Δ（J1 (360,380)、U2 (860,380)）：新增 §〇 换算公式/失效条件、§一~§五双格式坐标、§四 列公式、§六 流程② 锚点重算、§七 坑「换工程照抄绝对坐标」。
+  2. P2 U3 簇按硬约束 14/15/16/17 重画：删旧 3 根乱绕线（+3V3/+5V/GND）→ 每组**一次 `create(完整seg数组, net)`** 建整折线 + 共享 1 个 netflag + 隐藏 Name：`+3V3` 组 `57ec1bf615bbe4ef`（7 段，Power@225,460，U3.2—C7.1—U3.4）、`+5V` 组 `2a5ac1735a4c56f0`（5 段，Power@185,400，D1.2—U3.3）、`GND` 组 `bc1a533a5161a312`（5 段，Ground@45,270，U3.1—C7.2）。
+- **过程坑**：`apply-netflag-groups.js` 逐段写 3 组超时（240s REQUEST_TIMEOUT），后台仍在写；随后并发恢复脚本导致拆组/双 Name/旧锚点符号；终态用 `scripts/build/uno-u3-opt-fix2-p2.js` 清理重建（`design/uno-u3-opt-fix2-p2.json`：ok true / DRC 0 / save true）。
+- **验收**：`design/snapshots/after-u3-opt.json`（wire 13 / seg 93 / comp 14 / label 22 / net 38 / conn 137 / DRC 0）；netMap 对 pre 逐键 0 diff；`design/uno-u3-opt-after-{audit,graph,coincide}.json`（几何 0 / graph 全 0+lines53+pins27 mid0 / coincide ok pin27 label16）；`blind-check` B1 3 条 netflag 伪影 + B3 1 条存量 c4 GND/RESET；`round-accept.py` → **FAIL（15 PASS / 2 WARN / 1 FAIL）**，唯一 FAIL 为 c4 存量 CLASH（非 U3 引入，登记 B-11/E30）；渲染 `design/shots/uno-u3-opt-after-{cluster3,closeup,full}.png` 无压字/压线。
+- **未做（不自动执行）**：**E29**（`apply-netflag-groups.js` 改为整折线一次 create / 防重入 / 耗时控制，B-10）、**E30**（P2 c4/c5 整簇重画与标签对齐，含 B3 存量，B-11）；E26/E27/E28 保持未开始。
+- **状态**：本轮完成（U3 簇执行+验收；gate 唯一 FAIL 属存量 c4，已登记未自修）。
+
+---
+
+## 13. VIN 符号化 + GND 就近/同侧规范 + 滤波电容竖直（2026-12-19，L-062）
+
+**用户指令**：① `VIN` 也改成特殊电源网络标签；② 加规范：U3 左侧接 GND 引脚与右侧接 GND 引脚的 GND 符号不共享，侧重同侧共享一个 GND 符号的就近原则（如 J1 上侧/下侧 GND 符号不共享）；③ 滤波电容一般竖着摆、横着一般是电阻和其他元件；④ 完善规范和刚才的原理图。
+
+- **规范**：`AGENTS.md` 15 补电源类（含 VIN）统一 Power 符号；17 改「共享网络标识与就近接地」（电源连树共享 1 个 Power；地类同侧/就近共享、不同侧各自独立靠 Global Net Name 连通，禁止长绕线硬串）；新增 18 元件朝向（滤波/去耦电容竖直 rot90/270，电阻/二极管横向；存量不追溯，归 E31/B-12）。`docs/usb-interface-wiring.md` §三 规则 5、§五 朝向规范、§七 坑同步。
+- **原理图（P2 c3 U3 簇，`scripts/build/uno-u3-opt3-p2.js` → `design/uno-u3-opt3-p2.json`：ok true / DRC 0 / save true / totalMs 39267）**：
+  - C7 `rot270` @(150,300)：pin1(150,320) 上接 +3V3、pin2(150,280) 下就近 Ground；删旧 4 线 + 旧 3 flag；建 5 组整折线组各一次 `create(segs,net)` + 5 个 netflag + 隐藏导线自动 Name：VIN Power@(110,370)（`d8e795e77b8c39c0`/`daa84324f29b543e`）、+5V Power@(185,400)（`2e881f988cd86100`/`b002c549cbe1c707`）、+3V3 Power@(225,460)（`d7f18ba0488c4f3a`/`8ba81ca545be3d7c`，7 段 U3.2—C7.1—U3.4）、GND_U3 Ground@(45,470)（`1b26b9c10a3f7fae`/`e52faa79d76f63ec`）、GND_C7 Ground@(150,260)（`bac56074a06e3c78`/`6353e3c57a0ac9e8`）。
+- **验收**：`design/snapshots/after-u3-opt2.json` 14 wire / seg 86 / comp 16 / label 23 / net 38 / conn 137 / DRC 0；netMap 对 `pre-u3-opt2` 逐键 0 diff；graph 14 wires / lines 50 / 全 0 / pins 29 endpoint29 mid0；coincide ok pin29/label19；audit labels dangling0 rectHitDiff 0；blind B1 5 伪影 + B3 1 存量 c4；round-accept FAIL 仅该存量（15 PASS/2 WARN/1 FAIL；`design/uno-u3-opt2-accept.json`）；渲染 `design/shots/uno-u3-opt2-after-{closeup,cluster3,full}.png` 目检通过。
+- **未做（不自动执行）**：**E31 · 存量横向滤波电容按新朝向重排**（P1 C1/C6 等，B-12；P2 C5 并入 E30）；E29/E30/E26/E27/E28 保持未开始。
+- **状态**：本轮完成（规范 + U3 簇二轮写入 + 验收；gate 唯一 FAIL 为存量 c4 B3，已登记 B-11/E30）。
+
+
+---
+
+## 14. 导入开源 skill 的两个做法：生成期断言 + 整图/整簇生成器（2026-12-19，L-064，用户指令「把这两个点导入到我们的 skills 里面」）
+
+**用户指令**：把上一轮分析出的两点导入本仓库规范：① 规范数值化并前置（生成期断言）；② 新建/重画场景用整图/整簇生成器而非增量补丁。
+
+- **做了（仅文档/规范，无 EDA 写操作）**：
+  1. `AGENTS.md` §四 新增 **19 生成期断言**（9 项最小断言集，落盘前 `errors[]` 断言、失败中止、回读校验）与 **20 整图/整簇生成器优先于增量补丁**（器件表→线段表→符号表→端口表→属性表、清理旧物、整折线一次 create、幂等可重跑；增量补丁仅限零网表小改）。
+  2. `docs/cli-playbook.md` 新增 **P76**（生成期断言清单）与 **P77**（生成器 vs 增量补丁对比 + 判读要点）；`scripts/README.md` 追加「生成器与生成期断言约定」；`docs/log.md` L-064；`docs/build-journal-uno-r3.md` §31。
+  3. 登记 **E32**（把生成期断言抽成共享 preflight 模块并接入现有 build/fix 脚本；B-13），E30 备注补「按约束 20 用整簇生成器执行」。
+- **依据**：`experiments/openskill-unor3/scripts/b02_build.js`（`seg()` 5 栅格断言；31 器件/155 段/20 flag/61 port/62 属性一次生成，errors=[]）；本仓库 `scripts/build/uno-u3-opt3-p2.js`（删旧 4 线 → 5 组整折线一次 create，ok true/DRC 0/save true）。
+- **未做（不自动执行）**：**E32**（共享断言模块抽取）；E29/E30/E31/E26/E27/E28 保持未开始。
+- **状态**：本轮完成（规范导入；未动工程状态）。

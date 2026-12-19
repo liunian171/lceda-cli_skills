@@ -383,7 +383,9 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 
 **具体出处**：`design/local-migration/drc-detail.json`、`c6c7-attrs.json`、`baseline-P{1..4}.json`、`summary.json`、`README.md`；`docs/cli-playbook.md` P79；`docs/log.md` L-068。
 
-**引出待解决流程**：**E34 · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7）定位与处置**——查根因、确认本地 DRC 是否项目级汇总、由用户决定是否运行器件标准化；不自动修改属性。状态：**未开始 · 不自动执行**。
+**L-071 进展（根因已定位，原件未改）**：C6/C7 的 `Name` 属性为字面量 `CL21A106KAYNNNE_C2922480`，同类电容 C1/C5 为 `={Value}`。在 `%TEMP%\uno-e34-probe` 副本中：单改 `Supplier Part` C2922480→C15850 仍报 `ATTRMATCHCODE`；把 C6/C7 的 `Name` 改为 `={Value}` 后 `sch_Drc.check(true,false,true)` 返回 `[]`；再把 `Supplier Part` 改回 C2922480 仍为 `[]`；`save()` true 后关闭/重开副本、激活 P1 仍 `[]`。结论：触发点是 `Name` 属性而非供应商编号。证据 `design/local-migration/e34-name-attr-probe.json`、`docs/log.md` L-071。**是否把原件 C6/C7 的 `Name` 改为 `={Value}` 仍由用户决定**，本轮未改原工程。
+
+**引出待解决流程**：**E34 · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7）定位与处置**——根因已定位（见 L-071）；处置待用户确认，不自动修改属性。状态：**进行中（根因已定位，修复待用户决定）**。
 
 ---
 
@@ -393,14 +395,28 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 
 **现象**（只登记，不修）：
 1. `lceda-pro format validate` 对 P2 修改后的 `电源与复位指示.esch2` 返回 `ok:true`（warning COMPANION_MISSING CANVAS 1、info REF_UNVERIFIABLE 1）。
-2. 同命令对 P1 当前 `USB输入与串口.esch2` 返回 `ok:false`: **110 条 SCHEMA_REQUIRED**（11 个 ATTR 各缺 keyVisible/valueVisible/rotation/color/fillColor/fontFamily/fontSize/underline/italic/fontWeight/align 共 11 字段）+ 1 warning CANVAS + 1 info REF_UNVERIFIABLE。
+2. 同命令对 P1 当前 `USB输入与串口.esch2` 返回 `ok:false`: **110 条 SCHEMA_REQUIRED**（**10 个 `NO_CONNECT` ATTR** 各缺 keyVisible/valueVisible/rotation/color/fillColor/fontFamily/fontSize/underline/italic/fontWeight/align 共 11 字段；L-071 更正此前“11 个 ATTR”笔误）+ 1 warning CANVAS + 1 info REF_UNVERIFIABLE。
 3. 对照 E31 前临时备份的同一文件：同样 110 条、首条 fileLine=3962、字节 752345→759425；错误数量/位置模式不变，**非 E31 写入新增**。EDA live API 可读、save true、渲染正常。
 **出处**：`design/snapshots/local-{pre,after}-e31-p1.json`、`docs/log.md` L-069、E31 前备份对照（仅过程验证，收尾清理）。
-**引出待解决流程**：**E35 · P1 `.esch2` format validate 110 条 SCHEMA_REQUIRED 根因**。状态：**未开始 · 不自动执行**。
+
+**L-071 进展（根因已定位，原件未改）**：严格模式四页复测：P1 110 条 = 10 个 `NO_CONNECT` ATTR×11 字段；P3 33 条 = 3 个 `NO_CONNECT` ATTR×11 字段；P4 2 条 = 2 个 TEXT 各缺 `strikeout`；P2 0 条。四页加 `--lenient true` 均 `ok:true`（缺字段降为 warning）。证据 `design/local-migration/e35-format-validate.json`、`docs/log.md` L-071。**处置待用户决定**（归一化源文件或采用 `--lenient` 口径），本轮未改源文件。
+
+**引出待解决流程**：**E35 · P1 `.esch2` format validate 110 条 SCHEMA_REQUIRED 根因**。状态：**进行中（根因已定位，处置待用户决定）**。
+
+---
+
+## Q. 双主机切换后 B 机导入复核（2026-12-20，L-071）
+
+### B-16 · P3 标签列对齐存量 B4 `COLUMN_IRREGULAR` → E36
+
+**现象**（只登记，不修复）：B 机重新导入后四页只读复核，P1/P2/P4 `round-accept` PASS；P3 唯一 FAIL 是 blind B4：x≈930 列 `D13,+5V,AREF,GND,A0,A1,A2,A3,A4,A5,RESET,D0,D1,D2` 的 y gaps `[10,20,10,20,…]`。该问题在导入前 `design/local-migration/baseline-P3.json` 同样存在（同一列、同一 gaps），**不是本次导入回归**；`netMap`/wires 与基线全等，DRC 仍 1 warn `ATTRMATCHCODE`。
+
+**出处**：`design/local-migration/recheck-20261220-P3.json`、`recheck-20261220-summary.json`、`docs/log.md` L-071。
+**引出待解决流程**：**E36 · P3 标签列对齐（存量 B4）**——状态：**未开始 · 不自动执行**。
 
 ### 本轮已收口
 
 - **B-11 / E30（P2 c4/c5）已收口**：`design/uno-c4c5-accept.json` PASS，B3=0；final snapshot `local-after-e30-p2.json`（15 wire/55 API seg/21 comp/24 label/38 net/137 conn/DRC1 warn）；图见 `design/shots/uno-e30-*`。
 - **B-12 / E31（C1/C6 竖放）已收口**：`design/uno-c1c6-accept.json` PASS，blind B4=0；final snapshot `local-after-e31-p1.json`（25 wire/47 API seg/20 comp/32 label/38 net/137 conn/DRC1 warn）；图见 `design/shots/uno-e31-*`。
 - **B-13 / E32（共享断言/模板）已完成**：`scripts/lib/preflight.js` + `preflight.test.cjs` PASS + composer + template。
-- **B-14 / E34** 保持未开始，不改 C6/C7 属性；本地 DRC 1 warn 作为基线，通过 `round-accept --max-drc 1` 验收。
+- **B-14 / E34** 根因已定位（L-071），原件未改；本地 DRC 1 warn 仍作为基线，通过 `round-accept --max-drc 1` 验收；是否修 `Name` 属性待用户决定。

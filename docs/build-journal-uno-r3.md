@@ -620,3 +620,25 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 | 方法集缺什么？ | 已补 P81 + AGENTS 18/21：上端同高、源引脚→电容→电源符号顺序、多分支标签专用支线、deg4 create失败与恢复流程。 |
 | 产物副作用？ | 最终 live 仅 P1 C6 局部重排、P2 RESET树重排；其它线/器件/页面未动；netMap 38/137不变；DRC仍1warn；第一次失败已从备份完全恢复。 |
 | 留了什么？ | 规范、脚本、pre/post/accept、截图、成功/失败日志L-070/P81/§34；`e30-e31-result.json` final v2；临时副本清理。 |
+
+---
+
+### 35. L-071 双主机切换后 B 机导入复核 + E34/E35 根因（身份 1+2，只读审计 → 审查）
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 下一步 |
+|---|---|---|---|---|
+| 用户切到 HALF_OFFLINE 并在 B 机重新导入工程；两台主机路径不同 | 用户说明；`mode query`/`doctor`；当前工程树 | 以本机实际路径为准，读 `getCurrentProjectInfo()`；四页只读 snapshot/graph/coincide/gate | UUID `304c5d4a…`；4 页、38 net/137 conn；P1 25/43/20/32、P2 15/55/21/24、P3 79/79/13/91、P4 0/0/1/0；与 A 机终态等价 | 登记双主机对照；记录复核 |
+| 为什么 P3 gate 还有 1 个 FAIL？ | `round-accept` 对 `baseline-P3.json` 与当前 P3 的 blind 输出 | 对比 P3 导入前快照 | x≈930 列 gaps `[10,20,10,20,…]` 在基线已有，非导入回归 | 登记 B-16/E36；不自动修 |
+| E34 `ATTRMATCHCODE` 到底是哪项属性？ | C6/C7 的 attrs 与 C1/C5 对比；临时副本 | 单改 Supplier Part→C15850；再改 Name→`={Value}`；改回 Supplier Part；save/reopen | 单改 Supplier Part 仍 warn；改 Name 后 DRC `[]`；save/reopen 后仍 `[]` | 根因=Name 字面量；原件是否改由用户决定 |
+| E35 110 条是 11 个 ATTR 吗？ | `format validate` 问题明细 | 按 id/字段分组；四页 strict/lenient 对比 | P1=10 个 NO_CONNECT×11 字段；P3=3×11；P4=2 个 TEXT 缺 strikeout；P2=0；四页 lenient ok | 更正笔误；处置待用户决定 |
+| 有没有副作用/遗留？ | 原工程只读；临时副本路径；session list | 清理 temp copy、关闭 headless；保留用户窗口 | 原工程未改；仅新增证据 JSON 与文档；无 headless 会话残留 | 提交文档/证据 |
+
+**审查五问**
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | 四页复核见 `recheck-20261220-P{1..4}.json`/`summary.json`；E34 临时副本实验见 `e34-name-attr-probe.json`；E35 明细见 `e35-format-validate.json`；日志 L-071。 |
+| 哪些是推断/未实测？ | P3 B4 是导入前存量，已用 baseline 对照；E34 的修复只在临时副本验证，未应用到原工程；E35 未修改源文件，仅验证 `--lenient` 口径。 |
+| 方法集缺什么？ | 已补 P82：双主机 UUID、`ATTRMATCHCODE` 的 `Name` 根因、`format validate --lenient` 与最小记录根因。 |
+| 产物副作用？ | 仅文档 + 新证据 JSON；原工程只读；临时副本已删；headless 已关闭；用户窗口保留。 |
+| 留了什么给人？ | L-071、P82、E34/E35 状态、B-16/E36、双主机对照、E34/E35 证据 JSON 与复核快照。 |

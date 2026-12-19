@@ -17,6 +17,17 @@
 
 > **路径更正（L-069）**：P0 导入时目录在 `...\LCEDA_WorkSpace\UNO-R3-local\...`，本地 UUID 为 `0fe460a7…`；随后用户把工程移动到 `LCEDA_WorkSpace` 根下，客户端按新路径重算本地 UUID 为 `06510fed…`。活动树 4 页与原内容一致，P0 基线/P1/P2 精确等价结果仍成立；后续快照均使用新 UUID。`summary.json` 的 `previousLocalProject` 保留旧值。
 
+## 双主机路径对照（2026-12-20，L-071）
+
+同一工程内容在两台主机上路径不同，本地 UUID 随绝对路径重算；任何脚本都以 `getCurrentProjectInfo().uuid` 为准，不沿用另一台主机的 UUID。
+
+| 主机 | 仓库/技能目录 | 活动工程目录 | 本地工程 UUID |
+|---|---|---|---|
+| A机（L-069 所在） | `D:\666WorkSpace\LCEDA\lceda-cli_skills` | `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图` | `06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881` |
+| B机（本机，2026-12-20 重新导入） | `D:\666Workplace\LCEDA-Pro` | `D:\666Workplace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图` | `304c5d4aff553340c5483845890e78f1d9e7ce593c81d9499d9a44c6ebd35e6f` |
+
+B机 2026-12-20 只读复核：四页快照与 A机最终快照 `design/snapshots/local-after-feedback-p1.json` / `local-after-feedback-p2.json`、`design/local-migration/baseline-P3.json` / `baseline-P4.json` 等价（`netMap`/wires 全等；labels/comps 按 id 集合相等；P1 数组顺序差异为 `getAll()` 顺序）；四页 DRC 仍各 1 warn `ATTRMATCHCODE`；P3 B4 `COLUMN_IRREGULAR` 为 A机基线已有（非导入回归）。复核证据见 `design/local-migration/recheck-20261220-*` 与 `docs/log.md` L-071。
+
 导入前只为读取备份把 `.epro2` 暂存到 EDA 可访问目录（`getEdaPath()\wb-backups\`）；导入后已删除暂存件。
 
 ## 活动工程树

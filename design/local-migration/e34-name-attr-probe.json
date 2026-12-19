@@ -1,0 +1,58 @@
+{
+ "schema": "lceda-e34-name-attr-probe-v1",
+ "date": "2026-12-20",
+ "sourceProject": {
+  "path": "D:\\666Workplace\\LCEDA_WorkSpace\\Arduino UNO R3 最小系统板 · 原理图",
+  "uuid": "304c5d4aff553340c5483845890e78f1d9e7ce593c81d9499d9a44c6ebd35e6f"
+ },
+ "probeCopy": "%TEMP%\\uno-e34-probe\\Arduino UNO R3 最小系统板 · 原理图",
+ "note": "只改临时副本；原件未改。",
+ "finding": "C6/C7 的 Name 属性是字面量 CL21A106KAYNNNE_C2922480（其余电容为 ={Value}）；ATTRMATCHCODE 由该 Name 属性触发，而非 Supplier Part。",
+ "experiments": [
+  {
+   "step": "baseline",
+   "change": "none",
+   "drc": [
+    {
+     "type": "warn",
+     "rule": "ATTRMATCHCODE",
+     "primitives": [
+      "C6($1I42)",
+      "C7($16I43)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "supplier-part-only",
+   "change": "C6/C7 Supplier Part C2922480 -> C15850",
+   "drc": [
+    {
+     "type": "warn",
+     "rule": "ATTRMATCHCODE",
+     "primitives": [
+      "C6($1I42)",
+      "C7($16I43)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "name-attr",
+   "change": "C6/C7 Name literal -> ={Value} (Supplier Part still C15850)",
+   "drc": []
+  },
+  {
+   "step": "supplier-part-revert",
+   "change": "Supplier Part back to C2922480; Name stays ={Value}",
+   "drc": []
+  },
+  {
+   "step": "save-reopen",
+   "change": "sch_Document.save() true; close/abort; reopen copy; activate P1",
+   "drc": []
+  }
+ ],
+ "conclusion": "将 C6/C7 的 Name 属性改为 ={Value} 可在临时副本消除 ATTRMATCHCODE；是否应用到原工程由用户决定。",
+ "originalProjectModified": false
+}

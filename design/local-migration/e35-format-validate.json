@@ -1,0 +1,81 @@
+{
+ "schema": "lceda-e35-format-validate-v1",
+ "date": "2026-12-20",
+ "command": "lceda-pro format validate --file <page>.esch2 --max-problems 200",
+ "pages": {
+  "P1": {
+   "file": "USB输入与串口.esch2",
+   "strictOk": false,
+   "summary": {
+    "error": 110,
+    "warning": 1,
+    "info": 1,
+    "byCode": {
+     "SCHEMA_REQUIRED": 110,
+     "COMPANION_MISSING": 1,
+     "REF_UNVERIFIABLE": 1
+    }
+   },
+   "lenientOk": true,
+   "cause": "10 个 NO_CONNECT ATTR 各缺 11 个字段（10*11=110）",
+   "sampleAtoms": [
+    "327fce542784ff44",
+    "20dc45c179c2135b",
+    "82095e9de867d2b7"
+   ]
+  },
+  "P2": {
+   "file": "电源与复位指示.esch2",
+   "strictOk": true,
+   "summary": {
+    "error": 0,
+    "warning": 1,
+    "info": 1
+   },
+   "lenientOk": true,
+   "cause": "无 NO_CONNECT ATTR"
+  },
+  "P3": {
+   "file": "主控晶振排针.esch2",
+   "strictOk": false,
+   "summary": {
+    "error": 33,
+    "warning": 1,
+    "info": 1,
+    "byCode": {
+     "SCHEMA_REQUIRED": 33,
+     "COMPANION_MISSING": 1,
+     "REF_UNVERIFIABLE": 1
+    }
+   },
+   "lenientOk": true,
+   "cause": "3 个 NO_CONNECT ATTR 各缺 11 个字段（3*11=33）",
+   "sampleAtoms": [
+    "9393d18fe9565b66",
+    "753fccf53d606e18",
+    "d8df297d19a2ed4d"
+   ]
+  },
+  "P4": {
+   "file": "项目明细表.esch2",
+   "strictOk": false,
+   "summary": {
+    "error": 2,
+    "warning": 1,
+    "info": 1,
+    "byCode": {
+     "SCHEMA_REQUIRED": 2,
+     "COMPANION_MISSING": 1,
+     "REF_UNVERIFIABLE": 1
+    }
+   },
+   "lenientOk": true,
+   "cause": "2 个 TEXT 各缺 strikeout 字段",
+   "sampleAtoms": [
+    "ecb921ff15ce18b7",
+    "e0b4958c9bc3e0ce"
+   ]
+  }
+ },
+ "conclusion": "严格模式的 SCHEMA_REQUIRED 全部来自历史最小记录（P1/P3 的 NO_CONNECT ATTR 缺 11 个样式字段；P4 的 2 个 TEXT 缺 strikeout）。--lenient true 下四页均 ok:true；不是 E31 写入新增，也未影响 EDA 打开/保存/渲染。"
+}

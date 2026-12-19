@@ -1,8 +1,8 @@
 # AGENTS.md
 
-本文件是本工作区（`D:\666WorkSpace\LCEDA\lceda-cli_skills`）的**协作契约**。任何 AI 进入本目录做任务前，先读本文件，再读 `docs/` 下对应文档。
+本文件是本工作区的**协作契约**。本仓库在两台主机间切换：本机（B 机）路径 `D:\666Workplace\LCEDA-Pro`，另一台（A 机）路径 `D:\666WorkSpace\LCEDA\lceda-cli_skills`；任何 AI 以实际 git 根目录为准，先读本文件，再读 `docs/` 下对应文档。
 
-> **当前环境（2026-12-19，L-069）**：运行模式为 `HALF_OFFLINE`；活动工程是本地 `.eprj3` 副本 `06510fed…`（P0 后用户移动目录，UUID 随路径重算），位于 `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`；本地基线/差异见 `design/local-migration/README.md`。
+> **当前环境（2026-12-20，双主机切换，L-071）**：运行模式为 `HALF_OFFLINE`。本机（B 机）活动工程是本地 `.eprj3` 副本 `304c5d4a…`，位于 `D:\666Workplace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`；另一台（A 机，L-069）为 `06510fed…` @ `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`。本地 UUID 随绝对路径重算，以 `getCurrentProjectInfo().uuid` 为准；双主机对照与基线见 `design/local-migration/README.md`。
 
 ---
 
@@ -238,7 +238,7 @@
 | 原件 USB拓展坞 | `c963cd81…` | 根目录 | **正式基线工程**：用户指定修复原件，已完成命名/NC/重画/盲检；基线 `design/snapshots/after-blind-fix.json`（57 导线 / 171 段 / 20 网络 / 86 连接 / DRC 0） |
 | AI测试副本 | `d458c680…` | 文件夹「USB拓展坞·AI副本」`f76c0bd8…` | 用户改线致短路，AI 手工修复未完全成功（GND 少 8 脚），**已损坏，勿作基线**；保留可追溯，可随时移回根目录 |
 | 修复验证副本 | `460ca605…` | 同上文件夹 | 早期从 `.epro2` 备份重导入的验证副本（旧基线 57/173/20/86，DRC 1 warn），**已归档只读、不再作为实验对象** |
-| **UNO R3 最小系统板（本地活动副本）** | `06510fed…`（来源云端 `50890104…`） | `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图` | **2026-12-19 本地迁移 + E30/E31/E32 完成（L-069），L-070 反馈修正后重新验收 PASS**：4 图页、38 网络 / 137 连接；P1 25 wire/43 seg/20 comp/32 label，P2 15/55/21/24，DRC 仍仅本地基线 1 warn `ATTRMATCHCODE`（E34）；只有原理图，无 PCB |
+| **UNO R3 最小系统板（本地活动副本，双主机）** | A机 `06510fed…` / B机 `304c5d4a…`（来源云端 `50890104…`） | A机 `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`；B机 `D:\666Workplace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图` | **2026-12-19 本地迁移 + E30/E31/E32 完成（L-069），L-070 反馈修正后重新验收 PASS**：4 图页、38 网络 / 137 连接；P1 25 wire/43 seg/20 comp/32 label，P2 15/55/21/24，DRC 仍仅本地基线 1 warn `ATTRMATCHCODE`（E34）；B机 2026-12-20 重新导入与 L-070 最终快照等价（L-071）；只有原理图，无 PCB |
 
 > 另有 `a42bff1b` **H750VBT拓展板**，是另一个工程，不要与 USB 拓展坞混淆。
 
@@ -273,7 +273,7 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 任何改动后，这六个数里**网络数、引脚连接数不能少**，其余五项不能增。
 比 `netMap` 用 `python scripts/audit/diff-nets.py <base> <after> --rename '...'`（`--rename` 的值必须单引号，`$1N` 会被 shell 展开）。
 
-### 未做清单（截至 L-069，2026-12-19；已完成的 E30/E31/E32 见执行表，其余全部待用户主导，**不自动执行**）
+### 未做清单（截至 L-071，2026-12-20；已完成的 E30/E31/E32 见执行表，其余全部待用户主导，**不自动执行**）
 
 > 来源：`docs/execution-plan.md` E 表（未开始项）+ `docs/pending-flows.md` B 条目 + 本轮开源 skill 对照结论（L-063/L-064）。编号与 E 表、B 条目互指，开工前先查对应条目。
 
@@ -285,8 +285,8 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 - **E28** · `align-labels.js` 写路径实测 + gate FAIL 负例（B-9）
 - **E26** · netflag 四类型写入补齐探针（VCC / AnalogGround / ProtectGround 写入与几何未实测，B-7）
 - **E23** · ONENETNAME 根因（同一导线挂两个同名 Name，B-4）
-- **E34** · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7，B-14；需用户定是否标准化）
-- **E35** · P1 `.esch2` `format validate` 的 110 条 `SCHEMA_REQUIRED`（L-069 发现，E31 前已存在、数量不变，B-15）
+- **E34** · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7，B-14）：根因已定位为 `Name` 属性字面量，修复待用户决定（L-071）
+- **E35** · `format validate` 历史 `SCHEMA_REQUIRED`（P1 10 个 `NO_CONNECT` ATTR×11 字段 + P3 3 个 + P4 2 个 TEXT，B-15）：根因已定位，归一化或 `--lenient` 口径待用户决定（L-071）
 - **E20** · 文字与图形冲突检查（B-1）
 - **E13** 剩余：标签重叠的纯语义判据（已测清，缺自动判据）
 
@@ -296,6 +296,7 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 - ~~**E31** · 存量横向滤波电容按新朝向重排（P1 C1/C6 等）~~（**已完成 L-069；L-070 反馈修正**：C1/C6 rot270；C6 上端与 U2.16 同高、+5V 符号在右；最终 25 wire/43 seg，B4=0，`uno-feedback-p1-accept.json` PASS `--max-drc 1`）
 - **E24** · USB 簇 v8 收口（B-5）
 - **E21** 剩余：同网多段合并为直观连线（P1/P2 第一版已落盘，P3 未走；E19 局部平移仅 U2 组验证）
+- **E36** · P3 标签列对齐（存量 B4 `COLUMN_IRREGULAR`，B-16；L-071 登记）
 
 **C. 工程与赛事交付（基本未开始）**
 

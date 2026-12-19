@@ -1,0 +1,170 @@
+{
+ "schema": "lceda-recheck-20261220-v1",
+ "date": "2026-12-20",
+ "mode": "HALF_OFFLINE",
+ "projectPath": "D:\\666Workplace\\LCEDA_WorkSpace\\Arduino UNO R3 最小系统板 · 原理图",
+ "projectUuid": "304c5d4aff553340c5483845890e78f1d9e7ce593c81d9499d9a44c6ebd35e6f",
+ "pages": {
+  "P1": {
+   "pageUuid": "1ea7c759aced6d86",
+   "expectedBaseline": "design/snapshots/local-after-feedback-p1.json",
+   "doc": {
+    "wireCount": 25,
+    "segCount": 43,
+    "componentCount": 20,
+    "labelCount": 32,
+    "netCount": 38,
+    "connCount": 137
+   },
+   "drc": {
+    "total": 1,
+    "byType": {
+     "warn": 1
+    }
+   },
+   "netMapEqual": true,
+   "wiresEqual": true,
+   "labelsSetEqual": true,
+   "compsSetEqual": true,
+   "graphCounts": {
+    "wires": 25,
+    "lines": 34,
+    "groupsWithLines": 25,
+    "multiLineGroups": 4
+   },
+   "graphGeometryZero": true,
+   "graphPinsMid": 0,
+   "coincideOk": true,
+   "acceptVerdict": "PASS",
+   "acceptIssues": [],
+   "acceptWarnings": [
+    "labels_coarse_box_hits",
+    "audit_midCross_nonzero",
+    "blind_B1_netflag_artifact"
+   ],
+   "legacyAuditMidCross": 14,
+   "legacyLabelDiffRectHits": 1
+  },
+  "P2": {
+   "pageUuid": "0603b73e03590200",
+   "expectedBaseline": "design/snapshots/local-after-feedback-p2.json",
+   "doc": {
+    "wireCount": 15,
+    "segCount": 55,
+    "componentCount": 21,
+    "labelCount": 24,
+    "netCount": 38,
+    "connCount": 137
+   },
+   "drc": {
+    "total": 1,
+    "byType": {
+     "warn": 1
+    }
+   },
+   "netMapEqual": true,
+   "wiresEqual": true,
+   "labelsSetEqual": true,
+   "compsSetEqual": true,
+   "graphCounts": {
+    "wires": 15,
+    "lines": 35,
+    "groupsWithLines": 15,
+    "multiLineGroups": 4
+   },
+   "graphGeometryZero": true,
+   "graphPinsMid": 0,
+   "coincideOk": true,
+   "acceptVerdict": "PASS",
+   "acceptIssues": [],
+   "acceptWarnings": [
+    "audit_midCross_nonzero",
+    "blind_B1_netflag_artifact"
+   ],
+   "legacyAuditMidCross": 23,
+   "legacyLabelDiffRectHits": 0
+  },
+  "P3": {
+   "pageUuid": "602cb164be67eaef",
+   "expectedBaseline": "design/local-migration/baseline-P3.json",
+   "doc": {
+    "wireCount": 79,
+    "segCount": 79,
+    "componentCount": 13,
+    "labelCount": 91,
+    "netCount": 38,
+    "connCount": 137
+   },
+   "drc": {
+    "total": 1,
+    "byType": {
+     "warn": 1
+    }
+   },
+   "netMapEqual": true,
+   "wiresEqual": true,
+   "labelsSetEqual": true,
+   "compsSetEqual": true,
+   "graphCounts": {
+    "wires": 79,
+    "lines": 79,
+    "groupsWithLines": 79,
+    "multiLineGroups": 0
+   },
+   "graphGeometryZero": true,
+   "graphPinsMid": 0,
+   "coincideOk": true,
+   "acceptVerdict": "FAIL",
+   "acceptIssues": [
+    {
+     "check": "blind_b2_b5_zero",
+     "detail": {
+      "OFFWIRE": 0,
+      "CLASH": 0,
+      "COLUMN_IRREGULAR": 1,
+      "UNNAMED": 0
+     }
+    }
+   ],
+   "acceptWarnings": [],
+   "legacyAuditMidCross": 0,
+   "legacyLabelDiffRectHits": 0
+  },
+  "P4": {
+   "pageUuid": "0fd386047b36706a",
+   "expectedBaseline": "design/local-migration/baseline-P4.json",
+   "doc": {
+    "wireCount": 0,
+    "segCount": 0,
+    "componentCount": 1,
+    "labelCount": 0,
+    "netCount": 38,
+    "connCount": 137
+   },
+   "drc": {
+    "total": 1,
+    "byType": {
+     "warn": 1
+    }
+   },
+   "netMapEqual": true,
+   "wiresEqual": true,
+   "labelsSetEqual": true,
+   "compsSetEqual": true,
+   "graphCounts": {
+    "wires": 0,
+    "lines": 0,
+    "groupsWithLines": 0,
+    "multiLineGroups": 0
+   },
+   "graphGeometryZero": true,
+   "graphPinsMid": 0,
+   "coincideOk": true,
+   "acceptVerdict": "PASS",
+   "acceptIssues": [],
+   "acceptWarnings": [],
+   "legacyAuditMidCross": 0,
+   "legacyLabelDiffRectHits": 0
+  }
+ }
+}

@@ -291,7 +291,7 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 
 **出处**：`design/uno-usb-opt2-after-audit.json`（pins.midCross 8，wire 列表见 doc）；`design/uno-usb-opt2-after-graph.json`（wires 25/lines 34，真几何全 0）；`design/uno-usb-opt-fix2-p1.json`（fix2 同现象+DRC6）；`docs/cli-playbook.md` P69；`lceda-pro doc api --class-name SCH_PrimitiveWire`。
 
-**引出待解决流程**：**E27 · wire-audit.js 适配分支 WIRE 组**（改为从 `sys_FileManager.getDocumentSource` 读 LINE 按 lineGroup 建图模型，保留 netMap/labels；单链页回归不退化）。在 E27 完成前，含分支组页面以 `wire-graph-audit.js` 为几何判据。状态：未开始 · 不自动执行。
+**引出待解决流程**：**E27 · wire-audit.js 适配分支 WIRE 组**（改为从 `sys_FileManager.getDocumentSource` 读 LINE 按 lineGroup 建图模型，保留 netMap/labels；单链页回归不退化）。在 E27 完成前，含分支组页面以 `wire-graph-audit.js` 为几何判据。**L-072 已收口**：`wire-audit.js` 已改读源 LINE；P1/P2 `midCross` 14/23→0，P3/P4 读数不变，netMap 不变，P1/P2/P4 gate PASS（P3 仅存量 B4）。状态：**已完成（L-072）**。
 
 ---
 
@@ -385,7 +385,7 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 
 **L-071 进展（根因已定位，原件未改）**：C6/C7 的 `Name` 属性为字面量 `CL21A106KAYNNNE_C2922480`，同类电容 C1/C5 为 `={Value}`。在 `%TEMP%\uno-e34-probe` 副本中：单改 `Supplier Part` C2922480→C15850 仍报 `ATTRMATCHCODE`；把 C6/C7 的 `Name` 改为 `={Value}` 后 `sch_Drc.check(true,false,true)` 返回 `[]`；再把 `Supplier Part` 改回 C2922480 仍为 `[]`；`save()` true 后关闭/重开副本、激活 P1 仍 `[]`。结论：触发点是 `Name` 属性而非供应商编号。证据 `design/local-migration/e34-name-attr-probe.json`、`docs/log.md` L-071。**是否把原件 C6/C7 的 `Name` 改为 `={Value}` 仍由用户决定**，本轮未改原工程。
 
-**引出待解决流程**：**E34 · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7）定位与处置**——根因已定位（见 L-071）；处置待用户确认，不自动修改属性。状态：**进行中（根因已定位，修复待用户决定）**。
+**引出待解决流程**：**E34 · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7）定位与处置**——根因已定位（见 L-071）；**L-072 用户确认后已应用**：`scripts/fix/uno-e34-name-attr-fix.js` 把原件 C6/C7 的 `Name` 改为 `={Value}`，save true；四页 DRC 0，netMap/wires 与改前全等，P1/P2/P4 gate PASS（P3 仅存量 B4）。状态：**已完成（L-072）**。
 
 ---
 
@@ -401,7 +401,7 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 
 **L-071 进展（根因已定位，原件未改）**：严格模式四页复测：P1 110 条 = 10 个 `NO_CONNECT` ATTR×11 字段；P3 33 条 = 3 个 `NO_CONNECT` ATTR×11 字段；P4 2 条 = 2 个 TEXT 各缺 `strikeout`；P2 0 条。四页加 `--lenient true` 均 `ok:true`（缺字段降为 warning）。证据 `design/local-migration/e35-format-validate.json`、`docs/log.md` L-071。**处置待用户决定**（归一化源文件或采用 `--lenient` 口径），本轮未改源文件。
 
-**引出待解决流程**：**E35 · P1 `.esch2` format validate 110 条 SCHEMA_REQUIRED 根因**。状态：**进行中（根因已定位，处置待用户决定）**。
+**引出待解决流程**：**E35 · P1 `.esch2` format validate 110 条 SCHEMA_REQUIRED 根因**。**L-072 用户确认采用 `--lenient` 验收口径，不归一化源文件**；E34 修改后 strict 计数不变（P1 110/P3 33/P4 2）、四页 lenient 仍 `ok:true`。状态：**已完成（L-072）**。
 
 ---
 

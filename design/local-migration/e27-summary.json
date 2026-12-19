@@ -1,0 +1,223 @@
+{
+ "schema": "lceda-e27-wire-audit-source-line-v1",
+ "date": "2026-12-20",
+ "script": "scripts/audit/wire-audit.js",
+ "change": "geometry from sys_FileManager.getDocumentSource(active) LINE records; single-line groups keep old endpoint semantics; multi-line branch groups treat every segment endpoint as legal connection; mid-segment pin contacts remain midCross",
+ "pages": {
+  "P1": {
+   "oldMidCross": 14,
+   "newMidCross": 0,
+   "oldSuspectMerge": 8,
+   "newSuspectMerge": 8,
+   "wireCount": 25,
+   "apiSegCount": 43,
+   "sourceSegCount": 34,
+   "geometrySource": "source-LINE",
+   "netMapEqual": true,
+   "oldGeom": {
+    "overlap": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   },
+   "newGeom": {
+    "overlap": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   },
+   "acceptVerdict": "PASS",
+   "acceptIssues": [],
+   "acceptWarnings": [
+    "labels_coarse_box_hits",
+    "blind_B1_netflag_artifact"
+   ]
+  },
+  "P2": {
+   "oldMidCross": 23,
+   "newMidCross": 0,
+   "oldSuspectMerge": 6,
+   "newSuspectMerge": 6,
+   "wireCount": 15,
+   "apiSegCount": 55,
+   "sourceSegCount": 35,
+   "geometrySource": "source-LINE",
+   "netMapEqual": true,
+   "oldGeom": {
+    "overlap": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   },
+   "newGeom": {
+    "overlap": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   },
+   "acceptVerdict": "PASS",
+   "acceptIssues": [],
+   "acceptWarnings": [
+    "blind_B1_netflag_artifact"
+   ]
+  },
+  "P3": {
+   "oldMidCross": 0,
+   "newMidCross": 0,
+   "oldSuspectMerge": 0,
+   "newSuspectMerge": 0,
+   "wireCount": 79,
+   "apiSegCount": 79,
+   "sourceSegCount": 79,
+   "geometrySource": "source-LINE",
+   "netMapEqual": true,
+   "oldGeom": {
+    "overlap": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   },
+   "newGeom": {
+    "overlap": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   },
+   "acceptVerdict": "FAIL",
+   "acceptIssues": [
+    {
+     "check": "blind_b2_b5_zero",
+     "detail": {
+      "OFFWIRE": 0,
+      "CLASH": 0,
+      "COLUMN_IRREGULAR": 1,
+      "UNNAMED": 0
+     }
+    }
+   ],
+   "acceptWarnings": []
+  },
+  "P4": {
+   "oldMidCross": 0,
+   "newMidCross": 0,
+   "oldSuspectMerge": 0,
+   "newSuspectMerge": 0,
+   "wireCount": 0,
+   "apiSegCount": 0,
+   "sourceSegCount": 0,
+   "geometrySource": "source-LINE",
+   "netMapEqual": true,
+   "oldGeom": {
+    "overlap": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   },
+   "newGeom": {
+    "overlap": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   },
+   "acceptVerdict": "PASS",
+   "acceptIssues": [],
+   "acceptWarnings": []
+  }
+ }
+}

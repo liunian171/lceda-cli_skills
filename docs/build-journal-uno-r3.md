@@ -642,3 +642,23 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 | 方法集缺什么？ | 已补 P82：双主机 UUID、`ATTRMATCHCODE` 的 `Name` 根因、`format validate --lenient` 与最小记录根因。 |
 | 产物副作用？ | 仅文档 + 新证据 JSON；原工程只读；临时副本已删；headless 已关闭；用户窗口保留。 |
 | 留了什么给人？ | L-071、P82、E34/E35 状态、B-16/E36、双主机对照、E34/E35 证据 JSON 与复核快照。 |
+
+---
+
+### 36. L-072 应用 E34 修复 + E27 wire-audit 源 LINE（身份 2 执行 → 审查）
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 下一步 |
+|---|---|---|---|---|
+| 用户确认 E34 修复、E35 `--lenient`、继续 E27 | L-071 根因与用户“可以” | 写 `scripts/fix/uno-e34-name-attr-fix.js`；用用户窗口会话激活 P1/P2 改 C6/C7 `Name`→`={Value}`；每页 save | 四页 DRC 0；netMap/wires 与改前全等；P1/P2/P4 gate `--max-drc 0` PASS；P3 仅存量 B4 | E35 口径落档；E27 改造 |
+| wire-audit 为什么还报 14/23？ | E27 待办；graph 真几何 0 | 改 `wire-audit.js` 读源 LINE；先按度数过滤，发现分支端点被误当折点，后改为：单段线两端点合法、多 LINE 分支组所有段端点合法、只查线段中段 | P1 14→0、P2 23→0、P3/P4 不变；netMap 不变；gate PASS | 记录方法/证据 |
+| 有没有把原工程改坏？ | pre/post snapshots、E34 apply result、source 回读 | 对比 netMap/wires，核对 `Name` 源记录，检查四页 DRC 与 gate | 只改两处 Name 属性；导线/器件/网络全等；四页 DRC 0 | 提交 |
+
+**审查五问**
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | E34：`e34-apply-result.json`、`after-e34-P{1..4}.json`、四页 DRC 0、gate PASS；E27：`e27-summary.json`、`e27-wire-audit-P{1..4}.json`、gate PASS；E35：`e35-format-validate.json` lenient true。 |
+| 哪些推断/未实测？ | P3 的 B4 仍是存量 E36；E27 只在当前四页回归，未做更大工程/其他工程；E35 未改源文件，仅采用 lenient 验收口径。 |
+| 方法集缺什么？ | 已补 P83 与 `scripts/README` E27 更新：源 LINE、分支组段端点合法、单段线端点语义、`Name` 字面量是 `ATTRMATCHCODE` 触发点。 |
+| 产物副作用？ | 原工程只改 C6/C7 `Name` 两处属性，save true；无导线/器件/网络变动；临时文件/会话清理；用户窗口保留。 |
+| 留了什么？ | L-072、P83、E27/E34/E35 完成状态、E36 待办、`after-e34-*`、`e27-*` 证据与 `e34-apply-result.json`。 |

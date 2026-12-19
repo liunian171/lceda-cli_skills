@@ -77,5 +77,44 @@
    ]
   }
  },
- "conclusion": "严格模式的 SCHEMA_REQUIRED 全部来自历史最小记录（P1/P3 的 NO_CONNECT ATTR 缺 11 个样式字段；P4 的 2 个 TEXT 缺 strikeout）。--lenient true 下四页均 ok:true；不是 E31 写入新增，也未影响 EDA 打开/保存/渲染。"
+ "conclusion": "严格模式的 SCHEMA_REQUIRED 全部来自历史最小记录（P1/P3 的 NO_CONNECT ATTR 缺 11 个样式字段；P4 的 2 个 TEXT 缺 strikeout）。--lenient true 下四页均 ok:true；不是 E31 写入新增，也未影响 EDA 打开/保存/渲染。",
+ "afterE34": {
+  "P1": {
+   "strictOk": false,
+   "lenientOk": true,
+   "byCode": {
+    "SCHEMA_REQUIRED": 110,
+    "COMPANION_MISSING": 1,
+    "REF_UNVERIFIABLE": 1
+   }
+  },
+  "P2": {
+   "strictOk": true,
+   "lenientOk": true,
+   "byCode": {
+    "SCHEMA_REQUIRED": 0,
+    "COMPANION_MISSING": 1,
+    "REF_UNVERIFIABLE": 1
+   }
+  },
+  "P3": {
+   "strictOk": false,
+   "lenientOk": true,
+   "byCode": {
+    "SCHEMA_REQUIRED": 33,
+    "COMPANION_MISSING": 1,
+    "REF_UNVERIFIABLE": 1
+   }
+  },
+  "P4": {
+   "strictOk": false,
+   "lenientOk": true,
+   "byCode": {
+    "SCHEMA_REQUIRED": 2,
+    "COMPANION_MISSING": 1,
+    "REF_UNVERIFIABLE": 1
+   }
+  }
+ },
+ "decision": "2026-12-20 用户确认采用 --lenient 作为历史文件验收口径；不归一化源文件。"
 }

@@ -1752,3 +1752,12 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - **`ATTRMATCHCODE` 根因（临时副本实测）**：本地四页各 1 warn，`primitives` 同时列出 C6 `36b1359f3c7c1c69` 与 C7 `e4964c59dd2c8054`（项目级汇总，与当前激活页无关）。C6/C7 的 `Name` 属性为字面量 `CL21A106KAYNNNE_C2922480`，同类电容 C1/C5 为 `={Value}`。临时副本中单改 `Supplier Part` C2922480→C15850 仍 warn；把 C6/C7 的 `Name` 改为 `={Value}` 后 `sch_Drc.check(true,false,true)` 返回 `[]`；再把 `Supplier Part` 改回 C2922480 仍 `[]`；`sch_Document.save()` true、关闭重开副本并激活 P1 后仍 `[]`。因此触发点是 `Name` 属性字面量，不是供应商编号本身。**不要把该实验当成已应用修复；原工程是否改由用户决定。** 证据 `design/local-migration/e34-name-attr-probe.json`。
 - **`format validate` 的 `SCHEMA_REQUIRED` 不是写坏判据**：严格模式 P1 110 条 = **10 个 `NO_CONNECT` ATTR × 缺 11 个样式字段**（此前“11 个 ATTR”是笔误）；P3 另有 3 个 `NO_CONNECT` ATTR×11 = 33 条；P4 另有 2 个 TEXT 各缺 `strikeout`；P2 0 条。四页 `--lenient true` 均 `ok:true`（缺字段降为 warning）。这些是历史最小记录，不是 E31 写入新增；EDA 打开/保存/渲染正常。证据 `design/local-migration/e35-format-validate.json`。
 - **临时副本实验纪律**：只复制到 `%TEMP%\uno-e34-probe` 操作，不碰原工程；实验后关闭 headless 会话并删除副本。用户窗口 `30c6…` 与活工程保留。原工程只做只读 snapshot/audit，无任何属性写入。
+
+---
+
+**P83 · E34 修复应用 / E27 wire-audit 源 LINE / E35 `--lenient` 口径（2026-12-20 L-072）★本地模式★修复★工具**
+
+- **E34 修复已应用（原件）**：`scripts/fix/uno-e34-name-attr-fix.js` 在用户窗口会话激活 P1/P2，用 `sch_PrimitiveAttribute.modify(attrId,{value:'={Value}'})` 修改 C6 `615374537f0e511b`、C7 `9d80d19a3db6a11b` 的 `Name` 属性（原值 `CL21A106KAYNNNE_C2922480`）；每页 `sch_Document.save()` 均 true；回读源文件确认 `Name` 值为 `={Value}`、`valueVisible:false` 保持。四页 `sch_Drc.check(true,false,true)` 均返回 `[]`；`netMap`/wires 与改前全等；P1/P2/P4 `round-accept --max-drc 0` PASS（P3 仅存量 B4）。
+- **E27 wire-audit 改源 LINE**：`scripts/audit/wire-audit.js` 的几何不再读 `getAll().line`（分支组伪斜线），改为 `sys_FileManager.getDocumentSource('active')` 解析 `WIRE`/`LINE`/`NET` 记录；`doc.segCount` 保留原 API 段数，新增 `sourceSegCount` 与 `geometrySource:'source-LINE'`。单段线仍只看两端点；多 LINE 分支组的段端点均按合法接线点（与 `wire-graph-audit` 的 pins 口径一致），只有线段中段压引脚才计入 `pins.midCross`。实测：P1 14→0、P2 23→0、P3 0→0、P4 0→0；`netMap`、overlap/tJunction/endpoint/crossing、labels、diffPairShort 均不变；P1/P2/P4 gate PASS（P3 仅存量 B4）。
+- **E35 验收口径**：用户确认采用 `--lenient true` 处理历史最小记录，不归一化源文件。E34 后 strict：P1 110 / P3 33 / P4 2、P2 0；lenient 四页 `ok:true`。`SCHEMA_REQUIRED` 明细见 `design/local-migration/e35-format-validate.json`；不要再把 110 条误写为 11 个 ATTR（实际是 10 个 `NO_CONNECT` ATTR×11 字段）。
+- **证据**：`design/local-migration/e34-apply-result.json`、`after-e34-P{1..4}.json`、`e27-wire-audit-P{1..4}.json`、`e27-summary.json`、`e35-format-validate.json`；`docs/log.md` L-072。

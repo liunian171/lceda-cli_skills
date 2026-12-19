@@ -118,28 +118,86 @@ const toPts = (L) => {
   return out;
 };
 
-const wires = [];
+// 元数据仍从 getAll() 取（rawWireCount / API segCount / net 回退）；
+// 几何一律读源数据 LINE，避免分支 WIRE 组被 getAll().line 伪斜线污染（E27）。
 const badShape = [];
+let rawSegCount = 0;
+const rawNetById = {};
 for (const w of rawWires) {
+  const id = w.getState_PrimitiveId();
+  rawNetById[id] = String(w.getState_Net() || '');
   let line = null;
-  try { line = w.getState_Line(); } catch (e) { badShape.push({ id: w.getState_PrimitiveId(), err: e.message }); continue; }
+  try { line = w.getState_Line(); } catch (e) { badShape.push({ id, err: e.message }); continue; }
   const pts = toPts(line);
-  if (!pts || pts.length < 2) { badShape.push({ id: w.getState_PrimitiveId(), raw: line }); continue; }
-  wires.push({
-    id: w.getState_PrimitiveId(),
-    net: String(w.getState_Net() || ''),
-    pts,
-  });
+  if (!pts || pts.length < 2) { badShape.push({ id, raw: line }); continue; }
+  rawSegCount += pts.length - 1;
 }
 
-// 拆段
-const segs = [];
-for (const w of wires) {
-  for (let i = 0; i + 1 < w.pts.length; i++) {
-    segs.push({ wid: w.id, net: w.net, idx: i, a: w.pts[i], b: w.pts[i + 1] });
+const parseSrc = (src) => {
+  const recs = [];
+  for (const ln of String(src || '').split(/\r?\n/)) {
+    const p = ln.indexOf('||');
+    if (p < 0) continue;
+    let head, body;
+    try {
+      head = JSON.parse(ln.slice(0, p).trim());
+      let bs = ln.slice(p + 2).trim();
+      bs = bs.replace(/\|+\s*$/, '').trim();
+      body = JSON.parse(bs);
+    } catch (e) { continue; }
+    recs.push({ type: head.type, id: head.id, body });
+  }
+  return recs;
+};
+
+const src = await eda.sys_FileManager.getDocumentSource('active');
+const recs = parseSrc(src);
+const srcWireIds = [];
+const groupNets = {};
+const srcLines = [];
+for (const r of recs) {
+  if (r.type === 'WIRE') srcWireIds.push(String(r.id));
+  else if (r.type === 'ATTR' && r.body && r.body.key === 'NET' && r.body.parentId) {
+    const id = String(r.body.parentId);
+    (groupNets[id] = groupNets[id] || []).push(r.body.value);
+  } else if (r.type === 'LINE' && r.body && r.body.lineGroup) {
+    srcLines.push({
+      wid: String(r.body.lineGroup),
+      a: [Number(r.body.startX), -Number(r.body.startY)],
+      b: [Number(r.body.endX), -Number(r.body.endY)],
+    });
   }
 }
+if (!srcWireIds.length && rawWires.length) throw new Error('SOURCE_WIRE_EMPTY rawWires=' + rawWires.length);
 
+const wires = srcWireIds.map((id) => ({
+  id,
+  net: (groupNets[id] && groupNets[id][0]) || rawNetById[id] || '',
+}));
+const wireNetById = {};
+for (const w of wires) wireNetById[w.id] = w.net;
+
+// 拆段：一个 LINE 记录就是一段真实几何，不再把分支组拼成折线链
+const segs = [];
+for (const l of srcLines) {
+  segs.push({ wid: l.wid, net: wireNetById[l.wid] || '', idx: segs.length, a: l.a, b: l.b });
+}
+
+// 每组的节点度数：degree 1=端子、2=折点/续接、>=3=分支节点（合法接线点）
+const wireGroups = new Map();
+for (const w of wires) wireGroups.set(w.id, { id: w.id, net: w.net, segs: [], nodes: new Map() });
+for (const s of segs) {
+  const g = wireGroups.get(s.wid);
+  if (!g) continue;
+  g.segs.push(s);
+  for (const p of [s.a, s.b]) {
+    const key = p[0] + ',' + p[1];
+    let n = g.nodes.get(key);
+    if (!n) { n = { p, degree: 0, incident: [] }; g.nodes.set(key, n); }
+    n.degree += 1;
+    n.incident.push(s);
+  }
+}
 // ---------- 两两检测 ----------
 const overlap = { same: [], diff: [] };
 const tJunction = { same: [], diff: [] };
@@ -192,9 +250,10 @@ for (let i = 0; i < segs.length; i++) {
 // ---------- 端点-端点重合（异网络端点同坐标 = 静默连通，最容易漏）----------
 const endpointHit = { same: [], diff: [] };
 const allEndpoints = [];
-for (const w of wires) {
-  allEndpoints.push({ wid: w.id, net: w.net, p: w.pts[0], which: 'start' });
-  allEndpoints.push({ wid: w.id, net: w.net, p: w.pts[w.pts.length - 1], which: 'end' });
+for (const g of wireGroups.values()) {
+  for (const n of g.nodes.values()) {
+    allEndpoints.push({ wid: g.id, net: g.net, p: n.p, which: n.degree === 1 ? 'terminal' : 'node', degree: n.degree });
+  }
 }
 for (let i = 0; i < allEndpoints.length; i++) {
   for (let j = i + 1; j < allEndpoints.length; j++) {
@@ -236,27 +295,30 @@ for (const c of compsAll) {
 }
 
 // ---------- 折线中间折点压住引脚（最隐蔽的静默短路）----------
-// 关键区分：只有「整根导线的首/尾」压在引脚上才算正常接线；
-// 折线的中间顶点（拐点）压在引脚上，等于把该引脚并进了本网络 —— 这是短路。
+// 真实几何口径（与 wire-graph-audit 一致）：单段线只看两端点；
+// 多 LINE 的分支组把每个段端点都当合法接线点；只有线段中段压引脚才算 midCross。
 const pinContact = [];
-for (const w of wires) {
-  const first = w.pts[0];
-  const last = w.pts[w.pts.length - 1];
-  for (let i = 0; i + 1 < w.pts.length; i++) {
-    const s = { a: w.pts[i], b: w.pts[i + 1] };
-    for (const pin of pins) {
-      const p = [pin.x, pin.y];
-      const d = distPointSeg(p, s);
-      if (d > PIN_TOL) continue;
-      const isWireTerminal = dist(p, first) <= PIN_TOL || dist(p, last) <= PIN_TOL;
-      if (isWireTerminal) continue; // 正常接线，由 endpoint 统计
-      pinContact.push({
-        wire: w.id, wireNet: w.net, segIdx: i,
-        pin: pin.comp + '.' + pin.pin, pinName: pin.pinName,
-        isSymbol: pin.isSymbol, at: [pin.x, pin.y], dist: +d.toFixed(2),
-        atBend: !(dist(p, s.a) <= PIN_TOL || dist(p, s.b) <= PIN_TOL),
-      });
+for (const pin of pins) {
+  const p = [pin.x, pin.y];
+  for (const g of wireGroups.values()) {
+    let legit = false;
+    for (const n of g.nodes.values()) {
+      const endpointIsLegit = g.segs.length > 1 || n.degree === 1;
+      if (endpointIsLegit && dist(p, n.p) <= PIN_TOL) { legit = true; break; }
     }
+    if (legit) continue; // 正常接线，由 endpointPin 统计
+    let best = null;
+    for (const s of g.segs) {
+      const d = distPointSeg(p, s);
+      if (d <= PIN_TOL && (!best || d < best.d)) best = { d, s };
+    }
+    if (!best) continue;
+    pinContact.push({
+      wire: g.id, wireNet: g.net, segIdx: best.s.idx,
+      pin: pin.comp + '.' + pin.pin, pinName: pin.pinName,
+      isSymbol: pin.isSymbol, at: [pin.x, pin.y], dist: +best.d.toFixed(2),
+      atBend: false,
+    });
   }
 }
 
@@ -376,15 +438,14 @@ if (netMap) {
 
 // ---------- 端点命中引脚 + 每根导线"碰到的引脚名集合" ----------
 const endpointPin = [];
-for (const w of wires) {
-  const ends = [['start', w.pts[0]], ['end', w.pts[w.pts.length - 1]]];
-  for (const [which, p] of ends) {
+for (const g of wireGroups.values()) {
+  for (const n of g.nodes.values()) {
     for (const pin of pins) {
-      if (dist([pin.x, pin.y], p) <= PIN_TOL) {
+      if (dist([pin.x, pin.y], n.p) <= PIN_TOL) {
         endpointPin.push({
-          wire: w.id, net: w.net, which,
+          wire: g.id, net: g.net, which: n.degree === 1 ? 'terminal' : (n.degree === 2 ? 'pass' : 'branch'),
           pin: pin.comp + '.' + pin.pin, pinName: pin.pinName,
-          isSymbol: pin.isSymbol, at: p,
+          isSymbol: pin.isSymbol, at: n.p,
         });
       }
     }
@@ -453,7 +514,9 @@ return {
   doc: {
     wireCount: wires.length,
     rawWireCount: rawWires.length,
-    segCount: segs.length,
+    segCount: rawSegCount,
+    sourceSegCount: segs.length,
+    geometrySource: 'source-LINE',
     badShape,
     componentCount: compCount,
     netCount: netMap ? Object.keys(netMap).length : null,

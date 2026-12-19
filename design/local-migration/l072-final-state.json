@@ -1,0 +1,100 @@
+{
+ "schema": "lceda-l072-final-state-v1",
+ "date": "2026-12-20",
+ "projectUuid": "304c5d4aff553340c5483845890e78f1d9e7ce593c81d9499d9a44c6ebd35e6f",
+ "projectPath": "D:\\666Workplace\\LCEDA_WorkSpace\\Arduino UNO R3 最小系统板 · 原理图",
+ "pages": {
+  "P1": {
+   "doc": {
+    "wireCount": 25,
+    "segCount": 43,
+    "componentCount": 20,
+    "labelCount": 32,
+    "netCount": 38,
+    "connCount": 137
+   },
+   "drc": {
+    "total": 0,
+    "byType": {}
+   },
+   "midCross": 0,
+   "sourceSegCount": 34,
+   "gateVerdict": "PASS",
+   "gateIssues": [],
+   "gateWarnings": [
+    "labels_coarse_box_hits",
+    "blind_B1_netflag_artifact"
+   ]
+  },
+  "P2": {
+   "doc": {
+    "wireCount": 15,
+    "segCount": 55,
+    "componentCount": 21,
+    "labelCount": 24,
+    "netCount": 38,
+    "connCount": 137
+   },
+   "drc": {
+    "total": 0,
+    "byType": {}
+   },
+   "midCross": 0,
+   "sourceSegCount": 35,
+   "gateVerdict": "PASS",
+   "gateIssues": [],
+   "gateWarnings": [
+    "blind_B1_netflag_artifact"
+   ]
+  },
+  "P3": {
+   "doc": {
+    "wireCount": 79,
+    "segCount": 79,
+    "componentCount": 13,
+    "labelCount": 91,
+    "netCount": 38,
+    "connCount": 137
+   },
+   "drc": {
+    "total": 0,
+    "byType": {}
+   },
+   "midCross": 0,
+   "sourceSegCount": 79,
+   "gateVerdict": "FAIL",
+   "gateIssues": [
+    {
+     "check": "blind_b2_b5_zero",
+     "detail": {
+      "OFFWIRE": 0,
+      "CLASH": 0,
+      "COLUMN_IRREGULAR": 1,
+      "UNNAMED": 0
+     }
+    }
+   ],
+   "gateWarnings": []
+  },
+  "P4": {
+   "doc": {
+    "wireCount": 0,
+    "segCount": 0,
+    "componentCount": 1,
+    "labelCount": 0,
+    "netCount": 38,
+    "connCount": 137
+   },
+   "drc": {
+    "total": 0,
+    "byType": {}
+   },
+   "midCross": 0,
+   "sourceSegCount": 0,
+   "gateVerdict": "PASS",
+   "gateIssues": [],
+   "gateWarnings": []
+  }
+ },
+ "e35Decision": "--lenient accepted; source files unchanged"
+}

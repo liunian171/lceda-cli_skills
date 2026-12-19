@@ -162,7 +162,7 @@
 16. **导线连通组（WIRE 组）写入语义与真几何口径（2026-12-19 起）**：
    - 一个 WIRE 组 = 一个物理连通树。同组多段必须按「首段 `create([seg], net)`，其余并入段 `create([seg])` **不传 net**」写入；同网再次传 net 会在同组叠加 Name → DRC `ONENETNAME`（P69）。各段须按共享端点连通顺序落盘，T 接/分支先拆段到端点；
    - 所有坐标（器件、符号、线段端点）落 **5 单位栅格**（否则 `NETOBJECTONGRID`）；新导线不得与既有导线端点接触/重叠（会被静默并入旧组叠加 Name），替换旧线用显式 `remove + create`；
-   - **分支组（≥2 条 LINE）的 `getAll().line` / `getState_Line()` 是伪几何**（会拼出虚构斜线），几何验收一律以落盘源数据的 `LINE` 记录为准：`scripts/audit/wire-graph-audit.js`，或 `scripts/audit/round-accept.py --graph`；旧 `wire-audit.js` 的 `pins.midCross` 对分支组不作判据（E27 未修前）；
+   - **分支组（≥2 条 LINE）的 `getAll().line` / `getState_Line()` 是伪几何**（会拼出虚构斜线），几何验收以落盘源数据的 `LINE` 记录为准：`scripts/audit/wire-graph-audit.js`，或 `scripts/audit/round-accept.py --graph`；**E27 已于 L-072 修复**：`wire-audit.js` 也改用源 LINE（单段线看两端点，多 LINE 分支组的段端点均视为合法接线点，只有线段中段压引脚才计 `pins.midCross`），P1/P2 的 `midCross` 假阳性 14/23→0，单链页读数不变；
    - 通用写入：`scripts/fix/apply-netflag-groups.js`（幂等、`dryRun` 预检、源 LINE 回读、Name 唯一并隐藏）；验收：graph 几何全 0 + 每组 Name 恰 1 条且 `valueVisible=false` + DRC 0 + `netMap` 逐键 + `round-accept.py` PASS + 渲染目检。
 17. **共享网络标识与就近接地（2026-12-19 起；2026-12-19 L-062 修订就近/同侧原则）**：
    - **电源类（`Power`：VCC、+5V、+3V3、VIN 等）**：同网多脚优先用**实线导线连成一棵树 + 共享 1 个** `Power` 符号；不得每个接点各放一个符号，也不得用同名网络标签替代必须的实线连接——**去耦/滤波电容必须用导线直接连到目标芯片电源引脚**，仅在线上共享电源符号（例：C6.1—U2.16 直连、同组共享 1 个 `Power +5V`；U3.2—C7.1—U3.4 连树共享 1 个 `Power +3V3`）；
@@ -238,7 +238,7 @@
 | 原件 USB拓展坞 | `c963cd81…` | 根目录 | **正式基线工程**：用户指定修复原件，已完成命名/NC/重画/盲检；基线 `design/snapshots/after-blind-fix.json`（57 导线 / 171 段 / 20 网络 / 86 连接 / DRC 0） |
 | AI测试副本 | `d458c680…` | 文件夹「USB拓展坞·AI副本」`f76c0bd8…` | 用户改线致短路，AI 手工修复未完全成功（GND 少 8 脚），**已损坏，勿作基线**；保留可追溯，可随时移回根目录 |
 | 修复验证副本 | `460ca605…` | 同上文件夹 | 早期从 `.epro2` 备份重导入的验证副本（旧基线 57/173/20/86，DRC 1 warn），**已归档只读、不再作为实验对象** |
-| **UNO R3 最小系统板（本地活动副本，双主机）** | A机 `06510fed…` / B机 `304c5d4a…`（来源云端 `50890104…`） | A机 `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`；B机 `D:\666Workplace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图` | **2026-12-19 本地迁移 + E30/E31/E32 完成（L-069），L-070 反馈修正后重新验收 PASS**：4 图页、38 网络 / 137 连接；P1 25 wire/43 seg/20 comp/32 label，P2 15/55/21/24，DRC 仍仅本地基线 1 warn `ATTRMATCHCODE`（E34）；B机 2026-12-20 重新导入与 L-070 最终快照等价（L-071）；只有原理图，无 PCB |
+| **UNO R3 最小系统板（本地活动副本，双主机）** | A机 `06510fed…` / B机 `304c5d4a…`（来源云端 `50890104…`） | A机 `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`；B机 `D:\666Workplace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图` | **2026-12-19 本地迁移 + E30/E31/E32 完成（L-069），L-070 反馈修正后重新验收 PASS**：4 图页、38 网络 / 137 连接；P1 25 wire/43 seg/20 comp/32 label，P2 15/55/21/24；B机 2026-12-20 重新导入与 L-070 最终快照等价（L-071）；**L-072 E34 已修（C6/C7 Name→={Value}），四页 DRC 0；E27 wire-audit 源 LINE 修复完成**；只有原理图，无 PCB |
 
 > 另有 `a42bff1b` **H750VBT拓展板**，是另一个工程，不要与 USB 拓展坞混淆。
 
@@ -281,12 +281,12 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 
 - ~~**E32** · 生成期断言共享 preflight 模块 + 整簇生成器模板化~~（**已完成 L-069**：`scripts/lib/preflight.js`、composer、`scripts/templates/cluster-generator.src.js`，E30/E31 均接入）
 - **E29** · `apply-netflag-groups.js` 超时/并发改造（逐段 create → 整折线一次 create + 防重入 + 耗时控制，B-10）
-- **E27** · `wire-audit.js` 适配分支 WIRE 组（`pins.midCross` 伪几何，B-8）
+- ~~**E27** · `wire-audit.js` 适配分支 WIRE 组~~（**已完成 L-072**：源 LINE 真几何，P1/P2 midCross 14/23→0，单链页读数不变，gate PASS）
 - **E28** · `align-labels.js` 写路径实测 + gate FAIL 负例（B-9）
 - **E26** · netflag 四类型写入补齐探针（VCC / AnalogGround / ProtectGround 写入与几何未实测，B-7）
 - **E23** · ONENETNAME 根因（同一导线挂两个同名 Name，B-4）
-- **E34** · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7，B-14）：根因已定位为 `Name` 属性字面量，修复待用户决定（L-071）
-- **E35** · `format validate` 历史 `SCHEMA_REQUIRED`（P1 10 个 `NO_CONNECT` ATTR×11 字段 + P3 3 个 + P4 2 个 TEXT，B-15）：根因已定位，归一化或 `--lenient` 口径待用户决定（L-071）
+- ~~**E34** · 本地项目级 DRC `ATTRMATCHCODE`（C6/C7，B-14）~~（**已完成 L-072**：C6/C7 的 `Name` 改为 `={Value}`，四页 DRC 0，netMap 0 diff，gate PASS）
+- ~~**E35** · `format validate` 历史 `SCHEMA_REQUIRED`~~（**已完成 L-072**：采用 `--lenient` 验收口径，不改源文件；四页 lenient ok:true）
 - **E20** · 文字与图形冲突检查（B-1）
 - **E13** 剩余：标签重叠的纯语义判据（已测清，缺自动判据）
 

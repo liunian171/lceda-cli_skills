@@ -181,7 +181,7 @@ python scripts/audit/scan-overlap.py design/bc-blocks
 | T 接（端点落中段） | `tJunction.diff` | 会产生意外连通 |
 | 端点-端点重合 | `endpoint.diff` | 静默连通，最容易漏 |
 | 异网络交叉 | `crossing.diff` | 视觉问题；无节点不连通，但埋隐患 |
-| **折点压引脚** | `pins.midCross` | **最隐蔽的短路来源**，见下 |
+| **引脚中段接触** | `pins.midCross` | E27 起读源 LINE：单段线看两端点，多 LINE 分支组的段端点均视为合法接线点；只有线段中段压引脚才计入（见下） |
 | **差分极性短路** | `diffPairShort` | 硬判据：同一网络内同时有 D+ 与 D- |
 | 导线 net 与网表背离 | `wireNetVsNetlist` | 导线标着 DP、网表里却没这个网络 |
 | 标签悬空/压线 | `labels.dangling / diffNetRectHit` | 电气距离用父图元坐标；文字框为估算 |
@@ -189,6 +189,8 @@ python scripts/audit/scan-overlap.py design/bc-blocks
 
 **折点压引脚为什么最危险**：导线端点接引脚是正常的；但一根折线**中间的拐点**落在引脚坐标上，该引脚就被并进这根线的网络。
 `add` 接口文档明确说"导线从连接点上穿过不会连通"，但**拐点本身是某段的端点**，所以会连通——这是文档措辞与实测行为的差异，已记入 playbook P21。
+
+> **E27 更新（2026-12-20 L-072）**：`wire-audit.js` 的几何已改读 `sys_FileManager.getDocumentSource('active')` 的 `LINE` 记录，不再使用分支 WIRE 组会拼出伪斜线的 `getAll().line`。多 LINE 分支组的段端点（含分支节点）按合法接线点处理，只有线段中段压引脚才计入 `pins.midCross`；单段线仍看两端点。`doc` 新增 `sourceSegCount` / `geometrySource`（`segCount` 保留原 API 值以兼容旧读数）。P1/P2 `midCross` 14/23→0，P3/P4 不变，netMap 不变。
 
 **用法与判读**：
 

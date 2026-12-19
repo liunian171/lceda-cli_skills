@@ -1,0 +1,215 @@
+{
+ "verdict": "PASS",
+ "inputs": {
+  "pre": "D:\\666Workplace\\LCEDA-Pro\\design/local-migration/recheck-20261220-P1.json",
+  "post": "C:\\Users\\LNN\\AppData\\Local\\Temp\\lceda-e34-after\\snap-P1.json",
+  "audit": "C:\\Users\\LNN\\AppData\\Local\\Temp\\lceda-e27-after\\audit-P1.json",
+  "graph": "C:\\Users\\LNN\\AppData\\Local\\Temp\\lceda-e34-after\\graph-P1.json",
+  "coincide": "C:\\Users\\LNN\\AppData\\Local\\Temp\\lceda-e34-after\\coincide-P1.json"
+ },
+ "snapshotCounts": {
+  "wireCount": {
+   "pre": 25,
+   "post": 25
+  },
+  "segCount": {
+   "pre": 43,
+   "post": 43
+  },
+  "componentCount": {
+   "pre": 20,
+   "post": 20
+  },
+  "labelCount": {
+   "pre": 32,
+   "post": 32
+  },
+  "netCount": {
+   "pre": 38,
+   "post": 38
+  },
+  "connCount": {
+   "pre": 137,
+   "post": 137
+  }
+ },
+ "netmapDiff": {
+  "addedNets": [],
+  "removedNets": [],
+  "changedNets": [],
+  "diffKeys": 0
+ },
+ "checks": {
+  "netmap_key_diff": {
+   "pass": true,
+   "detail": {
+    "diffKeys": 0,
+    "allowed": 0,
+    "addedNets": [],
+    "removedNets": [],
+    "changedNets": []
+   }
+  },
+  "drc_clean": {
+   "pass": true,
+   "detail": {
+    "pre": 1,
+    "post": 0,
+    "max": 0,
+    "postByType": {}
+   }
+  },
+  "audit_geometry_zero": {
+   "pass": true,
+   "detail": {
+    "overlap(same,diff)": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   }
+  },
+  "audit_diff_pair_short_zero": {
+   "pass": true,
+   "detail": {
+    "count": 0
+   }
+  },
+  "audit_labels_dangling_zero": {
+   "pass": true,
+   "detail": {
+    "danglingCount": 0
+   }
+  },
+  "audit_wire_net_consistent": {
+   "pass": true,
+   "detail": {
+    "declaredButMissing": [],
+    "emptyNetWires": []
+   }
+  },
+  "graph_no_error": {
+   "pass": true,
+   "detail": {
+    "err": null
+   }
+  },
+  "graph_geometry_zero": {
+   "pass": true,
+   "detail": {
+    "counts": {
+     "overlap": [
+      0,
+      0
+     ],
+     "tJunction": [
+      0,
+      0
+     ],
+     "endpoint": [
+      0,
+      0
+     ],
+     "crossing": [
+      0,
+      0
+     ]
+    },
+    "nonOrthogonal": 0
+   }
+  },
+  "graph_pins_mid_zero": {
+   "pass": true,
+   "detail": {
+    "midContacts": 0,
+    "items": []
+   }
+  },
+  "graph_single_net_per_group": {
+   "pass": true,
+   "detail": {
+    "multiNetGroups": []
+   }
+  },
+  "graph_wire_count_matches_snapshot": {
+   "pass": true,
+   "detail": {
+    "graphWires": 25,
+    "snapshotWireCount": 25,
+    "lines": 34,
+    "groupsWithLines": 25,
+    "multiLineGroups": 4
+   }
+  },
+  "coincide_ok": {
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "pinCount": 55,
+    "labelCount": 36,
+    "pinCoincidences": 0,
+    "labelCoincidences": 0
+   }
+  },
+  "blind_b2_b5_zero": {
+   "pass": true,
+   "detail": {
+    "OFFWIRE": 0,
+    "CLASH": 0,
+    "COLUMN_IRREGULAR": 0,
+    "UNNAMED": 0
+   }
+  },
+  "blind_b1_not_stale": {
+   "pass": true,
+   "detail": {
+    "orphanTotal": 11,
+    "stale": [],
+    "symbolNameArtifacts": 11,
+    "note": "netflag 符号的可见 Name 属性会被盲检列为 ORPHAN（父级为器件，非导线）；陈旧残留（父级不在器件表）判 FAIL"
+   }
+  }
+ },
+ "warnings": [
+  {
+   "check": "labels_coarse_box_hits",
+   "count": 1,
+   "note": "±9×±6 粗框命中，可能为文字真实范围不压线的误报（P67/B-6），以渲染目检为准",
+   "items": [
+    {
+     "net": "GND",
+     "x": 740,
+     "y": 390,
+     "hits": [
+      {
+       "wire": "990adcb4e5f2785c",
+       "net": "CH_V3",
+       "sameNet": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "check": "blind_B1_netflag_artifact",
+   "count": 11,
+   "note": "全部为现存器件的 Name 属性（netflag 符号文字），非导线标签悬空"
+  }
+ ],
+ "issues": [],
+ "blindSummary": {
+  "ORPHAN": 11
+ },
+ "renderNote": "脚本不判读渲染图；须另跑 scripts/audit/render_page.py --region ... --out design/shots/... 目检并保留截图"
+}

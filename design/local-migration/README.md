@@ -58,13 +58,15 @@ B机 2026-12-20 只读复核：四页快照与 A机最终快照 `design/snapshot
 - 用导入前的云端快照对比：P1 ↔ `design/snapshots/after-usbgnd-merge.json`（导线 ID/几何/网络/label id+parent/器件 id 全部一致）；P2 ↔ `design/snapshots/after-u3-opt2.json`（同上全部一致）；P3 的 `netMap` 与云端旧快照一致。
 - 自动对比明细见 `summary.json`。
 
-## 本地 DRC 的已知差异（未修，待用户决定）
+## 本地 DRC 的已知差异（L-072 已修复）
 
 导入后 4 个页面的 `sch_Drc.check(true,false,true)` 均返回 **1 条 `warn: ATTRMATCHCODE`**，涉及：
 
 - P1 `C6`（`36b1359f3c7c1c69`）
 - P2 `C7`（`e4964c59dd2c8054`）
 
-官方说明：`ATTRMATCHCODE` 属器件标准化检查（元件属性与供应商编号不匹配，warn，默认启用）。导入前后元器件属性记录都显示两颗均为 `Supplier Part=C2922480` / `Manufacturer Part=CL21A106KAYNNNE`，不是导入过程改值；旧云端**按页**快照 DRC=0，而本地 DRC 报的是跨页项目级结果。根因/是否标准化修正尚未验证，**本轮不自动改器件属性**，已登记 `pending-flows.md` B-14 → E34。
+官方说明：`ATTRMATCHCODE` 属器件标准化检查（元件属性与供应商编号不匹配，warn，默认启用）。导入前后元器件属性记录都显示两颗均为 `Supplier Part=C2922480` / `Manufacturer Part=CL21A106KAYNNNE`，不是导入过程改值；旧云端**按页**快照 DRC=0，而本地 DRC 报的是跨页项目级结果。L-071 在临时副本定位到触发点是 C6/C7 的 `Name` 属性字面量 `CL21A106KAYNNNE_C2922480`（同类 C1/C5 为 `={Value}`）；L-072 应用 `scripts/fix/uno-e34-name-attr-fix.js` 把两处 `Name` 改为 `={Value}`，save true，四页 `sch_Drc.check(true,false,true)` 均返回 `[]`，`netMap`/wires 与改前全等。证据 `e34-apply-result.json`、`after-e34-P{1..4}.json`。
 
-> 本地验收阈值需要更新：新改动应对着本地基线做**条目集合 diff**，不能直接拿云端“每页 0 warn”当本地基线。若目标仍是 0 warn，必须先单独处理 C6/C7 标准化项。
+> 本地验收阈值：新改动应对着本地基线做**条目集合 diff**，不能直接拿云端“每页 0 warn”当本地基线。L-072 后当前四页 DRC 0；历史 P0 基线（1 warn）仍保留在 `baseline-P*.json` 作对照。
+
+> **L-070 最终基线 / L-072 现状**：P1 25 wire/43 seg/20 comp/32 label，P2 15/55/21/24，P3 79/79/13/91，P4 0/0/1/0；均 38 net/137 conn；L-072 后四页 DRC 0。`e35-format-validate.json` 记录 E35 采用 `--lenient` 验收口径（不改源文件）。

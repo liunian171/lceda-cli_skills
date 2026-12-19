@@ -1615,3 +1615,16 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 文档内旧路径引用同步替换为 `experiments/openskill-unor3/...`：`AGENTS.md`（约束 19/20 实测依据）、`docs/cli-playbook.md`、`docs/execution-plan.md`、`scripts/README.md`、`docs/log.md` L-064、`.workbuddy/memory/2026-12-19.md`。
 - 开源 skill clone 仍在仓库外 `D:\666Workplace\_opensource-skill\lceda-layout-skill\`（第三方参考，不纳入本仓库）。
 - 说明：`experiments/` 与本轮全部实质产物已在提交 `355ea05`（L-054~L-066）推送到 `origin/main`；`README.md` 本次仍未改。
+
+
+### 2026-12-19 L-067 在线模式：仓库引用的 6 个工程只读导出到本地（身份 1 工具 + 用户备份）
+
+**用户指令**：现在是在线模式，把和本项目文件夹有关的工程保存到本地。
+
+- 状态：`lceda-pro mode query` → ONLINE；`session list` 唯一在线会话 `eb2423f7-eed1-4b9b-8e6c-ed6144354846`；`doctor` connected:true、4.1.128。团队 `5dfafee35c5745c38792b26fb6191e2f` 共 29 工程、7 文件夹。`getProjectInfo.folderUuid` 实测为空，按 `getAllProjectsUuid(teamUuid, folderUuid)` 逐文件夹反查成员（`scripts/audit/list-projects.js` 已补 `--args` 显式 teamUuid 与反查，修 P34 在无打开工程时拿不到归属）。
+- 筛选：仓库文档明确引用的 6 个工程才打包 —— `c963cd81…` USB拓展坞（正式基线）、`d458c680…` USB拓展坞-AI测试副本（历史损坏件）、`460ca605…` USB拓展坞-AI修复验证（历史归档）、`50890104…` Arduino UNO R3 最小系统板 · 原理图（当前 UNO 主工程）、`aa2731c4…` Arduino UNO R3 最小系统板（开源 skill 实验工程）、`c037499e…` 庐山派 Lite-K230D-CanMV 开发板_copy（只读规范参考）。其余 23 个云端无关工程未导出（`a42bff1b` H750VBT 仅作为“另一个工程”提及，不纳入）；未移动/删除/修改云端工程，未打开或改动活动工程。
+- 新增 `scripts/backup/export-cloud-projects.js`（本轮唯一只读批量脚本）：逐个 `sys_FileManager.getProjectFileByProjectUuid(uuid, friendlyName)` → 检查 Blob `size` → `new File([blob], fileName)` → `sys_FileSystem.saveFileToFileSystem(getEdaPath()+'\\wb-backups\\cloud-backup-<stamp>' , file)`；`saveFileToFileSystem` 返回 true 才计 `savedOk`。执行 `lceda-pro invoke --session eb2423f7-… --timeout 300000 --code-file scripts/backup/export-cloud-projects.js` → `ok:true, savedCount:6, failedCount:0`（`design/_tmp/export-result.json`，已清理）；不把 `ok:true` 单独当成功。
+- 源码小坑：初版时间戳 `slice(0,15)` 使 EDA 生成目录 `cloud-backup-20261219121640.` 带尾点；已改 `slice(0,14)`（P78）。本次成品用 Python `\\?\` 扩展路径从该缓存复制到正式目录；全部复制完成后核验。
+- **本地交付**：`design/cloud-backups/20261219-201640/` 下 6 个 `.epro2` + `manifest.json` + `README.md`；合计 **11,187,046 B**。副本文件名 `<uuid前8位>__<工程名>.epro2`；逐包 `zipfile.testzip() is None`、`project2.json` 标题匹配、含 1 个 `.epru`，实际字节数等于 EDA 报告 `originalBytes`。manifest 记录 UUID/角色/大小/SHA-256/zipOk/成员数/文档类型计数；SHA-256 逐包实算。例：`50890104…` 1,365,286 B、SHA-256 `2726763ab25f42e226e2c1a2810028ce3332327443d8b4a1cad71acb369ef796`；`c037499e…` 7,608,994 B、SHA-256 `132666a5c2a1fb75629da689ba791c200ad7437bd14fe3ff95ba84b5c9d32bcc`。`.epro2` 被 `.gitignore` 忽略，README/manifest 留作可复查索引。
+- **边界/未验证**：只下载备份，不自动导入或覆盖在线工程，恢复流程未执行/未验证。Windows PowerShell 向 `lceda-pro.exe` 传 `--args '<JSON>'` 连续 3 次 `INVALID_ARGS: --args is not valid JSON`；随后改用 **Python `subprocess.run([... '--args', json.dumps({"teamUuid":"..."})])` 重测 `list-projects.js` 成功：`projects=29/folders=7`**，确认 CLI `--args` 可用，问题在 PowerShell 传参路径（建议用 Python 参数数组）。最终 `mode query` 仍为 ONLINE、原会话仍 alive；清单只按仓库引用筛选，未把 29 个全部导出。无 EDA 图元写操作 → 不触发 DRC/netMap 闭环。
+- 文档：`scripts/README.md`（list-projects + backup 批次）、`docs/cli-playbook.md` P78、`docs/execution-plan.md` §15、本 L-067；`design/_tmp` 与带尾点的本轮 EDA 缓存已清理。

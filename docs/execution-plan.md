@@ -394,3 +394,16 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 - **依据**：`experiments/openskill-unor3/scripts/b02_build.js`（`seg()` 5 栅格断言；31 器件/155 段/20 flag/61 port/62 属性一次生成，errors=[]）；本仓库 `scripts/build/uno-u3-opt3-p2.js`（删旧 4 线 → 5 组整折线一次 create，ok true/DRC 0/save true）。
 - **未做（不自动执行）**：**E32**（共享断言模块抽取）；E29/E30/E31/E26/E27/E28 保持未开始。
 - **状态**：本轮完成（规范导入；未动工程状态）。
+
+---
+
+## 15. 在线工程保存到本地（2026-12-19，L-067）
+
+**用户指令**：在线模式下，把与本项目文件夹有关的工程保存到本地。
+
+- 实测 `mode query` 为 ONLINE；团队 `5dfafee35c5745c38792b26fb6191e2f` 共 29 工程、7 文件夹。按文件夹成员反查确定仓库引用的 6 个工程（3 个 USB 拓展坞、2 个 UNO R3、1 个 K230D 参考），其余 23 个无关工程未导出。
+- 只读调用 `sys_FileManager.getProjectFileByProjectUuid` + `sys_FileSystem.saveFileToFileSystem`，`invoke` 返回 `ok:true / savedCount:6 / failedCount:0`；无云端写操作、无活动工程改动。
+- 交付：`design/cloud-backups/20261219-201640/` 下 6 个 `.epro2`（共 11,187,046 B）+ `manifest.json`（UUID/角色/字节数/SHA-256/ZIP 校验/文档类型计数）+ `README.md`。逐包 ZIP CRC 通过、标题匹配、含 `.epru`、实际字节数等于 EDA `originalBytes`。
+- 方法回写：`docs/cli-playbook.md` P78；`scripts/README.md` 的 `list-projects.js`、`backup/export-cloud-projects.js`；追加 `docs/log.md` L-067。新增批量导出脚本，因其为只读下载，不涉及工程图元写操作，无 DRC/netMap 验收或 E 编号。
+- 未做/边界：未导入或覆盖任何在线/活动工程；未执行云端删除/移动。PowerShell 直传 `--args` 失败仍避开，Python 参数数组实测可用（已记 P78）。
+- **状态**：本轮完成（6 个在线工程已保存本地并校验）。

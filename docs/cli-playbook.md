@@ -1692,3 +1692,16 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 **判读要点**：整簇重画不是「推倒重来不管网表」——生成器必须保证 `netMap` 与写前逐键等价（只换几何不改电气）或按预期迁移；`errors[]` 为空 + 回读一致 + `round-accept` PASS 才叫完成。整图生成器的规范数值来自硬约束 12/14~19，生成期断言即 P76 清单。
 
 **佐证**：`experiments/openskill-unor3/scripts/b02_build.js` 与 `REPORT.md`（v1/b02 对比表）；`scripts/build/uno-u3-opt3-p2.js`、`design/uno-u3-opt3-p2.json`；`AGENTS.md` §四 20；`docs/log.md` L-064。
+
+---
+
+**P78 · 在线工程批量本地备份（2026-12-19 L-067）★方法**
+
+- `lceda-pro mode query` 返回 ONLINE；`session list` 确认在线客户端会话后，只调用 `sys_FileManager.getProjectFileByProjectUuid(uuid, friendlyName)` 读云端工程文件。返回为 Blob（本轮 6 个均有数值 `size`），再用 `sys_FileSystem.saveFileToFileSystem(dest, new File([blob], name))` 写本地；**整个过程没有调用保存/删除/移动工程接口**。
+- 文件夹归属：团队 `5dfafee35c5745c38792b26fb6191e2f` 的 `getAllProjectsUuid(teamUuid, folderUuid)` 返回成员；`getProjectInfo.folderUuid` 不能作为唯一依据（本轮为空）。盘点得 29 工程、7 文件夹；只导出仓库明确引用的 6 个（3 个 USB 拓展坞、2 个 UNO R3、1 个 K230D 参考），其余 23 个不打包。
+- CLI 调用：`lceda-pro invoke --session <sid> --timeout 300000 --code-file scripts/backup/export-cloud-projects.js` 返回 `ok:true, savedCount:6, failedCount:0`；**`ok:true` 不是成功判据**，还须逐行 `savedOk === true`、`originalBytes === 本地字节数`，ZIP `testzip() is None`、`project2.json` 标题匹配、含 `.epru`。完整证据 `design/cloud-backups/20261219-201640/manifest.json`（含 SHA-256），人看 `README.md`。
+- 时间戳目录名不要写 `toISOString().replace(/[-:T]/g,'').slice(0,15)`：会把毫秒前的点留下成尾点目录（本轮 EDA 确实生成；普通路径 `Test-Path` false，Python `\\?\` 可读）。改 `slice(0,14)`；搬移后清理本轮缓存。
+- 本机 Windows PowerShell `--args '<合法 JSON>'` 调 `lceda-pro.exe` 连续 3 次 `INVALID_ARGS: --args is not valid JSON`；**改用 Python `subprocess.run([... '--args', json.dumps({"teamUuid":"..."})])` 实测成功（`list-projects.js` 返回 `projects=29/folders=7`）**，CLI `--args` 本身可用；坑在 PowerShell 到原生 exe 的传参路径（建议用 Python 参数数组）。未打开工程时无参 `list-projects.js` 返回 0 工程/0 文件夹，须显式传团队。
+- **边界**：本地 `.epro2` 是只读下载的备份，不是已导入的活动工程，不自动同步或替换当前工程。2026-12-19 在线验收：6 包 / 11,187,046 B，全部 CRC 通过；恢复流程本轮未做。
+
+**佐证**：`design/cloud-backups/20261219-201640/{README.md,manifest.json}`；`scripts/backup/export-cloud-projects.js`；`scripts/audit/list-projects.js`；`docs/log.md` L-067。

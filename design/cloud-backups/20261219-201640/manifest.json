@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "savedAt": "2026-12-19T20:18:18+08:00",
+  "sourceMode": "ONLINE",
+  "teamUuid": "5dfafee35c5745c38792b26fb6191e2f",
+  "selection": "Repository-referenced projects only (6 of 29 team projects); cloud projects were read-only during export.",
+  "count": 6,
+  "totalBytes": 11187046,
+  "projects": [
+    {
+      "uuid": "c963cd8148dc4a7d808dea894826967b",
+      "name": "USB拓展坞",
+      "role": "USB 拓展坞原件（正式基线）",
+      "file": "c963cd81__USB拓展坞.epro2",
+      "bytes": 732728,
+      "sha256": "4b19998271ee90785b0dfed062c04b51fff18748e4f5d6f5220db516fe421b5d",
+      "sourceReportedBytes": 732728,
+      "zipOk": true,
+      "members": 5,
+      "hasProjectJson": true,
+      "epru": [
+        "USB拓展坞.epru"
+      ],
+      "project2Keys": [
+        "cbb_project",
+        "custom_tags",
+        "description",
+        "editorVersion",
+        "introduction",
+        "title"
+      ],
+      "archiveName": "USB拓展坞",
+      "archiveMeta": {
+        "title": "USB拓展坞",
+        "cbb_project": false,
+        "editorVersion": "4.1.128",
+        "introduction": "",
+        "description": "",
+        "custom_tags": ""
+      },
+      "titleMatches": true,
+      "epruDocTypes": {
+        "BLOB": 1,
+        "BOARD": 1,
+        "CONFIG": 1,
+        "DEVICE": 17,
+        "FONT": 1,
+        "FOOTPRINT": 10,
+        "PCB": 1,
+        "SCH": 1,
+        "SCH_PAGE": 1,
+        "SYMBOL": 17
+      },
+      "verification": {
+        "zipCrc": "passed",
+        "projectTitle": "matched",
+        "epruCount": 1,
+        "byteSize": "matches EDA reported originalBytes"
+      }
+    },
+    {
+      "uuid": "d458c680c8f14b8eac6d55df59e80e9a",
+      "name": "USB拓展坞-AI测试副本",
+      "role": "USB 拓展坞 AI 测试副本（历史损坏件）",
+      "file": "d458c680__USB拓展坞-AI测试副本.epro2",
+      "bytes": 562293,
+      "sha256": "dbca733564ff39104dfbdc8ec4f6d11675a2c899535dc58452407951f092dc2b",
+      "sourceReportedBytes": 562293,
+      "zipOk": true,
+      "members": 5,
+      "hasProjectJson": true,
+      "epru": [
+        "USB拓展坞-AI测试副本.epru"
+      ],
+      "project2Keys": [
+        "cbb_project",
+        "custom_tags",
+        "description",
+        "editorVersion",
+        "introduction",
+        "title"
+      ],
+      "archiveName": "USB拓展坞-AI测试副本",
+      "archiveMeta": {
+        "title": "USB拓展坞-AI测试副本",
+        "cbb_project": false,
+        "editorVersion": "4.1.128",
+        "introduction": "",
+        "description": "",
+        "custom_tags": ""
+      },
+      "titleMatches": true,
+      "epruDocTypes": {
+        "BLOB": 1,
+        "BOARD": 1,
+        "CONFIG": 1,
+        "DEVICE": 17,
+        "FONT": 1,
+        "FOOTPRINT": 10,
+        "PCB": 1,
+        "SCH": 1,
+        "SCH_PAGE": 1,
+        "SYMBOL": 17
+      },
+      "verification": {
+        "zipCrc": "passed",
+        "projectTitle": "matched",
+        "epruCount": 1,
+        "byteSize": "matches EDA reported originalBytes"
+      }
+    },
+    {
+      "uuid": "460ca6057dbd4eb98d4ab3bd9b4e5908",
+      "name": "USB拓展坞-AI修复验证",
+      "role": "USB 拓展坞 AI 修复验证（历史归档）",
+      "file": "460ca605__USB拓展坞-AI修复验证.epro2",
+      "bytes": 559339,
+      "sha256": "93713f71118993e9c0c5f703d8c9cf0897e94254f7788324cc85adeb8149a00d",
+      "sourceReportedBytes": 559339,
+      "zipOk": true,
+      "members": 5,
+      "hasProjectJson": true,
+      "epru": [
+        "USB拓展坞-AI修复验证.epru"
+      ],
+      "project2Keys": [
+        "cbb_project",
+        "custom_tags",
+        "description",
+        "editorVersion",
+        "introduction",
+        "title"
+      ],
+      "archiveName": "USB拓展坞-AI修复验证",
+      "archiveMeta": {
+        "title": "USB拓展坞-AI修复验证",
+        "cbb_project": false,
+        "editorVersion": "4.1.128",
+        "introduction": "",
+        "description": "",
+        "custom_tags": ""
+      },
+      "titleMatches": true,
+      "epruDocTypes": {
+        "BLOB": 1,
+        "BOARD": 1,
+        "CONFIG": 1,
+        "DEVICE": 17,
+        "FONT": 1,
+        "FOOTPRINT": 10,
+        "PCB": 1,
+        "SCH": 1,
+        "SCH_PAGE": 1,
+        "SYMBOL": 17
+      },
+      "verification": {
+        "zipCrc": "passed",
+        "projectTitle": "matched",
+        "epruCount": 1,
+        "byteSize": "matches EDA reported originalBytes"
+      }
+    },
+    {
+      "uuid": "50890104b60a4ad58b9ec7504028c606",
+      "name": "Arduino UNO R3 最小系统板 · 原理图",
+      "role": "UNO R3 主工程（当前）",
+      "file": "50890104__Arduino UNO R3 最小系统板 · 原理图.epro2",
+      "bytes": 1365286,
+      "sha256": "2726763ab25f42e226e2c1a2810028ce3332327443d8b4a1cad71acb369ef796",
+      "sourceReportedBytes": 1365286,
+      "zipOk": true,
+      "members": 11,
+      "hasProjectJson": true,
+      "epru": [
+        "Arduino UNO R3 最小系统板 · 原理图.epru"
+      ],
+      "project2Keys": [
+        "cbb_project",
+        "custom_tags",
+        "description",
+        "editorVersion",
+        "introduction",
+        "title"
+      ],
+      "archiveName": "Arduino UNO R3 最小系统板 · 原理图",
+      "archiveMeta": {
+        "title": "Arduino UNO R3 最小系统板 · 原理图",
+        "cbb_project": false,
+        "editorVersion": "4.1.128",
+        "introduction": "",
+        "description": "UNO R3 最小系统板原理图（ATmega328P-AU + CH340C + 5V/3.3V 供电 + UNO R3 排针）\n\n【当前所处的开发阶段】AI Agent 直接操作 lceda-pro CLI 绘制原理图 —— 身份2「践行者」阶段，\n对应执行表 E16（原理图绘制）+ E9a（导线写入范式），全部元器件放置、网络命名、连线均由 CLI 完成，非 GUI 手绘。\n工程内所有图元均可由 CLI 回读与复现。",
+        "custom_tags": ""
+      },
+      "titleMatches": true,
+      "epruDocTypes": {
+        "BLOB": 1,
+        "BOARD": 1,
+        "CONFIG": 1,
+        "DEVICE": 28,
+        "FOOTPRINT": 16,
+        "PANEL": 1,
+        "PCB": 1,
+        "SCH": 2,
+        "SCH_PAGE": 11,
+        "SYMBOL": 27
+      },
+      "verification": {
+        "zipCrc": "passed",
+        "projectTitle": "matched",
+        "epruCount": 1,
+        "byteSize": "matches EDA reported originalBytes"
+      }
+    },
+    {
+      "uuid": "aa2731c417644e8da2796cf3268d75e0",
+      "name": "Arduino UNO R3 最小系统板",
+      "role": "UNO R3 开源 skill 实验工程",
+      "file": "aa2731c4__Arduino UNO R3 最小系统板.epro2",
+      "bytes": 358406,
+      "sha256": "f20c3b97c0f50c6b5278b7aeebfcb4789ee2590633d0e7ece9df5d118ade708d",
+      "sourceReportedBytes": 358406,
+      "zipOk": true,
+      "members": 4,
+      "hasProjectJson": true,
+      "epru": [
+        "Arduino UNO R3 最小系统板.epru"
+      ],
+      "project2Keys": [
+        "cbb_project",
+        "custom_tags",
+        "description",
+        "editorVersion",
+        "introduction",
+        "title"
+      ],
+      "archiveName": "Arduino UNO R3 最小系统板",
+      "archiveMeta": {
+        "title": "Arduino UNO R3 最小系统板",
+        "cbb_project": false,
+        "editorVersion": "4.1.128",
+        "introduction": "",
+        "description": "opensource-skill-experiment",
+        "custom_tags": ""
+      },
+      "titleMatches": true,
+      "epruDocTypes": {
+        "BLOB": 1,
+        "BOARD": 1,
+        "CONFIG": 1,
+        "DEVICE": 22,
+        "FOOTPRINT": 14,
+        "PANEL": 1,
+        "PCB": 1,
+        "SCH": 2,
+        "SCH_PAGE": 2,
+        "SYMBOL": 22
+      },
+      "verification": {
+        "zipCrc": "passed",
+        "projectTitle": "matched",
+        "epruCount": 1,
+        "byteSize": "matches EDA reported originalBytes"
+      }
+    },
+    {
+      "uuid": "c037499e554647fba12a601efb40204b",
+      "name": "立创·庐山派Lite-K230D-CanMV开发板_copy",
+      "role": "K230D 只读规范参考工程",
+      "file": "c037499e__立创·庐山派Lite-K230D-CanMV开发板_copy.epro2",
+      "bytes": 7608994,
+      "sha256": "132666a5c2a1fb75629da689ba791c200ad7437bd14fe3ff95ba84b5c9d32bcc",
+      "sourceReportedBytes": 7608994,
+      "zipOk": true,
+      "members": 34,
+      "hasProjectJson": true,
+      "epru": [
+        "立创·庐山派Lite-K230D-CanMV开发板_copy.epru"
+      ],
+      "project2Keys": [
+        "cbb_project",
+        "custom_tags",
+        "description",
+        "editorVersion",
+        "introduction",
+        "title"
+      ],
+      "archiveName": "立创·庐山派Lite-K230D-CanMV开发板_copy",
+      "archiveMeta": {
+        "title": "立创·庐山派Lite-K230D-CanMV开发板_copy",
+        "cbb_project": false,
+        "editorVersion": "4.1.128",
+        "introduction": "立创·庐山派Lite-K230D-CanMV开发板是一款面向 AI 视觉、嵌入式学习、电子竞赛与边缘智能应用的高性价比开发板。该开发板基于嘉楠 K230D 芯片设计。",
+        "description": "<div style=\"display:fl t,\"><a href=\"https://wiki.lckfb.com/zh-hans/lushan-pi-k230/k230vsk230d.html\" target=\"_blank\" style=\"display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:15px 16px;color:#1d1d1f;text-decoration:none;background:linear-gradient(135deg,#f5faff 0%,#eaf4ff 100%);border:1px solid rgba(10,132,255,0.18);border-radius:18px;box-shadow:0 6px 20px rgba(10,132,255,0.10);cursor:pointer\"><span style=\"display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:44px;height:44px;color:#ffffff;font-size:16px;font-weight:700;background:linear-gradient(180deg,#2997ff 0%,#0071e3 100%);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 5px 12px rgba(0,113,227,0.22)\">选</span><span style=\"flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-0.1px\">庐山派选型推荐表</span><span style=\"display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:30px;height:30px;color:#0071e3;font-size:26px;font-weight:300;line-height:1;background:rgba(10,132,255,0.10);border-radius:50%\">›</span></a><a href=\"https://wiki.lckfb.com/zh-hans/lushan-pi-k230/quick-start.html\" target=\"_blank\" style=\"display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:15px 16px;color:#1d1d1f;text-decoration:none;background:linear-gradient(135deg,#fcf8ff 0%,#f4ecff 100%);border:1px solid rgba(175,82,222,0.18);border-radius:18px;box-shadow:0 6px 20px rgba(175,82,222,0.10);cursor:pointer\"><span style=\"display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:44px;height:44px;color:#ffffff;font-size:16px;font-weight:700;background:linear-gradient(180deg,#bf5af2 0%,#8944ab 100%);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 5px 12px rgba(137,68,171,0.22)\">启</span><span style=\"flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-0.1px\">立创·庐山派K230 / Lite-K230D CanMV快速上手</span><span style=\"display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:30px;height:30px;color:#8944ab;font-size:26px;font-weight:300;line-height:1;background:rgba(175,82,222,0.10);border-radius:50%\">›</span></a><a href=\"https://wiki.lckfb.com/zh-hans/lushan-pi-k230/pinout-tutorial.html\" target=\"_blank\" style=\"display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:15px 16px;color:#1d1d1f;text-decoration:none;background:linear-gradient(135deg,#f5fcf7 0%,#eaf8ee 100%);border:1px solid rgba(48,209,88,0.20);border-radius:18px;box-shadow:0 6px 20px rgba(48,209,88,0.10);cursor:pointer\"><span style=\"display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:44px;height:44px;color:#ffffff;font-size:16px;font-weight:700;background:linear-gradient(180deg,#32d74b 0%,#178f2c 100%);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 5px 12px rgba(23,143,44,0.22)\">针</span><span style=\"flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-0.1px\">立创·庐山派K230 / Lite-K230D CanMV 引脚查询工具</span><span style=\"display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:30px;height:30px;color:#178f2c;font-size:26px;font-weight:300;line-height:1;background:rgba(48,209,88,0.11);border-radius:50%\">›</span></a></div>\n\n![01.jpg](https://image.lceda.cn/oshwhub/pullImage/379def6b016745a58074233efb872dfa.jpg)\n<div style=\"display:flex;width:100%;box-sizing:border-box;margin:16px 0\"><a href=\"https://wiki.lckfb.com/storage/html/canmv-web-ide/\" target=\"_blank\">点击进入 CanMV Web IDE  →</a></div>\n\n![02.jpg](https://image.lceda.cn/oshwhub/pullImage/6654aceac5284f68b71bc6e1aff009df.jpg)![03.jpg](https://image.lceda.cn/oshwhub/pullImage/2e8d9889d03148ad842d2254e2fc22f4.jpg)![04.jpg](https://image.lceda.cn/oshwhub/pullImage/c71d9f87667c444f9146f070fb23e2cb.jpg)![05.jpg](https://image.lceda.cn/oshwhub/pullImage/90cf6904b962424ba73ddc5733f1e75b.jpg)![06.jpg](https://image.lceda.cn/oshwhub/pullImage/51bc8611d41e4c029a001694d22b1399.jpg)![07.jpg](https://image.lceda.cn/oshwhub/pullImage/64c40b7b8b4e4ca3ab2d9521b1d12706.jpg)![08.jpg](https://image.lceda.cn/oshwhub/pullImage/82f89abee00f422f8370324ff253a282.jpg)![09.jpg](https://image.lceda.cn/oshwhub/pullImage/5769db24eb944bbfabd2fea07476289b.jpg)![10.jpg](https://image.lceda.cn/oshwhub/pullImage/82bbef55b4a44d2ca73603bf21fe1160.jpg)![11.jpg](https://image.lceda.cn/oshwhub/pullImage/4434d84d8e6d4377ba324692c74b5ecb.jpg)![12.jpg](https://image.lceda.cn/oshwhub/pullImage/2506566c877840cb93dbb8ce292622c7.jpg)![13.jpg](https://image.lceda.cn/oshwhub/pullImage/d36c48083dbe47f3abc719d8ee2f022c.jpg)![14.jpg](https://image.lceda.cn/oshwhub/pullImage/1c8ce395fe804952811109c7c5704674.jpg)![15.jpg](https://image.lceda.cn/oshwhub/pullImage/7e4408938a414403b61eb9592753bbeb.jpg)![16.jpg](https://image.lceda.cn/oshwhub/pullImage/5907984262ec44f9909b1c4a79203ecf.jpg)![17.jpg](https://image.lceda.cn/oshwhub/pullImage/8dcf9161660a4eae917a2e2820818d50.jpg)![18.jpg](https://image.lceda.cn/oshwhub/pullImage/aee70d2e3b0f418cba8ad1e36ddbd2ea.jpg)![19.jpg](https://image.lceda.cn/oshwhub/pullImage/e9c87c08278548d78e457c836976bf1c.jpg)",
+        "custom_tags": ""
+      },
+      "titleMatches": true,
+      "epruDocTypes": {
+        "BLOB": 1,
+        "BOARD": 1,
+        "CONFIG": 1,
+        "DEVICE": 298,
+        "FONT": 1,
+        "FOOTPRINT": 254,
+        "PCB": 1,
+        "SCH": 1,
+        "SCH_PAGE": 16,
+        "SYMBOL": 325
+      },
+      "verification": {
+        "zipCrc": "passed",
+        "projectTitle": "matched",
+        "epruCount": 1,
+        "byteSize": "matches EDA reported originalBytes"
+      }
+    }
+  ],
+  "verifiedAt": "2026-12-19T20:18:18+08:00"
+}

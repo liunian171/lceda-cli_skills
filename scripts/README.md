@@ -105,7 +105,7 @@ lceda-pro invoke --session <sid> --code-file scripts/audit/list-projects.js
 ```
 
 **用途**：清点同名工程（原件 / 副本 / 备份）、确认哪个能删、移动工程前后对照。
-**判据**：`getAllProjectsUuid` 必须**位置传参**，传对象静默返回 0 条（P34）。
+**判据**：`getAllProjectsUuid` 必须**位置传参**，传对象静默返回 0 条（P34）。未打开工程时可传 `--args '{"teamUuid":"..."}'`（本机 PowerShell 直接调用报 `INVALID_ARGS`，改用 Python `subprocess.run([... '--args', json.dumps({...})])` 实测成功）；`getProjectInfo.folderUuid` 可能为空，脚本已逐个调用 `getAllProjectsUuid(teamUuid, folderUuid)` 反查成员。2026-12-19 在线实测：团队 29 工程、7 文件夹（L-067）。
 
 ### `audit/probe-empty-wires.js` —— 无名导线（`net == ''`）普查
 
@@ -673,3 +673,12 @@ netMap 逐键差异: 0
 | 参考样板 | `scripts/build/uno-u3-opt3-p2.js`（整簇重建 + 5 组整折线）；外部对照 `experiments/openskill-unor3/scripts/b02_build.js`（`seg()` 5 栅格断言） |
 
 共享断言模块尚未抽出（E32，未开始 · 不自动执行）；抽出前各 build 脚本自行内联断言并输出 `errors[]`。
+
+## backup/ · 在线工程本地备份（2026-12-19，L-067）
+
+| 脚本 | 用途 | 判读 / 实测 |
+|---|---|---|
+| `backup/export-cloud-projects.js` | 只读导出默认 6 个仓库引用工程到 EDA 的 `wb-backups`；每个工程一个 `.epro2`，不修改云端工程；`args.projects` 可覆盖清单（先重跑 `list-projects.js`） | 命令：`lceda-pro invoke --session <sid> --timeout 300000 --code-file scripts/backup/export-cloud-projects.js`。返回 `ok:true` 不够，须 `savedCount===results.length`、逐行 `savedOk:true`、`originalBytes` 等于本地字节数。2026-12-19：`savedCount 6/failedCount 0`，逐包 ZIP CRC、`project2.json` 标题、`.epru`、SHA-256 校验通过；成品在 `design/cloud-backups/20261219-201640/`（6 包 + `manifest.json` + `README.md`，11,187,046 B）。`.epro2` 被 `.gitignore` 忽略。**备份不等于恢复**：未自动导入或覆盖活动工程 |
+| `audit/list-projects.js` | 工程/文件夹盘点；新增显式 `teamUuid` 与按文件夹反查成员。在线实测团队 `5dfafee35c5745c38792b26fb6191e2f`：29 工程、7 文件夹 | `getProjectInfo.folderUuid` 为空时，逐个 `getAllProjectsUuid(teamUuid, folderUuid)` 合并 `folders[].members`；本次据此确认 6 个引用工程所在文件夹，未导出另外 23 个无关工程 |
+
+**P78 两个坑（实测）**：① 新脚本旧版时间戳 `toISOString().replace(/[-:T]/g,'').slice(0,15)` 会把毫秒前的 `.` 留在目录名尾部；Windows 资源管理器/PowerShell 常规路径无法稳定访问，已改 `slice(0,14)`，本次已生成目录用 Python `\\?\` 扩展路径复制后清理。② 本机 Windows PowerShell 向 `lceda-pro.exe` 传 `--args '<合法 JSON>'` 连续三次均返回 `INVALID_ARGS: --args is not valid JSON`；同一脚本用 Python `subprocess.run([... '--args', json.dumps({"teamUuid":"..."})])` 实测成功（`projects=29/folders=7`），故是 PowerShell 这条传参路径的问题，CLI `--args` 本身可用（P78）。

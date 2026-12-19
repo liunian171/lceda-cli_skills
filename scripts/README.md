@@ -697,3 +697,17 @@ netMap 逐键差异: 0
 | `build/uno-c1c6-opt-apply-p1.src.js` → `.js` | **E31（含 L-070 反馈修正）** P1 C1/C6 竖放重排：C1→(690,365) rot270；C6→(1000,395) rot270，上端(1000,415) 与 U2.16(905,415) 同高成 `U2.16→C6.1→+5V@(1040,415)`，GND@(1000,355)；旧 4 线/3 旧 flag→4组5段线+3 flag；CH_V3 标签在 x785 列；最终 **25 wire/43 seg**，netMap 不变，`uno-feedback-p1-accept.json` PASS |
 
 生成命令：`python scripts/lib/compose_code_file.py scripts/build/uno-c4c5-apply-p2.src.js scripts/build/uno-c4c5-apply-p2.js`；E31 同理。证据：`design/uno-c4c5-accept.json`、`design/uno-c1c6-accept.json`、`design/local-migration/e30-e31-result.json`；新发现/坑见 `docs/cli-playbook.md` P80。
+
+## design/ · 通用簇级流水线（2026-12-20，L-075 / E38）
+
+入口与用法见 `scripts/design/README.md`，格式见 `docs/generic-schematic-format.md`。
+
+| 文件 | 用途 |
+|---|---|
+| `design/requirements_to_selection.py` | 需求→选型（20 料位目录、15 种 function kind、确定性 BOM/nets/unresolved） |
+| `design/selection_to_wiring.py` | 选型→每簇布局/正交布线/flag/label（电容 90/270；5 栅格；Tier-2 允许交叉并记 warning） |
+| `design/cluster_to_pages.py` | 簇→页 page-plan（每页 2~3 簇、跨页网络最小、去耦跟随） |
+| `design/uno_to_generic.py` | UNO R3 现有资产→8 个通用 cluster-spec（119 树/148 段/21 flag/99 label） |
+| `design/cluster_generator.py` + `templates/cluster-apply.src.js` | 单个 cluster spec → 可 review 的 `.src.js/.js`（preflight、CREATE/KEEP、save/回读/DRC；真实 EDA 未实测） |
+| `design/run_pipeline.py` | 四阶段编排 + 每簇 JS 生成 |
+| `design/schema_validate.py` | 7 个 schema 的纯 stdlib 校验 + 跨文件检查（`--recursive`） |

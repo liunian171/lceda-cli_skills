@@ -1,0 +1,63 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "led_indicator",
+  "name": "LED 指示簇（+5V → R1 → LED1 → GND）",
+  "page": "P1",
+  "pageName": "P1",
+  "schematicName": "Schematic1",
+  "title": "示例簇：一颗限流电阻 + 一颗 LED，三组导线、两个 netflag、一个文本标签",
+  "notes": [
+    "仅用于演示 lceda-cluster-spec-v1 → cluster_generator.py → cluster-apply.src.js/.js 的离线生成与测试；",
+    "示例不绑定 projectId/pageUuid：运行时按 pageName=P1 校验当前活动页（或由使用者补 projectId/pageUuid）。",
+    "pins 为未旋转的符号库偏移（schema 定义：世界引脚 = 锚点 + R_ccw(rotation)·pin）；LED1 rot180 后 pin2 在左 (260,180)、pin1 在右 (300,180)。",
+    "box [80,120,400,240] 留白 margin=20；+5V/GND 用 Power/Ground netflag（showName=true），LED_A 用文本 Name 标签 @(230,180)。"
+  ],
+  "box": [80, 120, 400, 240],
+  "components": [
+    {
+      "ref": "R1",
+      "partKey": "R_1K",
+      "lcsc": "C21190",
+      "name": "0603WAF1001T5E",
+      "x": 180,
+      "y": 180,
+      "rotation": 0,
+      "role": "LED 限流电阻",
+      "pins": [
+        { "n": "1", "x": -20, "y": 0 },
+        { "n": "2", "x": 20, "y": 0 }
+      ]
+    },
+    {
+      "ref": "LED1",
+      "partKey": "LED_G",
+      "lcsc": "C12624",
+      "name": "KT-0603G",
+      "x": 280,
+      "y": 180,
+      "rotation": 180,
+      "role": "电源指示灯（rot180：pin2 阳极在左，pin1 阴极在右）",
+      "pins": [
+        { "n": "1", "x": -20, "y": 0 },
+        { "n": "2", "x": 20, "y": 0 }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "+5V", "members": ["R1.1"], "type": "power" },
+    { "name": "LED_A", "members": ["R1.2", "LED1.2"], "type": "signal" },
+    { "name": "GND", "members": ["LED1.1"], "type": "ground" }
+  ],
+  "wires": [
+    { "key": "w_5v", "net": "+5V", "segments": [[120, 180, 160, 180]] },
+    { "key": "w_led_a", "net": "LED_A", "segments": [[200, 180, 260, 180]] },
+    { "key": "w_gnd", "net": "GND", "segments": [[300, 180, 340, 180]] }
+  ],
+  "flags": [
+    { "key": "f_5v", "type": "Power", "net": "+5V", "x": 120, "y": 180, "rot": 0, "showName": true },
+    { "key": "f_gnd", "type": "Ground", "net": "GND", "x": 340, "y": 180, "rot": 0, "showName": true }
+  ],
+  "labels": [
+    { "net": "LED_A", "x": 230, "y": 180, "rot": 0 }
+  ]
+}

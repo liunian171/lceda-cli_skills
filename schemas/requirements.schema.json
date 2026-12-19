@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lceda-pro.local/schemas/requirements.schema.json",
+  "title": "lceda-requirements-v1 — 通用原理图需求输入",
+  "description": "原理图流水线第 1 阶段：需求（做什么）。只描述功能、电源、接口与约束，不绑定具体器件、位号或坐标。selection.requirementsId 必须与本文件的 id 一致。",
+  "type": "object",
+  "required": ["schema", "id", "title", "text", "power", "functions", "interfaces", "constraints"],
+  "properties": {
+    "schema": {
+      "const": "lceda-requirements-v1",
+      "description": "固定为 lceda-requirements-v1。"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "需求 ID（全局唯一）；selection.requirementsId 必须与它一致。"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "项目/需求标题。"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "自然语言需求说明（目标、使用场景、关键指标）。"
+    },
+    "power": {
+      "$ref": "#/$defs/power",
+      "description": "供电树：至少一条电源轨。"
+    },
+    "functions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/function" },
+      "description": "功能块清单；每项应能被选型阶段映射到具体器件。"
+    },
+    "interfaces": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/interface" },
+      "description": "对外接口清单（USB、UART、排针等）；可为空数组。"
+    },
+    "constraints": {
+      "$ref": "#/$defs/constraints",
+      "description": "设计约束；推荐 [{id, kind, text}]，也接受自由对象或字符串数组。"
+    },
+    "connections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/net" },
+      "description": "可选：期望连接规格 [{name, members:[\"U1.4\",...]}]，供 wiring 阶段消费；成员是 位号.引脚 字符串。"
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "可选：补充说明。"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "power": {
+      "type": "object",
+      "required": ["rails"],
+      "properties": {
+        "rails": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/rail" },
+          "description": "电源轨清单（含 GND）；rail.name 即网络名。"
+        },
+        "input": {
+          "type": ["string", "object", "null"],
+          "description": "可选：供电输入描述（如 USB-C 5V）。"
+        },
+        "notes": {
+          "type": ["string", "array", "null"],
+          "description": "可选：电源相关备注。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "rail": {
+      "type": "object",
+      "required": ["name", "voltage"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "网络名（与选型 nets / 原理图网络同名），如 +5V、+3V3、GND。"
+        },
+        "voltage": {
+          "type": "number",
+          "description": "标称电压（V）；GND 为 0。"
+        },
+        "current_mA": {
+          "type": "number",
+          "minimum": 0,
+          "description": "可选：预计电流（mA）。"
+        },
+        "notes": {
+          "type": "string",
+          "description": "可选：备注。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "function": {
+      "type": "object",
+      "required": ["id", "kind", "qty", "params"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "功能 ID（如 F1、F2），在本文件内唯一。"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "功能类型（自由词表），如 mcu、usb-uart-bridge、ldo、crystal、decoupling、header、reset、led_indicator。"
+        },
+        "qty": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "数量（>=1）。"
+        },
+        "params": {
+          "type": "object",
+          "description": "该功能的参数对象，如 {\"part\":\"ATmega328P-AU\",\"clock_MHz\":16}；无参数写 {}。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "interface": {
+      "description": "接口项：推荐对象 {id, name, kind, signals[]}；也接受纯字符串。",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "kind": { "type": "string" },
+            "signals": { "type": "array", "items": { "type": "string" } },
+            "description": { "type": "string" }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "constraints": {
+      "description": "约束：数组（对象或字符串）或自由对象，二者均可。",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "kind": { "type": "string" },
+                  "text": { "type": "string" },
+                  "description": { "type": "string" }
+                },
+                "additionalProperties": true
+              }
+            ]
+          }
+        },
+        { "type": "object" }
+      ]
+    },
+    "net": {
+      "type": "object",
+      "required": ["name", "members"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "网络名；不得新造与电源轨/接口信号冲突的名字。"
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/member" },
+          "description": "成员列表：位号.引脚 字符串。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "member": {
+      "type": "string",
+      "pattern": "^[^.\\s]+\\.[^.\\s]+$",
+      "description": "位号.引脚（如 U1.4、J1.A1B12）；只含一个分隔点。"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "lceda-e36-p3-label-align-v1",
+ "date": "2026-12-20",
+ "page": "P3 602cb164be67eaef",
+ "moves": [
+  {
+   "id": "366da83e7578b379",
+   "net": "D13",
+   "from": [
+    930,
+    525
+   ],
+   "to": [
+    910,
+    525
+   ]
+  },
+  {
+   "id": "c642e89b368cef0a",
+   "net": "+5V",
+   "from": [
+    930,
+    535
+   ],
+   "to": [
+    910,
+    535
+   ]
+  },
+  {
+   "id": "4111180a5b9ec2c1",
+   "net": "AREF",
+   "from": [
+    930,
+    555
+   ],
+   "to": [
+    920,
+    555
+   ]
+  },
+  {
+   "id": "4b31df48981ff8f6",
+   "net": "GND",
+   "from": [
+    930,
+    565
+   ],
+   "to": [
+    920,
+    565
+   ]
+  }
+ ],
+ "why": "14-label x=930 column had irregular gaps [10,20,10,20,...]; label-only move splits the two irregular prefix pairs into 2-label columns (x=910 and x=920); remaining 10 labels x=930 have equal gap 10.",
+ "result": {
+  "wireCount": 79,
+  "componentCount": 13,
+  "labelCount": 91,
+  "netCount": 38,
+  "connCount": 137,
+  "drc": 0,
+  "blindFindings": 0,
+  "acceptVerdict": "PASS",
+  "netMapEqual": true,
+  "wiresEqual": true
+ },
+ "render": [
+  "design/shots/uno-e36-p3-full.png",
+  "design/shots/uno-e36-p3-labels.png"
+ ]
+}

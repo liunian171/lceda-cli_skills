@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lceda-pro.local/schemas/pipeline-run.schema.json",
+  "title": "lceda-pipeline-run-v1 — 流水线运行摘要（run_pipeline.py 输出）",
+  "description": "总编排 scripts/design/run_pipeline.py 写入 <out-dir>/pipeline-summary.json 的运行摘要：记录本次运行引用的 requirements / selection / wiring-plan / page-plan / 簇分配路径、关键计数（components、selectionNets、…、pages）以及每簇生成结果 generated[]（spec/src/js 路径、ok、errors、counts）。这是派生记录，不是新的设计输入；校验器在相关文档同传时会与同目录被引用文档做计数一致性检查（见 docs/generic-schematic-format.md §5.3）。",
+  "type": "object",
+  "required": [
+    "schema",
+    "requirements",
+    "selection",
+    "wiringPlan",
+    "pagePlan",
+    "clusterAssignment",
+    "components",
+    "selectionNets",
+    "selectionUnresolved",
+    "clusters",
+    "wiredNets",
+    "wiringUnresolved",
+    "wiringCrossings",
+    "pages",
+    "generated"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lceda-pipeline-run-v1",
+      "description": "固定为 lceda-pipeline-run-v1。"
+    },
+    "requirements": {
+      "type": ["string", "null"],
+      "description": "requirements 文档路径（run_pipeline.py --requirements 的原样记录：相对 cwd 或绝对路径）；未记录时为 null。"
+    },
+    "selection": {
+      "type": "string",
+      "minLength": 1,
+      "description": "写出的 selection 文档路径（相对 out-dir，如 \"selection.json\"）。"
+    },
+    "wiringPlan": {
+      "type": "string",
+      "minLength": 1,
+      "description": "写出的 wiring-plan 文档路径（相对 out-dir，如 \"wiring-plan.json\"）。"
+    },
+    "pagePlan": {
+      "type": "string",
+      "minLength": 1,
+      "description": "写出的 page-plan 文档路径（相对 out-dir，如 \"page-plan.json\"）。"
+    },
+    "clusterAssignment": {
+      "type": ["string", "null"],
+      "description": "可选：簇分配文件路径（run_pipeline.py --cluster-assign）；未使用簇分配时为 null。"
+    },
+    "components": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "selection.components 的数量。"
+    },
+    "selectionNets": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "selection.nets 的数量（未提供 nets 时为 0）。"
+    },
+    "selectionUnresolved": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "selection.unresolved 的数量。"
+    },
+    "clusters": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "wiring-plan.clusters 的数量。"
+    },
+    "wiredNets": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "wiring-plan.summary.wired_nets：各簇 nets 条目数之和（同一全局网络跨多簇会各计一次）；wiring-plan 无 summary 时为 null。"
+    },
+    "wiringUnresolved": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "wiring-plan.unresolved 的数量。"
+    },
+    "wiringCrossings": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "wiring-plan.summary.crossings：异网正交交叉（无节点）数量；wiring-plan 无 summary 时为 null。"
+    },
+    "pages": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "page-plan.pages 的数量。"
+    },
+    "generated": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/generatedItem" },
+      "description": "每簇生成结果（顺序与 wiring-plan.clusters 一致，可因 --cluster 过滤 / --no-js 而少于 clusters 或为空数组）。"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "generatedItem": {
+      "type": "object",
+      "required": ["id", "spec", "src", "js", "ok", "errors", "counts"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "簇 id 的字符串形式（与 wiring-plan.clusters[].id 对应）；在 generated[] 内唯一。"
+        },
+        "spec": {
+          "type": "string",
+          "minLength": 1,
+          "description": "写出的 cluster-spec JSON 路径（<out-dir>/clusters/<id>.json）。"
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "生成的 .src.js 路径（<out-dir>/clusters/<id>.src.js）。"
+        },
+        "js": {
+          "type": ["string", "null"],
+          "description": "compose 后的 .js 路径（<out-dir>/clusters/<id>.js）；--no-compose / --no-js 时为 null。"
+        },
+        "ok": {
+          "type": "boolean",
+          "description": "该簇生成是否成功（生成期断言 errors 为空且 compose 成功）。"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              { "type": "object" }
+            ]
+          },
+          "description": "生成期错误列表（对象形如 {rule, msg}，字符串亦可）；ok=true 时通常为空数组。"
+        },
+        "counts": {
+          "type": ["object", "null"],
+          "description": "该簇规格的计数 {components, wireGroups, segments, flags, labels}；生成失败时可为 null。",
+          "properties": {
+            "components": { "type": "integer", "minimum": 0 },
+            "wireGroups": { "type": "integer", "minimum": 0 },
+            "segments": { "type": "integer", "minimum": 0 },
+            "flags": { "type": "integer", "minimum": 0 },
+            "labels": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

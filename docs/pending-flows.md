@@ -412,7 +412,17 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 **现象**（只登记，不修复）：B 机重新导入后四页只读复核，P1/P2/P4 `round-accept` PASS；P3 唯一 FAIL 是 blind B4：x≈930 列 `D13,+5V,AREF,GND,A0,A1,A2,A3,A4,A5,RESET,D0,D1,D2` 的 y gaps `[10,20,10,20,…]`。该问题在导入前 `design/local-migration/baseline-P3.json` 同样存在（同一列、同一 gaps），**不是本次导入回归**；`netMap`/wires 与基线全等，DRC 仍 1 warn `ATTRMATCHCODE`。
 
 **出处**：`design/local-migration/recheck-20261220-P3.json`、`recheck-20261220-summary.json`、`docs/log.md` L-071。
-**引出待解决流程**：**E36 · P3 标签列对齐（存量 B4）**——状态：**未开始 · 不自动执行**。
+**引出待解决流程**：**E36 · P3 标签列对齐（存量 B4）**——**L-075 已收口**：仅移动 4 个标签（D13/+5V→x=910，AREF/GND→x=920，其余 10 个保留 x=930 等距列），y 不变、仍在各自导线上；`after-e36-P3` DRC 0，blind B1~B5 全 0，`round-accept --max-drc 0` PASS，`netMap`/wires 与 `after-e34-P3` 全等，`renderRegion` 目检通过；未移动器件/导线。状态：**已完成（L-075）**。
+
+---
+
+## S. 通用簇级流水线（2026-12-20，L-075）
+
+### B-18 · 通用流水线真实 EDA 写入与密集布线限制 → E38 后续
+
+**现象**（只登记，不修复）：T1~T5 的通用流水线已完成离线开发与 mock EDA 测试，但 `cluster_generator.py` 生成的 apply JS 尚未在真实 `lceda-pro` 会话执行；`selection_to_wiring.py` 在密集/大簇上允许 Tier-2 无节点异网正交交叉（UNO-like 8 簇 54 crossings 记 warning，`ldo-led` 3 crossings），只保证不短路/不重叠/连通，不保证零交叉；catalog 的 package/footprint 缺证据时为 null；真实 EDA 的 `AnalogGround`/`ProtectGround` 仍未实测（E26）。
+**出处**：`scripts/design/README.md`、`docs/generic-schematic-format.md` §5.4/§7.4、`examples/pipeline/*/pipeline-summary.json`、`tests/test_cluster_generator.py`（mock EDA）、L-075。
+**引出后续**：E38 的真实副本 apply 验收与 E37 USB 拓展坞试点前，必须先按 `snapshot → apply → 回读 → DRC → gate` 在副本验证；不要直接把生成 JS 当已落盘结果。
 
 ---
 
@@ -430,4 +440,4 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 - **B-11 / E30（P2 c4/c5）已收口**：`design/uno-c4c5-accept.json` PASS，B3=0；final snapshot `local-after-e30-p2.json`（15 wire/55 API seg/21 comp/24 label/38 net/137 conn/DRC1 warn）；图见 `design/shots/uno-e30-*`。
 - **B-12 / E31（C1/C6 竖放）已收口**：`design/uno-c1c6-accept.json` PASS，blind B4=0；final snapshot `local-after-e31-p1.json`（25 wire/47 API seg/20 comp/32 label/38 net/137 conn/DRC1 warn）；图见 `design/shots/uno-e31-*`。
 - **B-13 / E32（共享断言/模板）已完成**：`scripts/lib/preflight.js` + `preflight.test.cjs` PASS + composer + template。
-- **B-14 / E34** 根因已定位（L-071），原件未改；本地 DRC 1 warn 仍作为基线，通过 `round-accept --max-drc 1` 验收；是否修 `Name` 属性待用户决定。
+- **B-14 / E34** L-072 已修：C6/C7 `Name`→`={Value}`，四页 DRC 0，netMap/wires 全等；证据 `e34-apply-result.json`、`after-e34-P*`。B-15/E35 采用 `--lenient` 口径。B-16/E36 L-075 已收口。

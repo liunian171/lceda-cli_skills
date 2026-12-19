@@ -1,0 +1,33 @@
+{
+  "schema": "lceda-pipeline-run-v1",
+  "requirements": "examples\\pipeline\\ldo-led\\requirements.json",
+  "selection": "selection.json",
+  "wiringPlan": "wiring-plan.json",
+  "pagePlan": "page-plan.json",
+  "clusterAssignment": null,
+  "components": 5,
+  "selectionNets": 4,
+  "selectionUnresolved": 0,
+  "clusters": 1,
+  "wiredNets": 4,
+  "wiringUnresolved": 0,
+  "wiringCrossings": 3,
+  "pages": 1,
+  "generated": [
+    {
+      "id": "c1",
+      "spec": "examples\\pipeline\\ldo-led\\clusters\\c1.json",
+      "src": "examples\\pipeline\\ldo-led\\clusters\\c1.src.js",
+      "js": "examples\\pipeline\\ldo-led\\clusters\\c1.js",
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "components": 5,
+        "wireGroups": 4,
+        "segments": 30,
+        "flags": 3,
+        "labels": 1
+      }
+    }
+  ]
+}

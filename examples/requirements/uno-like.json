@@ -1,0 +1,636 @@
+{
+  "schema": "lceda-requirements-v1",
+  "id": "req-uno-like-r3",
+  "title": "UNO-like ATmega328P minimal system board",
+  "text": "A generic Arduino UNO R3-like minimal system board: USB-C 5V input with CC pull-downs and series resistors, CH340C USB-UART bridge, ATmega328P-AU main controller with a 16MHz crystal and 22pF load capacitors, AMS1117-3.3 LDO with 10uF bulk capacitors, 100nF decoupling (CH_V3, AREF, reset coupling, MCU +5V), a reset button with 10k pull-up and 100nF coupling capacitor, power and D13 status LEDs with 1k current-limit resistors, an SS14 power-path diode, and UNO R3 expansion headers (2x 8-pin, 1x 6-pin, 1x 10-pin, 1x 2x3 ICSP). The connections block is the real UNO R3 netlist from design/uno-plan.json (38 nets / 137 pin members); functions are ordered so deterministic ref allocation reproduces the real UNO R3 reference designators (C3/C4 = 22pF on XTAL1/XTAL2, C8/C9 = 100nF on +5V).",
+  "power": {
+    "input": "USB-C VBUS 5V",
+    "rails": [
+      {
+        "name": "+5V",
+        "voltage": 5.0,
+        "source": "USB-C VBUS; VIN via D1"
+      },
+      {
+        "name": "+3V3",
+        "voltage": 3.3,
+        "source": "U3 AMS1117-3.3 from +5V"
+      },
+      {
+        "name": "GND",
+        "voltage": 0,
+        "source": "common ground; Ground netflag symbols on the schematic"
+      }
+    ],
+    "notes": "VIN is the raw/external input rail (D1.1, J2.8). CH_V3 is the CH340C internal 3.3V node. AREF is decoupled to GND."
+  },
+  "functions": [
+    {
+      "id": "usb-c-port",
+      "kind": "usb_c_connector",
+      "qty": 1,
+      "params": {
+        "connector": "USB-C",
+        "pins": 16,
+        "note": "J1: USB-C 16P receptacle, USB 2.0 data pairs"
+      }
+    },
+    {
+      "id": "main-mcu",
+      "kind": "mcu",
+      "qty": 1,
+      "params": {
+        "family": "ATmega328P",
+        "note": "U1: main controller, 32 pins"
+      }
+    },
+    {
+      "id": "usb-uart",
+      "kind": "usb_uart_bridge",
+      "qty": 1,
+      "params": {
+        "interface": "USB-UART",
+        "note": "U2: CH340C USB-to-UART bridge"
+      }
+    },
+    {
+      "id": "power-ldo",
+      "kind": "ldo",
+      "qty": 1,
+      "params": {
+        "voltage": "3.3V",
+        "note": "U3: 5V -> 3.3V LDO"
+      }
+    },
+    {
+      "id": "ch340c-v3-decoupling",
+      "kind": "decoupling",
+      "qty": 1,
+      "params": {
+        "value": "100nF",
+        "note": "C1: CH_V3 internal LDO decoupling for the CH340C USB-UART bridge"
+      }
+    },
+    {
+      "id": "aref-decoupling",
+      "kind": "decoupling",
+      "qty": 1,
+      "params": {
+        "value": "100nF",
+        "note": "C2: AREF decoupling for the MCU"
+      }
+    },
+    {
+      "id": "crystal-load-caps",
+      "kind": "crystal_load_caps",
+      "qty": 2,
+      "params": {
+        "value": "22pF",
+        "note": "C3/C4: XTAL1/XTAL2 load capacitors for the 16MHz crystal"
+      }
+    },
+    {
+      "id": "reset-coupling",
+      "kind": "decoupling",
+      "qty": 1,
+      "params": {
+        "value": "100nF",
+        "note": "C5: DTR -> RESET auto-reset coupling capacitor"
+      }
+    },
+    {
+      "id": "rail-bulk-10u",
+      "kind": "decoupling",
+      "qty": 2,
+      "params": {
+        "value": "10uF",
+        "note": "C6: +5V VCC decoupling for CH340C; C7: +3V3 output filter for the LDO"
+      }
+    },
+    {
+      "id": "mcu-5v-decoupling",
+      "kind": "decoupling",
+      "qty": 2,
+      "params": {
+        "value": "100nF",
+        "note": "C8/C9: +5V decoupling for the ATmega328P-AU"
+      }
+    },
+    {
+      "id": "status-led-power",
+      "kind": "status_led",
+      "qty": 1,
+      "params": {
+        "color": "green",
+        "note": "LED1: power indicator LED"
+      }
+    },
+    {
+      "id": "status-led-d13",
+      "kind": "status_led",
+      "qty": 1,
+      "params": {
+        "color": "yellow",
+        "note": "LED2: D13 user LED"
+      }
+    },
+    {
+      "id": "reset-switch",
+      "kind": "reset_button",
+      "qty": 1,
+      "params": {
+        "note": "SW1: tactile reset button"
+      }
+    },
+    {
+      "id": "crystal-16mhz",
+      "kind": "crystal",
+      "qty": 1,
+      "params": {
+        "frequency": "16MHz",
+        "note": "Y1: MCU clock crystal"
+      }
+    },
+    {
+      "id": "usb-series-resistors",
+      "kind": "usb_series_resistors",
+      "qty": 2,
+      "params": {
+        "value": "22Ω",
+        "note": "R1/R2: USB D+/D- series resistors"
+      }
+    },
+    {
+      "id": "usb-cc-resistors",
+      "kind": "usb_cc_resistors",
+      "qty": 2,
+      "params": {
+        "value": "5.1kΩ",
+        "note": "R3/R4: USB-C CC1/CC2 pull-down resistors"
+      }
+    },
+    {
+      "id": "reset-pullup",
+      "kind": "reset_pullup",
+      "qty": 1,
+      "params": {
+        "value": "10kΩ",
+        "note": "R5: RESET pull-up resistor"
+      }
+    },
+    {
+      "id": "led-resistors",
+      "kind": "led_resistor",
+      "qty": 2,
+      "params": {
+        "value": "1kΩ",
+        "note": "R6/R7: PWR and D13 LED current-limit resistors"
+      }
+    },
+    {
+      "id": "vin-diode",
+      "kind": "diode",
+      "qty": 1,
+      "params": {
+        "part": "SS14",
+        "note": "D1: VIN -> +5V power-path diode"
+      }
+    },
+    {
+      "id": "header-d8-a",
+      "kind": "header",
+      "qty": 1,
+      "params": {
+        "pins": 8,
+        "rows": 1,
+        "note": "J2: UNO digital header (D0-D7)"
+      }
+    },
+    {
+      "id": "header-a6",
+      "kind": "header",
+      "qty": 1,
+      "params": {
+        "pins": 6,
+        "rows": 1,
+        "note": "J3: UNO analog header (A0-A5)"
+      }
+    },
+    {
+      "id": "header-d8-b",
+      "kind": "header",
+      "qty": 1,
+      "params": {
+        "pins": 8,
+        "rows": 1,
+        "note": "J4: UNO digital header (D8-D13 + power)"
+      }
+    },
+    {
+      "id": "header-p10",
+      "kind": "header",
+      "qty": 1,
+      "params": {
+        "pins": 10,
+        "rows": 1,
+        "note": "J5: UNO power/analog header"
+      }
+    },
+    {
+      "id": "header-icsp",
+      "kind": "header",
+      "qty": 1,
+      "params": {
+        "layout": "2x3",
+        "note": "J6: ICSP 2x3 header"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "usb-c",
+      "name": "USB-C 16P device port",
+      "kind": "usb",
+      "signals": [
+        "VBUS",
+        "GND",
+        "D+",
+        "D-",
+        "CC1",
+        "CC2"
+      ]
+    },
+    {
+      "id": "usb-uart",
+      "name": "CH340C USB-UART bridge",
+      "kind": "uart",
+      "signals": [
+        "TXD",
+        "RXD",
+        "DTR"
+      ]
+    },
+    {
+      "id": "uno-headers",
+      "name": "UNO R3 expansion headers",
+      "kind": "gpio",
+      "signals": [
+        "D0-D13",
+        "A0-A5",
+        "RESET",
+        "+5V",
+        "+3V3",
+        "VIN",
+        "GND"
+      ]
+    },
+    {
+      "id": "icsp",
+      "name": "2x3 ICSP header",
+      "kind": "spi",
+      "signals": [
+        "D11",
+        "D12",
+        "D13",
+        "RESET",
+        "+5V",
+        "GND"
+      ]
+    }
+  ],
+  "constraints": {
+    "supplier": "LCSC",
+    "referenceDesignatorStyle": "prefix-number",
+    "allowSubstitution": false,
+    "reservedRefs": []
+  },
+  "connections": [
+    {
+      "name": "GND",
+      "members": [
+        "U1.3",
+        "U1.5",
+        "U1.21",
+        "U2.1",
+        "U3.1",
+        "J1.A1B12",
+        "J1.B1A12",
+        "J1.1",
+        "J1.2",
+        "J1.3",
+        "J1.4",
+        "R3.2",
+        "R4.2",
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "C4.2",
+        "C6.2",
+        "C7.2",
+        "C8.2",
+        "C9.2",
+        "LED1.1",
+        "LED2.2",
+        "SW1.4",
+        "SW1.3",
+        "J2.6",
+        "J2.7",
+        "J5.7",
+        "J6.6"
+      ]
+    },
+    {
+      "name": "+5V",
+      "members": [
+        "U1.4",
+        "U1.6",
+        "U1.18",
+        "U2.16",
+        "U3.3",
+        "J1.A4B9",
+        "J1.B4A9",
+        "R5.2",
+        "R6.1",
+        "C6.1",
+        "C8.1",
+        "C9.1",
+        "D1.2",
+        "J2.2",
+        "J2.5",
+        "J6.2"
+      ]
+    },
+    {
+      "name": "+3V3",
+      "members": [
+        "U3.2",
+        "U3.4",
+        "C7.1",
+        "J2.4"
+      ]
+    },
+    {
+      "name": "VIN",
+      "members": [
+        "D1.1",
+        "J2.8"
+      ]
+    },
+    {
+      "name": "RESET",
+      "members": [
+        "U1.29",
+        "R5.1",
+        "C5.2",
+        "SW1.1",
+        "SW1.2",
+        "J2.3",
+        "J6.5"
+      ]
+    },
+    {
+      "name": "DTR",
+      "members": [
+        "U2.13",
+        "C5.1"
+      ]
+    },
+    {
+      "name": "CH_V3",
+      "members": [
+        "U2.4",
+        "C1.1"
+      ]
+    },
+    {
+      "name": "AREF",
+      "members": [
+        "U1.20",
+        "C2.1",
+        "J5.8"
+      ]
+    },
+    {
+      "name": "XTAL1",
+      "members": [
+        "U1.7",
+        "Y1.1",
+        "C3.1"
+      ]
+    },
+    {
+      "name": "XTAL2",
+      "members": [
+        "U1.8",
+        "Y1.2",
+        "C4.1"
+      ]
+    },
+    {
+      "name": "USB_DP",
+      "members": [
+        "J1.A6",
+        "J1.B6",
+        "R1.1"
+      ]
+    },
+    {
+      "name": "USB_DN",
+      "members": [
+        "J1.A7",
+        "J1.B7",
+        "R2.1"
+      ]
+    },
+    {
+      "name": "UD_P",
+      "members": [
+        "R1.2",
+        "U2.5"
+      ]
+    },
+    {
+      "name": "UD_N",
+      "members": [
+        "R2.2",
+        "U2.6"
+      ]
+    },
+    {
+      "name": "CC1",
+      "members": [
+        "J1.A5",
+        "R3.1"
+      ]
+    },
+    {
+      "name": "CC2",
+      "members": [
+        "J1.B5",
+        "R4.1"
+      ]
+    },
+    {
+      "name": "PWR_LED",
+      "members": [
+        "R6.2",
+        "LED1.2"
+      ]
+    },
+    {
+      "name": "D13_LED",
+      "members": [
+        "R7.2",
+        "LED2.1"
+      ]
+    },
+    {
+      "name": "D0",
+      "members": [
+        "U1.30",
+        "U2.2",
+        "J4.1"
+      ]
+    },
+    {
+      "name": "D1",
+      "members": [
+        "U1.31",
+        "U2.3",
+        "J4.2"
+      ]
+    },
+    {
+      "name": "D2",
+      "members": [
+        "U1.32",
+        "J4.3"
+      ]
+    },
+    {
+      "name": "D3",
+      "members": [
+        "U1.1",
+        "J4.4"
+      ]
+    },
+    {
+      "name": "D4",
+      "members": [
+        "U1.2",
+        "J4.5"
+      ]
+    },
+    {
+      "name": "D5",
+      "members": [
+        "U1.9",
+        "J4.6"
+      ]
+    },
+    {
+      "name": "D6",
+      "members": [
+        "U1.10",
+        "J4.7"
+      ]
+    },
+    {
+      "name": "D7",
+      "members": [
+        "U1.11",
+        "J4.8"
+      ]
+    },
+    {
+      "name": "D8",
+      "members": [
+        "U1.12",
+        "J5.1"
+      ]
+    },
+    {
+      "name": "D9",
+      "members": [
+        "U1.13",
+        "J5.2"
+      ]
+    },
+    {
+      "name": "D10",
+      "members": [
+        "U1.14",
+        "J5.3"
+      ]
+    },
+    {
+      "name": "D11",
+      "members": [
+        "U1.15",
+        "J5.4",
+        "J6.4"
+      ]
+    },
+    {
+      "name": "D12",
+      "members": [
+        "U1.16",
+        "J5.5",
+        "J6.1"
+      ]
+    },
+    {
+      "name": "D13",
+      "members": [
+        "U1.17",
+        "J5.6",
+        "J6.3",
+        "R7.1"
+      ]
+    },
+    {
+      "name": "A0",
+      "members": [
+        "U1.23",
+        "J3.1"
+      ]
+    },
+    {
+      "name": "A1",
+      "members": [
+        "U1.24",
+        "J3.2"
+      ]
+    },
+    {
+      "name": "A2",
+      "members": [
+        "U1.25",
+        "J3.3"
+      ]
+    },
+    {
+      "name": "A3",
+      "members": [
+        "U1.26",
+        "J3.4"
+      ]
+    },
+    {
+      "name": "A4",
+      "members": [
+        "U1.27",
+        "J3.5",
+        "J5.9"
+      ]
+    },
+    {
+      "name": "A5",
+      "members": [
+        "U1.28",
+        "J3.6",
+        "J5.10"
+      ]
+    }
+  ]
+}

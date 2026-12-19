@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lceda-pro.local/schemas/cluster-spec.schema.json",
+  "title": "lceda-cluster-spec-v1 — 单功能簇的器件/网络/走线/符号/标签规格",
+  "description": "一个功能簇的完整、可生成规格：器件与相对引脚、网络成员、正交走线（5 栅格）、netflag 与网络标签。簇级生成器（cluster generator）直接消费本对象；wiring-plan.clusters[] 内嵌同一对象。语义约束由 scripts/design/schema_validate.py 检查：5 栅格、正交、连通树、net 成员指向 component.pin、引脚唯一、flag 落在同网导线端点等。",
+  "type": "object",
+  "required": ["schema", "id", "name", "page", "pageName", "box", "components", "nets", "wires", "flags", "labels"],
+  "properties": {
+    "schema": {
+      "const": "lceda-cluster-spec-v1",
+      "description": "固定为 lceda-cluster-spec-v1；wiring-plan.clusters[] 内嵌的每个簇也必须带此字段。"
+    },
+    "id": {
+      "type": ["string", "integer"],
+      "minLength": 1,
+      "minimum": 1,
+      "description": "簇 ID（字符串如 \"usb-c\"，或整数如 1）；在 wiring-plan 内唯一。"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "簇名称（如 \"USB-C 输入\"）；page-plan.pages[].clusters 可按 id 或 name 引用。"
+    },
+    "page": {
+      "type": ["integer", "string"],
+      "minimum": 1,
+      "minLength": 1,
+      "description": "所在页：1-based 页号（1、2…）或页标签（\"P1\"、\"P2\"…）。"
+    },
+    "pageName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "所在页名称（如 \"USB-C输入与主控\"）；同一 page 的簇应使用同一 pageName。"
+    },
+    "projectId": {
+      "type": ["string", "null"],
+      "description": "可选：目标工程 UUID/ID。"
+    },
+    "pageUuid": {
+      "type": ["string", "null"],
+      "description": "可选：目标图页 UUID（已存在页时）。"
+    },
+    "schematicName": {
+      "type": ["string", "null"],
+      "description": "可选：原理图/图页标题。"
+    },
+    "box": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number" },
+      "description": "分区框 [x1,y1,x2,y2]，x2>x1 且 y2>y1；框坐标不要求 5 栅格（UNO 实测有 .5 值）。框内留白/不越框由校验器以 warning 提示。"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/component" },
+      "description": "簇内器件；ref 全簇唯一，锚点 x,y 落 5 栅格。"
+    },
+    "nets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/net" },
+      "description": "簇内网络定义 [{name, members:[\"J1.1\",...]}]；wire/flag/label 的 net 必须在此声明。"
+    },
+    "wires": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/wire" },
+      "description": "导线组：每个元素是一条物理连通的树（段之间共享端点），端点落 5 栅格且正交；同一 net 可有多个 wire 条目（彼此独立的树/桩线）。"
+    },
+    "flags": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/flag" },
+      "description": "netflag 符号（Power/Ground/AnalogGround/ProtectGround）；锚点必须是同网导线端点，且不得与器件引脚坐标重合。"
+    },
+    "labels": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/label" },
+      "description": "网络标签（文本 Name）；锚点落 5 栅格，不得两两重合。"
+    },
+    "title": {
+      "type": "string",
+      "description": "可选：簇标题/注释。"
+    },
+    "notes": {
+      "type": ["array", "string"],
+      "description": "可选：备注。"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "component": {
+      "type": "object",
+      "required": ["ref", "partKey", "name", "x", "y", "rotation", "pins"],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "位号（如 U1、R1、J1）；全簇唯一。"
+        },
+        "partKey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "器件目录键（与 selection.components[].partKey 对应）。"
+        },
+        "lcsc": {
+          "type": ["string", "null"],
+          "description": "立创编号；未知写 null（示例占位 C000000 必须明确标注）。"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "器件名/型号。"
+        },
+        "x": {
+          "type": "number",
+          "description": "器件锚点页面 x（必须落 5 栅格）。"
+        },
+        "y": {
+          "type": "number",
+          "description": "器件锚点页面 y（必须落 5 栅格）。"
+        },
+        "rotation": {
+          "enum": [0, 90, 180, 270],
+          "description": "器件旋转角度。"
+        },
+        "role": {
+          "type": "string",
+          "description": "可选：功能角色。"
+        },
+        "pins": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/pin" },
+          "description": "引脚清单。pin.x/pin.y 是【未旋转的符号库偏移】（与 selection.pins、probeD 相同，不随 rotation 改写）；世界坐标 = 器件锚点 (x,y) + R_ccw(rotation)·(pin.x,pin.y)，R(90)(x,y)=(-y,x)、R(180)=(-x,-y)、R(270)=(y,-x)。该约定已用 design/uno-mp-geom-v6-virtual.json 的 150 个实测引脚验证（C5 @(420,570) rot270，pin1 相对 (-20,0) → 世界 (420,590)）。n 在器件内唯一。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "pin": {
+      "type": "object",
+      "required": ["n", "x", "y"],
+      "properties": {
+        "n": {
+          "type": "string",
+          "minLength": 1,
+          "description": "引脚号（如 \"1\"、\"A1B12\"）。"
+        },
+        "name": {
+          "type": ["string", "null"],
+          "description": "可选：引脚名。"
+        },
+        "x": {
+          "type": "number",
+          "description": "未旋转符号帧中相对器件锚点的 x 偏移（旋转由器件 rotation 承担）。"
+        },
+        "y": {
+          "type": "number",
+          "description": "未旋转符号帧中相对器件锚点的 y 偏移（旋转由器件 rotation 承担）。"
+        },
+        "side": {
+          "enum": ["left", "right", "top", "bottom", null],
+          "description": "可选：引脚朝向。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "net": {
+      "type": "object",
+      "required": ["name", "members"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "网络名（与原理图全局网络名一致；跨页不得改名）。"
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/member" },
+          "description": "成员列表：位号.引脚 字符串；必须指向本簇 components 中存在的引脚，且同一引脚只能属于一个 net。"
+        },
+        "type": {
+          "type": "string",
+          "description": "可选：网络类别（power/ground/signal/bus…）。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "member": {
+      "type": "string",
+      "pattern": "^[^.\\s]+\\.[^.\\s]+$",
+      "description": "位号.引脚（如 J1.1、U1.16）。"
+    },
+    "wire": {
+      "type": "object",
+      "required": ["key", "net", "segments"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "导线组键；在 wires[] 内唯一。"
+        },
+        "net": {
+          "type": "string",
+          "minLength": 1,
+          "description": "所属网络；必须在 nets[] 中声明。"
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/segment" },
+          "description": "正交线段列表 [[x1,y1,x2,y2],...]；一条 wire 的所有段必须通过共享端点连成一棵无环树。"
+        },
+        "showName": {
+          "type": "boolean",
+          "description": "可选：是否显示该导线组的 Name（默认由生成器决定；每棵物理树恰 1 个隐藏 Name，信号标签见 labels）。"
+        },
+        "labelAt": {
+          "type": ["object", "null"],
+          "description": "可选：生成器提示——标签锚点 {x,y,rot}。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "segment": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number" },
+      "description": "线段 [x1,y1,x2,y2]；端点落 5 栅格，x1==x2 或 y1==y2（正交），长度 >0。"
+    },
+    "flag": {
+      "type": "object",
+      "required": ["key", "type", "net", "x", "y", "rot", "showName"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "符号键；在 flags[] 内唯一。"
+        },
+        "type": {
+          "enum": ["Power", "Ground", "AnalogGround", "ProtectGround"],
+          "description": "netflag 类型：电源 Power；地 Ground；模拟地 AnalogGround；保护地 ProtectGround。"
+        },
+        "net": {
+          "type": "string",
+          "minLength": 1,
+          "description": "目标网络名（= 符号 Global Net Name，逐字一致）；必须在 nets[] 中声明。"
+        },
+        "x": {
+          "type": "number",
+          "description": "符号锚点 x（5 栅格；必须是同网导线端点，不得与器件引脚重合）。"
+        },
+        "y": {
+          "type": "number",
+          "description": "符号锚点 y（5 栅格；必须是同网导线端点，不得与器件引脚重合）。"
+        },
+        "rot": {
+          "enum": [0, 90, 180, 270],
+          "description": "符号旋转：Power 朝上 rot=0、引脚在下；Ground 类朝下 rot=0、引脚在上（rot180 反向）。"
+        },
+        "showName": {
+          "type": "boolean",
+          "description": "是否显示符号 Name（Ground 需显式 true；Power 按页面规范）。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "label": {
+      "type": "object",
+      "required": ["net", "x", "y", "rot"],
+      "properties": {
+        "net": {
+          "type": "string",
+          "minLength": 1,
+          "description": "标签文本/网络名；必须在 nets[] 中声明。"
+        },
+        "x": {
+          "type": "number",
+          "description": "标签锚点 x（5 栅格）。"
+        },
+        "y": {
+          "type": "number",
+          "description": "标签锚点 y（5 栅格）。"
+        },
+        "rot": {
+          "enum": [0, 90, 180, 270],
+          "description": "标签旋转角度。"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

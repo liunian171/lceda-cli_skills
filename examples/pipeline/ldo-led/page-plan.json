@@ -1,0 +1,42 @@
+{
+  "schema": "lceda-cluster-to-pages-v1",
+  "project": {
+    "sourceProjectUuid": "unresolved"
+  },
+  "strategy": {
+    "pageCount": 1,
+    "maxClustersPerPage": 3,
+    "minClustersPerPage": 2,
+    "titleBlockPolicy": "only-detail-page",
+    "grouping": "pageHint",
+    "clusterCount": 1,
+    "crossPageNetCount": 0
+  },
+  "pages": [
+    {
+      "id": "P1",
+      "name": "Cluster 1",
+      "clusters": [
+        "Cluster 1"
+      ],
+      "clusterIds": [
+        "c1"
+      ],
+      "components": [
+        "U1",
+        "C1",
+        "C2",
+        "LED1",
+        "R1"
+      ],
+      "crossPageNets": [],
+      "showTitleBlock": false
+    }
+  ],
+  "expected": {
+    "netCount": 4,
+    "connCount": 12,
+    "drcTotal": 0
+  },
+  "crossPageNets": []
+}

@@ -1,0 +1,383 @@
+{
+  "schema": "lceda-selection-v1",
+  "id": "sel-ldo-led",
+  "requirementsId": "req-ldo-led",
+  "title": "5V 转 3.3V LDO + 状态指示",
+  "catalog": {
+    "schema": "lceda-parts-catalog-v1",
+    "version": "1.0.0",
+    "partCount": 20,
+    "path": "scripts/design/catalog/parts.json",
+    "sha256": "2a4f4bb2a17c4c9bcb8334cd21207b3d6711abb10ba71f3555562f776fca647b"
+  },
+  "components": [
+    {
+      "ref": "U1",
+      "partKey": "U_LDO",
+      "lcsc": "C2891839",
+      "mpn": "AMS1117-3.3",
+      "name": "AMS1117-3.3",
+      "value": "AMS1117-3.3",
+      "role": "ldo",
+      "reason": "LDO regulator with output voltage 3.3V -> catalog match U_LDO (AMS1117-3.3, LCSC C2891839).",
+      "confidence": 1.0,
+      "source": "design/uno-probeD.json#/value/devs/U_LDO",
+      "functionId": "u1",
+      "functionKind": "ldo",
+      "package": null,
+      "footprint": null,
+      "symbol": null,
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "symbolUuid": "f9bf0646a08f40bebd227f0a9ae9831c",
+      "bbox": {
+        "minX": -50,
+        "minY": -20,
+        "maxX": 40,
+        "maxY": 20
+      },
+      "pins": [
+        {
+          "n": "1",
+          "name": "ADJ(GND)",
+          "x": -60,
+          "y": 10,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "VOUT",
+          "x": -60,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "3",
+          "name": "VIN",
+          "x": -60,
+          "y": -10,
+          "side": "left"
+        },
+        {
+          "n": "4",
+          "name": "VOUT",
+          "x": 50,
+          "y": 0,
+          "side": "right"
+        }
+      ],
+      "tags": [
+        "ldo",
+        "regulator",
+        "3v3",
+        "3.3v",
+        "ams1117",
+        "ic",
+        "4-pin",
+        "power"
+      ]
+    },
+    {
+      "ref": "C1",
+      "partKey": "C_100N",
+      "lcsc": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "name": "CL10B104KB8NNNC",
+      "value": "100nF",
+      "role": "decoupling",
+      "reason": "decoupling capacitor with capacitance 100nF -> catalog match C_100N (CL10B104KB8NNNC, LCSC C1591).",
+      "confidence": 1.0,
+      "source": "design/uno-probeD.json#/value/devs/C_100N",
+      "functionId": "c1",
+      "functionKind": "decoupling",
+      "package": null,
+      "footprint": null,
+      "symbol": null,
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "symbolUuid": "7e4a3fa416de498785d4b983a65978c9",
+      "bbox": {
+        "minX": -10.5,
+        "minY": -8.5,
+        "maxX": 10.5,
+        "maxY": 8.5
+      },
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ],
+      "tags": [
+        "capacitor",
+        "mlcc",
+        "100nF",
+        "0.1uF",
+        "decoupling",
+        "bypass"
+      ]
+    },
+    {
+      "ref": "C2",
+      "partKey": "C_10U",
+      "lcsc": "C2922480",
+      "mpn": "CL21A106KAYNNNE",
+      "name": "CL21A106KAYNNNE_C2922480",
+      "value": "10uF",
+      "role": "decoupling",
+      "reason": "decoupling capacitor with capacitance 10uF -> catalog match C_10U (CL21A106KAYNNNE_C2922480, LCSC C2922480).",
+      "confidence": 1.0,
+      "source": "design/uno-probeD.json#/value/devs/C_10U",
+      "functionId": "c2",
+      "functionKind": "decoupling",
+      "package": null,
+      "footprint": null,
+      "symbol": null,
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "symbolUuid": "841bbec3fa914aa2bcab27f79f57117c",
+      "bbox": {
+        "minX": -10.5,
+        "minY": -8.5,
+        "maxX": 10.5,
+        "maxY": 8.5
+      },
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ],
+      "tags": [
+        "capacitor",
+        "mlcc",
+        "10uF",
+        "decoupling",
+        "bulk",
+        "filter"
+      ]
+    },
+    {
+      "ref": "LED1",
+      "partKey": "LED_G",
+      "lcsc": "C12624",
+      "mpn": "KT-0603G",
+      "name": "KT-0603G",
+      "value": "KT-0603G",
+      "role": "status_led",
+      "reason": "status LED with color green -> catalog match LED_G (KT-0603G, LCSC C12624).",
+      "confidence": 1.0,
+      "source": "design/uno-probeD.json#/value/devs/LED_G",
+      "functionId": "led1",
+      "functionKind": "status_led",
+      "package": null,
+      "footprint": null,
+      "symbol": null,
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "symbolUuid": "f08da72b9d7f45febf4832ec10eadf2f",
+      "bbox": {
+        "minX": -15.5,
+        "minY": -17.5,
+        "maxX": 5.5,
+        "maxY": 8.5
+      },
+      "pins": [
+        {
+          "n": "2",
+          "name": "A",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "K",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ],
+      "tags": [
+        "led",
+        "green",
+        "indicator",
+        "status",
+        "0603"
+      ]
+    },
+    {
+      "ref": "R1",
+      "partKey": "R_1K",
+      "lcsc": "C21190",
+      "mpn": "0603WAF1001T5E",
+      "name": "0603WAF1001T5E",
+      "value": "1kΩ",
+      "role": "led_resistor",
+      "reason": "LED current-limit resistor with resistance 1k -> catalog match R_1K (0603WAF1001T5E, LCSC C21190).",
+      "confidence": 1.0,
+      "source": "design/uno-probeD.json#/value/devs/R_1K",
+      "functionId": "r1",
+      "functionKind": "led_resistor",
+      "package": null,
+      "footprint": null,
+      "symbol": null,
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "symbolUuid": "25bf754adc304483add0d0d9357319e3",
+      "bbox": {
+        "minX": -10,
+        "minY": -4,
+        "maxX": 10,
+        "maxY": 4
+      },
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ],
+      "tags": [
+        "resistor",
+        "1k",
+        "current-limit",
+        "led",
+        "0603"
+      ]
+    }
+  ],
+  "bom": [
+    {
+      "ref": "U1",
+      "partKey": "U_LDO",
+      "lcsc": "C2891839",
+      "name": "AMS1117-3.3",
+      "qty": 1,
+      "role": "ldo",
+      "reason": "LDO regulator with output voltage 3.3V -> catalog match U_LDO (AMS1117-3.3, LCSC C2891839)."
+    },
+    {
+      "ref": "C1",
+      "partKey": "C_100N",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "qty": 1,
+      "role": "decoupling",
+      "reason": "decoupling capacitor with capacitance 100nF -> catalog match C_100N (CL10B104KB8NNNC, LCSC C1591)."
+    },
+    {
+      "ref": "C2",
+      "partKey": "C_10U",
+      "lcsc": "C2922480",
+      "name": "CL21A106KAYNNNE_C2922480",
+      "qty": 1,
+      "role": "decoupling",
+      "reason": "decoupling capacitor with capacitance 10uF -> catalog match C_10U (CL21A106KAYNNNE_C2922480, LCSC C2922480)."
+    },
+    {
+      "ref": "LED1",
+      "partKey": "LED_G",
+      "lcsc": "C12624",
+      "name": "KT-0603G",
+      "qty": 1,
+      "role": "status_led",
+      "reason": "status LED with color green -> catalog match LED_G (KT-0603G, LCSC C12624)."
+    },
+    {
+      "ref": "R1",
+      "partKey": "R_1K",
+      "lcsc": "C21190",
+      "name": "0603WAF1001T5E",
+      "qty": 1,
+      "role": "led_resistor",
+      "reason": "LED current-limit resistor with resistance 1k -> catalog match R_1K (0603WAF1001T5E, LCSC C21190)."
+    }
+  ],
+  "nets": [
+    {
+      "name": "+5V",
+      "members": [
+        "U1.3",
+        "C1.1"
+      ]
+    },
+    {
+      "name": "+3V3",
+      "members": [
+        "U1.2",
+        "U1.4",
+        "C2.1",
+        "R1.2"
+      ]
+    },
+    {
+      "name": "GND",
+      "members": [
+        "U1.1",
+        "C1.2",
+        "C2.2",
+        "LED1.1"
+      ]
+    },
+    {
+      "name": "LED_A",
+      "members": [
+        "R1.1",
+        "LED1.2"
+      ]
+    }
+  ],
+  "unresolved": [],
+  "assumptions": [
+    "Selection is derived only from the catalog (LCSC codes, names, UUIDs, bboxes and pins are copied from existing UNO R3 repo evidence); no part numbers or specifications were invented.",
+    "All catalog parts have package=null and footprint=null because the repo evidence contains no footprint/package data; confirm footprint mappings in the EDA library before schematic/PCB placement.",
+    "Reference designators are allocated deterministically in requirements.functions order using each catalog part's refPrefix; they are stable for a fixed input but do not necessarily match the original UNO R3 designators.",
+    "Electrical verification (voltage/tolerance/current ratings, ERC/DRC) is out of scope for this selection stage.",
+    "requirements.power and requirements.interfaces are carried as context only; part selection is driven by functions[].kind + params.",
+    "requirements.connections was validated against the selected components and catalog pins and passed through as nets[] (same net names and member order; invalid members are listed in unresolved[])."
+  ],
+  "summary": {
+    "functionCount": 5,
+    "functionsResolved": 5,
+    "functionsUnresolved": 0,
+    "componentCount": 5,
+    "bomLines": 5,
+    "bomQtyTotal": 5,
+    "netCount": 4,
+    "netMemberCount": 12,
+    "unresolvedCount": 0,
+    "assumptionCount": 6,
+    "partCounts": {
+      "U_LDO": 1,
+      "C_100N": 1,
+      "C_10U": 1,
+      "LED_G": 1,
+      "R_1K": 1
+    }
+  }
+}

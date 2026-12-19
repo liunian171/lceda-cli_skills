@@ -1,0 +1,307 @@
+{
+  "schema": "lceda-cluster-spec-v1",
+  "id": "4",
+  "name": "复位电路",
+  "page": "P2",
+  "pageName": "电源与复位指示",
+  "box": [
+    0,
+    0,
+    310,
+    155
+  ],
+  "components": [
+    {
+      "ref": "C5",
+      "partKey": "C_100N",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "x": 65,
+      "y": 75,
+      "rotation": 90,
+      "pins": [
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        }
+      ],
+      "kind": "cap",
+      "role": "decoupling"
+    },
+    {
+      "ref": "SW1",
+      "partKey": "SW",
+      "lcsc": "C318884",
+      "name": "TS-1187A-B-A-B",
+      "x": 145,
+      "y": 75,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "B",
+          "x": 20,
+          "y": 10,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "A",
+          "x": -20,
+          "y": 10,
+          "side": "left"
+        },
+        {
+          "n": "4",
+          "name": "D",
+          "x": 20,
+          "y": -20,
+          "side": "right"
+        },
+        {
+          "n": "3",
+          "name": "C",
+          "x": -20,
+          "y": -20,
+          "side": "left"
+        }
+      ],
+      "role": "reset_button"
+    },
+    {
+      "ref": "R5",
+      "partKey": "R_10K",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "x": 235,
+      "y": 60,
+      "rotation": 0,
+      "pins": [
+        {
+          "n": "2",
+          "name": "2",
+          "x": 20,
+          "y": 0,
+          "side": "right"
+        },
+        {
+          "n": "1",
+          "name": "1",
+          "x": -20,
+          "y": 0,
+          "side": "left"
+        }
+      ],
+      "kind": "resistor",
+      "role": "reset_pullup"
+    }
+  ],
+  "nets": [
+    {
+      "name": "GND",
+      "members": [
+        "SW1.4",
+        "SW1.3"
+      ]
+    },
+    {
+      "name": "+5V",
+      "members": [
+        "R5.2"
+      ]
+    },
+    {
+      "name": "RESET",
+      "members": [
+        "R5.1",
+        "C5.2",
+        "SW1.1",
+        "SW1.2"
+      ]
+    },
+    {
+      "name": "DTR",
+      "members": [
+        "C5.1"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "key": "wire-4-GND",
+      "net": "GND",
+      "segments": [
+        [
+          125,
+          50,
+          165,
+          50
+        ],
+        [
+          125,
+          50,
+          125,
+          55
+        ],
+        [
+          165,
+          50,
+          165,
+          55
+        ],
+        [
+          165,
+          55,
+          185,
+          55
+        ]
+      ]
+    },
+    {
+      "key": "wire-4-+5V",
+      "net": "+5V",
+      "segments": [
+        [
+          255,
+          60,
+          275,
+          60
+        ]
+      ]
+    },
+    {
+      "key": "wire-4-RESET",
+      "net": "RESET",
+      "segments": [
+        [
+          175,
+          60,
+          215,
+          60
+        ],
+        [
+          175,
+          60,
+          175,
+          65
+        ],
+        [
+          170,
+          65,
+          175,
+          65
+        ],
+        [
+          170,
+          65,
+          170,
+          85
+        ],
+        [
+          120,
+          85,
+          125,
+          85
+        ],
+        [
+          120,
+          85,
+          120,
+          100
+        ],
+        [
+          165,
+          85,
+          170,
+          85
+        ],
+        [
+          170,
+          85,
+          170,
+          105
+        ],
+        [
+          65,
+          95,
+          65,
+          100
+        ],
+        [
+          65,
+          100,
+          120,
+          100
+        ],
+        [
+          120,
+          100,
+          120,
+          105
+        ],
+        [
+          120,
+          105,
+          170,
+          105
+        ]
+      ]
+    },
+    {
+      "key": "wire-4-DTR",
+      "net": "DTR",
+      "segments": [
+        [
+          65,
+          35,
+          65,
+          55
+        ]
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "key": "flag-4-GND",
+      "type": "Ground",
+      "net": "GND",
+      "x": 185,
+      "y": 55,
+      "rot": 0,
+      "showName": true
+    },
+    {
+      "key": "flag-4-+5V",
+      "type": "Power",
+      "net": "+5V",
+      "x": 275,
+      "y": 60,
+      "rot": 0,
+      "showName": true
+    }
+  ],
+  "labels": [
+    {
+      "net": "RESET",
+      "x": 175,
+      "y": 60,
+      "rot": 0
+    },
+    {
+      "net": "DTR",
+      "x": 65,
+      "y": 35,
+      "rot": 0
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lceda-pro.local/schemas/connections.schema.json",
+  "title": "lceda-connections-v1 — 显式连接规格（独立网表文档）",
+  "description": "可选的独立连接规格（netlist）：nets[{name, members, type?}]。与 requirements.connections、selection.nets 及 cluster-spec.nets 使用同一 {name, members:[\"REF.pin\",...]} 约定，供 wiring 阶段（selection_to_wiring.py --connections）消费。语义与其它文档的 nets 相同：网络名唯一、成员为 位号.引脚、同一引脚至多属于一个网络。与 selection 一起传入时校验成员必须指向 selection 的 component.pin；与 wiring-plan 一起传入时校验网表是否被布线计划实现（不一致为 warning）。",
+  "type": "object",
+  "required": ["schema", "nets"],
+  "properties": {
+    "schema": {
+      "const": "lceda-connections-v1",
+      "description": "固定为 lceda-connections-v1。"
+    },
+    "title": {
+      "type": "string",
+      "description": "可选：标题/说明（如 \"Explicit connection spec for simple.selection.json\"）。"
+    },
+    "id": {
+      "type": "string",
+      "description": "可选：连接规格自身 ID。"
+    },
+    "description": {
+      "type": "string",
+      "description": "可选：更长的说明。"
+    },
+    "requirementsId": {
+      "type": "string",
+      "description": "可选：对应的 requirements.id（信息字段，便于溯源）。"
+    },
+    "nets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/net" },
+      "description": "连接规格的网络清单；每项 {name, members:[...], type?}。网络名唯一，每个引脚至多属于一个网络。"
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "可选：备注。"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "net": {
+      "type": "object",
+      "required": ["name", "members"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "网络名（与原理图全局网络名一致；不得在分页/布线时改名）。"
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/member" },
+          "description": "成员列表：位号.引脚 字符串（如 U1.1、J1.A1B12）；成员不得重复，同一引脚至多属于一个 net。"
+        },
+        "type": {
+          "type": "string",
+          "description": "可选：网络类别（自由词表，如 power、ground、signal、bus、clock）。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "member": {
+      "type": "string",
+      "pattern": "^[^.\\s]+\\.[^.\\s]+$",
+      "description": "位号.引脚（如 U1.1）；与 selection 一起校验时必须指向存在的 component.pin。"
+    }
+  }
+}

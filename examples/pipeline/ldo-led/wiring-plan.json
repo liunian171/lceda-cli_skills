@@ -1,0 +1,511 @@
+{
+  "schema": "lceda-wiring-plan-v1",
+  "clusters": [
+    {
+      "schema": "lceda-cluster-spec-v1",
+      "id": "c1",
+      "name": "Cluster 1",
+      "page": 1,
+      "pageName": "Cluster 1",
+      "box": [
+        0,
+        0,
+        360,
+        230
+      ],
+      "components": [
+        {
+          "ref": "U1",
+          "partKey": "U_LDO",
+          "lcsc": "C2891839",
+          "name": "AMS1117-3.3",
+          "x": 115,
+          "y": 75,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "1",
+              "name": "ADJ(GND)",
+              "x": -60,
+              "y": 10,
+              "side": "left"
+            },
+            {
+              "n": "2",
+              "name": "VOUT",
+              "x": -60,
+              "y": 0,
+              "side": "left"
+            },
+            {
+              "n": "3",
+              "name": "VIN",
+              "x": -60,
+              "y": -10,
+              "side": "left"
+            },
+            {
+              "n": "4",
+              "name": "VOUT",
+              "x": 50,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "role": "ldo"
+        },
+        {
+          "ref": "C1",
+          "partKey": "C_100N",
+          "lcsc": "C1591",
+          "name": "CL10B104KB8NNNC",
+          "x": 225,
+          "y": 75,
+          "rotation": 90,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": -20,
+              "y": 0,
+              "side": "left"
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 20,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "kind": "cap",
+          "role": "decoupling"
+        },
+        {
+          "ref": "C2",
+          "partKey": "C_10U",
+          "lcsc": "C2922480",
+          "name": "CL21A106KAYNNNE_C2922480",
+          "x": 295,
+          "y": 75,
+          "rotation": 90,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": -20,
+              "y": 0,
+              "side": "left"
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 20,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "kind": "cap",
+          "role": "decoupling"
+        },
+        {
+          "ref": "LED1",
+          "partKey": "LED_G",
+          "lcsc": "C12624",
+          "name": "KT-0603G",
+          "x": 75,
+          "y": 165,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "2",
+              "name": "A",
+              "x": 20,
+              "y": 0,
+              "side": "right"
+            },
+            {
+              "n": "1",
+              "name": "K",
+              "x": -20,
+              "y": 0,
+              "side": "left"
+            }
+          ],
+          "kind": "led",
+          "role": "status_led"
+        },
+        {
+          "ref": "R1",
+          "partKey": "R_1K",
+          "lcsc": "C21190",
+          "name": "0603WAF1001T5E",
+          "x": 165,
+          "y": 150,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "2",
+              "name": "2",
+              "x": 20,
+              "y": 0,
+              "side": "right"
+            },
+            {
+              "n": "1",
+              "name": "1",
+              "x": -20,
+              "y": 0,
+              "side": "left"
+            }
+          ],
+          "kind": "resistor",
+          "role": "led_resistor"
+        }
+      ],
+      "nets": [
+        {
+          "name": "+5V",
+          "members": [
+            "U1.3",
+            "C1.1"
+          ]
+        },
+        {
+          "name": "+3V3",
+          "members": [
+            "U1.2",
+            "U1.4",
+            "C2.1",
+            "R1.2"
+          ]
+        },
+        {
+          "name": "GND",
+          "members": [
+            "U1.1",
+            "C1.2",
+            "C2.2",
+            "LED1.1"
+          ]
+        },
+        {
+          "name": "LED_A",
+          "members": [
+            "R1.1",
+            "LED1.2"
+          ]
+        }
+      ],
+      "wires": [
+        {
+          "key": "wire-c1-+5V",
+          "net": "+5V",
+          "segments": [
+            [
+              30,
+              50,
+              50,
+              50
+            ],
+            [
+              50,
+              50,
+              225,
+              50
+            ],
+            [
+              50,
+              50,
+              50,
+              65
+            ],
+            [
+              225,
+              50,
+              225,
+              55
+            ],
+            [
+              50,
+              65,
+              55,
+              65
+            ]
+          ]
+        },
+        {
+          "key": "wire-c1-+3V3",
+          "net": "+3V3",
+          "segments": [
+            [
+              25,
+              45,
+              45,
+              45
+            ],
+            [
+              45,
+              45,
+              170,
+              45
+            ],
+            [
+              45,
+              45,
+              45,
+              70
+            ],
+            [
+              170,
+              45,
+              295,
+              45
+            ],
+            [
+              170,
+              45,
+              170,
+              75
+            ],
+            [
+              295,
+              45,
+              295,
+              55
+            ],
+            [
+              45,
+              70,
+              50,
+              70
+            ],
+            [
+              50,
+              70,
+              50,
+              75
+            ],
+            [
+              50,
+              75,
+              55,
+              75
+            ],
+            [
+              165,
+              75,
+              170,
+              75
+            ],
+            [
+              170,
+              75,
+              190,
+              75
+            ],
+            [
+              190,
+              75,
+              190,
+              150
+            ],
+            [
+              185,
+              150,
+              190,
+              150
+            ]
+          ]
+        },
+        {
+          "key": "wire-c1-GND",
+          "net": "GND",
+          "segments": [
+            [
+              30,
+              85,
+              50,
+              85
+            ],
+            [
+              50,
+              85,
+              55,
+              85
+            ],
+            [
+              50,
+              85,
+              50,
+              100
+            ],
+            [
+              225,
+              95,
+              225,
+              100
+            ],
+            [
+              295,
+              95,
+              295,
+              100
+            ],
+            [
+              50,
+              100,
+              225,
+              100
+            ],
+            [
+              50,
+              100,
+              50,
+              165
+            ],
+            [
+              225,
+              100,
+              295,
+              100
+            ],
+            [
+              50,
+              165,
+              55,
+              165
+            ]
+          ]
+        },
+        {
+          "key": "wire-c1-LED_A",
+          "net": "LED_A",
+          "segments": [
+            [
+              140,
+              150,
+              145,
+              150
+            ],
+            [
+              140,
+              150,
+              140,
+              165
+            ],
+            [
+              95,
+              165,
+              140,
+              165
+            ]
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "key": "flag-c1-+5V",
+          "type": "Power",
+          "net": "+5V",
+          "x": 30,
+          "y": 50,
+          "rot": 0,
+          "showName": true
+        },
+        {
+          "key": "flag-c1-+3V3",
+          "type": "Power",
+          "net": "+3V3",
+          "x": 25,
+          "y": 45,
+          "rot": 0,
+          "showName": true
+        },
+        {
+          "key": "flag-c1-GND",
+          "type": "Ground",
+          "net": "GND",
+          "x": 30,
+          "y": 85,
+          "rot": 0,
+          "showName": true
+        }
+      ],
+      "labels": [
+        {
+          "net": "LED_A",
+          "x": 140,
+          "y": 150,
+          "rot": 0
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "warnings": [
+    {
+      "kind": "wire_crossings",
+      "reason": "cluster 'c1': fully disjoint routing was not found; 3 perpendicular interior wire crossing(s) (no junction, different nets stay separate)",
+      "cluster": "c1",
+      "count": 3,
+      "points": [
+        [
+          45,
+          50
+        ],
+        [
+          170,
+          50
+        ],
+        [
+          190,
+          100
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "grid": 5,
+    "clusters": 1,
+    "components": 5,
+    "nets": 4,
+    "wired_nets": 4,
+    "wires": 4,
+    "segments": 30,
+    "flags": 3,
+    "labels": 1,
+    "crossings": 3,
+    "wire_length": 1105,
+    "unresolved": 0,
+    "warnings": 1,
+    "net_types": {
+      "+5V": "Power",
+      "+3V3": "Power",
+      "GND": "Ground",
+      "LED_A": "Signal"
+    },
+    "cluster_stats": [
+      {
+        "id": "c1",
+        "name": "Cluster 1",
+        "page": 1,
+        "pageName": "Cluster 1",
+        "box": [
+          0,
+          0,
+          360,
+          230
+        ],
+        "components": 5,
+        "nets": 4,
+        "wires": 4,
+        "segments": 30,
+        "flags": 3,
+        "labels": 1,
+        "crossings": 3,
+        "unresolved": 0
+      }
+    ]
+  }
+}

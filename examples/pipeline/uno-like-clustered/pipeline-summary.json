@@ -1,0 +1,138 @@
+{
+  "schema": "lceda-pipeline-run-v1",
+  "requirements": "examples\\requirements\\uno-like.json",
+  "selection": "selection.json",
+  "wiringPlan": "wiring-plan.json",
+  "pagePlan": "page-plan.json",
+  "clusterAssignment": "examples\\uno-r3\\generic\\uno-r3.clusters.json",
+  "components": 30,
+  "selectionNets": 38,
+  "selectionUnresolved": 0,
+  "clusters": 8,
+  "wiredNets": 84,
+  "wiringUnresolved": 0,
+  "wiringCrossings": 54,
+  "pages": 3,
+  "generated": [
+    {
+      "id": "1",
+      "spec": "examples\\pipeline\\uno-like-clustered\\clusters\\1.json",
+      "src": "examples\\pipeline\\uno-like-clustered\\clusters\\1.src.js",
+      "js": "examples\\pipeline\\uno-like-clustered\\clusters\\1.js",
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "components": 5,
+        "wireGroups": 8,
+        "segments": 116,
+        "flags": 2,
+        "labels": 6
+      }
+    },
+    {
+      "id": "7",
+      "spec": "examples\\pipeline\\uno-like-clustered\\clusters\\7.json",
+      "src": "examples\\pipeline\\uno-like-clustered\\clusters\\7.src.js",
+      "js": "examples\\pipeline\\uno-like-clustered\\clusters\\7.js",
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "components": 4,
+        "wireGroups": 26,
+        "segments": 73,
+        "flags": 2,
+        "labels": 24
+      }
+    },
+    {
+      "id": "2",
+      "spec": "examples\\pipeline\\uno-like-clustered\\clusters\\2.json",
+      "src": "examples\\pipeline\\uno-like-clustered\\clusters\\2.src.js",
+      "js": "examples\\pipeline\\uno-like-clustered\\clusters\\2.js",
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "components": 3,
+        "wireGroups": 8,
+        "segments": 33,
+        "flags": 2,
+        "labels": 6
+      }
+    },
+    {
+      "id": "3",
+      "spec": "examples\\pipeline\\uno-like-clustered\\clusters\\3.json",
+      "src": "examples\\pipeline\\uno-like-clustered\\clusters\\3.src.js",
+      "js": "examples\\pipeline\\uno-like-clustered\\clusters\\3.js",
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "components": 3,
+        "wireGroups": 4,
+        "segments": 30,
+        "flags": 4,
+        "labels": 0
+      }
+    },
+    {
+      "id": "6",
+      "spec": "examples\\pipeline\\uno-like-clustered\\clusters\\6.json",
+      "src": "examples\\pipeline\\uno-like-clustered\\clusters\\6.src.js",
+      "js": "examples\\pipeline\\uno-like-clustered\\clusters\\6.js",
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "components": 3,
+        "wireGroups": 3,
+        "segments": 18,
+        "flags": 1,
+        "labels": 2
+      }
+    },
+    {
+      "id": "4",
+      "spec": "examples\\pipeline\\uno-like-clustered\\clusters\\4.json",
+      "src": "examples\\pipeline\\uno-like-clustered\\clusters\\4.src.js",
+      "js": "examples\\pipeline\\uno-like-clustered\\clusters\\4.js",
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "components": 3,
+        "wireGroups": 4,
+        "segments": 18,
+        "flags": 2,
+        "labels": 2
+      }
+    },
+    {
+      "id": "5",
+      "spec": "examples\\pipeline\\uno-like-clustered\\clusters\\5.json",
+      "src": "examples\\pipeline\\uno-like-clustered\\clusters\\5.src.js",
+      "js": "examples\\pipeline\\uno-like-clustered\\clusters\\5.js",
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "components": 4,
+        "wireGroups": 5,
+        "segments": 30,
+        "flags": 2,
+        "labels": 3
+      }
+    },
+    {
+      "id": "8",
+      "spec": "examples\\pipeline\\uno-like-clustered\\clusters\\8.json",
+      "src": "examples\\pipeline\\uno-like-clustered\\clusters\\8.src.js",
+      "js": "examples\\pipeline\\uno-like-clustered\\clusters\\8.js",
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "components": 5,
+        "wireGroups": 26,
+        "segments": 123,
+        "flags": 4,
+        "labels": 22
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "lceda-connections-v1",
+  "title": "Explicit connection spec for examples/wiring/simple.selection.json (same nets as selection.nets)",
+  "nets": [
+    { "name": "+5V", "members": ["U1.1", "C1.1"], "type": "power" },
+    { "name": "GND", "members": ["U1.2", "R1.2", "C1.2"], "type": "ground" },
+    { "name": "SIG", "members": ["U1.3", "R1.1"], "type": "signal" }
+  ]
+}

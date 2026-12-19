@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lceda-pro.local/schemas/selection.schema.json",
+  "title": "lceda-selection-v1 — 选型结果（requirements → selection）",
+  "description": "原理图流水线第 2 阶段：选型（用什么）。把 requirements 的 functions 映射到具体器件/料号/符号引脚，并给出 BOM、假设与未决项。引脚坐标相对器件锚点，不含页面坐标与旋转（由 wiring 阶段放置）。",
+  "type": "object",
+  "required": ["schema", "requirementsId", "components", "bom", "assumptions", "unresolved"],
+  "properties": {
+    "schema": {
+      "const": "lceda-selection-v1",
+      "description": "固定为 lceda-selection-v1。"
+    },
+    "requirementsId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "对应 requirements.id；同时传入 requirements 文件时校验二者一致。"
+    },
+    "id": {
+      "type": "string",
+      "description": "可选：选型结果自身 ID。"
+    },
+    "title": {
+      "type": "string",
+      "description": "可选：标题。"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/component" },
+      "description": "器件清单；ref 必须唯一。"
+    },
+    "bom": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/bomLine" },
+      "description": "BOM 行；每行用 ref（单器件，如 {ref, qty:1, ...}）或 refs（按料号合并，如 {refs:[C1,C2], qty:2}）指向 components。"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          { "type": "object" }
+        ]
+      },
+      "description": "选型假设（字符串；对象亦可）。"
+    },
+    "unresolved": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unresolvedItem" },
+      "description": "未决项（字符串，或非空对象，推荐 {functionId?, kind?, qty?, reason, detail?}）。"
+    },
+    "nets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/net" },
+      "description": "可选：期望网表 [{name, members:[\"U1.4\",...]}]；wiring 阶段可据此布线。"
+    },
+    "catalog": {
+      "type": "object",
+      "description": "可选：选型所依据的器件目录元信息（schema/path/sha256…）。"
+    },
+    "summary": {
+      "type": "object",
+      "description": "可选：统计摘要（componentCount/bomLines/unresolvedCount…）。"
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "component": {
+      "type": "object",
+      "required": ["ref", "role", "partKey", "name", "pins", "reason", "confidence", "source"],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "位号（如 U1、R1、J1）；在本文件内唯一。"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "功能角色（如 mcu、decoupling-cap、usb-uart-bridge、header）。"
+        },
+        "partKey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "器件目录键（如 catalog 中的 U_MCU、C_100N）；wiring 阶段按它匹配符号/引脚。"
+        },
+        "lcsc": {
+          "type": ["string", "null"],
+          "description": "立创编号（如 C14877）。未知写 null；示例中的 C000000 仅作占位且必须明确标注，不得当真实料号。"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "器件名/型号（如 ATMEGA328P-AU）。"
+        },
+        "mpn": {
+          "type": ["string", "null"],
+          "description": "可选：厂商料号（MPN）；无证据写 null。"
+        },
+        "package": {
+          "type": ["string", "null"],
+          "description": "可选：封装名（如 LQFP-32、0603）；无证据写 null。"
+        },
+        "symbol": {
+          "type": ["string", "null"],
+          "description": "可选：符号标识/符号 UUID；无证据写 null。"
+        },
+        "footprint": {
+          "type": ["string", "null"],
+          "description": "可选：PCB 封装标识；无证据写 null。"
+        },
+        "libraryUuid": {
+          "type": ["string", "null"],
+          "description": "可选：符号库 UUID（来自器件目录）。"
+        },
+        "pins": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/pin" },
+          "description": "引脚清单；x,y 为未旋转的符号库偏移（相对器件锚点），n 在器件内唯一。旋转不在选型阶段表达：wiring 阶段给出 rotation 后，世界坐标 = 锚点 + R_ccw(rotation)·pin（R(90)=(-y,x)、R(180)=(-x,-y)、R(270)=(y,-x)）。"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "选择该器件/该参数的理由（对应哪个 function/约束）。"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "置信度 0..1。"
+        },
+        "source": {
+          "type": ["string", "object"],
+          "description": "证据来源（如 \"design/uno-probeD.json#devs.U_MCU\" 或 {type, ref}）；不得凭空编造。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "pin": {
+      "type": "object",
+      "required": ["n", "x", "y"],
+      "properties": {
+        "n": {
+          "type": "string",
+          "minLength": 1,
+          "description": "引脚号（如 \"1\"、\"A1B12\"）。"
+        },
+        "name": {
+          "type": ["string", "null"],
+          "description": "引脚名（如 VCC、GND、PD3）；可为 null。"
+        },
+        "x": {
+          "type": "number",
+          "description": "未旋转符号帧中相对器件锚点的 x 偏移。"
+        },
+        "y": {
+          "type": "number",
+          "description": "未旋转符号帧中相对器件锚点的 y 偏移。"
+        },
+        "side": {
+          "enum": ["left", "right", "top", "bottom", null],
+          "description": "引脚朝向（left/right/top/bottom）或 null。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "bomLine": {
+      "type": "object",
+      "anyOf": [
+        { "required": ["ref"] },
+        { "required": ["refs"] }
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "单器件 BOM 行的位号（与 refs 二选一）。"
+        },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "合并 BOM 行的位号列表（与 ref 二选一）。"
+        },
+        "partKey": { "type": "string" },
+        "lcsc": { "type": ["string", "null"] },
+        "name": { "type": "string" },
+        "mpn": { "type": ["string", "null"] },
+        "package": { "type": ["string", "null"] },
+        "value": { "type": ["string", "number", "null"] },
+        "qty": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "可选：数量；若给出，必须等于该行 refs 的个数（单 ref 行即 1）。"
+        },
+        "role": { "type": "string" },
+        "reason": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "net": {
+      "type": "object",
+      "required": ["name", "members"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "网络名。"
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/member" },
+          "description": "成员列表：位号.引脚 字符串（如 U1.4）。"
+        },
+        "type": {
+          "type": "string",
+          "description": "可选：网络类别（如 power、ground、signal、bus）。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "member": {
+      "type": "string",
+      "pattern": "^[^.\\s]+\\.[^.\\s]+$",
+      "description": "位号.引脚（如 U1.4）；必须指向本文件 components 中存在的引脚。"
+    },
+    "unresolvedItem": {
+      "description": "未决项：字符串，或至少含一个字段的对象（推荐 {functionId?, kind?, qty?, reason, detail?}）。",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "object", "minProperties": 1 }
+      ]
+    }
+  }
+}

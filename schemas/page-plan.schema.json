@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lceda-pro.local/schemas/page-plan.schema.json",
+  "title": "lceda-cluster-to-pages-v1 — 簇→页分页计划（page-plan）",
+  "description": "原理图流水线第 5 阶段：分页计划。遵循 docs/cluster-to-pages-design.md 第 9 节：project / strategy / pages / expected。pages[].clusters 可写簇 id 或簇名；pages[].components 是原始位号（orig_des）；crossPageNets 必须能在网表中找到，不得新造网络名。与 wiring-plan 一起传入校验器时执行跨文件检查（簇归属、器件覆盖、跨页网络、期望计数）。",
+  "type": "object",
+  "required": ["schema", "project", "strategy", "pages", "expected"],
+  "properties": {
+    "schema": {
+      "const": "lceda-cluster-to-pages-v1",
+      "description": "固定为 lceda-cluster-to-pages-v1。"
+    },
+    "project": {
+      "type": "object",
+      "required": ["sourceProjectUuid"],
+      "properties": {
+        "sourceProjectUuid": {
+          "type": "string",
+          "minLength": 1,
+          "description": "原件工程 UUID（只读来源）。"
+        },
+        "sourcePath": {
+          "type": ["string", "null"],
+          "description": "可选：原件路径。"
+        },
+        "copyProjectUuid": {
+          "type": ["string", "null"],
+          "description": "可选：副本工程 UUID（所有写操作只在副本上）。"
+        },
+        "copyPath": {
+          "type": ["string", "null"],
+          "description": "可选：副本路径。"
+        }
+      },
+      "additionalProperties": true,
+      "description": "工程定位：原件只读，副本可写。"
+    },
+    "strategy": {
+      "type": "object",
+      "required": ["pageCount", "maxClustersPerPage", "titleBlockPolicy"],
+      "properties": {
+        "pageCount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "页数；必须等于 pages 的长度。"
+        },
+        "maxClustersPerPage": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "每页最多簇数（设计要求默认 2~3 簇/页）；任页簇数不得超过该值。"
+        },
+        "titleBlockPolicy": {
+          "type": "string",
+          "minLength": 1,
+          "description": "标题栏策略：\"only-detail-page\"（电路页隐藏、至多一张专用明细页显示，硬约束 13）；也识别 \"all\" / \"none\"；其他值仅告警。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/page" },
+      "description": "页清单（按页序）；页 id 唯一、页名唯一。"
+    },
+    "expected": {
+      "type": "object",
+      "required": ["netCount", "connCount", "drcTotal"],
+      "properties": {
+        "netCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "期望网络数（参考值；与 wiring-plan 一起校验时不一致仅告警）。"
+        },
+        "connCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "期望引脚连接数（= 各网络成员数之和；参考值）。"
+        },
+        "drcTotal": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "期望 DRC 总数（通常为 0）。"
+        }
+      },
+      "additionalProperties": true,
+      "description": "验收期望计数（参考值，最终以基线快照与 netMap 逐键 diff 为准）。"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "page": {
+      "type": "object",
+      "required": ["id", "name", "clusters", "components", "crossPageNets", "showTitleBlock"],
+      "properties": {
+        "id": {
+          "type": ["string", "integer"],
+          "minLength": 1,
+          "minimum": 1,
+          "description": "页 ID/页标签（如 \"P1\"、\"P2\"）。"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "页名（功能名 + 对象，如 \"USB-C输入与主控\"）；全计划唯一。"
+        },
+        "clusters": {
+          "type": "array",
+          "items": { "type": ["string", "integer"], "minLength": 1 },
+          "description": "本页的簇归属：可写簇 id 或簇名（设计文档 §9 示例用簇名）；与 wiring-plan 一起校验时逐一匹配。"
+        },
+        "components": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "本页器件位号（原始位号 orig_des）；与 wiring-plan 一起校验时必须等于本页簇器件并集。"
+        },
+        "crossPageNets": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "跨页网络名（成员分布在两个及以上页面）；不得新造，必须存在于网表。"
+        },
+        "showTitleBlock": {
+          "type": "boolean",
+          "description": "是否显示图框明细表；按 titleBlockPolicy：电路页 false，仅专用明细页 true。"
+        },
+        "title": {
+          "type": "string",
+          "description": "可选：页标题。"
+        },
+        "notes": {
+          "type": "string",
+          "description": "可选：备注。"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

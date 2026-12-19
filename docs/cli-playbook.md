@@ -1764,6 +1764,20 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 
 ---
 
+**P85 · 通用簇级原理图流水线（2026-12-20 L-075）★离线工具链★经验通用化**
+
+- **从 UNO 专用到通用输入**：`schemas/` 定义 7 个文档：`lceda-requirements-v1`（需求/电源轨/功能/接口/连接）、`lceda-selection-v1`（选型/BOM/引脚/理由/未决）、`lceda-connections-v1`、`lceda-cluster-spec-v1`（每簇器件/网络/走线/flag/标签/框）、`lceda-wiring-plan-v1`、`lceda-cluster-to-pages-v1`、`lceda-pipeline-run-v1`。`scripts/design/schema_validate.py` 支持递归目录/glob 和跨文件检查。
+- **引脚口径（重要）**：`pins[].x/y` 是未旋转符号偏移；世界坐标 = 元件锚点 + R_ccw(rotation)·pin（R90(x,y)=(-y,x)、R180=(-x,-y)、R270=(y,-x)）。`selection_to_wiring` 与 `cluster_generator` 均已按此实现；不要把 `pins` 直接当世界坐标。
+- **阶段 1 需求→选型**：`requirements_to_selection.py` 用 `scripts/design/catalog/parts.json`（20 个 UNO 真实料位；package/footprint 无证据为 null）按 function kind/params 选型，输出确定性 BOM/nets/unresolved；未知 kind/料号/参数不静默丢弃，进 `unresolved[]`。
+- **阶段 2 选型→布线**：`selection_to_wiring.py` 每簇 shelf 布局 + 5 栅格正交树布线；电源/地每簇 1 个 netflag，信号网 1 个标签；电容 90/270、电阻/二极管/LED 0/180；box 留 ≥20。Tier-2 允许无节点异网正交交叉并记 `wiringCrossings` warning（不是短路判据；要求零交叉需拆小簇/人工调）。
+- **簇→页**：`cluster_to_pages.py` 按 `docs/cluster-to-pages-design.md` 的每页 2~3 簇、跨页网络最小、去耦跟随 IC、标题栏策略生成 page-plan；`uno_to_generic.py` 把 UNO R3 现有资产抽成 8 个 cluster spec（119 树/148 段/21 flag/99 label）。
+- **簇级生成器**：`cluster_generator.py` + `scripts/templates/cluster-apply.src.js` 输出单簇 `.src.js/.js`；preflight 失败不写；器件先解析全部 LCSC 再创建，回读 pin 预测；每组一次 `Wire.create(segments,net)`；CREATE/KEEP 幂等；save 后回读源 LINE/Name/flag/DRC。**真实 EDA 会话未执行，只有 mock EDA 测试**；落盘前必须在副本 `snapshot→apply→回读→DRC→gate`。
+- **端到端**：`scripts/design/run_pipeline.py` 串起四阶段并生成每簇 JS；`examples/pipeline/ldo-led`（5 件/4 网/1 簇）和 `examples/pipeline/uno-like-clustered`（30 件/8 簇/84 簇内网/3 页，0 unresolved、54 crossings）已验证。`schema_validate.py --recursive examples` = 30 文件 30 PASS / 0 error / 1 expected warning（unroutable TRAP_NET）。
+- **E36 标签收口**：P3 只挪 4 个标签（x=910/920，其余 10 个 x=930 等距），不挪器件/导线；blind B1~B5 全 0、gate PASS、netMap/wires 全等；`renderRegion` 目检。证据 `design/local-migration/e36-summary.json`、`design/shots/uno-e36-*`。
+- **未做/边界**：E37 USB 拓展坞副本试点仍未开始；真实 EDA 写入未验收；复用模块库按用户要求延后；catalog 的封装/料号补全仍是 E10/E16。
+
+---
+
 **P84 · 簇→页整理（Cluster → Pages）设计要求（2026-12-20 L-073，文档）**
 
 - 已新增 `docs/cluster-to-pages-design.md`（REQ-C2P-001 v1.0 草案），把“原件功能簇→多图页”的经验整理为设计要求：范围/非目标、角色与安全边界、输入输出、分页规则（每页 2~3 簇、跨页网络最小、去耦跟随 IC、标题栏约束 13、位号 `orig_des` 映射）、`page-plan` schema、FR/NFR、验收标准、USB 拓展坞 2 页试点和风险清单。

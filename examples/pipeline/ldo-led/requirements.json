@@ -1,0 +1,27 @@
+{
+  "schema": "lceda-requirements-v1",
+  "id": "req-ldo-led",
+  "title": "5V 转 3.3V LDO + 状态指示",
+  "text": "输入 5V，输出 3.3V/500mA，带输入输出滤波与绿色电源指示灯。",
+  "power": {
+    "input": "+5V",
+    "rails": [
+      {"name": "+3V3", "voltage": 3.3, "current_mA": 500}
+    ]
+  },
+  "functions": [
+    {"id": "u1", "kind": "ldo", "qty": 1, "params": {"voltage": "3.3V"}},
+    {"id": "c1", "kind": "decoupling", "qty": 1, "params": {"value": "100nF"}},
+    {"id": "c2", "kind": "decoupling", "qty": 1, "params": {"value": "10uF"}},
+    {"id": "led1", "kind": "status_led", "qty": 1, "params": {"color": "green"}},
+    {"id": "r1", "kind": "led_resistor", "qty": 1, "params": {"value": "1k"}}
+  ],
+  "interfaces": [],
+  "constraints": {},
+  "connections": [
+    {"name": "+5V", "members": ["U1.3", "C1.1"], "type": "power"},
+    {"name": "+3V3", "members": ["U1.2", "U1.4", "C2.1", "R1.2"], "type": "power"},
+    {"name": "GND", "members": ["U1.1", "C1.2", "C2.2", "LED1.1"], "type": "ground"},
+    {"name": "LED_A", "members": ["R1.1", "LED1.2"], "type": "signal"}
+  ]
+}

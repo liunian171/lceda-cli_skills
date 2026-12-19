@@ -1,0 +1,68 @@
+{
+  "schema": "lceda-selection-v1",
+  "requirementsId": "req-simple-01",
+  "id": "sel-simple-01",
+  "title": "Simple 3-component synthetic example (MCU + resistor + capacitor)",
+  "components": [
+    {
+      "ref": "U1",
+      "role": "mcu",
+      "partKey": "U_TEST",
+      "lcsc": null,
+      "name": "TEST-MCU",
+      "pins": [
+        { "n": "1", "name": "VCC", "x": -30, "y": 0, "side": "left" },
+        { "n": "2", "name": "GND", "x": -30, "y": 10, "side": "left" },
+        { "n": "3", "name": "SIG", "x": 30, "y": 0, "side": "right" }
+      ],
+      "bbox": [-20, -10, 20, 15],
+      "reason": "Synthetic test part for the wiring example; not a real device and carries no real LCSC number.",
+      "confidence": 1.0,
+      "source": "synthetic"
+    },
+    {
+      "ref": "R1",
+      "role": "resistor",
+      "partKey": "R_10K",
+      "lcsc": null,
+      "name": "R-10K",
+      "pins": [
+        { "n": "1", "name": "1", "x": -15, "y": 0, "side": "left" },
+        { "n": "2", "name": "2", "x": 15, "y": 0, "side": "right" }
+      ],
+      "bbox": [-10, -5, 10, 5],
+      "reason": "Synthetic test part for the wiring example; not a real device and carries no real LCSC number.",
+      "confidence": 1.0,
+      "source": "synthetic"
+    },
+    {
+      "ref": "C1",
+      "role": "decoupling-cap",
+      "partKey": "C_100N",
+      "lcsc": null,
+      "name": "C-100N",
+      "pins": [
+        { "n": "1", "name": "1", "x": 0, "y": -15, "side": "top" },
+        { "n": "2", "name": "2", "x": 0, "y": 15, "side": "bottom" }
+      ],
+      "bbox": [-10, -10, 10, 10],
+      "reason": "Synthetic test part for the wiring example; not a real device and carries no real LCSC number.",
+      "confidence": 1.0,
+      "source": "synthetic"
+    }
+  ],
+  "nets": [
+    { "name": "+5V", "members": ["U1.1", "C1.1"], "type": "power" },
+    { "name": "GND", "members": ["U1.2", "R1.2", "C1.2"], "type": "ground" },
+    { "name": "SIG", "members": ["U1.3", "R1.1"], "type": "signal" }
+  ],
+  "bom": [
+    { "ref": "U1", "partKey": "U_TEST", "lcsc": null, "name": "TEST-MCU", "qty": 1 },
+    { "ref": "R1", "partKey": "R_10K", "lcsc": null, "name": "R-10K", "qty": 1 },
+    { "ref": "C1", "partKey": "C_100N", "lcsc": null, "name": "C-100N", "qty": 1 }
+  ],
+  "assumptions": [
+    "Synthetic example: refs, part keys and pin coordinates are invented for wiring tests and are not a real BOM."
+  ],
+  "unresolved": []
+}

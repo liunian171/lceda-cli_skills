@@ -1,0 +1,349 @@
+{
+  "schema": "lceda-wiring-plan-v1",
+  "clusters": [
+    {
+      "schema": "lceda-cluster-spec-v1",
+      "id": "c1",
+      "name": "Cluster 1",
+      "page": 1,
+      "pageName": "Cluster 1",
+      "box": [
+        0,
+        0,
+        330,
+        135
+      ],
+      "components": [
+        {
+          "ref": "U1",
+          "partKey": "U_TEST",
+          "lcsc": null,
+          "name": "TEST-MCU",
+          "x": 85,
+          "y": 65,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "1",
+              "name": "VCC",
+              "x": -30,
+              "y": 0,
+              "side": "left"
+            },
+            {
+              "n": "2",
+              "name": "GND",
+              "x": -30,
+              "y": 10,
+              "side": "left"
+            },
+            {
+              "n": "3",
+              "name": "SIG",
+              "x": 30,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "role": "mcu"
+        },
+        {
+          "ref": "R1",
+          "partKey": "R_10K",
+          "lcsc": null,
+          "name": "R-10K",
+          "x": 180,
+          "y": 60,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": -15,
+              "y": 0,
+              "side": "left"
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 15,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "kind": "resistor",
+          "role": "resistor"
+        },
+        {
+          "ref": "C1",
+          "partKey": "C_100N",
+          "lcsc": null,
+          "name": "C-100N",
+          "x": 260,
+          "y": 65,
+          "rotation": 90,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 0,
+              "y": -15,
+              "side": "top"
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 0,
+              "y": 15,
+              "side": "bottom"
+            }
+          ],
+          "kind": "cap",
+          "role": "decoupling-cap"
+        }
+      ],
+      "nets": [
+        {
+          "name": "+5V",
+          "members": [
+            "U1.1",
+            "C1.1"
+          ]
+        },
+        {
+          "name": "GND",
+          "members": [
+            "U1.2",
+            "R1.2",
+            "C1.2"
+          ]
+        },
+        {
+          "name": "SIG",
+          "members": [
+            "U1.3",
+            "R1.1"
+          ]
+        }
+      ],
+      "wires": [
+        {
+          "key": "wire-c1-+5V",
+          "net": "+5V",
+          "segments": [
+            [
+              30,
+              45,
+              50,
+              45
+            ],
+            [
+              50,
+              45,
+              280,
+              45
+            ],
+            [
+              50,
+              45,
+              50,
+              65
+            ],
+            [
+              280,
+              45,
+              280,
+              65
+            ],
+            [
+              50,
+              65,
+              55,
+              65
+            ],
+            [
+              275,
+              65,
+              280,
+              65
+            ]
+          ]
+        },
+        {
+          "key": "wire-c1-GND",
+          "net": "GND",
+          "segments": [
+            [
+              195,
+              60,
+              200,
+              60
+            ],
+            [
+              200,
+              60,
+              200,
+              65
+            ],
+            [
+              200,
+              65,
+              245,
+              65
+            ],
+            [
+              200,
+              65,
+              200,
+              70
+            ],
+            [
+              170,
+              70,
+              200,
+              70
+            ],
+            [
+              170,
+              70,
+              170,
+              75
+            ],
+            [
+              30,
+              75,
+              50,
+              75
+            ],
+            [
+              50,
+              75,
+              55,
+              75
+            ],
+            [
+              50,
+              75,
+              50,
+              85
+            ],
+            [
+              120,
+              75,
+              170,
+              75
+            ],
+            [
+              120,
+              75,
+              120,
+              85
+            ],
+            [
+              50,
+              85,
+              120,
+              85
+            ]
+          ]
+        },
+        {
+          "key": "wire-c1-SIG",
+          "net": "SIG",
+          "segments": [
+            [
+              120,
+              60,
+              165,
+              60
+            ],
+            [
+              120,
+              60,
+              120,
+              65
+            ],
+            [
+              115,
+              65,
+              120,
+              65
+            ]
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "key": "flag-c1-+5V",
+          "type": "Power",
+          "net": "+5V",
+          "x": 30,
+          "y": 45,
+          "rot": 0,
+          "showName": true
+        },
+        {
+          "key": "flag-c1-GND",
+          "type": "Ground",
+          "net": "GND",
+          "x": 30,
+          "y": 75,
+          "rot": 0,
+          "showName": true
+        }
+      ],
+      "labels": [
+        {
+          "net": "SIG",
+          "x": 120,
+          "y": 60,
+          "rot": 0
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "warnings": [],
+  "summary": {
+    "grid": 5,
+    "clusters": 1,
+    "components": 3,
+    "nets": 3,
+    "wired_nets": 3,
+    "wires": 3,
+    "segments": 21,
+    "flags": 2,
+    "labels": 1,
+    "crossings": 0,
+    "wire_length": 615,
+    "unresolved": 0,
+    "warnings": 0,
+    "net_types": {
+      "+5V": "Power",
+      "GND": "Ground",
+      "SIG": "Signal"
+    },
+    "cluster_stats": [
+      {
+        "id": "c1",
+        "name": "Cluster 1",
+        "page": 1,
+        "pageName": "Cluster 1",
+        "box": [
+          0,
+          0,
+          330,
+          135
+        ],
+        "components": 3,
+        "nets": 3,
+        "wires": 3,
+        "segments": 21,
+        "flags": 2,
+        "labels": 1,
+        "crossings": 0,
+        "unresolved": 0
+      }
+    ]
+  }
+}

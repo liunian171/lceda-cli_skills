@@ -1,0 +1,1057 @@
+#!/usr/bin/env python3
+"""lceda-cluster-spec-v1 簇规格 -> 可 review 的单簇 EDA apply JS（T5，2026-12-20）。
+
+用法:
+  python scripts/design/cluster_generator.py \\
+      --spec examples/generator/simple-cluster.json \\
+      --out examples/generator/simple-cluster.src.js \\
+      [--compose examples/generator/simple-cluster.js] \\
+      [--compose-script scripts/lib/compose_code_file.py] \\
+      [--template scripts/templates/cluster-apply.src.js]
+
+本工具只做离线生成：不调用 EDA API、不连接 lceda-pro、不修改任何 EDA 工程。
+产物是写操作脚本（CREATE 路径会 add 器件 / create 导线 / createNetFlag / Attribute.modify / save），
+运行前必须人工 review 并 snapshot；目标页已有本簇 ref 时脚本自动进入 KEEP 只读校验，不重复创建。
+
+生成流程:
+  1. 读 spec JSON -> 规范化 + 静态校验（与 scripts/templates/cluster-apply.src.js 里的
+     __lcedaPreflight 运行时断言同一套规则；errors 非空则不写任何输出文件、退出码 1）。
+  2. 取 scripts/templates/cluster-apply.src.js，把 preflight 的 `// @@include` 路径改写成
+     相对输出文件可解析的路径（compose_code_file.py 相对 .src.js 所在目录解析 include）。
+  3. 把 `const SPEC = /*__CLUSTER_SPEC__*/null;` 的占位符替换为规范化 SPEC JSON，
+     前面加生成头（簇 id/name、源 spec、sha256、计数、运行/验收提示）。
+  4. 可选 --compose：调用 scripts/lib/compose_code_file.py 把 preflight 内联成单文件 .js。
+
+输入（lceda-cluster-spec-v1，见 schemas/cluster-spec.schema.json）:
+  schema/id/name/page/pageName/box/components/nets/wires/flags/labels；
+  可选 projectId/pageUuid/schematicName/title/notes/margin。
+  - components[].pins 是【未旋转的符号库偏移】（与 selection.pins / probeD 相同；schema 定义），
+    世界引脚 = 器件锚点 (x,y) + R_ccw(rotation)·(pin.x,pin.y)；生成器换算为 worldPins 写入 SPEC，
+    运行时用 worldPins 做 preflight 与回读核对（运行时不再旋转）。
+  - nets[] 为 {name, members:["REF.pin",...]}；生成器校验成员存在且同一引脚不属两网。
+  - wires[] 每项是一条连通无环树；生成器校验 5 栅格/正交/非零/无重复段/组内 T 接必须拆段/
+    组间不重叠不接触。运行时每组只调用一次 sch_PrimitiveWire.create(完整 segments, net)。
+  - flags[].showName 显式布尔；缺省时 Power 默认 true、其余默认 false 并给出 warning。
+  - labels[] 指定导线组 Name 的最终锚点；wire 组可选 labelAt/showName（schema 可选字段）也支持。
+  - 框内留白默认 margin=20（可用 spec.margin 覆盖）；越框是 error。
+  - lcsc 为 null/缺失时生成失败（MISSING_LCSC）：第一版 CREATE 只走 lib_Device.getByLcscIds(lcsc)。
+
+退出码: 0 = 生成成功（含 --compose 成功）；1 = 规格/模板/compose 失败；2 = CLI 用法错误。
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SCHEMA = "lceda-cluster-spec-v1"
+FLAG_TYPES = ("Power", "Ground", "AnalogGround", "ProtectGround")
+GRID = 5
+EPS = 1e-6
+DEFAULT_MARGIN = 20
+PLACEHOLDER = "/*__CLUSTER_SPEC__*/null"
+INCLUDE_RE = re.compile(r"^\s*//\s*@@include\s+(.+?)\s*$")
+
+SCRIPT_PATH = Path(__file__).resolve()
+REPO_ROOT = SCRIPT_PATH.parents[2]
+DEFAULT_TEMPLATE = REPO_ROOT / "scripts" / "templates" / "cluster-apply.src.js"
+DEFAULT_COMPOSE = REPO_ROOT / "scripts" / "lib" / "compose_code_file.py"
+PREFLIGHT_PATH = REPO_ROOT / "scripts" / "lib" / "preflight.js"
+
+
+# --------------------------------------------------------------------------- #
+# 数值 / 几何小工具（与 scripts/lib/preflight.js 同口径）
+# --------------------------------------------------------------------------- #
+def _is_num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _clean_num(v):
+    """JSON 输出整洁：整数值的 float 收敛成 int（不改数值）。"""
+    if isinstance(v, float) and v.is_integer():
+        return int(v)
+    return v
+
+
+def _on_grid(v, grid: int = GRID) -> bool:
+    return abs(float(v) / grid - round(float(v) / grid)) < EPS
+
+
+def _norm_rot(v, default=0):
+    """返回 0/90/180/270；非法返回 None。"""
+    if v is None:
+        return default
+    if not _is_num(v):
+        return None
+    iv = int(round(float(v)))
+    if abs(float(v) - iv) > EPS:
+        return None
+    r = iv % 360
+    return r if r in (0, 90, 180, 270) else None
+
+
+def _point_on_segment(px, py, seg) -> bool:
+    x1, y1, x2, y2 = (float(v) for v in seg)
+    px, py = float(px), float(py)
+    dx, dy = x2 - x1, y2 - y1
+    cross = (px - x1) * dy - (py - y1) * dx
+    if abs(cross) > EPS:
+        return False
+    return (min(x1, x2) - EPS <= px <= max(x1, x2) + EPS
+            and min(y1, y2) - EPS <= py <= max(y1, y2) + EPS)
+
+
+def _strictly_inside(px, py, seg) -> bool:
+    if not _point_on_segment(px, py, seg):
+        return False
+    x1, y1, x2, y2 = (float(v) for v in seg)
+    return not ((abs(float(px) - x1) < EPS and abs(float(py) - y1) < EPS)
+                or (abs(float(px) - x2) < EPS and abs(float(py) - y2) < EPS))
+
+
+def _collinear_overlap(a, b) -> bool:
+    ax1, ax2 = sorted((float(a[0]), float(a[2])))
+    ay1, ay2 = sorted((float(a[1]), float(a[3])))
+    bx1, bx2 = sorted((float(b[0]), float(b[2])))
+    by1, by2 = sorted((float(b[1]), float(b[3])))
+    a_h = abs(float(a[1]) - float(a[3])) < EPS
+    b_h = abs(float(b[1]) - float(b[3])) < EPS
+    if a_h and b_h:
+        return abs(float(a[1]) - float(b[1])) < EPS and min(ax2, bx2) - max(ax1, bx1) > EPS
+    a_v = abs(float(a[0]) - float(a[2])) < EPS
+    b_v = abs(float(b[0]) - float(b[2])) < EPS
+    if a_v and b_v:
+        return abs(float(a[0]) - float(b[0])) < EPS and min(ay2, by2) - max(ay1, by1) > EPS
+    return False
+
+
+def _infer_kind(ref: str, part_key: str, raw_kind=None):
+    """朝向规则（AGENTS 18）用：cap 竖直、resistor/diode/led 横向。"""
+    if isinstance(raw_kind, str) and raw_kind.strip():
+        return raw_kind.strip().lower()
+    m = re.match(r"^([A-Za-z]+)", str(ref or ""))
+    prefix = m.group(1).upper() if m else ""
+    if prefix == "LED":
+        return "led"
+    if prefix == "C":
+        return "cap"
+    if prefix == "R":
+        return "resistor"
+    if prefix == "D":
+        return "diode"
+    pk = str(part_key or "").upper()
+    first = re.split(r"[_\-]", pk)[0] if pk else ""
+    if first == "LED":
+        return "led"
+    if first in ("C", "CAP"):
+        return "cap"
+    if first in ("R", "RES", "RESISTOR"):
+        return "resistor"
+    if first in ("D", "DIODE"):
+        return "diode"
+    return None
+
+
+def _rotate_ccw(dx, dy, rotation):
+    """符号库未旋转偏移 -> 放置后的世界偏移（R(90)(x,y)=(-y,x)，R(180)=(-x,-y)，R(270)=(y,-x)）。"""
+    r = int(rotation) % 360
+    if r == 90:
+        return -dy, dx
+    if r == 180:
+        return -dx, -dy
+    if r == 270:
+        return dy, -dx
+    return dx, dy
+
+
+# --------------------------------------------------------------------------- #
+# 规范化 + 静态校验
+# --------------------------------------------------------------------------- #
+def normalize_and_validate(raw):
+    """返回 (normalized_spec, errors, warnings)。errors 非空时 normalized_spec 仍尽量返回。"""
+    errors: list[dict] = []
+    warnings: list[dict] = []
+
+    def err(rule, msg, detail=None):
+        item = {"rule": rule, "msg": msg}
+        if detail is not None:
+            item["detail"] = detail
+        errors.append(item)
+
+    def warn(rule, msg, detail=None):
+        item = {"rule": rule, "msg": msg}
+        if detail is not None:
+            item["detail"] = detail
+        warnings.append(item)
+
+    if not isinstance(raw, dict):
+        err("BAD_SPEC", "cluster spec must be a JSON object")
+        return None, errors, warnings
+
+    # ---- schema / id / name ----
+    if raw.get("schema") != SCHEMA:
+        err("BAD_SCHEMA", f"spec.schema must be '{SCHEMA}', got {raw.get('schema')!r}")
+
+    cid = raw.get("id")
+    if isinstance(cid, bool) or not isinstance(cid, (str, int)):
+        err("MISSING_FIELD", "spec.id must be a non-empty string or integer >= 1")
+        cid = "" if cid is None else str(cid)
+    elif isinstance(cid, str) and not cid.strip():
+        err("MISSING_FIELD", "spec.id must be a non-empty string or integer >= 1")
+    elif isinstance(cid, int) and cid < 1:
+        err("BAD_FIELD", "spec.id integer must be >= 1")
+
+    name = raw.get("name")
+    if not isinstance(name, str) or not name.strip():
+        err("MISSING_FIELD", "spec.name must be a non-empty string")
+        name = "" if name is None else str(name)
+    else:
+        name = name.strip()
+
+    # ---- page / pageName / projectId / pageUuid / schematicName ----
+    page = raw.get("page")
+    page_valid = (isinstance(page, int) and not isinstance(page, bool) and page >= 1) or (
+        isinstance(page, str) and bool(page.strip()))
+    if not page_valid:
+        err("MISSING_FIELD", "spec.page must be a 1-based page number (e.g. 1) or page label (e.g. 'P1')")
+        page_out = page if isinstance(page, (str, int)) and not isinstance(page, bool) else None
+    else:
+        page_out = page.strip() if isinstance(page, str) else page
+
+    page_name_raw = raw.get("pageName")
+    if page_name_raw is None:
+        if isinstance(page, int) and not isinstance(page, bool) and page >= 1:
+            page_name = f"P{page}"
+            warn("PAGE_NAME_DERIVED", f"spec.pageName missing; derived '{page_name}' from page={page}")
+        elif isinstance(page, str) and page.strip():
+            page_name = page.strip()
+            warn("PAGE_NAME_DERIVED", f"spec.pageName missing; derived '{page_name}' from page")
+        else:
+            page_name = None
+            err("MISSING_FIELD", "spec.pageName must be a non-empty string")
+    elif not isinstance(page_name_raw, str) or not page_name_raw.strip():
+        err("BAD_FIELD", "spec.pageName must be a non-empty string")
+        page_name = None
+    else:
+        page_name = page_name_raw.strip()
+
+    project_id = raw.get("projectId")
+    if project_id is not None:
+        if not isinstance(project_id, str) or not project_id.strip():
+            err("BAD_FIELD", "spec.projectId must be a non-empty string or null")
+            project_id = None
+        else:
+            project_id = project_id.strip()
+
+    page_uuid = raw.get("pageUuid")
+    if page_uuid is not None:
+        if not isinstance(page_uuid, str) or not page_uuid.strip():
+            err("BAD_FIELD", "spec.pageUuid must be a non-empty string or null")
+            page_uuid = None
+        else:
+            page_uuid = page_uuid.strip()
+
+    schematic_name = raw.get("schematicName")
+    if schematic_name is None:
+        schematic_name = "Schematic1"
+    elif not isinstance(schematic_name, str) or not schematic_name.strip():
+        err("BAD_FIELD", "spec.schematicName must be a non-empty string or null")
+        schematic_name = "Schematic1"
+    else:
+        schematic_name = schematic_name.strip()
+
+    # ---- box / margin ----
+    box_raw = raw.get("box")
+    box = None
+    if isinstance(box_raw, (list, tuple)) and len(box_raw) == 4 and all(_is_num(v) for v in box_raw):
+        box = {"x1": _clean_num(box_raw[0]), "y1": _clean_num(box_raw[1]),
+               "x2": _clean_num(box_raw[2]), "y2": _clean_num(box_raw[3])}
+    elif isinstance(box_raw, dict) and all(_is_num(box_raw.get(k)) for k in ("x1", "y1", "x2", "y2")):
+        box = {k: _clean_num(box_raw[k]) for k in ("x1", "y1", "x2", "y2")}
+    else:
+        err("MISSING_FIELD", "spec.box must be [x1,y1,x2,y2] or {x1,y1,x2,y2} with finite numbers")
+    if box is not None and (box["x2"] <= box["x1"] or box["y2"] <= box["y1"]):
+        err("BAD_BOX", f"spec.box requires x2>x1 and y2>y1, got {box}")
+        box = None
+
+    margin_raw = raw.get("margin")
+    if margin_raw is None and isinstance(box_raw, dict):
+        margin_raw = box_raw.get("margin")
+    if margin_raw is None:
+        margin = DEFAULT_MARGIN
+    elif not _is_num(margin_raw) or margin_raw < 0:
+        err("BAD_FIELD", "spec.margin must be a non-negative number")
+        margin = DEFAULT_MARGIN
+    else:
+        margin = _clean_num(margin_raw)
+
+    # ---- components ----
+    components: list[dict] = []
+    comp_by_ref: dict[str, dict] = {}
+    seen_refs: set[str] = set()
+
+    def norm_pins(raw_pins, ref):
+        pins: list[dict] = []
+        if raw_pins is None:
+            err("MISSING_FIELD", f"component {ref}: pins array is required")
+            return pins
+        items: list[dict] = []
+        if isinstance(raw_pins, dict):
+            for k, v in raw_pins.items():
+                if isinstance(v, dict):
+                    items.append({"n": v.get("n", v.get("pin", k)), "x": v.get("x"), "y": v.get("y")})
+                elif isinstance(v, (list, tuple)) and len(v) == 2:
+                    items.append({"n": k, "x": v[0], "y": v[1]})
+                else:
+                    err("BAD_FIELD", f"component {ref}: pin {k} must be {{n,x,y}} or [x,y]")
+        elif isinstance(raw_pins, list):
+            for j, p in enumerate(raw_pins):
+                if isinstance(p, dict):
+                    items.append({"n": p.get("n", p.get("pin", p.get("pinNumber", p.get("number")))),
+                                  "x": p.get("x"), "y": p.get("y")})
+                elif isinstance(p, (list, tuple)) and len(p) == 3:
+                    items.append({"n": p[0], "x": p[1], "y": p[2]})
+                else:
+                    err("BAD_FIELD", f"component {ref}: pins[{j}] must be {{n,x,y}}")
+        else:
+            err("BAD_FIELD", f"component {ref}: pins must be an array or object")
+            return pins
+        seen_n: set[str] = set()
+        for p in items:
+            n, px, py = p.get("n"), p.get("x"), p.get("y")
+            if n is None or not str(n).strip():
+                err("BAD_FIELD", f"component {ref}: pin missing n")
+                continue
+            if not _is_num(px) or not _is_num(py):
+                err("BAD_FIELD", f"component {ref}: pin {n} x,y must be finite numbers")
+                continue
+            n = str(n).strip()
+            if n in seen_n:
+                err("DUPLICATE_PIN_NUMBER", f"component {ref}: duplicate pin number {n}")
+                continue
+            seen_n.add(n)
+            pins.append({"n": n, "x": _clean_num(px), "y": _clean_num(py)})
+        return pins
+
+    raw_comps = raw.get("components")
+    if not isinstance(raw_comps, list) or not raw_comps:
+        err("MISSING_FIELD", "spec.components must be a non-empty array")
+        raw_comps = []
+    for i, rc in enumerate(raw_comps):
+        if not isinstance(rc, dict):
+            err("BAD_FIELD", f"components[{i}] must be an object")
+            continue
+        ref_raw = rc.get("ref")
+        if not isinstance(ref_raw, str) or not ref_raw.strip():
+            err("MISSING_FIELD", f"components[{i}].ref must be a non-empty string")
+            ref = f"#{i}"
+        else:
+            ref = ref_raw.strip()
+            if ref in seen_refs:
+                err("DUPLICATE_COMPONENT_REF", f"duplicate component ref {ref}")
+        seen_refs.add(ref)
+
+        part_key = rc.get("partKey")
+        if part_key is None:
+            part_key = ""
+        elif not isinstance(part_key, str):
+            err("BAD_FIELD", f"component {ref}: partKey must be a string")
+            part_key = str(part_key)
+
+        cname = rc.get("name")
+        if cname is None:
+            cname = ""
+        elif not isinstance(cname, str):
+            err("BAD_FIELD", f"component {ref}: name must be a string")
+            cname = str(cname)
+
+        lcsc = rc.get("lcsc")
+        if lcsc is not None and not isinstance(lcsc, str):
+            err("BAD_FIELD", f"component {ref}: lcsc must be a string or null")
+            lcsc = None
+        if isinstance(lcsc, str):
+            lcsc = lcsc.strip() or None
+        if not lcsc:
+            err("MISSING_LCSC", f"component {ref}: lcsc is required for CREATE via lib_Device.getByLcscIds (schema allows null, generator cannot create without LCSC)")
+        elif lcsc.upper().startswith("C000000"):
+            warn("PLACEHOLDER_LCSC", f"component {ref}: lcsc {lcsc} looks like a placeholder; lib_Device.getByLcscIds will likely return null at runtime (DEVICE_NOT_FOUND aborts before create)")
+
+        x, y = rc.get("x"), rc.get("y")
+        if not _is_num(x) or not _is_num(y):
+            err("BAD_NUMBER", f"component {ref}: x,y must be finite numbers")
+            x = 0 if not _is_num(x) else x
+            y = 0 if not _is_num(y) else y
+        else:
+            if not _on_grid(x) or not _on_grid(y):
+                err("OFF_GRID", f"component {ref} anchor ({x},{y}) not on {GRID} grid")
+            if abs(float(x) / 10 - round(float(x) / 10)) > EPS or abs(float(y) / 10 - round(float(y) / 10)) > EPS:
+                warn("COMPONENT_CENTER_NOT_10_GRID", f"component {ref} anchor ({x},{y}) not on 10 grid (P58 recommends 10-grid centers)")
+
+        rotation_raw = rc.get("rotation", 0)
+        rotation = _norm_rot(rotation_raw, default=None)
+        if rotation is None:
+            err("INVALID_ROTATION", f"component {ref}: rotation {rotation_raw!r} not in 0/90/180/270")
+            rotation = 0
+
+        kind = _infer_kind(ref, part_key, rc.get("kind"))
+        pins = norm_pins(rc.get("pins"), ref)
+        world_pins = []
+        for p in pins:
+            rdx, rdy = _rotate_ccw(float(p["x"]), float(p["y"]), rotation)
+            world_pins.append({"n": p["n"], "x": _clean_num(float(x) + rdx), "y": _clean_num(float(y) + rdy)})
+        for wp in world_pins:
+            if not _on_grid(wp["x"]) or not _on_grid(wp["y"]):
+                err("OFF_GRID", f"component {ref} pin {wp['n']} world ({wp['x']},{wp['y']}) not on {GRID} grid")
+
+        comp = {
+            "ref": ref,
+            "partKey": part_key,
+            "lcsc": lcsc,
+            "name": cname,
+            "x": _clean_num(x),
+            "y": _clean_num(y),
+            "rotation": rotation,
+            "kind": kind,
+            "pins": pins,
+            "worldPins": world_pins,
+        }
+        components.append(comp)
+        if ref not in comp_by_ref:
+            comp_by_ref[ref] = comp
+
+    # ---- nets ----
+    net_names: list[str] = []
+    net_members: dict[str, list] = {}
+    raw_nets = raw.get("nets")
+    nets_declared = raw_nets is not None
+    if raw_nets is None:
+        warn("NETS_DERIVED", "spec.nets missing; deriving net list from wires/flags/labels")
+    elif not isinstance(raw_nets, list):
+        err("BAD_FIELD", "spec.nets must be an array of {name, members}")
+    else:
+        for i, rn in enumerate(raw_nets):
+            if isinstance(rn, str):
+                nm = rn
+            elif isinstance(rn, dict) and isinstance(rn.get("name"), str):
+                nm = rn["name"]
+                members = rn.get("members")
+                if members is not None and not isinstance(members, list):
+                    err("BAD_FIELD", f"nets[{i}].members must be an array of 'REF.pin'")
+                    members = []
+                net_members[nm.strip()] = list(members or [])
+            else:
+                err("BAD_FIELD", f"nets[{i}] must be {{name, members}} or a string")
+                continue
+            nm = nm.strip()
+            if not nm:
+                err("BAD_FIELD", f"nets[{i}].name must be non-empty")
+                continue
+            if nm not in net_names:
+                net_names.append(nm)
+
+    # 成员校验：必须指向本簇 component.pin，同一引脚只能属于一个 net
+    pin_owner: dict[tuple[str, str], str] = {}
+    for nm, members in net_members.items():
+        for m in members:
+            if not isinstance(m, str) or "." not in m:
+                err("BAD_NET_MEMBER", f"net {nm}: member {m!r} must be 'REF.pin'")
+                continue
+            ref, pin = m.split(".", 1)
+            comp = comp_by_ref.get(ref)
+            if comp is None:
+                err("BAD_NET_MEMBER", f"net {nm}: member {m} references unknown component {ref}")
+                continue
+            if not any(p["n"] == pin for p in comp["pins"]):
+                err("BAD_NET_MEMBER", f"net {nm}: member {m} references unknown pin {pin} on {ref}")
+                continue
+            owner = pin_owner.get((ref, pin))
+            if owner is not None and owner != nm:
+                err("NET_MEMBER_CONFLICT", f"pin {m} is in both net {owner} and net {nm}")
+            else:
+                pin_owner[(ref, pin)] = nm
+
+    # ---- wires ----
+    wires: list[dict] = []
+    wire_raw_by_key: dict[str, dict] = {}
+    raw_wires = raw.get("wires")
+    if not isinstance(raw_wires, list):
+        err("MISSING_FIELD", "spec.wires must be an array")
+        raw_wires = []
+    seen_wire_keys: set[str] = set()
+    seen_segments: dict[tuple, str] = {}
+    for i, rw in enumerate(raw_wires):
+        if not isinstance(rw, dict):
+            err("BAD_FIELD", f"wires[{i}] must be an object")
+            continue
+        key = rw.get("key")
+        if not isinstance(key, str) or not key.strip():
+            key = f"wire#{i}"
+            warn("WIRE_KEY_DERIVED", f"wires[{i}] missing key; using '{key}'")
+        else:
+            key = key.strip()
+        if key in seen_wire_keys:
+            err("DUPLICATE_WIRE_KEY", f"duplicate wire key {key}")
+        seen_wire_keys.add(key)
+        wire_raw_by_key[key] = rw
+
+        net = rw.get("net")
+        if not isinstance(net, str) or not net.strip():
+            err("GROUP_NET", f"wire group {key} missing net")
+            net = ""
+        else:
+            net = net.strip()
+
+        segs_raw = rw.get("segments")
+        segs: list[list] = []
+        if not isinstance(segs_raw, list) or not segs_raw:
+            err("GROUP_EMPTY", f"wire group {key} has no segments")
+            segs_raw = []
+        for j, rs in enumerate(segs_raw):
+            if isinstance(rs, dict):
+                vals = [rs.get(k) for k in ("x1", "y1", "x2", "y2")]
+            elif isinstance(rs, (list, tuple)) and len(rs) == 4:
+                vals = list(rs)
+            else:
+                err("SEG_FORMAT", f"group {key} seg[{j}] must be [x1,y1,x2,y2]", rs)
+                continue
+            if not all(_is_num(v) for v in vals):
+                err("SEG_FORMAT", f"group {key} seg[{j}] coordinates not finite", vals)
+                continue
+            x1, y1, x2, y2 = (_clean_num(v) for v in vals)
+            if not all(_on_grid(v) for v in (x1, y1, x2, y2)):
+                err("SEG_OFF_GRID", f"group {key} seg[{j}] off {GRID} grid", [x1, y1, x2, y2])
+            if x1 != x2 and y1 != y2:
+                err("SEG_DIAGONAL", f"group {key} seg[{j}] not orthogonal", [x1, y1, x2, y2])
+            if abs(x1 - x2) < EPS and abs(y1 - y2) < EPS:
+                err("SEG_ZERO_LENGTH", f"group {key} seg[{j}] zero length", [x1, y1, x2, y2])
+            sk = ((min(x1, x2), min(y1, y2)), (max(x1, x2), max(y1, y2)))
+            if sk in seen_segments:
+                err("SEG_DUPLICATE", f"segment {list(sk)} duplicated ({seen_segments[sk]} vs {key})")
+            else:
+                seen_segments[sk] = key
+            segs.append([x1, y1, x2, y2])
+        wires.append({"key": key, "net": net, "segments": segs})
+
+    wire_by_key = {g["key"]: g for g in wires}
+
+    # 组内树 / T 接必须拆段 / 组内重叠
+    for g in wires:
+        key, segs = g["key"], g["segments"]
+        if not segs:
+            continue
+        parent: dict[tuple, tuple] = {}
+
+        def find(a):
+            parent.setdefault(a, a)
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        def union(a, b):
+            ra, rb = find(a), find(b)
+            if ra == rb:
+                return False
+            parent[ra] = rb
+            return True
+
+        verts: set[tuple] = set()
+        for si, s in enumerate(segs):
+            a, b = (s[0], s[1]), (s[2], s[3])
+            verts.add(a)
+            verts.add(b)
+            if not union(a, b):
+                err("GROUP_CYCLE", f"group {key} seg[{si}] creates a cycle", s)
+        roots = {find(v) for v in verts}
+        if len(roots) > 1:
+            err("GROUP_DISCONNECTED", f"group {key} has {len(roots)} disconnected components")
+        for i, s in enumerate(segs):
+            for j, t in enumerate(segs):
+                if i == j:
+                    continue
+                if i < j and _collinear_overlap(s, t):
+                    err("SEG_OVERLAP_IN_GROUP", f"group {key} seg[{i}] overlaps seg[{j}]", [s, t])
+                for p in ((t[0], t[1]), (t[2], t[3])):
+                    if _strictly_inside(p[0], p[1], s):
+                        err("T_JUNCTION_NOT_SPLIT", f"group {key}: vertex ({p[0]},{p[1]}) lies inside seg[{i}] {s}; split the segment at branch points")
+
+    # 组间冲突：新线之间不得重叠 / 端点接触（十字中段穿越不算接触）
+    for i, ga in enumerate(wires):
+        for j, gb in enumerate(wires):
+            if i == j:
+                continue
+            for si, s in enumerate(ga["segments"]):
+                for ti, t in enumerate(gb["segments"]):
+                    if i < j and _collinear_overlap(s, t):
+                        err("WIRE_OVERLAP_PLANNED", f"group {ga['key']} seg[{si}] overlaps group {gb['key']} seg[{ti}]", [s, t])
+                    for p in ((s[0], s[1]), (s[2], s[3])):
+                        if _point_on_segment(p[0], p[1], t):
+                            err("WIRE_TOUCHES_PLANNED", f"group {ga['key']} endpoint ({p[0]},{p[1]}) touches group {gb['key']} seg[{ti}]")
+
+    # ---- flags ----
+    flags: list[dict] = []
+    raw_flags = raw.get("flags")
+    if raw_flags is None:
+        raw_flags = []
+    elif not isinstance(raw_flags, list):
+        err("BAD_FIELD", "spec.flags must be an array")
+        raw_flags = []
+    seen_flag_keys: set[str] = set()
+    for i, rf in enumerate(raw_flags):
+        if not isinstance(rf, dict):
+            err("BAD_FIELD", f"flags[{i}] must be an object")
+            continue
+        key = rf.get("key")
+        if not isinstance(key, str) or not key.strip():
+            key = f"flag#{i}"
+            warn("FLAG_KEY_DERIVED", f"flags[{i}] missing key; using '{key}'")
+        else:
+            key = key.strip()
+        if key in seen_flag_keys:
+            err("DUPLICATE_FLAG_KEY", f"duplicate flag key {key}")
+        seen_flag_keys.add(key)
+
+        ftype = rf.get("type")
+        if ftype not in FLAG_TYPES:
+            err("FLAG_TYPE", f"flag {key}: unsupported type {ftype!r} (allowed: {', '.join(FLAG_TYPES)})")
+            ftype = str(ftype) if ftype is not None else ""
+        net = rf.get("net")
+        if not isinstance(net, str) or not net.strip():
+            err("FLAG_NET", f"flag {key} missing net")
+            net = ""
+        else:
+            net = net.strip()
+        x, y = rf.get("x"), rf.get("y")
+        if not _is_num(x) or not _is_num(y):
+            err("FLAG_OFF_GRID", f"flag {key}: x,y must be finite numbers")
+            x = y = 0
+        elif not _on_grid(x) or not _on_grid(y):
+            err("FLAG_OFF_GRID", f"flag {key} off {GRID} grid", {"x": x, "y": y})
+        rot = _norm_rot(rf.get("rot"), default=None)
+        if rot is None:
+            err("FLAG_ROTATION", f"flag {key} rotation {rf.get('rot')!r} not in 0/90/180/270")
+            rot = 0
+        show_raw = rf.get("showName")
+        if show_raw is None:
+            show = ftype == "Power"
+            warn("FLAG_SHOWNAME_DEFAULTED", f"flag {key}: showName missing; defaulted to {show} for type {ftype}")
+        elif isinstance(show_raw, bool):
+            show = show_raw
+        else:
+            err("BAD_FIELD", f"flag {key}: showName must be a boolean")
+            show = ftype == "Power"
+        flags.append({"key": key, "type": ftype, "net": net, "x": _clean_num(x), "y": _clean_num(y), "rot": rot, "showName": show})
+
+    # ---- labels（顶层 + wire.labelAt 提示） ----
+    labels: list[dict] = []
+    label_groups: dict[str, int] = {}
+    groups_by_net: dict[str, list[str]] = {}
+    for g in wires:
+        groups_by_net.setdefault(g["net"], []).append(g["key"])
+
+    raw_labels = raw.get("labels")
+    if raw_labels is None:
+        raw_labels = []
+    elif not isinstance(raw_labels, list):
+        err("BAD_FIELD", "spec.labels must be an array")
+        raw_labels = []
+    for i, rl in enumerate(raw_labels):
+        if not isinstance(rl, dict):
+            err("BAD_FIELD", f"labels[{i}] must be an object")
+            continue
+        net = rl.get("net", rl.get("text"))
+        if not isinstance(net, str) or not net.strip():
+            err("LABEL_NET", f"labels[{i}] missing net")
+            net = ""
+        else:
+            net = net.strip()
+        x, y = rl.get("x"), rl.get("y")
+        if not _is_num(x) or not _is_num(y):
+            err("LABEL_COORD", f"label {net or i}: x,y must be finite numbers")
+            x = y = 0
+        elif not _on_grid(x) or not _on_grid(y):
+            err("LABEL_OFF_GRID", f"label {net} ({x},{y}) not on {GRID} grid")
+        rot = _norm_rot(rl.get("rot", 0), default=0)
+        if rot is None:
+            err("INVALID_ROTATION", f"label {net} ({x},{y}) rot {rl.get('rot')!r} not in 0/90/180/270")
+            rot = 0
+        target = rl.get("wire", rl.get("group", rl.get("key")))
+        wire_key = None
+        if target is not None:
+            target = str(target)
+            if target not in wire_by_key:
+                err("LABEL_UNKNOWN_WIRE", f"label {net} references unknown wire group {target}")
+            elif wire_by_key[target]["net"] != net:
+                err("LABEL_NET_MISMATCH", f"label {net} targets wire group {target} whose net is {wire_by_key[target]['net']}")
+            else:
+                wire_key = target
+        else:
+            cands = groups_by_net.get(net, [])
+            if len(cands) == 0:
+                err("LABEL_NO_GROUP", f"label {net} @({x},{y}) has no wire group with that net")
+            elif len(cands) == 1:
+                wire_key = cands[0]
+            else:
+                # 同网多组时优先按“标签点落在哪一组的线段上”消歧；仍不唯一才报错
+                on = [k for k in cands if any(_point_on_segment(x, y, s) for s in wire_by_key[k]["segments"])]
+                if len(on) == 1:
+                    wire_key = on[0]
+                else:
+                    err("LABEL_AMBIGUOUS_GROUP", f"label {net} @({x},{y}) matches {len(cands)} wire groups ({cands}) and {len(on)} of them contain the label point; add \"wire\": \"<group key>\"")
+        if wire_key:
+            if wire_key in label_groups:
+                err("LABEL_DUPLICATE_FOR_GROUP", f"wire group {wire_key} already has a label at labels[{label_groups[wire_key]}]")
+            else:
+                label_groups[wire_key] = i
+            if not any(_point_on_segment(x, y, s) for s in wire_by_key[wire_key]["segments"]):
+                warn("LABEL_OFF_WIRE", f"label {net} @({x},{y}) is not on any segment of wire group {wire_key}")
+        labels.append({"net": net, "x": _clean_num(x), "y": _clean_num(y), "rot": rot, "wire": wire_key})
+
+    # wire.showName / wire.labelAt 可选字段
+    for g in wires:
+        rw = wire_raw_by_key.get(g["key"], {})
+        show = rw.get("showName")
+        g["showName"] = show if isinstance(show, bool) else False
+        la = rw.get("labelAt")
+        if la is None or g["key"] in label_groups:
+            continue
+        if not isinstance(la, dict) or not _is_num(la.get("x")) or not _is_num(la.get("y")):
+            err("BAD_FIELD", f"wire group {g['key']} labelAt must be {{x,y,rot?}}")
+            continue
+        lx, ly = _clean_num(la["x"]), _clean_num(la["y"])
+        lrot = _norm_rot(la.get("rot", 0), default=0)
+        if lrot is None:
+            err("INVALID_ROTATION", f"wire group {g['key']} labelAt.rot {la.get('rot')!r} not in 0/90/180/270")
+            lrot = 0
+        if not _on_grid(lx) or not _on_grid(ly):
+            err("LABEL_OFF_GRID", f"wire group {g['key']} labelAt ({lx},{ly}) not on {GRID} grid")
+        if not any(_point_on_segment(lx, ly, s) for s in g["segments"]):
+            warn("LABEL_OFF_WIRE", f"wire group {g['key']} labelAt ({lx},{ly}) is not on any of its segments")
+        labels.append({"net": g["net"], "x": lx, "y": ly, "rot": lrot, "wire": g["key"]})
+        label_groups[g["key"]] = len(labels) - 1
+
+    # 网络声明校验 / 派生
+    if nets_declared:
+        declared = set(net_names)
+        for g in wires:
+            if g["net"] and g["net"] not in declared:
+                err("NET_NOT_DECLARED", f"wire group {g['key']} net {g['net']!r} not declared in nets[]")
+        for f in flags:
+            if f["net"] and f["net"] not in declared:
+                err("NET_NOT_DECLARED", f"flag {f['key']} net {f['net']!r} not declared in nets[]")
+        for l in labels:
+            if l["net"] and l["net"] not in declared:
+                err("NET_NOT_DECLARED", f"label {l['net']!r} not declared in nets[]")
+    else:
+        derived: list[str] = []
+        for seq in ([g["net"] for g in wires] + [f["net"] for f in flags] + [l["net"] for l in labels]):
+            if seq and seq not in derived:
+                derived.append(seq)
+        net_names = derived
+
+    # ---- 引脚/标签/符号 重合与锚点 ----
+    pin_seen: dict[tuple, str] = {}
+    for c in components:
+        for p in c["worldPins"]:
+            k = (p["x"], p["y"])
+            label = f"{c['ref']}.{p['n']}"
+            if k in pin_seen:
+                err("PIN_COINCIDENT", f"PIN coincidence at ({k[0]},{k[1]})", {"a": pin_seen[k], "b": label})
+            else:
+                pin_seen[k] = label
+
+    pos_seen: dict[tuple, str] = {}
+    for c in components:
+        k = (c["x"], c["y"])
+        if k in pos_seen:
+            err("COMPONENT_POSITION_COINCIDENT", f"components {pos_seen[k]} and {c['ref']} share anchor ({k[0]},{k[1]})")
+        else:
+            pos_seen[k] = c["ref"]
+
+    endpoint_nets: dict[tuple, set] = {}
+    for g in wires:
+        for s in g["segments"]:
+            for p in ((s[0], s[1]), (s[2], s[3])):
+                endpoint_nets.setdefault(p, set()).add(g["net"])
+
+    flag_seen: dict[tuple, str] = {}
+    for f in flags:
+        k = (f["x"], f["y"])
+        if k in flag_seen:
+            err("FLAG_COINCIDENT", f"flags {flag_seen[k]} and {f['key']} share anchor ({k[0]},{k[1]})")
+        else:
+            flag_seen[k] = f["key"]
+        if k in pin_seen:
+            err("FLAG_PIN_COINCIDES_COMPONENT_PIN", f"flag {f['key']} pin coincides with component pin {pin_seen[k]}", {"x": f["x"], "y": f["y"]})
+        nets_here = endpoint_nets.get(k)
+        if not nets_here:
+            err("FLAG_NOT_ON_WIRE_ENDPOINT", f"flag {f['key']} @({k[0]},{k[1]}) not a new-wire endpoint")
+        elif f["net"] not in nets_here:
+            err("FLAG_NET_ENDPOINT_MISMATCH", f"flag {f['key']} net {f['net']!r} @({k[0]},{k[1]}) sits on wire endpoint(s) of net(s) {sorted(nets_here)}")
+
+    lab_seen: dict[tuple, str] = {}
+    for l in labels:
+        k = (l["x"], l["y"])
+        if k in lab_seen:
+            err("LABEL_COINCIDENT", f"LABEL coincidence at ({k[0]},{k[1]})", {"a": lab_seen[k], "b": l["net"]})
+        else:
+            lab_seen[k] = l["net"]
+        if k in pin_seen:
+            err("LABEL_PIN_COINCIDENT", f"label {l['net']} @({k[0]},{k[1]}) coincides with pin {pin_seen[k]}")
+        if k in flag_seen:
+            err("LABEL_PIN_COINCIDENT", f"label {l['net']} @({k[0]},{k[1]}) coincides with netflag pin {flag_seen[k]}")
+
+    # ---- 朝向（AGENTS 18；与 preflight.assertOrientations 同规则） ----
+    for c in components:
+        r, kind = c["rotation"], c["kind"]
+        if kind == "cap" and r not in (90, 270):
+            err("CAP_NOT_VERTICAL", f"{c['ref']} rotation {r} is not 90/270")
+        if kind in ("resistor", "diode", "led") and r not in (0, 180):
+            err("RES_DIODE_NOT_HORIZONTAL", f"{c['ref']} rotation {r} is not 0/180")
+
+    # ---- 框内留白（与 preflight.assertInsideBox 同规则；越框为 error） ----
+    if box is not None:
+        def inside(x, y, label):
+            if (x < box["x1"] + margin - EPS or x > box["x2"] - margin + EPS
+                    or y < box["y1"] + margin - EPS or y > box["y2"] - margin + EPS):
+                err("OUTSIDE_BOX", f"{label} ({x},{y}) outside [{box['x1'] + margin},{box['y1'] + margin}..{box['x2'] - margin},{box['y2'] - margin}]")
+
+        for c in components:
+            inside(c["x"], c["y"], f"component {c['ref']}")
+            for p in c["worldPins"]:
+                inside(p["x"], p["y"], f"pin {c['ref']}.{p['n']}")
+        for g in wires:
+            for s in g["segments"]:
+                inside(s[0], s[1], f"wire {g['key']} endpoint")
+                inside(s[2], s[3], f"wire {g['key']} endpoint")
+        for f in flags:
+            inside(f["x"], f["y"], f"flag {f['key']}")
+        for l in labels:
+            inside(l["x"], l["y"], f"label {l['net']}")
+
+    spec = {
+        "schema": SCHEMA,
+        "id": cid,
+        "name": name,
+        "page": page_out,
+        "pageName": page_name,
+        "pageUuid": page_uuid,
+        "projectId": project_id,
+        "schematicName": schematic_name,
+        "box": box,
+        "margin": margin,
+        "nets": net_names,
+        "components": components,
+        "wires": wires,
+        "flags": flags,
+        "labels": labels,
+    }
+    return spec, errors, warnings
+
+
+# --------------------------------------------------------------------------- #
+# 模板渲染 / compose / CLI
+# --------------------------------------------------------------------------- #
+def _include_target(out_src: Path) -> str:
+    """相对 out_src 所在目录指向 scripts/lib/preflight.js 的 include 路径（POSIX 分隔符）。"""
+    try:
+        rel = os.path.relpath(PREFLIGHT_PATH, out_src.resolve().parent)
+    except ValueError:  # Windows 不同盘符：用绝对路径（compose 的 path.parent / abs 会取 abs）
+        return PREFLIGHT_PATH.as_posix()
+    return Path(rel).as_posix()
+
+
+def render_src(spec: dict, template_text: str, out_src: Path, spec_name: str = "<memory>") -> str:
+    """把规范化 SPEC 嵌入模板，并改写 preflight include 路径。"""
+    if template_text.count(PLACEHOLDER) != 1:
+        raise ValueError(f"template must contain the placeholder {PLACEHOLDER} exactly once (found {template_text.count(PLACEHOLDER)})")
+
+    include_target = _include_target(out_src)
+    include_line = f"// @@include {include_target}"
+    lines = template_text.splitlines()
+    replaced = 0
+    for idx, line in enumerate(lines):
+        m = INCLUDE_RE.match(line)
+        if m:
+            lines[idx] = include_line
+            replaced += 1
+    if replaced != 1:
+        raise ValueError(f"template must contain exactly one preflight include line ('// @@include ...'), found {replaced}")
+    body = "\n".join(lines)
+
+    spec_json = json.dumps(spec, ensure_ascii=False, indent=2)
+    spec_json = spec_json.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    body = body.replace(PLACEHOLDER, spec_json, 1)
+
+    digest = hashlib.sha256(
+        json.dumps(spec, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    counts = {
+        "components": len(spec["components"]),
+        "wireGroups": len(spec["wires"]),
+        "segments": sum(len(g["segments"]) for g in spec["wires"]),
+        "flags": len(spec["flags"]),
+        "labels": len(spec["labels"]),
+    }
+    header_lines = [
+        "/**",
+        " * GENERATED by scripts/design/cluster_generator.py — DO NOT EDIT THIS FILE DIRECTLY.",
+        " * 修改生成逻辑请改 scripts/templates/cluster-apply.src.js / scripts/design/cluster_generator.py 后重新生成。",
+        " *",
+        f" * cluster: {spec['id']} — {spec['name']}",
+        f" * source spec: {spec_name}",
+        f" * normalized spec sha256: {digest}",
+        f" * target: page={spec.get('page')!r} pageName={spec.get('pageName')!r} pageUuid={spec.get('pageUuid')!r} projectId={spec.get('projectId')!r}",
+        f" * counts: components={counts['components']} wireGroups={counts['wireGroups']} segments={counts['segments']} flags={counts['flags']} labels={counts['labels']}",
+        " *",
+        " * 这是写操作脚本（CREATE 路径会 add 器件 / create 导线 / createNetFlag / Attribute.modify / save）。",
+        " * 运行前：人工 review 本文件的 SPEC；先 snapshot.js 存基线；确认目标页与 projectId/pageUuid。",
+        " * 幂等：目标页已存在本簇全部 ref → 自动 KEEP 只读校验（不写、不 save、不重复创建）；",
+        " *       只存在部分 ref → PARTIAL_EXISTING_REFS 报错退出，不写。",
+        " * 任何 preflight / 回读错误都不会 save；errors[] 非空即未通过。",
+        " *",
+        " * compose 后运行：",
+        " *   python scripts/lib/compose_code_file.py <this.src.js> <out.js>",
+        " *   lceda-pro invoke --session <sid> --code-file <out.js> --timeout 300000",
+        " * 落盘后外部验收：snapshot 前后 netMap 逐键 0 diff（新增簇按预期迁移）、wire-audit / graph /",
+        " *   coincide 全 0、round-accept PASS、renderRegion 目检（本脚本回读 source LINE/Name/flag/DRC）。",
+        " */",
+    ]
+    return "\n".join(header_lines) + "\n" + body + "\n"
+
+
+def run_compose(compose_script: Path, src: Path, out: Path):
+    """调用 scripts/lib/compose_code_file.py；返回 (ok, stdout, stderr, error_dict|None)。"""
+    cmd = [sys.executable, str(compose_script), str(src), str(out)]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    except OSError as e:
+        return False, "", "", {"rule": "COMPOSE_EXEC_FAILED", "msg": f"cannot run compose script: {e}"}
+    if proc.returncode != 0:
+        msg = (proc.stderr or proc.stdout or "").strip() or f"exit code {proc.returncode}"
+        return False, (proc.stdout or "").strip(), (proc.stderr or "").strip(), {"rule": "COMPOSE_FAILED", "msg": msg[:2000]}
+    return True, (proc.stdout or "").strip(), (proc.stderr or "").strip(), None
+
+
+def generate(spec_path: Path, out_src: Path, compose_out: Path | None = None,
+             compose_script: Path | None = None, template: Path | None = None) -> dict:
+    """生成 .src.js（+ 可选 compose）；返回结构化摘要（ok/errors/warnings/counts/...）。"""
+    spec_path = Path(spec_path)
+    out_src = Path(out_src)
+    template_path = Path(template) if template else DEFAULT_TEMPLATE
+    compose_path = Path(compose_script) if compose_script else DEFAULT_COMPOSE
+
+    summary: dict = {
+        "ok": False,
+        "spec": str(spec_path),
+        "out": str(out_src),
+        "composeOut": str(compose_out) if compose_out else None,
+        "template": str(template_path),
+        "composeScript": str(compose_path) if compose_out else None,
+        "errors": [],
+        "warnings": [],
+    }
+
+    try:
+        raw_text = spec_path.read_text(encoding="utf-8-sig")
+    except OSError as e:
+        summary["errors"].append({"rule": "SPEC_READ_FAILED", "msg": str(e)})
+        return summary
+    try:
+        raw = json.loads(raw_text)
+    except json.JSONDecodeError as e:
+        summary["errors"].append({"rule": "BAD_JSON", "msg": f"{spec_path}: {e}"})
+        return summary
+
+    spec, errors, warnings = normalize_and_validate(raw)
+    summary["warnings"] = warnings
+    if errors:
+        summary["errors"] = errors
+        return summary
+
+    try:
+        template_text = template_path.read_text(encoding="utf-8-sig")
+    except OSError as e:
+        summary["errors"].append({"rule": "TEMPLATE_READ_FAILED", "msg": str(e)})
+        return summary
+
+    try:
+        src_text = render_src(spec, template_text, out_src, spec_name=spec_path.name)
+    except ValueError as e:
+        summary["errors"].append({"rule": "TEMPLATE_INVALID", "msg": str(e)})
+        return summary
+
+    try:
+        out_src.parent.mkdir(parents=True, exist_ok=True)
+        out_src.write_text(src_text, encoding="utf-8", newline="\n")
+    except OSError as e:
+        summary["errors"].append({"rule": "OUT_WRITE_FAILED", "msg": str(e)})
+        return summary
+
+    counts = {
+        "components": len(spec["components"]),
+        "wireGroups": len(spec["wires"]),
+        "segments": sum(len(g["segments"]) for g in spec["wires"]),
+        "flags": len(spec["flags"]),
+        "labels": len(spec["labels"]),
+    }
+    summary.update({
+        "ok": True,
+        "cluster": {"id": spec["id"], "name": spec["name"]},
+        "counts": counts,
+        "include": _include_target(out_src),
+        "specSha256": hashlib.sha256(
+            json.dumps(spec, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest(),
+        "srcBytes": len(src_text.encode("utf-8")),
+    })
+
+    if compose_out is not None:
+        compose_out = Path(compose_out)
+        ok, c_out, c_err, c_err_obj = run_compose(compose_path, out_src, compose_out)
+        summary["compose"] = {"stdout": c_out, "stderr": c_err, "ok": ok}
+        if not ok:
+            summary["ok"] = False
+            summary["errors"].append(c_err_obj or {"rule": "COMPOSE_FAILED", "msg": "compose failed"})
+            return summary
+        summary["composedOut"] = str(compose_out)
+        summary["composedBytes"] = compose_out.stat().st_size if compose_out.exists() else None
+    return summary
+
+
+def main(argv=None) -> int:
+    # 机器可读 stdout：Windows 管道默认走 locale 编码（GBK），这里统一成 UTF-8，便于测试/下游解析。
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+    parser = argparse.ArgumentParser(
+        description="Generate a reviewable single-cluster EDA apply script from a lceda-cluster-spec-v1 JSON (offline; never calls EDA APIs).",
+    )
+    parser.add_argument("--spec", required=True, help="input lceda-cluster-spec-v1 JSON")
+    parser.add_argument("--out", required=True, help="output apply .src.js (preflight include kept for compose)")
+    parser.add_argument("--compose", help="optional: compose the .src.js into a single-file .js via compose_code_file.py")
+    parser.add_argument("--compose-script", default=str(DEFAULT_COMPOSE), help="path to compose_code_file.py (default: scripts/lib/compose_code_file.py)")
+    parser.add_argument("--template", default=str(DEFAULT_TEMPLATE), help="path to cluster-apply.src.js template")
+    args = parser.parse_args(argv)
+
+    result = generate(
+        Path(args.spec),
+        Path(args.out),
+        compose_out=Path(args.compose) if args.compose else None,
+        compose_script=Path(args.compose_script) if args.compose_script else None,
+        template=Path(args.template) if args.template else None,
+    )
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result.get("ok") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

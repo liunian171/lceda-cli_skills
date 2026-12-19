@@ -1,0 +1,141 @@
+{
+  "schema": "lceda-cluster-to-pages-v1",
+  "project": {
+    "sourceProjectUuid": "304c5d4aff553340c5483845890e78f1d9e7ce593c81d9499d9a44c6ebd35e6f",
+    "sourcePath": "D:\\666Workplace\\LCEDA_WorkSpace\\Arduino UNO R3 最小系统板 · 原理图",
+    "copyProjectUuid": null,
+    "copyPath": null
+  },
+  "strategy": {
+    "pageCount": 3,
+    "maxClustersPerPage": 3,
+    "minClustersPerPage": 2,
+    "titleBlockPolicy": "only-detail-page",
+    "grouping": "pageHint",
+    "clusterCount": 8,
+    "crossPageNetCount": 9
+  },
+  "pages": [
+    {
+      "id": "P1",
+      "name": "USB输入与串口",
+      "clusters": [
+        "USB-C 输入",
+        "CH340C USB-UART"
+      ],
+      "clusterIds": [
+        1,
+        2
+      ],
+      "components": [
+        "J1",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "U2",
+        "C1",
+        "C6"
+      ],
+      "crossPageNets": [
+        "+5V",
+        "D0",
+        "D1",
+        "DTR",
+        "GND"
+      ],
+      "showTitleBlock": false
+    },
+    {
+      "id": "P2",
+      "name": "电源与复位指示",
+      "clusters": [
+        "5V / 3.3V 电源",
+        "复位电路",
+        "状态指示"
+      ],
+      "clusterIds": [
+        3,
+        4,
+        5
+      ],
+      "components": [
+        "U3",
+        "D1",
+        "C7",
+        "SW1",
+        "R5",
+        "C5",
+        "LED1",
+        "R6",
+        "LED2",
+        "R7"
+      ],
+      "crossPageNets": [
+        "+3V3",
+        "+5V",
+        "D13",
+        "DTR",
+        "GND",
+        "RESET",
+        "VIN"
+      ],
+      "showTitleBlock": false
+    },
+    {
+      "id": "P3",
+      "name": "主控晶振排针",
+      "clusters": [
+        "16MHz 晶振",
+        "ATmega328P-AU 主控",
+        "UNO R3 排针"
+      ],
+      "clusterIds": [
+        6,
+        7,
+        8
+      ],
+      "components": [
+        "C3",
+        "Y1",
+        "C4",
+        "U1",
+        "C2",
+        "C8",
+        "C9",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6"
+      ],
+      "crossPageNets": [
+        "+3V3",
+        "+5V",
+        "D0",
+        "D1",
+        "D13",
+        "GND",
+        "RESET",
+        "VIN"
+      ],
+      "showTitleBlock": false
+    }
+  ],
+  "expected": {
+    "netCount": 38,
+    "connCount": 137,
+    "drcTotal": 0
+  },
+  "crossPageNets": [
+    "+3V3",
+    "+5V",
+    "D0",
+    "D1",
+    "D13",
+    "DTR",
+    "GND",
+    "RESET",
+    "VIN"
+  ]
+}

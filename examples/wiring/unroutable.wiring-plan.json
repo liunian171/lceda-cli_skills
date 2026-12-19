@@ -1,0 +1,392 @@
+{
+  "schema": "lceda-wiring-plan-v1",
+  "clusters": [
+    {
+      "schema": "lceda-cluster-spec-v1",
+      "id": "c1",
+      "name": "Cluster 1",
+      "page": 1,
+      "pageName": "Cluster 1",
+      "box": [
+        0,
+        0,
+        250,
+        225
+      ],
+      "components": [
+        {
+          "ref": "U1",
+          "partKey": "U_TEST",
+          "lcsc": null,
+          "name": "TEST-MCU",
+          "x": 85,
+          "y": 65,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "1",
+              "name": "VCC",
+              "x": -30,
+              "y": 0,
+              "side": "left"
+            },
+            {
+              "n": "2",
+              "name": "GND",
+              "x": -30,
+              "y": 10,
+              "side": "left"
+            },
+            {
+              "n": "3",
+              "name": "SIG",
+              "x": 30,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "role": "mcu"
+        },
+        {
+          "ref": "R1",
+          "partKey": "R_10K",
+          "lcsc": null,
+          "name": "R-10K",
+          "x": 180,
+          "y": 60,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": -15,
+              "y": 0,
+              "side": "left"
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 15,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "kind": "resistor",
+          "role": "resistor"
+        },
+        {
+          "ref": "C1",
+          "partKey": "C_100N",
+          "lcsc": null,
+          "name": "C-100N",
+          "x": 70,
+          "y": 140,
+          "rotation": 90,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 0,
+              "y": -15,
+              "side": "top"
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 0,
+              "y": 15,
+              "side": "bottom"
+            }
+          ],
+          "kind": "cap",
+          "role": "decoupling-cap"
+        },
+        {
+          "ref": "X1",
+          "partKey": "X_TRAP",
+          "lcsc": null,
+          "name": "TRAP-PART",
+          "x": 155,
+          "y": 150,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "1",
+              "name": "BURIED",
+              "x": 0,
+              "y": 0,
+              "side": null
+            },
+            {
+              "n": "2",
+              "name": "OPEN",
+              "x": 25,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "role": "trap"
+        }
+      ],
+      "nets": [
+        {
+          "name": "+5V",
+          "members": [
+            "U1.1",
+            "C1.1"
+          ]
+        },
+        {
+          "name": "GND",
+          "members": [
+            "U1.2",
+            "R1.2",
+            "C1.2"
+          ]
+        },
+        {
+          "name": "SIG",
+          "members": [
+            "U1.3",
+            "R1.1"
+          ]
+        }
+      ],
+      "wires": [
+        {
+          "key": "wire-c1-+5V",
+          "net": "+5V",
+          "segments": [
+            [
+              50,
+              65,
+              55,
+              65
+            ],
+            [
+              50,
+              65,
+              50,
+              70
+            ],
+            [
+              25,
+              70,
+              45,
+              70
+            ],
+            [
+              45,
+              70,
+              50,
+              70
+            ],
+            [
+              45,
+              70,
+              45,
+              90
+            ],
+            [
+              45,
+              90,
+              90,
+              90
+            ],
+            [
+              90,
+              90,
+              90,
+              140
+            ],
+            [
+              85,
+              140,
+              90,
+              140
+            ]
+          ]
+        },
+        {
+          "key": "wire-c1-GND",
+          "net": "GND",
+          "segments": [
+            [
+              195,
+              60,
+              200,
+              60
+            ],
+            [
+              200,
+              60,
+              200,
+              85
+            ],
+            [
+              30,
+              75,
+              50,
+              75
+            ],
+            [
+              50,
+              75,
+              55,
+              75
+            ],
+            [
+              50,
+              75,
+              50,
+              85
+            ],
+            [
+              50,
+              85,
+              200,
+              85
+            ],
+            [
+              50,
+              85,
+              50,
+              140
+            ],
+            [
+              50,
+              140,
+              55,
+              140
+            ]
+          ]
+        },
+        {
+          "key": "wire-c1-SIG",
+          "net": "SIG",
+          "segments": [
+            [
+              160,
+              60,
+              165,
+              60
+            ],
+            [
+              160,
+              60,
+              160,
+              65
+            ],
+            [
+              115,
+              65,
+              160,
+              65
+            ]
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "key": "flag-c1-+5V",
+          "type": "Power",
+          "net": "+5V",
+          "x": 25,
+          "y": 70,
+          "rot": 0,
+          "showName": true
+        },
+        {
+          "key": "flag-c1-GND",
+          "type": "Ground",
+          "net": "GND",
+          "x": 30,
+          "y": 75,
+          "rot": 0,
+          "showName": true
+        }
+      ],
+      "labels": [
+        {
+          "net": "SIG",
+          "x": 160,
+          "y": 60,
+          "rot": 0
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "kind": "unroutable_net",
+      "reason": "net 'TRAP_NET' in cluster 'c1': no clean orthogonal path (even allowing crossings) to 1 remaining pin(s)",
+      "cluster": "c1",
+      "net": "TRAP_NET",
+      "members": [
+        "X1.1",
+        "X1.2"
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "kind": "wire_crossings",
+      "reason": "cluster 'c1': fully disjoint routing was not found; 2 perpendicular interior wire crossing(s) (no junction, different nets stay separate)",
+      "cluster": "c1",
+      "count": 2,
+      "points": [
+        [
+          45,
+          75
+        ],
+        [
+          50,
+          90
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "grid": 5,
+    "clusters": 1,
+    "components": 4,
+    "nets": 4,
+    "wired_nets": 3,
+    "wires": 3,
+    "segments": 19,
+    "flags": 2,
+    "labels": 1,
+    "crossings": 2,
+    "wire_length": 485,
+    "unresolved": 1,
+    "warnings": 1,
+    "net_types": {
+      "+5V": "Power",
+      "GND": "Ground",
+      "SIG": "Signal",
+      "TRAP_NET": "Signal"
+    },
+    "cluster_stats": [
+      {
+        "id": "c1",
+        "name": "Cluster 1",
+        "page": 1,
+        "pageName": "Cluster 1",
+        "box": [
+          0,
+          0,
+          250,
+          225
+        ],
+        "components": 4,
+        "nets": 3,
+        "wires": 3,
+        "segments": 19,
+        "flags": 2,
+        "labels": 1,
+        "crossings": 2,
+        "unresolved": 1
+      }
+    ]
+  }
+}

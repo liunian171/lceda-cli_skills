@@ -662,3 +662,24 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 | 方法集缺什么？ | 已补 P83 与 `scripts/README` E27 更新：源 LINE、分支组段端点合法、单段线端点语义、`Name` 字面量是 `ATTRMATCHCODE` 触发点。 |
 | 产物副作用？ | 原工程只改 C6/C7 `Name` 两处属性，save true；无导线/器件/网络变动；临时文件/会话清理；用户窗口保留。 |
 | 留了什么？ | L-072、P83、E27/E34/E35 完成状态、E36 待办、`after-e34-*`、`e27-*` 证据与 `e34-apply-result.json`。 |
+
+---
+
+### 37. L-075 E36 标签收口 + 通用簇级原理图流水线（执行 → 审查）
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 下一步 |
+|---|---|---|---|---|
+| P3 最后一个 gate FAIL 是 B4 标签列不齐，能否只挪标签不改几何？ | `after-e34-P3` 标签 x=930 的 y gaps `[10,20,10,20,…]`；`blind-check.py` B4 逻辑；各标签父导线均为 x900..960 水平线 | 用 `move-netlabel.js` 将 D13/+5V 移到 x=910、AREF/GND 移到 x=920，其余 10 个保持 x=930；save | 79/79/13/91/38/137、DRC 0；blind B1~B5 全 0；gate `--max-drc 0` PASS；netMap/wires 全等；render 目检通过 | 文档回写；开始通用化 |
+| UNO 专用经验如何变成别的工程也能用的输入？ | `docs/cluster-to-pages-design.md`、UNO plan/cluster/route 产物、现有 preflight | 5 个子代理并行：schema、需求→选型、选型→布线、簇→页/UNO 抽取、簇级生成器；lead 做编排与验收 | 7 schema + 校验器；catalog 20 料位；需求→选型 17 tests；选型→布线 20 tests；簇→页 19 tests；生成器 29 tests；全部通过 | 端到端集成 |
+| 两个阶段如何串起来并保证每簇生成？ | 各阶段 CLI/API；T3/T5 集成约束 | 写 `run_pipeline.py`；生成 `ldo-led` 与 `uno-like-clustered` 示例；修复 T3 电容朝向/box margin；补 connections/pipeline-run schema | ldo-led 5 件/1 簇/4 网全通；UNO-like 30 件/8 簇/84 簇内网/3 页/8 个 JS ok；schema 30/30 PASS（1 expected warning） | 真实副本 apply 验收、E37 试点 |
+| 有没有副作用/未验证？ | 原工程只改标签；生成器只 mock | 检查 status/源数据；登记 B-18 | 原工程标签 4 个位置变更、save true；无导线/器件变动；未执行生成 JS 到真实 EDA；Tier-2 交叉 54 warning | 在副本验收前不声称已落盘 |
+
+**审查五问**
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | E36：`e36-summary.json`、`after-e36-P3.json`、`e36-accept-P3.json`、`design/shots/uno-e36-*`；通用流水线：各测试退出 0、`examples/pipeline/*/pipeline-summary.json`、`schema_validate.py --recursive examples` 30/30 PASS。 |
+| 哪些推断/未实测？ | `cluster_generator` 的 apply JS 未在真实 EDA 执行（仅 Node mock）；`selection_to_wiring` 密集布线允许 Tier-2 交叉；catalog 的 package/footprint 无证据为 null；E37 USB 拓展坞试点未开始。 |
+| 方法集缺什么？ | 已补 P85、`scripts/design/README.md`、`docs/generic-schematic-format.md`：引脚旋转口径、每簇输入格式、选型/布线/生成边界。 |
+| 产物副作用？ | 原工程仅 P3 四个标签坐标变化（save true），netMap/wires 全等、DRC 0；无导线/器件变动；生成器不接触 EDA；临时目录清理。 |
+| 留了什么？ | E36 完成、E38 通用离线流水线、B-18 后续限制、E37 仍未开始、复用模块库延后；所有证据与示例入仓。 |

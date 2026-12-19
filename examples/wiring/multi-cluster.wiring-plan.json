@@ -1,0 +1,602 @@
+{
+  "schema": "lceda-wiring-plan-v1",
+  "clusters": [
+    {
+      "schema": "lceda-cluster-spec-v1",
+      "id": "mcu",
+      "name": "MCU",
+      "page": 1,
+      "pageName": "Main",
+      "box": [
+        0,
+        0,
+        250,
+        135
+      ],
+      "components": [
+        {
+          "ref": "U1",
+          "partKey": "U_TEST",
+          "lcsc": null,
+          "name": "TEST-MCU",
+          "x": 85,
+          "y": 65,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "1",
+              "name": "VCC",
+              "x": -30,
+              "y": 0,
+              "side": "left"
+            },
+            {
+              "n": "2",
+              "name": "GND",
+              "x": -30,
+              "y": 10,
+              "side": "left"
+            },
+            {
+              "n": "3",
+              "name": "SIG",
+              "x": 30,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "role": "mcu"
+        },
+        {
+          "ref": "R1",
+          "partKey": "R_10K",
+          "lcsc": null,
+          "name": "R-10K",
+          "x": 180,
+          "y": 60,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": -15,
+              "y": 0,
+              "side": "left"
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 15,
+              "y": 0,
+              "side": "right"
+            }
+          ],
+          "kind": "resistor",
+          "role": "resistor"
+        }
+      ],
+      "nets": [
+        {
+          "name": "+5V",
+          "members": [
+            "U1.1"
+          ]
+        },
+        {
+          "name": "GND",
+          "members": [
+            "U1.2",
+            "R1.2"
+          ]
+        },
+        {
+          "name": "SIG",
+          "members": [
+            "U1.3",
+            "R1.1"
+          ]
+        }
+      ],
+      "wires": [
+        {
+          "key": "wire-mcu-+5V",
+          "net": "+5V",
+          "segments": [
+            [
+              35,
+              65,
+              55,
+              65
+            ]
+          ]
+        },
+        {
+          "key": "wire-mcu-GND",
+          "net": "GND",
+          "segments": [
+            [
+              195,
+              60,
+              200,
+              60
+            ],
+            [
+              200,
+              60,
+              200,
+              70
+            ],
+            [
+              170,
+              70,
+              200,
+              70
+            ],
+            [
+              170,
+              70,
+              170,
+              75
+            ],
+            [
+              30,
+              75,
+              50,
+              75
+            ],
+            [
+              50,
+              75,
+              55,
+              75
+            ],
+            [
+              50,
+              75,
+              50,
+              85
+            ],
+            [
+              120,
+              75,
+              170,
+              75
+            ],
+            [
+              120,
+              75,
+              120,
+              85
+            ],
+            [
+              50,
+              85,
+              120,
+              85
+            ]
+          ]
+        },
+        {
+          "key": "wire-mcu-SIG",
+          "net": "SIG",
+          "segments": [
+            [
+              120,
+              60,
+              165,
+              60
+            ],
+            [
+              120,
+              60,
+              120,
+              65
+            ],
+            [
+              115,
+              65,
+              120,
+              65
+            ]
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "key": "flag-mcu-+5V",
+          "type": "Power",
+          "net": "+5V",
+          "x": 35,
+          "y": 65,
+          "rot": 0,
+          "showName": true
+        },
+        {
+          "key": "flag-mcu-GND",
+          "type": "Ground",
+          "net": "GND",
+          "x": 30,
+          "y": 75,
+          "rot": 0,
+          "showName": true
+        }
+      ],
+      "labels": [
+        {
+          "net": "SIG",
+          "x": 120,
+          "y": 60,
+          "rot": 0
+        }
+      ]
+    },
+    {
+      "schema": "lceda-cluster-spec-v1",
+      "id": "power",
+      "name": "Power",
+      "page": 1,
+      "pageName": "Main",
+      "box": [
+        0,
+        0,
+        220,
+        130
+      ],
+      "components": [
+        {
+          "ref": "C1",
+          "partKey": "C_100N",
+          "lcsc": null,
+          "name": "C-100N",
+          "x": 70,
+          "y": 65,
+          "rotation": 90,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 0,
+              "y": -15,
+              "side": "top"
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 0,
+              "y": 15,
+              "side": "bottom"
+            }
+          ],
+          "kind": "cap",
+          "role": "decoupling-cap"
+        },
+        {
+          "ref": "C2",
+          "partKey": "C_100N",
+          "lcsc": null,
+          "name": "C-100N",
+          "x": 150,
+          "y": 65,
+          "rotation": 90,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 0,
+              "y": -15,
+              "side": "top"
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 0,
+              "y": 15,
+              "side": "bottom"
+            }
+          ],
+          "kind": "cap",
+          "role": "decoupling-cap"
+        }
+      ],
+      "nets": [
+        {
+          "name": "+5V",
+          "members": [
+            "C1.1",
+            "C2.1"
+          ]
+        },
+        {
+          "name": "GND",
+          "members": [
+            "C1.2",
+            "C2.2"
+          ]
+        }
+      ],
+      "wires": [
+        {
+          "key": "wire-power-+5V",
+          "net": "+5V",
+          "segments": [
+            [
+              70,
+              50,
+              90,
+              50
+            ],
+            [
+              90,
+              50,
+              170,
+              50
+            ],
+            [
+              90,
+              50,
+              90,
+              65
+            ],
+            [
+              170,
+              50,
+              170,
+              65
+            ],
+            [
+              85,
+              65,
+              90,
+              65
+            ],
+            [
+              165,
+              65,
+              170,
+              65
+            ]
+          ]
+        },
+        {
+          "key": "wire-power-GND",
+          "net": "GND",
+          "segments": [
+            [
+              30,
+              65,
+              50,
+              65
+            ],
+            [
+              50,
+              65,
+              55,
+              65
+            ],
+            [
+              50,
+              65,
+              50,
+              80
+            ],
+            [
+              100,
+              65,
+              135,
+              65
+            ],
+            [
+              100,
+              65,
+              100,
+              70
+            ],
+            [
+              95,
+              70,
+              100,
+              70
+            ],
+            [
+              95,
+              70,
+              95,
+              75
+            ],
+            [
+              90,
+              75,
+              95,
+              75
+            ],
+            [
+              90,
+              75,
+              90,
+              80
+            ],
+            [
+              50,
+              80,
+              90,
+              80
+            ]
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "key": "flag-power-+5V",
+          "type": "Power",
+          "net": "+5V",
+          "x": 70,
+          "y": 50,
+          "rot": 0,
+          "showName": true
+        },
+        {
+          "key": "flag-power-GND",
+          "type": "Ground",
+          "net": "GND",
+          "x": 30,
+          "y": 65,
+          "rot": 0,
+          "showName": true
+        }
+      ],
+      "labels": []
+    },
+    {
+      "schema": "lceda-cluster-spec-v1",
+      "id": "io",
+      "name": "IO",
+      "page": 2,
+      "pageName": "Connectors",
+      "box": [
+        0,
+        0,
+        140,
+        130
+      ],
+      "components": [
+        {
+          "ref": "J1",
+          "partKey": "HDR_1",
+          "lcsc": null,
+          "name": "HDR-1",
+          "x": 75,
+          "y": 65,
+          "rotation": 0,
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": -20,
+              "y": 0,
+              "side": "left"
+            }
+          ],
+          "role": "header"
+        }
+      ],
+      "nets": [
+        {
+          "name": "GND",
+          "members": [
+            "J1.1"
+          ]
+        }
+      ],
+      "wires": [
+        {
+          "key": "wire-io-GND",
+          "net": "GND",
+          "segments": [
+            [
+              35,
+              65,
+              55,
+              65
+            ]
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "key": "flag-io-GND",
+          "type": "Ground",
+          "net": "GND",
+          "x": 35,
+          "y": 65,
+          "rot": 0,
+          "showName": true
+        }
+      ],
+      "labels": []
+    }
+  ],
+  "unresolved": [],
+  "warnings": [],
+  "summary": {
+    "grid": 5,
+    "clusters": 3,
+    "components": 5,
+    "nets": 3,
+    "wired_nets": 6,
+    "wires": 6,
+    "segments": 31,
+    "flags": 5,
+    "labels": 1,
+    "crossings": 0,
+    "wire_length": 590,
+    "unresolved": 0,
+    "warnings": 0,
+    "net_types": {
+      "+5V": "Power",
+      "GND": "Ground",
+      "SIG": "Signal"
+    },
+    "cluster_stats": [
+      {
+        "id": "mcu",
+        "name": "MCU",
+        "page": 1,
+        "pageName": "Main",
+        "box": [
+          0,
+          0,
+          250,
+          135
+        ],
+        "components": 2,
+        "nets": 3,
+        "wires": 3,
+        "segments": 14,
+        "flags": 2,
+        "labels": 1,
+        "crossings": 0,
+        "unresolved": 0
+      },
+      {
+        "id": "power",
+        "name": "Power",
+        "page": 1,
+        "pageName": "Main",
+        "box": [
+          0,
+          0,
+          220,
+          130
+        ],
+        "components": 2,
+        "nets": 2,
+        "wires": 2,
+        "segments": 16,
+        "flags": 2,
+        "labels": 0,
+        "crossings": 0,
+        "unresolved": 0
+      },
+      {
+        "id": "io",
+        "name": "IO",
+        "page": 2,
+        "pageName": "Connectors",
+        "box": [
+          0,
+          0,
+          140,
+          130
+        ],
+        "components": 1,
+        "nets": 1,
+        "wires": 1,
+        "segments": 1,
+        "flags": 1,
+        "labels": 0,
+        "crossings": 0,
+        "unresolved": 0
+      }
+    ]
+  }
+}

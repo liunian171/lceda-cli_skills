@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lceda-pro.local/schemas/wiring-plan.schema.json",
+  "title": "lceda-wiring-plan-v1 — 多簇布局/走线规划（selection → wiring-plan）",
+  "description": "原理图流水线第 3 阶段：布线规划（放哪里、怎么连）。clusters[] 每项是一个完整的 lceda-cluster-spec-v1（含 schema 字段、器件锚点/旋转/引脚、网络、正交走线、netflag、标签、分区框），可直接交给簇级生成器逐簇落盘；unresolved[] 记录未能自动布线的项。",
+  "type": "object",
+  "required": ["schema", "clusters", "unresolved"],
+  "properties": {
+    "schema": {
+      "const": "lceda-wiring-plan-v1",
+      "description": "固定为 lceda-wiring-plan-v1。"
+    },
+    "id": {
+      "type": "string",
+      "description": "可选：规划 ID。"
+    },
+    "title": {
+      "type": "string",
+      "description": "可选：标题。"
+    },
+    "clusters": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "cluster-spec.schema.json" },
+      "description": "功能簇列表；每项必须是完整 cluster spec（schema=\"lceda-cluster-spec-v1\" 且含全部必填字段）。cluster id 唯一，component ref 跨簇唯一。"
+    },
+    "unresolved": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unresolvedItem" },
+      "description": "未能自动布线的项（字符串，或非空对象；推荐 {kind, reason, detail?}）。"
+    },
+    "summary": {
+      "type": "object",
+      "description": "可选：自由统计对象。"
+    },
+    "stats": {
+      "type": "object",
+      "description": "可选：自由统计对象（summary 的别名，二者均可）。"
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "可选：备注。"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "unresolvedItem": {
+      "description": "未决项：字符串，或至少含一个字段的对象（推荐 {kind, reason, detail?}）。",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "object", "minProperties": 1 }
+      ]
+    }
+  }
+}

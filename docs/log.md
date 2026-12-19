@@ -1614,4 +1614,4 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 从 `D:\666Workplace\uno-r3-by-openskill\` 精选搬移到 `experiments/openskill-unor3/`（共约 5.5 MB）：`REPORT.md`、`LESSONS.md`；`export/` 终版 `UNO_R3_b02.esch2` / `UNO_R3_b02.epru` / `b02_page_src.esch2` / 网表两份 / `b02_drc.json` / `b02_check_final.txt` / `r01_resolve.json` / `check_b02_final/1_UNO_R3.esch2`（体检负载）及 v1 两件留档；`shots/` 终版整页 `b02_full.png` + 7 张 `_z_b02_*.png` + `v1_full.png`；`scripts/` 全部 32 个脚本（含 `b02_build.js`）。旧目录已删除；未搬入临时探测 JSON 与 v1 裁块。
 - 文档内旧路径引用同步替换为 `experiments/openskill-unor3/...`：`AGENTS.md`（约束 19/20 实测依据）、`docs/cli-playbook.md`、`docs/execution-plan.md`、`scripts/README.md`、`docs/log.md` L-064、`.workbuddy/memory/2026-12-19.md`。
 - 开源 skill clone 仍在仓库外 `D:\666Workplace\_opensource-skill\lceda-layout-skill\`（第三方参考，不纳入本仓库）。
-- 说明：`experiments/` 当前为 untracked，待用户决定是否提交；本次不改 `README.md`。
+- 说明：`experiments/` 与本轮全部实质产物已在提交 `355ea05`（L-054~L-066）推送到 `origin/main`；`README.md` 本次仍未改。

@@ -599,3 +599,24 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 | 留了什么给人？ | 生成器源码+compose 产物+preflight+测试+模板；pre/post快照、audit/graph/coincide/accept、局部截图、汇总 json、日志；未解决 E34/E35 已登记。 |
 
 **33.3 重开复核**：新 headless session `180d61c5…` 从磁盘 `.eprj3` 重读 P1/P2，doc 与 final 快照相同、`netMap`/wire IDs 相等、DRC 仍各1 warn；随后关闭会话。
+
+---
+
+### 34. L-070 用户反馈修正：C6 水平同轴/电源在右 + RESET 标签支线（身份 2 执行 → 审查）
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 下一步 |
+|---|---|---|---|---|
+| 用户指出 C6 上端比 U2.16 高且 +5V 图标在电容左; 竖直电容应上端同高且电容在中间、电源在右 | E31 当前渲染 (closeup) 与线表 | 备份；将 C6 y415→395，线 4→2段 `905→1000→1040 y415`，Power@1040，Ground@1000,355 | P1 25/43，netMap0 diff，graph全0，accept PASS，渲染水平直连且顺序正确 | 修 RESET 支线 |
+| RESET Name 在 R5→汇接点竖段(380,590)，被误读成该支路专属 | 用户渲染观察; P2 当前 wire tree | 尝试从三岔点加左支线为9段四岔树 | **失败** create failed! 已删旧线→临时wire14/conn133/DRC2 | 从备份恢复，在副本实验 |
+| 如何让专用支线可创建 | 备份 `%TEMP%/uno-r3-local-pre-feedback`；临时副本 | 恢复原工程重开；副本试：deg4失败；改8段新树：三岔380,550=上/右/左，SW1两臂改从C5.2下到420,480分出 | 副本create成功、netMap等pre；再应用live成功 | 重验收文档 |
+| C6 与 RESET 修后是否仍电气等价、视觉合规 | pre-feedback快照，feedback gate | 跑快照/audit/graph/coincide/round-accept/render | 两页 netMap0 diff、graph全0、B2~B5=0、accept PASS；P1 seg43、P2 seg55 | 回写规范/提交 |
+
+**审查五问**
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | 快照：`local-after-feedback-p1/p2.json`；接受：`uno-feedback-p1/p2-accept.json` PASS；图：`shots/uno-feedback-*`；应用：`uno-c1c6-feedback-apply.json`、`uno-c4c5-reset-stub.json`；脚本 `.src.js` 已改并 compose；selftest PASS。 |
+| 哪些推断/未实测？ | `format validate` P1错误仍为旧110条，根因未查(E35)；未对新拓扑作第二次从零重放；未做跨页/全新工程通用性测试；visual为人工目检。 |
+| 方法集缺什么？ | 已补 P81 + AGENTS 18/21：上端同高、源引脚→电容→电源符号顺序、多分支标签专用支线、deg4 create失败与恢复流程。 |
+| 产物副作用？ | 最终 live 仅 P1 C6 局部重排、P2 RESET树重排；其它线/器件/页面未动；netMap 38/137不变；DRC仍1warn；第一次失败已从备份完全恢复。 |
+| 留了什么？ | 规范、脚本、pre/post/accept、截图、成功/失败日志L-070/P81/§34；`e30-e31-result.json` final v2；临时副本清理。 |

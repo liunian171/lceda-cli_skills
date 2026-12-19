@@ -5,7 +5,9 @@
  *
  * 仅改 P2（0603b73e03590200）的 c4（SW1/R5/C5）与 c5（LED1/R6/R7/LED2）：
  *   - c4：C5 竖直（rot270，pin1 DTR 上/pin2 RESET 下）；R5 上移，RESET 走左侧树；
- *          +5V → Power 符号；SW1.3/4 就近共用一个 Ground；SW1.1/2 与 R5.1/C5.2 画 RESET 树。
+ *          +5V → Power 符号；SW1.3/4 就近共用一个 Ground；SW1.1/2 与 R5.1/C5.2 画 RESET 树；
+ *          从 RESET 三岔点 (380,550) 向左引专用标签支线到 (350,550)，RESET Name 放支线末端 (350,550)，
+ *          不再把 Name 压在 R5 到主干的那段竖线上；SW1.1 从 C5.2 下引、SW1.2 从 (420,480) 分支到 (460,480) 再下到 (460,460)。
  *   - c5：两路横向链：+5V→R6→LED1→Ground；D13→R7→D13_LED→LED2→Ground；
  *          LED1 旋 180 成 A 左 K 右；LED2 保持 rot0 移到右上行下方；Power/Ground 用符号。
  *   - c4/c5 旧 9 根线全删；保留 P2 c3 U3 簇的 5 根线；不改其他页。
@@ -272,10 +274,10 @@ const GROUPS = [
   { key: 'C4_5V', net: '+5V', cluster: 'c4', showName: false, segs: [[440, 650, 480, 650]] },
   { key: 'C4_DTR', net: 'DTR', cluster: 'c4', showName: true, labelAt: { x: 450, y: 590, rot: 0 }, segs: [[420, 590, 480, 590]] },
   {
-    key: 'C4_RESET', net: 'RESET', cluster: 'c4', showName: true, labelAt: { x: 380, y: 590, rot: 0 },
+    key: 'C4_RESET', net: 'RESET', cluster: 'c4', showName: true, labelAt: { x: 350, y: 550, rot: 0 },
     segs: [
-      [380, 460, 420, 460], [380, 460, 380, 550], [380, 550, 420, 550], [380, 550, 380, 650],
-      [380, 650, 400, 650], [420, 460, 420, 480], [420, 480, 460, 480], [460, 480, 460, 460],
+      [380, 550, 350, 550], [380, 550, 380, 650], [380, 650, 400, 650], [380, 550, 420, 550],
+      [420, 550, 420, 480], [420, 480, 460, 480], [460, 480, 460, 460], [420, 480, 420, 460],
     ],
   },
   {

@@ -692,6 +692,6 @@ netMap 逐键差异: 0
 | `lib/compose_code_file.py` | 把 src.js 里的 `// @@include <相对路径>` 递归内联生成单文件 apply JS（`lceda-pro invoke` 只读一个 code-file）；不改 .src.js、必须重新 compose 后再运行 |
 | `templates/cluster-generator.src.js` | 整簇生成器模板：SPEC 数据表（remove/moves/expectedPins/flags/groups/boxes）+ buildPreflight 结构 + 必跑验收清单；实际工作样板见两份 build `.src.js` |
 | `build/uno-c4c5-apply-p2.src.js` → `.js` | **E30** P2 c4/c5 整簇重画：移/旋 R5/C5/R6/R7/LED1/LED2，建 10 组 20 段线（RESET 8 段树、GND 4 段树等）+5 Power/Ground symbol；预检 errors=0；原 14→15 wire，netMap 不变，`round-accept --max-drc 1` PASS；截图 `design/shots/uno-e30-*` |
-| `build/uno-c1c6-opt-apply-p1.src.js` → `.js` | **E31** P1 C1/C6 竖放重排：C1→(690,365) rot270，C6→(1000,415) rot270；旧 4 线/2 GND flag → 4 组 7 段新线 +2 GND flag；C1 在 x735 时文字压 UD_P/UD_N，改 x690 后目检通过；CH_V3 标签放既有 x785 列；25 wire/47 seg，netMap 不变，gate PASS |
+| `build/uno-c1c6-opt-apply-p1.src.js` → `.js` | **E31（含 L-070 反馈修正）** P1 C1/C6 竖放重排：C1→(690,365) rot270；C6→(1000,395) rot270，上端(1000,415) 与 U2.16(905,415) 同高成 `U2.16→C6.1→+5V@(1040,415)`，GND@(1000,355)；旧 4 线/3 旧 flag→4组5段线+3 flag；CH_V3 标签在 x785 列；最终 **25 wire/43 seg**，netMap 不变，`uno-feedback-p1-accept.json` PASS |
 
 生成命令：`python scripts/lib/compose_code_file.py scripts/build/uno-c4c5-apply-p2.src.js scripts/build/uno-c4c5-apply-p2.js`；E31 同理。证据：`design/uno-c4c5-accept.json`、`design/uno-c1c6-accept.json`、`design/local-migration/e30-e31-result.json`；新发现/坑见 `docs/cli-playbook.md` P80。

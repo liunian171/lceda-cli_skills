@@ -1,6 +1,7 @@
 {
-  "schema": "lceda-local-e30-e31-summary-v1",
+  "schema": "lceda-local-e30-e31-result-v2-feedback",
   "date": "2026-12-19",
+  "revision": "L-070 feedback",
   "projectUuid": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
   "projectPath": "D:\\666WorkSpace\\LCEDA_WorkSpace\\Arduino UNO R3 最小系统板 · 原理图",
   "E32": {
@@ -10,15 +11,16 @@
     "generators": [
       "scripts/build/uno-c4c5-apply-p2.src.js",
       "scripts/build/uno-c1c6-opt-apply-p1.src.js"
-    ]
+    ],
+    "template": "scripts/templates/cluster-generator.src.js"
   },
   "E30": {
     "page": "P2 电源与复位指示 (0603b73e03590200)",
     "preDoc": {
-      "wireCount": 14,
-      "segCount": 86,
-      "componentCount": 16,
-      "labelCount": 23,
+      "wireCount": 15,
+      "segCount": 55,
+      "componentCount": 21,
+      "labelCount": 24,
       "netCount": 38,
       "connCount": 137
     },
@@ -50,16 +52,17 @@
       "blind_B1_netflag_artifact"
     ],
     "screenshots": [
-      "design/shots/uno-e30-p2-full.png",
-      "design/shots/uno-e30-c4.png",
+      "design/shots/uno-feedback-e30-p2-full.png",
+      "design/shots/uno-feedback-e30-c4.png",
       "design/shots/uno-e30-c5.png"
-    ]
+    ],
+    "feedback": "RESET 三岔点(380,550)向左加专用标签支线到(350,550)，Name(350,550)；SW1.1 从 C5.2 下引，SW1.2 从(420,480)分支；8 段树；新 wire b381c07f3f3c42fe，Name 3e1b70d588069733。"
   },
   "E31": {
     "page": "P1 USB输入与串口 (1ea7c759aced6d86)",
     "preDoc": {
       "wireCount": 25,
-      "segCount": 43,
+      "segCount": 47,
       "componentCount": 20,
       "labelCount": 32,
       "netCount": 38,
@@ -67,7 +70,7 @@
     },
     "postDoc": {
       "wireCount": 25,
-      "segCount": 47,
+      "segCount": 43,
       "componentCount": 20,
       "labelCount": 32,
       "netCount": 38,
@@ -94,23 +97,12 @@
       "blind_B1_netflag_artifact"
     ],
     "screenshots": [
-      "design/shots/uno-e31-p1-full.png",
-      "design/shots/uno-e31-p1-closeup.png"
-    ]
+      "design/shots/uno-feedback-e31-p1-full.png",
+      "design/shots/uno-feedback-e31-p1-closeup.png"
+    ],
+    "feedback": "C6 中心(1000,395) rot270：pin1(1000,415)+5V 在 U2.16(905,415)水平线上，顺序 U2.16→C6.1→Power +5V@(1040,415)；pin2(1000,375)短线到 Ground@(1000,355)。新线 e144784ece20a268(4→2 segs)/1c770a585a1d3e47；新 flag de932aecb3539668/bf14fe3c8d341009。"
   },
-  "expectedUnchanged": {
-    "netCount": 38,
-    "connCount": 137,
-    "localDrcWarn": "ATTRMATCHCODE (C6/C7) baseline from E34; not newly introduced"
-  },
-  "notes": [
-    "E30 初次导入后需显式打开发入 Ground 的 Name；随后重采最终快照/审计并 PASS。",
-    "E31 首次将 C1 放 x=735 时，旋转后 Designator/Name 自动到 x=750 与 UD_P/UD_N 导线区域相碰（渲染发现）；调整 C1→x=690、重接 CH_V3/C1_GND 后重验收 PASS。",
-    "CH_V3 标签移到既有 x=785 列（UD_N 365 / UD_P 375 / CH_V3 385 / D1 395 / D0 405）后 B4=0。",
-    "lceda-pro format validate：P2 ok=true (warning CANVAS + info)；P1 仍为导入前已有的 110 SCHEMA_REQUIRED + 1 warning +1 info，E31 前后数量不变（备份对照），未由此轮引入，另登记待查。",
-    "新 headless session 180d61c5… 从磁盘 .eprj3 重读 P1/P2：doc/netMap/wire IDs 与最终快照一致；随后 session close --destroy 成功。"
-  ],
-  "diskReopenVerification": {
+  "preFeedbackReopenCheck": {
     "sessionId": "180d61c5-b133-4c36-b93b-60716bbb382d",
     "status": "closed after readback",
     "P1": {
@@ -145,5 +137,18 @@
       "netMapEqualToFinal": true,
       "wireIdsEqual": true
     }
-  }
+  },
+  "notes": [
+    "本轮反馈后两页 round-accept 均 PASS(0 issues)；netMap 38/137 逐键相等；graph 全0、mid0、coincide ok、blind B2~B5=0。",
+    "P2 doc 15 wire/55 APIseg/21 comp/24 label；P1 doc 25 wire/43 APIseg/20 comp/32 label；DRC仍1 warn ATTRMATCHCODE(C6/C7，E34基线)。",
+    "P1/P2 保存后 format validate：P2 ok=true(警告CANVAS/info)；P1 仍为此前已存在的110 SCHEMA_REQUIRED+1warn+1info（E35，非本轮新增）。",
+    "过程事故：P2 首试 9 段(四岔节点) Wire.create 失败且旧线已删；已从本轮前备份恢复、重新打开，后改用8段三岔+下引拓扑成功；详见 L-070。",
+    "磁盘保存证据：P1/P2 .esch2 mtime/size已更新，live snapshot 与 acceptance 来自同窗口；L-069时曾用新 headless session 复核（preFeedbackReopenCheck）。"
+  ],
+  "feedbackFiles": [
+    "design/uno-c1c6-feedback-apply.json",
+    "design/uno-c4c5-reset-stub.json",
+    "design/uno-feedback-p1-accept.json",
+    "design/uno-feedback-p2-accept.json"
+  ]
 }

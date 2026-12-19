@@ -5,8 +5,9 @@
  *
  * 改 P1（1ea7c759aced6d86）仅 U2 去耦附近：
  *   - C1(100nF) 从 rot180 移至 (690,365) rot270：pin1 CH_V3 上接 U2.4，pin2 GND 下接就近 Ground；
- *   - C6(10uF) 在 (1000,415) rot270：pin1 +5V 上接 U2.16 树，pin2 GND 下接就近 Ground；
- *   - 删旧 4 线（CH_V3、C1 GND、C6 GND、+5V 树）与 2 个旧 GND flag；保留 Power +5V flag@(955,415)。
+ *   - C6(10uF) 在 (1000,395) rot270：pin1 +5V 顶脚 (1000,415) 与 U2.16 (905,415) 同一水平线，
+ *     水平线顺序为 U2.16 → C6.1 → Power +5V@(1040,415)；pin2 GND (1000,375) 下接就近 Ground@(1000,355)；
+ *   - 删旧 4 线（CH_V3、C1 GND、C6 GND、+5V 树）与 2 个旧 GND flag + 旧 Power +5V@(955,415)。
  *   其余 21 根 P1 导线、器件 J1/U2/R1..R4 与其他页不动；目标 netMap 保持不变。
  *
  * 生成：python scripts/lib/compose_code_file.py scripts/build/uno-c1c6-opt-apply-p1.src.js scripts/build/uno-c1c6-opt-apply-p1.js
@@ -232,29 +233,29 @@ const REMOVE_WIRES = [
   '098bd9c15dc5339b', // C6.2 → GND@1040,415
   '3abcf0303c30916b', // +5V U2.16—Power@955,415—C6.1
 ];
-const REMOVE_FLAGS = ['5d4e69ec8e1ea5dd', '6c98fee61f956875'];
-const KEEP_POWER_FLAG = '86555fce93fffeac';
+const REMOVE_FLAGS = ['5d4e69ec8e1ea5dd', '6c98fee61f956875', '86555fce93fffeac'];
 
 const MOVES = [
   { des: 'C1', id: '88ba925927f98b48', x: 690, y: 365, rot: 270, kind: 'cap' },
-  { des: 'C6', id: '36b1359f3c7c1c69', x: 1000, y: 415, rot: 270, kind: 'cap' },
+  { des: 'C6', id: '36b1359f3c7c1c69', x: 1000, y: 395, rot: 270, kind: 'cap' },
 ];
 const EXPECTED_PINS = {
   C1: [{ n: '1', x: 690, y: 385 }, { n: '2', x: 690, y: 345 }],
-  C6: [{ n: '1', x: 1000, y: 435 }, { n: '2', x: 1000, y: 395 }],
+  C6: [{ n: '1', x: 1000, y: 415 }, { n: '2', x: 1000, y: 375 }],
 };
 const FLAGS = [
   { key: 'C1_GND', type: 'Ground', net: 'GND', x: 690, y: 325, rot: 0 },
-  { key: 'C6_GND', type: 'Ground', net: 'GND', x: 1000, y: 375, rot: 0 },
+  { key: 'C6_GND', type: 'Ground', net: 'GND', x: 1000, y: 355, rot: 0 },
+  { key: 'C6_5V', type: 'Power', net: '+5V', x: 1040, y: 415, rot: 0 },
 ];
 const GROUPS = [
   { key: 'CH_V3', net: 'CH_V3', showName: true, labelAt: { x: 785, y: 385, rot: 0 }, segs: [[815, 385, 690, 385]] },
   { key: 'C1_GND', net: 'GND', showName: false, segs: [[690, 345, 690, 325]] },
   {
     key: 'C6_5V', net: '+5V', showName: false,
-    segs: [[905, 415, 955, 415], [955, 415, 980, 415], [980, 415, 980, 435], [980, 435, 1000, 435]],
+    segs: [[905, 415, 1000, 415], [1000, 415, 1040, 415]],
   },
-  { key: 'C6_GND', net: 'GND', showName: false, segs: [[1000, 395, 1000, 375]] },
+  { key: 'C6_GND', net: 'GND', showName: false, segs: [[1000, 375, 1000, 355]] },
 ];
 const BOX = { x1: 580, y1: 20, x2: 1150, y2: 760 };
 const MARGIN = 20;
@@ -327,11 +328,9 @@ try {
   out.oldPresent = {
     wires: REMOVE_WIRES.filter((id) => st0.ws.some((w) => String(w.primitiveId) === id)),
     flags: REMOVE_FLAGS.filter((id) => st0.cs.some((c) => String(c.primitiveId) === id)),
-    keepPower: st0.cs.some((c) => String(c.primitiveId) === KEEP_POWER_FLAG),
   };
   if (out.oldPresent.wires.length !== REMOVE_WIRES.length) throw new Error('REMOVE_WIRES_NOT_COMPLETE ' + JSON.stringify(out.oldPresent));
   if (out.oldPresent.flags.length !== REMOVE_FLAGS.length) throw new Error('REMOVE_FLAGS_NOT_COMPLETE ' + JSON.stringify(out.oldPresent));
-  if (!out.oldPresent.keepPower) throw new Error('KEEP_POWER_FLAG_NOT_FOUND');
 
   const pf = __lcedaPreflight.createPreflight();
   const oldSet = new Set(REMOVE_WIRES);
@@ -481,10 +480,6 @@ try {
     if (!flagOk) { okAll = false; pf.err('FLAG_READBACK', `${fc.key} flag readback mismatch`, { obj: obj && { net: obj.net, x: obj.x, y: obj.y, rot: obj.rotation, ctype: obj.componentType }, pin, fn }); }
     out.flagsFinal.push({ key: fc.key, id: fc.id, ok: flagOk, net: obj ? obj.net : null, x: obj ? obj.x : null, y: obj ? obj.y : null, rot: obj ? obj.rotation : null, pin: pin ? { x: pin.x, y: pin.y } : null, names: fn.map((a) => ({ value: String(a.value), x: a.x, y: a.y, vis: a.valueVisible })) });
   }
-  // 保留的 Power +5V flag 必须仍在原位
-  const kp = st2.cs.find((c) => String(c.primitiveId) === KEEP_POWER_FLAG);
-  out.keepPowerFlag = kp ? { net: kp.net, x: kp.x, y: kp.y, rot: kp.rotation } : null;
-  if (!out.keepPowerFlag || out.keepPowerFlag.net !== '+5V') { okAll = false; pf.err('KEEP_POWER_MISSING', 'kept Power +5V flag missing', out.keepPowerFlag); }
   mark('readback');
 
   const drc = await eda.sch_Drc.check(true, false, true).catch((e) => 'ERR ' + String(e).slice(0, 120));

@@ -911,6 +911,12 @@ def layout_components(
     cols = max(1, min(params.cols, n))
     fps = [footprint_rel(c, grid) for c in comps]
     rows = [list(range(i, min(i + cols, n))) for i in range(0, n, cols)]
+    # L-079: within a shelf row place decoupling/filter caps ahead of the IC so a cap
+    # tied to a left-side power pin lands on the IC's left instead of behind it.
+    rows = [
+        sorted(row, key=lambda j: (0 if (comps[j].kind or "").lower() in ("cap", "capacitor") else 1, j))
+        for row in rows
+    ]
     x0, y0 = origin
 
     row_tops: List[int] = []
@@ -1265,6 +1271,32 @@ class _ClusterRouter:
                 return c, set(), set(), flag_rotation_for_incoming(flag_type, out_y)
         return None
 
+    def _label_clear(self, cell: Cell, net_name: str) -> bool:
+        """L-079 approximate label bbox must not cover any pin or a component pin hull+4.
+        Mirrors preflight.assertLabelClearance for horizontal labels (rot 0, default font)."""
+        grid = self.grid
+        x0, y0 = float(cell[0] * grid), float(cell[1] * grid)
+        x1, y1 = x0 + max(1, len(str(net_name))) * 4.6, y0 + 10.0
+        eps = 1e-6
+        for comp in self.comps:
+            pcs = []
+            for p in comp.pins:
+                key = f"{comp.ref}.{p.n}"
+                if key in self.pin_cell:
+                    pcs.append(self.pin_cell[key])
+            if not pcs:
+                continue
+            for pc in pcs:
+                px, py = float(pc[0] * grid), float(pc[1] * grid)
+                if x0 - eps <= px <= x1 + eps and y0 - eps <= py <= y1 + eps:
+                    return False
+            xs = [float(pc[0] * grid) for pc in pcs]
+            ys = [float(pc[1] * grid) for pc in pcs]
+            body = (min(xs) - 4.0, min(ys) - 4.0, max(xs) + 4.0, max(ys) + 4.0)
+            if min(x1, body[2]) - max(x0, body[0]) > eps and min(y1, body[3]) - max(y0, body[1]) > eps:
+                return False
+        return True
+
     def _place_label(
         self,
         tree_cells: Set[Cell],
@@ -1279,6 +1311,7 @@ class _ClusterRouter:
         crossing_cells = crossing_cells or set()
         adj = _tree_adj(tree_edges)
         best: Optional[Tuple[Tuple[int, int, int], Cell]] = None
+        best_clear: Optional[Tuple[Tuple[int, int, int], Cell]] = None
         for c in sorted(tree_cells):
             if c in self.all_pin_cells or c in existing_points or c in crossing_cells:
                 continue
@@ -1292,6 +1325,10 @@ class _ClusterRouter:
             key = (score, c[1], c[0])
             if best is None or key < best[0]:
                 best = (key, c)
+            if self._label_clear(c, net_name) and (best_clear is None or key < best_clear[0]):
+                best_clear = (key, c)
+        if best_clear is not None:
+            return best_clear[1], set(), set()
         if best is not None:
             return best[1], set(), set()
         # no non-pin vertex on the tree: hang the label on a short stub

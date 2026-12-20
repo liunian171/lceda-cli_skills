@@ -122,4 +122,12 @@ foreach ($s in Get-ChildItem design/esp32c3-minimal/clusters/*.json | Sort-Objec
 - USB-C 输入未加 ESD/TVS、PTC 保险丝或 VBUS 防倒灌；D+/D− 22Ω 为常用取值，未做 USB 眼图。
 - 未导出嘉立创 BOM、Gerber/坐标文件，也未逐项核验封装/3D/供应链；`bom.csv` 是工程 BOM，不是下单签核 BOM。
 - 尚无样机测试（上电时序、EN RC 实测、USB 下载、射频、热像等）。
-- 通用流水线遗留：`examples/pipeline/ldo-led` 的 committed `wiring-plan.json` 仍为旧 rot90 派生产物（动态测试已按新规则通过）；按用户范围本轮只真实修复 ESP32-C3 工程，其余示例待 owner 决定是否重生成；`examples/wiring` 合成夹具保留旧兼容路径。
+- 通用流水线：`examples/pipeline/ldo-led`、`examples/wiring/{simple,unroutable}.wiring-plan.json` 已在 L-079 随 `selection_to_wiring` 可读性修正一并重生成。
+
+## 6. L-079 用户七项可读性反馈（2026-12-20，只登记未整改）
+
+用户对 L-078 终态工程再次指出 7 项：C1/C2/C5 字号非默认；并排电容 GND 符号偏侧/折线（C1/C3、C2/C4、C5/C6）；U1 的 3V3 去耦电容应在左侧而非下方；LED_USER 标签压 LED2；SW1/SW2 应右（2/4）脚入网、左（1/3）脚 NC；同族开关布线应一致；EN 标签应同 IO9 放右侧。
+
+- 证据：`review/l079-readability-findings.json`（离线规格机判 15 条：c12 3 / c21 3 / c22 7 / c33 2）、`review/l079-live-audit.json`（真实活页只读审计 20 条，含 6 条 `ATTR_FONT_NOT_DEFAULT` 与 3 条 `VALUE_TEXT_HIDDEN`）；脚本 `scripts/audit/esp32c3-l079-probe.js` + `esp32c3_l079_audit.py`。
+- 本轮只改共享工具/规范（`scripts/lib/preflight.js` ⑯~㉑、`cluster_generator.py` 静态镜像 ⑯~⑲/㉑、`selection_to_wiring.py` 标签净空与同排电容前置、`cluster-apply.src.js`、模板/示例重生成、AGENTS 19/22、P88），**未改真实工程、未改 `scripts/build/gen_esp32c3_minimal.py`、clusters/expected-netmap**；全量 297 测试 OK。
+- 整改登记 **E42 / B-21（未开始 · 不自动执行）**，等用户批准后按“离线规格 → 备份副本 → 重建 → 四页验收”执行。

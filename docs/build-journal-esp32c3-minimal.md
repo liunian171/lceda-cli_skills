@@ -110,3 +110,11 @@
 3. **方法集缺什么，回写了吗？** 本次新增 P87 记录实盘数据、修正“真落盘≠可读性”；P86-1 已更正；AGENTS 15/17/18/19 增补可机判断言。关键新坑：仅 `ok:true`/DRC/netMap 不足；expected 必须 canonical；rotate 90/270 的 pin 方向以库坐标为准；flag 方向必须按来线而非默认 rot；线/文字重叠可被 wire-audit 抓到而 pins 几何抓不到。
 4. **产物有副作用吗？** 现工程在备份后同路径重建（旧页 UUID 作废，新 UUID 已记文档/脚本）；旧 pre-E41 工程备份在 `design/backups/esp32c3-pre-e41/`；临时 draft 会话/证据已清理，最终只保留一个可见 EDA 窗口。原 UNO 工程未改。`design/_tmp` 收尾删除。反复重建是本任务自有工程，不是用户既有资产。
 5. **留了什么给人？** README、final-verification、evidence/e41-final/*、8 张最终 shots、`review/` 审查前后对比、备份、AGENTS/generic/P86/P87、审计脚本与测试。还剩 E40/B-19（PCB/热/EMC/ESD/制造）与 committed ldo-led 示例边界；不自动开工。
+
+## 7. 用户七项可读性反馈与 L-079 规范/脚本沉淀（2026-12-20；只改共享工具/规范，C3 工程未改）
+
+- **当时在想什么**：L-078 已让 DRC/netMap/gate/L-077 四项语义审计全过，为何用户还能一眼看出 7 个问题？结论是验收门禁仍停在电气+硬几何，未覆盖文字可读性、同排符号居中、去耦同侧、内部短接代表脚就近和同族布局一致性。
+- **依据**：只读 `.esch2` 与离线归一规格 + 副本字号 API 探针（真实工程 mtime 未变）。七项一一对应到具体坐标/属性：C1/C2/C5 库符号 `fontSize:6.75`；c12 Ground@(190,550) vs 中点 (240,550)、g_out_gnd 折线+flag@(740,530) vs 中点 (620,560)；c21 C5/C6 在 U1 下而 3V3 脚在左；c33 标签文字框到 x≈326.8 压 LED2.1@(320,560)；SW 库 1/3 左、2/4 右而旧网表硬编码 1/3；旧 EN/IO9 出线与标签侧别不一致。
+- **做了什么**：共享 preflight 增 ⑯~㉑ 并写正负例；`cluster_generator.py` 静态镜像 ⑯~⑲/㉑ 接入 `normalize_and_validate`；`selection_to_wiring.py` 增标签文字框净空筛选与同排电容前置，重生成 ldo-led/simple/unroutable 示例；cluster-apply.src.js 接静态检查与 CREATE 字号归一/KEEP/postSave 回读；模板注释/示例重生成；AGENTS 19/22、generic v1.4 §9、P88、L-079、E42/B-21 登记；机判明细 `review/l079-readability-findings.json`。
+- **拿到什么**：旧 C3 规格复判 15 条（c12 3、c21 3、c22 7、c33 2），Node preflight PASS，Python 全量 **297 OK**（含 C3 9 簇镜像回归；`test_selection_to_wiring` ldo-led 用例改断言旗标 rot∈{0,180} 并放行，因为 C2 置于 U1 左侧后其 +3V3 旗标可合法 rot180）。无真实工程写操作；仅副本探针改写 `design/_tmp/c3-probe`，收尾清理 `design/_tmp`。
+- **因此下一步**：C3 工程修复（E42）未开始、不自动执行；等用户批准后先改离线 `gen_esp32c3_minimal.py`/clusters/expected-netmap/审计 `EXPECTED_NC`，再备份重建并做四页验收。近似 bbox/旋转标签仍需渲染目检补足，机判 0 不是终点。

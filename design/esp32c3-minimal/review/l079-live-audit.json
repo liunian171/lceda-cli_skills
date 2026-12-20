@@ -1,0 +1,496 @@
+{
+  "schema": "lceda-l079-audit-v1",
+  "ok": true,
+  "project": {
+    "uuid": "dad59a994a48f87cea7094578c647cf351858a20a64bc0af1e9ed17b89a035b4",
+    "friendlyName": "ESP32-C3 最小系统板 · 原理图"
+  },
+  "pagesInfo": [
+    {
+      "uuid": "01e8a8f033fb9259",
+      "name": "USB-C供电与LDO",
+      "showTitleBlock": false
+    },
+    {
+      "uuid": "88902fbb7c8eba23",
+      "name": "主控与下载复位",
+      "showTitleBlock": false
+    },
+    {
+      "uuid": "394c8e9db00ce82c",
+      "name": "扩展排针与指示",
+      "showTitleBlock": false
+    },
+    {
+      "uuid": "4476396133677876",
+      "name": "项目明细表",
+      "showTitleBlock": true
+    }
+  ],
+  "pages": {
+    "P1": {
+      "name": "USB-C供电与LDO",
+      "uuid": "01e8a8f033fb9259",
+      "drc": 0,
+      "wireGroups": 24,
+      "lineRecords": 45,
+      "components": 10,
+      "flags": 15,
+      "nets": 25,
+      "connections": 97
+    },
+    "P2": {
+      "name": "主控与下载复位",
+      "uuid": "88902fbb7c8eba23",
+      "drc": 0,
+      "wireGroups": 34,
+      "lineRecords": 54,
+      "components": 12,
+      "flags": 10,
+      "nets": 25,
+      "connections": 97,
+      "switchNets": [
+        {
+          "page": "P2",
+          "net": "EN",
+          "switch": "SW1",
+          "pin": "SW1.1",
+          "pinAt": [
+            120,
+            590
+          ],
+          "expectedSide": "right",
+          "approachSides": [
+            "left"
+          ],
+          "labelSide": "left",
+          "nearestBranch": [
+            330,
+            510
+          ],
+          "altNcPinOnExpectedSide": "SW1.2",
+          "centroid": [
+            340.0,
+            515.0
+          ]
+        },
+        {
+          "page": "P2",
+          "net": "IO9",
+          "switch": "SW2",
+          "pin": "SW2.1",
+          "pinAt": [
+            120,
+            690
+          ],
+          "expectedSide": "right",
+          "approachSides": [
+            "left"
+          ],
+          "labelSide": "right",
+          "nearestBranch": [
+            330,
+            640
+          ],
+          "altNcPinOnExpectedSide": "SW2.2",
+          "centroid": [
+            300.0,
+            640.0
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "name": "扩展排针与指示",
+      "uuid": "394c8e9db00ce82c",
+      "drc": 0,
+      "wireGroups": 21,
+      "lineRecords": 21,
+      "components": 4,
+      "flags": 5,
+      "nets": 25,
+      "connections": 97
+    }
+  },
+  "errorCounts": {
+    "ATTR_FONT_NOT_DEFAULT": 6,
+    "CAP_GND_FLAG_NOT_CENTERED": 3,
+    "CAP_GND_NODE_DOGLEG": 1,
+    "DECOUPLING_CAP_WRONG_SIDE": 2,
+    "LABEL_TEXT_OVERLAPS_COMPONENT": 1,
+    "LABEL_TEXT_OVERLAPS_PIN": 1,
+    "SWITCH_NET_APPROACH_AGAINST_NET": 2,
+    "SWITCH_NET_LABEL_SIDE_INCONSISTENT": 1,
+    "VALUE_TEXT_HIDDEN": 3
+  },
+  "totalErrors": 20,
+  "issues": [
+    {
+      "rule": "ATTR_FONT_NOT_DEFAULT",
+      "userIssue": "1",
+      "page": "P1",
+      "msg": "C1 的 Name 属性 fontSize=6.75（默认应为 null→继承默认），与同页其它器件字号不一致",
+      "ref": "C1",
+      "attr": "Name",
+      "value": "={Value}",
+      "fontSize": 6.75,
+      "attrId": "8f27fea6a5ba6751"
+    },
+    {
+      "rule": "VALUE_TEXT_HIDDEN",
+      "userIssue": "1",
+      "page": "P1",
+      "msg": "C1 的 Name=={Value} 但 valueVisible=false → 器件值文本不显示（库模板带入）",
+      "ref": "C1",
+      "attrId": "8f27fea6a5ba6751",
+      "value": "={Value}"
+    },
+    {
+      "rule": "ATTR_FONT_NOT_DEFAULT",
+      "userIssue": "1",
+      "page": "P1",
+      "msg": "C1 的 Designator 属性 fontSize=6.75（默认应为 null→继承默认），与同页其它器件字号不一致",
+      "ref": "C1",
+      "attr": "Designator",
+      "value": "C1",
+      "fontSize": 6.75,
+      "attrId": "91494ceee885e1a4"
+    },
+    {
+      "rule": "ATTR_FONT_NOT_DEFAULT",
+      "userIssue": "1",
+      "page": "P1",
+      "msg": "C2 的 Name 属性 fontSize=6.75（默认应为 null→继承默认），与同页其它器件字号不一致",
+      "ref": "C2",
+      "attr": "Name",
+      "value": "={Value}",
+      "fontSize": 6.75,
+      "attrId": "c63234aff74fcf52"
+    },
+    {
+      "rule": "VALUE_TEXT_HIDDEN",
+      "userIssue": "1",
+      "page": "P1",
+      "msg": "C2 的 Name=={Value} 但 valueVisible=false → 器件值文本不显示（库模板带入）",
+      "ref": "C2",
+      "attrId": "c63234aff74fcf52",
+      "value": "={Value}"
+    },
+    {
+      "rule": "ATTR_FONT_NOT_DEFAULT",
+      "userIssue": "1",
+      "page": "P1",
+      "msg": "C2 的 Designator 属性 fontSize=6.75（默认应为 null→继承默认），与同页其它器件字号不一致",
+      "ref": "C2",
+      "attr": "Designator",
+      "value": "C2",
+      "fontSize": 6.75,
+      "attrId": "193a70b8eebdaa63"
+    },
+    {
+      "rule": "CAP_GND_FLAG_NOT_CENTERED",
+      "userIssue": "2",
+      "page": "P1",
+      "msg": "电容 ['C3', 'C1'] 共地行的 GND 符号应在两端电容水平中点 (240,550)，实际在 [(190, 550)]（放在电容旁边）",
+      "group": "686181d58378022e",
+      "net": "GND",
+      "expected": {
+        "x": 240.0,
+        "y": 550
+      },
+      "flags": [
+        {
+          "x": 190,
+          "y": 550,
+          "net": "GND"
+        }
+      ],
+      "caps": [
+        "C3.2",
+        "C1.2"
+      ]
+    },
+    {
+      "rule": "CAP_GND_NODE_DOGLEG",
+      "userIssue": "2",
+      "page": "P1",
+      "msg": "电容 ['C4', 'C2'] 共地行 y=560 的导线组 f642427641 含 2 条离行线段（多余拐弯）",
+      "group": "f6424276419d058d",
+      "net": "GND",
+      "y": 560,
+      "segments": [
+        [
+          740,
+          530,
+          700,
+          530
+        ],
+        [
+          700,
+          530,
+          700,
+          560
+        ],
+        [
+          700,
+          560,
+          640,
+          560
+        ],
+        [
+          600,
+          560,
+          640,
+          560
+        ]
+      ]
+    },
+    {
+      "rule": "CAP_GND_FLAG_NOT_CENTERED",
+      "userIssue": "2",
+      "page": "P1",
+      "msg": "电容 ['C4', 'C2'] 共地行的 GND 符号应在两端电容水平中点 (620,560)，实际在 [(740, 530)]（放在电容旁边）",
+      "group": "f6424276419d058d",
+      "net": "GND",
+      "expected": {
+        "x": 620.0,
+        "y": 560
+      },
+      "flags": [
+        {
+          "x": 740,
+          "y": 530,
+          "net": "GND"
+        }
+      ],
+      "caps": [
+        "C4.2",
+        "C2.2"
+      ]
+    },
+    {
+      "rule": "ATTR_FONT_NOT_DEFAULT",
+      "userIssue": "1",
+      "page": "P2",
+      "msg": "C5 的 Name 属性 fontSize=6.75（默认应为 null→继承默认），与同页其它器件字号不一致",
+      "ref": "C5",
+      "attr": "Name",
+      "value": "={Value}",
+      "fontSize": 6.75,
+      "attrId": "339d01c0d0bd5927"
+    },
+    {
+      "rule": "VALUE_TEXT_HIDDEN",
+      "userIssue": "1",
+      "page": "P2",
+      "msg": "C5 的 Name=={Value} 但 valueVisible=false → 器件值文本不显示（库模板带入）",
+      "ref": "C5",
+      "attrId": "339d01c0d0bd5927",
+      "value": "={Value}"
+    },
+    {
+      "rule": "ATTR_FONT_NOT_DEFAULT",
+      "userIssue": "1",
+      "page": "P2",
+      "msg": "C5 的 Designator 属性 fontSize=6.75（默认应为 null→继承默认），与同页其它器件字号不一致",
+      "ref": "C5",
+      "attr": "Designator",
+      "value": "C5",
+      "fontSize": 6.75,
+      "attrId": "7e6f43a3f70d05f2"
+    },
+    {
+      "rule": "CAP_GND_FLAG_NOT_CENTERED",
+      "userIssue": "2",
+      "page": "P2",
+      "msg": "电容 ['C5', 'C6'] 共地行的 GND 符号应在两端电容水平中点 (320,100)，实际在 [(260, 100)]（放在电容旁边）",
+      "group": "ea381a97e979de4e",
+      "net": "GND",
+      "expected": {
+        "x": 320.0,
+        "y": 100
+      },
+      "flags": [
+        {
+          "x": 260,
+          "y": 100,
+          "net": "GND"
+        }
+      ],
+      "caps": [
+        "C5.2",
+        "C6.2"
+      ]
+    },
+    {
+      "rule": "DECOUPLING_CAP_WRONG_SIDE",
+      "userIssue": "3",
+      "page": "P2",
+      "msg": "C5（+3V3）锚点 (300,120) 落在 U1 的 bottom 侧；+3V3 引脚在 left 侧 → 去耦电容应放到 IC 左侧（同侧邻近），而非 IC 下方",
+      "ref": "C5",
+      "net": "+3V3",
+      "component": "U1",
+      "requiredSides": [
+        "left"
+      ],
+      "actualSides": [
+        "bottom"
+      ],
+      "chipPinHull": {
+        "minX": 280,
+        "maxX": 360,
+        "minY": 205,
+        "maxY": 295
+      }
+    },
+    {
+      "rule": "DECOUPLING_CAP_WRONG_SIDE",
+      "userIssue": "3",
+      "page": "P2",
+      "msg": "C6（+3V3）锚点 (340,120) 落在 U1 的 bottom 侧；+3V3 引脚在 left 侧 → 去耦电容应放到 IC 左侧（同侧邻近），而非 IC 下方",
+      "ref": "C6",
+      "net": "+3V3",
+      "component": "U1",
+      "requiredSides": [
+        "left"
+      ],
+      "actualSides": [
+        "bottom"
+      ],
+      "chipPinHull": {
+        "minX": 280,
+        "maxX": 360,
+        "minY": 205,
+        "maxY": 295
+      }
+    },
+    {
+      "rule": "SWITCH_NET_APPROACH_AGAINST_NET",
+      "userIssue": "5",
+      "page": "P2",
+      "msg": "开关网络 EN 从 SW1.1 (120,590) 向 left 走线，但网络其余成员质心在 right 侧；同组显式 NC 脚 SW1.2 正位于该侧（应按就近原则改用它，SW1.1 改 NC）",
+      "group": "EN",
+      "pin": "SW1.1",
+      "expectedSide": "right",
+      "approachSides": [
+        "left"
+      ],
+      "altNcPin": "SW1.2"
+    },
+    {
+      "rule": "SWITCH_NET_APPROACH_AGAINST_NET",
+      "userIssue": "5",
+      "page": "P2",
+      "msg": "开关网络 IO9 从 SW2.1 (120,690) 向 left 走线，但网络其余成员质心在 right 侧；同组显式 NC 脚 SW2.2 正位于该侧（应按就近原则改用它，SW2.1 改 NC）",
+      "group": "IO9",
+      "pin": "SW2.1",
+      "expectedSide": "right",
+      "approachSides": [
+        "left"
+      ],
+      "altNcPin": "SW2.2"
+    },
+    {
+      "rule": "SWITCH_NET_LABEL_SIDE_INCONSISTENT",
+      "userIssue": "7",
+      "page": "P2",
+      "msg": "同类开关网络的标签相对最近分支节点方位不一致（EN 在左、IO9 在右）：EN@left(near [330, 510]), IO9@right(near [330, 640])",
+      "entries": [
+        {
+          "page": "P2",
+          "net": "EN",
+          "switch": "SW1",
+          "pin": "SW1.1",
+          "pinAt": [
+            120,
+            590
+          ],
+          "expectedSide": "right",
+          "approachSides": [
+            "left"
+          ],
+          "labelSide": "left",
+          "nearestBranch": [
+            330,
+            510
+          ],
+          "altNcPinOnExpectedSide": "SW1.2",
+          "centroid": [
+            340.0,
+            515.0
+          ]
+        },
+        {
+          "page": "P2",
+          "net": "IO9",
+          "switch": "SW2",
+          "pin": "SW2.1",
+          "pinAt": [
+            120,
+            690
+          ],
+          "expectedSide": "right",
+          "approachSides": [
+            "left"
+          ],
+          "labelSide": "right",
+          "nearestBranch": [
+            330,
+            640
+          ],
+          "altNcPinOnExpectedSide": "SW2.2",
+          "centroid": [
+            300.0,
+            640.0
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "LABEL_TEXT_OVERLAPS_PIN",
+      "userIssue": "4",
+      "page": "P3",
+      "msg": "标签 LED_USER 锚点 (290,560) 文字框 [290..326.8, 560..570] 覆盖 LED2.1 引脚 (320,560)",
+      "label": "LED_USER",
+      "labelAt": [
+        290,
+        560
+      ],
+      "box": [
+        290.0,
+        560.0,
+        326.8,
+        570.0
+      ],
+      "pin": "LED2.1",
+      "pinAt": [
+        320,
+        560
+      ]
+    },
+    {
+      "rule": "LABEL_TEXT_OVERLAPS_COMPONENT",
+      "userIssue": "4",
+      "page": "P3",
+      "msg": "标签 LED_USER 文字框与器件 LED2 的引脚外接框+4 相交（压到符号体）",
+      "label": "LED_USER",
+      "labelAt": [
+        290,
+        560
+      ],
+      "box": [
+        290.0,
+        560.0,
+        326.8,
+        570.0
+      ],
+      "component": "LED2",
+      "pinHull": {
+        "x0": 320,
+        "x1": 360,
+        "y0": 560,
+        "y1": 560
+      }
+    }
+  ]
+}

@@ -473,6 +473,319 @@
       }
     }
 
+    // =====================================================================
+    // L-079 新增生成期断言（AGENTS 19 ⑯~⑲）
+    // =====================================================================
+    const CAP_KINDS = ['cap', 'capacitor', 'decoupling_cap'];
+    const isCapComp = (c) => !!c && CAP_KINDS.indexOf(String(c.kind == null ? '' : c.kind).toLowerCase()) >= 0;
+    const isGroundFlag = (f) => !!f && f.type && f.type !== 'Power';
+
+    // ⑯ 网络标签文字净空。CLI 没有字符度量（P45），这里用与 P45 同口径的近似框：
+    //    fontSize=null（默认）≈10 单位高，字符宽≈4.6×字号/10，锚点左下（alignMode null ≡ 3，L-079 实测）。
+    //    只估 rot 0 的水平标签；rot 90/270 需像素法/渲染目检。
+    //    命中：标签文字框覆盖器件引脚点 / 与器件体（world pin 外接框外扩 bodyPad）相交 / 两标签文字框相交。
+    const LABEL_FONT_DEFAULT = 10;
+    const LABEL_CHAR_W = 4.6;
+    function labelTextBox(label) {
+      const rot = normRot(label && label.rot);
+      if (rot === 90 || rot === 270) return null;
+      const fs = Number(label.fontSize) > 0 ? Number(label.fontSize) : LABEL_FONT_DEFAULT;
+      const k = fs / LABEL_FONT_DEFAULT;
+      const txt = String(label.text != null ? label.text : (label.net != null ? label.net : ''));
+      const w = Math.max(1, txt.length) * LABEL_CHAR_W * k;
+      const h = LABEL_FONT_DEFAULT * k;
+      const x = Number(label.x), y = Number(label.y);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      return { x0: x, y0: y, x1: x + w, y1: y + h };
+    }
+    function rectsOverlapPositive(a, b) {
+      return Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > EPS
+        && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > EPS;
+    }
+    function assertLabelClearance(labels = [], comps = [], opts = {}) {
+      const pad = Number.isFinite(Number(opts.bodyPad)) ? Number(opts.bodyPad) : 4;
+      const boxes = [];
+      (labels || []).forEach((l, i) => {
+        const b = labelTextBox(l);
+        if (b) boxes.push({ l, b, name: String(l.text != null ? l.text : (l.net != null ? l.net : '#' + i)) });
+      });
+      for (let i = 0; i < boxes.length; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          if (!rectsOverlapPositive(boxes[i].b, boxes[j].b)) continue;
+          err('LABEL_TEXT_OVERLAPS_LABEL', `label "${boxes[i].name}" @(${boxes[i].l.x},${boxes[i].l.y}) text box overlaps label "${boxes[j].name}" @(${boxes[j].l.x},${boxes[j].l.y})`, { a: boxes[i].name, b: boxes[j].name, boxA: boxes[i].b, boxB: boxes[j].b });
+        }
+      }
+      for (const item of boxes) {
+        const l = item.l, b = item.b, name = item.name;
+        for (const c of (comps || [])) {
+          if (!c) continue;
+          const ref = compRef(c);
+          const pins = (c.worldPins || c.pins || []).filter((p) => p && p.x != null && p.y != null);
+          if (!pins.length) continue;
+          const hit = pins.find((p) => Number(p.x) >= b.x0 - EPS && Number(p.x) <= b.x1 + EPS
+            && Number(p.y) >= b.y0 - EPS && Number(p.y) <= b.y1 + EPS);
+          if (hit) {
+            err('LABEL_TEXT_OVERLAPS_PIN', `label "${name}" @(${l.x},${l.y}) text box [${b.x0}..${b.x1}, ${b.y0}..${b.y1}] covers pin ${ref}.${hit.n} @(${hit.x},${hit.y}); move the label to the far end / a free stub instead of the wire midpoint`, { label: name, labelAt: [Number(l.x), Number(l.y)], box: b, pin: `${ref}.${hit.n}` });
+          }
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          for (const p of pins) { const x = Number(p.x), y = Number(p.y); if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+          const body = { x0: minX - pad, x1: maxX + pad, y0: minY - pad, y1: maxY + pad };
+          if (rectsOverlapPositive(b, body)) {
+            err('LABEL_TEXT_OVERLAPS_COMPONENT', `label "${name}" @(${l.x},${l.y}) text box [${b.x0}..${b.x1}, ${b.y0}..${b.y1}] overlaps component ${ref} pin hull [${minX}..${maxX}, ${minY}..${maxY}] +${pad} pad`, { label: name, labelAt: [Number(l.x), Number(l.y)], box: b, component: ref, pinHull: { x0: minX, x1: maxX, y0: minY, y1: maxY } });
+          }
+        }
+      }
+    }
+
+    // ⑰ 电容共地节点：≥2 只电容的 GND 脚同排（同 y）共用一个 Ground flag 时，
+    //    地符号必须落在两端电容 GND 引脚的水平中点并直落（整组线段都在该 y 上），
+    //    不得把地符号放一侧端头再拐弯（L-079 用户反馈）。
+    function assertCapGroundRow(flags = [], groups = [], comps = []) {
+      const pinAt = new Map();
+      for (const c of (comps || [])) {
+        if (!c) continue;
+        for (const p of (c.worldPins || [])) {
+          if (!p || p.x == null || p.y == null) continue;
+          pinAt.set(KEY(p.x, p.y), { ref: compRef(c), n: String(p.n), kind: String(c.kind == null ? '' : c.kind).toLowerCase() });
+        }
+      }
+      for (const g of (groups || [])) {
+        if (!g) continue;
+        const segs = groupSegs(g);
+        if (!segs.length) continue;
+        const ep = new Set();
+        for (const s of segs) { if (Array.isArray(s) && s.length >= 4) { ep.add(KEY(s[0], s[1])); ep.add(KEY(s[2], s[3])); } }
+        const touched = [];
+        for (const k of ep) { const t = pinAt.get(k); if (t) touched.push({ k, ref: t.ref, n: t.n, kind: t.kind }); }
+        if (touched.length < 2 || !touched.every((t) => CAP_KINDS.indexOf(t.kind) >= 0)) continue;
+        const gf = (flags || []).filter((f) => isGroundFlag(f) && ep.has(KEY(f.x, f.y))
+          && (f.net == null || g.net == null || String(f.net) === String(g.net)));
+        if (!gf.length) continue;
+        const ys = touched.map((t) => Number(t.k.split(',')[1]));
+        if (Math.max.apply(null, ys) - Math.min.apply(null, ys) > EPS) continue;
+        const y = ys[0];
+        const xs = touched.map((t) => Number(t.k.split(',')[0])).sort((a, b) => a - b);
+        const mid = (xs[0] + xs[xs.length - 1]) / 2;
+        const offRow = segs.filter((s) => Math.abs(Number(s[1]) - y) > EPS || Math.abs(Number(s[3]) - y) > EPS);
+        if (offRow.length) {
+          err('CAP_GND_NODE_DOGLEG', `wire group ${g.key || '?'} joins ${touched.length} capacitor GND pins on y=${y} but has ${offRow.length} off-row segment(s); keep the node row horizontal and drop the GND flag at the midpoint`, { group: g.key, net: g.net, y, segments: segs });
+        }
+        const centered = gf.some((f) => Math.abs(Number(f.x) - mid) <= EPS && Math.abs(Number(f.y) - y) <= EPS);
+        if (!centered) {
+          err('CAP_GND_FLAG_NOT_CENTERED', `GND flag for shared row ${touched.map((t) => t.ref).join('+')} must sit at the horizontal midpoint (${mid},${y}); found ${gf.map((f) => `(${f.x},${f.y})`).join(' ')}; center it between the caps instead of beside them`, { group: g.key, net: g.net, expected: { x: mid, y }, flags: gf.map((f) => ({ key: f.key, x: f.x, y: f.y })), caps: touched.map((t) => `${t.ref}.${t.n}@${t.k}`) });
+        }
+      }
+    }
+
+    // ⑱ 去耦电容须放在所连电源引脚的同侧（左引脚→左侧，右引脚→右侧，上/下同理），
+    //    不得绕到 IC 下方/上方（L-079：U1.1=3V3 在左，C5/C6 却挂在 U1 下面）。
+    //    powerNets 取 flags 里 type=Power 的网；chip = 同网且 worldPins≥4 的器件；侧由 chip 引脚外接框判定。
+    function assertDecouplingCapSide(comps = [], nets = [], flags = []) {
+      const pinNets = buildPinNets(nets);
+      const powerNets = new Set();
+      for (const f of (flags || [])) if (f && f.type === 'Power' && f.net != null) powerNets.add(String(f.net));
+      if (!powerNets.size) return;
+      const list = comps || [];
+      for (const c of list) {
+        if (!isCapComp(c)) continue;
+        const pins = (c.worldPins || []).filter((p) => p && p.x != null && p.y != null);
+        if (pins.length < 2) continue;
+        const ref = compRef(c);
+        for (const p of pins) {
+          const net = pinNets[`${ref}.${p.n}`];
+          if (!net || !powerNets.has(net)) continue;
+          for (const chip of list) {
+            if (!chip || chip === c) continue;
+            const cp = (chip.worldPins || []).filter((q) => q && q.x != null && q.y != null);
+            if (cp.length < 4) continue;
+            const chipRef = compRef(chip);
+            const sameNet = cp.filter((q) => pinNets[`${chipRef}.${q.n}`] === net);
+            if (!sameNet.length) continue;
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            for (const q of cp) { const x = Number(q.x), y = Number(q.y); if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+            const sides = new Set();
+            for (const q of sameNet) {
+              if (Math.abs(Number(q.x) - minX) <= EPS) sides.add('left');
+              if (Math.abs(Number(q.x) - maxX) <= EPS) sides.add('right');
+              if (Math.abs(Number(q.y) - minY) <= EPS) sides.add('bottom');
+              if (Math.abs(Number(q.y) - maxY) <= EPS) sides.add('top');
+            }
+            if (!sides.size) continue;
+            const cx = Number(c.x), cy = Number(c.y);
+            const pos = new Set();
+            if (cx < minX - EPS) pos.add('left');
+            if (cx > maxX + EPS) pos.add('right');
+            if (cy < minY - EPS) pos.add('bottom');
+            if (cy > maxY + EPS) pos.add('top');
+            const ok = [...sides].some((s) => pos.has(s));
+            if (!ok) {
+              err('DECOUPLING_CAP_WRONG_SIDE', `decoupling cap ${ref} (${net}) at (${cx},${cy}) is inside/on the wrong side of ${chipRef}; the ${net} pin(s) of ${chipRef} are on the ${[...sides].join('/')} side → put the cap(s) on that side of the IC (same rail row preferred), not under/around it`, { ref, net, component: chipRef, requiredSides: [...sides], actualSides: [...pos], chipPinHull: { minX, maxX, minY, maxY }, capAnchor: { x: cx, y: cy } });
+            }
+          }
+        }
+      }
+    }
+
+    // ⑲ 内部短接代表脚就近：每组只取一个脚入网（17），代表脚应取离该网其余成员质心最近的一只；
+    //    若同组余脚（NC）离质心更近，说明代表脚选反了（L-079 SW1.1/1.3 应改右侧 2/4 脚）。
+    //    用质心而不是「到任一其余脚最近」：否则 SW2.3 留在左侧时 SW1.3 会因靠近 SW2.3 被误判为更近。
+    function assertInternalShortRepresentative(comps = [], nets = []) {
+      const pinNets = buildPinNets(nets);
+      const coord = new Map();
+      for (const c of (comps || [])) {
+        if (!c) continue;
+        for (const p of (c.worldPins || [])) if (p && p.x != null && p.y != null) coord.set(`${compRef(c)}.${p.n}`, { x: Number(p.x), y: Number(p.y) });
+      }
+      const byNet = new Map();
+      for (const k of Object.keys(pinNets)) {
+        const n = pinNets[k];
+        if (!byNet.has(n)) byNet.set(n, []);
+        byNet.get(n).push(k);
+      }
+      for (const c of (comps || [])) {
+        if (!c || !Array.isArray(c.internalConnectedPins)) continue;
+        const ref = compRef(c);
+        for (const grpRaw of c.internalConnectedPins) {
+          if (!Array.isArray(grpRaw) || grpRaw.length < 2) continue;
+          const grp = grpRaw.map(String);
+          const connected = grp.filter((n) => pinNets[`${ref}.${n}`]);
+          if (connected.length !== 1) continue;
+          const cp = connected[0];
+          const net = pinNets[`${ref}.${cp}`];
+          const members = (byNet.get(net) || []).filter((k) => !k.startsWith(ref + '.') && coord.has(k));
+          if (!members.length) continue;
+          const pcp = coord.get(`${ref}.${cp}`);
+          if (!pcp) continue;
+          const cx = members.reduce((s, k) => s + coord.get(k).x, 0) / members.length;
+          const cy = members.reduce((s, k) => s + coord.get(k).y, 0) / members.length;
+          const dist = (p) => Math.abs(p.x - cx) + Math.abs(p.y - cy);
+          const dc = dist(pcp);
+          for (const alt of grp) {
+            if (alt === cp) continue;
+            const palt = coord.get(`${ref}.${alt}`);
+            if (!palt) continue;
+            const da = dist(palt);
+            if (da < dc - EPS) {
+              err('INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST', `internal-short group [${grp.join(',')}] on ${ref} (net ${net}): connected pin ${cp} is ${dc} from the rest-of-net centroid (${cx},${cy}), but NC pin ${alt} is only ${da}; pick the nearer pin as representative and mark ${ref}.${cp} NC instead`, { ref, group: grp, net, connected: `${ref}.${cp}`, nearestNC: `${ref}.${alt}`, distConnected: dc, distNC: da, centroid: { x: cx, y: cy } });
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    // ⑳ 器件属性字号统一继承默认：Designator / Name 的 fontSize 必须为 null（L-079 C1/C2/C5 的 6.75 来自
+    //    符号库显式样式，add 后原样继承；若显式非空即与同板其它器件字号不一致）。EDA 中 `modify(id,{fontSize:null})`
+    //    可还原默认（副本探针实测）。
+    function assertDefaultFont(attrs = [], opts = {}) {
+      const defaultKeys = ['Designator', 'Name'];
+      const keys = new Set((opts && opts.keys) || defaultKeys);
+      const scope = (opts && opts.scope) || 'component';
+      for (const a of (attrs || [])) {
+        if (!a) continue;
+        const key = String(a.key != null ? a.key : (typeof a.getState_Key === 'function' ? a.getState_Key() : ''));
+        if (!keys.has(key)) continue;
+        let fs;
+        if (Object.prototype.hasOwnProperty.call(a, 'fontSize')) fs = a.fontSize;
+        else if (typeof a.getState_FontSize === 'function') fs = a.getState_FontSize();
+        if (fs !== null && fs !== undefined) {
+          err('ATTR_FONT_NOT_DEFAULT', `${scope} ${key} attr ${a.primitiveId || a.id || ''} (value "${a.value != null ? a.value : ''}") has explicit fontSize ${fs}; component attributes must inherit default fontSize:null`, { attrId: a.primitiveId || a.id || null, key, value: a.value != null ? a.value : null, fontSize: fs, scope });
+        }
+      }
+    }
+
+    // ㉑ 同类开关网络布线风格一致（L-079 issue 6/7）：对带 internalConnectedPins 的开关、且带信号标签的 WIRE 组：
+    //    a) 从开关代表脚引出的首段应朝向该网其余成员质心一侧（EN/IO9 应向右侧总线走，而不是从左侧绕入）；
+    //    b) 各开关网络的标签相对最近三岔节点的方位必须一致（EN 与 IO9 的标签同在节点右侧）；
+    //    c) 各开关网络在开关脚处的离开方向一致（同左或同右）。
+    //    仅比较带标签的非地/非电源开关网络；单开关或无同族网络时不报。
+    function assertSwitchNetStyle(groups = [], labels = [], comps = [], nets = []) {
+      const pinNets = buildPinNets(nets);
+      const coord = new Map();
+      const switchPins = new Map();
+      const switchRefs = new Set();
+      for (const c of (comps || [])) {
+        if (!c) continue;
+        const ref = compRef(c);
+        const isSwitch = Array.isArray(c.internalConnectedPins) && c.internalConnectedPins.length > 0;
+        for (const p of (c.worldPins || [])) {
+          if (!p || p.x == null || p.y == null) continue;
+          const k = `${ref}.${p.n}`;
+          coord.set(k, { x: Number(p.x), y: Number(p.y), ref, n: String(p.n) });
+          if (isSwitch) { switchPins.set(KEY(p.x, p.y), { ref, n: String(p.n), x: Number(p.x), y: Number(p.y) }); switchRefs.add(ref); }
+        }
+      }
+      if (!switchRefs.size) return;
+      const byNet = new Map();
+      for (const k of Object.keys(pinNets)) {
+        const n = pinNets[k];
+        if (!byNet.has(n)) byNet.set(n, []);
+        byNet.get(n).push(k);
+      }
+      const sideOf = (dx, dy) => {
+        if (Math.abs(dx) < EPS && Math.abs(dy) < EPS) return null;
+        if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 'right' : 'left';
+        return dy > 0 ? 'up' : 'down';
+      };
+      const entries = [];
+      for (const g of (groups || [])) {
+        if (!g) continue;
+        const segs = groupSegs(g);
+        if (!segs.length) continue;
+        const lab = (labels || []).find((l) => l && l.wire === g.key)
+          || (labels || []).find((l) => l && !l.wire && l.net === g.net)
+          || (labels || []).find((l) => l && l.net === g.net);
+        if (!lab) continue;
+        const deg = new Map();
+        const adj = new Map();
+        for (const s of segs) {
+          const a = KEY(s[0], s[1]), b = KEY(s[2], s[3]);
+          deg.set(a, (deg.get(a) || 0) + 1); deg.set(b, (deg.get(b) || 0) + 1);
+          if (!adj.has(a)) adj.set(a, []);
+          if (!adj.has(b)) adj.set(b, []);
+          adj.get(a).push({ x: Number(s[2]), y: Number(s[3]) });
+          adj.get(b).push({ x: Number(s[0]), y: Number(s[1]) });
+        }
+        for (const [k, sp] of switchPins.entries()) {
+          if (!deg.has(k)) continue;
+          if (pinNets[`${sp.ref}.${sp.n}`] !== g.net) continue;
+          const others = (byNet.get(g.net) || []).filter((m) => !m.startsWith(sp.ref + '.') && coord.has(m));
+          if (!others.length) continue;
+          const cx = others.reduce((sum, m) => sum + coord.get(m).x, 0) / others.length;
+          const cy = others.reduce((sum, m) => sum + coord.get(m).y, 0) / others.length;
+          const expectedSide = sideOf(cx - sp.x, cy - sp.y);
+          const neighbors = adj.get(k) || [];
+          const approachSides = neighbors.map((q) => sideOf(q.x - sp.x, q.y - sp.y)).filter(Boolean);
+          if (expectedSide && approachSides.length && !approachSides.includes(expectedSide)) {
+            err('SWITCH_NET_APPROACH_AGAINST_NET', `switch net ${g.net} leaves ${sp.ref}.${sp.n} @(${sp.x},${sp.y}) toward ${approachSides.join('/')}, but the rest of the net lies to the ${expectedSide}; route out of the switch pin on the side facing the other net members`, { group: g.key, net: g.net, pin: `${sp.ref}.${sp.n}`, expectedSide, approachSides, centroid: { x: cx, y: cy } });
+          }
+          const branchKeys = [...deg.entries()].filter(([, d]) => d >= 3).map(([kk]) => kk);
+          let labelSide = null, nearestBranch = null;
+          if (branchKeys.length) {
+            let best = Infinity;
+            for (const bk of branchKeys) {
+              const [bx, by] = bk.split(',').map(Number);
+              const d = Math.abs(Number(lab.x) - bx) + Math.abs(Number(lab.y) - by);
+              if (d < best) { best = d; nearestBranch = { x: bx, y: by }; }
+            }
+            if (nearestBranch) labelSide = sideOf(Number(lab.x) - nearestBranch.x, Number(lab.y) - nearestBranch.y);
+          }
+          entries.push({ key: g.key, net: g.net, pin: `${sp.ref}.${sp.n}`, approachSide: approachSides[0] || null, labelSide, nearestBranch, label: { x: Number(lab.x), y: Number(lab.y) } });
+          break; // one switch pin per group is enough
+        }
+      }
+      if (entries.length < 2) return;
+      const distinct = (prop) => [...new Set(entries.map((e) => e[prop]).filter(Boolean))];
+      const aSides = distinct('approachSide');
+      if (aSides.length > 1) {
+        err('SWITCH_NET_APPROACH_SIDE_INCONSISTENT', `sibling switch nets leave their switch pins on different sides (${entries.map((e) => `${e.net}:${e.approachSide || '?'}`).join(', ')}); copy the same routing template from the switch pin outward`, { entries });
+      }
+      const lSides = distinct('labelSide');
+      if (lSides.length > 1) {
+        err('SWITCH_NET_LABEL_SIDE_INCONSISTENT', `sibling switch nets place their labels on different sides of the nearest branch junction (${entries.map((e) => `${e.net}:${e.labelSide || '?'}@${e.nearestBranch ? `(${e.nearestBranch.x},${e.nearestBranch.y})` : '?'}`).join(', ')}); put all sibling labels on the same side (e.g. right of the branch junction)`, { entries });
+      }
+    }
+
     // ⑦ 朝向：滤波/去耦电容须竖直；电阻/二极管横向
     function assertOrientations(comps = []) {
       for (const c of comps) {
@@ -510,6 +823,8 @@
       assertCoincidence, assertSymbols, assertOrientations, assertLabels, assertColumn, assertInsideBox,
       assertFlagDirections, assertSameComponentPinSegments, assertCapPolarity, assertNcPins,
       assertInternalShortPins, assertFlagStubs,
+      assertLabelClearance, assertCapGroundRow, assertDecouplingCapSide, assertInternalShortRepresentative,
+      assertDefaultFont, assertSwitchNetStyle,
       summary: () => ({ ok: errors.length === 0, errors, warnings }),
     };
   }

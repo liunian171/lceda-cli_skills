@@ -1,0 +1,128 @@
+{
+  "schema": "lceda-l079-readability-findings-v1",
+  "date": "2026-12-20",
+  "scope": "ESP32-C3 最小系统板 · 原理图 离线规格机判（只读；未改真实工程）",
+  "project": "D:\\666WorkSpace\\LCEDA_WorkSpace\\ESP32-C3 最小系统板 · 原理图\\ESP32-C3 最小系统板 · 原理图.eprj3",
+  "input": "design/esp32c3-minimal/clusters/*.json（9 个旧簇规格，经 cluster_generator.normalize_and_validate 只读复判）",
+  "summary": {
+    "totalNewErrors": 15,
+    "byCluster": {
+      "c11-usbc": 0,
+      "c12-ldo": 3,
+      "c13-pwr-led": 0,
+      "c21-mcu": 3,
+      "c22-rst-boot": 7,
+      "c23-usb-series": 0,
+      "c31-j2": 0,
+      "c32-j3": 0,
+      "c33-user-led": 2
+    },
+    "verifiedBy": [
+      "node scripts/lib/preflight.test.cjs -> PASS",
+      "python -m unittest discover -s tests -p \"test_*.py\" -> 297 tests OK（含 L-079 Python 静态镜像回归；ldo-led/simple/unroutable 示例已重生成）",
+      "python scripts/design/cluster_generator.py --spec examples/generator/simple-cluster.json --out examples/generator/simple-cluster.src.js --compose examples/generator/simple-cluster.js -> ok:true",
+      "python scripts/audit/esp32c3_l079_audit.py --probe <实时只读探针> --out design/esp32c3-minimal/review/l079-live-audit.json -> totalErrors 20（含实时字体/隐藏值核对；临时探针已清理）"
+    ],
+    "liveAudit": {
+      "file": "design/esp32c3-minimal/review/l079-live-audit.json",
+      "projectUuid": "dad59a994a48f87cea7094578c647cf351858a20a64bc0af1e9ed17b89a035b4",
+      "totalErrors": 20,
+      "byRule": {
+        "ATTR_FONT_NOT_DEFAULT": 6,
+        "VALUE_TEXT_HIDDEN": 3,
+        "CAP_GND_FLAG_NOT_CENTERED": 3,
+        "CAP_GND_NODE_DOGLEG": 1,
+        "DECOUPLING_CAP_WRONG_SIDE": 2,
+        "LABEL_TEXT_OVERLAPS_PIN": 1,
+        "LABEL_TEXT_OVERLAPS_COMPONENT": 1,
+        "SWITCH_NET_APPROACH_AGAINST_NET": 2,
+        "SWITCH_NET_LABEL_SIDE_INCONSISTENT": 1
+      },
+      "extraFinding": "C1/C2/C5 的 Name=={Value} 但 valueVisible=false（VALUE_TEXT_HIDDEN 3）；为实时探针附带发现，已列入 E42 核查，未加入共享 preflight 硬门禁"
+    }
+  },
+  "findings": [
+    {
+      "userItem": 1,
+      "title": "C1/C2/C5 字体大小不是默认",
+      "rootCause": "LCSC C2922480 库符号自带 Designator/Name fontSize=6.75；sch_SourcePrimitiveComponent.add 原样继承，旧 preflight 无字体检查。",
+      "rules": ["ATTR_FONT_NOT_DEFAULT"],
+      "fixInTools": [
+        "preflight.js assertDefaultFont(attrs,{scope}) 校验 Designator/Name fontSize 必须为 null",
+        "cluster-apply.src.js CREATE 对新建器件非 null 字体调用 sch_PrimitiveAttribute.modify(id,{fontSize:null}) 并回读；KEEP/postSave 只读校验；新增 fontOps/fontReadback/readback.fonts"
+      ]
+    },
+    {
+      "userItem": "2a",
+      "title": "C1/C3 GND 符号偏侧（应在水平中点）",
+      "rootCause": "c12 g_in_gnd 的 Ground@(190,550)，C1/C3 GND 脚在 (220,550)/(260,550)，中点应为 (240,550)。",
+      "rules": ["CAP_GND_FLAG_NOT_CENTERED"],
+      "evidence": "c12-ldo: [CAP_GND_FLAG_NOT_CENTERED] center (240,550), found (190,550)"
+    },
+    {
+      "userItem": "2b",
+      "title": "C2/C4 的 GND 符号偏侧且多折线",
+      "rootCause": "c12 g_out_gnd 四段折线 600,560→640,560→700,560→700,530→740,530；C2/C4 GND 脚在 (600,560)/(640,560)，中点 (620,560)，flag 在 (740,530)。",
+      "rules": ["CAP_GND_NODE_DOGLEG", "CAP_GND_FLAG_NOT_CENTERED"],
+      "evidence": "c12-ldo: 2 off-row segment(s); center (620,560), found (740,530)"
+    },
+    {
+      "userItem": "2c",
+      "title": "C5/C6 GND 符号偏侧（问题 3 同簇）",
+      "rootCause": "c21 g_gnd_c5c6 的 Ground@(260,100)，C5/C6 GND 脚在 (300,100)/(340,100)，中点 (320,100)。",
+      "rules": ["CAP_GND_FLAG_NOT_CENTERED"],
+      "evidence": "c21-mcu: center (320,100), found (260,100)"
+    },
+    {
+      "userItem": 3,
+      "title": "U1 去耦电容 C5/C6 放在 U1 下方而非左侧",
+      "rootCause": "U1@(320,250) rot0，pin1 3V3 world=(280,285) 在芯片左侧；C5@(300,120)/C6@(340,120) 位于 U1 下方。规范 18 只要求上端同高/极性，无同侧断言。",
+      "rules": ["DECOUPLING_CAP_WRONG_SIDE"],
+      "evidence": "c21-mcu: C5/C6 (+3V3) wrong side; U1 +3V3 pin(s) on left side"
+    },
+    {
+      "userItem": 4,
+      "title": "LED_USER 网络标签与 LED2 符号/引脚重合",
+      "rootCause": "P3 c33 R6@(240,560)→LED2.1@(320,560) 中线 label@(290,560)，8 字符文字框约到 x=326.8，压 LED2.1(320,560) 及器件 pin hull [320..360]+4pad。",
+      "rules": ["LABEL_TEXT_OVERLAPS_PIN", "LABEL_TEXT_OVERLAPS_COMPONENT"],
+      "evidence": "c33-user-led: label LED_USER @(290,560) box [290..326.8,560..570] covers pin LED2.1 and component pin hull"
+    },
+    {
+      "userItem": 5,
+      "title": "SW1/SW2 代表脚选错侧（应右侧脚入网、左侧脚 NC）",
+      "rootCause": "SW 库 pin1/pin3 在左、pin2/pin4 在右；旧网表硬编码 SW1.1/SW1.3、SW2.1/SW2.3 入网，走线绕左侧；内部短接组 [1,2]/[3,4]。按其余网络成员质心，右侧 2/4 脚更近。",
+      "rules": ["INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST"],
+      "evidence": [
+        "SW1 [1,2] EN: connected pin1 295 vs nc pin2 255 to centroid (340,515)",
+        "SW1 [3,4] GND: connected pin3 135 vs nc pin4 95 to centroid (250,565)",
+        "SW2 [1,2] IO9: connected pin1 230 vs nc pin2 190 to centroid (300,640)",
+        "SW2 [3,4] GND: connected pin3 275 vs nc pin4 235 to centroid (250,515)"
+      ],
+      "note": "整改工程时 SW1/SW2 应分别改为 pin2/pin4 入网、pin1/pin3 NC；本轮未改真实工程/expected-netmap/audit 常量。"
+    },
+    {
+      "userItem": 6,
+      "title": "SW1 与 SW2 相似网络布线方式不一致",
+      "rootCause": "旧 c22 g_en 与 g_io9_boot 的出线方向/分支/label 侧别与 GND 走线未统一（EN label 在左、IO9 在右；GND 一向下、一向左）；规范缺少同族网络复用布线范式与检查。",
+      "rules": ["SWITCH_NET_APPROACH_AGAINST_NET", "SWITCH_NET_LABEL_SIDE_INCONSISTENT", "SWITCH_NET_APPROACH_SIDE_INCONSISTENT"],
+      "evidence": [
+        "EN leaves SW1.1 @(120,590) toward left but rest of net is right",
+        "IO9 leaves SW2.1 @(120,690) toward left but rest of net is right",
+        "EN label left @(330,510) vs IO9 right @(330,640)"
+      ]
+    },
+    {
+      "userItem": 7,
+      "title": "EN 标签应在走线右侧，与 IO9 一致",
+      "rootCause": "旧 EN 三岔节点 (330,510) 另有左支线到 label@(310,510)；IO9 label@(360,640) 在节点 (330,640) 右侧。",
+      "rules": ["SWITCH_NET_LABEL_SIDE_INCONSISTENT"],
+      "evidence": "c22-rst-boot: EN left vs IO9 right of nearest branch junction"
+    }
+  ],
+  "notChangedInThisRound": [
+    "真实 ESP32-C3 .eprj3 工程（只读核对 + 副本探针，未写入）",
+    "scripts/build/gen_esp32c3_minimal.py 与 design/esp32c3-minimal/clusters/*.json",
+    "design/esp32c3-minimal/expected-netmap.json / final-verification.json",
+    "scripts/audit/esp32c3_e41_audit.py 的 EXPECTED_NC 常量"
+  ]
+}

@@ -1837,3 +1837,19 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
   4. 可见窗口刚开时直接 `zoomToAllPrimitives` 可能不生效/停在异常放大（实测 P2 238% 局部图）；先 `lceda-pro activate` 置前，再按页 `openDocument→waitReady→activateDocument→sleep→zoomToAllPrimitives`，约3s 后截图，四页恢复 70% 全页。抓错/局部图要删掉重拍，不拿局部图当全页证据。
   5. 读回 NC 的 `pin.primitiveId` 是带组件前缀的完整 pinId（`<compId>-eN`），`setNoConnect` 的 `primitiveId` 参数应传器件 id，`pinId` 传完整 pin primitiveId；模板已从回读 pin 对象取，不手抄。
 - **范围/边界**：A 只改 ESP32-C3 自有工程（原 UNO 未动）；C2 未重生成 `examples/pipeline/ldo-led` committed 旧 rot90 产物（动态 plan test 通过），属遗留示例边界；PCB/热/EMC/ESD/制造仍 E40/B-19 未开始。全量离线 `python -m unittest discover -s tests -p "test_*.py"` **296 OK**、Node preflight PASS。最终 GUI 四页 + `renderRegion` 四页在 `design/esp32c3-minimal/shots/`。
+
+---
+
+**P88 · L-079 七项可读性反馈沉淀：DRC/gate/旧 preflight 仍漏的 6 类机判（2026-12-20，真实工程未改）★可读性★机判补强**
+
+- **背景**：C3 终态 L-078 四页 DRC 0、25 网/97 连接、flag/极性/NC 审计通过，但用户仍指出 7 项：① C1/C2 字号非默认；② 并排电容 GND 符号偏侧+折线（C1/C3、C2/C4、C5/C6）；③ U1 的 3V3 去耦电容放到 U1 下方而非左侧；④ LED_USER 标签压 LED2；⑤ SW1/SW2 应右侧脚入网、左侧脚 NC；⑥⑦ SW1/SW2 相似网络布线不一致、EN 标签应在右侧。
+- **根因（实测）**：
+  1. **库符号字体继承**：`C2922480` 的 `Designator`/`Name` 自带 `fontSize:6.75`，`sch_SourcePrimitiveComponent.add` 原样继承；C3/C4 等为 null。旧 preflight 完全不检查 attr fontSize。副本探针实测 `sch_PrimitiveAttribute.modify(id,{fontSize:null})` 可归一（C1 Designator 6.75→null）；`Name` 传 `fontSize:null` 时可见文字位置会物化，需回读属性。
+  2. **GND 符号偏侧/折线**：`c12` Ground@(190,550) 而 C1/C3 GND 脚 (220/260,550)，中点 (240,550)；`g_out_gnd` 四段 `600,560→640,560→700,560→700,530→740,530`，中点 (620,560)。`c21` C5/C6 中点 (320,100)，flag@(260,100)。新规则 ⑰ 要求共享地符号落同排 GND 脚水平中点且组内不离排折线。
+  3. **去耦电容侧别**：`c21` U1@(320,250) rot0，pin1 3V3 world=(280,285) 在左侧；C5@(300,120)/C6@(340,120) 在下方。规范 18 旧文只说上端同高/IC→电容→符号顺序，未强制同侧。新规则 ⑱ 由 Power netflag 找电源网、按芯片电源脚 world x 侧别要求电容在电源脚同侧外沿。
+  4. **标签文字框压器件**：`c33` R6→LED2.1 中线 label@(290,560)，8 字符按 4.6×8=36.8 宽到 326.8，覆盖 pin LED2.1(320,560) 与 pin hull [320..360]+4pad。新规则 ⑯用近似 bbox 判 label↔pin/component/label。
+  5. **内部短接代表脚**：SW 库 pin1/3 左、pin2/4 右；旧网表硬编码 SW1.1/SW1.3/SW2.1/SW2.3 入网。按“同网其余成员质心曼哈顿距离”右侧脚更近（SW1 EN pin1 295 vs pin2 255；GND pin3 135 vs pin4 95；SW2 IO9 230 vs 190；GND 275 vs 235）。注意不能用“到任一成员最近”（会在 SW2 GND 误判 pin3），必须按 rest-of-net 质心。新规则 ⑲。
+  6. **同族布线/标签侧别**：旧 `g_en` 出线朝左、`g_io9_boot` 出线朝左但其余网络在右，EN 标签在节点左、IO9 在右；新规则 ㉑ 检查开关脚出线是否朝余网质心侧、兄弟开关网络标签相对最近三岔节点方位一致、开关脚离开方向一致。
+- **实现落点**：`scripts/lib/preflight.js` 导出 `assertLabelClearance` / `assertCapGroundRow` / `assertDecouplingCapSide` / `assertInternalShortRepresentative` / `assertDefaultFont` / `assertSwitchNetStyle`（AGENTS 19 ⑯~㉑、约束 22）；`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入 `normalize_and_validate`（⑳ 字号归一仅在真实 EDA apply 侧；`selection_to_wiring.py` 标签净空筛选+同排电容前置并重生成示例，全量 297 OK）；`cluster-apply.src.js` 静态接 ㉑，KEEP/postSave 调 `assertDefaultFont`，CREATE 6a 字号归一并在失败时 `ATTR_FONT_NORMALIZE_FAILED` 中止不 save；`cluster-generator.src.js` 模板注释同步；示例已重生成。
+- **验证读数**：对 C3 旧规格离线复判新增 15 errors：`c12` 3（CAP_GND_FLAG_NOT_CENTERED×2、CAP_GND_NODE_DOGLEG×1）、`c21` 3（FLAG_NOT_CENTERED×1、DECOUPLING_CAP_WRONG_SIDE×2）、`c22` 7（INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST×4、SWITCH_NET_APPROACH_AGAINST_NET×2、SWITCH_NET_LABEL_SIDE_INCONSISTENT×1）、`c33` 2（TEXT_OVERLAPS_PIN + TEXT_OVERLAPS_COMPONENT）；其余 5 簇 0。Node preflight PASS；Python 全量 297 tests OK（示例重生成后；新增 C3 旧簇规格静态镜像回归）。证据 `design/esp32c3-minimal/review/l079-readability-findings.json`；新增只读活页审计 `scripts/audit/esp32c3-l079-probe.js` + `esp32c3_l079_audit.py` 对实时工程读数 `l079-live-audit.json` 共 20 条（含 6 条 `ATTR_FONT_NOT_DEFAULT` 与附带发现 3 条 `VALUE_TEXT_HIDDEN`：C1/C2/C5 的 `Name=={Value}` 但 `valueVisible=false`）。
+- **边界/下一步**：真实 C3 工程、`gen_esp32c3_minimal.py`、clusters/expected-netmap、`esp32c3_e41_audit.py` 均未改；登记 **E42/B-21（未开始·不自动执行）**。整改时需同步：① 选右侧代表脚（SW1.2/SW1.4/SW2.2/SW2.4 入网，1/3 改 NC）并更新 `EXPECTED_NC`/netMap；② C5/C6 移到 U1 左侧同高 y=285 时避让现有 x=220 左侧标签列；③ 机判近似 bbox/rot90/270 仍为估算，最终须重开快照+DRC+gate+独立审计+渲染目检。**本轮规范/脚本修复≠C3 工程已修**。

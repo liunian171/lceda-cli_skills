@@ -2,7 +2,7 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | v1.3（2026-12-20；L-077 规范修订：netflag 本体背向来线、单脚—单 flag 直连优先、内部短接代表脚+NC、电容按 world pin/网络判极性；对应 AGENTS 15/17/18/19 增补。v1.2 新增 `lceda-connections-v1`、`lceda-pipeline-run-v1`） |
+| 版本 | v1.4（2026-12-20；L-079 可读性/同族一致性增补：标签文字净空、同排电容 GND 居中、去耦电容同侧、内部短接代表脚就近、默认字号归一、开关同族布线一致；对应 AGENTS 19 ⑯~㉑ 与约束 22。v1.3 为 L-077 netflag 背向来线/直连优先/内部短接 NC/电容极性；v1.2 新增 `lceda-connections-v1`、`lceda-pipeline-run-v1`） |
 | 目的 | 把 UNO R3 专用经验抽成**通用输入格式**：任何原理图都能按 `requirements → selection → wiring-plan → 簇级生成器 → page-plan` 走同一条流水线 |
 | Schema | [`schemas/requirements.schema.json`](../schemas/requirements.schema.json)、[`selection.schema.json`](../schemas/selection.schema.json)、[`connections.schema.json`](../schemas/connections.schema.json)、[`cluster-spec.schema.json`](../schemas/cluster-spec.schema.json)、[`wiring-plan.schema.json`](../schemas/wiring-plan.schema.json)、[`page-plan.schema.json`](../schemas/page-plan.schema.json)、[`pipeline-run.schema.json`](../schemas/pipeline-run.schema.json)（JSON Schema draft 2020-12） |
 | 校验器 | [`scripts/design/schema_validate.py`](../scripts/design/schema_validate.py)（纯 Python 标准库，不依赖 `jsonschema`） |
@@ -615,3 +615,20 @@ python scripts/design/schema_validate.py --json <doc.json>
 ```
 
 兄弟阶段（T2~T5 维护）：`scripts/design/requirements_to_selection.py`、`scripts/design/selection_to_wiring.py`、`scripts/design/uno_to_generic.py`、`scripts/design/cluster_to_pages.py`、`scripts/design/cluster_generator.py`、`scripts/templates/cluster-apply.src.js`；目录/示例见 `scripts/design/catalog/`、`examples/`。
+
+---
+
+## 9. L-079 可读性与同族一致性增补（2026-12-20）
+
+本轮输入是 ESP32-C3 终态上的 7 项用户反馈；规范侧新增 AGENTS 约束 19 ⑯~㉑ 与约束 22，数据契约/生成器同步如下（**只改共享工具与规范；真实 C3 工程未改，登记 E42/B-21**）：
+
+| 问题 | 机判规则/错误码 | 数据/模板落点 |
+|---|---|---|
+| 标签覆盖器件引脚或本体 | ⑯ `assertLabelClearance`：`LABEL_TEXT_OVERLAPS_PIN` / `_COMPONENT` / `_LABEL`（近似文字框=锚点起算 4.6×字符数×字号10，组件 pin hull+4pad；rot90/270 留目检） | `SPEC.labels`/`wires` 无新必填字段；生成器/模板静态调用 |
+| 并排电容 GND 符号偏侧/折线 | ⑰ `assertCapGroundRow`：`CAP_GND_FLAG_NOT_CENTERED` / `CAP_GND_NODE_DOGLEG` | 共享 Ground flag 锚点须在同排电容 GND 脚水平中点；导线组保持同 y |
+| 去耦电容放到芯片下方/对侧 | ⑱ `assertDecouplingCapSide`：`DECOUPLING_CAP_WRONG_SIDE` | 由同网 `Power` flag 识别电源网、从芯片 worldPins 推侧别；电容 anchor 须落在电源脚同侧外沿 |
+| 按键内部短接代表脚选错侧 | ⑲ `assertInternalShortRepresentative`：`INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST`（按该网其余成员质心曼哈顿距离，而非“到任一成员最近”） | `components[].internalConnectedPins` 已有；NC 余脚见 17/⑬ |
+| 库符号继承非默认字号 | ⑳ `assertDefaultFont`：`ATTR_FONT_NOT_DEFAULT`；模板 CREATE 自动 `modify(id,{fontSize:null})` 后回读，KEEP/postSave 只读校验 | 属性元数据来自真实 EDA 回读，离线 spec 无字体字段；结果写 `fontOps/fontReadback/readback.fonts` |
+| 同族开关网络布线/标签侧别不一致 | ㉑ `assertSwitchNetStyle`：`SWITCH_NET_APPROACH_AGAINST_NET` / `SWITCH_NET_APPROACH_SIDE_INCONSISTENT` / `SWITCH_NET_LABEL_SIDE_INCONSISTENT` | `SPEC.labels[].wire` 关联导线组，配合带开关的 SPEC 与 label 判定 |
+
+校验口径：上述规则在 `scripts/lib/preflight.js` 实现并由 `cluster-apply.src.js` 模板调用，`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入 `normalize_and_validate`（`test_cluster_generator` 含 C3 9 簇镜像回归）；`selection_to_wiring.py` 同步加入标签包围盒净空与同排电容前置，`examples/pipeline/ldo-led`、`examples/wiring/{simple,unroutable}.wiring-plan.json` 已重生成；Node preflight 测试与 Python 全量 297 tests OK，`examples/generator/simple-cluster.{src,}.js` 已重生成。对 C3 旧规格运行新版规则：c12 3、c21 3、c22 7、c33 2 条错误（合计 15），c11/c13/c23/c31/c32 为 0；机判明细存 `design/esp32c3-minimal/review/l079-readability-findings.json`。**机判通过仍不代表图纸合格**，仍需渲染目检与真实快照验收。

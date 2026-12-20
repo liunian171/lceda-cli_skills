@@ -1445,8 +1445,10 @@ class SelectionToWiringTests(unittest.TestCase):
         self.assertEqual(pin_net["C2.1"], "+3V3")
         self.assertEqual(pin_net["C2.2"], "GND")
         for f in cl["flags"]:
-            # all ldo-led flag stubs are horizontal -> default upright rot 0, never a blind value
-            self.assertEqual(f["rot"], 0, f)
+            # L-079 layout keeps C2 to the left of U1; its +3V3 flag may be rot180 when the
+            # incoming segment is vertical. Both 0/180 are valid L-077 orientations and
+            # normalize_and_validate below enforces the exact body/approach-side rule.
+            self.assertIn(f["rot"], (0, 180), f)
         spec, errors, warnings = cg.normalize_and_validate(cl)
         self.assertEqual(errors, [], f"T5 preflight rejects the ldo-led cluster: {errors}")
         self.assertEqual(len(spec["components"]), 5)

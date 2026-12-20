@@ -1082,6 +1082,261 @@ def normalize_and_validate(raw):
                     f"wire group {g['key']}: single pin {pins_at[0]} -> flag {flags_at[0]['key']} length {_clean_num(length)} < 20",
                     {"group": g["key"], "pin": pins_at[0], "length": _clean_num(length)})
 
+    # ---- L-079 静态断言（与 scripts/lib/preflight.js ⑯~⑲/㉑ 同规则；字体 ⑳ 由真实属性回读） ----
+    _cap_kinds = ("cap", "capacitor", "decoupling_cap")
+    _is_cap = lambda c: str(c.get("kind") or "").lower() in _cap_kinds
+    _pin_net = {(r, n): net for (r, n), net in pin_owner.items()}
+    _coord = {(c["ref"], p["n"]): (float(p["x"]), float(p["y"]))
+              for c in components for p in c.get("worldPins", [])
+              if p.get("x") is not None and p.get("y") is not None}
+    _by_net = {}
+    for (r, n), net in _pin_net.items():
+        _by_net.setdefault(net, []).append((r, n))
+
+    # ⑯ 标签文字近似包围盒（rot90/270 留目检）
+    def _label_box(l):
+        if int(l.get("rot", 0)) in (90, 270):
+            return None
+        txt = str(l.get("text", l.get("net", "")) or "")
+        return (float(l["x"]), float(l["y"]), float(l["x"]) + max(1, len(txt)) * 4.6, float(l["y"]) + 10.0)
+
+    def _rect_overlap(a, b):
+        return min(a[2], b[2]) - max(a[0], b[0]) > EPS and min(a[3], b[3]) - max(a[1], b[1]) > EPS
+
+    _boxes = [(l, b, str(l.get("text", l.get("net", "#%d" % i))))
+              for i, l in enumerate(labels) for b in [_label_box(l)] if b]
+    for i in range(len(_boxes)):
+        for j in range(i + 1, len(_boxes)):
+            la, ba, na = _boxes[i]
+            lb, bb, nb = _boxes[j]
+            if _rect_overlap(ba, bb):
+                err("LABEL_TEXT_OVERLAPS_LABEL",
+                    'label "%s" @(%s,%s) text box overlaps label "%s" @(%s,%s)' % (na, la["x"], la["y"], nb, lb["x"], lb["y"]),
+                    {"a": na, "b": nb, "boxA": list(ba), "boxB": list(bb)})
+    for l, b, name in _boxes:
+        for c in components:
+            pins = [p for p in c.get("worldPins", []) if p.get("x") is not None and p.get("y") is not None]
+            if not pins:
+                continue
+            hit = next((p for p in pins if float(p["x"]) >= b[0] - EPS and float(p["x"]) <= b[2] + EPS
+                        and float(p["y"]) >= b[1] - EPS and float(p["y"]) <= b[3] + EPS), None)
+            if hit is not None:
+                err("LABEL_TEXT_OVERLAPS_PIN",
+                    'label "%s" @(%s,%s) text box [%s..%s, %s..%s] covers pin %s.%s @(%s,%s); move the label to the far end / a free stub instead of the wire midpoint'
+                    % (name, l["x"], l["y"], b[0], b[2], b[1], b[3], c["ref"], hit["n"], hit["x"], hit["y"]),
+                    {"label": name, "labelAt": [l["x"], l["y"]], "box": list(b), "pin": "%s.%s" % (c["ref"], hit["n"])})
+            xs = [float(p["x"]) for p in pins]
+            ys = [float(p["y"]) for p in pins]
+            body = (min(xs) - 4.0, min(ys) - 4.0, max(xs) + 4.0, max(ys) + 4.0)
+            if _rect_overlap(b, body):
+                err("LABEL_TEXT_OVERLAPS_COMPONENT",
+                    'label "%s" @(%s,%s) text box [%s..%s, %s..%s] overlaps component %s pin hull [%s..%s, %s..%s] +4 pad'
+                    % (name, l["x"], l["y"], b[0], b[2], b[1], b[3], c["ref"], min(xs), max(xs), min(ys), max(ys)),
+                    {"label": name, "labelAt": [l["x"], l["y"]], "box": list(b), "component": c["ref"],
+                     "pinHull": {"x0": min(xs), "x1": max(xs), "y0": min(ys), "y1": max(ys)}})
+
+    # ⑰ 同排电容共地：Ground flag 位于水平中点、导线组不得离排折线
+    _pin_at = {}
+    for c in components:
+        for p in c.get("worldPins", []):
+            if p.get("x") is not None and p.get("y") is not None:
+                _pin_at[(p["x"], p["y"])] = {"ref": c["ref"], "n": str(p["n"]), "kind": str(c.get("kind") or "").lower()}
+    for g in wires:
+        segs = g["segments"]
+        if not segs:
+            continue
+        ep = {(s[0], s[1]) for s in segs} | {(s[2], s[3]) for s in segs}
+        touched = [(pt, _pin_at[pt]) for pt in ep if pt in _pin_at]
+        if len(touched) < 2 or not all(t["kind"] in _cap_kinds for _, t in touched):
+            continue
+        gf = [f for f in flags if f.get("type") and f.get("type") != "Power" and (f["x"], f["y"]) in ep
+              and (not f["net"] or not g["net"] or f["net"] == g["net"])]
+        if not gf:
+            continue
+        ys = [float(pt[1]) for pt, _ in touched]
+        if max(ys) - min(ys) > EPS:
+            continue
+        y = ys[0]
+        xs = sorted(float(pt[0]) for pt, _ in touched)
+        mid = (xs[0] + xs[-1]) / 2.0
+        off = [s for s in segs if abs(float(s[1]) - y) > EPS or abs(float(s[3]) - y) > EPS]
+        if off:
+            err("CAP_GND_NODE_DOGLEG",
+                "wire group %s joins %d capacitor GND pins on y=%s but has %d off-row segment(s); keep the node row horizontal and drop the GND flag at the midpoint" % (g["key"], len(touched), _clean_num(y), len(off)),
+                {"group": g["key"], "net": g["net"], "y": _clean_num(y), "segments": segs})
+        if not any(abs(float(f["x"]) - mid) <= EPS and abs(float(f["y"]) - y) <= EPS for f in gf):
+            _gf_txt = " ".join("(%s,%s)" % (f["x"], f["y"]) for f in gf)
+            _row = "+".join(t["ref"] for _, t in touched)
+            err("CAP_GND_FLAG_NOT_CENTERED",
+                "GND flag for shared row %s must sit at the horizontal midpoint (%s,%s); found %s; center it between the caps instead of beside them" % (_row, _clean_num(mid), _clean_num(y), _gf_txt),
+                {"group": g["key"], "net": g["net"], "expected": {"x": _clean_num(mid), "y": _clean_num(y)},
+                 "flags": [{"key": f["key"], "x": f["x"], "y": f["y"]} for f in gf],
+                 "caps": ["%s.%s@%s" % (t["ref"], t["n"], pt) for pt, t in touched]})
+
+    # ⑱ 去耦电容须位于所连电源引脚的芯片同侧
+    _power_nets = {f["net"] for f in flags if f.get("type") == "Power" and f.get("net")}
+    if _power_nets:
+        for c in components:
+            if not _is_cap(c):
+                continue
+            pins = [p for p in c.get("worldPins", []) if p.get("x") is not None and p.get("y") is not None]
+            if len(pins) < 2:
+                continue
+            ref = c["ref"]
+            for p in pins:
+                net = _pin_net.get((ref, p["n"]))
+                if not net or net not in _power_nets:
+                    continue
+                for chip in components:
+                    if chip is c:
+                        continue
+                    cp = [q for q in chip.get("worldPins", []) if q.get("x") is not None and q.get("y") is not None]
+                    if len(cp) < 4:
+                        continue
+                    chip_ref = chip["ref"]
+                    same = [q for q in cp if _pin_net.get((chip_ref, q["n"])) == net]
+                    if not same:
+                        continue
+                    xs = [float(q["x"]) for q in cp]
+                    ys = [float(q["y"]) for q in cp]
+                    minx, maxx, miny, maxy = min(xs), max(xs), min(ys), max(ys)
+                    sides = set()
+                    for q in same:
+                        if abs(float(q["x"]) - minx) <= EPS: sides.add("left")
+                        if abs(float(q["x"]) - maxx) <= EPS: sides.add("right")
+                        if abs(float(q["y"]) - miny) <= EPS: sides.add("bottom")
+                        if abs(float(q["y"]) - maxy) <= EPS: sides.add("top")
+                    if not sides:
+                        continue
+                    cx, cy = float(c["x"]), float(c["y"])
+                    pos = set()
+                    if cx < minx - EPS: pos.add("left")
+                    if cx > maxx + EPS: pos.add("right")
+                    if cy < miny - EPS: pos.add("bottom")
+                    if cy > maxy + EPS: pos.add("top")
+                    if not (sides & pos):
+                        err("DECOUPLING_CAP_WRONG_SIDE",
+                            "decoupling cap %s (%s) at (%s,%s) is inside/on the wrong side of %s; the %s pin(s) of %s are on the %s side -> put the cap(s) on that side of the IC (same rail row preferred), not under/around it" % (ref, net, _clean_num(cx), _clean_num(cy), chip_ref, net, chip_ref, "/".join(sorted(sides))),
+                            {"ref": ref, "net": net, "component": chip_ref, "requiredSides": sorted(sides), "actualSides": sorted(pos),
+                             "chipPinHull": {"minX": _clean_num(minx), "maxX": _clean_num(maxx), "minY": _clean_num(miny), "maxY": _clean_num(maxy)},
+                             "capAnchor": {"x": _clean_num(cx), "y": _clean_num(cy)}})
+
+    # ⑲ 内部短接代表脚按同网其余成员质心最近
+    for c in components:
+        ref = c["ref"]
+        for grp in (c.get("internalConnectedPins") or []):
+            if not isinstance(grp, (list, tuple)) or len(grp) < 2:
+                continue
+            gs = [str(x) for x in grp]
+            conn = [n for n in gs if _pin_net.get((ref, n))]
+            if len(conn) != 1:
+                continue
+            cp = conn[0]
+            net = _pin_net[(ref, cp)]
+            members = [(r, n) for r, n in _by_net.get(net, []) if r != ref and (r, n) in _coord]
+            if not members or (ref, cp) not in _coord:
+                continue
+            ccx = sum(_coord[m][0] for m in members) / len(members)
+            ccy = sum(_coord[m][1] for m in members) / len(members)
+            cpc = _coord[(ref, cp)]
+            dc = abs(cpc[0] - ccx) + abs(cpc[1] - ccy)
+            for alt in gs:
+                if alt == cp or (ref, alt) not in _coord:
+                    continue
+                pa = _coord[(ref, alt)]
+                da = abs(pa[0] - ccx) + abs(pa[1] - ccy)
+                if da < dc - EPS:
+                    err("INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST",
+                        "internal-short group [%s] on %s (net %s): connected pin %s is %s from the rest-of-net centroid (%s,%s), but NC pin %s is only %s; pick the nearer pin as representative and mark %s.%s NC instead" % (",".join(gs), ref, net, cp, _clean_num(dc), _clean_num(ccx), _clean_num(ccy), alt, _clean_num(da), ref, cp),
+                        {"ref": ref, "group": gs, "net": net, "connected": "%s.%s" % (ref, cp), "nearestNC": "%s.%s" % (ref, alt),
+                         "distConnected": _clean_num(dc), "distNC": _clean_num(da), "centroid": {"x": _clean_num(ccx), "y": _clean_num(ccy)}})
+                    break
+
+    # ㉑ 同类开关网络布线风格一致（出线朝余网质心侧、开关脚离开侧别一致、标签相对最近三岔节点侧别一致）
+    _sw_pins = {}
+    _sw_refs = set()
+    for c in components:
+        ref = c["ref"]
+        is_sw = bool(c.get("internalConnectedPins"))
+        for p in c.get("worldPins", []):
+            if p.get("x") is None or p.get("y") is None:
+                continue
+            if is_sw:
+                _sw_pins[(p["x"], p["y"])] = {"ref": ref, "n": str(p["n"]), "x": float(p["x"]), "y": float(p["y"])}
+                _sw_refs.add(ref)
+    if _sw_refs:
+        def _side(dx, dy):
+            if abs(dx) < EPS and abs(dy) < EPS:
+                return None
+            if abs(dx) >= abs(dy):
+                return "right" if dx > 0 else "left"
+            return "up" if dy > 0 else "down"
+
+        _entries = []
+        for g in wires:
+            segs = g["segments"]
+            if not segs:
+                continue
+            lab = next((l for l in labels if l.get("wire") == g["key"]), None) \
+                or next((l for l in labels if not l.get("wire") and l.get("net") == g["net"]), None) \
+                or next((l for l in labels if l.get("net") == g["net"]), None)
+            if not lab:
+                continue
+            deg, adj = {}, {}
+            for s in segs:
+                a, b = (s[0], s[1]), (s[2], s[3])
+                deg[a] = deg.get(a, 0) + 1
+                deg[b] = deg.get(b, 0) + 1
+                adj.setdefault(a, []).append((float(s[2]), float(s[3])))
+                adj.setdefault(b, []).append((float(s[0]), float(s[1])))
+            for pt, sp in _sw_pins.items():
+                if pt not in deg or _pin_net.get((sp["ref"], sp["n"])) != g["net"]:
+                    continue
+                others = [(r, n) for r, n in _by_net.get(g["net"], []) if r != sp["ref"] and (r, n) in _coord]
+                if not others:
+                    continue
+                ccx = sum(_coord[m][0] for m in others) / len(others)
+                ccy = sum(_coord[m][1] for m in others) / len(others)
+                expected = _side(ccx - sp["x"], ccy - sp["y"])
+                approach = [_side(qx - sp["x"], qy - sp["y"]) for qx, qy in adj.get(pt, [])]
+                approach = [a for a in approach if a]
+                if expected and approach and expected not in approach:
+                    err("SWITCH_NET_APPROACH_AGAINST_NET",
+                        "switch net %s leaves %s.%s @(%s,%s) toward %s, but the rest of the net lies to the %s; route out of the switch pin on the side facing the other net members" % (g["net"], sp["ref"], sp["n"], _clean_num(sp["x"]), _clean_num(sp["y"]), "/".join(approach), expected),
+                        {"group": g["key"], "net": g["net"], "pin": "%s.%s" % (sp["ref"], sp["n"]), "expectedSide": expected,
+                         "approachSides": approach, "centroid": {"x": _clean_num(ccx), "y": _clean_num(ccy)}})
+                branches = [pt2 for pt2, d in deg.items() if d >= 3]
+                label_side, nearest = None, None
+                if branches:
+                    best = None
+                    for bx, by in branches:
+                        d = abs(float(lab["x"]) - bx) + abs(float(lab["y"]) - by)
+                        if best is None or d < best:
+                            best, nearest = d, (bx, by)
+                    if nearest:
+                        label_side = _side(float(lab["x"]) - nearest[0], float(lab["y"]) - nearest[1])
+                _entries.append({"key": g["key"], "net": g["net"], "pin": "%s.%s" % (sp["ref"], sp["n"]),
+                                 "approachSide": approach[0] if approach else None, "labelSide": label_side,
+                                 "nearestBranch": {"x": nearest[0], "y": nearest[1]} if nearest else None,
+                                 "label": {"x": lab["x"], "y": lab["y"]}})
+                break
+        if len(_entries) >= 2:
+            _a_sides = sorted({e["approachSide"] for e in _entries if e["approachSide"]})
+            if len(_a_sides) > 1:
+                _a_txt = ", ".join("%s:%s" % (e["net"], e["approachSide"] or "?") for e in _entries)
+                err("SWITCH_NET_APPROACH_SIDE_INCONSISTENT",
+                    "sibling switch nets leave their switch pins on different sides (%s); copy the same routing template from the switch pin outward" % _a_txt,
+                    {"entries": _entries})
+            _l_sides = sorted({e["labelSide"] for e in _entries if e["labelSide"]})
+            if len(_l_sides) > 1:
+                def _entry_desc(e):
+                    nb = e["nearestBranch"]
+                    return "%s:%s@%s" % (e["net"], e["labelSide"] or "?", "(%s,%s)" % (nb["x"], nb["y"]) if nb else "?")
+                _l_txt = ", ".join(_entry_desc(e) for e in _entries)
+                err("SWITCH_NET_LABEL_SIDE_INCONSISTENT",
+                    "sibling switch nets place their labels on different sides of the nearest branch junction (%s); put all sibling labels on the same side (e.g. right of the branch junction)" % _l_txt,
+                    {"entries": _entries})
+
     # ---- 朝向（AGENTS 18；与 preflight.assertOrientations 同规则） ----
     for c in components:
         r, kind = c["rotation"], c["kind"]

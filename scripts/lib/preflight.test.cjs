@@ -290,4 +290,179 @@ const warnRulesOf = (pf) => pf.warnings.map((w) => w.rule);
   assert.deepEqual(warnRulesOf(noted), []);
 }
 
+// ---------------------------------------------------------------------------
+// L-079 additions — ⑯ label clearance / ⑰ cap GND row centering /
+//                   ⑱ decoupling cap side / ⑲ internal-short representative proximity
+// ---------------------------------------------------------------------------
+{
+  // ⑯ label text box (default font 10, width 4.6/char, anchor left-bottom; rot 0 only)
+  const ledFixture = [
+    { ref: 'R6', kind: 'resistor', worldPins: [{ n: '1', x: 220, y: 560 }, { n: '2', x: 260, y: 560 }] },
+    { ref: 'LED2', kind: 'led', worldPins: [{ n: '1', x: 320, y: 560 }, { n: '2', x: 360, y: 560 }] },
+  ];
+  // good: label at the far end of the 40-unit stub, clear of both parts
+  const clear = pfApi.createPreflight();
+  clear.assertLabelClearance([{ net: 'IO3', x: 160, y: 560 }], ledFixture);
+  assert.deepEqual(rulesOf(clear), []);
+  // bad: LED_USER at wire midpoint (290,560): 8 chars * 4.6 = 36.8 wide -> reaches x=326.8, covers LED2.1 (320,560)
+  const covering = pfApi.createPreflight();
+  covering.assertLabelClearance([{ net: 'LED_USER', x: 290, y: 560 }], ledFixture);
+  assert(rulesOf(covering).includes('LABEL_TEXT_OVERLAPS_PIN'), JSON.stringify(rulesOf(covering)));
+  assert(rulesOf(covering).includes('LABEL_TEXT_OVERLAPS_COMPONENT'), JSON.stringify(rulesOf(covering)));
+  assert.equal(covering.errors.find((e) => e.rule === 'LABEL_TEXT_OVERLAPS_PIN').detail.pin, 'LED2.1');
+  // two labels whose boxes overlap -> LABEL_TEXT_OVERLAPS_LABEL
+  const twoLabels = pfApi.createPreflight();
+  twoLabels.assertLabelClearance([{ net: 'AAAA', x: 0, y: 0 }, { net: 'BBBB', x: 10, y: 5 }], []);
+  assert(rulesOf(twoLabels).includes('LABEL_TEXT_OVERLAPS_LABEL'));
+  // labels stacked exactly 10 apart (same column) only touch at the box border -> no error
+  const stacked = pfApi.createPreflight();
+  stacked.assertLabelClearance([{ net: 'AA', x: 0, y: 0 }, { net: 'BB', x: 0, y: 10 }], []);
+  assert.deepEqual(rulesOf(stacked), []);
+  // rotated labels are not modelled (pixel/render check instead) -> skipped, no crash
+  const rot = pfApi.createPreflight();
+  rot.assertLabelClearance([{ net: 'LED_USER', x: 290, y: 560, rot: 90 }], ledFixture);
+  assert.deepEqual(rulesOf(rot), []);
+}
+
+{
+  // ⑰ capacitor ground row: flag must be at the horizontal midpoint, all node segments on that row
+  const caps = [
+    { ref: 'C1', kind: 'cap', worldPins: [{ n: '1', x: 220, y: 590 }, { n: '2', x: 220, y: 550 }] },
+    { ref: 'C3', kind: 'cap', worldPins: [{ n: '1', x: 260, y: 590 }, { n: '2', x: 260, y: 550 }] },
+    { ref: 'C2', kind: 'cap', worldPins: [{ n: '1', x: 600, y: 600 }, { n: '2', x: 600, y: 560 }] },
+    { ref: 'C4', kind: 'cap', worldPins: [{ n: '1', x: 640, y: 600 }, { n: '2', x: 640, y: 560 }] },
+    { ref: 'C7', kind: 'cap', worldPins: [{ n: '1', x: 380, y: 510 }, { n: '2', x: 380, y: 470 }] },
+  ];
+  // good: C1/C3 row split at the midpoint (240,550) where Ground sits
+  const goodRow = pfApi.createPreflight();
+  goodRow.assertCapGroundRow(
+    [{ key: 'f_in_gnd', type: 'Ground', net: 'GND', x: 240, y: 550, rot: 0 }],
+    [{ key: 'g_in_gnd', net: 'GND', segs: [[220, 550, 240, 550], [240, 550, 260, 550]] }], caps);
+  assert.deepEqual(rulesOf(goodRow), []);
+  // bad: flag at the left end (190,550) -> not centered
+  const sideFlag = pfApi.createPreflight();
+  sideFlag.assertCapGroundRow(
+    [{ key: 'f_in_gnd', type: 'Ground', net: 'GND', x: 190, y: 550, rot: 0 }],
+    [{ key: 'g_in_gnd', net: 'GND', segs: [[220, 550, 260, 550], [220, 550, 190, 550]] }], caps);
+  assert(rulesOf(sideFlag).includes('CAP_GND_FLAG_NOT_CENTERED'), JSON.stringify(rulesOf(sideFlag)));
+  assert.equal(sideFlag.errors.find((e) => e.rule === 'CAP_GND_FLAG_NOT_CENTERED').detail.expected.x, 240);
+  // bad: output pair with a detour down/right to the flag -> both dogleg & not centered
+  const detour = pfApi.createPreflight();
+  detour.assertCapGroundRow(
+    [{ key: 'f_out_gnd', type: 'Ground', net: 'GND', x: 740, y: 530, rot: 0 }],
+    [{ key: 'g_out_gnd', net: 'GND', segs: [[600, 560, 640, 560], [640, 560, 700, 560], [700, 560, 700, 530], [700, 530, 740, 530]] }], caps);
+  assert(rulesOf(detour).includes('CAP_GND_NODE_DOGLEG'), JSON.stringify(rulesOf(detour)));
+  assert(rulesOf(detour).includes('CAP_GND_FLAG_NOT_CENTERED'));
+  // single capacitor to its own ground flag is not a shared row -> no error
+  const single = pfApi.createPreflight();
+  single.assertCapGroundRow(
+    [{ key: 'f_c7_gnd', type: 'Ground', net: 'GND', x: 380, y: 450, rot: 0 }],
+    [{ key: 'g_c7_gnd', net: 'GND', segs: [[380, 470, 380, 450]] }], caps);
+  assert.deepEqual(rulesOf(single), []);
+}
+
+{
+  // ⑱ decoupling cap side: the cap must sit on the side of the chip where its power pin is
+  const chipU2 = { ref: 'U2', worldPins: [{ n: '1', x: 370, y: 610 }, { n: '2', x: 370, y: 600 }, { n: '3', x: 370, y: 590 }, { n: '4', x: 480, y: 600 }] };
+  const capRight = { ref: 'C2', kind: 'cap', x: 600, y: 580, worldPins: [{ n: '1', x: 600, y: 600 }, { n: '2', x: 600, y: 560 }] };
+  const capRightNets = [{ name: '+3V3', members: ['U2.2', 'U2.4', 'C2.1'] }, { name: 'GND', members: ['C2.2'] }];
+  const pwrFlags = [{ type: 'Power', net: '+3V3' }];
+  const okSide = pfApi.createPreflight();
+  okSide.assertDecouplingCapSide([chipU2, capRight], capRightNets, pwrFlags);
+  assert.deepEqual(rulesOf(okSide), []);
+  // L-079 real case: U1.1 (+3V3) is on the left edge; C5 hangs below U1 -> wrong side
+  const chipU1 = { ref: 'U1', worldPins: [{ n: '1', x: 280, y: 285 }, { n: '2', x: 280, y: 275 }, { n: '9', x: 280, y: 205 }, { n: '19', x: 360, y: 295 }] };
+  const capBelow = { ref: 'C5', kind: 'cap', x: 300, y: 120, worldPins: [{ n: '1', x: 300, y: 140 }, { n: '2', x: 300, y: 100 }] };
+  const u1Nets = [{ name: '+3V3', members: ['U1.1', 'C5.1'] }, { name: 'GND', members: ['U1.9', 'C5.2'] }];
+  const wrongSide = pfApi.createPreflight();
+  wrongSide.assertDecouplingCapSide([chipU1, capBelow], u1Nets, pwrFlags);
+  assert(rulesOf(wrongSide).includes('DECOUPLING_CAP_WRONG_SIDE'), JSON.stringify(rulesOf(wrongSide)));
+  assert.deepEqual(wrongSide.errors[0].detail.requiredSides, ['left']);
+  // same cap moved to the left of U1 -> passes
+  const capLeft = { ref: 'C5', kind: 'cap', x: 220, y: 265, worldPins: [{ n: '1', x: 220, y: 285 }, { n: '2', x: 220, y: 245 }] };
+  const leftOk = pfApi.createPreflight();
+  leftOk.assertDecouplingCapSide([chipU1, capLeft], [{ name: '+3V3', members: ['U1.1', 'C5.1'] }, { name: 'GND', members: ['C5.2'] }], pwrFlags);
+  assert.deepEqual(rulesOf(leftOk), []);
+}
+
+{
+  // ⑲ internal-short representative must be the pin nearest to the rest of its net
+  const sw1 = {
+    ref: 'SW1', kind: '', internalConnectedPins: [['1', '2'], ['3', '4']],
+    worldPins: [{ n: '1', x: 120, y: 590 }, { n: '2', x: 160, y: 590 }, { n: '3', x: 120, y: 560 }, { n: '4', x: 160, y: 560 }],
+  };
+  const r7 = { ref: 'R7', worldPins: [{ n: '2', x: 300, y: 520 }] };
+  const c7 = { ref: 'C7', worldPins: [{ n: '1', x: 380, y: 510 }, { n: '2', x: 470, y: 470 }] };
+  const sw2 = {
+    ref: 'SW2', internalConnectedPins: [['1', '2'], ['3', '4']],
+    worldPins: [{ n: '1', x: 120, y: 690 }, { n: '2', x: 160, y: 690 }, { n: '3', x: 120, y: 660 }, { n: '4', x: 160, y: 660 }],
+  };
+  // connected pin 1 (far from R7/C7 centroid) while pin 2 is nearer -> error
+  const wrongRep = pfApi.createPreflight();
+  wrongRep.assertInternalShortRepresentative(
+    [sw1, r7, c7, sw2],
+    [{ name: 'EN', members: ['SW1.1', 'R7.2', 'C7.1'] }, { name: 'GND', members: ['SW1.3', 'C7.2', 'SW2.3'] }]);
+  const repRules = rulesOf(wrongRep);
+  assert(repRules.includes('INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST'), JSON.stringify(repRules));
+  assert.equal(wrongRep.errors.find((e) => e.rule === 'INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST').detail.connected, 'SW1.1');
+  assert.equal(wrongRep.errors.filter((e) => e.rule === 'INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST').length, 3, 'SW1.1 (EN), SW1.3 (GND) and SW2.3 (GND) are left-side pins far from rest-of-net centroid');
+  // connected pins 2 / 4 (right-side pins, facing rest of net) -> passes
+  const rightRep = pfApi.createPreflight();
+  rightRep.assertInternalShortRepresentative(
+    [sw1, r7, c7, sw2],
+    [{ name: 'EN', members: ['SW1.2', 'R7.2', 'C7.1'] }, { name: 'GND', members: ['SW1.4', 'C7.2', 'SW2.4'] }]);
+  assert.deepEqual(rulesOf(rightRep), []);
+}
+
+{
+  // ⑳ component Designator/Name must inherit default font (fontSize null); wire NET attrs ignored
+  const ok = pfApi.createPreflight();
+  ok.assertDefaultFont([
+    { primitiveId: 'a1', key: 'Designator', value: 'C1', fontSize: null },
+    { primitiveId: 'a2', key: 'Name', value: '={Value}', fontSize: null },
+    { primitiveId: 'a3', key: 'NET', value: 'GND', fontSize: null },
+  ]);
+  assert.deepEqual(rulesOf(ok), []);
+  const bad = pfApi.createPreflight();
+  bad.assertDefaultFont([{ primitiveId: 'a4', key: 'Designator', value: 'C1', fontSize: 6.75 }]);
+  assert(rulesOf(bad).includes('ATTR_FONT_NOT_DEFAULT'));
+  assert.equal(bad.errors[0].detail.fontSize, 6.75);
+  const badName = pfApi.createPreflight();
+  badName.assertDefaultFont([{ primitiveId: 'a5', key: 'Name', value: '={Value}', fontSize: 6.75 }], { scope: 'KEEP' });
+  assert.equal(badName.errors[0].detail.scope, 'KEEP');
+}
+
+{
+  // ㉑ sibling switch nets: approach side must face rest of net and label sides must agree
+  const comps = [
+    { ref: 'SW1', internalConnectedPins: [['1', '2'], ['3', '4']], worldPins: [{ n: '1', x: 120, y: 590 }, { n: '2', x: 160, y: 590 }, { n: '3', x: 120, y: 560 }, { n: '4', x: 160, y: 560 }] },
+    { ref: 'SW2', internalConnectedPins: [['1', '2'], ['3', '4']], worldPins: [{ n: '1', x: 120, y: 690 }, { n: '2', x: 160, y: 690 }, { n: '3', x: 120, y: 660 }, { n: '4', x: 160, y: 660 }] },
+    { ref: 'R7', worldPins: [{ n: '2', x: 300, y: 520 }] },
+    { ref: 'C7', worldPins: [{ n: '1', x: 380, y: 510 }] },
+    { ref: 'R10', worldPins: [{ n: '2', x: 300, y: 640 }] },
+  ];
+  const nets = [{ name: 'EN', members: ['SW1.1', 'R7.2', 'C7.1'] }, { name: 'IO9', members: ['SW2.1', 'R10.2'] }];
+  const badGroups = [
+    { key: 'g_en', net: 'EN', segs: [[300, 520, 330, 520], [330, 520, 380, 520], [330, 520, 330, 610], [330, 610, 100, 610], [100, 610, 100, 590], [100, 590, 120, 590]] },
+    { key: 'g_io9_boot', net: 'IO9', segs: [[300, 640, 330, 640], [330, 640, 360, 640], [330, 640, 330, 710], [330, 710, 100, 710], [100, 710, 100, 690], [100, 690, 120, 690]] },
+  ];
+  const badLabels = [{ net: 'EN', wire: 'g_en', x: 310, y: 510 }, { net: 'IO9', wire: 'g_io9_boot', x: 360, y: 640 }];
+  const bad = pfApi.createPreflight();
+  bad.assertSwitchNetStyle(badGroups, badLabels, comps, nets);
+  const badRules = rulesOf(bad);
+  assert(badRules.includes('SWITCH_NET_APPROACH_AGAINST_NET'), JSON.stringify(badRules));
+  assert(badRules.includes('SWITCH_NET_LABEL_SIDE_INCONSISTENT'), JSON.stringify(badRules));
+
+  const goodComps = JSON.parse(JSON.stringify(comps));
+  const goodNets = [{ name: 'EN', members: ['SW1.2', 'R7.2', 'C7.1'] }, { name: 'IO9', members: ['SW2.2', 'R10.2'] }];
+  const goodGroups = [
+    { key: 'g_en', net: 'EN', segs: [[300, 520, 330, 520], [330, 520, 380, 520], [330, 520, 330, 590], [330, 590, 160, 590]] },
+    { key: 'g_io9_boot', net: 'IO9', segs: [[300, 640, 330, 640], [330, 640, 360, 640], [330, 640, 330, 690], [330, 690, 160, 690]] },
+  ];
+  const goodLabels = [{ net: 'EN', wire: 'g_en', x: 380, y: 520 }, { net: 'IO9', wire: 'g_io9_boot', x: 360, y: 640 }];
+  const good = pfApi.createPreflight();
+  good.assertSwitchNetStyle(goodGroups, goodLabels, goodComps, goodNets);
+  assert.deepEqual(rulesOf(good), []);
+}
+
 console.log('preflight.test.cjs: PASS');

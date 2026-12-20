@@ -690,7 +690,7 @@ netMap 逐键差异: 0
 
 | 文件 | 用途 / 实测 |
 |---|---|
-| `lib/preflight.js` | UMD 共享断言模块（Node require 与 EDA code-file 内联两用）：5 栅格、正交非零/组连通树/无重复段、与现有线冲突、引脚/标签重合、netflag 类型与锚点、电容/电阻朝向、标签栅格、框内边界；`errors[]` 为空才允许调用写 API。`node scripts/lib/preflight.test.cjs` → **PASS** |
+| `lib/preflight.js` | UMD 共享断言模块（Node require 与 EDA code-file 内联两用）：5 栅格、正交非零/组连通树/无重复段、与现有线冲突、引脚/标签重合、netflag 类型与锚点、电容/电阻朝向、标签栅格、框内边界；L-077 ⑩~⑮ 与 L-079 ⑯~㉑（标签净空 `assertLabelClearance`、电容 GND 同排居中 `assertCapGroundRow`、去耦同侧 `assertDecouplingCapSide`、内部短接代表脚质心最近 `assertInternalShortRepresentative`、默认字号 `assertDefaultFont`、开关同族布线 `assertSwitchNetStyle`）；`errors[]` 为空才允许调用写 API。`node scripts/lib/preflight.test.cjs` → **PASS** |
 | `lib/compose_code_file.py` | 把 src.js 里的 `// @@include <相对路径>` 递归内联生成单文件 apply JS（`lceda-pro invoke` 只读一个 code-file）；不改 .src.js、必须重新 compose 后再运行 |
 | `templates/cluster-generator.src.js` | 整簇生成器模板：SPEC 数据表（remove/moves/expectedPins/flags/groups/boxes）+ buildPreflight 结构 + 必跑验收清单；实际工作样板见两份 build `.src.js` |
 | `build/uno-c4c5-apply-p2.src.js` → `.js` | **E30** P2 c4/c5 整簇重画：移/旋 R5/C5/R6/R7/LED1/LED2，建 10 组 20 段线（RESET 8 段树、GND 4 段树等）+5 Power/Ground symbol；预检 errors=0；原 14→15 wire，netMap 不变，`round-accept --max-drc 1` PASS；截图 `design/shots/uno-e30-*` |
@@ -708,7 +708,7 @@ netMap 逐键差异: 0
 | `design/selection_to_wiring.py` | 选型→每簇布局/正交布线/flag/label（电容 90/270；5 栅格；Tier-2 允许交叉并记 warning） |
 | `design/cluster_to_pages.py` | 簇→页 page-plan（每页 2~3 簇、跨页网络最小、去耦跟随） |
 | `design/uno_to_generic.py` | UNO R3 现有资产→8 个通用 cluster-spec（119 树/148 段/21 flag/99 label） |
-| `design/cluster_generator.py` + `templates/cluster-apply.src.js` | 单个 cluster spec → 可 review 的 `.src.js/.js`（preflight、CREATE/KEEP、save/回读/DRC；真实 EDA 未实测） |
+| `design/cluster_generator.py` + `templates/cluster-apply.src.js` | 单个 cluster spec → 可 review 的 `.src.js/.js`（preflight、CREATE/KEEP、save/回读/DRC；L-079 增字号归一 6a：`modify(id,{fontSize:null})`→回读并输出 `fontOps/fontReadback/readback.fonts`；真实 EDA 未实测） |
 | `design/run_pipeline.py` | 四阶段编排 + 每簇 JS 生成 |
 | `design/schema_validate.py` | 7 个 schema 的纯 stdlib 校验 + 跨文件检查（`--recursive`） |
 
@@ -731,5 +731,6 @@ netMap 逐键差异: 0
 | `build/esp32c3_window_capture.py` | 只截本任务 EDA 窗口：Windows 下用正确的 64 位 `SetWindowPos` argtypes 临时置顶后按窗口 bbox 抓取，避免 `gui-shot.py` 全屏抓到桌面其他应用；未授予仅窗口级截图时用此脚本（替代旧 `PrintWindow` 返回旧帧） |
 | `audit/esp32c3-reopen-pages-info.js` | 重开持久化只读探针：`waitForReady` 后取 `getAllSchematicPagesInfo()` 的 name/showTitleBlock（L-078 实测：重开 headless 时直接按 uuid 调 `getSchematicPageInfo` 可能 undefined）；最终 false/false/false/true |
 | `audit/esp32c3-e41-probe.js` + `audit/esp32c3_e41_audit.py` | L-078 新语义独立审计：只读活页组件/引脚/NC + snapshot，机判 flagOverlap（12→0）、单脚单 flag 折线（0；21 组全直连）、电容非地端在 GND 上方（7/7→0）、内部短接每组≤1 入网脚+6 NC，并核对 25 网/97 连接。输出 `evidence/e41-final/e41-audit*.json` |
+| `audit/esp32c3-l079-probe.js` + `audit/esp32c3_l079_audit.py` | L-079 只读可读性审计：消费活页探针（器件/flag/ATTR fontSize/WIRE 源 LINE/netMap/DRC），机判默认字体、隐藏 Value 文本、GND 居中/折线、去耦同侧、标签压器件、开关代表脚/同族布线；产出 `design/esp32c3-minimal/review/l079-live-audit.json`（实时 20 项，含 15 条与离线规格一致 + 6 条字体 + 3 条隐藏值附带发现） |
 
 对应簇规格/apply/证据在 `design/esp32c3-minimal/`；L-078 最终证据在 `design/esp32c3-minimal/evidence/e41-final/`。最终执行顺序与复现步骤见该目录 README §4（**同路径重建后页 UUID 会变化，PAGE 常量需同步；最终页 UUID 见 README §1**）。L-076 中间尝试（一次性清理 c22、早期文字 polish、固定 ID flag 重定位、修 a1b12/U2 GND/U1 GND 线、c22 首败等）的结果 JSON 保留作历史；失败原因见 P86。L-078 新增失败/修正（旧 pageUuid 致 c11 `NOT_ACTIVE`；draft P2 `diffNetRectHit=1` 后改 SW2 GND 向左直连；旧队列/缩放截图作废重拍）见 P87 与 `docs/build-journal-esp32c3-minimal.md` §6。

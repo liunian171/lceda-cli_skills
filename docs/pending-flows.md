@@ -480,3 +480,23 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 ### B-20 收口（2026-12-20，L-078；用户批准 E41 A/B/C 并多子代理并行）
 
 用户回复“可以，然后多个子代理一起来提高效率”。E41 已执行并由 lead 集成验收：当前工程备份后同路径干净重建，四页真实落盘，**25 网 / 97 canonical 连接 / 6 NC / DRC 0**；`round-accept --max-drc 0 --allow-net-diff 4` 三页 PASS（diff 仅预期移除 SW 冗余 4 脚）；独立 live 审计 flagOverlap 12→0、单脚 flag 折线 0、电容极性违例 7→0、内部短接冗余 4→0；重开四页 doc/netMap/wires 全等，GUI 最终 4 页；Node preflight PASS、Python 全量 296 tests OK。规范 AGENTS/generic/P86/P87 与 preflight/schema/generator/selection_to_wiring/README 均已更新。产出见 `design/esp32c3-minimal/final-verification.json`、`evidence/e41-final/*`、README、构建日志 §6、L-078、P87。**状态：E41 已完成；B-20 收口。** 仍未做的事项保留在 B-19/E40（PCB/热/EMC/ESD/制造）。通用流水线 committed `examples/pipeline/ldo-led` 旧 rot90 派生文件未重生成（动态测试通过），作为遗留边界记 README §5。
+
+---
+
+## V. ESP32-C3 原理图可读性七项反馈（2026-12-20，L-079）
+
+### B-21 · 七项可读性/布局问题与规范脚本缺口 → E42
+
+**现象（只登记，未修工程）**：用户针对 C3 当前工程提出七项问题，只读复核与共享工具机判全部复现（旧规格 15 条新错误）：
+
+1. **C1/C2/C5 字号非默认**：库符号 C2922480 自带 `fontSize:6.75`，由 `sch_SourcePrimitiveComponent.add` 继承；旧 preflight/模板不检查字号。→ ⑳`ATTR_FONT_NOT_DEFAULT`；模板 CREATE 自动归一+回读。
+2. **并排电容 GND 符号偏侧且多折线**：c12 Ground@(190,550) vs C1/C3 GND 脚中点 (240,550)；g_out_gnd 四段折线，flag@(740,530) vs C2/C4 中点 (620,560)；c21 C5/C6 同排中点 (320,100) 而 flag@(260,100)。→ ⑰ `CAP_GND_FLAG_NOT_CENTERED` / `CAP_GND_NODE_DOGLEG`。
+3. **U1 去耦电容 C5/C6 在芯片下方而非左侧**：U1 pin1 3V3 在左（world 280,285），C5/C6 在 y120 下方。→ ⑱ `DECOUPLING_CAP_WRONG_SIDE`。
+4. **LED_USER 标签压 LED2**：P3 c33 label@(290,560) 文字框约至 x326.8，压 pin LED2.1@(320,560) 及 pin hull。→ ⑯ `LABEL_TEXT_OVERLAPS_PIN` / `_COMPONENT`。
+5. **SW1/SW2 代表脚选错侧**：旧网表硬编码 pin1/pin3 入网、pin2/pin4 NC，但布线在右且按余网质心 pin2/pin4 更近；用户要求 pin1 标非网络标识（NC）、走线从 pin2 引入（GND 组同理 pin4 入网/pin3 NC）。→ ⑲ `INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST`。
+6. **SW1/SW2 相似网络布线不一致**：旧 g_en/g_io9_boot 出线方向/分支/GND 走向不统一。→ ㉑ `SWITCH_NET_APPROACH_AGAINST_NET` / `_SIDE_INCONSISTENT`。
+7. **EN 标签应在右侧同 IO9**：旧 EN label@(310,510) 在节点左，IO9 label@(360,640) 在节点右。→ ㉑ `SWITCH_NET_LABEL_SIDE_INCONSISTENT`。
+
+**已沉淀（本轮，不属 E42）**：共享 preflight ⑯~㉑、`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入（`selection_to_wiring.py` 增标签净空筛选+同排电容前置，重生成 ldo-led/simple/unroutable 示例）、`cluster-apply.src.js` 字号归一/回读与断言接入、generator 模板注释、示例重生成；AGENTS 19/22、generic v1.4、P88、L-079、执行表 §24。Node preflight PASS、Python **297 OK**；真实工程与离线 C3 规格均未改。
+**出处**：`design/esp32c3-minimal/review/l079-readability-findings.json`（机判 15 条明细）、`docs/log.md` L-079、`docs/cli-playbook.md` P88。
+**引出待解决流程**：**E42 · ESP32-C3 七项可读性整改（离线 gen/clusters/expected-netmap + 真实工程重建与四页验收）**。状态：**未开始 · 不自动执行**，等用户明确批准后再执行；本轮未授权修改真实 `.eprj3` 或审计基线。

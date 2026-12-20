@@ -53,7 +53,17 @@ function buildPreflight(st0, plannedPins, existingSegs) {
   pf.assertOrientations(SPEC.moves);
   pf.assertCoincidence(plannedPins, SPEC.groups.filter((g) => g.showName && g.labelAt)
     .map((g) => ({ x: g.labelAt.x, y: g.labelAt.y, text: g.net })));
-  pf.assertSymbols(SPEC.flags, SPEC.groups.flatMap((g) => g.segs.flatMap((s) => [{ x: s[0], y: s[1] }, { x: s[2], y: s[3] }])), plannedPins);
+  pf.assertSymbols(SPEC.flags, SPEC.groups.flatMap((g) => g.segs.flatMap((s) => [{ x: s[0], y: s[1] }, { x: s[2], y: s[3] }])), plannedPins, SPEC.groups);
+  // L-079: label bbox clearance (pins/bodies/labels) + shared capacitor GND row must be centered.
+  const plannedComps = Object.entries(SPEC.expectedPins).map(([ref, pins]) => ({
+    ref, worldPins: pins, kind: (SPEC.moves.find((m) => m.des === ref) || {}).kind,
+  }));
+  pf.assertLabelClearance(SPEC.groups.filter((g) => g.showName && g.labelAt)
+    .map((g) => ({ net: g.net, x: g.labelAt.x, y: g.labelAt.y, rot: g.labelAt.rot || 0 })), plannedComps);
+  pf.assertCapGroundRow(SPEC.flags, SPEC.groups, plannedComps);
+  // 若本簇带 nets/netMembers 或 internalConnectedPins，另调用（模板未内建）：
+  //   pf.assertDecouplingCapSide(plannedComps, netsDetailed, SPEC.flags);
+  //   pf.assertInternalShortRepresentative(plannedComps, netsDetailed);
   for (const [name, box] of Object.entries(SPEC.boxes)) {
     // 按 cluster 拆分点再断言，实际代码同 uno-c4c5-apply-p2.src.js 的 c4/c5 循环
     pf.assertInsideBox(pointsForCluster(name), box, SPEC.margin, name);

@@ -1116,6 +1116,45 @@ class TestMockRuntime(unittest.TestCase):
                 self.assertEqual(calls["save"], 0)
                 self.assertEqual(d["stateAfterFirst"]["wires"], 0)
 
+    def test_l079_readability_rules_mirror_on_c3_clusters(self):
+        """L-079 静态镜像：对 C3 旧簇规格逐簇断言新规则命中的错误码（与 preflight.js 同口径）。"""
+        expected = {
+            "c11-usbc.json": [],
+            "c12-ldo.json": ["CAP_GND_FLAG_NOT_CENTERED", "CAP_GND_FLAG_NOT_CENTERED", "CAP_GND_NODE_DOGLEG"],
+            "c13-pwr-led.json": [],
+            "c21-mcu.json": ["CAP_GND_FLAG_NOT_CENTERED", "DECOUPLING_CAP_WRONG_SIDE", "DECOUPLING_CAP_WRONG_SIDE"],
+            "c22-rst-boot.json": [
+                "INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST",
+                "INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST",
+                "INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST",
+                "INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST",
+                "SWITCH_NET_APPROACH_AGAINST_NET",
+                "SWITCH_NET_APPROACH_AGAINST_NET",
+                "SWITCH_NET_LABEL_SIDE_INCONSISTENT",
+            ],
+            "c23-usb-series.json": [],
+            "c31-j2.json": [],
+            "c32-j3.json": [],
+            "c33-user-led.json": ["LABEL_TEXT_OVERLAPS_COMPONENT", "LABEL_TEXT_OVERLAPS_PIN"],
+        }
+        rule_names = {
+            "LABEL_TEXT_OVERLAPS_PIN", "LABEL_TEXT_OVERLAPS_COMPONENT", "LABEL_TEXT_OVERLAPS_LABEL",
+            "CAP_GND_FLAG_NOT_CENTERED", "CAP_GND_NODE_DOGLEG", "DECOUPLING_CAP_WRONG_SIDE",
+            "INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST", "SWITCH_NET_APPROACH_AGAINST_NET",
+            "SWITCH_NET_APPROACH_SIDE_INCONSISTENT", "SWITCH_NET_LABEL_SIDE_INCONSISTENT",
+        }
+        clusters_dir = ROOT / "design" / "esp32c3-minimal" / "clusters"
+        total = 0
+        for name, exp in expected.items():
+            raw = json.loads((clusters_dir / name).read_text(encoding="utf-8"))
+            _spec, errors, _warnings = cg.normalize_and_validate(raw)
+            got = sorted(e["rule"] for e in errors)
+            self.assertEqual(got, sorted(exp), f"{name}: errors={got}")
+            new = [e for e in errors if e.get("rule") in rule_names]
+            self.assertEqual(sorted(e["rule"] for e in new), sorted(exp), name)
+            total += len(new)
+        self.assertEqual(total, 15)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

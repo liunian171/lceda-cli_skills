@@ -196,6 +196,7 @@
      - ⑬ **内部短接 canonical + NC**（17）：器件带 `internalConnectedPins` 时每组至多一个成员出现在 `nets[]`；若该组入网，其余脚必须在 `ncPins` 且落盘后回读 `noConnected` 为真；同组两脚同网、同一 WIRE 组接触同组两脚、外部并线/桥接、或 `ncPins` 出现在 `nets[]`/导线端点 → 失败。
      - ⑭ **折线理由**（15）：任何 `segments.length>1` 的 WIRE 组须在 `wires[].note`（或簇审查清单）给出 15 的允许条件 ①~④ 之一及障碍/拓扑证据；单脚—单 flag 组无理由折线一律失败；`wires[].note` 仅写“对齐/美观/躲字”不算理由。
      - ⑮ **验收口径**（L-077）：DRC 0 + `netMap` 与 expected 一致 + `round-accept` PASS **不等于合格**；必须同时通过 ⑩~⑭ 与渲染目检（本体/文字不压线、电容非地端在上、无冗余并线）。`expected` 连接数须按 canonical 生成（内部短接余脚不计入必需连接），否则 expected 会自证错误布线。
+     - **L-079 新增断言（2026-12-20，详见约束 22，共享 preflight、apply 模板与 `cluster_generator.py` Python 静态镜像均已接入）**：⑯ 标签文字近似包围盒不得压任何器件引脚、pin hull+4pad 或其它标签；⑰ 同排电容 GND 共用符号须落水平中点且组内无离排折线；⑱ 去耦电容须在芯片电源脚同侧；⑲ 内部短接代表脚须为该组距网内其余成员质心最近者；⑳ 器件 `Designator`/`Name` 的 `fontSize` 必须为 `null`（继承默认，禁止继承库符号 6.75 等非默认字号），apply CREATE 自动归一+回读，KEEP/postSave 只读校验；㉑ 同族开关网络出线方向、标签相对节点侧别、开关脚离开侧别须一致。
    - 断言失败输出可读的 `errors[]`（含坐标与规则号）；`invoke` 的 `ok:true` 不等于通过，须 `errors.length===0` 且**回读校验**（源 LINE 段数/网名/Name 数/DRC/save）一致才算落盘成功；
    - 共享断言模块已于 2026-12-19 L-069 抽出：`scripts/lib/preflight.js` + 自测 `scripts/lib/preflight.test.cjs` PASS；composer `scripts/lib/compose_code_file.py` 把 `// @@include ../lib/preflight.js` 内联到 apply 脚本；模板 `scripts/templates/cluster-generator.src.js`；E30/E31 均接入。E32 已完成。**L-077 的 ⑩~⑮ 属 2026-12-20 规范修订；共享 preflight/生成器/schema 的对应整改另行验收，落地状态以整改验收为准，未验收前不得宣称已有这些断言（旧 preflight 只查 rot 枚举，曾放行 7/7 电容颠倒与 12 个 flag 压线）。**
 20. **整图/整簇生成器优先于增量补丁（2026-12-19 起）**：
@@ -210,6 +211,15 @@
    - **与约束 14 的关系**：优先兼顾成列/成行；当对齐会把标签放回多支路主干、造成语义误读时，以专用支线和分支语义优先，不强挪到错误线段。
    - **写入/验证**：一次 `create(整棵树的 segs, net)`，每个分支节点都必须是段端点。实测 `Wire.create` 对「十字四岔单节点（一个节点度 4）」会 `create failed!`；应改成两个三岔节点或把第三支路从下一节点引下（本轮 RESET 新拓扑 8 段：三岔 (380,550) 为上/右/左，C5.2 下引到 (420,480) 再分 SW1.1/SW1.2）。改动前必须有备份；失败立即恢复，不在活工程上反复删建。
    - **L-077 修订（内部短接）**：本节 RESET 同时接 SW1.1、SW1.2 的两臂分支是 UNO 历史拓扑，只作“多分支专用支线”示意；对 1–2/3–4 内部短接的四脚按键，新规范按约束 17 每组只取一个代表脚入网、同组余脚显式 NC，不得照抄该两臂并线。专用支线规则仍适用于其他多分支网络（如 RESET 的 R5/C5/J2/J6/U1 节点）。
+
+22. **图纸可读性与同族一致性规范（2026-12-20 L-079 起，C3 七项反馈沉淀）**：
+   - **标签文字框净空**：网络 Name 标签文字框不得覆盖任何器件引脚端点或器件 pin hull（按默认字号 10、字宽约 4.6×字符数、锚点左下估算；rot90/270 另目检）。8 字符级长标签禁止放在器件旁短线的中点；放不下就挪到远端/加专用空白支线，或改布局，不得靠肉眼“看着差不多”。
+   - **同排电容 GND 共用符号居中**：≥2 个竖直去耦/滤波电容的 GND 脚在同一水平行且共用 1 个地符号时，地符号锚点必须落在该排 GND 脚水平中点（多电容取最左/最右脚中点），汇接导线保持同一 y 的水平直连；不得把符号偏置在排侧，也不得为凑符号加竖直/水平折线。
+   - **去耦电容同侧就近**：去耦电容必须放在其供电芯片电源脚所在侧的紧邻区域（引脚在芯片左侧则电容在左侧；右侧同理），上端与电源脚/电源轨同高，不能放到芯片正下方或对侧；同侧仍须满足约束 18 的极性、上端同高与“IC/源脚 → 电容 → 电源符号”次序。若同侧空间不足，优先调整同簇布局/标签，不得把电容甩到下方。
+   - **按键/多单元同族网络一致化**：共享相同拓扑的两个开关/同族网络（如 EN 与 IO9）必须复用同一布线范式：代表脚出线方向朝该网其余成员质心一侧、同族标签位于最近分支节点同一侧（例如都在右）且相对节点方向一致；不得一个标签在左一个在右、一个向下一个向左。
+   - **内部短接代表脚就近**：约束 17 的“每组只取一个代表脚”同时要求选**离该网其余成员最近/布线最顺**的脚（以该网其余成员质心曼哈顿距离最小判定）；若右侧走线而左侧脚更远，应改用右侧脚入网、同组另一脚 NC，不得机械固定 pin1/pin3。
+   - **L-079 生成期断言（scripts/lib/preflight.js 已实现并接入 apply 模板；`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入 `normalize_and_validate`，⑳ 字号归一只在真实 EDA apply 侧）**：⑯ `assertLabelClearance`（`LABEL_TEXT_OVERLAPS_PIN` / `LABEL_TEXT_OVERLAPS_COMPONENT` / `LABEL_TEXT_OVERLAPS_LABEL`）；⑰ `assertCapGroundRow`（`CAP_GND_FLAG_NOT_CENTERED` / `CAP_GND_NODE_DOGLEG`）；⑱ `assertDecouplingCapSide`（`DECOUPLING_CAP_WRONG_SIDE`）；⑲ `assertInternalShortRepresentative`（按其余成员质心，`INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST`）；⑳ `assertDefaultFont`（器件 `Designator`/`Name` 的 `fontSize` 必须为 `null` 继承默认，`ATTR_FONT_NOT_DEFAULT`；apply 模板 CREATE 读到非 null 时调用 `sch_PrimitiveAttribute.modify(id,{fontSize:null})` 回读归一并写 `fontOps/fontReadback/readback.fonts`，KEEP/postSave 只读校验）；㉑ `assertSwitchNetStyle`（`SWITCH_NET_APPROACH_AGAINST_NET` / `SWITCH_NET_APPROACH_SIDE_INCONSISTENT` / `SWITCH_NET_LABEL_SIDE_INCONSISTENT`）。
+   - **验收边界**：L-079 断言已离线测试（Node preflight PASS、Python 297 tests OK，含 C3 旧簇规格静态镜像回归）并给 C3 旧规格机判出全部七类问题；**真实 C3 工程尚未整改**，登记 E42/B-21（未开始·不自动执行）。涉及库符号自带字号、同侧布局重排时，改后仍须 snapshot→回读→DRC→gate→渲染目检，不只看断言 0 error。
 
 ---
 
@@ -264,6 +274,8 @@
 | **UNO R3 最小系统板（本地活动副本，双主机）** | A机 `06510fed…` / B机 `304c5d4a…`（来源云端 `50890104…`） | A机 `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`；B机 `D:\666Workplace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图` | **2026-12-19 本地迁移 + E30/E31/E32 完成（L-069），L-070 反馈修正后重新验收 PASS**：4 图页、38 网络 / 137 连接；P1 25 wire/43 seg/20 comp/32 label，P2 15/55/21/24；B机 2026-12-20 重新导入与 L-070 最终快照等价（L-071）；**L-072 E34 已修（C6/C7 Name→={Value}），四页 DRC 0；E27 wire-audit 源 LINE 修复完成；L-075 E36 标签列已收口，四页 gate PASS**；只有原理图，无 PCB |
 
 > 另有 `a42bff1b` **H750VBT拓展板**，是另一个工程，不要与 USB 拓展坞混淆。
+>
+> **L-079（2026-12-20）**：用户对 ESP32-C3 新工程指出 7 项可读性/布局问题（C1/C2/C5 字号非默认、并排电容 GND 偏置/折线、U1 去耦电容放错侧、LED_USER 标签压 LED2、SW1/SW2 代表脚选错侧、同族开关布线不一致、EN 与 IO9 标签侧别不一致）。共享 `scripts/lib/preflight.js` 已新增并测试 ⑯~㉑（标签净空/电容 GND 居中/去耦同侧/代表脚就近/默认字号/开关网风格），`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入并带 C3 9 簇回归（为通过新规则，`selection_to_wiring.py` 增加标签包围盒净空筛选与同排电容前置，重生成 ldo-led/simple/unroutable 示例），模板 `cluster-apply.src.js` 接字号归一+回读，`examples/generator` 已重生成；**真实 C3 工程与 `scripts/build/gen_esp32c3_minimal.py`/clusters/expected-netmap 本轮未改**，整改登记 E42/B-21（未开始·不自动执行），详见 `design/esp32c3-minimal/review/l079-readability-findings.json`、L-079、P88。
 
 ### 已验收的基线（原件=`design/snapshots/after-blind-fix.json`，2026-12-15 02:36 起 · 正式）
 

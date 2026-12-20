@@ -59,6 +59,7 @@ python scripts/design/schema_validate.py examples/requirements examples/selectio
   无法直放时该网进 `unresolved`（`flag_placement_failed`），不会退化成折线。多脚电源/地树由
   树上引一条直线 stub 挂 flag（必要时直接把 flag 放到已有空闲线端），同样按来线选 rot。`validate_plan` 对
   flag 本体同侧/水平来线非 rot0、单脚直连的多段或过短 stub 报错。
+- **L-079 可读性静态检查**：`cluster_generator.py` 从 `scripts/lib/preflight.js` 同口径镜像 ⑯标签净空、⑰同排电容 GND 符号居中、⑱去耦电容同侧、⑲内部短接代表脚按余网质心最近、㉑开关同族出线/标签侧别；`cluster-generator` 模板注释同步，`cluster-apply.src.js` 另在真实 EDA 回读阶段做 ⑳字号归一。规格层无需新增字段（字体来自真实属性回读；开关标签关联用 `labels[].wire`）。示例 `examples/generator/simple-cluster.{src,}.js` 已按新版重生成，测试 36 OK。
 
 ## 已实测与未实测
 

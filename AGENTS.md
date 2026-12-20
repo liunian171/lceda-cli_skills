@@ -219,7 +219,7 @@
    - **按键/多单元同族网络一致化**：共享相同拓扑的两个开关/同族网络（如 EN 与 IO9）必须复用同一布线范式：代表脚出线方向朝该网其余成员质心一侧、同族标签位于最近分支节点同一侧（例如都在右）且相对节点方向一致；不得一个标签在左一个在右、一个向下一个向左。
    - **内部短接代表脚就近**：约束 17 的“每组只取一个代表脚”同时要求选**离该网其余成员最近/布线最顺**的脚（以该网其余成员质心曼哈顿距离最小判定）；若右侧走线而左侧脚更远，应改用右侧脚入网、同组另一脚 NC，不得机械固定 pin1/pin3。
    - **L-079 生成期断言（scripts/lib/preflight.js 已实现并接入 apply 模板；`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入 `normalize_and_validate`，⑳ 字号归一只在真实 EDA apply 侧）**：⑯ `assertLabelClearance`（`LABEL_TEXT_OVERLAPS_PIN` / `LABEL_TEXT_OVERLAPS_COMPONENT` / `LABEL_TEXT_OVERLAPS_LABEL`）；⑰ `assertCapGroundRow`（`CAP_GND_FLAG_NOT_CENTERED` / `CAP_GND_NODE_DOGLEG`）；⑱ `assertDecouplingCapSide`（`DECOUPLING_CAP_WRONG_SIDE`）；⑲ `assertInternalShortRepresentative`（按其余成员质心，`INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST`）；⑳ `assertDefaultFont`（器件 `Designator`/`Name` 的 `fontSize` 必须为 `null` 继承默认，`ATTR_FONT_NOT_DEFAULT`；apply 模板 CREATE 读到非 null 时调用 `sch_PrimitiveAttribute.modify(id,{fontSize:null})` 回读归一并写 `fontOps/fontReadback/readback.fonts`，KEEP/postSave 只读校验）；㉑ `assertSwitchNetStyle`（`SWITCH_NET_APPROACH_AGAINST_NET` / `SWITCH_NET_APPROACH_SIDE_INCONSISTENT` / `SWITCH_NET_LABEL_SIDE_INCONSISTENT`）。
-   - **验收边界**：L-079 断言已离线测试（Node preflight PASS、Python 297 tests OK，含 C3 旧簇规格静态镜像回归）并给 C3 旧规格机判出全部七类问题；**真实 C3 工程尚未整改**，登记 E42/B-21（未开始·不自动执行）。涉及库符号自带字号、同侧布局重排时，改后仍须 snapshot→回读→DRC→gate→渲染目检，不只看断言 0 error。
+   - **验收边界**：L-079 断言已离线测试（Node preflight PASS、Python 297 tests OK，含 C3 旧簇规格静态镜像回归）并给 C3 旧规格机判出全部七类问题。L-079 轮只完成断言/规范；**E42/B-21 已于 L-081 用户批准后完成真实 C3 工程就地整改**（26 件/25 网/97 连接/6 NC，四页 DRC 0、round-accept PASS、L-079 活页审计 20→0、渲染目检通过；详见 `design/esp32c3-minimal/README.md`、P89）。涉及库符号自带字号、同侧布局重排时，改后仍须 snapshot→回读→DRC→gate→渲染目检，不只看断言 0 error。
 
 ---
 
@@ -275,7 +275,7 @@
 
 > 另有 `a42bff1b` **H750VBT拓展板**，是另一个工程，不要与 USB 拓展坞混淆。
 >
-> **L-079（2026-12-20）**：用户对 ESP32-C3 新工程指出 7 项可读性/布局问题（C1/C2/C5 字号非默认、并排电容 GND 偏置/折线、U1 去耦电容放错侧、LED_USER 标签压 LED2、SW1/SW2 代表脚选错侧、同族开关布线不一致、EN 与 IO9 标签侧别不一致）。共享 `scripts/lib/preflight.js` 已新增并测试 ⑯~㉑（标签净空/电容 GND 居中/去耦同侧/代表脚就近/默认字号/开关网风格），`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入并带 C3 9 簇回归（为通过新规则，`selection_to_wiring.py` 增加标签包围盒净空筛选与同排电容前置，重生成 ldo-led/simple/unroutable 示例），模板 `cluster-apply.src.js` 接字号归一+回读，`examples/generator` 已重生成；**真实 C3 工程与 `scripts/build/gen_esp32c3_minimal.py`/clusters/expected-netmap 本轮未改**，整改登记 E42/B-21（未开始·不自动执行），详见 `design/esp32c3-minimal/review/l079-readability-findings.json`、L-079、P88。
+> **L-079（2026-12-20）**：用户对 ESP32-C3 新工程指出 7 项可读性/布局问题（C1/C2/C5 字号非默认、并排电容 GND 偏置/折线、U1 去耦电容放错侧、LED_USER 标签压 LED2、SW1/SW2 代表脚选错侧、同族开关布线不一致、EN 与 IO9 标签侧别不一致）。共享 `scripts/lib/preflight.js` 已新增并测试 ⑯~㉑（标签净空/电容 GND 居中/去耦同侧/代表脚就近/默认字号/开关网风格），`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入并带 C3 9 簇回归（为通过新规则，`selection_to_wiring.py` 增加标签包围盒净空筛选与同排电容前置，重生成 ldo-led/simple/unroutable 示例），模板 `cluster-apply.src.js` 接字号归一+回读，`examples/generator` 已重生成；**真实 C3 工程与 `scripts/build/gen_esp32c3_minimal.py`/clusters/expected-netmap 本轮未改**，整改登记 E42/B-21（未开始·不自动执行），详见 `design/esp32c3-minimal/review/l079-readability-findings.json`、L-079、P88。**【E42 后记·L-081】** 用户 2026-12-20 批准后已就地完成真实工程整改：共地 GND 居中、C5/C6 移至 U1 左侧同高、C1/C2/C5 字号归一且值可见、LED_USER 标签左移、SW 代表脚改 2/4 并显式 NC 1/3、EN/IO9 同模板且标签在右；离线 `gen_esp32c3_minimal.py`/clusters/expected-netmap 同步；验收 `design/esp32c3-minimal/evidence/e42-final/`。
 
 ### 已验收的基线（原件=`design/snapshots/after-blind-fix.json`，2026-12-15 02:36 起 · 正式）
 

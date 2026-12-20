@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "errors": [],
+  "expectedNc": [
+    "J1.A8",
+    "J1.B8",
+    "SW1.1",
+    "SW1.3",
+    "SW2.1",
+    "SW2.3"
+  ],
+  "actualNc": [
+    "J1.A8",
+    "J1.B8",
+    "SW1.1",
+    "SW1.3",
+    "SW2.1",
+    "SW2.3"
+  ],
+  "totalFlagOverlap": 0,
+  "totalFlagDoglegViolations": 0,
+  "totalCapPolarityViolations": 0,
+  "totalInternalShortViolations": 0,
+  "totalSinglePinFlagGroups": 21,
+  "pages": {
+    "P1": {
+      "page": "P1",
+      "flags": 15,
+      "flagOverlap": [],
+      "flagOverlapCount": 0,
+      "singlePinFlagGroups": 9,
+      "flagDoglegViolations": [],
+      "flagDoglegViolationCount": 0,
+      "multiPinBentGroups": 6,
+      "capacitors": [
+        {
+          "ref": "C1",
+          "rot": 270,
+          "pin1": [
+            220,
+            590
+          ],
+          "net1": "+5V",
+          "pin2": [
+            220,
+            550
+          ],
+          "net2": "GND",
+          "vertical": true,
+          "nonGroundAboveGround": true
+        },
+        {
+          "ref": "C2",
+          "rot": 270,
+          "pin1": [
+            600,
+            600
+          ],
+          "net1": "+3V3",
+          "pin2": [
+            600,
+            560
+          ],
+          "net2": "GND",
+          "vertical": true,
+          "nonGroundAboveGround": true
+        },
+        {
+          "ref": "C3",
+          "rot": 270,
+          "pin1": [
+            260,
+            590
+          ],
+          "net1": "+5V",
+          "pin2": [
+            260,
+            550
+          ],
+          "net2": "GND",
+          "vertical": true,
+          "nonGroundAboveGround": true
+        },
+        {
+          "ref": "C4",
+          "rot": 270,
+          "pin1": [
+            640,
+            600
+          ],
+          "net1": "+3V3",
+          "pin2": [
+            640,
+            560
+          ],
+          "net2": "GND",
+          "vertical": true,
+          "nonGroundAboveGround": true
+        }
+      ],
+      "capPolarityViolations": [],
+      "internalShortViolations": [],
+      "ncMismatches": [],
+      "actualNc": [
+        "J1.A8",
+        "J1.B8"
+      ],
+      "ncCount": 2,
+      "netCount": 25,
+      "connCount": 97,
+      "drc": 0
+    },
+    "P2": {
+      "page": "P2",
+      "flags": 10,
+      "flagOverlap": [],
+      "flagOverlapCount": 0,
+      "singlePinFlagGroups": 7,
+      "flagDoglegViolations": [],
+      "flagDoglegViolationCount": 0,
+      "multiPinBentGroups": 5,
+      "capacitors": [
+        {
+          "ref": "C5",
+          "rot": 270,
+          "pin1": [
+            120,
+            285
+          ],
+          "net1": "+3V3",
+          "pin2": [
+            120,
+            245
+          ],
+          "net2": "GND",
+          "vertical": true,
+          "nonGroundAboveGround": true
+        },
+        {
+          "ref": "C6",
+          "rot": 270,
+          "pin1": [
+            160,
+            285
+          ],
+          "net1": "+3V3",
+          "pin2": [
+            160,
+            245
+          ],
+          "net2": "GND",
+          "vertical": true,
+          "nonGroundAboveGround": true
+        },
+        {
+          "ref": "C7",
+          "rot": 270,
+          "pin1": [
+            380,
+            510
+          ],
+          "net1": "EN",
+          "pin2": [
+            380,
+            470
+          ],
+          "net2": "GND",
+          "vertical": true,
+          "nonGroundAboveGround": true
+        }
+      ],
+      "capPolarityViolations": [],
+      "internalShortViolations": [],
+      "ncMismatches": [],
+      "actualNc": [
+        "SW1.1",
+        "SW1.3",
+        "SW2.1",
+        "SW2.3"
+      ],
+      "ncCount": 4,
+      "netCount": 25,
+      "connCount": 97,
+      "drc": 0
+    },
+    "P3": {
+      "page": "P3",
+      "flags": 5,
+      "flagOverlap": [],
+      "flagOverlapCount": 0,
+      "singlePinFlagGroups": 5,
+      "flagDoglegViolations": [],
+      "flagDoglegViolationCount": 0,
+      "multiPinBentGroups": 0,
+      "capacitors": [],
+      "capPolarityViolations": [],
+      "internalShortViolations": [],
+      "ncMismatches": [],
+      "actualNc": [],
+      "ncCount": 0,
+      "netCount": 25,
+      "connCount": 97,
+      "drc": 0
+    }
+  }
+}

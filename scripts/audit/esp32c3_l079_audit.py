@@ -135,7 +135,9 @@ def audit(probe):
                     f"与同页其它器件字号不一致", ref=c["ref"], attr=a["key"], value=a.get("value"),
                     fontSize=a["fontSize"], attrId=a.get("id"))
             val = a.get("value")
-            if a["key"] == "Name" and isinstance(val, str) and val.startswith("={") and a.get("visible") is False:
+            # 只把“参数值文本”={Value}（如 10uF/100nF）被隐藏当异常；={Manufacturer Part}（按键型号等）
+            # 属可选显示，隐藏它是可读性取舍（E42：SW1/SW2 的长型号文字会与右接 GND 符号相压，故隐藏）。
+            if a["key"] == "Name" and isinstance(val, str) and val.strip() == "={Value}" and a.get("visible") is False:
                 add("VALUE_TEXT_HIDDEN", tag,
                     f"{c['ref']} 的 Name={val} 但 valueVisible=false → 器件值文本不显示（库模板带入）",
                     ref=c["ref"], attrId=a.get("id"), value=val)

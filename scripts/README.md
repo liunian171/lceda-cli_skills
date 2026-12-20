@@ -734,3 +734,11 @@ netMap 逐键差异: 0
 | `audit/esp32c3-l079-probe.js` + `audit/esp32c3_l079_audit.py` | L-079 只读可读性审计：消费活页探针（器件/flag/ATTR fontSize/WIRE 源 LINE/netMap/DRC），机判默认字体、隐藏 Value 文本、GND 居中/折线、去耦同侧、标签压器件、开关代表脚/同族布线；产出 `design/esp32c3-minimal/review/l079-live-audit.json`（实时 20 项，含 15 条与离线规格一致 + 6 条字体 + 3 条隐藏值附带发现） |
 
 对应簇规格/apply/证据在 `design/esp32c3-minimal/`；L-078 最终证据在 `design/esp32c3-minimal/evidence/e41-final/`。最终执行顺序与复现步骤见该目录 README §4（**同路径重建后页 UUID 会变化，PAGE 常量需同步；最终页 UUID 见 README §1**）。L-076 中间尝试（一次性清理 c22、早期文字 polish、固定 ID flag 重定位、修 a1b12/U2 GND/U1 GND 线、c22 首败等）的结果 JSON 保留作历史；失败原因见 P86。L-078 新增失败/修正（旧 pageUuid 致 c11 `NOT_ACTIVE`；draft P2 `diffNetRectHit=1` 后改 SW2 GND 向左直连；旧队列/缩放截图作废重拍）见 P87 与 `docs/build-journal-esp32c3-minimal.md` §6。
+
+
+### E42（L-081）新增/更新脚本
+
+- `scripts/build/esp32c3-e42-fix-p1.js` / `-p2.js` / `-p3.js` / `-fonts.js` / `-texts.js` / `-p1-names.js` / `-p2b.js` / `-p2c.js` / `-p2d.js` / `-p2e.js`：真实 C3 工程 E42 就地修复链（终态以 p2e 为准；p2c/p2d 为渲染目检淘汰的中间方案，保留为过程证据）。均以 `lceda-pro invoke --session <sid> --code-file ...` 执行，返回含 removed/created/attrOps/after/drc。
+- `scripts/build/gen_esp32c3_minimal.py`：E42 布局（c12 GND 居中、c21 C5@120/C6@160,y=265 + 母线/中点 GND、c22 SW 2/4 入网 + EN/IO9 同构 + GND@(200,560)/(200,660)、c33 标签 (270,560)）；`esp32c3-annotate-pages.js` 文本同步；`clusters/`、`expected-netmap.json`、`plan-summary.json`、`apply/*` 已重生成；`design/backups/esp32c3-pre-e42/` 为整改前备份。
+- `scripts/audit/esp32c3_e41_audit.py`：`EXPECTED_NC` 更新为 `J1.A8,J1.B8,SW1.1,SW1.3,SW2.1,SW2.3`（E42 后）。`esp32c3_l079_audit.py`：`VALUE_TEXT_HIDDEN` 只判 `={Value}`（`={Manufacturer Part}` 允许隐藏）。
+- `design/esp32c3-minimal/evidence/e42-final/`：终态 snapshot-P1..P4、wire-audit/graph/coincide P1–P3、accept-P1..P3、e42-audit、l079-after-audit；`shots/e42-P1..P4.png` 渲染图。

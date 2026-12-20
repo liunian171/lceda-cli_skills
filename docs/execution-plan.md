@@ -527,3 +527,14 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 - **共享工具（本轮已改）**：`scripts/lib/preflight.js` 新增 ⑯`assertLabelClearance`、⑰`assertCapGroundRow`、⑱`assertDecouplingCapSide`、⑲`assertInternalShortRepresentative`（按同网其余成员质心曼哈顿距离）、⑳`assertDefaultFont`、㉑`assertSwitchNetStyle`；`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入 `normalize_and_validate`（⑳ 字号归一仅在真实 EDA apply 侧；`selection_to_wiring.py` 标签净空筛选+同排电容前置并重生成 ldo-led/simple/unroutable 示例）；`cluster-apply.src.js` 静态接入并在 CREATE 新增 6a 字号归一（modify fontSize:null→回读/KEEP/postSave 校验，结果写 `fontOps/fontReadback/readback.fonts`）；`cluster-generator.src.js` 模板注释同步；`examples/generator/simple-cluster.{src,}.js` 重生成。旧 C3 规格只读机判 15 条：c12 3、c21 3、c22 7、c33 2，其余 5 簇 0；证据 `design/esp32c3-minimal/review/l079-readability-findings.json`。Node preflight PASS、Python 全量 **297 OK**（含新增 C3 9 簇镜像回归）。
 - **规范/文档（本轮已改）**：AGENTS 约束 19 补 ⑯~㉑、新增约束 22（标签净空/同排电容 GND 居中/去耦同侧/同族布线一致/代表脚就近）；`docs/generic-schematic-format.md` v1.4 §9；`docs/cli-playbook.md` P88；`docs/log.md` L-079；`docs/pending-flows.md` B-21。**未改**真实 C3 `.eprj3`、`scripts/build/gen_esp32c3_minimal.py`、`design/esp32c3-minimal/clusters/*.json`、`expected-netmap.json`、`final-verification.json`、`scripts/audit/esp32c3_e41_audit.py`（`EXPECTED_NC` 仍为旧 NC 集合）。
 - **登记 E42**：ESP32-C3 七项可读性整改（离线生成器/clusters/expected-netmap 与审计基线同步 → 备份并副本落地 → 四页重开/DRC/gate/机判/渲染目检）；Python 静态镜像与 `selection_to_wiring` 可读性修正已在 L-079 完成，剩余是真实工程/离线 C3 规格整改。**状态：未开始 · 不自动执行**；等用户明确批准后再改工程与离线规格。另注意用户原文“C12”在 C3 无此位号，按上下文对应 c12 簇（C1/C3）；是否对 C2/C4 同样改中点已由机判覆盖。
+
+
+## 25. E42 执行：ESP32-C3 七项可读性整改（L-081，已完成）
+
+**用户批准**（2026-12-20）：“把工程整改了，备份完后直接在原工程里面改”。状态：**已完成**（仅原理图域；PCB/热/EMC/制造仍属 E40）。
+
+- **备份**：`design/backups/esp32c3-pre-e42/`（整目录，9 文件 / 1,277,452 B，与源一致）。
+- **离线**：`scripts/build/gen_esp32c3_minimal.py` 更新 c12 GND 居中 / c21 C5、C6@(120,265),(160,265) 左侧同高 / c22 SW 代表脚 2/4 + 同构 EN/IO9 树 + GND 右接 (200,560)/(200,660) / c33 标签 (270,560)；重生成 `clusters/`、`expected-netmap.json`、`apply/`（9/9 静态 preflight 0 error，JS preflight 0 error/1 既有 warning）；`scripts/build/esp32c3-annotate-pages.js` 文本同步。
+- **真实工程（就地，A 机路径；GUI 会话）**：`scripts/build/esp32c3-e42-fix-p1.js`、`-p2.js`、`-p3.js`、`-fonts.js`、`-texts.js`，以及渲染目检后的精修链 `-p1-names.js`、`-p2b.js`、`-p2c.js`、`-p2d.js`、`-p2e.js`（终态为 p2e：隐藏 SW 型号文字 + GND@200 右接）。未采用：x=240 水平 GND（撞 +3V3 文字）、向下 GND（穿型号文字）。
+- **验收**（`design/esp32c3-minimal/evidence/e42-final/`）：四页 DRC 0、25 网 97 连接、netMap == expected-netmap；`accept-P1..P3.json` PASS（diffKeys=3，--allow-net-diff 4）；wire-audit / graph / coincide 全 0；`e42-audit.json` ok（actualNc=J1.A8,J1.B8,SW1.1,SW1.3,SW2.1,SW2.3）；`l079-after-audit.json` 0 条；渲染 `shots/e42-P{1..4}.png` 目检；全量测试 297 OK 为 L-079 轮结果（本轮仅数据/文档改动）。
+- **未做**：关闭重开独立复核（GUI 用户会话保持）；PCB/热/EMC/制造。

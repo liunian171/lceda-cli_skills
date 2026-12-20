@@ -118,3 +118,12 @@
 - **做了什么**：共享 preflight 增 ⑯~㉑ 并写正负例；`cluster_generator.py` 静态镜像 ⑯~⑲/㉑ 接入 `normalize_and_validate`；`selection_to_wiring.py` 增标签文字框净空筛选与同排电容前置，重生成 ldo-led/simple/unroutable 示例；cluster-apply.src.js 接静态检查与 CREATE 字号归一/KEEP/postSave 回读；模板注释/示例重生成；AGENTS 19/22、generic v1.4 §9、P88、L-079、E42/B-21 登记；机判明细 `review/l079-readability-findings.json`。
 - **拿到什么**：旧 C3 规格复判 15 条（c12 3、c21 3、c22 7、c33 2），Node preflight PASS，Python 全量 **297 OK**（含 C3 9 簇镜像回归；`test_selection_to_wiring` ldo-led 用例改断言旗标 rot∈{0,180} 并放行，因为 C2 置于 U1 左侧后其 +3V3 旗标可合法 rot180）。无真实工程写操作；仅副本探针改写 `design/_tmp/c3-probe`，收尾清理 `design/_tmp`。
 - **因此下一步**：C3 工程修复（E42）未开始、不自动执行；等用户批准后先改离线 `gen_esp32c3_minimal.py`/clusters/expected-netmap/审计 `EXPECTED_NC`，再备份重建并做四页验收。近似 bbox/旋转标签仍需渲染目检补足，机判 0 不是终点。
+
+
+## E42（L-081）七项可读性整改：在原工程就地修复
+
+- **当时在想什么**：用户批准“备份完后直接在原工程里面改”。不走整套重建（会换页 UUID/GUI），改为按页增量：删旧 WIRE/flag → 用 template 同款 `sch_PrimitiveWire.create`/`createNetFlag` 新建 → 补属性/NC → 每步 save+DRC+回读。
+- **依据**：L-079 审查 15 条离线机判 + 20 条活页审计；渲染目检 `renderRegion`。
+- **做了什么**：整目录备份 `design/backups/esp32c3-pre-e42/`。离线先改 `scripts/build/gen_esp32c3_minimal.py`（c12/c21/c22/c33）并重生成 clusters/expected-netmap/apply，9 簇静态 preflight 0 error；再对真实工程执行 `esp32c3-e42-fix-p1.js`（GND 居中）、`-p2.js`（去耦左移 + SW 2/4 脚入网 + EN/IO9 同构 + 标签右置）、`-p3.js`（LED_USER 左移）、`-fonts.js`（C1/C2 字号+值）、`-texts.js`（P2/P4 注释）；渲染后精修 `-p1-names.js`（隐藏自动可见 Name）、`-p2b.js`（C5/C6 再左移 20 + GND 水平右接）、`-p2c.js`（x=240 试排）、`-p2d.js`（回向下）、`-p2e.js`（终态：隐藏 SW 型号文字 + Ground@200 右接 40）。
+- **拿到什么**：四页 DRC 0、25 网 97 连接、netMap==expected；round-accept P1–P3 PASS（diffKeys=3，允许 4）；wire-audit/graph/coincide 0；E41 语义审计 ok（actualNc=新6：J1.A8、J1.B8、SW1.1、SW1.3、SW2.1、SW2.3）；L-079 活页审计 20→0；离线静态 preflight 0；渲染 e42-P1..P4 目检通过。备份 `design/backups/esp32c3-pre-e42/`。
+- **因此下一步**：本轮未做关闭重开复核（GUI 用户窗口保持）；PCB/热/EMC/制造仍待后续（E40）。真实工程新事实以 `design/esp32c3-minimal/README.md` 与 `evidence/e42-final/` 为准；旧 E41 证据保留为历史基线，round-accept 的 pre 即 e41-final 快照。

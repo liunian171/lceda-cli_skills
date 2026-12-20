@@ -4,9 +4,9 @@
  *
  * cluster: c12-ldo — 5V→3.3V 稳压与输入/输出去耦
  * source spec: c12-ldo.json
- * normalized spec sha256: 4db05ed15ceff2fbdc4dc3037894f656455c92d056cb64b36691099dcb911cd2
+ * normalized spec sha256: 73f851b2c68360a2dc1efd260d9aeb33d96497cb3632e9568fec496ed83d91dc
  * target: page=1 pageName='USB-C供电与LDO' pageUuid='01e8a8f033fb9259' projectId='d800722d3977ab2deb11690b483f2444353e8c166978a06f88f73b52b32c55aa'
- * counts: components=5 wireGroups=5 segments=18 flags=5 labels=0
+ * counts: components=5 wireGroups=5 segments=16 flags=5 labels=0
  *
  * 这是写操作脚本（CREATE 路径会 add 器件 / create 导线 / createNetFlag / Attribute.modify / save）。
  * 运行前：人工 review 本文件的 SPEC；先 snapshot.js 存基线；确认目标页与 projectId/pageUuid。
@@ -38,6 +38,9 @@
  *      同器件两脚直连段、内部短接 canonical + ncPins、框内边界）→ errors 非空直接返回，不写不 save。
  *   5. 先解析全部 LCSC 器件（dev 为 null 立即中止，不创建任何器件）→ 逐个 add → 回读 id/位置/引脚并
  *      对照生成器写入的 worldPins（= 器件锚点 + R_ccw(rotation)·未旋转符号引脚偏移）；不一致则中止（不建线、不建 flag、不 save）。
+ *   5a. 字号归一（L-079）：器件创建回读后，把本簇器件 Designator/Name 属性上继承自符号库的显式 fontSize
+ *      （如 C2922480 的 6.75）用 sch_PrimitiveAttribute.modify(id,{fontSize:null}) 还原为默认继承，等待后回读
+ *      assertDefaultFont（fontSize 必须为 null）；失败则中止（不建线、不建 flag、不 save）。
  *   5b. 有 ncPins 时，在引脚校验通过后逐个调用 eda.sch_SourcePin.setNoConnect({
  *      projectId, schematicName, pageName, primitiveId: 器件 id, pinId: 引脚 primitiveId, noConnect: true })；
  *      实测 pin.primitiveId 已是 "<compId>-<pinSuffix>" 全串（与 set-nc.js / DRC 的 primitives[].primitiveId 同格式），
@@ -52,8 +55,8 @@
  *      器件回读、NC 脚 noConnected、DRC（与写前对比，新增 DRC 记 DRC_NEW）→ 返回结构化结果 out。
  *
  * 返回结果：{ ok, mode:'CREATE'|'KEEP'|'PREFLIGHT_FAILED', aborted, saved, errors[], warnings[],
- *   cluster, page, before, existing, created, nameOps, flagNameOps, ncOps, ncReadback,
- *   readback{components,groups,flags,labels,ncPins},
+ *   cluster, page, before, existing, created, nameOps, flagNameOps, ncOps, ncReadback, fontOps, fontReadback,
+ *   readback{components,groups,flags,labels,ncPins,fonts},
  *   keep?, preflight, drc, steps, totalMs }。errors[] 非空即未通过；ok:true 仅当 CREATE 已 save 且回读一致，
  *   或 KEEP 校验全部通过。
  */
@@ -333,13 +336,13 @@ const SPEC = {
         [
           220,
           550,
-          260,
+          240,
           550
         ],
         [
-          220,
+          240,
           550,
-          190,
+          260,
           550
         ]
       ],
@@ -422,26 +425,14 @@ const SPEC = {
         [
           600,
           560,
-          640,
+          620,
           560
         ],
         [
+          620,
+          560,
           640,
-          560,
-          700,
           560
-        ],
-        [
-          700,
-          560,
-          700,
-          530
-        ],
-        [
-          700,
-          530,
-          740,
-          530
         ]
       ],
       "note": "多脚同网汇树/分支或共用母线拓扑（生成器拓扑，非单脚-单 flag）",
@@ -462,7 +453,7 @@ const SPEC = {
       "key": "f_in_gnd",
       "type": "Ground",
       "net": "GND",
-      "x": 190,
+      "x": 240,
       "y": 550,
       "rot": 0,
       "showName": true
@@ -489,8 +480,8 @@ const SPEC = {
       "key": "f_out_gnd",
       "type": "Ground",
       "net": "GND",
-      "x": 740,
-      "y": 530,
+      "x": 620,
+      "y": 560,
       "rot": 0,
       "showName": true
     }
@@ -555,6 +546,9 @@ const attrVis = (a) => { const v = val(a, 'valueVisible', 'getState_ValueVisible
 const attrX = (a) => num(val(a, 'x', 'getState_X'));
 const attrY = (a) => num(val(a, 'y', 'getState_Y'));
 const attrRot = (a) => normRot(val(a, 'rotation', 'getState_Rotation'));
+const attrFont = (a) => { const v = val(a, 'fontSize', 'getState_FontSize'); return v === null || v === undefined ? null : Number(v); };
+const FONT_KEYS = ['Designator', 'Name'];
+const isFontAttr = (a) => FONT_KEYS.indexOf(attrKey(a)) >= 0;
 const namesFor = (st, parentId) => (st.attrs || []).filter((a) => attrParent(a) === parentId && attrKey(a) === 'Name');
 const nameRec = (a) => ({ id: attrId(a), value: attrVal(a), vis: attrVis(a), x: attrX(a), y: attrY(a), rot: attrRot(a) });
 const expectedWireName = (g, lab, names) => {
@@ -741,7 +735,7 @@ try {
   // ---------- 2. static preflight (pure plan; runs for both KEEP and CREATE) ----------
   const plannedPins = [];
   for (const c of SPEC.components) for (const p of (c.worldPins || [])) plannedPins.push({ x: p.x, y: p.y, label: `${c.ref}.${p.n}` });
-  const plannedLabels = (SPEC.labels || []).map((l) => ({ x: l.x, y: l.y, net: l.net, text: l.net }));
+  const plannedLabels = (SPEC.labels || []).map((l) => ({ x: l.x, y: l.y, net: l.net, text: l.net, wire: l.wire }));
   const wireEndpoints = SPEC.wires.flatMap((g) => g.segments.flatMap((s) => [{ x: s[0], y: s[1] }, { x: s[2], y: s[3] }]));
   // preflight 的组结构字段名是 segs（schema 的 wires[].segments 在这里做一次适配）
   const pfGroups = SPEC.wires.map((g) => ({ key: g.key, net: g.net, segs: g.segments, note: g.note }));
@@ -773,6 +767,11 @@ try {
   pf.assertFlagStubs(SPEC.flags, pfGroups, SPEC.components);
   pf.assertCoincidence(plannedPins, []);
   pf.assertLabels(plannedLabels);
+  pf.assertLabelClearance(plannedLabels, SPEC.components);
+  pf.assertCapGroundRow(SPEC.flags, pfGroups, SPEC.components);
+  pf.assertDecouplingCapSide(SPEC.components, netsDetailed, SPEC.flags);
+  pf.assertInternalShortRepresentative(SPEC.components, netsDetailed);
+  pf.assertSwitchNetStyle(pfGroups, plannedLabels, SPEC.components, netsDetailed);
   pf.assertSymbols(SPEC.flags, wireEndpoints, plannedPins, pfGroups);
   pf.assertInsideBox(allPlannedPoints, SPEC.box, SPEC.margin, SPEC.id);
   {
@@ -808,7 +807,13 @@ try {
       if (live.length > 1) pf.err('DUPLICATE_EXISTING_REF', `${live.length} existing components use designator ${c.ref}`);
       keepComponents.push({ ref: c.ref, present: true, id: cid, x: compX(lc), y: compY(lc), rot: compRot(lc), posOk, lcsc: lcscLive, lcscOk, duplicateCount: live.length });
     }
-    out.keep = { components: keepComponents, wires: [], flags: [], labels: [], ncPins: [] };
+    out.keep = { components: keepComponents, wires: [], flags: [], labels: [], ncPins: [], fonts: [] };
+    {
+      const keepIds = new Set(keepComponents.filter((c) => c.present && c.id).map((c) => String(c.id)));
+      const keepFontAttrs = st0.attrs.filter((a) => keepIds.has(String(attrParent(a))) && isFontAttr(a));
+      pf.assertDefaultFont(keepFontAttrs, { scope: 'KEEP' });
+      out.keep.fonts = keepFontAttrs.map((a) => ({ attrId: attrId(a), parent: attrParent(a), key: attrKey(a), value: attrVal(a), fontSize: attrFont(a), ok: attrFont(a) === null }));
+    }
 
     const srcEntries = Object.entries(st0.srcGroups);
     for (const g of SPEC.wires) {
@@ -981,6 +986,43 @@ try {
     return finish();
   }
   mark('pinVerify', { ok: true });
+
+  // ---------- 6a. normalize component Designator/Name fontSize -> null (inherit default, L-079) ----------
+  out.fontOps = [];
+  out.fontReadback = [];
+  {
+    const createdIds = new Set(out.created.components.filter((c) => c.id).map((c) => String(c.id)));
+    const isCreatedFontAttr = (a) => createdIds.has(String(attrParent(a))) && isFontAttr(a);
+    let fontFailed = false;
+    for (const a of st1.attrs.filter(isCreatedFontAttr)) {
+      const fs = attrFont(a);
+      if (fs === null) continue;
+      let r = null, err = null;
+      try { r = await eda.sch_PrimitiveAttribute.modify(attrId(a), { fontSize: null }); }
+      catch (e) { err = String((e && e.message) || e).slice(0, 180); }
+      const ret = r === undefined ? null : (typeof r === 'object' ? (r.value !== undefined ? r.value : r) : r);
+      out.fontOps.push({ attrId: attrId(a), parent: attrParent(a), key: attrKey(a), value: attrVal(a), from: fs, to: null, ret, err: err || null });
+      if (err || (r && r.ok === false)) {
+        pf.err('ATTR_FONT_NORMALIZE_FAILED', `component attribute ${attrKey(a)} ${attrId(a)} (value "${attrVal(a)}") fontSize ${fs} -> null failed: ${err || JSON.stringify(r).slice(0, 180)}`);
+        fontFailed = true;
+        break;
+      }
+      await sleep(120);
+    }
+    if (out.fontOps.length) {
+      await sleep(900);
+      await eda.sch_Document.waitForAllDocsConsistent().catch(() => null);
+    }
+    const stFont = out.fontOps.length ? await readState() : st1;
+    const fontAttrs = stFont.attrs.filter(isCreatedFontAttr);
+    pf.assertDefaultFont(fontAttrs, { scope: 'CREATE' });
+    out.fontReadback = fontAttrs.map((a) => ({ attrId: attrId(a), parent: attrParent(a), key: attrKey(a), value: attrVal(a), fontSize: attrFont(a), ok: attrFont(a) === null }));
+    mark('fontNormalize', { normalized: out.fontOps.length, errors: pf.errors.length });
+    if (fontFailed || pf.errors.length) {
+      out.aborted = true; out.abortReason = 'ATTR_FONT_NORMALIZE_FAILED'; out.save = false;
+      return finish();
+    }
+  }
 
   // ---------- 6b. explicit No-Connect pins: sch_SourcePin.setNoConnect + noConnected readback ----------
   const schematicForNc = SPEC.schematicName || 'Schematic1';
@@ -1188,7 +1230,13 @@ try {
   out.after = { components: st2.cs.length, wires: st2.ws.length, attrs: st2.attrs.length };
   let okAllGroups = true, okAllFlags = true, okAllComponents = true;
   let okAllNc = true;
-  out.readback = { components: [], groups: [], flags: [], labels: [], ncPins: [] };
+  out.readback = { components: [], groups: [], flags: [], labels: [], ncPins: [], fonts: [] };
+  {
+    const createdIds = new Set(out.created.components.filter((c) => c.id).map((c) => String(c.id)));
+    const postFontAttrs = st2.attrs.filter((a) => createdIds.has(String(attrParent(a))) && isFontAttr(a));
+    pf.assertDefaultFont(postFontAttrs, { scope: 'postSave' });
+    out.readback.fonts = postFontAttrs.map((a) => ({ attrId: attrId(a), parent: attrParent(a), key: attrKey(a), value: attrVal(a), fontSize: attrFont(a), ok: attrFont(a) === null }));
+  }
 
   // NC pins: post-save readback of noConnected (NC pins are never part of any wire group / net).
   for (const op of (out.ncOps || [])) {

@@ -16,7 +16,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-EXPECTED_NC = {'J1.A8', 'J1.B8', 'SW1.2', 'SW1.4', 'SW2.2', 'SW2.4'}
+# E42/L-079：SW1/SW2 代表脚改右侧 2/4 脚入网，左侧 1/3 脚显式 NC（原 E41 为 2/4 NC）。
+EXPECTED_NC = {'J1.A8', 'J1.B8', 'SW1.1', 'SW1.3', 'SW2.1', 'SW2.3'}
 INTERNAL = {'SW1': [['1', '2'], ['3', '4']], 'SW2': [['1', '2'], ['3', '4']]}
 GROUND_NAMES = ('GND', 'VSS', 'GROUND', 'EARTH')
 

@@ -1613,7 +1613,7 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 
 - 从 `D:\666Workplace\uno-r3-by-openskill\` 精选搬移到 `experiments/openskill-unor3/`（共约 5.5 MB）：`REPORT.md`、`LESSONS.md`；`export/` 终版 `UNO_R3_b02.esch2` / `UNO_R3_b02.epru` / `b02_page_src.esch2` / 网表两份 / `b02_drc.json` / `b02_check_final.txt` / `r01_resolve.json` / `check_b02_final/1_UNO_R3.esch2`（体检负载）及 v1 两件留档；`shots/` 终版整页 `b02_full.png` + 7 张 `_z_b02_*.png` + `v1_full.png`；`scripts/` 全部 32 个脚本（含 `b02_build.js`）。旧目录已删除；未搬入临时探测 JSON 与 v1 裁块。
 - 文档内旧路径引用同步替换为 `experiments/openskill-unor3/...`：`AGENTS.md`（约束 19/20 实测依据）、`docs/cli-playbook.md`、`docs/execution-plan.md`、`scripts/README.md`、`docs/log.md` L-064、`.workbuddy/memory/2026-12-19.md`。
-- 开源 skill clone 仍在仓库外 `D:\666Workplace\_opensource-skill\lceda-layout-skill\`（第三方参考，不纳入本仓库）。
+- 开源 skill clone 仍在仓库外 `D:\开源项目\开源仓库\lceda-layout-skill\`（第三方参考，不纳入本仓库）。
 - 说明：`experiments/` 与本轮全部实质产物已在提交 `355ea05`（L-054~L-066）推送到 `origin/main`；`README.md` 本次仍未改。
 
 
@@ -1764,3 +1764,31 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - **工具改动**：`scripts/lib/preflight.js` 新增导出 `assertLabelClearance` / `assertCapGroundRow` / `assertDecouplingCapSide` / `assertInternalShortRepresentative`（改质心最近）/ `assertDefaultFont` / `assertSwitchNetStyle`，即 ⑯~㉑；`scripts/lib/preflight.test.cjs` 增正负例 PASS。`scripts/design/cluster_generator.py` 静态镜像 ⑯~⑲/㉑ 已接入 `normalize_and_validate`（⑳ 字号归一仅在真实 EDA apply 侧）；为通过新规则，`selection_to_wiring.py` 的 `_place_label` 增加近似文字框净空筛选、`layout_components` 同排把 cap 排在 IC 前，并重生成 `examples/pipeline/ldo-led` 与 `examples/wiring/{simple,unroutable}.wiring-plan.json`（`test_20` 改为断言旗标 rot∈{0,180}）；`scripts/templates/cluster-apply.src.js` 静态调用新断言，KEEP/回读校验默认字体，CREATE 新增 6a 字号归一（`sch_PrimitiveAttribute.modify(id,{fontSize:null})` → 回读 → `assertDefaultFont`，输出 `fontOps/fontReadback/readback.fonts`）；`scripts/templates/cluster-generator.src.js` 模板注释/检查同步；重新 compose `examples/generator/simple-cluster.{src,}.js`。机判旧 C3 规格：c12 3、c21 3、c22 7、c33 2，共 **15** 条新错误，其余 5 簇 0；明细 `design/esp32c3-minimal/review/l079-readability-findings.json`。另新增只读活页审计 `scripts/audit/esp32c3-l079-probe.js` + `esp32c3_l079_audit.py`，对实时探针输出 `review/l079-live-audit.json`：20 条（6 条库字体 `fontSize=6.75`、3 条附带发现 `VALUE_TEXT_HIDDEN`（C1/C2/C5 `Name=={Value}` 但 `valueVisible=false`）、3 条 GND 偏侧、1 条折线、2 条去耦错侧、2 条标签压器件、2 条开关出线反向、1 条标签侧别不一致）。
 - **测试**：`node scripts/lib/preflight.test.cjs` PASS；`python -m unittest discover -s tests -p "test_*.py"` **Ran 297 tests OK**（含新增 `test_l079_readability_rules_mirror_on_c3_clusters` 回归；接入 Python 镜像后 ldo-led 动态计划曾触发标签压引脚/去耦错侧 3 条，已由 `selection_to_wiring` 净空筛选+同排电容前置修掉并重生成示例）。C3 旧规格 9 簇离线复判仍精确输出 15 条（c12 3、c21 3、c22 7、c33 2），其余 5 簇 0；测试用临时探针/规格目录已在收尾清理，持久证据在 `design/esp32c3-minimal/review/l079-live-audit.json` 与 `l079-readability-findings.json`。
 - **规范/文档**：AGENTS 约束 19 增 ⑯~㉑、新增约束 22 与当前状态说明；`docs/generic-schematic-format.md` 升 v1.4 增 §9；`docs/cli-playbook.md` 增 P88；`docs/execution-plan.md` §24/E42、`docs/pending-flows.md` B-21；本 L-079。真实工程/离线 `gen_esp32c3_minimal.py`/clusters/expected-netmap/`esp32c3_e41_audit.py` 未改；E42 登记未开始·不自动执行。
+
+### 2026-12-20 L-080 开源 skill 本地归位：`lceda-layout-skill` 导入 `D:\开源项目\开源仓库`
+
+**用户指令**：询问「开源的 skill 在哪个我看看」，随后给出源路径与目标：把 `C:\Users\liunian\Downloads\lceda-layout-skill` 导入到 `D:\开源项目\开源仓库`。
+
+- **定位**：本机旧路径 `D:\666Workplace\_opensource-skill\lceda-layout-skill`（B 机记录）**不存在**；全盘 `-Depth 4` 搜 `lceda-layout-skill` / `lceda-sch-rules` 也只剩仓库内 `experiments/openskill-unor3/`（该目录是实验产物，不含第三方 skill 源码）。
+- **导入**：`robocopy <源内层> D:\开源项目\开源仓库\lceda-layout-skill /E`（exit 1 = 成功复制）。注意 Downloads 下是**双层同名目录**，取的是内层带 `.git` 的真仓库根，避免多套一层。
+- **校验**：目标 109 文件 / 11410.9 KB，与源**逐项一致**；`git -C <dst> log --oneline -1` = `8ae2114 Merge pull request #37 from staystrongluo-eng/fix/gerber-gate-and-repro-docs`；`git status` 干净；`remote origin` 仍为 `https://github.com/staystrongluo-eng/lceda-layout-skill.git`。版本 v0.6.0；`skills/` 下仅 `lceda-sch-rules`（即 `experiments/openskill-unor3/REPORT.md` 参照的 `SCH-*` 规范 + `check_sch_rules.py`）。
+- **文档同步**（仅改失效路径，不改历史事实）：`experiments/openskill-unor3/REPORT.md`（2 处）、`LESSONS.md`（3 处，含 2 处 POSIX 形式命令）、`docs/log.md` L-064 条目（1 处）全部指向新路径；`docs/build-journal-uno-r3.md:564` 补注「外部 clone 现位于 `D:\开源项目\开源仓库\lceda-layout-skill`，旧 B 机路径已失效；L-079 期间导入」。
+- **未改**：其余 `D:\666Workplace\...` 命中项（AGENTS 双主机说明、competition 工程表、log L-066/L-069/L-071 历史记录、README 示例命令、LESSONS 隔离约束与产物索引）属**历史事实**，保持原样，不追溯改写。
+- **边界**：第三方 skill 仍在仓库外，**不纳入本仓库**（与 L-064 口径一致）；本次只做本机文件归位与路径修正，未改任何 EDA 工程、未新增 headless 会话。
+
+
+### 2026-12-20 L-081 用户批准 E42 整改：ESP32-C3 七项可读性反馈就地修复（真实工程已改，验收 PASS）
+
+**用户指令**：先“提交一下改动”，然后“把工程整改了，备份完后直接在原工程里面改”。
+- **提交**：先提交 L-079 沉淀 commit `6aef12a`（31 files, +4512/−664；首次误带入的 commit-msg-l079.txt 已 amend 去除）。
+- **备份**：写入前整目录复制到 `design/backups/esp32c3-pre-e42/`（9 文件 / 1,277,452 B，与源一致）。
+- **改动（真实工程，A 机 GUI 会话，就地）**：
+  - P1 c12：`g_in_gnd` Ground (190,550)→(240,550)，两段水平中点直连 `(220,550)-(240,550)-(260,550)`；`g_out_gnd` 四段折线 → 两段 `(600,560)-(620,560)-(640,560)`、Ground (740,530)→(620,560)。
+  - 字号：C1/C2/C5 的 Designator/Name fontSize 6.75→null；Name `={Value}` valueVisible true（C1@(235,560)、C2@(615,570)、C5@(135,255)）。
+  - P2 c21：C5@(120,265)、C6@(160,265) rot270（上端与 U1.1 同高 y=285；首排 140/180 目检后 C6 “100nF” 贴 IO5，再左移 20）；+3V3 母线 (80,285)-(120,285)-(160,285)-(280,285)，Power@(80,285) rot0；Ground@(140,245) 居中。
+  - P2 c22：NC 改 SW1.1/SW1.3/SW2.1/SW2.3（setNoConnect true；原 NC 的 2/4 置 false）；SW1.2=EN、SW1.4=GND、SW2.2=IO9、SW2.4=GND。EN 树 6 段：SW1.2(160,590)→(330,590) 三岔 J2（→标签支线 (360,590)）→(330,520) 三岔 J1（←R7.2(300,520)；→(380,520)→(380,510)=C7.1）。IO9 树 4 段：SW2.2→(330,690)→三岔 (330,640)（←R10.2(300,640)、→标签 (360,640)）。EN 标签 (360,590)、IO9 标签 (360,640)。SW1.4→(200,560) Ground rot0、SW2.4→(200,660) Ground rot0（水平向右 40）。隐藏 SW1/SW2 的 Name `={Manufacturer Part}`（型号文字 TS-1187A-B-A-B 宽≈130..199，右接 GND 会压字）。
+  - P3 c33：LED_USER (290,560)→(270,560)。
+  - 注释：P2 说明第 2、4 条与 P4 未用与 NC 条改写；离线 `scripts/build/esp32c3-annotate-pages.js` 同步。
+- **验收（evidence/e42-final/）**：四页 DRC 0；P1 24 wire / P2 34 / P3 21，四页 25 网 97 连接；netMap 与重新生成 expected-netmap 逐键一致；`round-accept.py --max-drc 0 --allow-net-diff 4` P1/P2/P3 **PASS**（diffKeys=3：EN SW1.1→SW1.2；GND SW1.3/SW2.3→SW1.4/SW2.4；IO9 SW2.1→SW2.2）；wire-audit/graph/coincide 全 0；`esp32c3_e41_audit.py`（EXPECTED_NC 已改）ok：flagOverlap/flagDogleg/capPolarity/internalShort 全 0、actualNc=J1.A8,J1.B8,SW1.1,SW1.3,SW2.1,SW2.3；L-079 活页审计 20→**0**、离线规格静态 preflight 9 簇 0 error；渲染 `shots/e42-P{1..4}.png` 目检通过（e42-P1/P2/P3/P4）。
+- **过程坑（均见 P89）**：新建 WIRE 的自动 Name 默认可见（P1 首测多出两个 GND 文字 → `esp32c3-e42-fix-p1-names.js` 隐藏）；右接 GND x=200 压按键型号文字、x=240 撞 +3V3 文字、向下穿型号文字 → 最终“隐藏型号文字 + Ground@200 右接 40”；C6 100nF 在 x=180 时贴 IO5 → 再左移 20；P2 说明第 4 条加长后跑出页面 → 压回等长字符串。
+- **未做/边界**：关闭重开独立复核未做（GUI 用户会话保持打开；以保存后活页回读与全量重采为准）；PCB/热/EMC/制造未涉及（仍 E40）。本轮仅数据/文档改动，未重跑 297 项测试。

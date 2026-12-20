@@ -1,0 +1,123 @@
+{
+  "name": "ESP32-C3 最小系统板 · 原理图",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-20 06:14:49",
+  "updated_at": "2026-12-20 06:14:49",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "ESP32-C3-WROOM-02-N4 minimal system schematic; 4 pages; L-078 reviewed rebuild (97 canonical connections, 6 NC)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "3596e7b73dc1e613",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "95f8547a5977816b": {
+        "uuid": "95f8547a5977816b",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "89f2512ebeedd9aa": {
+        "uuid": "89f2512ebeedd9aa",
+        "name": "Schematic1",
+        "board": "95f8547a5977816b",
+        "source": "",
+        "version": "1797718827917",
+        "updateTime": 1797718827917
+      }
+    },
+    "sheets": {
+      "01e8a8f033fb9259": {
+        "uuid": "01e8a8f033fb9259",
+        "title": "USB-C供电与LDO",
+        "schematic_uuid": "89f2512ebeedd9aa",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797718820336",
+        "updateTime": 1797718820336
+      },
+      "88902fbb7c8eba23": {
+        "uuid": "88902fbb7c8eba23",
+        "title": "主控与下载复位",
+        "schematic_uuid": "89f2512ebeedd9aa",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797718824181",
+        "updateTime": 1797718824181
+      },
+      "394c8e9db00ce82c": {
+        "uuid": "394c8e9db00ce82c",
+        "title": "扩展排针与指示",
+        "schematic_uuid": "89f2512ebeedd9aa",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797718827917",
+        "updateTime": 1797718827917
+      },
+      "4476396133677876": {
+        "uuid": "4476396133677876",
+        "title": "项目明细表",
+        "schematic_uuid": "89f2512ebeedd9aa",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797718811147",
+        "updateTime": 1797718811147
+      }
+    },
+    "pcbs": {
+      "4945e25ee5f84cd8": {
+        "uuid": "4945e25ee5f84cd8",
+        "title": "PCB1",
+        "board": "95f8547a5977816b",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797718506930",
+        "updateTime": 1797718506930
+      }
+    },
+    "panels": {
+      "2debdce10ec871c4": {
+        "uuid": "2debdce10ec871c4",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "3596e7b73dc1e613",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

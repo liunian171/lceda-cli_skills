@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"tol":0.01,"sourceLen":199369,"counts":{"wires":34,"lines":48,"groupsWithLines":34,"multiLineGroups":5},"multiNetGroups":[],"nonOrthogonal":[],"overlap":{"same":0,"diff":0,"diffItems":[]},"tJunction":{"same":0,"diff":0,"diffItems":[],"sameItems":[]},"endpoint":{"same":0,"diff":0,"items":[]},"crossing":{"same":0,"diff":0,"items":[]},"pins":{"total":55,"endpointContacts":51,"midContacts":0,"midItems":[]}},"logs":[],"durationMs":5858}

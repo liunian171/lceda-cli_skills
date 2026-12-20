@@ -1,0 +1,148 @@
+{
+  "round": "E42 / L-081 (2026-12-20)",
+  "project": "ESP32-C3 最小系统板 · 原理图 (A-machine live project)",
+  "backup": "design/backups/esp32c3-pre-e42/ (9 files, 1277452 bytes)",
+  "summary": {
+    "pages": [
+      {
+        "tag": "P1",
+        "page": {
+          "uuid": "01e8a8f033fb9259",
+          "name": "USB-C供电与LDO"
+        },
+        "wireCount": 24,
+        "labelCount": 34,
+        "compCount": 26,
+        "drc": 0,
+        "netCount": 25,
+        "connCount": 97
+      },
+      {
+        "tag": "P2",
+        "page": {
+          "uuid": "88902fbb7c8eba23",
+          "name": "主控与下载复位"
+        },
+        "wireCount": 34,
+        "labelCount": 44,
+        "compCount": 23,
+        "drc": 0,
+        "netCount": 25,
+        "connCount": 97
+      },
+      {
+        "tag": "P3",
+        "page": {
+          "uuid": "394c8e9db00ce82c",
+          "name": "扩展排针与指示"
+        },
+        "wireCount": 21,
+        "labelCount": 25,
+        "compCount": 10,
+        "drc": 0,
+        "netCount": 25,
+        "connCount": 97
+      },
+      {
+        "tag": "P4",
+        "page": {
+          "uuid": "4476396133677876",
+          "name": "项目明细表"
+        },
+        "wireCount": 0,
+        "labelCount": 0,
+        "compCount": 1,
+        "drc": 0,
+        "netCount": 25,
+        "connCount": 97
+      }
+    ],
+    "netCount": 25,
+    "pinConnections": 97,
+    "netMapEqualsExpected": true,
+    "drcAllPagesZero": true,
+    "ncPins": [
+      "J1.A8",
+      "J1.B8",
+      "SW1.1",
+      "SW1.3",
+      "SW2.1",
+      "SW2.3"
+    ],
+    "roundAccept": {
+      "P1": {
+        "verdict": "PASS",
+        "diffKeys": 3,
+        "allowed": 4
+      },
+      "P2": {
+        "verdict": "PASS",
+        "diffKeys": 3,
+        "allowed": 4
+      },
+      "P3": {
+        "verdict": "PASS",
+        "diffKeys": 3,
+        "allowed": 4
+      }
+    },
+    "e41Audit": {
+      "ok": true,
+      "totalFlagOverlap": 0,
+      "totalFlagDoglegViolations": 0,
+      "totalCapPolarityViolations": 0,
+      "totalInternalShortViolations": 0,
+      "actualNc": [
+        "J1.A8",
+        "J1.B8",
+        "SW1.1",
+        "SW1.3",
+        "SW2.1",
+        "SW2.3"
+      ]
+    },
+    "l079AuditAfter": {
+      "totalErrors": 0
+    },
+    "l079AuditBefore": {
+      "totalErrors": 20
+    },
+    "offlineStaticPreflight": {
+      "clusters": 9,
+      "errors": 0,
+      "note": "all 9 regenerated apply specs pass JS preflight (0 errors, 1 pre-existing cosmetic warning on c11)"
+    },
+    "renderShots": [
+      "shots/e42-P1.png",
+      "shots/e42-P2.png",
+      "shots/e42-P3.png",
+      "shots/e42-P4.png"
+    ],
+    "visualInspection": "pass (centred cap grounds, decoupling caps left of U1 with default fonts, LED_USER label clear, symmetric switch template, EN/IO9 labels right of branch)",
+    "pythonTests": "297 tests OK (L-079 round; no code changes after)",
+    "nodeTests": "preflight.test.cjs PASS"
+  },
+  "changedPagesNotes": {
+    "P1": [
+      "c12 g_in_gnd Ground 190,550 -> 240,550; 2 horizontal segs",
+      "c12 g_out_gnd 4-seg dogleg -> 2 horizontal segs at y=560; Ground 740,530 -> 620,560",
+      "C1/C2 Designator+Name fontSize 6.75 -> null; Name valueVisible true at 235,560 / 615,570",
+      "new wire auto Names hidden"
+    ],
+    "P2": [
+      "C5@(120,265)/C6@(160,265) rot270, pin1 y=285 same as U1.1; +3V3 bus 80..280 @y285, Power@(80,285) rot0; GND@(140,245)",
+      "SW1.2=EN SW1.4=GND SW2.2=IO9 SW2.4=GND; SW1.1/SW1.3/SW2.1/SW2.3 NC",
+      "EN tree 6 segs with junctions at (330,590)&(330,520); EN label (360,590)",
+      "IO9 tree 4 segs junction (330,640); IO9 label (360,640)",
+      "SW1.4->Ground@(200,560), SW2.4->Ground@(200,660) horizontal right 40",
+      "hide SW1/SW2 Name (=Manufacturer Part) display",
+      "annotation notes updated (P2 items 2,4)"
+    ],
+    "P3": [
+      "LED_USER label 290,560 -> 270,560"
+    ],
+    "P4": [
+      "NC note text updated (1/3 NC, 2/4 connected)"
+    ]
+  }
+}

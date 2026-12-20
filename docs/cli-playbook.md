@@ -1853,3 +1853,25 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - **实现落点**：`scripts/lib/preflight.js` 导出 `assertLabelClearance` / `assertCapGroundRow` / `assertDecouplingCapSide` / `assertInternalShortRepresentative` / `assertDefaultFont` / `assertSwitchNetStyle`（AGENTS 19 ⑯~㉑、约束 22）；`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入 `normalize_and_validate`（⑳ 字号归一仅在真实 EDA apply 侧；`selection_to_wiring.py` 标签净空筛选+同排电容前置并重生成示例，全量 297 OK）；`cluster-apply.src.js` 静态接 ㉑，KEEP/postSave 调 `assertDefaultFont`，CREATE 6a 字号归一并在失败时 `ATTR_FONT_NORMALIZE_FAILED` 中止不 save；`cluster-generator.src.js` 模板注释同步；示例已重生成。
 - **验证读数**：对 C3 旧规格离线复判新增 15 errors：`c12` 3（CAP_GND_FLAG_NOT_CENTERED×2、CAP_GND_NODE_DOGLEG×1）、`c21` 3（FLAG_NOT_CENTERED×1、DECOUPLING_CAP_WRONG_SIDE×2）、`c22` 7（INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST×4、SWITCH_NET_APPROACH_AGAINST_NET×2、SWITCH_NET_LABEL_SIDE_INCONSISTENT×1）、`c33` 2（TEXT_OVERLAPS_PIN + TEXT_OVERLAPS_COMPONENT）；其余 5 簇 0。Node preflight PASS；Python 全量 297 tests OK（示例重生成后；新增 C3 旧簇规格静态镜像回归）。证据 `design/esp32c3-minimal/review/l079-readability-findings.json`；新增只读活页审计 `scripts/audit/esp32c3-l079-probe.js` + `esp32c3_l079_audit.py` 对实时工程读数 `l079-live-audit.json` 共 20 条（含 6 条 `ATTR_FONT_NOT_DEFAULT` 与附带发现 3 条 `VALUE_TEXT_HIDDEN`：C1/C2/C5 的 `Name=={Value}` 但 `valueVisible=false`）。
 - **边界/下一步**：真实 C3 工程、`gen_esp32c3_minimal.py`、clusters/expected-netmap、`esp32c3_e41_audit.py` 均未改；登记 **E42/B-21（未开始·不自动执行）**。整改时需同步：① 选右侧代表脚（SW1.2/SW1.4/SW2.2/SW2.4 入网，1/3 改 NC）并更新 `EXPECTED_NC`/netMap；② C5/C6 移到 U1 左侧同高 y=285 时避让现有 x=220 左侧标签列；③ 机判近似 bbox/rot90/270 仍为估算，最终须重开快照+DRC+gate+独立审计+渲染目检。**本轮规范/脚本修复≠C3 工程已修**。
+
+
+---
+
+**P89 · E42 七项可读性整改实做：就地改真实工程的方法与踩坑（2026-12-20，L-081）★在原工程就地修★渲染目检不可省**
+
+- **背景**：用户批准 E42 并要求“备份完后直接在原工程里面改”。备份：整目录 `design/backups/esp32c3-pre-e42/`（9 文件 / 1,277,452 B，与源一致）；用的是 A 机 GUI 会话（`lceda-pro session list` 中 origin=user 的会话可 `invoke`；新开 headless 会因同工程已开窗口而 `waitForDocumentReady=false`）。
+- **就地改的 API 组合（实测 2026-12-20，eda 上）**：
+  - 删 WIRE：`eda.sch_SourcePrimitiveWire.remove({projectId, schematicName:'Schematic1', pageName, primitiveId: wireId})` → `{ok:true,value:{primitiveId}}`；`sch_PrimitiveWire` 上没有 remove。删后 600ms 重读 `getAll()` 确认消失。
+  - 建 WIRE：`eda.sch_PrimitiveWire.create(segments, net)`（同 template）→ 返回新 id 字符串；源 LINE 需 `getDocumentSource('active')` 复查（y 取负）。
+  - 删 netflag：`eda.sch_SourcePrimitiveComponent.remove({projectId,schematicName,pageName,primitiveId:flagId})`（`modify` 不支持 netflag）；建：`eda.sch_PrimitiveComponent.createNetFlag(type,net,x,y,rot,false)` → 之后必须 `sch_PrimitiveAttribute.modify(nameAttrId,{valueVisible:true})` 才显示 Name（Ground 也一样）。
+  - 移器件：`eda.sch_SourcePrimitiveComponent.update({projectId,schematicName,pageName,primitiveId,x,y})` → ok；**属性 (Designator/Name) 的 x/y 随动**（C5 (300,120)→(140,265) 时 Designator 自动 (315,120)→(155,265)），必要时再显式 modify 到目标锚点。
+  - 属性：`eda.sch_PrimitiveAttribute.modify(id,{fontSize:null,valueVisible:true,x,y})` 可一次设好；但 `alignMode:null` **不生效**（6.75 的 C1/C2 Name 原 alignMode=3 设 null 后仍=3）。字号 6.75→null 后渲染字号与 C3/C4 默认一致（见 e42-P1/P2）。
+  - NC：`eda.sch_SourcePin.setNoConnect({projectId, schematicName, pageName, primitiveId:compId, pinId:'<compId>-<pinSuffix>', noConnect:true|false})`；用 `getAllPinsByPrimitiveId(compId)` 的 `p.primitiveId`（已是全串）。改 NC 前先设旧代表脚 false 再建线。
+  - 页内说明文字：`eda.sch_PrimitiveText.getAll()`（`content` 字段）→ `eda.sch_PrimitiveText.modify(id,{content})`；改后必须渲染看是否跑出页面边界。
+- **踩坑（DRC 0 / 机判 0 仍存在，全部由 renderRegion 目检抓到）**：
+  1. **新建 WIRE 的自动 Name 默认 `valueVisible=true`**（GND 线在锚点处多画一个 "GND"，P1 snapshot labels 32→36 才发现；实测 probes 的 attrs parent=wire 可见）。除带标签的组外，创建后必须 `modify(nameAttrId,{valueVisible:false})`。修复脚本 `esp32c3-e42-fix-p1-names.js`。
+  2. **C6 的 `100nF`（5 字符≈23 宽）在 x=180 时文字框 195→218，紧贴 x=220 的 IO5 标签**（4.6 宽/字符模型，只差 2 单位）→ C5/C6 整体再左移 20 到 x=120/160（C6 Name 175→198，净空 22）。
+  3. **右接 GND 符号位置**：SW1.4 从 (160,560) 向右 40 到 Ground@(200,560) 时符号压按键型号文字 `TS-1187A-B-A-B`（Name attr @(130,550)，15 字符 → x≈130..199）；改 x=240 时 GND Name 文字 (240,535) 撞 R7 的 `+3V3` 文字（约 222..246）；改向下 (160,540) 走线又穿过型号文字。最终：**隐藏 SW1/SW2 的 Name（valueVisible=false，值保留）+ 右接 Ground@(200,560)/(200,660)**。同时把 SW1 Designator y 605↔595 的试验复位到 605。
+  4. **说明文字加长会溢出页面**：P2 设计说明第 4 条改长后行尾被页边界截断（renderRegion 可见）；压回到与原句等长（21 字符后缀）“走线接 2/4 脚，1/3 脚显式 NC。”才完整显示。
+- **验收口径**：每页修完立刻 `snapshot.js`/`wire-audit.js`/`wire-graph-audit.js`/`check-coincide.js`（带 pageUuid+projectId args；PowerShell 传 JSON 用 `'{\"tag\":\"...\"}'` 反斜杠转义，否则 INVALID_ARGS），再 `round-accept.py --max-drc 0 --allow-net-diff 4`（本轮 diffKeys=3 均为 SW 代表脚迁移）、`esp32c3_l079_probe.js + esp32c3_l079_audit.py`（20→0）、`esp32c3_e41_audit.py`（EXPECTED_NC 更新为新 6 个）、`renderRegion` 目检 e42-P1..P4。
+- **边界**：未做关闭重开复核（GUI 用户会话保持打开）；只改原理图数据；E41 审计的 EXPECTED_NC 已同步；`scripts/audit/esp32c3_l079_audit.py` 的 VALUE_TEXT_HIDDEN 现只针对 `={Value}`（型号 `={Manufacturer Part}` 允许隐藏）。

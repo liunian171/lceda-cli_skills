@@ -148,7 +148,7 @@
     {
       "wire": "g_led_user",
       "net": "LED_USER",
-      "x": 290,
+      "x": 270,
       "y": 560,
       "rot": 0
     }

@@ -500,3 +500,8 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 **已沉淀（本轮，不属 E42）**：共享 preflight ⑯~㉑、`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入（`selection_to_wiring.py` 增标签净空筛选+同排电容前置，重生成 ldo-led/simple/unroutable 示例）、`cluster-apply.src.js` 字号归一/回读与断言接入、generator 模板注释、示例重生成；AGENTS 19/22、generic v1.4、P88、L-079、执行表 §24。Node preflight PASS、Python **297 OK**；真实工程与离线 C3 规格均未改。
 **出处**：`design/esp32c3-minimal/review/l079-readability-findings.json`（机判 15 条明细）、`docs/log.md` L-079、`docs/cli-playbook.md` P88。
 **引出待解决流程**：**E42 · ESP32-C3 七项可读性整改（离线 gen/clusters/expected-netmap + 真实工程重建与四页验收）**。状态：**未开始 · 不自动执行**，等用户明确批准后再执行；本轮未授权修改真实 `.eprj3` 或审计基线。
+
+
+### B-21 关闭记录（2026-12-20 L-081 / E42 已完成）
+
+用户批准后 E42 已执行完成（真实工程就地整改 + 离线规格/示例/审计同步）：四页 DRC 0、netMap 与 expected 逐键一致、round-accept P1–P3 PASS、wire-audit/graph/coincide 0、E41 语义审计 ok（NC 改为 SW1.1/SW1.3/SW2.1/SW2.3）、L-079 活页审计 20→**0**、渲染 `shots/e42-P{1..4}.png` 目检通过。整改前备份 `design/backups/esp32c3-pre-e42/`；终态与证据见 `design/esp32c3-minimal/README.md`、`design/esp32c3-minimal/evidence/e42-final/`、`docs/log.md` L-081、`docs/cli-playbook.md` P89。**剩余边界**：未做关闭重开独立复核（GUI 用户窗口保持打开）；PCB/热/EMC/制造不在本轮。

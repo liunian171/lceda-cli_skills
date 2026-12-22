@@ -1,0 +1,49 @@
+{
+  "components": 31,
+  "pads": 121,
+  "board": {
+    "minX": 0,
+    "minY": 0,
+    "maxX": 25.4,
+    "maxY": 49.8
+  },
+  "holes": [
+    {
+      "id": "H1",
+      "x": 2.9997,
+      "y": 2.9997,
+      "min_gap_mm": 1.778,
+      "nearest": [
+        "R1",
+        "1",
+        "CC1"
+      ]
+    },
+    {
+      "id": "H2",
+      "x": 22.4003,
+      "y": 2.9997,
+      "min_gap_mm": 1.778,
+      "nearest": [
+        "R2",
+        "1",
+        "CC2"
+      ]
+    }
+  ],
+  "min_pad_to_edge_mm": 0.302,
+  "min_pad_to_edge_ref": {
+    "ref": "R10",
+    "pin": "1"
+  },
+  "min_intercomponent_pad_gap_mm": 0.216,
+  "min_gap_pair": [
+    "J1.2",
+    "GND",
+    "D6.2",
+    "GND"
+  ],
+  "overlapping_pad_pairs": 0,
+  "pairs_under_0_15mm": 0,
+  "note": "G4a-v5+ESD D2-D6 actual readback 31 comps/121 pads; same-layer pads only; D5/D6 Bottom near J1"
+}

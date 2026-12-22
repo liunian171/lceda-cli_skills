@@ -1,6 +1,6 @@
 # Arduino UNO R3 最小系统板 —— 开源 skill 实验报告
 
-> 实验：仅依据开源仓库 `D:\666Workplace\_opensource-skill\lceda-layout-skill`（`skills/lceda-sch-rules`）的规范文档与体检脚本，在**独立隔离的 lceda-pro 会话**中从零创建并绘制原理图。
+> 实验：仅依据开源仓库 `D:\开源项目\开源仓库\lceda-layout-skill`（`skills/lceda-sch-rules`）的规范文档与体检脚本，在**独立隔离的 lceda-pro 会话**中从零创建并绘制原理图。
 > 隔离约束：全程未读取 `D:\666Workplace\LCEDA-Pro\`，未改动任何现有工程，未使用 `77d9d02c` 会话。
 > 生成日期：2026-12-19
 
@@ -72,7 +72,7 @@
 被检文件：从最终保存态的 `export/UNO_R3_b02.epru` 工程包内解出的 `.epru` 负载（含 22 个 SYMBOL 文档 + SCH_PAGE），按页名规范落盘为 `export/check_b02_final/1_UNO_R3.esch2`（930 804 B）。
 
 ```text
-$ python D:\666Workplace\_opensource-skill\lceda-layout-skill\skills\lceda-sch-rules\scripts\check_sch_rules.py export/check_b02_final/1_UNO_R3.esch2
+$ python D:\开源项目\开源仓库\lceda-layout-skill\skills\lceda-sch-rules\scripts\check_sch_rules.py export/check_b02_final/1_UNO_R3.esch2
 [FAIL] 1_UNO_R3: 2 ERROR(s), 4 WARN(s)
   ERROR [SCH-SH-03] Box [455,1140]x[-785,-470] overlaps A4 title block (X>=460.0, Y<=190.0) [SCH-AP-01]
   ERROR [SCH-SH-03] Box [455,1140]x[-455,-230] overlaps A4 title block (X>=460.0, Y<=190.0) [SCH-AP-01]

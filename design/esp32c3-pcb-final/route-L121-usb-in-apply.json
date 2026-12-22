@@ -1,0 +1,579 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 30,
+   "arcs": 15,
+   "vias": 6
+  },
+  "preserved": {
+   "lines": 8,
+   "arcs": 6,
+   "vias": 0
+  },
+  "vias": [
+   {
+    "net": "USB_DP_IN",
+    "x": 13.449,
+    "y": 7.1,
+    "tag": "DP connector",
+    "id": "7cc742a719df3b16"
+   },
+   {
+    "net": "USB_DP_IN",
+    "x": 24.75,
+    "y": 39.698,
+    "tag": "DP R3.1",
+    "id": "2c461f5fd01e3c83"
+   },
+   {
+    "net": "USB_DP_IN",
+    "x": 9.576,
+    "y": 9.65,
+    "tag": "DP D3.1/C8 branch",
+    "id": "067a58dadf5df5f6"
+   },
+   {
+    "net": "USB_DP_IN",
+    "x": 10.5,
+    "y": 11.95,
+    "tag": "DP C8.1",
+    "id": "0d3e977b97320c95"
+   },
+   {
+    "net": "USB_DM_IN",
+    "x": 11.951,
+    "y": 7.1,
+    "tag": "DM connector",
+    "id": "ff045ddd7bfab97f"
+   },
+   {
+    "net": "USB_DM_IN",
+    "x": 24.75,
+    "y": 36.695,
+    "tag": "DM R4.1",
+    "id": "53c094025330ccf4"
+   }
+  ],
+  "created": [
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "9a3e39dfdda1dd21",
+     "0d40abb99402f48f",
+     "63d31eeb167e3b40"
+    ],
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "2add888ff5c9231c"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "7caf35d122af5dff"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "dda5e5ac3656c8b1"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "3d50a5c9a4569834"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 2,
+    "width": 0.2,
+    "ids": [
+     "3f7d9b36c6145170",
+     "d34bf5c76fe81f22",
+     "e806a86fa46481da",
+     "f25ee1b025108ff2",
+     "ed36ec2f4e04e2ca",
+     "1bba257c21e698c7",
+     "16ec572f555a001c",
+     "1fb31096d8a08079",
+     "e8200a339db9b40c",
+     "618f19e696e795ff",
+     "de88e5b284dfe4dc",
+     "a46de2987182f839",
+     "3d4781134633f1b7"
+    ],
+    "lines": 7,
+    "arcs": 6
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 2,
+    "width": 0.2,
+    "ids": [
+     "245a508aa86dc68b",
+     "f102b7a0cc63bd75",
+     "be8ab2e304f7fdc1",
+     "7cea157ac69c45f3",
+     "a122bc134886f476"
+    ],
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 2,
+    "width": 0.2,
+    "ids": [
+     "8d3483f8f64c4cfb",
+     "69afa15e0e9bbfe4",
+     "5305c8b608b6913e"
+    ],
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "2da7a5320e962379",
+     "bf1c1522a7493537",
+     "b35914a9215c378a",
+     "4567186180566223",
+     "9b07d5b2c7a87a3f"
+    ],
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "692b996045f798f3"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "f1f124ff8e6d05bd"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "322f644f16d22bf9",
+     "1b7977e9935fa6d6",
+     "bfc8d2e84a8f2801",
+     "0e011399bf85be71",
+     "b2b4c81f509fd335",
+     "2d951774e156575f",
+     "da3685163a256dd7"
+    ],
+    "lines": 4,
+    "arcs": 3
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "eff6e3895d6721f1"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 2,
+    "width": 0.2,
+    "ids": [
+     "69bf192d72d196e3",
+     "ee37cc53ae45839b",
+     "6db304ee80664c4e",
+     "dce82baf50526aeb",
+     "7823927338fca0c1",
+     "9ba3fc0bfca69c12",
+     "dbf436d662dc3c9d",
+     "5ea893ccfa0de983",
+     "b6c8e63298631618"
+    ],
+    "lines": 5,
+    "arcs": 4
+   }
+  ],
+  "compiled": [
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0.2,
+    "pts": [
+     [
+      12.451,
+      6.015
+     ],
+     [
+      12.451,
+      6.9
+     ],
+     [
+      13.449,
+      6.9
+     ]
+    ],
+    "totalLen": 1.797159,
+    "note": "A6 fanout joins B6→via"
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0,
+    "pts": [
+     [
+      13.449,
+      6.015
+     ],
+     [
+      13.449,
+      7.1
+     ]
+    ],
+    "totalLen": 1.085,
+    "note": "B6 to connector via"
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0,
+    "pts": [
+     [
+      9.576,
+      8.801
+     ],
+     [
+      9.576,
+      9.65
+     ]
+    ],
+    "totalLen": 0.849,
+    "note": "D3.1 to tap via"
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0,
+    "pts": [
+     [
+      10.5,
+      11.1
+     ],
+     [
+      10.5,
+      11.95
+     ]
+    ],
+    "totalLen": 0.85,
+    "note": "C8.1 DNP reserve to tap via"
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0,
+    "pts": [
+     [
+      23.95,
+      39.698
+     ],
+     [
+      24.75,
+      39.698
+     ]
+    ],
+    "totalLen": 0.8,
+    "note": "R3.1 right-side stub to via"
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 2,
+    "w": 0.2,
+    "r": 0.2,
+    "pts": [
+     [
+      13.449,
+      7.1
+     ],
+     [
+      24.2,
+      7.1
+     ],
+     [
+      24.2,
+      22
+     ],
+     [
+      23.02,
+      22
+     ],
+     [
+      23.02,
+      27
+     ],
+     [
+      24.2,
+      27
+     ],
+     [
+      24.2,
+      39.698
+     ],
+     [
+      24.75,
+      39.698
+     ]
+    ],
+    "totalLen": 45.743956,
+    "note": "input trunk x24.20 parallel to DM x24.75 (.55mm pitch); compact left-side phase/length tune bump, then R3.1 via"
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 2,
+    "w": 0.2,
+    "r": 0.2,
+    "pts": [
+     [
+      13.449,
+      7.1
+     ],
+     [
+      13.449,
+      8
+     ],
+     [
+      9.576,
+      8
+     ],
+     [
+      9.576,
+      9.65
+     ]
+    ],
+    "totalLen": 6.251319,
+    "note": "ESD/reserve branch leaves connector via upward then left"
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 2,
+    "w": 0.2,
+    "r": 0.15,
+    "pts": [
+     [
+      9.576,
+      9.65
+     ],
+     [
+      9.576,
+      11.95
+     ],
+     [
+      10.5,
+      11.95
+     ]
+    ],
+    "totalLen": 3.159619,
+    "note": "D3/C8 tap link"
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0.2,
+    "pts": [
+     [
+      11.951,
+      6.015
+     ],
+     [
+      11.951,
+      5
+     ],
+     [
+      12.949,
+      5
+     ],
+     [
+      12.949,
+      6.015
+     ]
+    ],
+    "totalLen": 2.856319,
+    "note": "B7/A7 underside copy tie"
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0,
+    "pts": [
+     [
+      11.951,
+      6.015
+     ],
+     [
+      11.951,
+      7.1
+     ]
+    ],
+    "totalLen": 1.085,
+    "note": "B7 to connector via"
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0,
+    "pts": [
+     [
+      11.676,
+      8.801
+     ],
+     [
+      11.951,
+      7.1
+     ]
+    ],
+    "totalLen": 1.723086,
+    "note": "D4.1 branch to connector via"
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0.15,
+    "pts": [
+     [
+      13.5,
+      11.1
+     ],
+     [
+      12.95,
+      11.1
+     ],
+     [
+      12.95,
+      9.5
+     ],
+     [
+      11.676,
+      9.5
+     ],
+     [
+      11.676,
+      8.801
+     ]
+    ],
+    "totalLen": 3.929858,
+    "note": "C9.1 DNP reserve routes around D4 GND pad to D4.1"
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "w": 0.2,
+    "r": 0,
+    "pts": [
+     [
+      23.95,
+      36.695
+     ],
+     [
+      24.75,
+      36.695
+     ]
+    ],
+    "totalLen": 0.8,
+    "note": "R4.1 right-side stub to via"
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 2,
+    "w": 0.2,
+    "r": 0.32,
+    "pts": [
+     [
+      11.951,
+      7.1
+     ],
+     [
+      11.951,
+      2.9
+     ],
+     [
+      18,
+      2.9
+     ],
+     [
+      18,
+      4.4
+     ],
+     [
+      24.75,
+      4.4
+     ],
+     [
+      24.75,
+      36.695
+     ]
+    ],
+    "totalLen": 50.244619,
+    "note": "DM trunk: drops below connector, sweeps around H2 clearance, runs parallel to DP at x24.75"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 42,
+   "arcs": 25,
+   "vias": 6
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 12641
+}

@@ -1,0 +1,30 @@
+{
+ "USB输入与串口.esch2": {
+  "bytes": 1119519,
+  "mtime": "2026-12-23 01:44:21",
+  "sha256": "39d92fd902737a666c496427a032c7fc0a0192a36601057b8d5de6512609095a",
+  "validate_ok": true,
+  "rc": 0
+ },
+ "电源与复位指示.esch2": {
+  "bytes": 850191,
+  "mtime": "2026-12-23 01:44:54",
+  "sha256": "c2e5ae054d1d07ab72e129bd74d2cfe6bc1d04db4483c0dcde2b9e0e510f16a9",
+  "validate_ok": true,
+  "rc": 0
+ },
+ "主控晶振排针.esch2": {
+  "bytes": 1219568,
+  "mtime": "2026-12-23 01:45:16",
+  "sha256": "5a4c184da9cc1329de58ac51c6a7c0c246d4c336d49e1109582b3e0fe7214245",
+  "validate_ok": true,
+  "rc": 0
+ },
+ "项目明细表.esch2": {
+  "bytes": 89379,
+  "mtime": "2026-12-22 01:59:04",
+  "sha256": "06c19b0cf14252738e82287ce4e8dce76caf3410e0061c04408332a670af5e9f",
+  "validate_ok": true,
+  "rc": 0
+ }
+}

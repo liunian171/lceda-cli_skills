@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-e48-apply",
+  "page": "P1",
+  "ts": "2026-12-22T13:19:05.544Z",
+  "errors": [],
+  "steps": [
+   "shiftFrame P1c1: groups=24 comps=7 flags=15 texts=1 dx=0 dy=-110",
+   "shiftFrame P1c1: after comps=38 wires=41 groups=41",
+   "shiftFrame P1c2: groups=17 comps=8 flags=7 texts=1 dx=-25 dy=-90",
+   "shiftFrame P1c2: after comps=38 wires=41 groups=41",
+   "P1 C10 moved to 110,550; groups c3fd7b5d27b14622,d93dbddeeb8ca622",
+   "P1 C11=990,305 C6=1060,305 rail=e066003686a5cd6b c11gnd=829202d23ab7e735 c6gnd=b8ecd80004cc4c7c",
+   "P1 hidden special wire Name count=7",
+   "P1 fontSize null ops=2"
+  ],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "pageName": "USB输入与串口",
+  "before": {
+   "comps": 38,
+   "wires": 41,
+   "groups": 41,
+   "attrs": 1041
+  },
+  "after": {
+   "comps": 38,
+   "wires": 41,
+   "groups": 41,
+   "attrs": 1041
+  },
+  "drc": [],
+  "save": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 80019
+}

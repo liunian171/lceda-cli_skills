@@ -1,0 +1,172 @@
+{
+ "ok": true,
+ "value": {
+  "created": [
+   {
+    "id": "346499c7cd0114e9",
+    "text": "EXT_5V",
+    "layer": 4
+   },
+   {
+    "id": "6e87eb05637a4c60",
+    "text": "+3V3",
+    "layer": 4
+   },
+   {
+    "id": "36711f76e58a2cf3",
+    "text": "GND",
+    "layer": 4
+   },
+   {
+    "id": "6d961258743c1329",
+    "text": "EN",
+    "layer": 4
+   },
+   {
+    "id": "ab95815649e06989",
+    "text": "IO0",
+    "layer": 4
+   },
+   {
+    "id": "96d3743da4482498",
+    "text": "IO1",
+    "layer": 4
+   },
+   {
+    "id": "d8095d6e49ec13e4",
+    "text": "IO2",
+    "layer": 4
+   },
+   {
+    "id": "e341271566048bcc",
+    "text": "IO3",
+    "layer": 4
+   },
+   {
+    "id": "612622fb0fe778e7",
+    "text": "IO4",
+    "layer": 4
+   },
+   {
+    "id": "c26a343b2104be39",
+    "text": "GND",
+    "layer": 4
+   },
+   {
+    "id": "ba136c967f6517ba",
+    "text": "IO5",
+    "layer": 4
+   },
+   {
+    "id": "ba559b89636d22b9",
+    "text": "IO6",
+    "layer": 4
+   },
+   {
+    "id": "454ddd2fedff28d9",
+    "text": "IO7",
+    "layer": 4
+   },
+   {
+    "id": "98d82277cfde3d2f",
+    "text": "IO8",
+    "layer": 4
+   },
+   {
+    "id": "6c0a8b63522d4ca0",
+    "text": "IO9",
+    "layer": 4
+   },
+   {
+    "id": "3c489aeec16f91cc",
+    "text": "IO10",
+    "layer": 4
+   },
+   {
+    "id": "e2b58adac84e1d55",
+    "text": "RXD",
+    "layer": 4
+   },
+   {
+    "id": "fe8c2bb0b91da078",
+    "text": "TXD",
+    "layer": 4
+   },
+   {
+    "id": "119f5a04be428d74",
+    "text": "J2",
+    "layer": 4
+   },
+   {
+    "id": "e2336d8a709317bc",
+    "text": "J3",
+    "layer": 4
+   },
+   {
+    "id": "b7667083c2d61319",
+    "text": "PWR",
+    "layer": 3
+   },
+   {
+    "id": "c921db551150b380",
+    "text": "USER",
+    "layer": 3
+   },
+   {
+    "id": "cbed2d3ea0b73bc3",
+    "text": "RESET",
+    "layer": 3
+   },
+   {
+    "id": "120bb110f20d6979",
+    "text": "BOOT",
+    "layer": 3
+   },
+   {
+    "id": "0a780d51b1175bb8",
+    "text": "ESP32-C3 MINI",
+    "layer": 4
+   },
+   {
+    "id": "45ee141c4417edf1",
+    "text": "REV A  2026-12-22",
+    "layer": 4
+   },
+   {
+    "id": "dbe570defbb41567",
+    "text": "SW1 RESET/EN  SW2 BOOT/IO9",
+    "layer": 4
+   },
+   {
+    "id": "0fc75356cdcb7565",
+    "text": "LED1 PWR  LED2 USER/IO3",
+    "layer": 4
+   },
+   {
+    "id": "8ab8c6b078b5904a",
+    "text": "EXT_5V INPUT MAX 5.25V",
+    "layer": 4
+   },
+   {
+    "id": "b10d2fe8cc697f6c",
+    "text": "USB OR EXT_5V: D7/D8 ORing",
+    "layer": 4
+   },
+   {
+    "id": "152c36725c63a480",
+    "text": "C8/C9 10pF DNP USB SHUNT",
+    "layer": 4
+   },
+   {
+    "id": "501d4a8af8be1f05",
+    "text": "BOOT: HOLD IO9=L, PRESS RESET",
+    "layer": 4
+   }
+  ],
+  "errors": [],
+  "count": 32,
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 4637
+}

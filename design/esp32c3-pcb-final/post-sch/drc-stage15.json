@@ -1,0 +1,722 @@
+{
+ "ok": true,
+ "value": {
+  "pours": [
+   {
+    "id": "c7370df7a12f8977",
+    "layer": 15,
+    "net": "GND",
+    "fills": 23
+   },
+   {
+    "id": "9fecc5778017efd1",
+    "layer": 16,
+    "net": "+3V3",
+    "fills": 5
+   },
+   {
+    "id": "cb899a28721029ee",
+    "layer": 1,
+    "net": "GND",
+    "fills": 82
+   },
+   {
+    "id": "18d0900c471fb398",
+    "layer": 2,
+    "net": "GND",
+    "fills": 23
+   },
+   {
+    "id": "fed87a8ef522eb69",
+    "layer": 15,
+    "net": "GND",
+    "fills": 21
+   },
+   {
+    "id": "ee59ac1b380730a2",
+    "layer": 15,
+    "net": "GND",
+    "fills": 21
+   },
+   {
+    "id": "f6e74e71ed6942e6",
+    "layer": 15,
+    "net": "GND",
+    "fills": 21
+   }
+  ],
+  "drc": [
+   {
+    "name": "Clearance Error",
+    "list": [
+     {
+      "name": "Copper Region(Filled) to Via",
+      "list": [
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Via",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Via",
+         "suffix": "(USB_DP_IN): e213"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err0",
+          "position": {
+           "x": 33.08388129651598,
+           "y": 26.360701611183543
+          },
+          "name": "copperThickness1oz",
+          "obj1": "e3366f57c8b926ec",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "e017b0677333056a",
+          "obj2Type": "Via",
+          "minDistance": 0,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DP_IN): e213"
+         }
+        },
+        "objs": [
+         "e3366f57c8b926ec",
+         "e017b0677333056a"
+        ],
+        "globalIndex": "err0",
+        "pos": {
+         "x": 33.08388129651598,
+         "y": 26.360701611183543
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Via",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Via",
+         "suffix": "(USB_DP_IN): e213"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err2",
+          "position": {
+           "x": 34.84252,
+           "y": 27.16535
+          },
+          "name": "copperThickness1oz",
+          "obj1": "ad7ffa874b35c2d0",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "e017b0677333056a",
+          "obj2Type": "Via",
+          "minDistance": 0,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DP_IN): e213"
+         }
+        },
+        "objs": [
+         "ad7ffa874b35c2d0",
+         "e017b0677333056a"
+        ],
+        "globalIndex": "err2",
+        "pos": {
+         "x": 34.84252,
+         "y": 27.16535
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Via",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Via",
+         "suffix": "(USB_DP_IN): e214"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err4",
+          "position": {
+           "x": 69.09449000000001,
+           "y": 28.34646
+          },
+          "name": "copperThickness1oz",
+          "obj1": "ad7ffa874b35c2d0",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "5b74441bd74a02fa",
+          "obj2Type": "Via",
+          "minDistance": 0,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DP_IN): e214"
+         }
+        },
+        "objs": [
+         "ad7ffa874b35c2d0",
+         "5b74441bd74a02fa"
+        ],
+        "globalIndex": "err4",
+        "pos": {
+         "x": 69.09449000000001,
+         "y": 28.34646
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Via",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Via",
+         "suffix": "(USB_DP_IN): e214"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0.221mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err6",
+          "position": {
+           "x": 67.32879345555997,
+           "y": 26.87094650776151
+          },
+          "name": "copperThickness1oz",
+          "obj1": "8c8e2643ecc6103c",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "5b74441bd74a02fa",
+          "obj2Type": "Via",
+          "minDistance": 0.8708405142902729,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DP_IN): e214"
+         }
+        },
+        "objs": [
+         "8c8e2643ecc6103c",
+         "5b74441bd74a02fa"
+        ],
+        "globalIndex": "err6",
+        "pos": {
+         "x": 67.32879345555997,
+         "y": 26.87094650776151
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Via",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Via",
+         "suffix": "(USB_DM_IN): e215"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err7",
+          "position": {
+           "x": 38.77953000000001,
+           "y": 29.52756
+          },
+          "name": "copperThickness1oz",
+          "obj1": "ad7ffa874b35c2d0",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "a6a348f8a2524084",
+          "obj2Type": "Via",
+          "minDistance": 0,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DM_IN): e215"
+         }
+        },
+        "objs": [
+         "ad7ffa874b35c2d0",
+         "a6a348f8a2524084"
+        ],
+        "globalIndex": "err7",
+        "pos": {
+         "x": 38.77953000000001,
+         "y": 29.52756
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Via",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Via",
+         "suffix": "(USB_DM_IN): e216"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err9",
+          "position": {
+           "x": 71.85039,
+           "y": 16.535429999999998
+          },
+          "name": "copperThickness1oz",
+          "obj1": "ad7ffa874b35c2d0",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "c5bbc6ea26bfd6a3",
+          "obj2Type": "Via",
+          "minDistance": 0,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DM_IN): e216"
+         }
+        },
+        "objs": [
+         "ad7ffa874b35c2d0",
+         "c5bbc6ea26bfd6a3"
+        ],
+        "globalIndex": "err9",
+        "pos": {
+         "x": 71.85039,
+         "y": 16.535429999999998
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via"
+       }
+      ],
+      "count": 6,
+      "title": [
+       "Copper Region(Filled)",
+       "to",
+       "Via",
+       "(6)"
+      ],
+      "visible": true
+     },
+     {
+      "name": "Copper Region(Filled) to Hole",
+      "list": [
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Hole",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Hole",
+         "suffix": "(USB_DP_IN): e213"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0.04mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err1",
+          "position": {
+           "x": 33.22038277790959,
+           "y": 26.502536966710124
+          },
+          "name": "copperThickness1oz",
+          "obj1": "e3366f57c8b926ec",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "e017b0677333056a",
+          "obj2Type": "Hole",
+          "minDistance": 0.1587056693087323,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15,
+           12
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DP_IN): e213"
+         }
+        },
+        "objs": [
+         "e3366f57c8b926ec",
+         "e017b0677333056a"
+        ],
+        "globalIndex": "err1",
+        "pos": {
+         "x": 33.22038277790959,
+         "y": 26.502536966710124
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Hole",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Hole",
+         "suffix": "(USB_DP_IN): e213"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err3",
+          "position": {
+           "x": 34.44882,
+           "y": 27.16535
+          },
+          "name": "copperThickness1oz",
+          "obj1": "ad7ffa874b35c2d0",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "e017b0677333056a",
+          "obj2Type": "Hole",
+          "minDistance": 0,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15,
+           12
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DP_IN): e213"
+         }
+        },
+        "objs": [
+         "ad7ffa874b35c2d0",
+         "e017b0677333056a"
+        ],
+        "globalIndex": "err3",
+        "pos": {
+         "x": 34.44882,
+         "y": 27.16535
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Hole",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Hole",
+         "suffix": "(USB_DP_IN): e214"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err5",
+          "position": {
+           "x": 68.70079,
+           "y": 28.34646
+          },
+          "name": "copperThickness1oz",
+          "obj1": "ad7ffa874b35c2d0",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "5b74441bd74a02fa",
+          "obj2Type": "Hole",
+          "minDistance": 0,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15,
+           12
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DP_IN): e214"
+         }
+        },
+        "objs": [
+         "ad7ffa874b35c2d0",
+         "5b74441bd74a02fa"
+        ],
+        "globalIndex": "err5",
+        "pos": {
+         "x": 68.70079,
+         "y": 28.34646
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Hole",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Hole",
+         "suffix": "(USB_DM_IN): e215"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err8",
+          "position": {
+           "x": 38.385830000000006,
+           "y": 29.52756
+          },
+          "name": "copperThickness1oz",
+          "obj1": "ad7ffa874b35c2d0",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "a6a348f8a2524084",
+          "obj2Type": "Hole",
+          "minDistance": 0,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15,
+           12
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DM_IN): e215"
+         }
+        },
+        "objs": [
+         "ad7ffa874b35c2d0",
+         "a6a348f8a2524084"
+        ],
+        "globalIndex": "err8",
+        "pos": {
+         "x": 38.385830000000006,
+         "y": 29.52756
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Copper Region(Filled) to Hole",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Copper Region(Filled)",
+         "suffix": "(GND): e0e0"
+        },
+        "obj2": {
+         "typeName": "Hole",
+         "suffix": "(USB_DM_IN): e216"
+        },
+        "layer": "GND Plane",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0mm",
+          "shouldBe": ">= 0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err10",
+          "position": {
+           "x": 71.45669,
+           "y": 16.535429999999998
+          },
+          "name": "copperThickness1oz",
+          "obj1": "ad7ffa874b35c2d0",
+          "obj1Type": "Copper Region(Filled)",
+          "obj2": "c5bbc6ea26bfd6a3",
+          "obj2Type": "Hole",
+          "minDistance": 0,
+          "clearance": 1,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           15,
+           12
+          ],
+          "obj1Suffix": "(GND): e0e0",
+          "obj2Suffix": "(USB_DM_IN): e216"
+         }
+        },
+        "objs": [
+         "ad7ffa874b35c2d0",
+         "c5bbc6ea26bfd6a3"
+        ],
+        "globalIndex": "err10",
+        "pos": {
+         "x": 71.45669,
+         "y": 16.535429999999998
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole"
+       }
+      ],
+      "count": 5,
+      "title": [
+       "Copper Region(Filled)",
+       "to",
+       "Hole",
+       "(5)"
+      ],
+      "visible": true
+     }
+    ],
+    "visible": true,
+    "count": 11,
+    "title": [
+     "Clearance Error",
+     "(11)"
+    ]
+   }
+  ]
+ },
+ "logs": [],
+ "durationMs": 1103
+}

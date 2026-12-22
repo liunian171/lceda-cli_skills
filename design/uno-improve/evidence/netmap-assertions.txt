@@ -1,0 +1,1 @@
+PASS: 38 nets/137 pins -> 40 nets/177 pins. Added nets: RX_LED, TX_LED, VBUS_FUSED, VBUS_IN. Removed: UD_P, UD_N (merged into USB_DP/USB_DN). Migrated J1.A4B9/B4A9 +5V->VBUS_IN; U2.5/U2.6 UD_P/UD_N->USB_DP/USB_DN; removed R1/R2 and SW1.2/SW1.4 canonical NC. All targeted member assertions passed.

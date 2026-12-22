@@ -1,0 +1,2 @@
+﻿
+{"ok":true,"value":{"saved":true,"out":[{"ref":"R8","x":1.46,"y":39.7,"rot":0,"ok":true},{"ref":"R10","x":1.46,"y":38.199,"rot":0,"ok":true},{"ref":"R9","x":24.201,"y":46.454,"rot":270,"ok":true},{"ref":"C4","x":17.93,"y":29.7,"rot":90,"ok":true},{"ref":"C6","x":1.49,"y":48.7,"rot":180,"ok":true},{"ref":"C7","x":1.513,"y":43.5,"rot":180,"ok":true},{"ref":"R5","x":1.25,"y":7.602,"rot":270,"ok":true},{"ref":"R6","x":24.15,"y":7.602,"rot":270,"ok":true}]},"logs":[],"durationMs":3885}

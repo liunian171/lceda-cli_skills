@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "value": {
+  "total": 0,
+  "byType": {},
+  "items": [],
+  "wireNets": [],
+  "emptyNetWires": []
+ },
+ "logs": [],
+ "durationMs": 1397
+}

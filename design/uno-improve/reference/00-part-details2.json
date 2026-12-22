@@ -1,0 +1,679 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "q": {
+    "kw": "NCP1117ST50T3G",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "1825d6c7bd2c4f0cadc2135eb14ac682",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"电源管理\",\"线性稳压器(LDO)\"]",
+    "ordinal": "0",
+    "name": "NCP1117ST50T3G",
+    "symbolName": "NCP1117ST50T3G",
+    "symbolUuid": "f71adbfbb07e4c3da103c129772dba35",
+    "footprintName": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+    "footprintUuid": "4c67a5ea5093482eb1aecdb8cf35b93c",
+    "model3DName": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+    "model3DUuid": "925194bf9823436183a3e0b978a8d076",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20221228/998A6CDBA04B10937B417CF228F14F07.jpg",
+    "description": "输出极性:正极;工作电压:20V;输出电压:5V;输出电流:1A;电源纹波抑制比(PSRR):61dB@(120Hz);输出类型:固定;",
+    "manufacturer": "onsemi(安森美)",
+    "manufacturerId": "NCP1117ST50T3G",
+    "supplier": "LCSC",
+    "supplierId": "C17314",
+    "otherProperty": "{\"LCSC Part Name\":\"5V 1A 20V\",\"Supplier Part\":\"C17314\",\"Manufacturer\":\"onsemi(安森美)\",\"Manufacturer Part\":\"NCP1117ST50T3G\",\"Supplier Footprint\":\"SOT-223\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/NCP1117ST50T3G/17999.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"f71adbfbb07e4c3da103c129772dba35\",\"Designator\":\"U?\",\"Footprint\":\"4",
+    "symbol": "{\"name\":\"NCP1117ST50T3G\",\"uuid\":\"f71adbfbb07e4c3da103c129772dba35\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SOT-223_L6.5-W3.5-P2.30-LS7.0-BR\",\"uuid\":\"4c67a5ea5093482eb1aecdb8cf35b93c\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30\",\"uuid\":\"925194bf9823436183a3e0b978a8d076\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "ADJ/GND",
+     "x": 50,
+     "y": -10,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "VOUT",
+     "x": 50,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "VIN",
+     "x": 50,
+     "y": 10,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "TAB",
+     "x": -45,
+     "y": 0,
+     "rot": 180,
+     "length": 20
+    }
+   ],
+   "bbox": {
+    "minX": -25,
+    "minY": -20,
+    "maxX": 40,
+    "maxY": 20
+   }
+  },
+  {
+   "q": {
+    "kw": "LM66100",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "94f0a2875a1347f4bb5e6529ddeef312",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[]",
+    "ordinal": "0",
+    "name": "LM66100DCKT",
+    "symbolName": "LM66100DCKT_C717012",
+    "symbolUuid": "18188abdc07f40c693858c13c53f5ea1",
+    "footprintName": "SC-70-6_L2.0-W1.3-P0.65-LS2.1-BL-1",
+    "footprintUuid": "a32e65a518184cb59b31e8b8173ffef2",
+    "model3DName": "SC-70-6_L2.0-W1.3-P0.65-LS2.1-BL-1",
+    "model3DUuid": "c892884054124055a962e0339fc3d72c",
+    "description": "",
+    "manufacturer": "",
+    "manufacturerId": "LM66100DCKT",
+    "supplier": "LCSC",
+    "supplierId": "C717012",
+    "otherProperty": "{\"LCSC Part Name\":\"LM66100DCKT\",\"Supplier Part\":\"C717012\",\"Manufacturer\":\"\",\"Manufacturer Part\":\"LM66100DCKT\",\"Supplier Footprint\":\"SC70-6\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"18188abdc07f40c693858c13c53f5ea1\",\"Designator\":\"U?\",\"Footprint\":\"a32e65a518184cb59b31e8b8173ffef2\",\"3D Model\":\"c892884054124055a962e0339f",
+    "symbol": "{\"name\":\"LM66100DCKT_C717012\",\"uuid\":\"18188abdc07f40c693858c13c53f5ea1\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SC-70-6_L2.0-W1.3-P0.65-LS2.1-BL-1\",\"uuid\":\"a32e65a518184cb59b31e8b8173ffef2\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SC-70-6_L2.0-W1.3-P0.65-LS2.1-BL-1\",\"uuid\":\"c892884054124055a962e0339fc3d72c\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "VIN",
+     "x": -40,
+     "y": 10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "GND",
+     "x": -40,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "CE#",
+     "x": -40,
+     "y": -10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "N/C",
+     "x": 40,
+     "y": -10,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "5",
+     "name": "ST",
+     "x": 40,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "6",
+     "name": "VOUT",
+     "x": 40,
+     "y": 10,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -30,
+    "minY": -20,
+    "maxX": 30,
+    "maxY": 20
+   }
+  },
+  {
+   "q": {
+    "kw": "LM66100",
+    "pick": 1
+   },
+   "err": null,
+   "item": {
+    "uuid": "9fb96a65b8544f0094a7bd859ea5b38b",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[]",
+    "ordinal": "1",
+    "name": "LM66100DCKR",
+    "symbolName": "LM66100DCKR_C717054",
+    "symbolUuid": "758df2c63cf44212a5a6e6348b1c7511",
+    "footprintName": "SC-70-6_L2.0-W1.3-P0.65-LS2.2-BL",
+    "footprintUuid": "82095d0c3bd4486ea5805bc31c5ca9ca",
+    "model3DName": "SC-70-6_L2.0-W1.3-P0.65-LS2.2-BL",
+    "model3DUuid": "7a905355448942f593bad6876d8b2f1f",
+    "description": "",
+    "manufacturer": "",
+    "manufacturerId": "LM66100DCKR",
+    "supplier": "LCSC",
+    "supplierId": "C717054",
+    "otherProperty": "{\"LCSC Part Name\":\"LM66100DCKR\",\"Supplier Part\":\"C717054\",\"Manufacturer\":\"\",\"Manufacturer Part\":\"LM66100DCKR\",\"Supplier Footprint\":\"SC70-6\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"758df2c63cf44212a5a6e6348b1c7511\",\"Designator\":\"U?\",\"Footprint\":\"82095d0c3bd4486ea5805bc31c5ca9ca\",\"3D Model\":\"7a905355448942f593bad6876d",
+    "symbol": "{\"name\":\"LM66100DCKR_C717054\",\"uuid\":\"758df2c63cf44212a5a6e6348b1c7511\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SC-70-6_L2.0-W1.3-P0.65-LS2.2-BL\",\"uuid\":\"82095d0c3bd4486ea5805bc31c5ca9ca\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SC-70-6_L2.0-W1.3-P0.65-LS2.2-BL\",\"uuid\":\"7a905355448942f593bad6876d8b2f1f\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "VIN",
+     "x": -40,
+     "y": 10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "GND",
+     "x": -40,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "CE#",
+     "x": -40,
+     "y": -10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "NC",
+     "x": 40,
+     "y": -10,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "5",
+     "name": "ST",
+     "x": 40,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "6",
+     "name": "VOUT",
+     "x": 40,
+     "y": 10,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -30,
+    "minY": -20,
+    "maxX": 30,
+    "maxY": 20
+   }
+  },
+  {
+   "q": {
+    "kw": "SY6280",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "7159ad1be425410191b88c4b1cb7e52d",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[]",
+    "ordinal": "0",
+    "name": "SY6280AAC",
+    "symbolName": "SY6280AAC_C9900003867",
+    "symbolUuid": "2b321c9babaa4a85b32152e93400a5e0",
+    "footprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+    "footprintUuid": "124f07aad233471aaaadd3ad027839dc",
+    "model3DName": "SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95",
+    "model3DUuid": "0a2a1b8f50944f73965918ad6e5fe167",
+    "description": "",
+    "manufacturer": "",
+    "manufacturerId": "SY6280AAC",
+    "supplier": "LCSC",
+    "supplierId": "C9900003867",
+    "otherProperty": "{\"LCSC Part Name\":\"SY6280AAC\",\"Supplier Part\":\"C9900003867\",\"Manufacturer\":\"\",\"Manufacturer Part\":\"SY6280AAC\",\"Supplier Footprint\":\"SOT-23-5\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"2b321c9babaa4a85b32152e93400a5e0\",\"Designator\":\"U?\",\"Footprint\":\"124f07aad233471aaaadd3ad027839dc\",\"3D Model\":\"0a2a1b8f50944f73965918ad",
+    "symbol": "{\"name\":\"SY6280AAC_C9900003867\",\"uuid\":\"2b321c9babaa4a85b32152e93400a5e0\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR\",\"uuid\":\"124f07aad233471aaaadd3ad027839dc\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95\",\"uuid\":\"0a2a1b8f50944f73965918ad6e5fe167\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "OUT",
+     "x": -35,
+     "y": 10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "GND",
+     "x": -35,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "ISET",
+     "x": -35,
+     "y": -10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "EN",
+     "x": 35,
+     "y": -10,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "5",
+     "name": "IN",
+     "x": 35,
+     "y": 10,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -25,
+    "minY": -20,
+    "maxX": 25,
+    "maxY": 20
+   }
+  },
+  {
+   "q": {
+    "kw": "AO3401A",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "9fd977bc293a4799a4669dbc7302ef99",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"三极管/MOS管/晶体管\",\"场效应管(MOSFET)\"]",
+    "ordinal": "0",
+    "name": "AO3401A",
+    "symbolName": "AO3401A_C5122001",
+    "symbolUuid": "fbc7c16588134f7f9615946dca348e4b",
+    "footprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+    "footprintUuid": "bdad16194d454cb292a50525f39c3ffd",
+    "model3DName": "SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95",
+    "model3DUuid": "c62791f0466c4ae2a892c056b845b0ca",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20230105/51C3332BBF6784F8BB2667CD13F8B0B2.jpg",
+    "description": "数量:1个P沟道;漏源电压(Vdss):30V;连续漏极电流(Id):4.2A;导通电阻(RDS(on)):55mΩ@10V;耗散功率(Pd):1.2W;阈值电压(Vgs(th)):1V;",
+    "manufacturer": "TECH PUBLIC(台舟)",
+    "manufacturerId": "AO3401A",
+    "supplier": "LCSC",
+    "supplierId": "C5122001",
+    "otherProperty": "{\"LCSC Part Name\":\"耐压:30V 电流:4.2A\",\"Supplier Part\":\"C5122001\",\"Manufacturer\":\"TECH PUBLIC(台舟)\",\"Manufacturer Part\":\"AO3401A\",\"Supplier Footprint\":\"SOT-23\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/AO3401A/5710587.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"fbc7c16588134f7f9615946dca348e4b\",\"Designator\":\"Q?\",\"Footprint\":\"bda",
+    "symbol": "{\"name\":\"AO3401A_C5122001\",\"uuid\":\"fbc7c16588134f7f9615946dca348e4b\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR\",\"uuid\":\"bdad16194d454cb292a50525f39c3ffd\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95\",\"uuid\":\"c62791f0466c4ae2a892c056b845b0ca\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "3",
+     "name": "D",
+     "x": 0,
+     "y": 20,
+     "rot": 90,
+     "length": 10
+    },
+    {
+     "number": "1",
+     "name": "G",
+     "x": -20,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "x": 0,
+     "y": -20,
+     "rot": 270,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -12.5,
+    "minY": -10.5,
+    "maxX": 13.5,
+    "maxY": 10.5
+   }
+  },
+  {
+   "q": {
+    "kw": "TPS22916",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "c9c4ff3aa42c43d9886480ff6bf345a4",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"电源管理\",\"功率电子开关\"]",
+    "ordinal": "0",
+    "name": "TPS22916CYFPT",
+    "symbolName": "TPS22916CYFPT",
+    "symbolUuid": "0fc42f4d823a43af949bab9f9678af45",
+    "footprintName": "DSBGA-4_L0.8-W0.8-R2-C2-P0.40-TL",
+    "footprintUuid": "a8f9274a14334169ba0c7b1e722a951f",
+    "model3DName": "DSBGA-4_L0.8-W0.8-H0.5-R2-C2-P0.40-TL",
+    "model3DUuid": "ddcb1a9bc4bb4d3cae575c824f2a4646",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20260403/40EE4CE74D2E5704E1F40C60D1372964.jpg",
+    "description": "类型:负载开关;通道数:1;输入控制逻辑:高电平有效;工作电压:1V~5.5V;最大连续电流:2A;导通电阻:60mΩ;",
+    "manufacturer": "TI(德州仪器)",
+    "manufacturerId": "TPS22916CYFPT",
+    "supplier": "LCSC",
+    "supplierId": "C2680456",
+    "otherProperty": "{\"LCSC Part Name\":\"1V至5.5V、2A、60mΩ超低泄漏负载开关\",\"Supplier Part\":\"C2680456\",\"Manufacturer\":\"TI(德州仪器)\",\"Manufacturer Part\":\"TPS22916CYFPT\",\"Supplier Footprint\":\"DSBGA-4(0.7x0.7)\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://www.ti.com/cn/lit/ds/symlink/tps22916.pdf\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"0fc42f4d823a43af949bab9f9678af45\",\"Designator\":\"U?\",\"Fo",
+    "symbol": "{\"name\":\"TPS22916CYFPT\",\"uuid\":\"0fc42f4d823a43af949bab9f9678af45\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"DSBGA-4_L0.8-W0.8-R2-C2-P0.40-TL\",\"uuid\":\"a8f9274a14334169ba0c7b1e722a951f\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"DSBGA-4_L0.8-W0.8-H0.5-R2-C2-P0.40-TL\",\"uuid\":\"ddcb1a9bc4bb4d3cae575c824f2a4646\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "A1",
+     "name": "VOUT",
+     "x": -40,
+     "y": 5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "A2",
+     "name": "VIN",
+     "x": -40,
+     "y": -5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "B1",
+     "name": "GND",
+     "x": 40,
+     "y": -5,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "B2",
+     "name": "ON",
+     "x": 40,
+     "y": 5,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -30,
+    "minY": -15,
+    "maxX": 30,
+    "maxY": 15
+   }
+  },
+  {
+   "q": {
+    "kw": "SMD1206P050TF/24",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "87f1fcf3443d4cc4b863299680efbcba",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[]",
+    "ordinal": "0",
+    "name": "SMD1206P050TF/24",
+    "symbolName": "SMD1206P050TF/24_C393936",
+    "symbolUuid": "4faef2e1ebc24b04906869abc59d0fd8",
+    "footprintName": "F1206",
+    "footprintUuid": "bceff88935294c458669a62ec8559940",
+    "model3DName": "F1206_L3.2-W1.7-H0.6",
+    "model3DUuid": "f1628daad26847a79b887277a2bc8541",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20230109/5EB2D335717850D52E0E6275FBD5B737.jpg",
+    "description": "最大电压:24V;最大电流:100A;保持电流:500mA;跳闸电流:1A;",
+    "manufacturer": "",
+    "manufacturerId": "SMD1206P050TF/24",
+    "supplier": "LCSC",
+    "supplierId": "C393936",
+    "otherProperty": "{\"LCSC Part Name\":\"24V 500mA 1206自恢复\",\"Supplier Part\":\"C393936\",\"Manufacturer\":\"\",\"Manufacturer Part\":\"SMD1206P050TF/24\",\"Supplier Footprint\":\"1206\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://atta.szlcsc.com/upload/public/pdf/source/20190516/C393936_420B0FABA34AF599CC1FFF27153B6079.pdf\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"4faef2e1ebc24b04906869abc5",
+    "symbol": "{\"name\":\"SMD1206P050TF/24_C393936\",\"uuid\":\"4faef2e1ebc24b04906869abc59d0fd8\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"F1206\",\"uuid\":\"bceff88935294c458669a62ec8559940\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"F1206_L3.2-W1.7-H0.6\",\"uuid\":\"f1628daad26847a79b887277a2bc8541\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "2",
+     "name": "2",
+     "x": 20,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "1",
+     "name": "1",
+     "x": -20,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10.5,
+    "minY": -4,
+    "maxX": 10.5,
+    "maxY": 4
+   }
+  },
+  {
+   "q": {
+    "kw": "SS34",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "8f5432cbd8844407abbc4f3dfc4821ff",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[]",
+    "ordinal": "0",
+    "name": "SS34",
+    "symbolName": "SS34_C9900023345",
+    "symbolUuid": "0b55faebb09341c6a55cdfabae3a525b",
+    "footprintName": "SMA_L4.3-W2.6-LS5.0-RD",
+    "footprintUuid": "f869598837964c68b58735f83bd7a46b",
+    "model3DName": "SMA_L4.3-W2.6-LS5.0-RD",
+    "model3DUuid": "8d2dd2e50a3a4b27821fa63d469a8f11",
+    "description": "",
+    "manufacturer": "",
+    "manufacturerId": "SS34",
+    "supplier": "LCSC",
+    "supplierId": "C9900023345",
+    "otherProperty": "{\"LCSC Part Name\":\"SS34\",\"Supplier Part\":\"C9900023345\",\"Manufacturer\":\"\",\"Manufacturer Part\":\"SS34\",\"Supplier Footprint\":\"SMA,DO-214AC\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"0b55faebb09341c6a55cdfabae3a525b\",\"Designator\":\"D?\",\"Footprint\":\"f869598837964c68b58735f83bd7a46b\",\"3D Model\":\"8d2dd2e50a3a4b27821fa63d469a8f",
+    "symbol": "{\"name\":\"SS34_C9900023345\",\"uuid\":\"0b55faebb09341c6a55cdfabae3a525b\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SMA_L4.3-W2.6-LS5.0-RD\",\"uuid\":\"f869598837964c68b58735f83bd7a46b\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SMA_L4.3-W2.6-LS5.0-RD\",\"uuid\":\"8d2dd2e50a3a4b27821fa63d469a8f11\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "K",
+     "x": -20,
+     "y": 0,
+     "rot": 180,
+     "length": 15
+    },
+    {
+     "number": "2",
+     "name": "A",
+     "x": 20,
+     "y": 0,
+     "rot": 0,
+     "length": 15
+    }
+   ],
+   "bbox": {
+    "minX": -8.5,
+    "minY": -7.5,
+    "maxX": 5.5,
+    "maxY": 8.5
+   }
+  },
+  {
+   "q": {
+    "kw": "SS54",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "619b7c496f4d4db2ae52152809a6d6d0",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[]",
+    "ordinal": "0",
+    "name": "SS54",
+    "symbolName": "SS54_C9900023219",
+    "symbolUuid": "d3eadc08e6734d5090ec10d5fdb92268",
+    "footprintName": "SMA_L4.2-W2.6-LS5.1-RD",
+    "footprintUuid": "ec768dea67b04f28aa125bd0e85d1de8",
+    "model3DName": "SMA_L4.2-W2.6-LS5.1-RD",
+    "model3DUuid": "0bbbb6fb043b4d77ba3f63ca91d261ab",
+    "description": "",
+    "manufacturer": "",
+    "manufacturerId": "SS54",
+    "supplier": "LCSC",
+    "supplierId": "C9900023219",
+    "otherProperty": "{\"LCSC Part Name\":\"SS54\",\"Supplier Part\":\"C9900023219\",\"Manufacturer\":\"\",\"Manufacturer Part\":\"SS54\",\"Supplier Footprint\":\"(1N5824)DO-214\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"d3eadc08e6734d5090ec10d5fdb92268\",\"Designator\":\"U?\",\"Footprint\":\"ec768dea67b04f28aa125bd0e85d1de8\",\"3D Model\":\"0bbbb6fb043b4d77ba3f63ca91d2",
+    "symbol": "{\"name\":\"SS54_C9900023219\",\"uuid\":\"d3eadc08e6734d5090ec10d5fdb92268\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SMA_L4.2-W2.6-LS5.1-RD\",\"uuid\":\"ec768dea67b04f28aa125bd0e85d1de8\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SMA_L4.2-W2.6-LS5.1-RD\",\"uuid\":\"0bbbb6fb043b4d77ba3f63ca91d261ab\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "C",
+     "x": -20,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "A",
+     "x": 20,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10.5,
+    "minY": -7.5,
+    "maxX": 10.5,
+    "maxY": 7.5
+   }
+  }
+ ],
+ "logs": [],
+ "durationMs": 5214
+}

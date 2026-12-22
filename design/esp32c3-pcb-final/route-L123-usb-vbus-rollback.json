@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "value": {
+  "removed": {
+   "lines": 10,
+   "arcs": 3,
+   "vias": 3
+  },
+  "saved": true,
+  "counts": {
+   "lines": 43,
+   "arcs": 25,
+   "vias": 6
+  }
+ },
+ "logs": [],
+ "durationMs": 3792
+}

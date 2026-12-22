@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "value": {
+  "lines": [],
+  "arcs": [],
+  "vias": [],
+  "ok": true,
+  "counts": {
+   "lines": 0,
+   "arcs": 0,
+   "vias": 0
+  }
+ },
+ "logs": [],
+ "durationMs": 4
+}

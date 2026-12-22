@@ -1,0 +1,86 @@
+{
+ "ok": true,
+ "value": {
+  "steps": [
+   {
+    "layer": 15,
+    "net": "GND",
+    "name": "GND_Inner1",
+    "id": "c7370df7a12f8977",
+    "state": {
+     "net": "GND",
+     "layer": 15,
+     "method": "solid",
+     "silos": false
+    }
+   },
+   {
+    "layer": 16,
+    "net": "+3V3",
+    "name": "PWR_3V3_Inner2",
+    "id": "76938bcbdae1007a",
+    "state": {
+     "net": "+3V3",
+     "layer": 16,
+     "method": "solid",
+     "silos": false
+    }
+   }
+  ],
+  "errors": [],
+  "layerModify": {
+   "r1": true,
+   "r2": true
+  },
+  "layers": [
+   {
+    "id": 1,
+    "name": "Top Layer",
+    "type": "SIGNAL",
+    "status": 1
+   },
+   {
+    "id": 2,
+    "name": "Bottom Layer",
+    "type": "SIGNAL",
+    "status": 1
+   },
+   {
+    "id": 15,
+    "name": "GND Plane",
+    "type": "PLANE",
+    "status": 1
+   },
+   {
+    "id": 16,
+    "name": "+3V3 Power",
+    "type": "PLANE",
+    "status": 1
+   }
+  ],
+  "oldPours": 0,
+  "pours": [
+   {
+    "id": "c7370df7a12f8977",
+    "net": null,
+    "layer": 15,
+    "method": "solid",
+    "name": "GND_INNER1",
+    "priority": 0
+   },
+   {
+    "id": "76938bcbdae1007a",
+    "net": null,
+    "layer": 16,
+    "method": "solid",
+    "name": "PWR_3V3_INNER2",
+    "priority": 0
+   }
+  ],
+  "poured": [],
+  "saved": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 12067
+}

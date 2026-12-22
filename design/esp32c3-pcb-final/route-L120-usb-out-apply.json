@@ -1,0 +1,118 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 8,
+   "arcs": 6,
+   "vias": 0
+  },
+  "created": [
+   {
+    "net": "USB_DP",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "55281c90b237b5cd",
+     "74e0b2f7233fb0dd",
+     "afd2261f898fc977",
+     "48f23fb72ddebcfb",
+     "ca474f9b03ec292a"
+    ],
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "USB_DM",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "165201bb2ba090de",
+     "852772b1ddde707b",
+     "c143b5e5929191b0",
+     "7ab749c0e9c9f1e5",
+     "e32b241b723d0e58",
+     "7b147f25e4332f20",
+     "72ab6412fbad7a87",
+     "d6dcc6c41e8f342d",
+     "3ea085f8ab24a191"
+    ],
+    "lines": 5,
+    "arcs": 4
+   }
+  ],
+  "compiled": [
+   {
+    "net": "USB_DP",
+    "layer": 1,
+    "width": 0.2,
+    "radius": 0.2,
+    "pts": [
+     [
+      23.95,
+      41.204
+     ],
+     [
+      22.8,
+      41.204
+     ],
+     [
+      22.8,
+      39.7
+     ],
+     [
+      21.45,
+      39.7
+     ]
+    ],
+    "straightLen": 3.204,
+    "arcLen": 0.628319,
+    "totalLen": 3.832319
+   },
+   {
+    "net": "USB_DM",
+    "layer": 1,
+    "width": 0.2,
+    "radius": 0.18,
+    "pts": [
+     [
+      23.95,
+      38.2015
+     ],
+     [
+      23.2,
+      38.2015
+     ],
+     [
+      23.2,
+      38.946
+     ],
+     [
+      22.8,
+      38.946
+     ],
+     [
+      22.8,
+      38.2015
+     ],
+     [
+      21.45,
+      38.2015
+     ]
+    ],
+    "straightLen": 2.549,
+    "arcLen": 1.130973,
+    "totalLen": 3.679973
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 8,
+   "arcs": 6,
+   "vias": 0
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 7611
+}

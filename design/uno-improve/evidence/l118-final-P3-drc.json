@@ -1,0 +1,349 @@
+{
+ "ok": true,
+ "value": {
+  "total": 0,
+  "byType": {},
+  "items": [],
+  "wireNets": [
+   {
+    "id": "8bb917b351c81848",
+    "net": "RESET"
+   },
+   {
+    "id": "d18024d0c673690b",
+    "net": "XTAL1"
+   },
+   {
+    "id": "806e2de02ff9c14a",
+    "net": "XTAL2"
+   },
+   {
+    "id": "8aea0aa41991596b",
+    "net": "D0"
+   },
+   {
+    "id": "3d2efd7d87481485",
+    "net": "D1"
+   },
+   {
+    "id": "b39491fcadf60d18",
+    "net": "D2"
+   },
+   {
+    "id": "658c9c2aa48c6229",
+    "net": "D3"
+   },
+   {
+    "id": "e22a7ad9e026d300",
+    "net": "D4"
+   },
+   {
+    "id": "098b1473e0cb9e7f",
+    "net": "D5"
+   },
+   {
+    "id": "5ab54b594f059981",
+    "net": "D6"
+   },
+   {
+    "id": "df809803ba39336d",
+    "net": "D7"
+   },
+   {
+    "id": "cf526b3c3c3168a3",
+    "net": "D8"
+   },
+   {
+    "id": "ad18d3ac774a6a68",
+    "net": "D9"
+   },
+   {
+    "id": "0a587013548d7854",
+    "net": "D10"
+   },
+   {
+    "id": "80479a36a5fab188",
+    "net": "D11"
+   },
+   {
+    "id": "7ebf7a84955b6dcd",
+    "net": "D12"
+   },
+   {
+    "id": "b59a8cb5c3eef8cd",
+    "net": "D13"
+   },
+   {
+    "id": "c07f661850bd66d7",
+    "net": "A0"
+   },
+   {
+    "id": "d5ee3db539faa3c3",
+    "net": "A1"
+   },
+   {
+    "id": "d385a9d37eb11c02",
+    "net": "A2"
+   },
+   {
+    "id": "21a25f9569d392d3",
+    "net": "A3"
+   },
+   {
+    "id": "8ed67171c447edf2",
+    "net": "A4"
+   },
+   {
+    "id": "d577ac3fb47a0838",
+    "net": "A5"
+   },
+   {
+    "id": "bb1acd9637a06e60",
+    "net": "RESET"
+   },
+   {
+    "id": "4e2551220fd9fbd3",
+    "net": "A0"
+   },
+   {
+    "id": "0ac3331d00a0d1f9",
+    "net": "A1"
+   },
+   {
+    "id": "62dd81fbb7d5fa88",
+    "net": "A2"
+   },
+   {
+    "id": "1a5a9dbd28d7ae1c",
+    "net": "A3"
+   },
+   {
+    "id": "3d30cf14173b1e4c",
+    "net": "A4"
+   },
+   {
+    "id": "3853f43beb319bb3",
+    "net": "A5"
+   },
+   {
+    "id": "256a5bfbc8d34816",
+    "net": "D0"
+   },
+   {
+    "id": "8ce467699173bd0e",
+    "net": "D1"
+   },
+   {
+    "id": "5fa2f02500f4df57",
+    "net": "D2"
+   },
+   {
+    "id": "28ce6777d835ff87",
+    "net": "D3"
+   },
+   {
+    "id": "b9a5f634689587d4",
+    "net": "D4"
+   },
+   {
+    "id": "4918f53372fef618",
+    "net": "D5"
+   },
+   {
+    "id": "bdee13e19ed78394",
+    "net": "D6"
+   },
+   {
+    "id": "fa775994e855d953",
+    "net": "D7"
+   },
+   {
+    "id": "0ed70499a67e4e70",
+    "net": "AREF"
+   },
+   {
+    "id": "ad6b15cfe4a4e82a",
+    "net": "D8"
+   },
+   {
+    "id": "97bfbf4be7c5d643",
+    "net": "D9"
+   },
+   {
+    "id": "f2f29a94a902ff55",
+    "net": "D10"
+   },
+   {
+    "id": "1b76e93b45eacc2d",
+    "net": "D11"
+   },
+   {
+    "id": "6ac096341977445e",
+    "net": "D12"
+   },
+   {
+    "id": "8eba03716d53223d",
+    "net": "D13"
+   },
+   {
+    "id": "da66218449761190",
+    "net": "A4"
+   },
+   {
+    "id": "7c89b565fab8901f",
+    "net": "A5"
+   },
+   {
+    "id": "7bb38712b4c4080d",
+    "net": "RESET"
+   },
+   {
+    "id": "d02a3deb5883a43d",
+    "net": "D11"
+   },
+   {
+    "id": "b8c0095c222c55c5",
+    "net": "D12"
+   },
+   {
+    "id": "16f63afecdb2a1b3",
+    "net": "D13"
+   },
+   {
+    "id": "7e37f54c8ffb885f",
+    "net": "GND"
+   },
+   {
+    "id": "55436f099c84ce45",
+    "net": "GND"
+   },
+   {
+    "id": "ee4ea7155f385d64",
+    "net": "AREF"
+   },
+   {
+    "id": "ee02cf4724d8cf37",
+    "net": "GND"
+   },
+   {
+    "id": "b26166491be827ad",
+    "net": "GND"
+   },
+   {
+    "id": "893e941aa0436fdc",
+    "net": "+5V"
+   },
+   {
+    "id": "2204946cea60ce3b",
+    "net": "+5V"
+   },
+   {
+    "id": "73f3acaaef89239f",
+    "net": "+3V3"
+   },
+   {
+    "id": "0bbb8a492dd9bfd1",
+    "net": "GND"
+   },
+   {
+    "id": "ca29bef8fdab300c",
+    "net": "RESET"
+   },
+   {
+    "id": "067447f5b918bfc9",
+    "net": "D0"
+   },
+   {
+    "id": "e1dfb426e2794af7",
+    "net": "D1"
+   },
+   {
+    "id": "d9120cd532f5a198",
+    "net": "+5V"
+   },
+   {
+    "id": "f719e87ea1db9167",
+    "net": "+5V"
+   },
+   {
+    "id": "652523f5459b86e2",
+    "net": "GND"
+   },
+   {
+    "id": "957a1a14f5848fda",
+    "net": "GND"
+   },
+   {
+    "id": "8cccf9b824730e8b",
+    "net": "+5V"
+   },
+   {
+    "id": "56ac1e79e61cbaec",
+    "net": "GND"
+   },
+   {
+    "id": "378597318edce2b4",
+    "net": "+5V"
+   },
+   {
+    "id": "c5e790b0a41107c8",
+    "net": "+5V"
+   },
+   {
+    "id": "5c2ced9e6c7b7dbe",
+    "net": "+3V3"
+   },
+   {
+    "id": "8a300cd6958f2b91",
+    "net": "GND"
+   },
+   {
+    "id": "c747ace8aefda442",
+    "net": "VIN"
+   },
+   {
+    "id": "e69a261599029ecc",
+    "net": "GND"
+   },
+   {
+    "id": "1bda4fb6ee97e8fb",
+    "net": "+5V"
+   },
+   {
+    "id": "4a2e600c8ef47fd9",
+    "net": "GND"
+   },
+   {
+    "id": "17d963b1bc95e527",
+    "net": "A4"
+   },
+   {
+    "id": "12f6bd74d653d179",
+    "net": "A5"
+   },
+   {
+    "id": "f03b2e6e01f3627e",
+    "net": "+5V"
+   },
+   {
+    "id": "d47a36b4b3a79ff1",
+    "net": "XTAL1"
+   },
+   {
+    "id": "94386422f8923056",
+    "net": "XTAL2"
+   },
+   {
+    "id": "6c84cab0c2f91396",
+    "net": "GND"
+   },
+   {
+    "id": "3a8b27f8300dc1a1",
+    "net": "GND"
+   }
+  ],
+  "emptyNetWires": []
+ },
+ "logs": [],
+ "durationMs": 1356
+}

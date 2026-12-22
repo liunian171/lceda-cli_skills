@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "value": {
+  "moves": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "SW1",
+   "SW2",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "C8",
+   "C9",
+   "D7",
+   "D8",
+   "F1"
+  ],
+  "errors": [],
+  "saved": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 19615
+}

@@ -1,0 +1,43 @@
+{
+  "components": 26,
+  "pads": 111,
+  "holes": [
+    {
+      "id": "H1",
+      "x": 3.0,
+      "y": 3.0,
+      "min_gap_mm": 1.804,
+      "nearest": [
+        "R1",
+        "1",
+        "CC1"
+      ]
+    },
+    {
+      "id": "H2",
+      "x": 22.4,
+      "y": 3.0,
+      "min_gap_mm": 1.804,
+      "nearest": [
+        "R2",
+        "1",
+        "CC2"
+      ]
+    }
+  ],
+  "min_pad_to_edge_mm": 0.302,
+  "min_pad_to_edge_ref": {
+    "ref": "R10",
+    "pin": "1"
+  },
+  "min_intercomponent_pad_gap_mm": 0.334,
+  "min_gap_pair": [
+    "R7.2",
+    "EN",
+    "U1.5",
+    "IO6"
+  ],
+  "overlapping_pad_pairs": 0,
+  "pairs_under_0_15mm": 0,
+  "note": "G4a-v4 actual EDA readback; pad AABB rotated per pad.rot; holes2"
+}

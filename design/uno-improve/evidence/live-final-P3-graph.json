@@ -1,0 +1,44 @@
+{
+ "ok": true,
+ "value": {
+  "tol": 0.01,
+  "sourceLen": 346664,
+  "counts": {
+   "wires": 89,
+   "lines": 93,
+   "groupsWithLines": 89,
+   "multiLineGroups": 3
+  },
+  "multiNetGroups": [],
+  "nonOrthogonal": [],
+  "overlap": {
+   "same": 0,
+   "diff": 0,
+   "diffItems": []
+  },
+  "tJunction": {
+   "same": 0,
+   "diff": 0,
+   "diffItems": [],
+   "sameItems": []
+  },
+  "endpoint": {
+   "same": 0,
+   "diff": 0,
+   "items": []
+  },
+  "crossing": {
+   "same": 0,
+   "diff": 0,
+   "items": []
+  },
+  "pins": {
+   "total": 105,
+   "endpointContacts": 102,
+   "midContacts": 0,
+   "midItems": []
+  }
+ },
+ "logs": [],
+ "durationMs": 2663
+}

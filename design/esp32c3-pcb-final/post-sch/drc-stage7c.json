@@ -1,0 +1,410 @@
+{
+ "ok": true,
+ "value": {
+  "pours": [
+   {
+    "id": "9fecc5778017efd1",
+    "net": "+3V3",
+    "layer": 16,
+    "fills": 5
+   },
+   {
+    "id": "cb899a28721029ee",
+    "net": "GND",
+    "layer": 1,
+    "fills": 84
+   },
+   {
+    "id": "18d0900c471fb398",
+    "net": "GND",
+    "layer": 2,
+    "fills": 25
+   }
+  ],
+  "drc": [
+   {
+    "name": "Clearance Error",
+    "list": [
+     {
+      "name": "Track to Via",
+      "list": [
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Track to Via",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Track",
+         "suffix": "(IO7): e1625"
+        },
+        "obj2": {
+         "typeName": "Via",
+         "suffix": "(GND): e183"
+        },
+        "layer": "Bottom Layer",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0.15mm",
+          "shouldBe": ">= 0.152mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err0",
+          "position": {
+           "x": 49.44882,
+           "y": 161.71259500000002
+          },
+          "name": "copperThickness1oz",
+          "obj1": "9b05dbe653227fa0",
+          "obj1Type": "Track",
+          "obj2": "2de2ee738c48a729",
+          "obj2Type": "Via",
+          "minDistance": 0.590550000000003,
+          "clearance": 0.59843,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           2
+          ],
+          "obj1Suffix": "(IO7): e1625",
+          "obj2Suffix": "(GND): e183"
+         }
+        },
+        "objs": [
+         "9b05dbe653227fa0",
+         "2de2ee738c48a729"
+        ],
+        "globalIndex": "err0",
+        "pos": {
+         "x": 49.44882,
+         "y": 161.71259500000002
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Via"
+       }
+      ],
+      "count": 1,
+      "title": [
+       "Track",
+       "to",
+       "Via",
+       "(1)"
+      ],
+      "visible": true
+     }
+    ],
+    "visible": true,
+    "count": 1,
+    "title": [
+     "Clearance Error",
+     "(1)"
+    ]
+   },
+   {
+    "name": "Connection Error",
+    "list": [
+     {
+      "name": "USB_DP_IN",
+      "list": [
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "SMD Pad",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "SMD Pad",
+         "suffix": "(USB_DP_IN): D3_1"
+        },
+        "isFree": false,
+        "net": "USB_DP_IN",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err1",
+          "position": {
+           "x": 33.36667,
+           "y": 58.26772
+          },
+          "name": "Common",
+          "obj1": "c70a838ba8fb5e59e6",
+          "obj1Type": "SMD Pad",
+          "net": "USB_DP_IN",
+          "isFree": false,
+          "layerIds": [
+           1
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(USB_DP_IN): D3_1"
+         }
+        },
+        "objs": [
+         "c70a838ba8fb5e59e6"
+        ],
+        "globalIndex": "err1",
+        "pos": {
+         "x": 33.36667,
+         "y": 58.26772
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|USB_DP_IN"
+       },
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "SMD Pad",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "SMD Pad",
+         "suffix": "(USB_DP_IN): C8_1"
+        },
+        "isFree": false,
+        "net": "USB_DP_IN",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err2",
+          "position": {
+           "x": 60.43307,
+           "y": 61.02371999999999
+          },
+          "name": "Common",
+          "obj1": "c9b10160e82c0160e15",
+          "obj1Type": "SMD Pad",
+          "net": "USB_DP_IN",
+          "isFree": false,
+          "layerIds": [
+           1
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(USB_DP_IN): C8_1"
+         }
+        },
+        "objs": [
+         "c9b10160e82c0160e15"
+        ],
+        "globalIndex": "err2",
+        "pos": {
+         "x": 60.43307,
+         "y": 61.02371999999999
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|USB_DP_IN"
+       },
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "Via",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "Via",
+         "suffix": "(USB_DP_IN): e162"
+        },
+        "isFree": false,
+        "net": "USB_DP_IN",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err3",
+          "position": {
+           "x": 52.94882,
+           "y": 27.95276
+          },
+          "name": "Common",
+          "obj1": "d899db851f15ecdc",
+          "obj1Type": "Via",
+          "net": "USB_DP_IN",
+          "isFree": false,
+          "layerIds": [
+           12
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(USB_DP_IN): e162"
+         }
+        },
+        "objs": [
+         "d899db851f15ecdc"
+        ],
+        "globalIndex": "err3",
+        "pos": {
+         "x": 52.94882,
+         "y": 27.95276
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|USB_DP_IN"
+       }
+      ],
+      "doNotTranslate": true,
+      "count": 3,
+      "title": "USB_DP_IN (3)",
+      "visible": true
+     },
+     {
+      "name": "USB_DM_IN",
+      "list": [
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "SMD Pad",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "SMD Pad",
+         "suffix": "(USB_DM_IN): D4_1"
+        },
+        "isFree": false,
+        "net": "USB_DM_IN",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err4",
+          "position": {
+           "x": 39.66588,
+           "y": 58.26772
+          },
+          "name": "Common",
+          "obj1": "44d9c4acbe729992e6",
+          "obj1Type": "SMD Pad",
+          "net": "USB_DM_IN",
+          "isFree": false,
+          "layerIds": [
+           1
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(USB_DM_IN): D4_1"
+         }
+        },
+        "objs": [
+         "44d9c4acbe729992e6"
+        ],
+        "globalIndex": "err4",
+        "pos": {
+         "x": 39.66588,
+         "y": 58.26772
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|USB_DM_IN"
+       },
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "SMD Pad",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "SMD Pad",
+         "suffix": "(USB_DM_IN): C9_1"
+        },
+        "isFree": false,
+        "net": "USB_DM_IN",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err5",
+          "position": {
+           "x": 65.15747999999999,
+           "y": 61.023720000000004
+          },
+          "name": "Common",
+          "obj1": "b15ced5f6039e715e15",
+          "obj1Type": "SMD Pad",
+          "net": "USB_DM_IN",
+          "isFree": false,
+          "layerIds": [
+           1
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(USB_DM_IN): C9_1"
+         }
+        },
+        "objs": [
+         "b15ced5f6039e715e15"
+        ],
+        "globalIndex": "err5",
+        "pos": {
+         "x": 65.15747999999999,
+         "y": 61.023720000000004
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|USB_DM_IN"
+       },
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "Via",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "Via",
+         "suffix": "(USB_DM_IN): e164"
+        },
+        "isFree": false,
+        "net": "USB_DM_IN",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err6",
+          "position": {
+           "x": 47.05118,
+           "y": 27.95276
+          },
+          "name": "Common",
+          "obj1": "f996ec4e8c9fccaa",
+          "obj1Type": "Via",
+          "net": "USB_DM_IN",
+          "isFree": false,
+          "layerIds": [
+           12
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(USB_DM_IN): e164"
+         }
+        },
+        "objs": [
+         "f996ec4e8c9fccaa"
+        ],
+        "globalIndex": "err6",
+        "pos": {
+         "x": 47.05118,
+         "y": 27.95276
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|USB_DM_IN"
+       }
+      ],
+      "doNotTranslate": true,
+      "count": 3,
+      "title": "USB_DM_IN (3)",
+      "visible": true
+     }
+    ],
+    "visible": true,
+    "count": 6,
+    "title": [
+     "Connection Error",
+     "(6)"
+    ]
+   }
+  ],
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 8954
+}

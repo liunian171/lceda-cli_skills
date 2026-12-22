@@ -1,0 +1,762 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "q": {
+    "kw": "PM2.54-1x4PZZ-H8.5",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "3cdf0caeb40e40c2ba7cff73f5d07f20",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"连接器\",\"排母\"]",
+    "ordinal": "0",
+    "name": "PM2.54-1x4PZZ-H8.5",
+    "symbolName": "PM2.54-1X4PZZ-H8.5",
+    "symbolUuid": "78c5d6795bae4b67afd750fd0799aed7",
+    "footprintName": "HDR-TH_PM2.54-1X4PZZ-H8.5",
+    "footprintUuid": "fccf6d3f7a904650a0b59400875ac153",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20260513/43791CB07D5333AE978AA0C6EA89EC9B.jpg",
+    "description": "插孔结构:1x4P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:4P;额定电流:3A;额定电压:250V;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+    "manufacturer": "SHOU HAN(首韩)",
+    "manufacturerId": "PM2.54-1x4PZZ-H8.5",
+    "supplier": "LCSC",
+    "supplierId": "C54876726",
+    "otherProperty": "{\"LCSC Part Name\":\"1x4P 间距:2.54mm 直插\",\"Supplier Part\":\"C54876726\",\"Manufacturer\":\"SHOU HAN(首韩)\",\"Manufacturer Part\":\"PM2.54-1x4PZZ-H8.5\",\"Supplier Footprint\":\"插件,P=2.54mm\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/PM2.54-1x4PZZ-H8.5/58389791.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"78c5d6795bae4b67afd750fd0799aed7\",\"Desi",
+    "symbol": "{\"name\":\"PM2.54-1X4PZZ-H8.5\",\"uuid\":\"78c5d6795bae4b67afd750fd0799aed7\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"HDR-TH_PM2.54-1X4PZZ-H8.5\",\"uuid\":\"fccf6d3f7a904650a0b59400875ac153\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "1",
+     "x": -20,
+     "y": 15,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "2",
+     "x": -20,
+     "y": 5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "3",
+     "x": -20,
+     "y": -5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "4",
+     "x": -20,
+     "y": -15,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10,
+    "minY": -25,
+    "maxX": 10,
+    "maxY": 25
+   }
+  },
+  {
+   "q": {
+    "kw": "PM2.54-1x6PZZ-H8.5",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "41b979edfd774dfd8ea59c9420feda09",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"连接器\",\"排母\"]",
+    "ordinal": "0",
+    "name": "PM2.54-1x6PZZ-H8.5",
+    "symbolName": "PM2.54-1X6PZZ-H8.5",
+    "symbolUuid": "481eb4bbc31045719bbfaffbd70dc026",
+    "footprintName": "HDR-TH_PM2.54-1X6PZZ-H8.5",
+    "footprintUuid": "e7f451f384924a01a86c7185313d1daa",
+    "model3DName": "HDR-TH_PM2.54-1X6PZZ-H8.5",
+    "model3DUuid": "8c62ea74f1ff4878b85a7a6dc08e8541",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20260513/F26E0789E157B479D17E63A29D166DE9.jpg",
+    "description": "插孔结构:1x6P;间距:2.54mm;行距:2.54mm;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:6P;额定电流:3A;额定电压:250V;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+    "manufacturer": "SHOU HAN(首韩)",
+    "manufacturerId": "PM2.54-1x6PZZ-H8.5",
+    "supplier": "LCSC",
+    "supplierId": "C54876728",
+    "otherProperty": "{\"LCSC Part Name\":\"1x6P 间距:2.54mm 直插\",\"Supplier Part\":\"C54876728\",\"Manufacturer\":\"SHOU HAN(首韩)\",\"Manufacturer Part\":\"PM2.54-1x6PZZ-H8.5\",\"Supplier Footprint\":\"插件,P=2.54mm\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/PM2.54-1x6PZZ-H8.5/58389793.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"481eb4bbc31045719bbfaffbd70dc026\",\"Desi",
+    "symbol": "{\"name\":\"PM2.54-1X6PZZ-H8.5\",\"uuid\":\"481eb4bbc31045719bbfaffbd70dc026\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"HDR-TH_PM2.54-1X6PZZ-H8.5\",\"uuid\":\"e7f451f384924a01a86c7185313d1daa\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"HDR-TH_PM2.54-1X6PZZ-H8.5\",\"uuid\":\"8c62ea74f1ff4878b85a7a6dc08e8541\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "1",
+     "x": -20,
+     "y": 25,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "2",
+     "x": -20,
+     "y": 15,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "3",
+     "x": -20,
+     "y": 5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "4",
+     "x": -20,
+     "y": -5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "5",
+     "name": "5",
+     "x": -20,
+     "y": -15,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "6",
+     "name": "6",
+     "x": -20,
+     "y": -25,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10,
+    "minY": -35,
+    "maxX": 10,
+    "maxY": 35
+   }
+  },
+  {
+   "q": {
+    "kw": "PM2.54-1x8PZZ-H8.5",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "b640b441cc0f42a1ac8ab956bfb4e08b",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"连接器\",\"排母\"]",
+    "ordinal": "0",
+    "name": "PM2.54-1x8PZZ-H8.5",
+    "symbolName": "PM2.54-1X8PZZ-H8.5",
+    "symbolUuid": "2f1f5b9f681a48c4bafa37e8b4e19db5",
+    "footprintName": "HDR-TH_PM2.54-1X8PZZ-H8.5",
+    "footprintUuid": "dfeecc88e137410b8233617c485fb6ec",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20260513/AC67429025C99E26071DBE64791453DA.jpg",
+    "description": "插孔结构:1x8P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:8P;额定电流:3A;额定电压:250V;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+    "manufacturer": "SHOU HAN(首韩)",
+    "manufacturerId": "PM2.54-1x8PZZ-H8.5",
+    "supplier": "LCSC",
+    "supplierId": "C54876730",
+    "otherProperty": "{\"LCSC Part Name\":\"1x8P 间距:2.54mm 直插\",\"Supplier Part\":\"C54876730\",\"Manufacturer\":\"SHOU HAN(首韩)\",\"Manufacturer Part\":\"PM2.54-1x8PZZ-H8.5\",\"Supplier Footprint\":\"插件,P=2.54mm\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/PM2.54-1x8PZZ-H8.5/58389795.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"2f1f5b9f681a48c4bafa37e8b4e19db5\",\"Desi",
+    "symbol": "{\"name\":\"PM2.54-1X8PZZ-H8.5\",\"uuid\":\"2f1f5b9f681a48c4bafa37e8b4e19db5\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"HDR-TH_PM2.54-1X8PZZ-H8.5\",\"uuid\":\"dfeecc88e137410b8233617c485fb6ec\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "1",
+     "x": -20,
+     "y": 35,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "2",
+     "x": -20,
+     "y": 25,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "3",
+     "x": -20,
+     "y": 15,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "4",
+     "x": -20,
+     "y": 5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "5",
+     "name": "5",
+     "x": -20,
+     "y": -5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "6",
+     "name": "6",
+     "x": -20,
+     "y": -15,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "7",
+     "name": "7",
+     "x": -20,
+     "y": -25,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "8",
+     "name": "8",
+     "x": -20,
+     "y": -35,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10,
+    "minY": -45,
+    "maxX": 10,
+    "maxY": 45
+   }
+  },
+  {
+   "q": {
+    "kw": "PM2.54-1x10PZZ-H8.5",
+    "pick": 0
+   },
+   "err": null
+  },
+  {
+   "q": {
+    "kw": "PM2.54-1X10P-H85",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "c9960741998543ffa8c7012ec1567a52",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"连接器\",\"排母\"]",
+    "ordinal": "0",
+    "name": "PM2.54-1X10P-H85",
+    "symbolName": "PM2.54-1X10P-H85",
+    "symbolUuid": "f48086b316de45c288bbe945382c6046",
+    "footprintName": "HDR-TH_10P-P2.54-V-F-1",
+    "footprintUuid": "0e27692813b6497891eeebd4a929a985",
+    "model3DName": "HDR-TH_10P-P2.54-F-LI-1X10P",
+    "model3DUuid": "08a5ee31ec6747838a696d2ac093ffa4",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20250117/540BA32C84CB23714C36411BD88D0932.jpg",
+    "description": "插孔结构:1x10P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:10P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+    "manufacturer": "JXTCONN(聚兴泰)",
+    "manufacturerId": "PM2.54-1X10P-H85",
+    "supplier": "LCSC",
+    "supplierId": "C42431852",
+    "otherProperty": "{\"LCSC Part Name\":\"1x10P 间距:2.54mm 直插\",\"Supplier Part\":\"C42431852\",\"Manufacturer\":\"JXTCONN(聚兴泰)\",\"Manufacturer Part\":\"PM2.54-1X10P-H85\",\"Supplier Footprint\":\"插件,P=2.54mm\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/PM2.54-1X10P-H85/44458982.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"f48086b316de45c288bbe945382c6046\",\"Designa",
+    "symbol": "{\"name\":\"PM2.54-1X10P-H85\",\"uuid\":\"f48086b316de45c288bbe945382c6046\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"HDR-TH_10P-P2.54-V-F-1\",\"uuid\":\"0e27692813b6497891eeebd4a929a985\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"HDR-TH_10P-P2.54-F-LI-1X10P\",\"uuid\":\"08a5ee31ec6747838a696d2ac093ffa4\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "1",
+     "x": -20,
+     "y": 45,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "2",
+     "x": -20,
+     "y": 35,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "3",
+     "x": -20,
+     "y": 25,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "4",
+     "x": -20,
+     "y": 15,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "5",
+     "name": "5",
+     "x": -20,
+     "y": 5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "6",
+     "name": "6",
+     "x": -20,
+     "y": -5,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "7",
+     "name": "7",
+     "x": -20,
+     "y": -15,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "8",
+     "name": "8",
+     "x": -20,
+     "y": -25,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "9",
+     "name": "9",
+     "x": -20,
+     "y": -35,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "10",
+     "name": "10",
+     "x": -20,
+     "y": -45,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10,
+    "minY": -55,
+    "maxX": 10,
+    "maxY": 55
+   }
+  },
+  {
+   "q": {
+    "kw": "1N4148WS",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "2f483ae00da64d16a53f56462448bb9e",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"二极管\",\"开关二极管\"]",
+    "ordinal": "0",
+    "name": "1N4148WS",
+    "symbolName": "1N4148WS_C909968",
+    "symbolUuid": "b4f102e32de443f38aed35201c63f4fe",
+    "footprintName": "SOD-323_L1.8-W1.3-LS2.5-RD",
+    "footprintUuid": "346e4bfebbd04c04a9f80bbf27c6dd6a",
+    "model3DName": "SOD-323_L1.8-W1.3-LS2.5-RD",
+    "model3DUuid": "db63db13d9e342eb939127d413d6200b",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20251020/C19F1EB9CB4AC82E9BB6D1D8A31249F0.jpg",
+    "description": "二极管配置:独立式;整流电流:150mA;直流反向耐压(Vr):100V;正向压降(Vf):1.25V@150mA;反向恢复时间(Trr):4ns;",
+    "manufacturer": "GOODWORK(固得沃克)",
+    "manufacturerId": "1N4148WS",
+    "supplier": "LCSC",
+    "supplierId": "C909968",
+    "otherProperty": "{\"LCSC Part Name\":\"电压:100V 电流:150mA\",\"Supplier Part\":\"C909968\",\"Manufacturer\":\"GOODWORK(固得沃克)\",\"Manufacturer Part\":\"1N4148WS\",\"Supplier Footprint\":\"SOD-323\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/1N4148WS/977348.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"b4f102e32de443f38aed35201c63f4fe\",\"Designator\":\"D?\",\"Footprint\":\"3",
+    "symbol": "{\"name\":\"1N4148WS_C909968\",\"uuid\":\"b4f102e32de443f38aed35201c63f4fe\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SOD-323_L1.8-W1.3-LS2.5-RD\",\"uuid\":\"346e4bfebbd04c04a9f80bbf27c6dd6a\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SOD-323_L1.8-W1.3-LS2.5-RD\",\"uuid\":\"db63db13d9e342eb939127d413d6200b\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "2",
+     "name": "A",
+     "x": 20,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "1",
+     "name": "K",
+     "x": -20,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10.5,
+    "minY": -7.5,
+    "maxX": 10.5,
+    "maxY": 7.5
+   }
+  },
+  {
+   "q": {
+    "kw": "YZ43315123P-01",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "c15ddc1ec3894a788a52ca223934b6f0",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"连接器\",\"Pogo Pin弹簧探针连接器\"]",
+    "ordinal": "0",
+    "name": "YZ43315123P-01",
+    "symbolName": "YZ43315123P-01",
+    "symbolUuid": "94357f97aeb24240b8ab2d8af96f67a6",
+    "footprintName": "TESTPOINT-SMD_BD2.5-D1.5",
+    "footprintUuid": "d8d6b9c441b64458adb2964dce91237a",
+    "model3DName": "TESTPOINT-SMD_BD2.5-D1.5",
+    "model3DUuid": "43ca3e440eac405fbe56671b1ce5c5aa",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20230105/89733620F6133D514D21625619255874.jpg",
+    "description": "类型:弹簧顶针(POGO PIN);总PIN数:1P;全长/全高:12.35mm;工作高度:6.85mm;接触电阻:50mΩ;弹性寿命:10000次;额定电流:1A;额定电压:12V;触头材质:黄铜;触头镀层:金;工作温度:-20℃~+70℃;",
+    "manufacturer": "Xinyangze(鑫扬泽)",
+    "manufacturerId": "YZ43315123P-01",
+    "supplier": "LCSC",
+    "supplierId": "C5157288",
+    "otherProperty": "{\"LCSC Part Name\":\"POGO PIN插件型弹簧顶针 停产\",\"Supplier Part\":\"C5157288\",\"Manufacturer\":\"Xinyangze(鑫扬泽)\",\"Manufacturer Part\":\"YZ43315123P-01\",\"Supplier Footprint\":\"-\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/YZ43315123P-01/5795406.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"94357f97aeb24240b8ab2d8af96f67a6\",\"Designator\":\"CN?\",\"Fo",
+    "symbol": "{\"name\":\"YZ43315123P-01\",\"uuid\":\"94357f97aeb24240b8ab2d8af96f67a6\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"TESTPOINT-SMD_BD2.5-D1.5\",\"uuid\":\"d8d6b9c441b64458adb2964dce91237a\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"TESTPOINT-SMD_BD2.5-D1.5\",\"uuid\":\"43ca3e440eac405fbe56671b1ce5c5aa\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "1",
+     "x": -20,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10,
+    "minY": -10,
+    "maxX": 10,
+    "maxY": 10
+   }
+  },
+  {
+   "q": {
+    "kw": "5017",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "5efe5c8360b84e79a82de77125ef19b0",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[]",
+    "ordinal": "0",
+    "name": "5017",
+    "symbolName": "5017_C9900015874",
+    "symbolUuid": "893b5c4564a6492bb5156760276f6651",
+    "footprintName": "CONN-SMD_5017",
+    "footprintUuid": "bd70b6d989d0483e9f8f6afe8c44ea3e",
+    "model3DName": "CONN-SMD_5017",
+    "model3DUuid": "bfcecf6d4e7243dcab594f1c85b33b1e",
+    "description": "",
+    "manufacturer": "",
+    "manufacturerId": "5017",
+    "supplier": "LCSC",
+    "supplierId": "C9900015874",
+    "otherProperty": "{\"LCSC Part Name\":\"5017\",\"Supplier Part\":\"C9900015874\",\"Manufacturer\":\"\",\"Manufacturer Part\":\"5017\",\"Supplier Footprint\":\"Testpoint_SMD\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"893b5c4564a6492bb5156760276f6651\",\"Designator\":\"CN?\",\"Footprint\":\"bd70b6d989d0483e9f8f6afe8c44ea3e\",\"3D Model\":\"bfcecf6d4e7243dcab594f1c85b3",
+    "symbol": "{\"name\":\"5017_C9900015874\",\"uuid\":\"893b5c4564a6492bb5156760276f6651\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"CONN-SMD_5017\",\"uuid\":\"bd70b6d989d0483e9f8f6afe8c44ea3e\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"CONN-SMD_5017\",\"uuid\":\"bfcecf6d4e7243dcab594f1c85b33b1e\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "1",
+     "x": -20,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10,
+    "minY": -10,
+    "maxX": 10,
+    "maxY": 10
+   }
+  },
+  {
+   "q": {
+    "kw": "LM66100DCKR",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "9fb96a65b8544f0094a7bd859ea5b38b",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[]",
+    "ordinal": "0",
+    "name": "LM66100DCKR",
+    "symbolName": "LM66100DCKR_C717054",
+    "symbolUuid": "758df2c63cf44212a5a6e6348b1c7511",
+    "footprintName": "SC-70-6_L2.0-W1.3-P0.65-LS2.2-BL",
+    "footprintUuid": "82095d0c3bd4486ea5805bc31c5ca9ca",
+    "model3DName": "SC-70-6_L2.0-W1.3-P0.65-LS2.2-BL",
+    "model3DUuid": "7a905355448942f593bad6876d8b2f1f",
+    "description": "",
+    "manufacturer": "",
+    "manufacturerId": "LM66100DCKR",
+    "supplier": "LCSC",
+    "supplierId": "C717054",
+    "otherProperty": "{\"LCSC Part Name\":\"LM66100DCKR\",\"Supplier Part\":\"C717054\",\"Manufacturer\":\"\",\"Manufacturer Part\":\"LM66100DCKR\",\"Supplier Footprint\":\"SC70-6\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"758df2c63cf44212a5a6e6348b1c7511\",\"Designator\":\"U?\",\"Footprint\":\"82095d0c3bd4486ea5805bc31c5ca9ca\",\"3D Model\":\"7a905355448942f593bad6876d",
+    "symbol": "{\"name\":\"LM66100DCKR_C717054\",\"uuid\":\"758df2c63cf44212a5a6e6348b1c7511\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SC-70-6_L2.0-W1.3-P0.65-LS2.2-BL\",\"uuid\":\"82095d0c3bd4486ea5805bc31c5ca9ca\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SC-70-6_L2.0-W1.3-P0.65-LS2.2-BL\",\"uuid\":\"7a905355448942f593bad6876d8b2f1f\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "VIN",
+     "x": -40,
+     "y": 10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "GND",
+     "x": -40,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "CE#",
+     "x": -40,
+     "y": -10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "NC",
+     "x": 40,
+     "y": -10,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "5",
+     "name": "ST",
+     "x": 40,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "6",
+     "name": "VOUT",
+     "x": 40,
+     "y": 10,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -30,
+    "minY": -20,
+    "maxX": 30,
+    "maxY": 20
+   }
+  },
+  {
+   "q": {
+    "kw": "LM66100DCKT",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "94f0a2875a1347f4bb5e6529ddeef312",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[]",
+    "ordinal": "0",
+    "name": "LM66100DCKT",
+    "symbolName": "LM66100DCKT_C717012",
+    "symbolUuid": "18188abdc07f40c693858c13c53f5ea1",
+    "footprintName": "SC-70-6_L2.0-W1.3-P0.65-LS2.1-BL-1",
+    "footprintUuid": "a32e65a518184cb59b31e8b8173ffef2",
+    "model3DName": "SC-70-6_L2.0-W1.3-P0.65-LS2.1-BL-1",
+    "model3DUuid": "c892884054124055a962e0339fc3d72c",
+    "description": "",
+    "manufacturer": "",
+    "manufacturerId": "LM66100DCKT",
+    "supplier": "LCSC",
+    "supplierId": "C717012",
+    "otherProperty": "{\"LCSC Part Name\":\"LM66100DCKT\",\"Supplier Part\":\"C717012\",\"Manufacturer\":\"\",\"Manufacturer Part\":\"LM66100DCKT\",\"Supplier Footprint\":\"SC70-6\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"18188abdc07f40c693858c13c53f5ea1\",\"Designator\":\"U?\",\"Footprint\":\"a32e65a518184cb59b31e8b8173ffef2\",\"3D Model\":\"c892884054124055a962e0339f",
+    "symbol": "{\"name\":\"LM66100DCKT_C717012\",\"uuid\":\"18188abdc07f40c693858c13c53f5ea1\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SC-70-6_L2.0-W1.3-P0.65-LS2.1-BL-1\",\"uuid\":\"a32e65a518184cb59b31e8b8173ffef2\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SC-70-6_L2.0-W1.3-P0.65-LS2.1-BL-1\",\"uuid\":\"c892884054124055a962e0339fc3d72c\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "VIN",
+     "x": -40,
+     "y": 10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "GND",
+     "x": -40,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "CE#",
+     "x": -40,
+     "y": -10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "N/C",
+     "x": 40,
+     "y": -10,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "5",
+     "name": "ST",
+     "x": 40,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "6",
+     "name": "VOUT",
+     "x": 40,
+     "y": 10,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -30,
+    "minY": -20,
+    "maxX": 30,
+    "maxY": 20
+   }
+  }
+ ],
+ "logs": [],
+ "durationMs": 4520
+}

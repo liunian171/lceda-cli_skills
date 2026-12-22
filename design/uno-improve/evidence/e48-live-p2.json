@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-e48-apply",
+  "page": "P2",
+  "ts": "2026-12-22T13:20:27.600Z",
+  "errors": [],
+  "steps": [
+   "shiftFrame P2c2: groups=6 comps=5 flags=4 texts=0 dx=0 dy=-160",
+   "shiftFrame P2c2: after comps=28 wires=19 groups=19",
+   "shiftFrame P2c3: groups=6 comps=4 flags=3 texts=0 dx=0 dy=-140",
+   "shiftFrame P2c3: after comps=28 wires=19 groups=19",
+   "P2 new wires: U3.4=e692ad23f2a955d3; C12 at 50,430",
+   "P2 fontSize ops=1, hidden special wire Names=6"
+  ],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "pageName": "电源与复位指示",
+  "before": {
+   "comps": 28,
+   "wires": 19,
+   "groups": 19,
+   "attrs": 738
+  },
+  "after": {
+   "comps": 29,
+   "wires": 20,
+   "groups": 20,
+   "attrs": 752
+  },
+  "drc": [],
+  "save": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 44993
+}

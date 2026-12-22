@@ -1,0 +1,30 @@
+{
+ "ok": true,
+ "rules": {
+  "max_line_line_turn_deg": 45,
+  "arc_tangent_max_dev_deg": 8,
+  "arc_radius_mm": [
+   0.15,
+   0.5
+  ]
+ },
+ "counts": {
+  "lines": 0,
+  "arcs": 0,
+  "vias": 0,
+  "errors": 0,
+  "warnings": 0
+ },
+ "errors": [],
+ "warnings": [],
+ "infos": [],
+ "geometry_summary": {
+  "length_mm_by_net": {},
+  "primitives": []
+ },
+ "plan": {
+  "nets_used": {},
+  "used_by_layer": {},
+  "via_count": {}
+ }
+}

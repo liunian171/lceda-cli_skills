@@ -1,0 +1,163 @@
+{
+ "ok": true,
+ "value": {
+  "vias": [
+   {
+    "x": 19,
+    "y": 28.999,
+    "id": "9eee1b7b049a966d",
+    "ok": true
+   },
+   {
+    "x": 8.1,
+    "y": 29,
+    "id": "67e7ae612f9c2a5f",
+    "ok": true
+   },
+   {
+    "x": 19,
+    "y": 20.8,
+    "id": "824e3df575f9049e",
+    "ok": true
+   },
+   {
+    "x": 1.25,
+    "y": 9.2,
+    "id": "c0e11f17fa910859",
+    "ok": true
+   },
+   {
+    "x": 0.706,
+    "y": 40.95,
+    "id": "43bbe56cdf636d31",
+    "ok": true
+   },
+   {
+    "x": 5.4,
+    "y": 48.699,
+    "id": "1353558e72727567",
+    "ok": true
+   },
+   {
+    "x": 24.75,
+    "y": 47.208,
+    "id": "1d7a74b93c829771",
+    "ok": true
+   },
+   {
+    "x": 2.25,
+    "y": 47,
+    "id": "bc6f0a2bce724d51",
+    "ok": true
+   }
+  ],
+  "routes": [
+   {
+    "net": "+3V3",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "+3V3",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "+3V3",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "+3V3",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "+3V3",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "+3V3",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "+3V3",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "+3V3",
+    "n": 1,
+    "ok": true
+   }
+  ],
+  "pours": [
+   {
+    "layer": 1,
+    "name": "GND_Top",
+    "net": "GND",
+    "id": "cb899a28721029ee"
+   },
+   {
+    "layer": 2,
+    "name": "GND_Bottom",
+    "net": "GND",
+    "id": "18d0900c471fb398"
+   },
+   {
+    "id": "c7370df7a12f8977",
+    "layer": 15,
+    "net": "GND",
+    "name": "GND_INNER1",
+    "fills": 23
+   },
+   {
+    "id": "9fecc5778017efd1",
+    "layer": 16,
+    "net": "+3V3",
+    "name": "PWR_3V3_INNER2",
+    "fills": 5
+   },
+   {
+    "id": "cb899a28721029ee",
+    "layer": 1,
+    "net": "GND",
+    "name": "GND_TOP",
+    "fills": 87
+   },
+   {
+    "id": "18d0900c471fb398",
+    "layer": 2,
+    "net": "GND",
+    "name": "GND_BOTTOM",
+    "fills": 22
+   }
+  ],
+  "errors": [],
+  "beforePours": [
+   {
+    "id": "c7370df7a12f8977",
+    "net": "GND",
+    "layer": 15,
+    "name": "GND_INNER1"
+   },
+   {
+    "id": "9fecc5778017efd1",
+    "net": "+3V3",
+    "layer": 16,
+    "name": "PWR_3V3_INNER2"
+   }
+  ],
+  "saved": true,
+  "counts": {
+   "lines": 109,
+   "arcs": 65,
+   "vias": 18
+  },
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 29161
+}

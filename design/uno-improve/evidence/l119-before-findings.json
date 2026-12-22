@@ -1,0 +1,532 @@
+{
+ "project": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+ "generatedAt": "2026-12-22T17:38:21.345Z",
+ "checks": {
+  "P1": {
+   "counts": {
+    "realComps": 15,
+    "flags": 21,
+    "wires": 40,
+    "sourceGroups": 40,
+    "drc": 0
+   },
+   "specialNetSymbols": [],
+   "localCrystalTrees": [],
+   "wireCrossesBody": [
+    {
+     "rule": "WIRE_CROSSES_COMPONENT_BODY",
+     "detail": {
+      "component": "J1",
+      "rect": {
+       "x0": 326,
+       "x1": 394,
+       "y0": 196,
+       "y1": 354
+      },
+      "seg": [
+       345,
+       180,
+       345,
+       200
+      ],
+      "net": "GND",
+      "key": "24bce1acfc448f90"
+     }
+    }
+   ],
+   "frameCentering": [],
+   "proximity": [],
+   "nonDefaultFonts": [],
+   "capPowerFlagSharing": [],
+   "crystalLayout": [],
+   "capOrder": [
+    {
+     "rule": "CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN",
+     "detail": {
+      "net": "CH_V3",
+      "ref": "C1",
+      "capPin": {
+       "x": 665,
+       "y": 295
+      },
+      "identifiers": [
+       {
+        "kind": "label",
+        "name": "CH_V3",
+        "x": 760,
+        "y": 295
+       }
+      ],
+      "targets": [
+       {
+        "ref": "U2",
+        "pin": "4",
+        "x": 790,
+        "y": 295
+       }
+      ]
+     }
+    },
+    {
+     "rule": "CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN",
+     "detail": {
+      "net": "VBUS_IN",
+      "ref": "C10",
+      "capPin": {
+       "x": 110,
+       "y": 560
+      },
+      "identifiers": [
+       {
+        "kind": "flag",
+        "name": "VBUS_IN",
+        "x": 150,
+        "y": 560
+       }
+      ],
+      "targets": [
+       {
+        "ref": "F1",
+        "pin": "1",
+        "x": 180,
+        "y": 560
+       }
+      ]
+     }
+    }
+   ],
+   "orderedCaps": [
+    {
+     "ref": "C1",
+     "net": "CH_V3",
+     "capPin": {
+      "x": 665,
+      "y": 295
+     },
+     "ids": [
+      "label:CH_V3@760,295"
+     ],
+     "targets": [
+      "U2.4@790,295"
+     ]
+    },
+    {
+     "ref": "C6",
+     "net": "+5V",
+     "capPin": {
+      "x": 1060,
+      "y": 325
+     },
+     "ids": [
+      "flag:+5V@1105,325"
+     ],
+     "targets": [
+      "U2.16@880,325"
+     ]
+    },
+    {
+     "ref": "C10",
+     "net": "VBUS_IN",
+     "capPin": {
+      "x": 110,
+      "y": 560
+     },
+     "ids": [
+      "flag:VBUS_IN@150,560"
+     ],
+     "targets": [
+      "F1.1@180,560"
+     ]
+    },
+    {
+     "ref": "C11",
+     "net": "+5V",
+     "capPin": {
+      "x": 990,
+      "y": 325
+     },
+     "ids": [
+      "flag:+5V@1105,325"
+     ],
+     "targets": [
+      "U2.16@880,325"
+     ]
+    }
+   ]
+  },
+  "P2": {
+   "counts": {
+    "realComps": 13,
+    "flags": 14,
+    "wires": 19,
+    "sourceGroups": 19,
+    "drc": 0
+   },
+   "specialNetSymbols": [],
+   "localCrystalTrees": [],
+   "wireCrossesBody": [],
+   "frameCentering": [],
+   "proximity": [],
+   "nonDefaultFonts": [],
+   "capPowerFlagSharing": [],
+   "crystalLayout": [],
+   "capOrder": [
+    {
+     "rule": "CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN",
+     "detail": {
+      "net": "+3V3",
+      "ref": "C7",
+      "capPin": {
+       "x": 150,
+       "y": 320
+      },
+      "identifiers": [
+       {
+        "kind": "flag",
+        "name": "+3V3",
+        "x": 240,
+        "y": 460
+       }
+      ],
+      "targets": [
+       {
+        "ref": "U3",
+        "pin": "4",
+        "x": 210,
+        "y": 460
+       }
+      ]
+     }
+    },
+    {
+     "rule": "CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN",
+     "detail": {
+      "net": "+5V",
+      "ref": "C12",
+      "capPin": {
+       "x": 50,
+       "y": 450
+      },
+      "identifiers": [
+       {
+        "kind": "flag",
+        "name": "+5V",
+        "x": 185,
+        "y": 400
+       }
+      ],
+      "targets": [
+       {
+        "ref": "D1",
+        "pin": "2",
+        "x": 170,
+        "y": 370
+       },
+       {
+        "ref": "U3",
+        "pin": "3",
+        "x": 100,
+        "y": 450
+       }
+      ]
+     }
+    }
+   ],
+   "orderedCaps": [
+    {
+     "ref": "C7",
+     "net": "+3V3",
+     "capPin": {
+      "x": 150,
+      "y": 320
+     },
+     "ids": [
+      "flag:+3V3@240,460"
+     ],
+     "targets": [
+      "U3.4@210,460"
+     ]
+    },
+    {
+     "ref": "C12",
+     "net": "+5V",
+     "capPin": {
+      "x": 50,
+      "y": 450
+     },
+     "ids": [
+      "flag:+5V@185,400"
+     ],
+     "targets": [
+      "D1.2@170,370",
+      "U3.3@100,450"
+     ]
+    }
+   ]
+  },
+  "P3": {
+   "counts": {
+    "realComps": 21,
+    "flags": 25,
+    "wires": 84,
+    "sourceGroups": 84,
+    "drc": 0
+   },
+   "specialNetSymbols": [],
+   "localCrystalTrees": [
+    {
+     "net": "XTAL1",
+     "localPins": [
+      "Y1.1",
+      "C3.1"
+     ],
+     "errors": []
+    },
+    {
+     "net": "XTAL2",
+     "localPins": [
+      "Y1.2",
+      "C4.1"
+     ],
+     "errors": []
+    }
+   ],
+   "wireCrossesBody": [],
+   "frameCentering": [],
+   "proximity": [],
+   "nonDefaultFonts": [],
+   "capPowerFlagSharing": [],
+   "crystalLayout": [
+    {
+     "net": "XTAL1",
+     "cap": "C3",
+     "capRot": 270,
+     "errors": []
+    },
+    {
+     "net": "XTAL2",
+     "cap": "C4",
+     "capRot": 270,
+     "errors": []
+    }
+   ],
+   "capOrder": [
+    {
+     "rule": "CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN",
+     "detail": {
+      "net": "AREF",
+      "ref": "C2",
+      "capPin": {
+       "x": 1050,
+       "y": 555
+      },
+      "identifiers": [
+       {
+        "kind": "label",
+        "name": "AREF",
+        "x": 975,
+        "y": 555
+       }
+      ],
+      "targets": [
+       {
+        "ref": "U1",
+        "pin": "20",
+        "x": 900,
+        "y": 555
+       }
+      ]
+     }
+    },
+    {
+     "rule": "CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN",
+     "detail": {
+      "net": "XTAL1",
+      "ref": "C3",
+      "capPin": {
+       "x": 80,
+       "y": 570
+      },
+      "identifiers": [
+       {
+        "kind": "label",
+        "name": "XTAL1",
+        "x": 115,
+        "y": 600
+       }
+      ],
+      "targets": [
+       {
+        "ref": "Y1",
+        "pin": "1",
+        "x": 130,
+        "y": 570
+       }
+      ]
+     }
+    },
+    {
+     "rule": "CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN",
+     "detail": {
+      "net": "XTAL2",
+      "ref": "C4",
+      "capPin": {
+       "x": 215,
+       "y": 570
+      },
+      "identifiers": [
+       {
+        "kind": "label",
+        "name": "XTAL2",
+        "x": 195,
+        "y": 600
+       }
+      ],
+      "targets": [
+       {
+        "ref": "Y1",
+        "pin": "2",
+        "x": 170,
+        "y": 570
+       }
+      ]
+     }
+    },
+    {
+     "rule": "CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN",
+     "detail": {
+      "net": "+5V",
+      "ref": "C9",
+      "capPin": {
+       "x": 1000,
+       "y": 535
+      },
+      "identifiers": [
+       {
+        "kind": "flag",
+        "name": "+5V",
+        "x": 970,
+        "y": 505
+       }
+      ],
+      "targets": [
+       {
+        "ref": "U1",
+        "pin": "18",
+        "x": 900,
+        "y": 535
+       }
+      ]
+     }
+    }
+   ],
+   "orderedCaps": [
+    {
+     "ref": "C2",
+     "net": "AREF",
+     "capPin": {
+      "x": 1050,
+      "y": 555
+     },
+     "ids": [
+      "label:AREF@975,555"
+     ],
+     "targets": [
+      "U1.20@900,555"
+     ]
+    },
+    {
+     "ref": "C3",
+     "net": "XTAL1",
+     "capPin": {
+      "x": 80,
+      "y": 570
+     },
+     "ids": [
+      "label:XTAL1@115,600"
+     ],
+     "targets": [
+      "Y1.1@130,570"
+     ]
+    },
+    {
+     "ref": "C4",
+     "net": "XTAL2",
+     "capPin": {
+      "x": 215,
+      "y": 570
+     },
+     "ids": [
+      "label:XTAL2@195,600"
+     ],
+     "targets": [
+      "Y1.2@170,570"
+     ]
+    },
+    {
+     "ref": "C8",
+     "net": "+5V",
+     "capPin": {
+      "x": 440,
+      "y": 645
+     },
+     "ids": [
+      "flag:+5V@410,645"
+     ],
+     "targets": [
+      "U1.4@560,645"
+     ]
+    },
+    {
+     "ref": "C9",
+     "net": "+5V",
+     "capPin": {
+      "x": 1000,
+      "y": 535
+     },
+     "ids": [
+      "flag:+5V@970,505"
+     ],
+     "targets": [
+      "U1.18@900,535"
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "P1": {
+   "specialNetSymbols": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 1,
+   "framesOffCenter": 0,
+   "isolatedPassives": 0,
+   "nonDefaultFonts": 0,
+   "capPowerFlagSharing": 0,
+   "crystalLayout": 0,
+   "capOrder": 2
+  },
+  "P2": {
+   "specialNetSymbols": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 0,
+   "framesOffCenter": 0,
+   "isolatedPassives": 0,
+   "nonDefaultFonts": 0,
+   "capPowerFlagSharing": 0,
+   "crystalLayout": 0,
+   "capOrder": 2
+  },
+  "P3": {
+   "specialNetSymbols": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 0,
+   "framesOffCenter": 0,
+   "isolatedPassives": 0,
+   "nonDefaultFonts": 0,
+   "capPowerFlagSharing": 0,
+   "crystalLayout": 0,
+   "capOrder": 4
+  }
+ }
+}

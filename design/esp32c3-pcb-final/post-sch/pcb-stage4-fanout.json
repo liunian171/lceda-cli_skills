@@ -1,0 +1,255 @@
+{
+ "ok": true,
+ "value": {
+  "vias": [
+   {
+    "net": "EN",
+    "x": 2.212,
+    "y": 42.65,
+    "id": "8f4e1e5bcb0bc57f",
+    "ok": true
+   },
+   {
+    "net": "EN",
+    "x": 5.4,
+    "y": 47.201,
+    "id": "970135a9bd15f79e",
+    "ok": true
+   },
+   {
+    "net": "EN",
+    "x": 11.999,
+    "y": 12.6,
+    "id": "9e8318190c0aed12",
+    "ok": true
+   },
+   {
+    "net": "IO4",
+    "x": 5.4,
+    "y": 45.7,
+    "id": "3a30be6540c8b28b",
+    "ok": true
+   },
+   {
+    "net": "IO5",
+    "x": 5.4,
+    "y": 44.201,
+    "id": "c0e2b8fe95e9d2c8",
+    "ok": true
+   },
+   {
+    "net": "IO6",
+    "x": 5.4,
+    "y": 42.7,
+    "id": "030505ff02ca12c1",
+    "ok": true
+   },
+   {
+    "net": "IO7",
+    "x": 5.4,
+    "y": 41.201,
+    "id": "ea5a5f88e9f894af",
+    "ok": true
+   },
+   {
+    "net": "IO8",
+    "x": 5.4,
+    "y": 39.7,
+    "id": "a4b1d00392460045",
+    "ok": true
+   },
+   {
+    "net": "IO9",
+    "x": 5.4,
+    "y": 38.199,
+    "id": "48d0cf801fbcd6e0",
+    "ok": true
+   },
+   {
+    "net": "IO9",
+    "x": 13.401,
+    "y": 9,
+    "id": "2e148eddf10f0a15",
+    "ok": true
+   },
+   {
+    "net": "IO2",
+    "x": 22.65,
+    "y": 45.7,
+    "id": "1cd1fd5617082ede",
+    "ok": true
+   },
+   {
+    "net": "IO0",
+    "x": 22.65,
+    "y": 48.699,
+    "id": "26a733ca0f6f1ed1",
+    "ok": true
+   },
+   {
+    "net": "IO1",
+    "x": 22.65,
+    "y": 47.201,
+    "id": "15746392cb9c28b9",
+    "ok": true
+   },
+   {
+    "net": "IO3",
+    "x": 22.65,
+    "y": 44.85,
+    "id": "30829d21d904fea8",
+    "ok": true
+   },
+   {
+    "net": "IO3",
+    "x": 23.5,
+    "y": 8.357,
+    "id": "38cf900d80216c84",
+    "ok": true
+   },
+   {
+    "net": "TXD",
+    "x": 22.65,
+    "y": 39.7,
+    "id": "2bd4a21dfc9bd9a4",
+    "ok": true
+   },
+   {
+    "net": "RXD",
+    "x": 22.65,
+    "y": 38.199,
+    "id": "ed317f76cbfbb1a5",
+    "ok": true
+   },
+   {
+    "net": "IO10",
+    "x": 22.65,
+    "y": 36.7,
+    "id": "dc001d7424a76559",
+    "ok": true
+   }
+  ],
+  "routes": [
+   {
+    "net": "LED_PWR",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "LED_USER",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "CC1",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "net": "CC2",
+    "n": 3,
+    "ok": true
+   },
+   {
+    "net": "EN",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "EN",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "EN",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO4",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO5",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO6",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO7",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO8",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO9",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO9",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO2",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO0",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO1",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO3",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "net": "IO3",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "TXD",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "RXD",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "IO10",
+    "n": 1,
+    "ok": true
+   }
+  ],
+  "errors": [],
+  "ok": true,
+  "saved": true,
+  "counts": {
+   "lines": 158,
+   "arcs": 65,
+   "vias": 41
+  }
+ },
+ "logs": [],
+ "durationMs": 54597
+}

@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-l119-apply",
+  "page": "P1",
+  "ts": "2026-12-22T17:44:10.749Z",
+  "errors": [],
+  "steps": [
+   "P1: VBUS_IN flag→(75,560), rail [75→110→180] = Flag—C10.1—F1.1; CH_V3 label→(640,320) via branch [640,295→640,320], rail [640→665→790] = Label—C1.1—U2.4; hiddenNames=2"
+  ],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "before": {
+   "comps": 37,
+   "wires": 40,
+   "groups": 40
+  },
+  "after": {
+   "comps": 37,
+   "wires": 40,
+   "groups": 40
+  },
+  "drc": [],
+  "save": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 11390
+}

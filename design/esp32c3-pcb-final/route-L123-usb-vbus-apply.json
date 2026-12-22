@@ -1,0 +1,104 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 0,
+   "arcs": 0,
+   "vias": 0
+  },
+  "preserved": {
+   "lines": 43,
+   "arcs": 25,
+   "vias": 6
+  },
+  "vias": [
+   {
+    "x": 7.4,
+    "y": 4.1,
+    "id": "83b7372a43fa204a"
+   },
+   {
+    "x": 7,
+    "y": 8.801,
+    "id": "94544ae5587011a8"
+   },
+   {
+    "x": 6.7,
+    "y": 24.351,
+    "id": "448a9faae63b4e94"
+   }
+  ],
+  "created": [
+   {
+    "layer": 1,
+    "width": 0.4,
+    "ids": [
+     "c3246e3ce0cf0a39",
+     "2bc48b3da4eb6ec1",
+     "bf8b5f48ac4fbf83"
+    ],
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "layer": 1,
+    "width": 0.4,
+    "ids": [
+     "499d08de28352bc0",
+     "18cae6ad89077159",
+     "1c0535f4a026edc4"
+    ],
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "layer": 1,
+    "width": 0.3,
+    "ids": [
+     "d06bb69ff7bacdac"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "layer": 1,
+    "width": 0.4,
+    "ids": [
+     "1a1efb0e3e52bc14"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "layer": 2,
+    "width": 0.4,
+    "ids": [
+     "b5dc8756ad6f550d",
+     "8b5b17c4361c2ae9",
+     "db8e519648ac841a"
+    ],
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "layer": 2,
+    "width": 0.35,
+    "ids": [
+     "06a8fade62b4308b"
+    ],
+    "lines": 1,
+    "arcs": 0
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 53,
+   "arcs": 28,
+   "vias": 9
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 6570
+}

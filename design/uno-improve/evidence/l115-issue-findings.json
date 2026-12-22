@@ -1,0 +1,676 @@
+{
+ "project": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+ "generatedAt": "2026-12-21T18:48:37.883Z",
+ "checks": {
+  "P1": {
+   "powerNetNameLabels": [
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 355,
+      "y": 475
+     }
+    }
+   ],
+   "localCrystalTrees": [],
+   "wireCrossesBody": [
+    {
+     "rule": "WIRE_CROSSES_COMPONENT_BODY",
+     "detail": {
+      "component": "J1",
+      "rect": {
+       "x0": 326,
+       "x1": 394,
+       "y0": 306,
+       "y1": 464
+      },
+      "seg": [
+       345,
+       310,
+       345,
+       290
+      ],
+      "net": "GND",
+      "key": "9086a4f28fcb36d4"
+     }
+    },
+    {
+     "rule": "WIRE_CROSSES_COMPONENT_BODY",
+     "detail": {
+      "component": "C11",
+      "rect": {
+       "x0": 951,
+       "x1": 959,
+       "y0": 371,
+       "y1": 419
+      },
+      "seg": [
+       905,
+       385,
+       965,
+       385
+      ],
+      "net": "DTR",
+      "key": "c3cf82e0e0eef043"
+     }
+    }
+   ],
+   "frameCentering": [
+    {
+     "frame": "P1c1",
+     "errors": [
+      {
+       "rule": "FRAME_CONTENT_NOT_CENTERED",
+       "detail": {
+        "frame": "P1c1",
+        "frameBox": [
+         20,
+         20,
+         550,
+         760
+        ],
+        "contentBBox": [
+         50,
+         265,
+         510,
+         738
+        ],
+        "offset": {
+         "dx": -5,
+         "dy": 111.5
+        },
+        "tolerance": {
+         "x": 53,
+         "y": 74
+        },
+        "margins": {
+         "left": 30,
+         "right": 40,
+         "bottom": 245,
+         "top": 22
+        }
+       }
+      }
+     ]
+    },
+    {
+     "frame": "P1c2",
+     "errors": [
+      {
+       "rule": "FRAME_CONTENT_NOT_CENTERED",
+       "detail": {
+        "frame": "P1c2",
+        "frameBox": [
+         580,
+         20,
+         1150,
+         760
+        ],
+        "contentBBox": [
+         690,
+         300,
+         1040,
+         660
+        ],
+        "offset": {
+         "dx": 0,
+         "dy": 90
+        },
+        "tolerance": {
+         "x": 57,
+         "y": 74
+        },
+        "margins": {
+         "left": 110,
+         "right": 110,
+         "bottom": 280,
+         "top": 100
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "proximity": [
+    {
+     "rule": "COMPONENT_CLUSTER_TOO_FAR",
+     "detail": {
+      "ref": "C10",
+      "anchor": "F1",
+      "gap": 100,
+      "maxGap": 80,
+      "targetPins": [
+       [
+        80,
+        710
+       ],
+       [
+        80,
+        670
+       ]
+      ],
+      "anchorPins": [
+       [
+        220,
+        670
+       ],
+       [
+        180,
+        670
+       ]
+      ]
+     }
+    }
+   ],
+   "nonDefaultFonts": [
+    {
+     "rule": "ATTR_FONT_NOT_DEFAULT",
+     "detail": {
+      "attrId": "7c87d875f737b0e7",
+      "key": "Name",
+      "value": "CH340C",
+      "fontSize": 6.75,
+      "scope": "component"
+     }
+    },
+    {
+     "rule": "ATTR_FONT_NOT_DEFAULT",
+     "detail": {
+      "attrId": "13c63746cb6990c0",
+      "key": "Designator",
+      "value": "U2",
+      "fontSize": 6.75,
+      "scope": "component"
+     }
+    },
+    {
+     "rule": "ATTR_FONT_NOT_DEFAULT",
+     "detail": {
+      "attrId": "9b0cdfde5335d960",
+      "key": "Designator",
+      "value": "C6",
+      "fontSize": 6.75,
+      "scope": "component"
+     }
+    }
+   ]
+  },
+  "P2": {
+   "powerNetNameLabels": [],
+   "localCrystalTrees": [],
+   "wireCrossesBody": [],
+   "frameCentering": [
+    {
+     "frame": "P2c1",
+     "errors": [
+      {
+       "rule": "FRAME_CONTENT_NOT_CENTERED",
+       "detail": {
+        "frame": "P2c1",
+        "frameBox": [
+         20,
+         20,
+         300,
+         760
+        ],
+        "contentBBox": [
+         35,
+         235,
+         225,
+         740
+        ],
+        "offset": {
+         "dx": -30,
+         "dy": 97.5
+        },
+        "tolerance": {
+         "x": 28,
+         "y": 74
+        },
+        "margins": {
+         "left": 15,
+         "right": 75,
+         "bottom": 215,
+         "top": 20
+        }
+       }
+      }
+     ]
+    },
+    {
+     "frame": "P2c2",
+     "errors": [
+      {
+       "rule": "FRAME_CONTENT_NOT_CENTERED",
+       "detail": {
+        "frame": "P2c2",
+        "frameBox": [
+         330,
+         20,
+         550,
+         760
+        ],
+        "contentBBox": [
+         350,
+         375,
+         530,
+         720
+        ],
+        "offset": {
+         "dx": 0,
+         "dy": 157.5
+        },
+        "tolerance": {
+         "x": 25,
+         "y": 74
+        },
+        "margins": {
+         "left": 20,
+         "right": 20,
+         "bottom": 355,
+         "top": 40
+        }
+       }
+      }
+     ]
+    },
+    {
+     "frame": "P2c3",
+     "errors": [
+      {
+       "rule": "FRAME_CONTENT_NOT_CENTERED",
+       "detail": {
+        "frame": "P2c3",
+        "frameBox": [
+         580,
+         20,
+         1150,
+         760
+        ],
+        "contentBBox": [
+         650,
+         425,
+         1100,
+         630
+        ],
+        "offset": {
+         "dx": 10,
+         "dy": 137.5
+        },
+        "tolerance": {
+         "x": 57,
+         "y": 74
+        },
+        "margins": {
+         "left": 70,
+         "right": 50,
+         "bottom": 405,
+         "top": 130
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "proximity": [
+    {
+     "rule": "COMPONENT_CLUSTER_TOO_FAR",
+     "detail": {
+      "ref": "C12",
+      "anchor": "U3",
+      "gap": 131.52946437965903,
+      "maxGap": 80,
+      "targetPins": [
+       [
+        80,
+        640
+       ],
+       [
+        80,
+        600
+       ]
+      ],
+      "anchorPins": [
+       [
+        100,
+        470
+       ],
+       [
+        100,
+        460
+       ],
+       [
+        100,
+        450
+       ],
+       [
+        210,
+        460
+       ]
+      ]
+     }
+    }
+   ],
+   "nonDefaultFonts": [
+    {
+     "rule": "ATTR_FONT_NOT_DEFAULT",
+     "detail": {
+      "attrId": "2309bee0aaa14a68",
+      "key": "Designator",
+      "value": "C7",
+      "fontSize": 6.75,
+      "scope": "component"
+     }
+    }
+   ]
+  },
+  "P3": {
+   "powerNetNameLabels": [
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 195,
+      "y": 640
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 195,
+      "y": 500
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 530,
+      "y": 655
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 530,
+      "y": 635
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 930,
+      "y": 565
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "+5V",
+      "labelId": null,
+      "x": 530,
+      "y": 625
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 400,
+      "y": 215
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 400,
+      "y": 205
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "+5V",
+      "labelId": null,
+      "x": 400,
+      "y": 255
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "+5V",
+      "labelId": null,
+      "x": 400,
+      "y": 225
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "+3V3",
+      "labelId": null,
+      "x": 400,
+      "y": 235
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "VIN",
+      "labelId": null,
+      "x": 400,
+      "y": 195
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 740,
+      "y": 215
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "GND",
+      "labelId": null,
+      "x": 630,
+      "y": 90
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "+5V",
+      "labelId": null,
+      "x": 630,
+      "y": 110
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "+5V",
+      "labelId": null,
+      "x": 500,
+      "y": 645
+     }
+    },
+    {
+     "rule": "POWER_NET_USES_NAME_LABEL",
+     "detail": {
+      "net": "+5V",
+      "labelId": null,
+      "x": 950,
+      "y": 535
+     }
+    }
+   ],
+   "localCrystalTrees": [
+    {
+     "net": "XTAL1",
+     "localPins": [
+      "Y1.1",
+      "C3.1"
+     ],
+     "errors": [
+      {
+       "rule": "LOCAL_NET_NOT_SHARED_TREE",
+       "detail": {
+        "net": "XTAL1",
+        "localPins": [
+         "Y1.1",
+         "C3.1"
+        ],
+        "groupCount": 2,
+        "ungrouped": []
+       }
+      }
+     ]
+    },
+    {
+     "net": "XTAL2",
+     "localPins": [
+      "Y1.2",
+      "C4.1"
+     ],
+     "errors": [
+      {
+       "rule": "LOCAL_NET_NOT_SHARED_TREE",
+       "detail": {
+        "net": "XTAL2",
+        "localPins": [
+         "Y1.2",
+         "C4.1"
+        ],
+        "groupCount": 2,
+        "ungrouped": []
+       }
+      }
+     ]
+    }
+   ],
+   "wireCrossesBody": [],
+   "frameCentering": [],
+   "proximity": [
+    {
+     "rule": "COMPONENT_CLUSTER_TOO_FAR",
+     "detail": {
+      "ref": "R10",
+      "anchor": "J7",
+      "gap": 137.9311422413372,
+      "maxGap": 80,
+      "targetPins": [
+       [
+        900,
+        120
+       ],
+       [
+        860,
+        120
+       ]
+      ],
+      "anchorPins": [
+       [
+        1000,
+        245
+       ],
+       [
+        1000,
+        235
+       ],
+       [
+        1000,
+        225
+       ],
+       [
+        1000,
+        215
+       ]
+      ]
+     }
+    },
+    {
+     "rule": "COMPONENT_CLUSTER_TOO_FAR",
+     "detail": {
+      "ref": "R11",
+      "anchor": "J7",
+      "gap": 168.00297616411441,
+      "maxGap": 80,
+      "targetPins": [
+       [
+        900,
+        80
+       ],
+       [
+        860,
+        80
+       ]
+      ],
+      "anchorPins": [
+       [
+        1000,
+        245
+       ],
+       [
+        1000,
+        235
+       ],
+       [
+        1000,
+        225
+       ],
+       [
+        1000,
+        215
+       ]
+      ]
+     }
+    }
+   ],
+   "nonDefaultFonts": []
+  }
+ },
+ "summary": {
+  "P1": {
+   "powerNetNameLabels": 1,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 2,
+   "framesOffCenter": 2,
+   "isolatedPassives": 1,
+   "nonDefaultFonts": 3
+  },
+  "P2": {
+   "powerNetNameLabels": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 0,
+   "framesOffCenter": 3,
+   "isolatedPassives": 1,
+   "nonDefaultFonts": 1
+  },
+  "P3": {
+   "powerNetNameLabels": 17,
+   "localCrystalTrees": 2,
+   "wireCrossesBody": 0,
+   "framesOffCenter": 0,
+   "isolatedPassives": 2,
+   "nonDefaultFonts": 0
+  }
+ }
+}

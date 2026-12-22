@@ -1,0 +1,671 @@
+{
+ "ok": true,
+ "value": {
+  "doc": {
+   "wireCount": 24,
+   "rawWireCount": 24,
+   "segCount": 62,
+   "sourceSegCount": 43,
+   "geometrySource": "source-LINE",
+   "badShape": [],
+   "componentCount": 36,
+   "netCount": 28,
+   "netlistError": null
+  },
+  "overlap": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "same": [],
+   "diff": []
+  },
+  "tJunction": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "same": [],
+   "diff": []
+  },
+  "endpoint": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "diff": []
+  },
+  "pins": {
+   "pinTotal": 49,
+   "midCrossCount": 0,
+   "midCross": [],
+   "suspectMergeCount": 5,
+   "suspectMerge": [
+    {
+     "wire": "b34c9a758afa7504",
+     "net": "GND",
+     "pinNames": [
+      "1",
+      "4"
+     ],
+     "pins": [
+      {
+       "ref": "J1.1",
+       "name": "1",
+       "how": "end"
+      },
+      {
+       "ref": "J1.4",
+       "name": "4",
+       "how": "end"
+      }
+     ]
+    },
+    {
+     "wire": "7fba5b0bab1de0f3",
+     "net": "GND",
+     "pinNames": [
+      "2",
+      "3"
+     ],
+     "pins": [
+      {
+       "ref": "J1.2",
+       "name": "2",
+       "how": "end"
+      },
+      {
+       "ref": "J1.3",
+       "name": "3",
+       "how": "end"
+      }
+     ]
+    },
+    {
+     "wire": "35002355d5b32d3f",
+     "net": "+5V",
+     "pinNames": [
+      "1",
+      "VIN"
+     ],
+     "pins": [
+      {
+       "ref": "C1.1",
+       "name": "1",
+       "how": "end"
+      },
+      {
+       "ref": "C3.1",
+       "name": "1",
+       "how": "end"
+      },
+      {
+       "ref": "U2.3",
+       "name": "VIN",
+       "how": "end"
+      }
+     ]
+    },
+    {
+     "wire": "8b0af8fd84142579",
+     "net": "+3V3",
+     "pinNames": [
+      "VOUT",
+      "1"
+     ],
+     "pins": [
+      {
+       "ref": "U2.4",
+       "name": "VOUT",
+       "how": "end"
+      },
+      {
+       "ref": "U2.2",
+       "name": "VOUT",
+       "how": "end"
+      },
+      {
+       "ref": "C2.1",
+       "name": "1",
+       "how": "end"
+      },
+      {
+       "ref": "C4.1",
+       "name": "1",
+       "how": "end"
+      }
+     ]
+    },
+    {
+     "wire": "dee6ce396c08e77b",
+     "net": "LED_PWR",
+     "pinNames": [
+      "A",
+      "2"
+     ],
+     "pins": [
+      {
+       "ref": "LED1.2",
+       "name": "A",
+       "how": "end"
+      },
+      {
+       "ref": "R5.2",
+       "name": "2",
+       "how": "end"
+      }
+     ]
+    }
+   ]
+  },
+  "crossing": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "diff": [],
+   "same": []
+  },
+  "labels": {
+   "count": 15,
+   "danglingCount": 0,
+   "dangling": [],
+   "diffNetRectHitCount": 0,
+   "diffNetRectHits": [],
+   "rows": [
+    {
+     "labelId": "10a7ceee04e74bb9",
+     "net": "GND",
+     "x": 70,
+     "y": 95,
+     "px": 70,
+     "py": 120,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 25,
+     "nearestWire": "b34c9a758afa7504",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "b34c9a758afa7504",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "7270714f81458168",
+     "net": "GND",
+     "x": 70,
+     "y": 345,
+     "px": 70,
+     "py": 320,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 25,
+     "nearestWire": "7fba5b0bab1de0f3",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "7fba5b0bab1de0f3",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "eb4da097d816f07d",
+     "net": "GND",
+     "x": 200,
+     "y": 135,
+     "px": 200,
+     "py": 160,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 25,
+     "nearestWire": "f84a7e5d4b3a516f",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "f84a7e5d4b3a516f",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "8482d781d4ba704c",
+     "net": "GND",
+     "x": 280,
+     "y": 245,
+     "px": 280,
+     "py": 270,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 25,
+     "nearestWire": "e98957cb7bc0b649",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "e98957cb7bc0b649",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "bcdca0c439ef4f4f",
+     "net": "GND",
+     "x": 350,
+     "y": 345,
+     "px": 350,
+     "py": 370,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 25,
+     "nearestWire": "e62406481a594244",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "e62406481a594244",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "24a1f76ee6314c52",
+     "net": "GND",
+     "x": 350,
+     "y": 385,
+     "px": 350,
+     "py": 410,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 15,
+     "nearestWire": "e62406481a594244",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "29692e9544c4f33b",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "77c5d321ec7d0b76",
+     "net": "GND",
+     "x": 370,
+     "y": 705,
+     "px": 370,
+     "py": 680,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 25,
+     "nearestWire": "6b4d1ea0bce3f2f5",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "6b4d1ea0bce3f2f5",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "c98f70358749d514",
+     "net": "GND",
+     "x": 880,
+     "y": 135,
+     "px": 880,
+     "py": 160,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 25,
+     "nearestWire": "a73884d4595b7113",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "a73884d4595b7113",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "85bebd5468e704c4",
+     "net": "GND",
+     "x": 240,
+     "y": 525,
+     "px": 240,
+     "py": 550,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 25,
+     "nearestWire": "86e26635eec941ec",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "86e26635eec941ec",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "cc3ed953479ec877",
+     "net": "GND",
+     "x": 620,
+     "y": 535,
+     "px": 620,
+     "py": 560,
+     "parentName": "GND",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 5,
+     "nearestDist": 25,
+     "nearestWire": "c20ba3e7de29fb89",
+     "nearestWireNet": "GND",
+     "electricalDist": 0,
+     "electricalWire": "c20ba3e7de29fb89",
+     "electricalNet": "GND",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "f604173461164e92",
+     "net": "USB_VBUS",
+     "x": 210,
+     "y": 180,
+     "px": 210,
+     "py": 170,
+     "parentName": "USB_VBUS",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 6,
+     "nearestDist": 10,
+     "nearestWire": "25f32db28d1db0ce",
+     "nearestWireNet": "USB_VBUS",
+     "electricalDist": 0,
+     "electricalWire": "25f32db28d1db0ce",
+     "electricalNet": "USB_VBUS",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "92c6e1485583775f",
+     "net": "USB_VBUS",
+     "x": 210,
+     "y": 250,
+     "px": 210,
+     "py": 260,
+     "parentName": "USB_VBUS",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 4,
+     "nearestDist": 10,
+     "nearestWire": "7680590f66f4ff20",
+     "nearestWireNet": "USB_VBUS",
+     "electricalDist": 0,
+     "electricalWire": "7680590f66f4ff20",
+     "electricalNet": "USB_VBUS",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "1a235927952d3ae7",
+     "net": "+5V",
+     "x": 130,
+     "y": 600,
+     "px": 130,
+     "py": 590,
+     "parentName": "+5V",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 6,
+     "nearestDist": 10,
+     "nearestWire": "35002355d5b32d3f",
+     "nearestWireNet": "+5V",
+     "electricalDist": 0,
+     "electricalWire": "35002355d5b32d3f",
+     "electricalNet": "+5V",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "cced3e0838e506bd",
+     "net": "+3V3",
+     "x": 740,
+     "y": 610,
+     "px": 740,
+     "py": 600,
+     "parentName": "+3V3",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 6,
+     "nearestDist": 10,
+     "nearestWire": "8b0af8fd84142579",
+     "nearestWireNet": "+3V3",
+     "electricalDist": 0,
+     "electricalWire": "8b0af8fd84142579",
+     "electricalNet": "+3V3",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    },
+    {
+     "labelId": "9f792a011ca54705",
+     "net": "+3V3",
+     "x": 650,
+     "y": 170,
+     "px": 650,
+     "py": 160,
+     "parentName": "+3V3",
+     "rot": 0,
+     "fontSize": 0,
+     "align": 6,
+     "nearestDist": 10,
+     "nearestWire": "88bdc61171de323a",
+     "nearestWireNet": "+3V3",
+     "electricalDist": 0,
+     "electricalWire": "88bdc61171de323a",
+     "electricalNet": "+3V3",
+     "rectHits": [],
+     "rectHitCount": 0,
+     "rectHitDiffNet": 0
+    }
+   ]
+  },
+  "wireNetVsNetlist": {
+   "declaredButMissing": [],
+   "emptyNetWires": []
+  },
+  "diffPairShort": {
+   "count": 0,
+   "items": []
+  },
+  "netMap": {
+   "GND": [
+    "C1.2",
+    "C2.2",
+    "C3.2",
+    "C4.2",
+    "C5.2",
+    "C6.2",
+    "C7.2",
+    "C8.2",
+    "C9.2",
+    "D2.2",
+    "D3.2",
+    "D4.2",
+    "D5.2",
+    "D6.2",
+    "J1.1",
+    "J1.2",
+    "J1.3",
+    "J1.4",
+    "J1.A1B12",
+    "J1.B1A12",
+    "J2.3",
+    "J3.1",
+    "LED1.1",
+    "LED2.2",
+    "R1.2",
+    "R2.2",
+    "SW1.4",
+    "SW2.4",
+    "U1.19",
+    "U1.9",
+    "U2.1"
+   ],
+   "USB_DM_IN": [
+    "C9.1",
+    "D4.1",
+    "J1.A7",
+    "J1.B7",
+    "R4.1"
+   ],
+   "USB_DP_IN": [
+    "C8.1",
+    "D3.1",
+    "J1.A6",
+    "J1.B6",
+    "R3.1"
+   ],
+   "CC2": [
+    "D6.1",
+    "J1.B5",
+    "R2.1"
+   ],
+   "CC1": [
+    "D5.1",
+    "J1.A5",
+    "R1.1"
+   ],
+   "USB_VBUS": [
+    "D2.1",
+    "F1.1",
+    "J1.A4B9",
+    "J1.B4A9"
+   ],
+   "+5V": [
+    "C1.1",
+    "C3.1",
+    "D7.1",
+    "D8.1",
+    "U2.3"
+   ],
+   "+3V3": [
+    "C2.1",
+    "C4.1",
+    "C5.1",
+    "C6.1",
+    "J2.2",
+    "R10.1",
+    "R5.1",
+    "R7.1",
+    "R8.1",
+    "R9.1",
+    "U1.1",
+    "U2.2",
+    "U2.4"
+   ],
+   "LED_PWR": [
+    "LED1.2",
+    "R5.2"
+   ],
+   "EN": [
+    "C7.1",
+    "J2.4",
+    "R7.2",
+    "SW1.2",
+    "U1.2"
+   ],
+   "IO4": [
+    "J2.9",
+    "U1.3"
+   ],
+   "IO5": [
+    "J3.2",
+    "U1.4"
+   ],
+   "IO6": [
+    "J3.3",
+    "U1.5"
+   ],
+   "IO7": [
+    "J3.4",
+    "U1.6"
+   ],
+   "IO8": [
+    "J3.5",
+    "R8.2",
+    "U1.7"
+   ],
+   "IO9": [
+    "J3.6",
+    "R10.2",
+    "SW2.2",
+    "U1.8"
+   ],
+   "IO10": [
+    "J3.7",
+    "U1.10"
+   ],
+   "RXD": [
+    "J3.8",
+    "U1.11"
+   ],
+   "TXD": [
+    "J3.9",
+    "U1.12"
+   ],
+   "USB_DM": [
+    "R4.2",
+    "U1.13"
+   ],
+   "USB_DP": [
+    "R3.2",
+    "U1.14"
+   ],
+   "IO3": [
+    "J2.8",
+    "R6.1",
+    "U1.15"
+   ],
+   "IO2": [
+    "J2.7",
+    "R9.2",
+    "U1.16"
+   ],
+   "IO1": [
+    "J2.6",
+    "U1.17"
+   ],
+   "IO0": [
+    "J2.5",
+    "U1.18"
+   ],
+   "LED_USER": [
+    "LED2.1",
+    "R6.2"
+   ],
+   "EXT_5V": [
+    "D8.2",
+    "J2.1"
+   ],
+   "VBUS_FUSED": [
+    "D7.2",
+    "F1.2"
+   ]
+  }
+ },
+ "logs": [],
+ "durationMs": 2344
+}

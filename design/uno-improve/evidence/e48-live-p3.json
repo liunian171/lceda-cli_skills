@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-e48-apply",
+  "page": "P3",
+  "ts": "2026-12-22T13:21:14.493Z",
+  "errors": [],
+  "steps": [
+   "P3 crystal local trees created",
+   "P3 U1 special-net flags/trees created",
+   "P3 J2 special-net flags/tree created",
+   "P3 J5/J6 special-net flags created",
+   "P3 R10/R11 moved to 915,185/915,225 rot180 and wired directly to J7 + local +5V flag",
+   "P3 hidden special wire Names=17, fontSize ops=0"
+  ],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "pageName": "主控晶振排针",
+  "before": {
+   "comps": 31,
+   "wires": 89,
+   "groups": 89,
+   "attrs": 1261
+  },
+  "after": {
+   "comps": 47,
+   "wires": 84,
+   "groups": 84,
+   "attrs": 1443
+  },
+  "drc": [],
+  "save": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 39659
+}

@@ -1,0 +1,115 @@
+{
+ "project": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+ "generatedAt": "2026-12-22T13:23:22.567Z",
+ "checks": {
+  "P1": {
+   "counts": {
+    "realComps": 15,
+    "flags": 22,
+    "wires": 41,
+    "sourceGroups": 41,
+    "drc": 0
+   },
+   "specialNetSymbols": [],
+   "localCrystalTrees": [],
+   "wireCrossesBody": [
+    {
+     "rule": "WIRE_CROSSES_COMPONENT_BODY",
+     "detail": {
+      "component": "J1",
+      "rect": {
+       "x0": 326,
+       "x1": 394,
+       "y0": 196,
+       "y1": 354
+      },
+      "seg": [
+       345,
+       180,
+       345,
+       200
+      ],
+      "net": "GND",
+      "key": "24bce1acfc448f90"
+     }
+    }
+   ],
+   "frameCentering": [],
+   "proximity": [],
+   "nonDefaultFonts": []
+  },
+  "P2": {
+   "counts": {
+    "realComps": 13,
+    "flags": 15,
+    "wires": 20,
+    "sourceGroups": 20,
+    "drc": 0
+   },
+   "specialNetSymbols": [],
+   "localCrystalTrees": [],
+   "wireCrossesBody": [],
+   "frameCentering": [],
+   "proximity": [],
+   "nonDefaultFonts": []
+  },
+  "P3": {
+   "counts": {
+    "realComps": 21,
+    "flags": 25,
+    "wires": 84,
+    "sourceGroups": 84,
+    "drc": 0
+   },
+   "specialNetSymbols": [],
+   "localCrystalTrees": [
+    {
+     "net": "XTAL1",
+     "localPins": [
+      "Y1.1",
+      "C3.1"
+     ],
+     "errors": []
+    },
+    {
+     "net": "XTAL2",
+     "localPins": [
+      "Y1.2",
+      "C4.1"
+     ],
+     "errors": []
+    }
+   ],
+   "wireCrossesBody": [],
+   "frameCentering": [],
+   "proximity": [],
+   "nonDefaultFonts": []
+  }
+ },
+ "summary": {
+  "P1": {
+   "specialNetSymbols": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 1,
+   "framesOffCenter": 0,
+   "isolatedPassives": 0,
+   "nonDefaultFonts": 0
+  },
+  "P2": {
+   "specialNetSymbols": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 0,
+   "framesOffCenter": 0,
+   "isolatedPassives": 0,
+   "nonDefaultFonts": 0
+  },
+  "P3": {
+   "specialNetSymbols": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 0,
+   "framesOffCenter": 0,
+   "isolatedPassives": 0,
+   "nonDefaultFonts": 0
+  }
+ }
+}

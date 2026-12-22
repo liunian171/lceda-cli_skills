@@ -1,0 +1,159 @@
+{
+  "method": "P-05b directional interface trial: approach axis by anchor delta; per side compare outermost facing material (silk ink extent vs pad copper extent); both silk→silk-silk, one silk→silk-pad, both pad→pad-pad; clearance = ink boundary to object boundary (AABB pads); ink = centerline±w/2",
+  "note": "trial audit only; P-05b not yet wired into pcb-preflight.js; own footprint silk is informational only",
+  "thresholds": {
+    "min_clearance_mm": 0.15,
+    "green_clearance_mm": 0.2,
+    "status": "provisional_trial_user_2026-12-21"
+  },
+  "component_pair_count": 630,
+  "summary": {
+    "error_below_min_pairs": 2,
+    "warn_between_min_and_green_pairs": 0,
+    "at_or_above_green_pairs": 628,
+    "error_by_interface": {
+      "silk-silk": 2
+    },
+    "warn_by_interface": {},
+    "error_bucket_counts": {
+      "overlap": 2
+    }
+  },
+  "error_pairs": [
+    {
+      "a": "J2",
+      "b": "U1",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 32.2012,
+        "silk_extent_mm": 32.747,
+        "band_mm": [
+          3.703,
+          6.457
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 33.2003,
+        "silk_extent_mm": 32.7001,
+        "band_mm": [
+          3.703,
+          6.457
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": -0.0469,
+      "bucket": "overlap",
+      "verdict": "ERROR_below_min",
+      "detail": {
+        "silkPrimA": "e12",
+        "silkPrimB": "e50"
+      }
+    },
+    {
+      "a": "J3",
+      "b": "U1",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 32.2012,
+        "silk_extent_mm": 32.747,
+        "band_mm": [
+          18.943,
+          21.697
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 33.2003,
+        "silk_extent_mm": 32.7001,
+        "band_mm": [
+          18.943,
+          21.697
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": -0.0469,
+      "bucket": "overlap",
+      "verdict": "ERROR_below_min",
+      "detail": {
+        "silkPrimA": "e12",
+        "silkPrimB": "e50"
+      }
+    }
+  ],
+  "warn_pairs": [],
+  "near_pairs_below_green": [
+    {
+      "a": "J2",
+      "b": "U1",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 32.2012,
+        "silk_extent_mm": 32.747,
+        "band_mm": [
+          3.703,
+          6.457
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 33.2003,
+        "silk_extent_mm": 32.7001,
+        "band_mm": [
+          3.703,
+          6.457
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": -0.0469,
+      "bucket": "overlap",
+      "verdict": "ERROR_below_min",
+      "detail": {
+        "silkPrimA": "e12",
+        "silkPrimB": "e50"
+      }
+    },
+    {
+      "a": "J3",
+      "b": "U1",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 32.2012,
+        "silk_extent_mm": 32.747,
+        "band_mm": [
+          18.943,
+          21.697
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 33.2003,
+        "silk_extent_mm": 32.7001,
+        "band_mm": [
+          18.943,
+          21.697
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": -0.0469,
+      "bucket": "overlap",
+      "verdict": "ERROR_below_min",
+      "detail": {
+        "silkPrimA": "e12",
+        "silkPrimB": "e50"
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "ok": true,
+ "value": {
+  "cs": [
+   {
+    "id": "0e606f4afd7d8f97",
+    "des": null,
+    "comp": "Drawing-Symbol_A4",
+    "net": null,
+    "x": 0,
+    "y": 0,
+    "rot": 0,
+    "ctype": "sheet"
+   },
+   {
+    "id": "2cca7e3684b7b3d4",
+    "des": null,
+    "comp": "Power-5V",
+    "net": "+5V",
+    "x": 330,
+    "y": 235,
+    "rot": 180,
+    "ctype": "netflag"
+   },
+   {
+    "id": "5b29c30d59535f20",
+    "des": null,
+    "comp": "Power-5V",
+    "net": "+3V3",
+    "x": 360,
+    "y": 245,
+    "rot": 180,
+    "ctype": "netflag"
+   },
+   {
+    "id": "366c50a1f1fa6472",
+    "des": null,
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 400,
+    "y": 255,
+    "rot": 180,
+    "ctype": "netflag"
+   },
+   {
+    "id": "9e3d33c8a62b6907",
+    "des": null,
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 980,
+    "y": 245,
+    "rot": 180,
+    "ctype": "netflag"
+   },
+   {
+    "id": "3259ec2497ef6283",
+    "des": null,
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 400,
+    "y": 560,
+    "rot": 0,
+    "ctype": "netflag"
+   },
+   {
+    "id": "f4ff3724efa6b217",
+    "des": "R6",
+    "comp": "0603WAF1001T5E",
+    "net": null,
+    "x": 240,
+    "y": 560,
+    "rot": 0,
+    "ctype": "part"
+   },
+   {
+    "id": "d90edea887a9141e",
+    "des": "LED2",
+    "comp": "KT-0603R",
+    "net": null,
+    "x": 340,
+    "y": 560,
+    "rot": 180,
+    "ctype": "part"
+   },
+   {
+    "id": "41225d920da37256",
+    "des": "J2",
+    "comp": "PZ254V-11-09P",
+    "net": null,
+    "x": 250,
+    "y": 275,
+    "rot": 180,
+    "ctype": "part"
+   },
+   {
+    "id": "726458bb54cd2a48",
+    "des": "J3",
+    "comp": "PZ254V-11-09P",
+    "net": null,
+    "x": 820,
+    "y": 285,
+    "rot": 180,
+    "ctype": "part"
+   }
+  ],
+  "ws": [
+   {
+    "id": "8dd31a85e047f036",
+    "net": "+5V",
+    "line": [
+     270,
+     235,
+     330,
+     235
+    ]
+   }
+  ],
+  "at": []
+ },
+ "logs": [],
+ "durationMs": 2019
+}

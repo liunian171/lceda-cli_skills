@@ -1,0 +1,830 @@
+{
+  "method": "P-05b directional interface trial: approach axis by anchor delta; per side compare outermost facing material (silk ink extent vs pad copper extent); both silk→silk-silk, one silk→silk-pad, both pad→pad-pad; clearance = ink boundary to object boundary (AABB pads); ink = centerline±w/2",
+  "note": "trial audit only; P-05b not yet wired into pcb-preflight.js; own footprint silk is informational only",
+  "thresholds": {
+    "min_clearance_mm": 0.15,
+    "green_clearance_mm": 0.2,
+    "status": "provisional_trial_user_2026-12-21"
+  },
+  "component_pair_count": 325,
+  "summary": {
+    "error_below_min_pairs": 0,
+    "warn_between_min_and_green_pairs": 12,
+    "at_or_above_green_pairs": 313,
+    "error_by_interface": {},
+    "warn_by_interface": {
+      "silk-silk": 10,
+      "silk-pad": 2
+    },
+    "error_bucket_counts": {}
+  },
+  "error_pairs": [],
+  "warn_pairs": [
+    {
+      "a": "C5",
+      "b": "C6",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 50.8927,
+        "silk_extent_mm": 51.2578,
+        "band_mm": [
+          0.5202,
+          2.4798
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 51.7957,
+        "silk_extent_mm": 51.4079,
+        "band_mm": [
+          0.5202,
+          2.4798
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1501,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e10",
+        "silkPrimB": "e6"
+      }
+    },
+    {
+      "a": "C5",
+      "b": "C7",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 47.5424,
+        "silk_extent_mm": 47.1782,
+        "band_mm": [
+          0.5202,
+          2.4798
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 46.6395,
+        "silk_extent_mm": 47.028,
+        "band_mm": [
+          0.5202,
+          2.4798
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1502,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e7",
+        "silkPrimB": "e5"
+      }
+    },
+    {
+      "a": "C7",
+      "b": "R7",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 45.7403,
+        "silk_extent_mm": 45.3539,
+        "band_mm": [
+          0.4287,
+          3.0169
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 44.897,
+        "silk_extent_mm": 45.2018,
+        "band_mm": [
+          0.4287,
+          3.0169
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1521,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e6",
+        "silkPrimB": "e11"
+      }
+    },
+    {
+      "a": "C6",
+      "b": "U1",
+      "axis": "x",
+      "sideA": "right",
+      "sideB": "left",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 2.5895,
+        "silk_extent_mm": 3.0069,
+        "band_mm": [
+          51.4079,
+          53.082
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 3.5115,
+        "silk_extent_mm": 2.9811,
+        "band_mm": [
+          51.4079,
+          53.082
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1524,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e12",
+        "silkPrimB": "e52"
+      }
+    },
+    {
+      "a": "C3",
+      "b": "J3",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 32.0904,
+        "silk_extent_mm": 31.7231,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 36.9405,
+        "silk_extent_mm": 37.587,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.156,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e5",
+        "silkPrimB": "e14"
+      }
+    },
+    {
+      "a": "C4",
+      "b": "J3",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 28.8493,
+        "silk_extent_mm": 28.4831,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 36.9405,
+        "silk_extent_mm": 37.587,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.156,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e5",
+        "silkPrimB": "e14"
+      }
+    },
+    {
+      "a": "J2",
+      "b": "LED2",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 12.7216,
+        "silk_extent_mm": 11.973,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 18.7998,
+        "silk_extent_mm": 19.228,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.156,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e4",
+        "silkPrimB": "e12"
+      }
+    },
+    {
+      "a": "R3",
+      "b": "R4",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 45.466,
+        "silk_extent_mm": 45.1887,
+        "band_mm": [
+          23.2132,
+          24.6868
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 44.7548,
+        "silk_extent_mm": 45.0313,
+        "band_mm": [
+          23.2132,
+          24.6868
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1574,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e12",
+        "silkPrimB": "e9"
+      }
+    },
+    {
+      "a": "R3",
+      "b": "R9",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 47.8358,
+        "silk_extent_mm": 48.1113,
+        "band_mm": [
+          23.4632,
+          24.6868
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 48.5445,
+        "silk_extent_mm": 48.2687,
+        "band_mm": [
+          23.4632,
+          24.6868
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1574,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e9",
+        "silkPrimB": "e10"
+      }
+    },
+    {
+      "a": "J2",
+      "b": "LED1",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 12.7216,
+        "silk_extent_mm": 11.973,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 15.5994,
+        "silk_extent_mm": 16.0316,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1584,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e3",
+        "silkPrimB": "e14"
+      }
+    },
+    {
+      "a": "R7",
+      "b": "U1",
+      "axis": "x",
+      "sideA": "right",
+      "sideB": "left",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 3.048,
+        "silk_extent_mm": 3.3513,
+        "band_mm": [
+          43.7282,
+          45.2018
+        ]
+      },
+      "faceB": {
+        "object": "pad",
+        "pad_extent_mm": 3.5115,
+        "silk_extent_mm": 4.16,
+        "band_mm": [
+          43.7282,
+          45.2018
+        ]
+      },
+      "interface": "silk-pad",
+      "clearance_mm": 0.1602,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkRef": "R7",
+        "silkPrim": "e10",
+        "padRef": "U1",
+        "padPin": "6",
+        "net": "IO7"
+      }
+    },
+    {
+      "a": "C4",
+      "b": "U2",
+      "axis": "x",
+      "sideA": "left",
+      "sideB": "right",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 17.5298,
+        "silk_extent_mm": 17.0929,
+        "band_mm": [
+          28.4831,
+          31.517
+        ]
+      },
+      "faceB": {
+        "object": "pad",
+        "pad_extent_mm": 16.9189,
+        "silk_extent_mm": 14.1476,
+        "band_mm": [
+          28.4831,
+          31.517
+        ]
+      },
+      "interface": "silk-pad",
+      "clearance_mm": 0.174,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkRef": "C4",
+        "silkPrim": "e6",
+        "padRef": "U2",
+        "padPin": "2",
+        "net": "+3V3"
+      }
+    }
+  ],
+  "near_pairs_below_green": [
+    {
+      "a": "C5",
+      "b": "C6",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 50.8927,
+        "silk_extent_mm": 51.2578,
+        "band_mm": [
+          0.5202,
+          2.4798
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 51.7957,
+        "silk_extent_mm": 51.4079,
+        "band_mm": [
+          0.5202,
+          2.4798
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1501,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e10",
+        "silkPrimB": "e6"
+      }
+    },
+    {
+      "a": "C5",
+      "b": "C7",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 47.5424,
+        "silk_extent_mm": 47.1782,
+        "band_mm": [
+          0.5202,
+          2.4798
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 46.6395,
+        "silk_extent_mm": 47.028,
+        "band_mm": [
+          0.5202,
+          2.4798
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1502,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e7",
+        "silkPrimB": "e5"
+      }
+    },
+    {
+      "a": "C7",
+      "b": "R7",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 45.7403,
+        "silk_extent_mm": 45.3539,
+        "band_mm": [
+          0.4287,
+          3.0169
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 44.897,
+        "silk_extent_mm": 45.2018,
+        "band_mm": [
+          0.4287,
+          3.0169
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1521,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e6",
+        "silkPrimB": "e11"
+      }
+    },
+    {
+      "a": "C6",
+      "b": "U1",
+      "axis": "x",
+      "sideA": "right",
+      "sideB": "left",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 2.5895,
+        "silk_extent_mm": 3.0069,
+        "band_mm": [
+          51.4079,
+          53.082
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 3.5115,
+        "silk_extent_mm": 2.9811,
+        "band_mm": [
+          51.4079,
+          53.082
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1524,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e12",
+        "silkPrimB": "e52"
+      }
+    },
+    {
+      "a": "C3",
+      "b": "J3",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 32.0904,
+        "silk_extent_mm": 31.7231,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 36.9405,
+        "silk_extent_mm": 37.587,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.156,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e5",
+        "silkPrimB": "e14"
+      }
+    },
+    {
+      "a": "C4",
+      "b": "J3",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 28.8493,
+        "silk_extent_mm": 28.4831,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 36.9405,
+        "silk_extent_mm": 37.587,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.156,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e5",
+        "silkPrimB": "e14"
+      }
+    },
+    {
+      "a": "J2",
+      "b": "LED2",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 12.7216,
+        "silk_extent_mm": 11.973,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 18.7998,
+        "silk_extent_mm": 19.228,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.156,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e4",
+        "silkPrimB": "e12"
+      }
+    },
+    {
+      "a": "R3",
+      "b": "R4",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 45.466,
+        "silk_extent_mm": 45.1887,
+        "band_mm": [
+          23.2132,
+          24.6868
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 44.7548,
+        "silk_extent_mm": 45.0313,
+        "band_mm": [
+          23.2132,
+          24.6868
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1574,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e12",
+        "silkPrimB": "e9"
+      }
+    },
+    {
+      "a": "R3",
+      "b": "R9",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 47.8358,
+        "silk_extent_mm": 48.1113,
+        "band_mm": [
+          23.4632,
+          24.6868
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 48.5445,
+        "silk_extent_mm": 48.2687,
+        "band_mm": [
+          23.4632,
+          24.6868
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1574,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e9",
+        "silkPrimB": "e10"
+      }
+    },
+    {
+      "a": "J2",
+      "b": "LED1",
+      "axis": "y",
+      "sideA": "bottom",
+      "sideB": "top",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 12.7216,
+        "silk_extent_mm": 11.973,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 15.5994,
+        "silk_extent_mm": 16.0316,
+        "band_mm": [
+          -1000000000.0,
+          1000000000.0
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1584,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e3",
+        "silkPrimB": "e14"
+      }
+    },
+    {
+      "a": "R7",
+      "b": "U1",
+      "axis": "x",
+      "sideA": "right",
+      "sideB": "left",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 3.048,
+        "silk_extent_mm": 3.3513,
+        "band_mm": [
+          43.7282,
+          45.2018
+        ]
+      },
+      "faceB": {
+        "object": "pad",
+        "pad_extent_mm": 3.5115,
+        "silk_extent_mm": 4.16,
+        "band_mm": [
+          43.7282,
+          45.2018
+        ]
+      },
+      "interface": "silk-pad",
+      "clearance_mm": 0.1602,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkRef": "R7",
+        "silkPrim": "e10",
+        "padRef": "U1",
+        "padPin": "6",
+        "net": "IO7"
+      }
+    },
+    {
+      "a": "C4",
+      "b": "U2",
+      "axis": "x",
+      "sideA": "left",
+      "sideB": "right",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 17.5298,
+        "silk_extent_mm": 17.0929,
+        "band_mm": [
+          28.4831,
+          31.517
+        ]
+      },
+      "faceB": {
+        "object": "pad",
+        "pad_extent_mm": 16.9189,
+        "silk_extent_mm": 14.1476,
+        "band_mm": [
+          28.4831,
+          31.517
+        ]
+      },
+      "interface": "silk-pad",
+      "clearance_mm": 0.174,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkRef": "C4",
+        "silkPrim": "e6",
+        "padRef": "U2",
+        "padPin": "2",
+        "net": "+3V3"
+      }
+    }
+  ]
+}

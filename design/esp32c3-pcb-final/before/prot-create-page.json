@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "value": {
+  "created": true,
+  "p5uuid": "2d291eebec12a2df",
+  "titleBlockSet": true,
+  "saved": true,
+  "pages": [
+   {
+    "uuid": "01e8a8f033fb9259",
+    "name": "USB-C供电与LDO",
+    "showTitleBlock": false
+   },
+   {
+    "uuid": "88902fbb7c8eba23",
+    "name": "主控与下载复位",
+    "showTitleBlock": false
+   },
+   {
+    "uuid": "394c8e9db00ce82c",
+    "name": "扩展排针与指示",
+    "showTitleBlock": false
+   },
+   {
+    "uuid": "4476396133677876",
+    "name": "项目明细表",
+    "showTitleBlock": true
+   },
+   {
+    "uuid": "2d291eebec12a2df",
+    "name": "USB保护与电源隔离",
+    "showTitleBlock": false
+   }
+  ]
+ },
+ "logs": [],
+ "durationMs": 12818
+}

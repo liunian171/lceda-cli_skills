@@ -1,0 +1,255 @@
+{
+ "ok": true,
+ "value": {
+  "cleared": {
+   "lines": 58,
+   "vias": 10,
+   "arcs": 25
+  },
+  "vias": [
+   {
+    "net": "USB_DP_IN",
+    "x": 13.449,
+    "y": 7.1,
+    "id": "c930fc8261b96d38",
+    "ok": true
+   },
+   {
+    "net": "USB_DP_IN",
+    "x": 24.8,
+    "y": 42.697,
+    "id": "628c642d78f17659",
+    "ok": true
+   },
+   {
+    "net": "USB_DM_IN",
+    "x": 11.951,
+    "y": 7.1,
+    "id": "7278d3d53872dafc",
+    "ok": true
+   },
+   {
+    "net": "USB_DM_IN",
+    "x": 24.8,
+    "y": 39.694,
+    "id": "d08bf93997542398",
+    "ok": true
+   },
+   {
+    "net": "USB_VBUS",
+    "x": 10.3,
+    "y": 6.9,
+    "id": "f8cdfb22a8c468df",
+    "ok": true
+   },
+   {
+    "net": "USB_VBUS",
+    "x": 15.1,
+    "y": 8.7,
+    "id": "a04f534ccfee09ce",
+    "ok": true
+   },
+   {
+    "net": "USB_VBUS",
+    "x": 6.8,
+    "y": 13.8,
+    "id": "2d7a7710000945b4",
+    "ok": true
+   },
+   {
+    "net": "USB_VBUS",
+    "x": 6.8,
+    "y": 23.5,
+    "id": "a7cae3462260717b",
+    "ok": true
+   },
+   {
+    "net": "+5V",
+    "x": 14.5,
+    "y": 23.8,
+    "id": "9be13c2a052368fb",
+    "ok": true
+   },
+   {
+    "net": "+5V",
+    "x": 16.55,
+    "y": 32.101,
+    "id": "535fb6c98d233bfb",
+    "ok": true
+   }
+  ],
+  "routes": [
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "ok": true,
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 2,
+    "ok": true,
+    "lines": 7,
+    "arcs": 6
+   },
+   {
+    "net": "USB_DP_IN",
+    "layer": 1,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 2,
+    "ok": true,
+    "lines": 6,
+    "arcs": 5
+   },
+   {
+    "net": "USB_DM_IN",
+    "layer": 1,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_DP",
+    "layer": 1,
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "USB_DM",
+    "layer": 1,
+    "ok": true,
+    "lines": 5,
+    "arcs": 4
+   },
+   {
+    "net": "CC1",
+    "layer": 1,
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "CC2",
+    "layer": 1,
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "EXT_5V",
+    "layer": 1,
+    "ok": true,
+    "lines": 4,
+    "arcs": 0
+   },
+   {
+    "net": "USB_VBUS",
+    "layer": 1,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_VBUS",
+    "layer": 1,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_VBUS",
+    "layer": 1,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_VBUS",
+    "layer": 1,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "USB_VBUS",
+    "layer": 2,
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "USB_VBUS",
+    "layer": 2,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "VBUS_FUSED",
+    "layer": 1,
+    "ok": true,
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "net": "+5V",
+    "layer": 1,
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "+5V",
+    "layer": 1,
+    "ok": true,
+    "lines": 3,
+    "arcs": 0
+   },
+   {
+    "net": "+5V",
+    "layer": 2,
+    "ok": true,
+    "lines": 2,
+    "arcs": 1
+   }
+  ],
+  "errors": [],
+  "ok": true,
+  "saved": true,
+  "counts": {
+   "lines": 62,
+   "arcs": 29,
+   "vias": 10
+  }
+ },
+ "logs": [],
+ "durationMs": 39777
+}

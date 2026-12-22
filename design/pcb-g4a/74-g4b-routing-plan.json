@@ -1,0 +1,93 @@
+{
+  "version": "g4b-routing-plan-v1",
+  "date": "2026-12-21",
+  "status": "in_progress",
+  "reference_skill_rules": {
+    "lceda-layout-skill": [
+      "SKILL Phase3: 优先布通晶振与差分对；Phase2先规划地孔/回流；Phase4铺铜/DRC",
+      "RT-03 顺序：时钟/差分/模拟→一般信号→电源→地（GND按CU-13铺铜+就近地孔，不按信号拉线）",
+      "RT-04 四层板内层不走普通信号，关键信号优先Top参考完整地平面",
+      "RT-11 禁直角/锐角/非45°斜线；RT-16/17 禁via-in-pad，孔边到焊盘≥0.20mm",
+      "RT-33 小封装阻容腹下禁穿线/过孔压本体",
+      "CU-13 GND先铺铜+就近地孔；PW-01电源铺铜/加宽"
+    ],
+    "pcb-layout-review": [
+      "先列机械边界/供电/接口/层数；修改前留原档与原始DRC",
+      "USB D+/D-按物理层规划，核查正反插扇出/参考平面/叠层阻抗；双层尽量连续地",
+      "DRC零错误只说明已启用规则通过；未验证项需列明"
+    ]
+  },
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "USB接口高速/关键差分与CC配置",
+      "nets": [
+        "USB_DP_IN",
+        "USB_DM_IN",
+        "USB_DP",
+        "USB_DM",
+        "CC1",
+        "CC2"
+      ],
+      "status": "routed_drc_clean_not_length_matched",
+      "notes": "Top短段+Bottom绕行；USB_DP_IN 50.77mm/USB_DM_IN 58.73mm（差8mm）；USB_DP 4.00mm/USB_DM 2.58mm（差1.43mm）；CC1 9.01mm/CC2 8.51mm；需后续等长/缩短或确认USB FS容差"
+    },
+    {
+      "tier": 2,
+      "name": "电源入口/去耦/EN复位",
+      "nets": [
+        "+5V",
+        "+3V3",
+        "EN"
+      ],
+      "status": "pending",
+      "notes": "+5V J1→U2/C1/C3/J2.1；+3V3 U2→U1/C2/C4/C5/C6/R5/R7/R8/R9/R10/J2.2；EN J2.4→U1.2/C7/R7/SW1.2；需按PW/CU铺铜/加宽，GND不拉线"
+    },
+    {
+      "tier": 3,
+      "name": "一般GPIO/UART/LED/按键",
+      "nets": [
+        "IO0",
+        "IO1",
+        "IO2",
+        "IO3",
+        "IO4",
+        "IO5",
+        "IO6",
+        "IO7",
+        "IO8",
+        "IO9",
+        "IO10",
+        "RXD",
+        "TXD",
+        "LED_PWR",
+        "LED_USER"
+      ],
+      "status": "pending"
+    },
+    {
+      "tier": 4,
+      "name": "GND回流/铺铜/缝合孔",
+      "nets": [
+        "GND"
+      ],
+      "status": "pending",
+      "notes": "按CU-13先铺铜+就近地孔；当前4层均为SIGNAL，E45物理叠层仍OPEN；参考skill建议L2地/L3电源，需先确认叠层/层类型"
+    }
+  ],
+  "actual": {
+    "lines": 32,
+    "vias": 6,
+    "drc_after_usb_cc": {
+      "Connection Error": 91,
+      "No Connection": 91,
+      "Clearance Error": 0,
+      "Safe Spacing": 0,
+      "Physical Error": 0
+    },
+    "before_drc_connection_errors": 105,
+    "routed_nets": 6,
+    "routed_pads": 14
+  },
+  "boundary": "仅完成Tier1 USB/CC六网；其余19网未布；未铺铜；未做等长/阻抗/回流/热/3D验证；DRC仍有91未连接（未布线），不是DRC0。"
+}

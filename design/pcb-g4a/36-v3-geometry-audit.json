@@ -1,0 +1,57 @@
+{
+  "components": 26,
+  "pads": 111,
+  "min_pad_to_edge_mm": 0.305,
+  "min_pad_to_edge_ref": {
+    "ref": "C6",
+    "pin": "1"
+  },
+  "min_intercomponent_pad_gap_mm": 0.399,
+  "min_gap_pair": [
+    "SW1.2",
+    "EN",
+    "SW2.4",
+    "GND"
+  ],
+  "overlapping_pad_pairs": 0,
+  "pairs_under_0_15mm": 0,
+  "hole_clearances": [
+    {
+      "id": "H1",
+      "min_gap_mm": 2.596,
+      "nearest": [
+        "R1",
+        "1",
+        "CC1"
+      ]
+    },
+    {
+      "id": "H2",
+      "min_gap_mm": 2.596,
+      "nearest": [
+        "R2",
+        "1",
+        "CC2"
+      ]
+    },
+    {
+      "id": "H3",
+      "min_gap_mm": 1.759,
+      "nearest": [
+        "J2",
+        "10",
+        "IO5"
+      ]
+    },
+    {
+      "id": "H4",
+      "min_gap_mm": 1.761,
+      "nearest": [
+        "J3",
+        "8",
+        "TXD"
+      ]
+    }
+  ],
+  "note": "G4a-v3 final actual EDA readback; pad AABB rotated per pad.rot; min edge C6 top pad 0.304mm; 0.15mm screening"
+}

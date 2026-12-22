@@ -1,0 +1,173 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-v10-apply-p1",
+  "steps": [],
+  "errors": [],
+  "warnings": [],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "before": {
+   "comps": 16,
+   "wires": 16,
+   "attrs": 466
+  },
+  "drcBefore": [
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING"
+   },
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING"
+   },
+   {
+    "type": "warn",
+    "rule": "ATTRMATCHCODE"
+   },
+   {
+    "type": "warn",
+    "rule": "CHECKFLOATPIN"
+   }
+  ],
+  "mode": "APPLY_RESUME_AFTER_DELETE",
+  "preflight": {
+   "errors": 0,
+   "newSegs": 40,
+   "existingSegs": 24
+  },
+  "createdComponents": [
+   {
+    "des": "F1",
+    "id": "819dc88bc425c78e",
+    "lcsc": "C438897"
+   },
+   {
+    "des": "U5",
+    "id": "0b8127f87d312edf",
+    "lcsc": "C717054"
+   },
+   {
+    "des": "D2",
+    "id": "e94a40ac862e6828",
+    "lcsc": "C2687116"
+   },
+   {
+    "des": "C10",
+    "id": "09d801c7e6780082",
+    "lcsc": "C1591"
+   },
+   {
+    "des": "LED3",
+    "id": "00e933ae9ad5fbab",
+    "lcsc": "C12624"
+   },
+   {
+    "des": "LED4",
+    "id": "4287d5432070084f",
+    "lcsc": "C12624"
+   },
+   {
+    "des": "R8",
+    "id": "2d315c51bed194e4",
+    "lcsc": "C21190"
+   },
+   {
+    "des": "R9",
+    "id": "dc887ee75bc2639d",
+    "lcsc": "C21190"
+   },
+   {
+    "des": "C11",
+    "id": "f76b3009f77fec7a",
+    "lcsc": "C1591"
+   }
+  ],
+  "attrOps": [
+   {
+    "des": "C6",
+    "key": "Name",
+    "attrId": "615374537f0e511b",
+    "patch": {
+     "value": "={Value}",
+     "valueVisible": true,
+     "x": 1015,
+     "y": 375,
+     "fontSize": null
+    },
+    "why": "E34 DRC ATTRMATCHCODE + show 10uF",
+    "ret": "={Value}"
+   },
+   {
+    "des": "D2",
+    "key": "Designator",
+    "attrId": "a5312977fdd023de",
+    "patch": {
+     "x": 262,
+     "y": 580
+    },
+    "why": "readability position",
+    "ret": "D2"
+   },
+   {
+    "des": "D2",
+    "key": "Name",
+    "attrId": "35808c010f7add20",
+    "patch": {
+     "x": 165,
+     "y": 486
+    },
+    "why": "readability position",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "LED3",
+    "key": "Name",
+    "attrId": "9f71121ba40eaef7",
+    "patch": {
+     "x": 880,
+     "y": 574
+    },
+    "why": "readability position",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "LED4",
+    "key": "Name",
+    "attrId": "874c46f280027396",
+    "patch": {
+     "x": 880,
+     "y": 514
+    },
+    "why": "readability position",
+    "ret": "={Manufacturer Part}"
+   }
+  ],
+  "createdGroupsCount": 25,
+  "after": {
+   "comps": 38,
+   "wires": 41,
+   "attrs": 1041
+  },
+  "c6Name": {
+   "value": "={Value}",
+   "vis": true,
+   "x": 1015,
+   "y": 375,
+   "fs": null
+  },
+  "drc": [
+   {
+    "type": "warn",
+    "rule": "ATTRMATCHCODE",
+    "prims": [
+     "C7($16I43)"
+    ]
+   }
+  ],
+  "drcN": 1,
+  "save": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 243784
+}

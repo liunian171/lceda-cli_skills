@@ -1,0 +1,527 @@
+{
+ "ok": true,
+ "value": {
+  "steps": [
+   {
+    "des": "D3",
+    "id": "285dc2a630e37ea6",
+    "x": 120,
+    "y": 480,
+    "rot": 0,
+    "bom": true
+   },
+   {
+    "des": "D4",
+    "id": "f0cd4355b647d033",
+    "x": 120,
+    "y": 380,
+    "rot": 0,
+    "bom": true
+   },
+   {
+    "des": "D5",
+    "id": "2c6b76c0032040ff",
+    "x": 120,
+    "y": 280,
+    "rot": 0,
+    "bom": true
+   },
+   {
+    "des": "D6",
+    "id": "0e114677a0538b14",
+    "x": 120,
+    "y": 180,
+    "rot": 0,
+    "bom": true
+   },
+   {
+    "des": "F1",
+    "id": "cf752ebf709b1775",
+    "x": 300,
+    "y": 650,
+    "rot": 0,
+    "bom": true
+   },
+   {
+    "des": "D7",
+    "id": "7d9cca8ae1502fd5",
+    "x": 460,
+    "y": 650,
+    "rot": 0,
+    "bom": true
+   },
+   {
+    "des": "D8",
+    "id": "243f7c7e761fc32e",
+    "x": 460,
+    "y": 560,
+    "rot": 0,
+    "bom": true
+   },
+   {
+    "des": "C8",
+    "id": "a45ea3e07c0e7654",
+    "x": 300,
+    "y": 480,
+    "rot": 0,
+    "bom": false
+   },
+   {
+    "des": "C9",
+    "id": "05aad971adf40a24",
+    "x": 300,
+    "y": 380,
+    "rot": 0,
+    "bom": false
+   }
+  ],
+  "errors": [],
+  "ok": true,
+  "devs": {
+   "pesd": {
+    "name": "PESD5V0S1BL",
+    "uuid": "7f97549545ca49d98f81080da4e01bd7"
+   },
+   "ptc": {
+    "name": "BSMD0805-050-30V",
+    "uuid": "f8a2216901e2408c9933c594f00df4b2"
+   },
+   "dio": {
+    "name": "1N5819WS",
+    "uuid": "e4502005a81c436b9ed71bb411a8ec22"
+   },
+   "cap": {
+    "name": "CL10C100JB8NNNC",
+    "uuid": "cce6c24475c147de9dedbc04bb9e84e4"
+   }
+  },
+  "saved": true,
+  "components": [
+   {
+    "des": "D2",
+    "id": "c45ab8b1d757f73b",
+    "name": "PESD5V0S1BL",
+    "x": 120,
+    "y": 580,
+    "rot": 0,
+    "bom": true,
+    "pcb": true,
+    "supplierId": "C2912556",
+    "model": null,
+    "pins": [
+     {
+      "n": "1",
+      "name": "1",
+      "x": 100,
+      "y": 580
+     },
+     {
+      "n": "2",
+      "name": "2",
+      "x": 140,
+      "y": 580
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "ESD 5V截止 峰值浪涌电流：8A@8/20us",
+     "Supplier Footprint": "DFN1006-2(0402)",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/PESD5V0S1BL/3195402.html",
+     "Reverse Stand-Off Voltage (Vrwm)": "5V",
+     "Clamping Voltage": "10V",
+     "Peak Pulse Current (Ipp)": "8A@8/20us",
+     "Peak Pulse Power Dissipation (Ppp)": "80W@8/20us",
+     "Voltage - Breakdown": "8.4V",
+     "Reverse Leakage Current (Ir)": "80nA",
+     "Operating Temperature": "-55℃~+125℃",
+     "level of protection": "IEC 61000-4-5；IEC 61000-4-2",
+     "Type": "ESD",
+     "Junction Capacitance": "15pF",
+     "Description": "反向截止电压(Vrwm):5V;钳位电压:10V;峰值脉冲电流(Ipp):8A@8/20us;峰值脉冲功率(Ppp):80W@8/20us;击穿电压(VBR):8.4V;"
+    }
+   },
+   {
+    "des": "D3",
+    "id": "285dc2a630e37ea6",
+    "name": "PESD5V0S1BL",
+    "x": 120,
+    "y": 480,
+    "rot": 0,
+    "bom": true,
+    "pcb": true,
+    "supplierId": "C2912556",
+    "model": null,
+    "pins": [
+     {
+      "n": "1",
+      "name": "1",
+      "x": 100,
+      "y": 480
+     },
+     {
+      "n": "2",
+      "name": "2",
+      "x": 140,
+      "y": 480
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "ESD 5V截止 峰值浪涌电流：8A@8/20us",
+     "Supplier Footprint": "DFN1006-2(0402)",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/PESD5V0S1BL/3195402.html",
+     "Reverse Stand-Off Voltage (Vrwm)": "5V",
+     "Clamping Voltage": "10V",
+     "Peak Pulse Current (Ipp)": "8A@8/20us",
+     "Peak Pulse Power Dissipation (Ppp)": "80W@8/20us",
+     "Voltage - Breakdown": "8.4V",
+     "Reverse Leakage Current (Ir)": "80nA",
+     "Operating Temperature": "-55℃~+125℃",
+     "level of protection": "IEC 61000-4-5；IEC 61000-4-2",
+     "Type": "ESD",
+     "Junction Capacitance": "15pF",
+     "Description": "反向截止电压(Vrwm):5V;钳位电压:10V;峰值脉冲电流(Ipp):8A@8/20us;峰值脉冲功率(Ppp):80W@8/20us;击穿电压(VBR):8.4V;"
+    }
+   },
+   {
+    "des": "D4",
+    "id": "f0cd4355b647d033",
+    "name": "PESD5V0S1BL",
+    "x": 120,
+    "y": 380,
+    "rot": 0,
+    "bom": true,
+    "pcb": true,
+    "supplierId": "C2912556",
+    "model": null,
+    "pins": [
+     {
+      "n": "1",
+      "name": "1",
+      "x": 100,
+      "y": 380
+     },
+     {
+      "n": "2",
+      "name": "2",
+      "x": 140,
+      "y": 380
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "ESD 5V截止 峰值浪涌电流：8A@8/20us",
+     "Supplier Footprint": "DFN1006-2(0402)",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/PESD5V0S1BL/3195402.html",
+     "Reverse Stand-Off Voltage (Vrwm)": "5V",
+     "Clamping Voltage": "10V",
+     "Peak Pulse Current (Ipp)": "8A@8/20us",
+     "Peak Pulse Power Dissipation (Ppp)": "80W@8/20us",
+     "Voltage - Breakdown": "8.4V",
+     "Reverse Leakage Current (Ir)": "80nA",
+     "Operating Temperature": "-55℃~+125℃",
+     "level of protection": "IEC 61000-4-5；IEC 61000-4-2",
+     "Type": "ESD",
+     "Junction Capacitance": "15pF",
+     "Description": "反向截止电压(Vrwm):5V;钳位电压:10V;峰值脉冲电流(Ipp):8A@8/20us;峰值脉冲功率(Ppp):80W@8/20us;击穿电压(VBR):8.4V;"
+    }
+   },
+   {
+    "des": "D5",
+    "id": "2c6b76c0032040ff",
+    "name": "PESD5V0S1BL",
+    "x": 120,
+    "y": 280,
+    "rot": 0,
+    "bom": true,
+    "pcb": true,
+    "supplierId": "C2912556",
+    "model": null,
+    "pins": [
+     {
+      "n": "1",
+      "name": "1",
+      "x": 100,
+      "y": 280
+     },
+     {
+      "n": "2",
+      "name": "2",
+      "x": 140,
+      "y": 280
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "ESD 5V截止 峰值浪涌电流：8A@8/20us",
+     "Supplier Footprint": "DFN1006-2(0402)",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/PESD5V0S1BL/3195402.html",
+     "Reverse Stand-Off Voltage (Vrwm)": "5V",
+     "Clamping Voltage": "10V",
+     "Peak Pulse Current (Ipp)": "8A@8/20us",
+     "Peak Pulse Power Dissipation (Ppp)": "80W@8/20us",
+     "Voltage - Breakdown": "8.4V",
+     "Reverse Leakage Current (Ir)": "80nA",
+     "Operating Temperature": "-55℃~+125℃",
+     "level of protection": "IEC 61000-4-5；IEC 61000-4-2",
+     "Type": "ESD",
+     "Junction Capacitance": "15pF",
+     "Description": "反向截止电压(Vrwm):5V;钳位电压:10V;峰值脉冲电流(Ipp):8A@8/20us;峰值脉冲功率(Ppp):80W@8/20us;击穿电压(VBR):8.4V;"
+    }
+   },
+   {
+    "des": "D6",
+    "id": "0e114677a0538b14",
+    "name": "PESD5V0S1BL",
+    "x": 120,
+    "y": 180,
+    "rot": 0,
+    "bom": true,
+    "pcb": true,
+    "supplierId": "C2912556",
+    "model": null,
+    "pins": [
+     {
+      "n": "1",
+      "name": "1",
+      "x": 100,
+      "y": 180
+     },
+     {
+      "n": "2",
+      "name": "2",
+      "x": 140,
+      "y": 180
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "ESD 5V截止 峰值浪涌电流：8A@8/20us",
+     "Supplier Footprint": "DFN1006-2(0402)",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/PESD5V0S1BL/3195402.html",
+     "Reverse Stand-Off Voltage (Vrwm)": "5V",
+     "Clamping Voltage": "10V",
+     "Peak Pulse Current (Ipp)": "8A@8/20us",
+     "Peak Pulse Power Dissipation (Ppp)": "80W@8/20us",
+     "Voltage - Breakdown": "8.4V",
+     "Reverse Leakage Current (Ir)": "80nA",
+     "Operating Temperature": "-55℃~+125℃",
+     "level of protection": "IEC 61000-4-5；IEC 61000-4-2",
+     "Type": "ESD",
+     "Junction Capacitance": "15pF",
+     "Description": "反向截止电压(Vrwm):5V;钳位电压:10V;峰值脉冲电流(Ipp):8A@8/20us;峰值脉冲功率(Ppp):80W@8/20us;击穿电压(VBR):8.4V;"
+    }
+   },
+   {
+    "des": "F1",
+    "id": "cf752ebf709b1775",
+    "name": "BSMD0805-050-30V",
+    "x": 300,
+    "y": 650,
+    "rot": 0,
+    "bom": true,
+    "pcb": true,
+    "supplierId": "C22379932",
+    "model": null,
+    "pins": [
+     {
+      "n": "1",
+      "name": "1",
+      "x": 270,
+      "y": 650
+     },
+     {
+      "n": "2",
+      "name": "2",
+      "x": 330,
+      "y": 650
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "0805 0.5A 30V 自恢复",
+     "Supplier Footprint": "0805",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20240410/186C5FDA40AFCB62A9EE7A708B5F6EAB.pdf",
+     "Voltage - Max": "30V",
+     "Current - Max": "40A",
+     "Hold Current": "500mA",
+     "Trip Current": "1A",
+     "Power Dissipation": "800mW",
+     "Resistance - Initial (Ri) (Min)": "100mΩ",
+     "Resistance - Post Trip (R1) (Max)": "850mΩ",
+     "Time to Trip(Max)": "100ms",
+     "Operating Temperature": "-40℃~+85℃",
+     "Description": "耐压:30V;最大电流:40A;保持电流(Ih):500mA;跳闸电流:1A;"
+    }
+   },
+   {
+    "des": "D7",
+    "id": "7d9cca8ae1502fd5",
+    "name": "1N5819WS",
+    "x": 460,
+    "y": 650,
+    "rot": 0,
+    "bom": true,
+    "pcb": true,
+    "supplierId": "C2903903",
+    "model": null,
+    "pins": [
+     {
+      "n": "2",
+      "name": "A",
+      "x": 480,
+      "y": 650
+     },
+     {
+      "n": "1",
+      "name": "K",
+      "x": 440,
+      "y": 650
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "电压:40V 电流:1A 停产",
+     "Supplier Footprint": "SOD-323",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/1N5819WS/3160855.html",
+     "Diode Configuration": "独立式",
+     "Voltage - Forward(Vf@If)": "580mV@1A",
+     "Voltage - DC Reverse(Vr)": "40V",
+     "Current - Rectified": "1A",
+     "Reverse Leakage Current (Ir)": "50uA@40V",
+     "Operating Junction Temperature Range": "-65℃~+125℃",
+     "Non-Repetitive Peak Forward Surge Current": "9A",
+     "Power Dissipation": "-",
+     "Description": "二极管配置:独立式;正向压降(Vf):580mV@1A;直流反向耐压(Vr):40V;整流电流:1A;"
+    }
+   },
+   {
+    "des": "D8",
+    "id": "243f7c7e761fc32e",
+    "name": "1N5819WS",
+    "x": 460,
+    "y": 560,
+    "rot": 0,
+    "bom": true,
+    "pcb": true,
+    "supplierId": "C2903903",
+    "model": null,
+    "pins": [
+     {
+      "n": "2",
+      "name": "A",
+      "x": 480,
+      "y": 560
+     },
+     {
+      "n": "1",
+      "name": "K",
+      "x": 440,
+      "y": 560
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "电压:40V 电流:1A 停产",
+     "Supplier Footprint": "SOD-323",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/1N5819WS/3160855.html",
+     "Diode Configuration": "独立式",
+     "Voltage - Forward(Vf@If)": "580mV@1A",
+     "Voltage - DC Reverse(Vr)": "40V",
+     "Current - Rectified": "1A",
+     "Reverse Leakage Current (Ir)": "50uA@40V",
+     "Operating Junction Temperature Range": "-65℃~+125℃",
+     "Non-Repetitive Peak Forward Surge Current": "9A",
+     "Power Dissipation": "-",
+     "Description": "二极管配置:独立式;正向压降(Vf):580mV@1A;直流反向耐压(Vr):40V;整流电流:1A;"
+    }
+   },
+   {
+    "des": "C8",
+    "id": "a45ea3e07c0e7654",
+    "name": "CL10C100JB8NNNC",
+    "x": 300,
+    "y": 480,
+    "rot": 0,
+    "bom": false,
+    "pcb": true,
+    "supplierId": "C1634",
+    "model": "10pF",
+    "pins": [
+     {
+      "n": "1",
+      "name": "1",
+      "x": 285,
+      "y": 480
+     },
+     {
+      "n": "2",
+      "name": "2",
+      "x": 315,
+      "y": 480
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "10pF ±5% 50V",
+     "Supplier Footprint": "0603",
+     "JLCPCB Part Class": "Basic Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/CL10C100JB8NNNC/1986.html",
+     "Value": "10pF",
+     "Tolerance": "±5%",
+     "Voltage Rating": "50V",
+     "Temperature Coefficient": "C0G",
+     "Description": "容值:10pF;精度:±5%;额定电压:50V;温度系数:C0G;"
+    }
+   },
+   {
+    "des": "C9",
+    "id": "05aad971adf40a24",
+    "name": "CL10C100JB8NNNC",
+    "x": 300,
+    "y": 380,
+    "rot": 0,
+    "bom": false,
+    "pcb": true,
+    "supplierId": "C1634",
+    "model": "10pF",
+    "pins": [
+     {
+      "n": "1",
+      "name": "1",
+      "x": 285,
+      "y": 380
+     },
+     {
+      "n": "2",
+      "name": "2",
+      "x": 315,
+      "y": 380
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "10pF ±5% 50V",
+     "Supplier Footprint": "0603",
+     "JLCPCB Part Class": "Basic Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/CL10C100JB8NNNC/1986.html",
+     "Value": "10pF",
+     "Tolerance": "±5%",
+     "Voltage Rating": "50V",
+     "Temperature Coefficient": "C0G",
+     "Description": "容值:10pF;精度:±5%;额定电压:50V;温度系数:C0G;"
+    }
+   }
+  ]
+ },
+ "logs": [],
+ "durationMs": 27466
+}

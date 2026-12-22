@@ -1,0 +1,832 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-v10-apply-p3",
+  "steps": [],
+  "errors": [
+   {
+    "code": "VERIFY_TITLE_MISSING",
+    "detail": "new title not found"
+   }
+  ],
+  "warnings": [],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "before": {
+   "comps": 13,
+   "wires": 79,
+   "attrs": 837,
+   "texts": 4
+  },
+  "drcBefore": [],
+  "mode": "APPLY",
+  "preflight": {
+   "errors": 0,
+   "newSegs": 23,
+   "existingSegs": 70
+  },
+  "delWiresRet": true,
+  "delHeadersRet": true,
+  "moves": [
+   {
+    "des": "C8",
+    "ret": "ok"
+   },
+   {
+    "des": "C9",
+    "ret": "ok"
+   },
+   {
+    "des": "C2",
+    "ret": "ok"
+   }
+  ],
+  "createdComponents": [
+   {
+    "des": "J2",
+    "id": "ad427656ec62b6dd",
+    "lcsc": "C54876730"
+   },
+   {
+    "des": "J4",
+    "id": "2e06cf7c9adecc71",
+    "lcsc": "C54876730"
+   },
+   {
+    "des": "J3",
+    "id": "042724a621bc0476",
+    "lcsc": "C54876728"
+   },
+   {
+    "des": "J5",
+    "id": "b8aeb01bd51bd2ba",
+    "lcsc": "C42431852"
+   },
+   {
+    "des": "J7",
+    "id": "62e213910caaea82",
+    "lcsc": "C54876726"
+   },
+   {
+    "des": "R10",
+    "id": "a19366cddb62bbe7",
+    "lcsc": "C23162"
+   },
+   {
+    "des": "R11",
+    "id": "f2b6a96f91cd54f1",
+    "lcsc": "C23162"
+   },
+   {
+    "des": "TP1",
+    "id": "c419277a446cd736",
+    "lcsc": "C238131"
+   },
+   {
+    "des": "TP2",
+    "id": "487b7d9aaf471be0",
+    "lcsc": "C238131"
+   },
+   {
+    "des": "TP3",
+    "id": "c85a8dbdd4b66f3f",
+    "lcsc": "C238131"
+   },
+   {
+    "des": "TP4",
+    "id": "c410c8242274119c",
+    "lcsc": "C238131"
+   },
+   {
+    "des": "TP5",
+    "id": "e35cf7932131fd47",
+    "lcsc": "C238131"
+   },
+   {
+    "des": "TP6",
+    "id": "3a38d143afdc8d09",
+    "lcsc": "C238131"
+   }
+  ],
+  "attrOps": [
+   {
+    "des": "C8",
+    "key": "Designator",
+    "attrId": "81bab0a1c383ccb9",
+    "patch": {
+     "x": 402,
+     "y": 632,
+     "fontSize": null
+    },
+    "why": "readability position",
+    "ret": "C8"
+   },
+   {
+    "des": "C8",
+    "key": "Name",
+    "attrId": "8442f82d5317707c",
+    "patch": {
+     "x": 398,
+     "y": 614,
+     "valueVisible": true,
+     "fontSize": null
+    },
+    "why": "readability position",
+    "ret": "={Value}"
+   },
+   {
+    "des": "C9",
+    "key": "Designator",
+    "attrId": "e13c40c5ae01d0be",
+    "patch": {
+     "x": 1016,
+     "y": 512,
+     "fontSize": null
+    },
+    "why": "readability position",
+    "ret": "C9"
+   },
+   {
+    "des": "C9",
+    "key": "Name",
+    "attrId": "bfdadbb9d75ea4ce",
+    "patch": {
+     "x": 1016,
+     "y": 490,
+     "valueVisible": true,
+     "fontSize": null
+    },
+    "why": "readability position",
+    "ret": "={Value}"
+   },
+   {
+    "des": "C2",
+    "key": "Designator",
+    "attrId": "4eef59a29e543e9b",
+    "patch": {
+     "x": 1065,
+     "y": 538,
+     "fontSize": null
+    },
+    "why": "readability position",
+    "ret": "C2"
+   },
+   {
+    "des": "C2",
+    "key": "Name",
+    "attrId": "368030b3e0d519b1",
+    "patch": {
+     "x": 1065,
+     "y": 516,
+     "valueVisible": true,
+     "fontSize": null
+    },
+    "why": "readability position",
+    "ret": "={Value}"
+   },
+   {
+    "des": "J2",
+    "key": "Designator",
+    "attrId": "5c2871a65e2ce5f2",
+    "patch": {
+     "x": 440,
+     "y": 275,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "J2"
+   },
+   {
+    "des": "J2",
+    "key": "Name",
+    "attrId": "554127190f42a0b0",
+    "patch": {
+     "x": 440,
+     "y": 175,
+     "fontSize": null,
+     "value": "={Manufacturer Part}",
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "J4",
+    "key": "Designator",
+    "attrId": "e783073cb05cb876",
+    "patch": {
+     "x": 670,
+     "y": 275,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "J4"
+   },
+   {
+    "des": "J4",
+    "key": "Name",
+    "attrId": "6f1463ad964f84d1",
+    "patch": {
+     "x": 670,
+     "y": 175,
+     "fontSize": null,
+     "value": "={Manufacturer Part}",
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "J3",
+    "key": "Designator",
+    "attrId": "ca55498ef908bb0a",
+    "patch": {
+     "x": 550,
+     "y": 265,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "J3"
+   },
+   {
+    "des": "J3",
+    "key": "Name",
+    "attrId": "e4fbb63e9a837cd7",
+    "patch": {
+     "x": 550,
+     "y": 185,
+     "fontSize": null,
+     "value": "={Manufacturer Part}",
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "J5",
+    "key": "Designator",
+    "attrId": "75c2b1520c0c461f",
+    "patch": {
+     "x": 780,
+     "y": 285,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "J5"
+   },
+   {
+    "des": "J5",
+    "key": "Name",
+    "attrId": "b892eac3fd95d9c8",
+    "patch": {
+     "x": 780,
+     "y": 165,
+     "fontSize": null,
+     "value": "={Manufacturer Part}",
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "J7",
+    "key": "Designator",
+    "attrId": "dad66495d7d4efd8",
+    "patch": {
+     "x": 1010,
+     "y": 255,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "J7"
+   },
+   {
+    "des": "J7",
+    "key": "Name",
+    "attrId": "1e229764bc3acfbe",
+    "patch": {
+     "x": 1010,
+     "y": 180,
+     "fontSize": null,
+     "value": "={Manufacturer Part}",
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "TP1",
+    "key": "Designator",
+    "attrId": "f44bfd3d2cf2659c",
+    "patch": {
+     "x": 45,
+     "y": 295,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "TP1"
+   },
+   {
+    "des": "TP2",
+    "key": "Designator",
+    "attrId": "bcdb15f5049cd823",
+    "patch": {
+     "x": 185,
+     "y": 295,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "TP2"
+   },
+   {
+    "des": "TP3",
+    "key": "Designator",
+    "attrId": "09b49dba594e3415",
+    "patch": {
+     "x": 45,
+     "y": 195,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "TP3"
+   },
+   {
+    "des": "TP4",
+    "key": "Designator",
+    "attrId": "9e3232b528f04e3b",
+    "patch": {
+     "x": 185,
+     "y": 195,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "TP4"
+   },
+   {
+    "des": "TP5",
+    "key": "Designator",
+    "attrId": "b83fd0c3f4cfd750",
+    "patch": {
+     "x": 45,
+     "y": 95,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "TP5"
+   },
+   {
+    "des": "TP6",
+    "key": "Designator",
+    "attrId": "6582f89a9822797b",
+    "patch": {
+     "x": 185,
+     "y": 95,
+     "fontSize": null,
+     "valueVisible": true
+    },
+    "why": "readability / default font",
+    "ret": "TP6"
+   },
+   {
+    "des": "TP1",
+    "key": "Name",
+    "attrId": "87db8306c97fc308",
+    "patch": {
+     "valueVisible": false
+    },
+    "why": "hide test point library name",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "TP2",
+    "key": "Name",
+    "attrId": "20a34f59a64217e3",
+    "patch": {
+     "valueVisible": false
+    },
+    "why": "hide test point library name",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "TP3",
+    "key": "Name",
+    "attrId": "07ef8565a1a7530c",
+    "patch": {
+     "valueVisible": false
+    },
+    "why": "hide test point library name",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "TP4",
+    "key": "Name",
+    "attrId": "e97b40950f861ad7",
+    "patch": {
+     "valueVisible": false
+    },
+    "why": "hide test point library name",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "TP5",
+    "key": "Name",
+    "attrId": "b390b4c22bd40c1c",
+    "patch": {
+     "valueVisible": false
+    },
+    "why": "hide test point library name",
+    "ret": "={Manufacturer Part}"
+   },
+   {
+    "des": "TP6",
+    "key": "Name",
+    "attrId": "077083502f35c5c1",
+    "patch": {
+     "valueVisible": false
+    },
+    "why": "hide test point library name",
+    "ret": "={Manufacturer Part}"
+   }
+  ],
+  "createdGroupsCount": 19,
+  "j2Pin1Nc": {
+   "pinId": "ad427656ec62b6dd-e5",
+   "ret": "ok"
+  },
+  "titleModify": {
+   "id": "b92fa23745af07f0",
+   "ret": "ok"
+  },
+  "textCreate": [
+   {
+    "key": "tp-note",
+    "id": "ab53b927ca928f8c",
+    "err": null
+   },
+   {
+    "key": "icsp-note",
+    "id": "3101221442037677",
+    "err": null
+   },
+   {
+    "key": "oled-note",
+    "id": "e33b5a7dab39298c",
+    "err": null
+   }
+  ],
+  "after": {
+   "comps": 31,
+   "wires": 89,
+   "attrs": 1261,
+   "texts": 7
+  },
+  "j2Pin1": {
+   "noConnected": true
+  },
+  "headerNames": {
+   "J2": {
+    "value": "={Manufacturer Part}",
+    "vis": true,
+    "fs": null
+   },
+   "J3": {
+    "value": "={Manufacturer Part}",
+    "vis": true,
+    "fs": null
+   },
+   "J4": {
+    "value": "={Manufacturer Part}",
+    "vis": true,
+    "fs": null
+   },
+   "J5": {
+    "value": "={Manufacturer Part}",
+    "vis": true,
+    "fs": null
+   },
+   "J7": {
+    "value": "={Manufacturer Part}",
+    "vis": true,
+    "fs": null
+   }
+  },
+  "tpCheck": {
+   "TP1": {
+    "vis": false,
+    "fs": null
+   },
+   "TP2": {
+    "vis": false,
+    "fs": null
+   },
+   "TP3": {
+    "vis": false,
+    "fs": null
+   },
+   "TP4": {
+    "vis": false,
+    "fs": null
+   },
+   "TP5": {
+    "vis": false,
+    "fs": null
+   },
+   "TP6": {
+    "vis": false,
+    "fs": null
+   }
+  },
+  "textCheck": {
+   "title": null,
+   "notes": [
+    {
+     "key": "tp-note",
+     "present": true
+    },
+    {
+     "key": "icsp-note",
+     "present": true
+    },
+    {
+     "key": "oled-note",
+     "present": true
+    }
+   ]
+  },
+  "netCount": 40,
+  "connCount": 177,
+  "netMap": {
+   "GND": [
+    "C1.2",
+    "C10.2",
+    "C11.2",
+    "C12.2",
+    "C13.2",
+    "C2.2",
+    "C3.2",
+    "C4.2",
+    "C6.2",
+    "C7.2",
+    "C8.2",
+    "C9.2",
+    "D2.2",
+    "J1.1",
+    "J1.2",
+    "J1.3",
+    "J1.4",
+    "J1.A1B12",
+    "J1.B1A12",
+    "J2.6",
+    "J2.7",
+    "J5.7",
+    "J6.6",
+    "J7.1",
+    "LED1.1",
+    "LED2.2",
+    "R3.2",
+    "R4.2",
+    "SW1.3",
+    "TP5.1",
+    "U1.21",
+    "U1.3",
+    "U1.5",
+    "U2.1",
+    "U3.1",
+    "U5.2",
+    "U5.4",
+    "U5.5"
+   ],
+   "USB_DN": [
+    "D2.3",
+    "D2.4",
+    "J1.A7",
+    "J1.B7",
+    "U2.6"
+   ],
+   "USB_DP": [
+    "D2.1",
+    "D2.6",
+    "J1.A6",
+    "J1.B6",
+    "U2.5"
+   ],
+   "CC2": [
+    "J1.B5",
+    "R4.1"
+   ],
+   "CC1": [
+    "J1.A5",
+    "R3.1"
+   ],
+   "VBUS_IN": [
+    "C10.1",
+    "D2.5",
+    "F1.1",
+    "J1.A4B9",
+    "J1.B4A9"
+   ],
+   "D0": [
+    "J4.1",
+    "LED3.1",
+    "TP4.1",
+    "U1.30",
+    "U2.2"
+   ],
+   "D1": [
+    "J4.2",
+    "LED4.1",
+    "TP6.1",
+    "U1.31",
+    "U2.3"
+   ],
+   "CH_V3": [
+    "C1.1",
+    "U2.4"
+   ],
+   "DTR": [
+    "C5.1",
+    "U2.13"
+   ],
+   "+5V": [
+    "C11.1",
+    "C12.1",
+    "C6.1",
+    "C8.1",
+    "C9.1",
+    "D1.2",
+    "D3.1",
+    "J2.2",
+    "J2.5",
+    "J6.2",
+    "J7.2",
+    "R10.2",
+    "R11.2",
+    "R5.2",
+    "R6.1",
+    "R8.1",
+    "R9.1",
+    "TP1.1",
+    "U1.18",
+    "U1.4",
+    "U1.6",
+    "U2.16",
+    "U3.3",
+    "U5.3",
+    "U5.6"
+   ],
+   "VBUS_FUSED": [
+    "F1.2",
+    "U5.1"
+   ],
+   "TX_LED": [
+    "LED3.2",
+    "R8.2"
+   ],
+   "RX_LED": [
+    "LED4.2",
+    "R9.2"
+   ],
+   "VIN": [
+    "D1.1",
+    "J2.8"
+   ],
+   "+3V3": [
+    "C7.1",
+    "J2.4",
+    "TP3.1",
+    "U3.2",
+    "U3.4"
+   ],
+   "RESET": [
+    "C13.1",
+    "C5.2",
+    "D3.2",
+    "J2.3",
+    "J6.5",
+    "R5.1",
+    "SW1.1",
+    "TP2.1",
+    "U1.29"
+   ],
+   "PWR_LED": [
+    "LED1.2",
+    "R6.2"
+   ],
+   "D13_LED": [
+    "LED2.1",
+    "R7.2"
+   ],
+   "D13": [
+    "J5.6",
+    "J6.3",
+    "R7.1",
+    "U1.17"
+   ],
+   "AREF": [
+    "C2.1",
+    "J5.8",
+    "U1.20"
+   ],
+   "XTAL1": [
+    "C3.1",
+    "U1.7",
+    "Y1.1"
+   ],
+   "XTAL2": [
+    "C4.1",
+    "U1.8",
+    "Y1.2"
+   ],
+   "D3": [
+    "J4.4",
+    "U1.1"
+   ],
+   "D4": [
+    "J4.5",
+    "U1.2"
+   ],
+   "D5": [
+    "J4.6",
+    "U1.9"
+   ],
+   "D6": [
+    "J4.7",
+    "U1.10"
+   ],
+   "D7": [
+    "J4.8",
+    "U1.11"
+   ],
+   "D8": [
+    "J5.1",
+    "U1.12"
+   ],
+   "D9": [
+    "J5.2",
+    "U1.13"
+   ],
+   "D10": [
+    "J5.3",
+    "U1.14"
+   ],
+   "D11": [
+    "J5.4",
+    "J6.4",
+    "U1.15"
+   ],
+   "D12": [
+    "J5.5",
+    "J6.1",
+    "U1.16"
+   ],
+   "A0": [
+    "J3.1",
+    "U1.23"
+   ],
+   "A1": [
+    "J3.2",
+    "U1.24"
+   ],
+   "A2": [
+    "J3.3",
+    "U1.25"
+   ],
+   "A3": [
+    "J3.4",
+    "U1.26"
+   ],
+   "A4": [
+    "J3.5",
+    "J5.9",
+    "J7.4",
+    "R10.1",
+    "U1.27"
+   ],
+   "A5": [
+    "J3.6",
+    "J5.10",
+    "J7.3",
+    "R11.1",
+    "U1.28"
+   ],
+   "D2": [
+    "J4.3",
+    "U1.32"
+   ]
+  },
+  "drc": [],
+  "drcN": 0,
+  "ok": false
+ },
+ "logs": [],
+ "durationMs": 177432
+}

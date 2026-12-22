@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-l118-apply",
+  "page": "P1",
+  "ts": "2026-12-22T17:02:52.245Z",
+  "errors": [],
+  "steps": [
+   "P1: C10 moved to 110,540; shared VBUS_IN@150,560 with F1.1; C10.1@110,560; C10.2@110,520→GND@110,500; hiddenNames=3"
+  ],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "before": {
+   "comps": 38,
+   "wires": 41,
+   "groups": 41
+  },
+  "after": {
+   "comps": 37,
+   "wires": 40,
+   "groups": 40
+  },
+  "drc": [],
+  "save": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 8828
+}

@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-l118-apply",
+  "page": "P2",
+  "ts": "2026-12-22T17:03:02.890Z",
+  "errors": [],
+  "steps": [
+   "P2: C7.1(150,320)—210,320—210,460(U3.4)—240,460 Power +3V3 shared; old C7 flag@190,350 deleted; hiddenNames=1"
+  ],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "before": {
+   "comps": 29,
+   "wires": 20,
+   "groups": 20
+  },
+  "after": {
+   "comps": 28,
+   "wires": 19,
+   "groups": 19
+  },
+  "drc": [],
+  "save": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 7113
+}

@@ -1,0 +1,239 @@
+{
+ "ok": true,
+ "value": {
+  "doc": {
+   "wireCount": 0,
+   "rawWireCount": 0,
+   "segCount": 0,
+   "sourceSegCount": 0,
+   "geometrySource": "source-LINE",
+   "badShape": [],
+   "componentCount": 36,
+   "netCount": 28,
+   "netlistError": null
+  },
+  "overlap": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "same": [],
+   "diff": []
+  },
+  "tJunction": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "same": [],
+   "diff": []
+  },
+  "endpoint": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "diff": []
+  },
+  "pins": {
+   "pinTotal": 0,
+   "midCrossCount": 0,
+   "midCross": [],
+   "suspectMergeCount": 0,
+   "suspectMerge": []
+  },
+  "crossing": {
+   "sameCount": 0,
+   "diffCount": 0,
+   "diff": [],
+   "same": []
+  },
+  "labels": {
+   "count": 0,
+   "danglingCount": 0,
+   "dangling": [],
+   "diffNetRectHitCount": 0,
+   "diffNetRectHits": [],
+   "rows": []
+  },
+  "wireNetVsNetlist": {
+   "declaredButMissing": [],
+   "emptyNetWires": []
+  },
+  "diffPairShort": {
+   "count": 0,
+   "items": []
+  },
+  "netMap": {
+   "GND": [
+    "C1.2",
+    "C2.2",
+    "C3.2",
+    "C4.2",
+    "C5.2",
+    "C6.2",
+    "C7.2",
+    "C8.2",
+    "C9.2",
+    "D2.2",
+    "D3.2",
+    "D4.2",
+    "D5.2",
+    "D6.2",
+    "J1.1",
+    "J1.2",
+    "J1.3",
+    "J1.4",
+    "J1.A1B12",
+    "J1.B1A12",
+    "J2.3",
+    "J3.1",
+    "LED1.1",
+    "LED2.2",
+    "R1.2",
+    "R2.2",
+    "SW1.4",
+    "SW2.4",
+    "U1.19",
+    "U1.9",
+    "U2.1"
+   ],
+   "USB_DM_IN": [
+    "C9.1",
+    "D4.1",
+    "J1.A7",
+    "J1.B7",
+    "R4.1"
+   ],
+   "USB_DP_IN": [
+    "C8.1",
+    "D3.1",
+    "J1.A6",
+    "J1.B6",
+    "R3.1"
+   ],
+   "CC2": [
+    "D6.1",
+    "J1.B5",
+    "R2.1"
+   ],
+   "CC1": [
+    "D5.1",
+    "J1.A5",
+    "R1.1"
+   ],
+   "USB_VBUS": [
+    "D2.1",
+    "F1.1",
+    "J1.A4B9",
+    "J1.B4A9"
+   ],
+   "+5V": [
+    "C1.1",
+    "C3.1",
+    "D7.1",
+    "D8.1",
+    "U2.3"
+   ],
+   "+3V3": [
+    "C2.1",
+    "C4.1",
+    "C5.1",
+    "C6.1",
+    "J2.2",
+    "R10.1",
+    "R5.1",
+    "R7.1",
+    "R8.1",
+    "R9.1",
+    "U1.1",
+    "U2.2",
+    "U2.4"
+   ],
+   "LED_PWR": [
+    "LED1.2",
+    "R5.2"
+   ],
+   "EN": [
+    "C7.1",
+    "J2.4",
+    "R7.2",
+    "SW1.2",
+    "U1.2"
+   ],
+   "IO4": [
+    "J2.9",
+    "U1.3"
+   ],
+   "IO5": [
+    "J3.2",
+    "U1.4"
+   ],
+   "IO6": [
+    "J3.3",
+    "U1.5"
+   ],
+   "IO7": [
+    "J3.4",
+    "U1.6"
+   ],
+   "IO8": [
+    "J3.5",
+    "R8.2",
+    "U1.7"
+   ],
+   "IO9": [
+    "J3.6",
+    "R10.2",
+    "SW2.2",
+    "U1.8"
+   ],
+   "IO10": [
+    "J3.7",
+    "U1.10"
+   ],
+   "RXD": [
+    "J3.8",
+    "U1.11"
+   ],
+   "TXD": [
+    "J3.9",
+    "U1.12"
+   ],
+   "USB_DM": [
+    "R4.2",
+    "U1.13"
+   ],
+   "USB_DP": [
+    "R3.2",
+    "U1.14"
+   ],
+   "IO3": [
+    "J2.8",
+    "R6.1",
+    "U1.15"
+   ],
+   "IO2": [
+    "J2.7",
+    "R9.2",
+    "U1.16"
+   ],
+   "IO1": [
+    "J2.6",
+    "U1.17"
+   ],
+   "IO0": [
+    "J2.5",
+    "U1.18"
+   ],
+   "LED_USER": [
+    "LED2.1",
+    "R6.2"
+   ],
+   "EXT_5V": [
+    "D8.2",
+    "J2.1"
+   ],
+   "VBUS_FUSED": [
+    "D7.2",
+    "F1.2"
+   ]
+  }
+ },
+ "logs": [],
+ "durationMs": 2477
+}

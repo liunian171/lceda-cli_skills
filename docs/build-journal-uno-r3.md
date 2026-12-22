@@ -561,7 +561,7 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 | 怎么把 `.epro2` 变成 `.eprj3`，而不是覆盖云端工程？ | `doc api` 查 `importProjectByProjectFile`、`Offline Client Local Path`；`getEdaPath()` 在 EDA 可读范围 | 暂存备份到 `getEdaPath()\wb-backups`，写 `import-cloud-backup-to-local.js`，`importProjectByProjectFile(... folderPath)` | 返回本地 UUID `0fe460a7…`（路径 SHA-256）；未改云端；耗时 4.1s | `openProject` 并读树 |
 | 导入后的活动工程真的是原来那四页吗？ | `openProject` true，`getCurrentProjectInfo` 树；目录列名发现 11 个 `.esch2` | 确认 Board1/Schematic1 4 页；记录非活动文件/空 PCB/Panel | 4 页与云端一致；目录有旧/非活动文件 | 用活动树筛文件，别递归扫目录 |
 | 本地图形/网表是否等价，DRC 是否仍 0？ | 需要基线；旧云端 P1/P2 快照 | 四页 `snapshot.js`（本地 projectId）；DRC 明细 + C6/C7 attrs；对旧快照逐项比较 | P1/P2 wire/label/comp ID、几何、label parent、netMap 全等；四页 netMap 38/137；DRC 却各 1 warn `ATTRMATCHCODE` C6/C7 | 不自动改属性；登记 B-14/E34；后续验收用本地基线 |
-| 之前开源 skill 在本地可借鉴什么？ | 仓库内既有 `experiments/openskill-unor3/{REPORT,LESSONS}.md`（外部 clone 已不在旧路径） | 只读梳理：生成器、断言、四阶段门禁、选型几何、渲染目检，以及其体检脚本误报坑 | 可借鉴方法与不复制边界写入 playbook P79/§17/§32 | 本地绘制首项 E30 用生成器，E31 后续；外部 skill 不放入仓库 |
+| 之前开源 skill 在本地可借鉴什么？ | 仓库内既有 `experiments/openskill-unor3/{REPORT,LESSONS}.md`（外部 clone 现位于 `D:\开源项目\开源仓库\lceda-layout-skill`，旧 B 机路径 `D:\666Workplace\_opensource-skill\lceda-layout-skill` 已失效；L-079 期间导入） | 只读梳理：生成器、断言、四阶段门禁、选型几何、渲染目检，以及其体检脚本误报坑 | 可借鉴方法与不复制边界写入 playbook P79/§17/§32 | 本地绘制首项 E30 用生成器，E31 后续；外部 skill 不放入仓库 |
 
 #### 32.2 审查五问
 
@@ -683,3 +683,119 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 | 方法集缺什么？ | 已补 P85、`scripts/design/README.md`、`docs/generic-schematic-format.md`：引脚旋转口径、每簇输入格式、选型/布线/生成边界。 |
 | 产物副作用？ | 原工程仅 P3 四个标签坐标变化（save true），netMap/wires 全等、DRC 0；无导线/器件变动；生成器不接触 EDA；临时目录清理。 |
 | 留了什么？ | E36 完成、E38 通用离线流水线、B-18 后续限制、E37 仍未开始、复用模块库延后；所有证据与示例入仓。 |
+
+---
+
+## 38. 2026-12-22 UNO R3 最小系统板原理图完善（L-114，身份 2 执行 → 身份 1/2 审查）
+
+### 38.1 因果链
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 下一步 |
+|---|---|---|---|---|
+| 最小系统板“功能/安全”和“用户操作”还缺什么？ | 实读工程：38 网/137 连接、30 实际器件、DRC 1 warn（ATTRMATCHCODE C6/C7）；原 J1 VBUS 直连 +5V，D1 仅 VIN→+5V，无 5V 稳压/PTC/ESD，无 TX/RX 灯、无 I2C 排母；CH340C 旁还有 R1/R2 22Ω | 按用户追问先把数据手册链路查清：确认无专门 eda API，但 `otherProperty.Datasheet` 可用；固化 `scripts/audit/lcsc-datasheet.py` 下载具体料号 PDF；再读 TI/UMW/PTTC/CH340C/ATmega328P/AMS1117 手册 | 明确不采用 12V→NCP1117；双 LM66100 ORing 等压可能全关→改 USB 单颗 CE=VOUT + VIN SS14；CH340C 手册建议 UD+/UD− 不串阻→删 R1/R2；料号/额定值入 `selection-and-datasheets.md` | 冻结 BOM 与预期 netMap |
+| 新增电路会不会把原图弄乱/短接？ | 基线快照 P1–P3 + before 渲染；制作用户场景清单（VIN 5V 级、绿灯、RESET 增强、P3 去耦、SW1 内部短接、OLED 排母、测试点、排母接口） | 编写 P1/P2/P3 三段 apply 脚本：先删旧件/旧线，Source.add 新件，等回读引脚验证，属性设置/字体归一，树形建线（首段带 net）、建 Power/Ground flags，隐藏/定位 Name，SW1.2/4/J2.1 setNoConnect，再 save；先在 `design/_tmp/uno-probe` headless 副本反复试跑 | 试跑中抓到并修正：U5 CE 回路跨 VIN/GND 线→重排无交叉；D2 标签压 own D1/D2→外移并补 D2_GND 直线；C12 与既有 +3V3 回环/地符号相撞→改到 c3 上方独立符号区；C13 GND 压 SW1 文字→改 (530,480)；J7 注释压 J5 料号→移 (300,140)；TP Name 需单独 modify(valueVisible:false)；R10/R11 Name 不能强改；title modify 异步需重施 | 应用到 live 并全量验收 |
+| 怎么保证改动可回退、逐键可解释？ | 备份/快照契约；基线引脚 137→新增器件 49 个实际器件的预期；用户要求可追溯 | 先复制整工程 + SHA-256 清单；每个脚本输出 before/after、created、attrOps、errors、drc、save；落 live 后四页 snapshot/wire-audit/graph/coincide/drc-dump、format validate、netmap-diff 断言 | 四页 DRC 0；40 网/177 连接；wire-audit/graph 全 0（P1 既有 labelRectHit 1 未新增）；format validate 4/4 ok:true；netmap-diff 仅预期新增/合并/迁移；49 实件 = P1 15/P2 13/P3 21 | 记录事故与未验证项 |
+| 出现 projectId 误用怎么办？ | P1 首次 live 调用误用 scratch args（dbbd…），Source.add 报 PROJECT_NOT_FOUND，但旧线/R1/R2 已先在内存删除且未 save | 立即核 live 磁盘 P1 `.esch2` SHA-256 与备份一致；close+reopen 未清内存脏态；给 P1 脚本加 `resumeAfterDelete` 续建模式并用 live projectId 重跑；P2/P3/annotate 改用 live args | live P1 续建 save true（38 件/41 线，DRC 仅 C7 warn）；P2 保存后 DRC 0；P3 仅 title 校验失败（未 save）→独立 patch-p3-title 保存后 verify-only 通过；annotate 保存 P1/P2/P3/P4；无脏数据残留 | 把教训写进 playbook P103 与 README |
+| 用户操作需要落在哪？ | 用户确认：排母为主、少量排针；OLED 要能直插；测试点随意；TX/RX 绿灯 | P3 把 J2–J5 同坐标替换为 2.54mm 排母，J6 ICSP 保留公头排针，J7 4P 排母 + R10/R11 4.7k 上拉到 +5V；TP1–TP6 六点；P1 双绿灯；P4 使用说明（供电/VIN≤5.5V/双向 +5V 口/复位/ICSP/J2-J5/J7/TP/安全边界） | 渲染目检：无文字越框/重叠；使用说明清晰；最终 evidence 图与审计已存 | 用户可据此打样/后续 PCB |
+
+### 38.2 审查五问
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | 每条主张都有 live 返回：`evidence/live-p2-apply.json`（save true、DRC 0、40/163）、`live-p3-apply.json`+`live-p3-verify.json`（mode ALREADY、DRC 0、40/177、TP/J2.1 回读）、`live-annotate.json`（4 页 save true、P4 15 texts）、`live-final-P1..P4-{snap,wire-audit,graph,coincide,drc}.json`、`format-validate-summary.json`、`netmap-diff.json`/`netmap-assertions.txt`、final-P*.png。 |
+| 哪些推断/未实测？ | 全部为原理图级：未做 SPICE/样机/EMC/热；PTC 实际 hold/trip 温升降额、LM66100 RCB 阈值/切换、USBLC6 残压/USB 眼图、AMS1117 在 VIN 约 5V 下的带载余量、RESET 加 100nF 后自动复位脉宽、OLED 5V 模块兼容性、C12 未直接并 U3.3（改由 +5V flag 接入）在 PCB 布局需贴近，均标未验证；未拍真实 GUI 截图（P4 明细表可见性/坐标由回读+版心布局确认）；未跑 round-accept（以等价逐项断言替代）。 |
+| 方法集缺什么？ | 已回写 P102（LCSC 数据手册 SSR 链路/空链接回退/手册救命）、P103（projectId 一致性与恢复模式、Text.modify 异步覆盖、TP Name 单独隐藏、wire-audit 隐藏 Global attr 位置、静态 Name 触发 ATTRMATCHCODE）；`scripts/README.md` 增 P1–P3/annotate/lcsc-datasheet 条目；`design/uno-improve/README.md` 与 `selection-and-datasheets.md` 入仓。 |
+| 产物有副作用吗？ | live 工程只改 P1–P4 四个 `.esch2` 与 `.eprj3`（01:58–01:59）；`.eprj3` 仍在；无 PCB 改动；所有写入仅改用户指定本地副本；备份/基线/前后渲染俱在；一次误用 projectId 的内存脏态已通过 resume 修复且磁盘核对无残留；临时 scratch 会话待关闭、`_probe`/`_tmp` 清理。 |
+| 留了什么给人？ | `design/uno-improve/README.md`（拓扑/变更清单/验收/限制/复现）；P4 内嵌使用说明；`selection-and-datasheets.md` + PDF；`evidence/` 全部审计/回读/渲染；未验证项与未跑项明确；建议后续：样机/热/EMC/真实 GUI 截图/PCB 布局按本报告约束。 |
+
+---
+
+## 39. 2026-12-22 L-115 画后 7 条问题：归类、排查与规范补强（身份 1 审查，未改图）
+
+### 39.1 因果链
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 下一步 |
+|---|---|---|---|---|
+| 用户说“画完之后的问题”有 7 条，先要分清它们是哪一类规范、哪些是既有规则没执行、哪些是规范本身缺失/冲突 | 只读 live probe（`l115-live-probe.json`）逐页取 comps/wires/attrs(fontSize)/labels/source LINE；渲染/坐标实读；对照 AGENTS 12/14/15/17/18/19⑳/21/22 与 preflight 现有断言 | 不写工程，先做事实核查：U1 +5V Name 位置、XTAL1/2 各 3 个单段桩、C10/C12/R10/R11 的 pin hull gap、DTR 与 C11 相交、U3 +3V3 7 段环、P1/P2 五框 bbox 偏移、U2/C6/C7 fontSize=6.75 | 7 条全部复现且粒度到坐标：P1 powerNameLabels 1/frames 2/isolated 1/fonts 3；P2 frames 3/isolated 1/fonts 1；P3 powerNameLabels 17/crystal 2/proximity 2 | 逐条归类并找规范缺口 |
+| 哪几条是“已有规范但本轮没做到”，哪几条是“规范本身缺/冲突”？ | 上一步事实 + AGENTS 原文 + preflight.js 现有函数清单；回顾 L-114 的 apply 是手写脚本，只跑 wire-audit/graph/coincide/DRC，未调用 cluster-generator preflight，也未对现存器件全量 normalize | 分类：#1 特殊网 netflag（规则 15/17 已有，执行/全页机检缺口）；#2 本地共享树（14/21 未覆盖，新缺口）；#3/#7 从属件簇归属（17/22 仅覆盖去耦，新缺口）；#4 半圈环绕（旧 17 与新反馈冲突，修订 17）；#5 框居中（12 仅讲留白，新增）；#6a 导线穿器件本体（审计空白）；#6b 默认字号（19⑳/22 已有，活页执行缺口）；#6c 电源轨避让并入 ㉗ | 每个问题标“存量/本轮引入”：U1 +5V、XTAL 桩、U3 大环是存量（本轮 C8/C9→U1.18 仍用 Name、C12 被迫孤立是延续）；C10/C11/C12 顶置/R10/R11/框偏上/DTR×C11 为本轮引入；字体是存量库字号但本轮只改 Name 漏 Designator；同时承认 L-114 报告把 wire-audit/graph/coincide 0 误当可读性总体通过 | 用可机检断言固化新规则，不能只写“注意” |
+| 怎么把“注意目检”变成机检/可复核？ | 现有 preflight.js 结构/风格、preflight.test.cjs 用真实坐标做回归；旧断言 ⑳ assertDefaultFont 已有 | 在 preflight.js 新增 5 个断言并导出：assertSpecialNetSymbols、assertWireBodyClearance（先 bodyBBox 后 pin hull+4pad，端点接本器件 pin 豁免）、assertFrameCentering（max(25,10%×框尺寸)）、assertClusterProximity（gap>80 默认）、assertLocalNetSharedTree（同网本地同 WIRE 组+1 可见 Name）；在 tests 增真实样例测试；用临时 node 脚本读 probe JSON 实跑产生 findings | `node scripts/lib/preflight.test.cjs` → PASS；live 数据：C10→F1 gap100、C12→U3 gap131.5、R10/R11→J7 gap137.9/168.0 命中；DTR×C11 命中；P1 c1 dy111.5 命中；U2/C6/C7 字体 4 attr 命中；XTAL1/2 各 2 组未共享树命中；同时发现 pin-hull 代理把 P1 J1 耳环误报，记录为待复核/需 bodyBBox | 写入规范 17/23 + P104，登记待修 |
+| 写进哪些规范才不会被下一位当“可选建议”？ | AGENTS 是协作契约；用户明确要求“补充现有规范”；过去 L-079 先例：断言+规范+待办+log+journal+playbook 一体 | ① 修订 AGENTS 17（同网跨主要元件两侧不绕半圈；U3 旧示例作废；U5 CE→VOUT 绕 pin4/5 例外；去耦必须直连，空间不够先拆环不得把 C12 赶到远处）；② 新增 AGENTS 23（㉒~㉘ 七类 + post-save 活页要求 + preflight 落地边界 + 未自动化项人工审查）；③ 写 P104、B-27、E48、L-115、§39、scripts/README；④ 写 `design/uno-improve/L115-post-drawing-review.md` 含逐条映射与 8 步修复建议 | 规范/断言/测试已落盘；原理图**未改**（live 仍为 L-114 终态 40 网/177 连接 DRC0）；B-27/E48 状态未开始；无 EDA 写操作/脏数据 | 等用户确认/下一步按 E48 整改并发修复后活页验收 |
+
+### 39.2 审查五问
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | 7 条均有 live 只读实测数据与坐标，见 `evidence/l115-live-probe.json`、`l115-issue-facts.txt`；新增断言用 live probe 实跑的输出见 `l115-issue-findings.json`（并非推断）；Node preflight 测试 `preflight.test.cjs: PASS`；实体证据可重放：代码在 `scripts/lib/preflight.js`、测试在 `preflight.test.cjs`。 |
+| 哪些是推断/未实测？ | ① `assertWireBodyClearance` 对 J1 耳环的命中是 pin-hull 代理的疑似假阳性，真实符号 bodyBBox 未取，标“待复核”，不把它当缺陷；② 半圈环绕例外、分支/端口语义、从属映射（C10→F1、C12→U3、R10/R11→J7）含人工判断；③ proximity 80、居中容差 10%/25 是规范初值，尚未在其它工程验证；④ 本轮未修复原理图、未做任何写操作、未跑修复后验收；⑤ 新断言尚未接入 generator 模板/Python 镜像，不代表自动覆盖所有生成流程。 |
+| 方法集缺什么？ | 已补 P104（活页可读性审计清单/新断言/假阳性说明/修复流程）；AGENTS 17 修订、23 新增；`scripts/README.md` 待补 L-115 条目（下文）；playbook 原有 P102/P103 仍有效；可改进：后续把新断言接入实际活页审计脚本/generator 数据接口（frames/body geometry/从属映射），并区分“电气通过”与“可读性通过”的验收报告模板。 |
+| 产物有副作用吗？ | 本轮只读 probe（未 save），live 工程未被修改，仍 40 网/177 连接、DRC 0；修改的文件仅规范/文档/`scripts/lib/preflight.js`/`preflight.test.cjs` 与证据 JSON；未产生 EDA 脏数据或新会话；临时脚本 `design/_tmp/lc_invoke.py`、`l115_probe.js`、`l115_run_audit.cjs` 待清理（保留 evidence）。 |
+| 留了什么给人？ | `design/uno-improve/L115-post-drawing-review.md`（逐条映射+修复建议）；`AGENTS.md` 17/23；`preflight.js`/`preflight.test.cjs`；`docs/pending-flows.md` B-27（具体问题+证据+修复清单）、`docs/execution-plan.md` §33/E48（未开始）；`docs/log.md` L-115；`docs/cli-playbook.md` P104；`l115-live-probe.json`/`l115-issue-findings.json`/`l115-issue-facts.txt`；`scripts/README.md` 更新。 |
+
+---
+
+## 40. 2026-12-22 L-117 E48 执行：UNO R3 七条画后问题整改（执行 → 审查）
+
+### 40.1 因果链
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 下一步 |
+|---|---|---|---|---|
+| 用户说“可以”，按 E48 直接把这 7 条修好；怎么避免在 live 上试错？ | L-115 规范/预检已补，`uno-e48-apply.js` 中对每页偏移/图形语义需要反复调；备份 `design/backups/uno-r3-pre-e48-20261222` 已存 | 先复制 live 到 `design/_tmp/uno-e48-probe` headless，逐页迭代 P1/P2/P3：修 C10 压 F1 标注→移到(110,550)；修 P2 C7 +3V3 压 D1/C12 压 GND→重排 U3 左区；修 U1 左/右电源旗标压信号/交叉→多次改 x/rot/走线；修 XTAL2 穿 C4 GND→绕 x245；修 U1.18 分支穿 D13→x970；补删 J7 旧 A4/A5 stub 消除 ONENETNAME | headless 三轮后最终 live 同脚本通过；`e48-issue-findings` 除 J1 代理外全 0；四页 DRC 0；netMap 与 before 逐键相同 | 在 live 真实路径应用 |
+| live 怎么落盘才不会污染用户工程？ | 首次直接对旧可见会话 `09372a6d…` 跑脚本 540s 超时；未确认结束又发 probe 切换页导致内存跨页脏，磁盘未变（哈希17/17一致）；重开可见窗口跑 1800s 仍超时 | 关闭旧会话、`lceda-pro stop` 停服务、从 pre-E48 备份完整回滚；`open --path live --headless true` 在 live 同路径应用（P1 82.1s/P2 46.9s/P3 42.0s 均 ok=True/errors=[]/drc=[]/save=True）；关闭 headless 后重开可见窗口 probe 验证 38/41、29/20、47/84、1/0、DRC [] | 最终 live 盘文件 mtime 21:20–21:21；`format validate` 4/4 ok:true；可见会话 `ad46999d…` 正常；曾跨路径拷 `.esch2` 导致页面不加载，已回滚未留痕 | 文档关闭 B-27/E48，清理临时 |
+| 7 条是否真的都改了、没有用“指标通过”掩盖可读性？ | `e48-final-*` 新/旧审计 + renderRegion 图像：P1 C10/F1 文字分离、DTR 不压 C11；P2 U3/C12/+3V3 旗标清；P3 晶振树/分支标签、U1 旗标、J5/J7 上拉簇清 | 逐页渲染 full + zooms；核对 netMap 完全等同（无任何电气变更）；保留 P1 J1 pin-hull 代理误报（非 7 条问题）与 P1 基线 labelRectHit 1 的诚实边界 | live 可见窗口重开 probe 与 headless 结果一致；证据 `evidence/e48-disk-final-files.json`、`e48-final-P*.png`、`e48-final-P3-crystal.png`、`e48-final-P3-u1-left.png`、`e48-final-P2-u3.png`、`e48-visible-reopen-probe.json` | 收尾清理/报告 |
+| 有哪些边界必须留给用户？ | 新断言未接入生成器模板/Python镜像；J1 代理误报；仅原理图 | 报告 `E48-remediation-report.md` §5 与 B-27 关闭记录列明；不改 PCB/BOM/不 commit | 交付物、日志、执行计划、构建日志、playbook、scripts README 全回写 | 后续样机/EMC/热、PCB 与 generator 镜像另做 |
+
+### 40.2 审查五问
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | 每条均有 live 最终返回/磁盘/渲染：`evidence/e48-live-p1/p2/p3.json`（v.ok true, errors [], drc [], save true, 82.1/46.9/42.0s）；`e48-final-P{1,2,3,4}-{snap,wire-audit,graph,coincide,drc}.json`；`evidence/e48-after-probe.json` + `e48-issue-findings.json`；`e48-disk-final-files.json`（4/4 validate ok，21:20–21:21，sha256）；`e48-final-*.png`；`e48-visible-reopen-probe.json`（四页 DRC []，38/41、29/20、47/84、1/0）。 |
+| 哪些推断/未实测？ | 仅原理图级；未做样机/EMC/SPICE/热（L-114 的 LM66100/PTC/ESD/AMS1117/RESET/OLED 样机验证未做）；`assertWireBodyClearance` 依赖 pin hull 近似，J1 耳环为已知假阳性（需真实 symbol bodyBBox）；新断言未接入 generator 模板/Python镜像；半圈环绕/分支语义仍人工审；未拍真实 GUI 截图；未改 PCB/BOM；未 git commit。 |
+| 方法集缺什么？ | 已补 P105（同会话长 invoke 未确认时禁止并发 probe；REQUEST_TIMEOUT `UNKNOWN_OR_STILL_RUNNING` 恢复；`lceda-pro stop` + 备份回滚 + live 自身 headless apply + 重开可见验证；跨路径拷 `.esch2` 会因 path/UUID 绑定失败；居中 bbox 排除自由注释；netflag 不可 Component.modify 需删建；wire 重建顺序/方向等）；AGENTS 23㉖ 明确电路图元口径；`scripts/README.md` 增 E48 条目；报告入仓。 |
+| 产物有副作用吗？ | live 最终由 live headless 会话 c739… 保存；磁盘最终与 backup 前基线差异为 3 页 `.esch2` + `.eprj3`（P4 未改）；备份 `design/backups/uno-r3-pre-e48-20261222/` 完整保留；过程中超时/内存脏/跨路径复制失败均未落盘并已回滚恢复；可见会话 `ad46999d…` 打开最终干净态；临时 scratch/探针/失败 evidence 已清理，仅留最终证据。 |
+| 留了什么给人？ | `design/uno-improve/E48-remediation-report.md`（逐项改动/证据/事故/边界）；`L115-post-drawing-review.md`（归类映射）；`AGENTS.md` 17/23（㉖更新）；`scripts/lib/preflight.js` + `preflight.test.cjs`（L-115 新断言）；`scripts/build/uno-e48-apply.js`（本次脚本）；`evidence/e48-*` 完整最终证据；`docs/log.md` L-117、`pending-flows.md` B-27 关闭、`execution-plan.md` §34、`cli-playbook.md` P105、`scripts/README.md` E48 条目；B-27/E48 完成，B-26 样机与其它 PCB 任务未动。 |
+
+---
+
+## 41. 2026-12-23 L-118 / E49：C10/C7 合并旗标、Y1 晶振基准布局与规范一般化（执行 → 审查）
+
+### 41.1 因果链
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 下一步 |
+|---|---|---|---|---|
+| 用户 E48 后仍指出 C10 VBUS_IN / C7 +3V3 各有一个独立旗标、Y1 区绕线怪且电容横放；这三条表面是画法，实际是 E48 规范漏洞 | E48 后有 C10 flag@75,570+F1 flag@150,560 两个 VBUS_IN、C7 +3V3@190,350 独立；C3/C4 rot0 横放、XTAL1/2 树多折弯；规则17只“优先”共享、18只泛称滤波/去耦、23只要求本地树 | 先改 AGENTS 17/18/23 成可执行硬规则（L-118）：局部同网电容必须并入目标脚同树共享唯一旗标；晶振负载/模拟滤波电容默认竖直 rot270，GND 正下方，上端水平 rail；Y1 水平、电容竖直对称、短分支标签、禁绕圈；在 `preflight.js` 增 `assertCapPowerFlagSharing`、`assertCrystalLoadLayout` 并写正反测试 | `node preflight.test.cjs` PASS；规范文档/报告入仓；规则可机检、可说明“为什么” | 把规则落成图并验收 |
+| 具体怎么画才符合基准且不撞已有标注/线？ | 实测 C10 上端需与 F1.1 同 y560；C7.1 可沿 x210 右上行接 U3.4（不绕 U3 半圈）；22pF C3/C4 库世界引脚偏移 ±15（不是普通 ±20），anchor555→上570/下540；Y1 pin1/2 at y570 | 写 `uno-l118-apply.js`：P1 C10→(110,540)，F1.1 旗标共用；P2 C7.1 走 (150,320)→(210,320)→(210,460)→Flag(240,460)，删除独立 C7 flag；P3 C3→(80,555) rot270、C4→(215,555) rot270，上端水平 rail y570，下脚 GND 线到 500 的 Ground flags，节点上短分支到 XTAL1@115,600/XTAL2@195,600；先在 scratch headless 迭代，修了一次引脚偏移假设（误按±20→实为±15，改 anchor555 后正确） | scratch P1/P2/P3 均 ok=True/errors=[]/drc=[]/save=True；渲染近景：C10 单旗标共享清晰、P2 C7 上行线自然与 U3.4/共享 +3V3 接通、晶振为对称竖直电容+水平 rail+GND 在下+短分支标签，无绕圈/叠字 | 在 live 同路径写并全量验收 |
+| 如何安全落 live？ | E48 教训：可见窗口长 invoke/并发 probe 会脏内存；本次脚本短（10–19s/页）但应走已验证路线 | 备份 E48 终态 `design/backups/uno-r3-pre-l118-20261223/`（17文件 SHA一致）；关闭可见会话 `ad46999d…`、`lceda-pro stop` 重启；live 自身路径 headless `9b230f8f…` 跑同一脚本（P1 10.7s/P2 9.0s/P3 15.9s，均 save true、drc[]）；关闭 headless、重开可见 `ec8bd39b…` probe 37/40、28/19、47/84、1/0、DRC [] | 真实 live 落盘：P1/P2/P3 wires 40/19/84、comps37/28/47；netMap 逐键同 E48 前（40/177）；四页 DRC0；format validate4/4 ok；证据 `evidence/l118-*`、snapshots `uno-improve-after-L118-P*.json` | 文档/清理 |
+| 怎么防止一般项目再犯而不只是修这张图？ | 用户追问“规范和约束怎么补充完善一般得到上面的走线规范”；此前 17/18/23 有空白 | AGENTS 17 加同网共享旗标强制条；18 加晶振负载/模拟滤波电容竖直/位置/存量整改条及 world pin 偏移提醒；23 加 ㉙/㉚ 与两条机检断言说明；报告表达“共享优先于各放旗标、默认朝向是硬规则、标准晶振几何、规范必须配机检”四原则；回写 P106、B-28 关闭、§35、log L-118、scripts README、design README | 规范/机检/测试/文档形成闭环；新审计活页全 0（仅 J1 代理误报1） | 后续接入 generator 模板/Python镜像或其它项目套用 |
+
+### 41.2 审查五问
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | 有真实 live 写回：`evidence/l118-live-p1..p3.json`（ok true、errors []、drc []、save true，10.7/9.0/15.9s，projectId 0651…）；`evidence/l118-after-probe.json` + `l118-issue-findings.json`；`l118-final-P*.json`；`l118-disk-final-files.json`（4/4 validate ok，P1/P2/P3 01:03:00/09/25，sha256）；渲染 `l118-final-P1.png` 等 + 三张近景；可见 `l118-visible-reopen-probe.json` 四页 DRC[] 计数 37/40、28/19、47/84、1/0；`preflight.test.cjs` PASS。 |
+| 哪些推断/未实测？ | 仅原理图，未样机/EMC/热/SPICE；新断言未接入 generator 模板/Python 镜像（仅 preflight/audit 层）；`assertWireBodyClearance` J1 pin-hull 代理仍余 1 条已知假阳性（需真实 bodyBBox）；未拍真实 GUI 截图；未改 PCB/BOM/未 commit；P2 U3.2 左侧仍保留一个局部 +3V3 flag（符合不绕半圈、就地就近）。 |
+| 方法集缺什么？ | 已补 P106：局部同网去耦/负载电容必须与目标脚同树共享唯一旗标（不是“有旗标就行”）；晶振负载电容属默认竖直电容、不能保留历史横放；按 world pin 验证库符号偏移（22pF ±15 vs ±20）；晶振标准几何（水平 rail + 竖直电容 + 下方 GND + 节点短分支标签）；用 `assertCapPowerFlagSharing`/`assertCrystalLoadLayout` 自动抓旧反例。 |
+| 产物有副作用吗？ | live 最终仅 P1/P2/P3 三页 `.esch2` + `.eprj3` 更新（P4 未改）；E48 终态备份 `design/backups/uno-r3-pre-l118-20261223/` 保留；netMap 逐键不变；过程中 scratch 偏差（±20误设）已在副本内修正，未影响 live；无失败写/脏数据；临时 scratch/探针/调试证据清理，仅留最终 `l118-*` 成果。 |
+| 留了什么给人？ | `design/uno-improve/L118-wiring-norms-report.md`（三项改动 + 规范映射 + 证据 + 边界）；AGENTS 17/18/23 更新；`scripts/lib/preflight.js`/`preflight.test.cjs` 新断言+测试；`scripts/build/uno-l118-apply.js`；`evidence/l118-*` 最终证据；`design/snapshots/uno-improve-after-L118-P*.json`；docs/log L-118、pending B-28 关闭、execution-plan §35、journal §41、playbook P106、scripts README、design README 更新；可见窗口 `ec8bd39b…` 打开最终态。 |
+
+---
+
+## 42. 2026-12-23 L-120（UNO 工作标签 L-119）：同网支路“标识 → 电容 → 目标引脚”顺序规范与整改（执行 → 审查）
+
+### 42.1 因果链
+
+| 当时在想什么 | 依据 | 做了什么 | 拿到什么 | 下一步 |
+|---|---|---|---|---|
+| 用户说 U1.4 VCC 是基准，Y1 和 F1 左侧也应满足“标识—电容—目标脚中间”；这实际要求电容在标识与目标脚之间，而 L-118 只解决了共享旗标/竖直电容 | U1.4：+5V@410—C8@440—U1.4@560 正例；旧 C10：C10@110—VBUS@150—F1@180 标识夹中间；旧 Y1：C3@80—XTAL节点115—Y1@130；顺查旧 C1/C7/C12/C9/C2 也不符 | 先在 AGENTS 23 写 ㉛ 规则与例外、修订㉚标签外侧；在 preflight 增 `assertCapBetweenIdentifierAndPin`（同网图路径经过 capPin 的中间判据）并写正反测试；用旧 L-118 probe 跑新审计确认能抓出 8 项（P1 C10/C1、P2 C7/C12、P3 C3/C4/C9/C2），U1.4/U2.16/C8/C6/C11 正例通过 | `preflight.test.cjs` PASS；旧态审计 8 项 `CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN`（`l119-before-findings.json`）证明规则有效 | 按顺序改 live |
+| 如何把每个电容放到标识与目标之间，同时不破坏共享/竖直/居中/文字净空？ | C10/F1：VBUS_IN 需移到 C10 外侧左 75,560；Y1：XTAL 标签节点移到外侧 55,570/230,570；C7：+3V3 移到 C7 外侧左 120,320；C12：+5V 移到 C12 外侧左 35,480 经 35,450；C9：左移 C9 到970,515，+5V 移到外侧右 1015,515 rot180；C2：AREF 移到 C2 外侧右 1085,555；C1：CH_V3 移到 C1 外侧左640,320 | 写 `uno-l119-apply.js` 在 scratch headless 迭代：首版 C12 +5V 放50,480 与 U3.2 +3V3@55,460 符号相撞（放大图确认）→改经35,480/35,450 外侧左；C9 Name 986,490 与+5V文字接近→下移986,470；旗标外移后 P2c1 bbox [35..210] 中心122.5 vs160 dx=-37.5 超容差→加 `shiftClusterInFrame` 整簇右移+30（4实件/7旗标/7线/属性，自由注释不动） | scratch 三次全 ok/save/drc[]；新审计 P1/P2/P3 capOrder 0、framesOffCenter 0、其它0（仅J1代理1）；渲染 C10/C1/P2/U3/C7/C12/晶振/C9/C2 近景通过 | 对 live 应用 |
+| live 如何安全落盘？ | 先前教训：备份/live 自身 headless/不并发 probe；并行会话多不能 stop 服务 | 备份 L-118 终态 `uno-r3-pre-l119-20261223`（17文件SHA一致）；live 自身 headless d499… 独立执行 P1/P2/P3（13.3/33.0/21.7s 均 ok=True/errors=[]/drc=[]/save=True）；关闭 headless 重开可见 df872c74… 并 probe | live 最终 37/40、28/19、47/84、1/0、四页DRC0；`l119-final-*` 审计/graph/coincide/DRC全0、netMap与L-118逐键相同40/177；format validate4/4；磁盘mtime 01:44:21/01:44:54/01:45:16；可见probe 37/40、28/19、47/84、1/0、四页DRC[] 与 headless 一致 | 文档关闭 B-30/L-120 |
+| 规范怎么一般化、哪些留边界？ | 用户要求完善规范；旧规则只要求共享旗标与竖直，缺顺序 | AGENTS 23㉛（定义/正反例/多电容母线/例外 RESET C13 & 串联C5/机检）、㉚标签外侧修订、落地条；报告说明四原则与坑；边界：新断言未接入generator/Python镜像、J1代理、仅原理图 | 规范+机检+测试+证据闭环；旧反例可复现、新态全0 | 后续样机/EMC/PCB 等另做 |
+
+### 42.2 审查五问
+
+| 问 | 答 |
+|---|---|
+| 结论站得住吗？ | live 写回 `evidence/l119-live-p1..p3.json`（ok true/errors[]/drc[]/save true，13.3/33.0/21.7s，projectId0651…）；`l119-after-probe.json`+`l119-issue-findings.json`；`l119-final-P{1,2,3,4}-*`；`l119-disk-final-files.json`（4/4 validate ok、sha/mtime）；渲染 `l119-final-P1..P4.png`+5 zooms；可见 `l119-visible-reopen-probe.json` 四页DRC[]计数37/40、28/19、47/84、1/0；`preflight.test.cjs` PASS；旧态 `l119-before-findings.json` 抓出8项。 |
+| 哪些推断/未实测？ | 仅原理图，未样机/EMC/热/SPICE；新断言未接入generator/Python镜像（仅preflight/audit层）；J1 pin-hull代理仍余1条已知假阳性需真实bodyBBox；未拍真实GUI截图；未改PCB/BOM/未commit；RESET多分支 C13 与串联耦合 C5 明确作为规则例外保留原拓扑。 |
+| 方法集缺什么？ | 已补 P108：顺序判据（标识—电容—目标脚）；标量共享/竖直只是必要条件；外移标识要查异名旗标/标签碰撞（C12 +5V vs U3.2 +3V3；C9 Name vs +5V文字）；外移后按框居中重算 bbox，必要时整簇平移（P2c1 +30）；`assertCapBetweenIdentifierAndPin` 机检。 |
+| 产物有副作用吗？ | live 最终 P1/P2/P3 `.esch2`+`.eprj3` 更新（P4未改）；备份`uno-r3-pre-l119-20261223`保留；netMap逐键相同40/177；scratch中揭出的碰撞/居中问题均在写live前修正；无live失败写/脏数据；临时scratch/探针/调试证据已清理，仅保留最终`l119-*`成果+旧态findings。 |
+| 留了什么给人？ | `design/uno-improve/L119-routing-order-report.md`（规则、逐项坐标、验收、例外、坑）；AGENTS 23㉚/㉛+落地条；`scripts/lib/preflight.js`/`preflight.test.cjs`新断言测试；`scripts/build/uno-l119-apply.js`；`evidence/l119-*`与`design/snapshots/uno-improve-after-L119-P*.json`；docs/log L-120、pending B-30关闭、execution §36、journal §42、playbook P108、scripts README、design README；可见会话 df872c74… 打开最终态。 |

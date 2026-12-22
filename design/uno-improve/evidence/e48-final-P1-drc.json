@@ -1,0 +1,177 @@
+{
+ "ok": true,
+ "value": {
+  "total": 0,
+  "byType": {},
+  "items": [],
+  "wireNets": [
+   {
+    "id": "28aef01ee206660c",
+    "net": "CC1"
+   },
+   {
+    "id": "f5f61a7c4dba7b2e",
+    "net": "CC2"
+   },
+   {
+    "id": "b3473221c8444237",
+    "net": "USB_DN"
+   },
+   {
+    "id": "363b966ca0eb7f9a",
+    "net": "USB_DP"
+   },
+   {
+    "id": "f82287ae7aef1791",
+    "net": "GND"
+   },
+   {
+    "id": "3d124c972c8ee525",
+    "net": "GND"
+   },
+   {
+    "id": "d3f85aa04b6a3906",
+    "net": "GND"
+   },
+   {
+    "id": "a09941be7961011a",
+    "net": "GND"
+   },
+   {
+    "id": "24bce1acfc448f90",
+    "net": "GND"
+   },
+   {
+    "id": "1d3a626a0848f84b",
+    "net": "VBUS_IN"
+   },
+   {
+    "id": "1076707a76d872cf",
+    "net": "VBUS_IN"
+   },
+   {
+    "id": "b9a9b12df49a132a",
+    "net": "VBUS_IN"
+   },
+   {
+    "id": "76773b39c7615489",
+    "net": "VBUS_FUSED"
+   },
+   {
+    "id": "e9836dc6abfe4a17",
+    "net": "+5V"
+   },
+   {
+    "id": "b1e547889a78fbb9",
+    "net": "GND"
+   },
+   {
+    "id": "5d742ce7f574a943",
+    "net": "GND"
+   },
+   {
+    "id": "0ebee6956c282fef",
+    "net": "USB_DP"
+   },
+   {
+    "id": "5f5f16656a685e0e",
+    "net": "USB_DN"
+   },
+   {
+    "id": "f353d4c74e695ee0",
+    "net": "GND"
+   },
+   {
+    "id": "3a8011aa6f7873c2",
+    "net": "VBUS_IN"
+   },
+   {
+    "id": "8787e6d5f3d8ca2d",
+    "net": "USB_DP"
+   },
+   {
+    "id": "cc21069fcc9e8dd0",
+    "net": "USB_DN"
+   },
+   {
+    "id": "4308612dbce21b50",
+    "net": "D0"
+   },
+   {
+    "id": "4e17abc664d2be4c",
+    "net": "D1"
+   },
+   {
+    "id": "ed6dbab74404e956",
+    "net": "DTR"
+   },
+   {
+    "id": "29f6298d325781eb",
+    "net": "GND"
+   },
+   {
+    "id": "af96e2e8322cfb2a",
+    "net": "CH_V3"
+   },
+   {
+    "id": "4033ce2cbb8b950d",
+    "net": "GND"
+   },
+   {
+    "id": "709a4149065318b5",
+    "net": "+5V"
+   },
+   {
+    "id": "fb14501d84c5f4f4",
+    "net": "TX_LED"
+   },
+   {
+    "id": "16d0a4711bca0701",
+    "net": "D0"
+   },
+   {
+    "id": "0cd6e7e9fad1610b",
+    "net": "+5V"
+   },
+   {
+    "id": "1f584136e05a8ded",
+    "net": "RX_LED"
+   },
+   {
+    "id": "10a259549f228167",
+    "net": "D1"
+   },
+   {
+    "id": "767e8571e237d4e4",
+    "net": "USB_DP"
+   },
+   {
+    "id": "86f08be30383fc5e",
+    "net": "USB_DN"
+   },
+   {
+    "id": "c3fd7b5d27b14622",
+    "net": "VBUS_IN"
+   },
+   {
+    "id": "d93dbddeeb8ca622",
+    "net": "GND"
+   },
+   {
+    "id": "e066003686a5cd6b",
+    "net": "+5V"
+   },
+   {
+    "id": "829202d23ab7e735",
+    "net": "GND"
+   },
+   {
+    "id": "b8ecd80004cc4c7c",
+    "net": "GND"
+   }
+  ],
+  "emptyNetWires": []
+ },
+ "logs": [],
+ "durationMs": 1382
+}

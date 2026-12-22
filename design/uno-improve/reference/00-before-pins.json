@@ -1,0 +1,1393 @@
+{
+ "ok": true,
+ "value": {
+  "P1": [
+   {
+    "des": "J1",
+    "id": "280e05fd932d6c8c",
+    "pins": [
+     {
+      "number": "3",
+      "name": "3",
+      "x": 390,
+      "y": 310,
+      "rot": 270,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "1",
+      "x": 380,
+      "y": 460,
+      "rot": 90,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "4",
+      "x": 390,
+      "y": 460,
+      "rot": 90,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 380,
+      "y": 310,
+      "rot": 270,
+      "noConnected": false
+     },
+     {
+      "number": "B8",
+      "name": "SBU2",
+      "x": 330,
+      "y": 420,
+      "rot": 180,
+      "noConnected": true
+     },
+     {
+      "number": "B7",
+      "name": "DN2",
+      "x": 330,
+      "y": 400,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "B6",
+      "name": "DP2",
+      "x": 330,
+      "y": 370,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "B5",
+      "name": "CC2",
+      "x": 330,
+      "y": 350,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "A8",
+      "name": "SBU1",
+      "x": 330,
+      "y": 360,
+      "rot": 180,
+      "noConnected": true
+     },
+     {
+      "number": "A7",
+      "name": "DN1",
+      "x": 330,
+      "y": 380,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "A6",
+      "name": "DP1",
+      "x": 330,
+      "y": 390,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "A5",
+      "name": "CC1",
+      "x": 330,
+      "y": 410,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "B1A12",
+      "name": "GND",
+      "x": 330,
+      "y": 330,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "B4A9",
+      "name": "VBUS",
+      "x": 330,
+      "y": 340,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "A4B9",
+      "name": "VBUS",
+      "x": 330,
+      "y": 430,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "A1B12",
+      "name": "GND",
+      "x": 330,
+      "y": 440,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "U2",
+    "id": "85484087b31870be",
+    "pins": [
+     {
+      "number": "1",
+      "name": "GND",
+      "x": 815,
+      "y": 415,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "TXD",
+      "x": 815,
+      "y": 405,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "3",
+      "name": "RXD",
+      "x": 815,
+      "y": 395,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "V3",
+      "x": 815,
+      "y": 385,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "5",
+      "name": "D+",
+      "x": 815,
+      "y": 375,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "6",
+      "name": "D-",
+      "x": 815,
+      "y": 365,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "7",
+      "name": "NC.",
+      "x": 815,
+      "y": 355,
+      "rot": 180,
+      "noConnected": true
+     },
+     {
+      "number": "8",
+      "name": "OUT#",
+      "x": 815,
+      "y": 345,
+      "rot": 180,
+      "noConnected": true
+     },
+     {
+      "number": "9",
+      "name": "CTS#",
+      "x": 905,
+      "y": 345,
+      "rot": 0,
+      "noConnected": true
+     },
+     {
+      "number": "10",
+      "name": "DSR#",
+      "x": 905,
+      "y": 355,
+      "rot": 0,
+      "noConnected": true
+     },
+     {
+      "number": "11",
+      "name": "RI#",
+      "x": 905,
+      "y": 365,
+      "rot": 0,
+      "noConnected": true
+     },
+     {
+      "number": "12",
+      "name": "DCD#",
+      "x": 905,
+      "y": 375,
+      "rot": 0,
+      "noConnected": true
+     },
+     {
+      "number": "13",
+      "name": "DTR#",
+      "x": 905,
+      "y": 385,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "14",
+      "name": "RTS#",
+      "x": 905,
+      "y": 395,
+      "rot": 0,
+      "noConnected": true
+     },
+     {
+      "number": "15",
+      "name": "R232",
+      "x": 905,
+      "y": 405,
+      "rot": 0,
+      "noConnected": true
+     },
+     {
+      "number": "16",
+      "name": "VCC",
+      "x": 905,
+      "y": 415,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "R1",
+    "id": "1d273715423c50cf",
+    "pins": [
+     {
+      "number": "2",
+      "name": "2",
+      "x": 100,
+      "y": 390,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "1",
+      "x": 140,
+      "y": 390,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "R2",
+    "id": "d84e9c782df9da41",
+    "pins": [
+     {
+      "number": "2",
+      "name": "2",
+      "x": 180,
+      "y": 380,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "1",
+      "x": 220,
+      "y": 380,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "R3",
+    "id": "1b1a6c83e4aa5e08",
+    "pins": [
+     {
+      "number": "2",
+      "name": "2",
+      "x": 180,
+      "y": 410,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "1",
+      "x": 220,
+      "y": 410,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "R4",
+    "id": "9cb81992f3adfcbd",
+    "pins": [
+     {
+      "number": "2",
+      "name": "2",
+      "x": 180,
+      "y": 350,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "1",
+      "x": 220,
+      "y": 350,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "C6",
+    "id": "36b1359f3c7c1c69",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 1000,
+      "y": 415,
+      "rot": 90,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 1000,
+      "y": 375,
+      "rot": 270,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "C1",
+    "id": "88ba925927f98b48",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 690,
+      "y": 385,
+      "rot": 90,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 690,
+      "y": 345,
+      "rot": 270,
+      "noConnected": false
+     }
+    ]
+   }
+  ],
+  "P2": [
+   {
+    "des": "D1",
+    "id": "c536c2c9879f7822",
+    "pins": [
+     {
+      "number": "1",
+      "name": "A",
+      "x": 130,
+      "y": 370,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "K",
+      "x": 170,
+      "y": 370,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "U3",
+    "id": "c43d36406083d353",
+    "pins": [
+     {
+      "number": "1",
+      "name": "ADJ(GND)",
+      "x": 100,
+      "y": 470,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "VOUT",
+      "x": 100,
+      "y": 460,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "3",
+      "name": "VIN",
+      "x": 100,
+      "y": 450,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "VOUT",
+      "x": 210,
+      "y": 460,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "C7",
+    "id": "e4964c59dd2c8054",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 150,
+      "y": 320,
+      "rot": 90,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 150,
+      "y": 280,
+      "rot": 270,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "R5",
+    "id": "3d574f503a8d2f9e",
+    "pins": [
+     {
+      "number": "2",
+      "name": "2",
+      "x": 440,
+      "y": 650,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "1",
+      "x": 400,
+      "y": 650,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "C5",
+    "id": "322736b9f4959871",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 420,
+      "y": 590,
+      "rot": 90,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 420,
+      "y": 550,
+      "rot": 270,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "SW1",
+    "id": "a0cb6f2430e5a60f",
+    "pins": [
+     {
+      "number": "2",
+      "name": "B",
+      "x": 460,
+      "y": 460,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "A",
+      "x": 420,
+      "y": 460,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "D",
+      "x": 460,
+      "y": 430,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "3",
+      "name": "C",
+      "x": 420,
+      "y": 430,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "LED1",
+    "id": "4b0c537525f53a42",
+    "pins": [
+     {
+      "number": "2",
+      "name": "A",
+      "x": 790,
+      "y": 620,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "K",
+      "x": 830,
+      "y": 620,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "R6",
+    "id": "fe1e6f85f1d6abb8",
+    "pins": [
+     {
+      "number": "2",
+      "name": "2",
+      "x": 730,
+      "y": 620,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "1",
+      "x": 690,
+      "y": 620,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "R7",
+    "id": "db0308e21867f071",
+    "pins": [
+     {
+      "number": "2",
+      "name": "2",
+      "x": 970,
+      "y": 450,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "1",
+      "x": 930,
+      "y": 450,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "LED2",
+    "id": "72dca07e82013723",
+    "pins": [
+     {
+      "number": "2",
+      "name": "K",
+      "x": 1060,
+      "y": 450,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "1",
+      "name": "A",
+      "x": 1020,
+      "y": 450,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   }
+  ],
+  "P3": [
+   {
+    "des": "C2",
+    "id": "fed685fcb9abe34a",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 520,
+      "y": 460,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 560,
+      "y": 460,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "C8",
+    "id": "c418c2a936ae817b",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 710,
+      "y": 460,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 750,
+      "y": 460,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "C9",
+    "id": "a4725e7c7747b68c",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 900,
+      "y": 460,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 940,
+      "y": 460,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "Y1",
+    "id": "087f55e6a1e84b88",
+    "pins": [
+     {
+      "number": "1",
+      "name": "OSC1",
+      "x": 130,
+      "y": 570,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "OSC2",
+      "x": 170,
+      "y": 570,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "C3",
+    "id": "a4bda0ea62bf3cac",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 135,
+      "y": 640,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 165,
+      "y": 640,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "C4",
+    "id": "32e46a299efc3292",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 135,
+      "y": 500,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 165,
+      "y": 500,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "U1",
+    "id": "c3f2f9f4fd524674",
+    "pins": [
+     {
+      "number": "1",
+      "name": "(PCINT19/OC2B/INT1)PD3",
+      "x": 560,
+      "y": 675,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "(PCINT20/XCK/T0)PD4",
+      "x": 560,
+      "y": 665,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "3",
+      "name": "GND",
+      "x": 560,
+      "y": 655,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "VCC",
+      "x": 560,
+      "y": 645,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "5",
+      "name": "GND",
+      "x": 560,
+      "y": 635,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "6",
+      "name": "VCC",
+      "x": 560,
+      "y": 625,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "7",
+      "name": "(PCINT6/XTAL1/TOSC1)PB6",
+      "x": 560,
+      "y": 615,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "8",
+      "name": "(PCINT7/XTAL2/TOSC2)PB7",
+      "x": 560,
+      "y": 605,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "9",
+      "name": "(PCINT21/OC0B/T1)PD5",
+      "x": 560,
+      "y": 595,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "10",
+      "name": "(PCINT22/OC0A/AIN0)PD6",
+      "x": 560,
+      "y": 585,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "11",
+      "name": "(PCINT23/AIN1)PD7",
+      "x": 560,
+      "y": 575,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "12",
+      "name": "(PCINT0/CLKO/ICP1)PB0",
+      "x": 560,
+      "y": 565,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "13",
+      "name": "(PCINT1/OC1A)PB1",
+      "x": 560,
+      "y": 555,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "14",
+      "name": "(PCINT2/SS#/OC1B)PB2",
+      "x": 560,
+      "y": 545,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "15",
+      "name": "(PCINT3/OC2A/MOSI)PB3",
+      "x": 560,
+      "y": 535,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "16",
+      "name": "(PCINT4/MISO)PB4",
+      "x": 560,
+      "y": 525,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "17",
+      "name": "PB5(SCK/PCINT5)",
+      "x": 900,
+      "y": 525,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "18",
+      "name": "AVCC",
+      "x": 900,
+      "y": 535,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "19",
+      "name": "ADC6",
+      "x": 900,
+      "y": 545,
+      "rot": 0,
+      "noConnected": true
+     },
+     {
+      "number": "20",
+      "name": "AREF",
+      "x": 900,
+      "y": 555,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "21",
+      "name": "GND",
+      "x": 900,
+      "y": 565,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "22",
+      "name": "ADC7",
+      "x": 900,
+      "y": 575,
+      "rot": 0,
+      "noConnected": true
+     },
+     {
+      "number": "23",
+      "name": "PC0(ADC0/PCINT8)",
+      "x": 900,
+      "y": 585,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "24",
+      "name": "PC1(ADC1/PCINT9)",
+      "x": 900,
+      "y": 595,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "25",
+      "name": "PC2(ADC2/PCINT10)",
+      "x": 900,
+      "y": 605,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "26",
+      "name": "PC3(ADC3/PCINT11)",
+      "x": 900,
+      "y": 615,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "27",
+      "name": "PC4(ADC4/SDA/PCINT12)",
+      "x": 900,
+      "y": 625,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "28",
+      "name": "PC5(ADC5/SCL/PCINT13)",
+      "x": 900,
+      "y": 635,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "29",
+      "name": "PC6(RESET#/PCINT14)",
+      "x": 900,
+      "y": 645,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "30",
+      "name": "PD0(RXD/PCINT16)",
+      "x": 900,
+      "y": 655,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "31",
+      "name": "PD1(TXD/PCINT17)",
+      "x": 900,
+      "y": 665,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "32",
+      "name": "PD2(INT0/PCINT18)",
+      "x": 900,
+      "y": 675,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "J2",
+    "id": "c6d258deefa80a87",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 430,
+      "y": 265,
+      "rot": 180,
+      "noConnected": true
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 430,
+      "y": 255,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "3",
+      "name": "3",
+      "x": 430,
+      "y": 245,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "4",
+      "x": 430,
+      "y": 235,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "5",
+      "name": "5",
+      "x": 430,
+      "y": 225,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "6",
+      "name": "6",
+      "x": 430,
+      "y": 215,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "7",
+      "name": "7",
+      "x": 430,
+      "y": 205,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "8",
+      "name": "8",
+      "x": 430,
+      "y": 195,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "J4",
+    "id": "7484c1d08db25070",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 660,
+      "y": 265,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 660,
+      "y": 255,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "3",
+      "name": "3",
+      "x": 660,
+      "y": 245,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "4",
+      "x": 660,
+      "y": 235,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "5",
+      "name": "5",
+      "x": 660,
+      "y": 225,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "6",
+      "name": "6",
+      "x": 660,
+      "y": 215,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "7",
+      "name": "7",
+      "x": 660,
+      "y": 205,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "8",
+      "name": "8",
+      "x": 660,
+      "y": 195,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "J3",
+    "id": "3cd31184fec82fcb",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 540,
+      "y": 255,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 540,
+      "y": 245,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "3",
+      "name": "3",
+      "x": 540,
+      "y": 235,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "4",
+      "x": 540,
+      "y": 225,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "5",
+      "name": "5",
+      "x": 540,
+      "y": 215,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "6",
+      "name": "6",
+      "x": 540,
+      "y": 205,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "J5",
+    "id": "c96211969b900e5e",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 770,
+      "y": 275,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 770,
+      "y": 265,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "3",
+      "name": "3",
+      "x": 770,
+      "y": 255,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "4",
+      "x": 770,
+      "y": 245,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "5",
+      "name": "5",
+      "x": 770,
+      "y": 235,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "6",
+      "name": "6",
+      "x": 770,
+      "y": 225,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "7",
+      "name": "7",
+      "x": 770,
+      "y": 215,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "8",
+      "name": "8",
+      "x": 770,
+      "y": 205,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "9",
+      "name": "9",
+      "x": 770,
+      "y": 195,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "10",
+      "name": "10",
+      "x": 770,
+      "y": 185,
+      "rot": 180,
+      "noConnected": false
+     }
+    ]
+   },
+   {
+    "des": "J6",
+    "id": "df19e2f07471ae29",
+    "pins": [
+     {
+      "number": "1",
+      "name": "1",
+      "x": 560,
+      "y": 110,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "6",
+      "name": "6",
+      "x": 600,
+      "y": 90,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "3",
+      "name": "3",
+      "x": 560,
+      "y": 100,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "4",
+      "name": "4",
+      "x": 600,
+      "y": 100,
+      "rot": 0,
+      "noConnected": false
+     },
+     {
+      "number": "5",
+      "name": "5",
+      "x": 560,
+      "y": 90,
+      "rot": 180,
+      "noConnected": false
+     },
+     {
+      "number": "2",
+      "name": "2",
+      "x": 600,
+      "y": 110,
+      "rot": 0,
+      "noConnected": false
+     }
+    ]
+   }
+  ]
+ },
+ "logs": [],
+ "durationMs": 5348
+}

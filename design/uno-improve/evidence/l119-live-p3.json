@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-l119-apply",
+  "page": "P3",
+  "ts": "2026-12-22T17:44:57.089Z",
+  "errors": [],
+  "steps": [
+   "P3: XTAL1 label→(55,600) node(55,570): Label—C3(80)—Y1.1(130); XTAL2 label→(230,600) node(230,570): Y1.2(170)—C4(215)—Label; C9→(970,515) labels(986,512/470), GND@(970,465) wire[970,465→970,495], +5V group [900→970→1015] + [1015,515→1015,535] flag(1015,515) rot180; AREF rail [900→1050→1085] label(1085,555); hiddenNames=2"
+  ],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "before": {
+   "comps": 47,
+   "wires": 84,
+   "groups": 84
+  },
+  "after": {
+   "comps": 47,
+   "wires": 84,
+   "groups": 84
+  },
+  "drc": [],
+  "save": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 19840
+}

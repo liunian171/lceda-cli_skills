@@ -1,0 +1,194 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "steps": [
+   {
+    "deleteWires": [
+     {
+      "id": "7176f90f2e1239f6",
+      "net": "+5V",
+      "line": [
+       930,
+       300,
+       980,
+       300
+      ]
+     },
+     {
+      "id": "96adc3f0d8e47769",
+      "net": "GND",
+      "line": [
+       1070,
+       300,
+       1020,
+       300
+      ]
+     },
+     {
+      "id": "eafaf9f9fc3c0836",
+      "net": "USB_DP_IN",
+      "line": [
+       930,
+       380,
+       980,
+       380
+      ]
+     },
+     {
+      "id": "f5dd2690697563c7",
+      "net": "GND",
+      "line": [
+       1070,
+       380,
+       1020,
+       380
+      ]
+     },
+     {
+      "id": "a4ac716ee0517b07",
+      "net": "USB_DM_IN",
+      "line": [
+       930,
+       460,
+       980,
+       460
+      ]
+     },
+     {
+      "id": "422cf06375d84039",
+      "net": "GND",
+      "line": [
+       1070,
+       460,
+       1020,
+       460
+      ]
+     },
+     {
+      "id": "cd14b66fff4cc02c",
+      "net": "CC1",
+      "line": [
+       930,
+       540,
+       980,
+       540
+      ]
+     },
+     {
+      "id": "8888dfc7661f54c9",
+      "net": "GND",
+      "line": [
+       1070,
+       540,
+       1020,
+       540
+      ]
+     },
+     {
+      "id": "d319b6b9c7fd9464",
+      "net": "CC2",
+      "line": [
+       930,
+       620,
+       980,
+       620
+      ]
+     },
+     {
+      "id": "9c7d172d4dcabcb5",
+      "net": "GND",
+      "line": [
+       1070,
+       620,
+       1020,
+       620
+      ]
+     }
+    ]
+   },
+   {
+    "wire": "b6f15bec1f746daf",
+    "newNet": "USB_VBUS",
+    "r": true
+   },
+   {
+    "wire": "715b41033e415b44",
+    "newNet": "USB_VBUS",
+    "r": true
+   },
+   {
+    "flag": "99faa0da902eb0b6",
+    "key": "Name",
+    "newVal": "USB_VBUS",
+    "r": true
+   },
+   {
+    "flag": "99faa0da902eb0b6",
+    "key": "Global Net Name",
+    "newVal": "USB_VBUS",
+    "r": true
+   },
+   {
+    "flag": "821b6f71b90761a9",
+    "key": "Name",
+    "newVal": "USB_VBUS",
+    "r": true
+   },
+   {
+    "flag": "821b6f71b90761a9",
+    "key": "Global Net Name",
+    "newVal": "USB_VBUS",
+    "r": true
+   },
+   {
+    "wire": "8dd31a85e047f036",
+    "newNet": "EXT_5V",
+    "r": true
+   },
+   {
+    "flag": "2cca7e3684b7b3d4",
+    "key": "Name",
+    "newVal": "EXT_5V",
+    "r": true
+   },
+   {
+    "flag": "2cca7e3684b7b3d4",
+    "key": "Global Net Name",
+    "newVal": "EXT_5V",
+    "r": true
+   }
+  ],
+  "errors": [],
+  "p1Saved": true,
+  "p3Saved": true,
+  "summary": {
+   "nets": 27,
+   "conns": 97,
+   "components": 26
+  },
+  "plus5": [
+   "C1.1",
+   "C3.1",
+   "U2.3"
+  ],
+  "usbVbus": [
+   "J1.A4B9",
+   "J1.B4A9"
+  ],
+  "ext5v": [
+   "J2.1"
+  ],
+  "usbDpIn": [
+   "J1.A6",
+   "J1.B6",
+   "R3.1"
+  ],
+  "cc1": [
+   "J1.A5",
+   "R1.1"
+  ]
+ },
+ "logs": [],
+ "durationMs": 124019
+}

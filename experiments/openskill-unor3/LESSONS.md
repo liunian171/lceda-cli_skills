@@ -1,6 +1,6 @@
 # LESSONS：只用开源 skill + lceda-pro CLI 从零画原理图，会踩哪些坑
 
-> 来源：2026-12-19 的「Arduino UNO R3 最小系统板」实验——**仅依据**开源仓库 `D:\666Workplace\_opensource-skill\lceda-layout-skill` 里的 `skills/lceda-sch-rules`（`SKILL.md` + `scripts/check_sch_rules.py`），在独立隔离的 `lceda-pro` 会话里从零建工程、选器件、画图、体检、导出。
+> 来源：2026-12-19 的「Arduino UNO R3 最小系统板」实验——**仅依据**开源仓库 `D:\开源项目\开源仓库\lceda-layout-skill` 里的 `skills/lceda-sch-rules`（`SKILL.md` + `scripts/check_sch_rules.py`），在独立隔离的 `lceda-pro` 会话里从零建工程、选器件、画图、体检、导出。
 > 本文只写这次**实际做过、且在 `D:\666Workplace\uno-r3-by-openskill\` 产物里能找到依据**的经验；过程细节见同目录 `REPORT.md`，可复现脚本在 `scripts/`，原始输出在 `export/`，截图在 `shots/`。
 > 环境：lceda-pro `4.1.128.eafc08c8`，Windows，CLI 会话 `a8b87d72-60e9-4fb7-9476-c738e2a0cdbc`（headless）。
 > 隔离约束：全程未读 `D:\666Workplace\LCEDA-Pro\`、未动现有工程、未碰 `77d9d02c` 会话。后来者若没有同样的隔离要求，可忽略这条；有的话，**新建工程 + 新建会话**是唯一安全的起手式。
@@ -460,10 +460,10 @@ const pass = await eda.sch_Drc.check(true, false, false);  // 布尔：本次 fa
 
 ```bash
 # 1) 正确对象：工程包内层负载（存为规范页名）
-python "D:/666Workplace/_opensource-skill/lceda-layout-skill/skills/lceda-sch-rules/scripts/check_sch_rules.py" export/check_b02_final/1_UNO_R3.esch2
+python "D:/开源项目/开源仓库/lceda-layout-skill/skills/lceda-sch-rules/scripts/check_sch_rules.py" export/check_b02_final/1_UNO_R3.esch2
 #    → 2 ERROR(SCH-SH-03 误报) + 4 WARN(SCH-BX-07 误报)，见 §2.2
 
 # 2) 反面教材：纯页面源（无 SYMBOL 文档，名字也不合页名规范）
-python "D:/666Workplace/_opensource-skill/lceda-layout-skill/skills/lceda-sch-rules/scripts/check_sch_rules.py" export/b02_page_src.esch2
+python "D:/开源项目/开源仓库/lceda-layout-skill/skills/lceda-sch-rules/scripts/check_sch_rules.py" export/b02_page_src.esch2
 #    → 3 ERROR(+SCH-SH-01) + 5 WARN(+SCH-SH-04)，且器件类规则被静默跳过，见 §2.3
 ```

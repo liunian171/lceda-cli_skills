@@ -1,0 +1,2 @@
+﻿
+{"ok":true,"value":{"deleted":0,"made":[{"ref":"D2","net":"+5V","ok":true},{"ref":"D2","net":"GND","ok":true},{"ref":"D3","net":"USB_DP_IN","ok":true},{"ref":"D3","net":"GND","ok":true},{"ref":"D4","net":"USB_DM_IN","ok":true},{"ref":"D4","net":"GND","ok":true},{"ref":"D5","net":"CC1","ok":true},{"ref":"D5","net":"GND","ok":true},{"ref":"D6","net":"CC2","ok":true},{"ref":"D6","net":"GND","ok":true}],"saved":true,"drcCount":0,"drc":[]},"logs":[],"durationMs":4193}

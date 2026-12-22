@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "value": {
+  "project": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "cur": "主控晶振排针",
+  "attempts": [
+   {
+    "attempt": 0,
+    "id": "b92fa23745af07f0",
+    "before": "8  UNO R3 排针 · J2-J6",
+    "e": null
+   }
+  ],
+  "okTitle": true,
+  "titles": [
+   "Arduino UNO R3 最小系统板 · P3  ATmega328P 主控 / 晶振 / 排针",
+   "8  UNO R3 接口 · J2-J5/J7 排母 · J6 ICSP 排针"
+  ],
+  "drc": 0,
+  "save": true
+ },
+ "logs": [],
+ "durationMs": 3049
+}

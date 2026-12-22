@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "tol": 0.01,
+  "pinCount": 0,
+  "labelCount": 0,
+  "pinCoincidences": [],
+  "labelCoincidences": [],
+  "allowedAxisAligned": {
+   "pinSameXOnly": 0,
+   "pinSameYOnly": 0
+  }
+ },
+ "logs": [],
+ "durationMs": 1947
+}

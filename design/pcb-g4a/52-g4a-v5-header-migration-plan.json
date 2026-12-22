@@ -1,0 +1,124 @@
+{
+  "version": "g4a-v5-header-migration-plan",
+  "date": "2026-12-21",
+  "status": "planned_not_applied",
+  "schematic": {
+    "projectBoard": "Board1",
+    "pageUuid": "394c8e9db00ce82c",
+    "pageName": "扩展排针与指示",
+    "old": {
+      "J2": {
+        "componentPrimitiveId": "93642ef085ce99c5",
+        "deviceUuid": "6b90e0f8bc096df6",
+        "symbol": "PZ254V-11-10P",
+        "x": 250,
+        "y": 280,
+        "rot": 180
+      },
+      "J3": {
+        "componentPrimitiveId": "ddebcf92df2c1de5",
+        "deviceUuid": "452e3d3f03654ee1",
+        "symbol": "PZ254V-11-08P",
+        "x": 820,
+        "y": 280,
+        "rot": 180
+      }
+    },
+    "newDevice": {
+      "name": "PZ254V-11-09P",
+      "uuid": "3db956a88f1144e18cfd8716c5b42b6a",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "symbolUuid": "459c06e0e4df4610b3845386862840bf",
+      "footprintName": "HDR-TH_9P-P2.54-V-M",
+      "footprintUuid": "060d2c5e99da419aa1f67ee643c446d5"
+    }
+  },
+  "pinout": {
+    "J2_left_pin1_to_pin9": [
+      "+5V",
+      "+3V3",
+      "GND",
+      "EN",
+      "IO0",
+      "IO1",
+      "IO2",
+      "IO3",
+      "IO4"
+    ],
+    "J3_right_pin1_to_pin9": [
+      "GND",
+      "IO5",
+      "IO6",
+      "IO7",
+      "IO8",
+      "IO9",
+      "IO10",
+      "RXD",
+      "TXD"
+    ]
+  },
+  "expectedNetMigration": {
+    "removed": [
+      "J2.10=IO5"
+    ],
+    "added": [
+      "J3.9=IO5"
+    ],
+    "note": "J3 pin2..8 mapping changes to IO5..IO10,RXD,TXD; total 25 nets / 97 connections / 18 header pins unchanged, memberships intentionally migrated. Must update schematic + expected-netmap + README/BOM docs together."
+  },
+  "pcbV5": {
+    "headers": {
+      "J2": {
+        "footprint": "HDR-TH_9P-P2.54-V-M",
+        "x": 5.08,
+        "y": 24.09,
+        "rot": 90
+      },
+      "J3": {
+        "footprint": "HDR-TH_9P-P2.54-V-M",
+        "x": 20.32,
+        "y": 24.09,
+        "rot": 90
+      }
+    },
+    "board": {
+      "width": 25.4,
+      "height": 49.8
+    },
+    "deltaY": -3.2,
+    "moveY": [
+      "U1",
+      "C6",
+      "C5",
+      "C7",
+      "R7",
+      "R8",
+      "R10",
+      "R3",
+      "R4",
+      "R9"
+    ],
+    "unchanged": [
+      "J1",
+      "U2",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "R1",
+      "R2",
+      "R5",
+      "R6",
+      "SW1",
+      "SW2",
+      "LED1",
+      "LED2",
+      "H1",
+      "H2"
+    ],
+    "holePolicy": "keep only H1(3,3),H2(22.4,3) Ø2.2 NPTH",
+    "antennaOverhangMm": 6,
+    "rowPitchMm": 15.24
+  },
+  "boundary": "Plan only; no schematic component/wire or PCB header/board-size change applied as of L-098."
+}

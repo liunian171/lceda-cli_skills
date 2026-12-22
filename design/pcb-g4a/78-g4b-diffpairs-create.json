@@ -1,0 +1,2 @@
+﻿
+{"ok":true,"value":{"err":null,"before":[],"created":[{"name":"USB_IN_DIFF","res":true},{"name":"USB_OUT_DIFF","res":true}],"after":[{"name":"USB_IN_DIFF","positiveNet":"USB_DP_IN","negativeNet":"USB_DM_IN"},{"name":"USB_OUT_DIFF","positiveNet":"USB_DP","negativeNet":"USB_DM"}],"saved":true},"logs":[],"durationMs":1219}

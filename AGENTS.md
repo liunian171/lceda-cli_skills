@@ -2,6 +2,10 @@
 
 本文件是本工作区的**协作契约**。本仓库在两台主机间切换：本机（B 机）路径 `D:\666Workplace\LCEDA-Pro`，另一台（A 机）路径 `D:\666WorkSpace\LCEDA\lceda-cli_skills`；任何 AI 以实际 git 根目录为准，先读本文件，再读 `docs/` 下对应文档。
 
+> **连续执行模式（用户 2026-12-22 指令，优先于本文件及参考 skill 中“暂停/待用户主导/不自动执行”的流程条款）**：当用户已明确目标、且下一步没有直接未知预测结果或破坏性风险时，AI 应连续执行到用户要求的那一步，不因“审查阶段待解决流程不自动执行”“Phase 暂停门禁”“待用户确认”或“存在未验证项”而中途停下。证据要求仍然保留：**未验证项必须标注，但标注不等于停止**；只有遇到需要用户决策、直接未知预测结果、破坏性/不可逆操作或用户明确叫停时才停。
+
+> **参考 skill 的 Phase 暂停门禁适用边界（用户 2026-12-22 说明）**：`lceda-layout-skill` 的“逐阶段暂停 / 等用户确认”是 AI 主导 layout 时的流程；当前阶段是在 layout 过程中排查 skills 的缺陷与不足，重点是后面的排查与规范修订，不因该门禁停下。
+
 > **当前环境（2026-12-20，双主机切换，L-075）**：运行模式为 `HALF_OFFLINE`。本机（B 机）活动工程是本地 `.eprj3` 副本 `304c5d4a…`，位于 `D:\666Workplace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`；另一台（A 机，L-069）为 `06510fed…` @ `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`。本地 UUID 随绝对路径重算，以 `getCurrentProjectInfo().uuid` 为准；双主机对照与基线见 `design/local-migration/README.md`。通用流水线见 `scripts/design/README.md`（E38 已完成离线工具链；真实 EDA 写入未验收）。
 
 ---
@@ -76,7 +80,7 @@
 | 段 | 身份 | 干什么 | 允许改产物吗 |
 |---|---|---|---|
 | 第一段 | 践行者（身份 2） | 按 `execution-plan.md` 的 E 表 + `cli-playbook.md` 的坑干活；每个结论当场标注「调用结果」还是「推断」 | 允许（这就是干活） |
-| 第二段 | 审查者 | 停手，只回答**五问**，产出三件 | **不允许**。审查阶段发现的问题只登记，修复由用户主导 |
+| 第二段 | 审查者 | 回答**五问**并产出三件；当前执行阶段用户发现前阶段未看出的问题时，记录问题，然后自行反过来检查当前经验沉淀/规范中的缺陷与不足，并主动向用户指出 | 允许记录问题与修订经验规范；不因审查停下 |
 
 **审查五问（缺一问都不算审过）**
 
@@ -91,11 +95,7 @@
 | 产出 | 文档 | 内容要求 |
 |---|---|---|
 | 过程因果链 | `docs/build-journal-<项目>.md`（当前 `-uno-r3`） | 「当时在想什么 → 依据 → 做了什么 → 拿到什么 → 因此下一步做什么」，不是动作清单；**一个硬件项目一份，不混写** |
-| 问题现象 | `docs/pending-flows.md` | 现象 + **可复查的出处**（脚本/截图/日志编号）+ 引出哪个流程编号；**只登记不修复** |
-| 待解决流程 | `docs/execution-plan.md` | 新 E 编号，状态一律「未开始 · 不自动执行」，等用户主导 |
-
-**硬约定**：审查阶段产出的待解决流程（本轮的 E19~E22），AI **不得自行开工**；只能提醒"有这些要做"，
-由用户选定后再以"执行 → 审查"重跑一轮。这条优先于"主动补全"的本能。
+| 问题现象 | `docs/pending-flows.md` | 现象 + **可复查的出处**（脚本/截图/日志编号）+ 引出哪个流程编号；记录后反查当前经验沉淀/规范缺陷并向用户指出 |
 
 ---
 
@@ -171,7 +171,8 @@
    - **分支组（≥2 条 LINE）的 `getAll().line` / `getState_Line()` 是伪几何**（会拼出虚构斜线），几何验收以落盘源数据的 `LINE` 记录为准：`scripts/audit/wire-graph-audit.js`，或 `scripts/audit/round-accept.py --graph`；**E27 已于 L-072 修复**：`wire-audit.js` 也改用源 LINE（单段线看两端点，多 LINE 分支组的段端点均视为合法接线点，只有线段中段压引脚才计 `pins.midCross`），P1/P2 的 `midCross` 假阳性 14/23→0，单链页读数不变；
    - 通用写入：`scripts/fix/apply-netflag-groups.js`（幂等、`dryRun` 预检、源 LINE 回读、Name 唯一并隐藏）；验收：graph 几何全 0 + 每组 Name 恰 1 条且 `valueVisible=false` + DRC 0 + `netMap` 逐键 + `round-accept.py` PASS + 渲染目检。
 17. **共享网络标识与就近接地（2026-12-19 起；2026-12-19 L-062 修订就近/同侧原则；2026-12-20 L-077 增补内部短接 canonical）**：
-   - **电源类（`Power`：VCC、+5V、+3V3、VIN 等）**：同网多脚优先用**实线导线连成一棵树 + 共享 1 个** `Power` 符号；不得每个接点各放一个符号，也不得用同名网络标签替代必须的实线连接——**去耦/滤波电容必须用导线直接连到目标芯片电源引脚**，仅在线上共享电源符号（例：C6.1—U2.16 直连、同组共享 1 个 `Power +5V`；U3.2—C7.1—U3.4 连树共享 1 个 `Power +3V3`）；
+   - **电源类（`Power`：VCC、+5V、+3V3、VIN 等）**：同侧/就近的同网多脚优先用**实线导线连成小树 + 共享 1 个** `Power` 符号；**不得为了共享 1 个符号而绕半圈主要元件（L-115 修订）**——同网引脚跨主要元件两侧时（如 U3.2/U3.4 的 +3V3），优先各引脚组就近使用 `Power` 符号/网络标识，或只在元件一侧做局部小树，**禁止**用环绕主要元件半周的导线把两侧连成一个大环（旧“U3.2—C7.1—U3.4 连树”示例作废）；确实需要环绕时，只允许像 U5 的 CE(pin3)→VOUT(pin6) 那样只包围另一侧“连接电路很少/少引脚”的一端（如 U5 pin4/5），并在 wires[].note/审查清单写明理由并渲染确认；**去耦/滤波电容必须用导线直接连到目标芯片电源引脚**（空间不足先拆违规环绕/改就近符号，不得把电容赶到远处变成孤立符号块；例：C6.1—U2.16 直连、同组共享 1 个 `Power +5V`）；
+   - **同网就近合并共享旗标（L-118 修订；E48 后反馈）**：同一局部功能簇内，若去耦/负载/滤波电容的非地端与目标器件/接口电源脚同网且在同一侧/相邻可达，**必须并入目标脚所在的同一 WIRE 树并共享该组唯一的同网 Power 旗标**，不得给电容或局部支路另放第二个同网 Power 旗标（反例：E48 的 C10 自己 `VBUS_IN@75,570` 而 F1.1 已有 `VBUS_IN@150,560`；C7.1 自己 `+3V3@190,350` 而 U3.4 已有 `+3V3@240,460`；正例：C10.1(110,560)—Flag(150,560)—F1.1(180,560) 共用 `VBUS_IN`；C7.1(150,320)—U3.4(210,460)—Flag(240,460) 共用 `+3V3`）。只有被异网引脚/导线交错阻挡（如 U1 pin3..6 的 +5V/GND 交错、J2 pin2/5 +5V 被信号脚隔开）才允许各局部组各自就近放旗标，须注明阻挡物并渲染确认。机检：`assertCapPowerFlagSharing`→`CAP_POWER_FLAG_NOT_SHARED` / `CAP_POWER_TARGET_NOT_SHARED`。
    - **地类（`Ground` / `AnalogGround` / `ProtectGround`）遵循「就近 / 同侧」原则**：**同一侧或同一就近区域**的多个 GND 接点用短实线连成小树 + 共享 1 个地符号；**不同侧或相距较远的 GND 接点不共享同一个地符号**，各自就近放独立地符号，靠 `Global Net Name`（`GND`）全局连通——不得为了「同网只放 1 个符号」用长距离绕线把不同侧的 GND 硬串成一棵树（例：J1 上侧壳地 `Ground` rot180@(390,480)、下侧壳地 `Ground` rot0@(345,290)、B1A12 `Ground` rot0@(220,330) 各自独立不共享；P2 U3 簇 U3.1 左侧 `Ground`@(45,470) 与 C7.2 `Ground`@(150,260) 不共享，L-060/L-062）；
    - 一棵小树 = 一个 WIRE 组、恰 1 个隐藏 Name；同网异地可各自独立符号（靠 `Global Net Name` 同名全局连通）；符号 pin 不得与器件引脚重合（约束 11）：引脚 → 导线 → 符号锚点落线段端点；
    - **单脚—单 flag 与共享符号（L-077 机判）**：单脚接单 flag 仍按 15 用单段直线，不得为了“共享符号”或对齐加折线；只有多脚同网树/共用母线/避障才用折线并写明理由。共用一个符号必须同时满足就近/同侧与可读，不能只因少放一个符号而绕远线；单脚组若被折线改写，先改 flag 位置/朝向而不是加拐点。
@@ -179,6 +180,7 @@
    - 通用写入：`scripts/fix/apply-netflag-groups.js`；多组整折线写用一次 `create(完整折线 segs, net)`（P74）；验收：graph 真几何 0 + `check-coincide` 0 + DRC 0 + `netMap` 逐键 + **内部短接每组 ≤1 个入网脚、余脚 NC 回读一致、无外部并线** + 渲染目检（Ground rot0 文字 `y0−25`、rot180 文字 `y0+25`，P69；Power rot0 文字 `y0+10`）。
 18. **元件朝向规范（2026-12-19 起；2026-12-20 L-077 修订电容极性机判）：滤波/去耦电容一般竖直摆放，电阻及其他元件横向摆放**：
    - **极性按实际 world pin 与网络判定，不按旋转值判定（L-077 机判）**：去耦/滤波电容（一端口接 `GND`/地类网络）必须竖直（两 world pin 同 `x`），**非地端（电源/信号侧，如 +5V/+3V3/EN）在上、GND 端在下**：`y(非地端) > y(GND端)`（本 EDA world 坐标 y 越大越靠屏幕上方）。非地端优先落在所连电源轨的水平走线上（同高直连），电容本体挂在电源轨**下方**，GND 符号在电容下方就近（`y` 更小）。**仅 `rot∈{90,270}` 不算通过**；若两脚网络对调或出现非地端在下，即极性颠倒。
+   - **晶振负载/模拟滤波电容也默认竖直（L-118 明确）**：晶振负载电容（C3/C4 等）、模拟滤波电容与一般去耦/滤波电容同样默认 **竖直 rot270**，非地端（信号/电源）在上、GND 端在下；**GND 网络标识在电容正下方**，上端落在**水平信号走线**上。不得因历史布局把晶振负载电容横放；重画/审查晶振簇或任何含电容的存量簇时必须一并整改（反例：E48 后 C3/C4 仍 rot0 横放，经用户反馈 L-118 才改正）。注意库符号引脚偏移不同：本工程 22pF 晶振电容 C3/C4 为 ±15 world（anchor y=555→上脚570/下脚540），普通 100nF/10µF 为 ±20；一律按实际 world pin 验证，不照抄偏移量。
    - **本库电容方向（实测公式 `world = anchor + R_ccw(rot)·pin`；`pin1=(-20,0)`、`pin2=(20,0)`）**：`R90(-20,0)=(0,-20)` → **`rot90` 把 pin1 放到锚点下方（屏幕下方）、pin2 在上，即 GND 在上、正端在下，极性颠倒**；`R270(-20,0)=(0,+20)` → **`rot270` 才是 pin1 朝上、pin2 朝下**。故非地端是 pin1 时用 **rot270**；非地端是 pin2 时用 rot90；库符号引脚定义不同则按实际 world 坐标重算，不照抄 pin 号。
    - **翻正不能只改 rot**：保持锚点把 rot90 改 rot270 会把 pin1/pin2 接到对方网络（短路/断网）。应把本体下移 40 使非地端引脚留在原电源轨上（例：C1 锚点 `(220,610) rot90` → `(220,570) rot270`，pin1 仍为 `(220,590)` 接 +5V；pin2 到 `(220,550)`，GND 支路重画到其下方），改后 `netMap` 逐键比对。
    - 正确样例：P2 U3 簇 `C7 @(150,300) rot270`：pin1(150,320) 接 `+3V3`、pin2(150,280) 就近 `Ground`@(150,260)（L-062；pin1 y 大于 pin2 y）；C6 `@(1000,395) rot270`：pin1(1000,415) 在 +5V 轨上、pin2(1000,375)、`Ground`@(1000,355)。反例（L-077 审查实测）：ESP32-C3 新工程 C1–C7 全部 rot90，pin1(+5V/+3V3/EN) 的 y 均小于 pin2(GND)，即 GND 在上、正端在下，7/7 颠倒；旧 preflight 只查 rot 枚举所以放行。规范修订不等于工程已修复。
@@ -221,6 +223,22 @@
    - **L-079 生成期断言（scripts/lib/preflight.js 已实现并接入 apply 模板；`cluster_generator.py` 的 Python 静态镜像 ⑯~⑲/㉑ 已接入 `normalize_and_validate`，⑳ 字号归一只在真实 EDA apply 侧）**：⑯ `assertLabelClearance`（`LABEL_TEXT_OVERLAPS_PIN` / `LABEL_TEXT_OVERLAPS_COMPONENT` / `LABEL_TEXT_OVERLAPS_LABEL`）；⑰ `assertCapGroundRow`（`CAP_GND_FLAG_NOT_CENTERED` / `CAP_GND_NODE_DOGLEG`）；⑱ `assertDecouplingCapSide`（`DECOUPLING_CAP_WRONG_SIDE`）；⑲ `assertInternalShortRepresentative`（按其余成员质心，`INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST`）；⑳ `assertDefaultFont`（器件 `Designator`/`Name` 的 `fontSize` 必须为 `null` 继承默认，`ATTR_FONT_NOT_DEFAULT`；apply 模板 CREATE 读到非 null 时调用 `sch_PrimitiveAttribute.modify(id,{fontSize:null})` 回读归一并写 `fontOps/fontReadback/readback.fonts`，KEEP/postSave 只读校验）；㉑ `assertSwitchNetStyle`（`SWITCH_NET_APPROACH_AGAINST_NET` / `SWITCH_NET_APPROACH_SIDE_INCONSISTENT` / `SWITCH_NET_LABEL_SIDE_INCONSISTENT`）。
    - **验收边界**：L-079 断言已离线测试（Node preflight PASS、Python 297 tests OK，含 C3 旧簇规格静态镜像回归）并给 C3 旧规格机判出全部七类问题。L-079 轮只完成断言/规范；**E42/B-21 已于 L-081 用户批准后完成真实 C3 工程就地整改**（26 件/25 网/97 连接/6 NC，四页 DRC 0、round-accept PASS、L-079 活页审计 20→0、渲染目检通过；详见 `design/esp32c3-minimal/README.md`、P89）。涉及库符号自带字号、同侧布局重排时，改后仍须 snapshot→回读→DRC→gate→渲染目检，不只看断言 0 error。
 
+23. **画后可读性、簇归属、构图与活页审计规范（2026-12-22 L-115 起，UNO R3 七条画后反馈沉淀；2026-12-23 L-118 增补共享旗标/晶振布局；L-119 增补同网支路顺序）**：
+   - **适用范围**：适用于**原理图整页（含历史存量页、手写 apply、增量补丁、生成器）**，不只新簇生成器。任何 add/remove/modify/move 落盘后，必须在**真实活页**上跑以下检查（新增 preflight 断言在 `scripts/lib/preflight.js`；测试在 `preflight.test.cjs`；未接入/未自动化的条目列入人工审查清单）。`wire-audit`/`wire-graph-audit`/`check-coincide`/DRC 0 只是必要条件，**不得当成可读性总体通过**。
+   - **㉒ 特殊网络全页用 netflag（规则 15/17 的机检落地）**：所有电源/地/`VIN` 等特殊网络（至少 `+5V`、`+3V3`、`GND`、`VIN`）在**所有页面、所有既有/新增引脚**上必须用对应 `Power`/`Ground` 符号表达，**不得用可见普通 Name 文本标签**；`GND` 类必须 Ground 类 flag，电源类必须 Power flag。`assertSpecialNetSymbols(labels, flags)` → `POWER_NET_USES_NAME_LABEL` / `SPECIAL_NET_WRONG_FLAG_TYPE`；例：U1.4/U1.6/U1.18 的 +5V Name、U1 GND、P3 J2–J6 电源脚 Name 都必须清零（含存量；P1 的 GND Name @355,475 同查）。
+   - **㉓ 同网局部共享树 + 跨区分支（网络标签/连通表达）**：同一功能簇内同网的多脚（尤其晶振 Y1 两端与负载电容 C3/C4）必须用**显式导线连成一棵本地 WIRE 树**，本地只保留**一个可见 Name**；需要连到簇外/其它页（或 PCB 上其它同名标签）时，从树节点引出**专用分支/端口**，把网络名放在分支末端（XTAL1/XTAL2 在分支末端）；**禁止**每个引脚各自放一个同名独立短桩标签冒充“共享网络”。`assertLocalNetSharedTree(net, localPins, groups, labels)` → `LOCAL_NET_NOT_SHARED_TREE` / `LOCAL_NET_LABEL_COUNT`；分支/端口的语义清晰度仍需渲染审查。
+   - **㉔ 从属元件成簇就近（禁止视觉孤岛）**：保护/滤波/上拉等小器件（如 C10、C12、R10/R11）必须放在**它所服务的器件/接口**旁并与之处于同一局部簇（能直接看清归属）；不得放到框角/空白区靠全局网络符号远程相连而成了另一个孤岛。默认 pin hull 间隙判据 `assertClusterProximity`→`COMPONENT_CLUSTER_TOO_FAR`（启发式阈值 80 单位；从属关系由调用者/审查清单明确，如 C10→USB 保护簇 F1/D2/U5、C12→U3、R10/R11→J7）。
+   - **㉕ 禁止跨主要元件半圈环绕（详见修订后的 17）**：同网引脚若在主要元件两侧，优先各脚就近 Power/网络标识或单侧局部小树，**不得绕半圈把元件围在大环里**（U3 +3V3 大环是反例）；只允许 U5 CE→VOUT 这类只包围少连接侧（pin4/5）的环绕并注明理由。此条暂无自动断言，列入人工审查清单 + 渲染目检。
+   - **㉖ 框内电路居中均衡**：一个框内的电路应尽量处于框中心。计算内容 bbox 时计入**电路图元**：实际器件/保护器件的引脚与锚点、netflag、导线端点、可见信号标签（含 flag 文本）；**不计入自由说明文字/标题/注释**（L-116 明确：不能用框顶注释当“配重”让偏下的电路 bbox 看起来居中）。每次新增/移动后重算并整体重排，不得只把新件塞进框顶/框底造成电路偏心。默认容差：`|dx|≤max(25,10%×框宽)`、`|dy|≤max(25,10%×框高)`，并记录四边边距；同框多簇按电路整体居中或均匀分布。`assertFrameCentering(points, frame)`→`FRAME_CONTENT_NOT_CENTERED`（调用方只传电路点）。
+   - **㉗ 导线不得穿器件本体/符号；电源轨与去耦避让**：任何导线不得穿过/贴压器件本体、符号本体或引脚名/位号文字（端点接该器件引脚属合法连接；优先使用真实 symbol `bodyBBox`，缺省用 pin hull+pad 代理，连接器耳/壳线等代理假阳性需复核）。`assertWireBodyClearance(segs, comps)`→`WIRE_CROSSES_COMPONENT_BODY`；典型反例：U2.13 DTR 线 (905,385→965,385) 穿过 C11 本体。去耦/电源轨摆放前先检查同侧所有信号引线/文字净空；空间不足应延长电源轨/旗标或移动电容（如 U2.16→C11→C6→`+5V` 轨向右延长），不得把电容压在异网信号线上。
+   - **㉘ 默认字号全量归零（规则 19⑳/22 的活页落地）**：对所有现存器件（包括 U2、C6、C7 等库符号自带 6.75 的位号）的 `Designator` 与 `Name`（含隐藏 Name）`fontSize` 必须为 `null`；只改 Name 值/可见性时也要复核同器件 Designator/Name 与全页。`assertDefaultFont(attrs)`→`ATTR_FONT_NOT_DEFAULT`；在落盘后全页跑，不只新簇 CREATE。
+   - **㉙ 同网就近共享同一旗标（L-118 增补）**：局部同簇同网（尤其去耦/负载电容非地端与所服务器件的电源/输出脚）必须并入同一 WIRE 树、共享该组唯一同网 Power 旗标；重复/隔离的同网旗标视为可读性缺陷。详见修订后的 17 与 `assertCapPowerFlagSharing`→`CAP_POWER_FLAG_NOT_SHARED` / `CAP_POWER_TARGET_NOT_SHARED`（需传 caps `{ref,net,pin,group}`、含 pins/flags 的 groups 与 opts.targets；旗标须在同组，组内还需含目标器件脚）。
+   - **㉚ 晶振 Pierce 基准布局与平直走线（L-118 增补；L-119 顺序修订）**：Y1 水平放置；负载电容 C3/C4 **竖直 rot270**，上端信号脚与 Y1 对应脚在**同一水平 y = 顶部水平走线**上直连，下端 GND 脚直接向下接就近 Ground 旗标（锚点正下方、垂直距离≥20）；本地同网只留一个可见 `XTAL1/XTAL2` 标签，放在从水平线节点引出的**短垂直分支末端**。**L-119 起标签节点必须在电容外侧（标识侧）**：XTAL1 左外侧 `label(55,600) 节点(55,570) — C3(80,570) — Y1.1(130,570)`；XTAL2 右外侧 `Y1.2(170,570) — C4(215,570) — 标签节点(230,570)/label(230,600)`；**不得把标签分支夹在电容与 Y1 之间**（L-118 旧 XTAL1@115,600、XTAL2@195,600 反例）。**禁止**为接负载电容绕行 Y1/电容外围绕圈或做多折弯环线。机检 `assertCrystalLoadLayout`→`CRYSTAL_LOAD_CAP_NOT_VERTICAL` / `CRYSTAL_LOAD_GND_NOT_BELOW` / `CRYSTAL_LOAD_NOT_ON_HORIZONTAL_RAIL` / `CRYSTAL_LOAD_ROUTE_NOT_HORIZONTAL` / `CRYSTAL_LABEL_NOT_ON_BRANCH`（输入 `{net,y1Pin,cap:{ref,signal,gnd},gndFlag,segs,labels}`；检查 signal 在 gnd 正上方同 x、GND flag 正下方、Y1 与 cap.signal 同 y、组内 cap.signal→Y1 pin 路径段全部水平共线、标签在离开水平主干的专用分支末端；L-119 放宽为分支可挂在电容外侧的 rail 节点，顺序另由 `assertCapBetweenIdentifierAndPin` 判定）。
+   - **㉛ 同网局部支路顺序：网络标识 → 电容 → 目标引脚（L-119 增补，用户 2026-12-23 反馈）**：对同一网络上的局部简单支路（去耦/负载/局部滤波电容，典型为单个电容、一个网络标识与一个目标器件引脚），若该支路上同时出现**电容**、**电源/地网络标识（Power/Ground 旗标）或网络标签（Name）**、以及**另一个需连接的器件引脚**，则一般应让**电容位于网络标识与目标器件引脚之间**：沿从标识到目标引脚的导线路径顺序为 `标识（旗标或标签） → 电容接入脚 → 目标器件引脚（如 IC 电源/输入脚、晶振脚）`。**禁止**把旗标/标签夹在电容与目标引脚之间（如旧 C10：电容110—VBUS_IN@150—F1.1@180；旧 Y1：C3@80—标签节点115—Y1.1@130；旧 C12：C12@50—旗标节点75（由185,400引来）—U3.3@100；旧 C9：U1.18@900—+5V节点970—C9@1000；旧 C2：U1.20@900—AREF@975—C2@1050；旧 C1：C1@665—CH_V3@760—U2.4@790）；也禁止把标识放在目标脚与电容之间使电容落在标识外侧。**基准正例**：U1.4 VCC：`Power +5V@(410,645) — C8.1(440,645) — U1.4(560,645)`（标识在左、电容居中、IC脚在右，同在一条水平线）；U2.16 +5V：`flag1105 — C6(1060) — C11(990) — U2.16(880)`（母线上可串多个电容，电容均在 flag 与引脚之间）。**L-119 整改后的正例**：C10/F1：`VBUS_IN@(75,560) — C10.1(110,560) — F1.1(180,560)`；Y1：`XTAL1标签(55,600)/节点(55,570) — C3(80,570) — Y1.1(130,570)`、`Y1.2(170,570) — C4(215,570) — XTAL2标签(230,600)/节点(230,570)`；C7/U3.4（P2 c1 整体 +30x 后）：`+3V3@(150,320) — C7.1(180,320) — (240,320) — U3.4(240,460)`；C12/U3.3：`+5V@(65,480) — (65,450) — C12.1(80,450) — (105,450) — U3.3(130,450)`（D1.2 支路从105,450分支：105,400—215,400—215,370—200,370，路径同样经过 C12.1；右移+30前的中间坐标见报告 §3.4–3.6）；U1.18/C9：`U1.18(900,535) — C9(970,535) — (1015,535/515) — +5V@(1015,515)`；C2/AREF：`U1.20(900,555) — C2.1(1050,555) — AREF标签(1085,555)`；C1/CH_V3：`CH_V3标签(640,320)/节点(640,295) — C1.1(665,295) — U2.4(790,295)`。**例外/边界**：多分支复杂信号网（如 RESET 树上的滤波电容 C13，有多个远端分支、无单一“另一端”）、串联耦合电容（如 C5 DTR/RESET）不强行套用单一路径顺序；但简单局部去耦/基准/晶振负载必须具备上述顺序。**机检**：`assertCapBetweenIdentifierAndPin(items)` → `CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN`（或输入缺标识/目标 `CAP_IDENTIFIER_OR_TARGET_MISSING`）；输入 `{net,ref,capPin:{x,y},identifiers:[{kind:'flag'|'label',name,x,y}],targets:[{ref,pin,x,y}],segs:[[x1,y1,x2,y2],...]}`；在 segs 构成同网图（在节点处切分线段）中，要求存在一个标识节点与一个目标器件引脚节点，使 `capPin` 节点位于二者之间路径上且不等于两端；E48/L-118 旧态被该断言抓出 8 项：P1 C1,C10；P2 C7,C12；P3 C2,C3,C4,C9（`evidence/l119-before-findings.json` 保留），L-119 后全 0。
+   - **L-115 断言与测试落地边界**：`assertSpecialNetSymbols`、`assertLocalNetSharedTree`、`assertClusterProximity`、`assertFrameCentering`、`assertWireBodyClearance` 已在 `scripts/lib/preflight.js` 导出并由 `scripts/lib/preflight.test.cjs` 覆盖（Node PASS）；`assertDefaultFont` 已有。以上尚未全部接入 `cluster-generator.src.js` 模板/`cluster_generator.py` 镜像；自动断言不覆盖“跨区分支/端口语义、从属关系判定、环绕例外判断、渲染净空”等，需人工审查清单 + renderRegion 目检。L-115 对 UNO R3 的 7 条问题只做归类/排查/补规范，**原理图整改登记 `pending-flows.md` B-27 / `execution-plan.md` E48，未开始**；详见 `design/uno-improve/L115-post-drawing-review.md`。
+   - **L-118 增补断言落地（2026-12-23）**：`assertCapPowerFlagSharing`、`assertCrystalLoadLayout` 已在 `scripts/lib/preflight.js` 导出并由 `scripts/lib/preflight.test.cjs` 覆盖（`node scripts/lib/preflight.test.cjs` PASS）；两规则只针对局部电源电容与晶振簇，尚未接入 generator 模板/Python 镜像。L-118 对 UNO R3 的 C10/C7 旗标合并与晶振重画已完成并真实落盘：`design/uno-improve/L118-wiring-norms-report.md`、`scripts/build/uno-l118-apply.js`、`evidence/l118-*`；E48/B-27 已关闭。
+   - **L-119 增补断言落地（2026-12-23）**：`assertCapBetweenIdentifierAndPin` 已在 `scripts/lib/preflight.js` 导出并由 `scripts/lib/preflight.test.cjs` 正反测试覆盖（C10/U1.4/Y1/C12 正反例；`node scripts/lib/preflight.test.cjs` PASS）；尚未接入 generator 模板/Python 镜像。L-119 对 P1 C10/C1、P2 C7/C12（并将整个 c1 电路右移 30 保持框居中）、P3 C3/C4/C9/C2 的顺序整改已完成并真实 live 落盘：`design/uno-improve/L119-routing-order-report.md`、`scripts/build/uno-l119-apply.js`、`evidence/l119-*`；`l119-issue-findings.json` capOrder 全 0，仅 P1 J1 pin-hull 代理已知假阳性 1 条。
+
 ---
 
 ## 五、文档地图
@@ -237,7 +255,7 @@
 | `docs/log.md` | **追加式流水**：指令行为、事件、结果 | 只追加，不改历史 |
 | `docs/build-journal-uno-r3.md` | **过程因果链**：每步「想什么→依据→做了什么→拿到什么→下一步」，按任务分节 | 每轮「执行 → 审查」的审查段产出 |
 | （后续硬件项目）`docs/build-journal-<项目>.md` | 同上格式，**一项目一份**：新项目另建，不续写本篇 | 该项目首轮绘图收尾时创建 |
-| `docs/pending-flows.md` | **待解决流程 · 现象登记**：现象 + 可复查出处 + 引出哪个 E 编号；**只登记不修复** | 审查段产出，与 `execution-plan.md` 的 E 编号互指 |
+| `docs/pending-flows.md` | **问题现象登记**：现象 + 可复查出处 + 引出哪个 E 编号；记录后反查当前经验沉淀/规范缺陷并向用户指出 | 审查段产出，与 `execution-plan.md` 的 E 编号互指 |
 | `scripts/README.md` | **可复用操作集**：审计/修复脚本清单、调用方式、判读标准、标准闭环 | 每新增脚本就登记 |
 | `docs/usb-interface-wiring.md` | **USB-C 16P 接口簇特化布线规范**：引脚→网络表、电阻按脚行对齐、共享 netflag 组、标签列、复用流程与坑（UNO R3 P1 参数为实测参考） | 新接口簇复用/调整时对照更新 |
 | `docs/cluster-to-pages-design.md` | **簇→页整理（Cluster → Pages）设计要求**：把原件功能簇拆成多图页的输入输出、分页规则、page-plan、验收判据与 USB 拓展坞副本试点边界 | 2026-12-20 新增（E37 设计文档；未授权执行） |
@@ -308,7 +326,7 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 任何改动后，这六个数里**网络数、引脚连接数不能少**，其余五项不能增。
 比 `netMap` 用 `python scripts/audit/diff-nets.py <base> <after> --rename '...'`（`--rename` 的值必须单引号，`$1N` 会被 shell 展开）。
 
-### 未做清单（截至 L-075，2026-12-20；已完成的 E30/E31/E32/E34/E35/E27/E36/E38 见执行表，其余全部待用户主导，**不自动执行**）
+### 未做清单（截至 L-075，2026-12-20；已完成的 E30/E31/E32/E34/E35/E27/E36/E38 见执行表；结合此前回答，**用户有肯定意图时自动执行**）
 
 > 来源：`docs/execution-plan.md` E 表（未开始项）+ `docs/pending-flows.md` B 条目 + 本轮开源 skill 对照结论（L-063/L-064）。编号与 E 表、B 条目互指，开工前先查对应条目。
 

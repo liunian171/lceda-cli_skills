@@ -1,0 +1,162 @@
+{
+ "ok": true,
+ "value": {
+  "steps": [
+   {
+    "deleteOld": [
+     {
+      "des": "D7",
+      "id": "7d9cca8ae1502fd5"
+     },
+     {
+      "des": "D8",
+      "id": "243f7c7e761fc32e"
+     }
+    ]
+   },
+   {
+    "des": "D7",
+    "id": "9cdd192613ef92ce",
+    "x": 440,
+    "y": 650,
+    "rot": 180
+   },
+   {
+    "des": "D8",
+    "id": "5371696d4e513e87",
+    "x": 440,
+    "y": 560,
+    "rot": 180
+   }
+  ],
+  "errors": [],
+  "ok": true,
+  "dev": {
+   "name": "1N5819HW-7-F",
+   "uuid": "0059c9b5b06f4ed8867fd93a655c4730",
+   "supplierId": "C82544",
+   "lcsc": "电压:40V 电流:1A"
+  },
+  "saved": true,
+  "parts": [
+   {
+    "des": "D7",
+    "id": "9cdd192613ef92ce",
+    "name": "1N5819HW-7-F",
+    "supplierId": "C82544",
+    "x": 440,
+    "y": 650,
+    "rot": 180,
+    "bom": true,
+    "pins": [
+     {
+      "n": "2",
+      "name": "A",
+      "x": 420,
+      "y": 650
+     },
+     {
+      "n": "1",
+      "name": "K",
+      "x": 460,
+      "y": 650
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "电压:40V 电流:1A",
+     "Supplier Footprint": "SOD-123",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/1N5819HW-7-F/83701.html",
+     "Diode Configuration": "1个独立式",
+     "Voltage - Forward(Vf@If)": "450mV@1A",
+     "Voltage - DC Reverse(Vr)": "40V",
+     "Current - Rectified": "1A",
+     "Reverse Leakage Current (Ir)": "1mA@40V",
+     "Operating Junction Temperature Range": "-65℃~+150℃",
+     "Non-Repetitive Peak Forward Surge Current": "25A",
+     "Power Dissipation": "550mW",
+     "Description": "二极管配置:1个独立式;正向压降(Vf):450mV@1A;直流反向耐压(Vr):40V;整流电流:1A;"
+    },
+    "attrs": [
+     {
+      "id": "a3184cd5cf031e40",
+      "key": "Designator",
+      "val": "D7",
+      "x": 435,
+      "y": 660,
+      "vis": true
+     },
+     {
+      "id": "13b3d88c831bfe68",
+      "key": "Name",
+      "val": "={Manufacturer Part}",
+      "x": 435,
+      "y": 630,
+      "vis": true
+     }
+    ]
+   },
+   {
+    "des": "D8",
+    "id": "5371696d4e513e87",
+    "name": "1N5819HW-7-F",
+    "supplierId": "C82544",
+    "x": 440,
+    "y": 560,
+    "rot": 180,
+    "bom": true,
+    "pins": [
+     {
+      "n": "2",
+      "name": "A",
+      "x": 420,
+      "y": 560
+     },
+     {
+      "n": "1",
+      "name": "K",
+      "x": 460,
+      "y": 560
+     }
+    ],
+    "props": {
+     "PCB Layer": "Default",
+     "LCSC Part Name": "电压:40V 电流:1A",
+     "Supplier Footprint": "SOD-123",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/1N5819HW-7-F/83701.html",
+     "Diode Configuration": "1个独立式",
+     "Voltage - Forward(Vf@If)": "450mV@1A",
+     "Voltage - DC Reverse(Vr)": "40V",
+     "Current - Rectified": "1A",
+     "Reverse Leakage Current (Ir)": "1mA@40V",
+     "Operating Junction Temperature Range": "-65℃~+150℃",
+     "Non-Repetitive Peak Forward Surge Current": "25A",
+     "Power Dissipation": "550mW",
+     "Description": "二极管配置:1个独立式;正向压降(Vf):450mV@1A;直流反向耐压(Vr):40V;整流电流:1A;"
+    },
+    "attrs": [
+     {
+      "id": "e6129c006123f84c",
+      "key": "Designator",
+      "val": "D8",
+      "x": 435,
+      "y": 570,
+      "vis": true
+     },
+     {
+      "id": "582189f0565df44e",
+      "key": "Name",
+      "val": "={Manufacturer Part}",
+      "x": 435,
+      "y": 540,
+      "vis": true
+     }
+    ]
+   }
+  ]
+ },
+ "logs": [],
+ "durationMs": 11362
+}

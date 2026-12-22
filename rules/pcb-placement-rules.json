@@ -1,0 +1,271 @@
+{
+  "version": 3,
+  "kind": "lceda-pcb-placement-rules",
+  "updated": "2026-12-23",
+  "source": "docs/pcb-placement-rules.md",
+  "priority_order": [
+    "L0_mechanical",
+    "L1_electrical",
+    "L2_usability",
+    "L2b_placement_density",
+    "L3_readability",
+    "L4_aesthetics"
+  ],
+  "waiver_permissions": {
+    "L0_mechanical": "none",
+    "L1_electrical": "user_only",
+    "L2_usability": "user_required",
+    "L2b_placement_density": "warn_only",
+    "L3_readability": "ai_allowed_with_evidence",
+    "L4_aesthetics": "warn_only"
+  },
+  "conflict_policies": [
+    {
+      "id": "D-01",
+      "rule_a": "P-01",
+      "rule_b": "P-01b",
+      "winner": "P-01b",
+      "reason": "C-01 声明必须跨插面包板；L2 排距 15.24mm 优先于 L3 排针贴边；两排仅可同向平移。"
+    },
+    {
+      "id": "D-02",
+      "rule_a": "P-04",
+      "rule_b": "P-02",
+      "winner": "P-04",
+      "reason": "L1 电气邻近优先于 L4 簇美观；去耦先靠近目标脚。"
+    },
+    {
+      "id": "D-03",
+      "rule_a": "P-05",
+      "rule_b": "P-01",
+      "winner": "P-05",
+      "reason": "先保焊盘丝印净空；空间不足时降字高（记录）或移背面，不牺牲焊盘。"
+    }
+  ],
+  "rules": {
+    "P-01": {
+      "title": "排针靠板边：丝印带按字高反解，无丝印时可贴边",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "silk_modes": [
+        "names",
+        "none"
+      ],
+      "silk_band": {
+        "mode_per_side": {
+          "left": "names",
+          "right": "names"
+        },
+        "text_height_mm": 1.0,
+        "min_text_height_mm": 0.8,
+        "clearance_factor": 1.4
+      },
+      "copper_to_edge_min_mm": 0.3,
+      "max_edge_mm": null,
+      "waiver": "ai_allowed_with_evidence"
+    },
+    "P-01b": {
+      "title": "面包板跨插：排距 15.24mm ±0.2，声明后不可破坏",
+      "priority": "L2_usability",
+      "severity": "ERROR",
+      "header_pitch_mm": 2.54,
+      "row_pitch_mm": 15.24,
+      "tolerance_mm": 0.2,
+      "required": true,
+      "waiver": "user_required"
+    },
+    "P-02": {
+      "title": "同功能/同方向元件就近成簇，电源集中",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "cluster_radius_max_mm": {
+        "small": 8.0,
+        "power": 10.0
+      },
+      "cluster_gap_min_mm": 2.0,
+      "waiver": "warn_only"
+    },
+    "P-03": {
+      "title": "易用性元件可达、可见、不被完全遮挡（G4a 先 2D）",
+      "priority": "L2_usability",
+      "severity": "WARN",
+      "edge_max_mm": 8.5,
+      "edge_max_short_side_divisor": 3,
+      "reach_corridor_blocked_by": [
+        "component_body"
+      ],
+      "ignore_blocked_by_roles": [
+        "header"
+      ],
+      "visibility": "two_d_only",
+      "waiver": "user_required"
+    },
+    "P-04": {
+      "title": "有距离要求的元件必须邻近（电气距离优先）",
+      "priority": "L1_electrical",
+      "severity": "ERROR",
+      "waiver": "user_only",
+      "classes": {
+        "decoupling_hf": {
+          "max_edge_gap_mm": 2.0,
+          "max_manhattan_mm": 3.0
+        },
+        "decoupling_bulk": {
+          "max_edge_gap_mm": 5.0,
+          "max_manhattan_mm": 8.0
+        },
+        "usb_series_r": {
+          "max_edge_gap_mm": 3.0,
+          "max_manhattan_mm": 5.0
+        },
+        "en_rc": {
+          "max_edge_gap_mm": 5.0,
+          "max_manhattan_mm": 8.0
+        },
+        "cc_pulldown": {
+          "max_edge_gap_mm": 5.0,
+          "max_manhattan_mm": 8.0
+        },
+        "strap_pullup": {
+          "max_edge_gap_mm": 5.0,
+          "max_manhattan_mm": 8.0
+        },
+        "led_series_r": {
+          "max_edge_gap_mm": 3.0,
+          "max_manhattan_mm": 5.0
+        }
+      }
+    },
+    "P-05": {
+      "title": "器件丝印不得与任何器件焊盘重合（估算框 + 渲染目检兜底）",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "waiver": "ai_allowed_with_evidence",
+      "bbox_model": "estimated",
+      "char_width_ratio": 0.6,
+      "cjk_width_ratio": 1.0,
+      "height_ratio": 1.0,
+      "allow_touch_same_component": true,
+      "forbid_overlap_with": [
+        "pad_all_components",
+        "via",
+        "solder_mask_opening",
+        "board_outline"
+      ]
+    },
+    "P-05b": {
+      "title": "不同器件丝印墨迹 ↔ 其他器件焊盘/其他器件丝印净距（封装内置丝印几何）",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "status": "provisional_trial_user_2026-12-21",
+      "objective": "cross_component_only",
+      "geometry": "ink_boundary",
+      "pad_geometry": "copper_aabb",
+      "object_selection": "outermost_facing_material_per_axis",
+      "approach_axis": "dominant_anchor_delta",
+      "face_band": "perpendicular_projection_band",
+      "min_clearance_mm": 0.15,
+      "green_clearance_mm": 0.2,
+      "self_footprint": "library_intrinsic_informational_only",
+      "self_footprint_note": "同一封装自身丝印来自嘉立创库；除非自行修改器件，不作为摆放违规判据（仅提示库图形数值）。",
+      "drill_clearance_addendum": "L-116: 跨器件/板级丝印还必须避让所有 TH/NPTH 钻孔与槽孔；silk ink→drill wall 0.15mm ERROR 底线、0.20mm 绿区。仅测 silk↔pad/丝印↔丝印会漏掉 F1 丝印压 J2.5 钻孔。",
+      "pad_pad_clearance": "方向性接口检查同时覆盖 pad-pad；异器件焊盘暴露边界净距 <0.15mm ERROR、0.15–0.20 WARN、≥0.20 绿区。",
+      "waiver": "ai_allowed_with_evidence"
+    },
+    "P-06": {
+      "title": "元件/丝印放置密度相对均衡；元件摆放优先于丝印摆放，但丝印无空间时元件位置必须让出空间",
+      "priority": "L2b_placement_density",
+      "severity": "WARN",
+      "status": "L-092_user_priority",
+      "objective": "uniform_component_and_silk_density",
+      "guidance": [
+        "元件摆放是主任务：优先按功能/邻近约束均匀铺开，不要把非强绑定小器件堆在同一狭窄列。",
+        "尽量利用两排针之间的中部空间（C1/C2 等可移动的非强绑定大电容）；P-04 紧耦合器件仍在允许半径内就近。",
+        "丝印摆放是次级任务：不得为了丝印留出过大净空而牺牲元件密度或 P-04；但丝印必须可放。"
+      ],
+      "silk_feasibility_veto": {
+        "rule": "P-05b",
+        "threshold_ref": "min_clearance_mm",
+        "action": "若 P-05b 低于底线（当前0.15mm），视为该元件位置没有丝印空间；在 L0–L2 允许范围内优先移动/旋转/重排元件，而不是靠裁掉丝印或隐藏文字。不得以牺牲 P-04/P-01b 为代价。"
+      },
+      "priority_resolution": [
+        "P-04/P-01b/P-03 高于 P-06：电气邻近与面包板/可达约束先满足。",
+        "P-06 高于 P-05b 的美观/绿区偏好（0.15–0.20 WARN 可接受、不强迫牺牲密度去追0.20）。",
+        "P-05b <0.15mm ERROR 时作为布局可行性否决：先调整元件位置/旋转；若在 P-04/P-01b 内确实无解，再上报用户权衡（不得 AI 自豁免 P-04/P-01b）。"
+      ],
+      "waived_allowed_only_with_evidence": true,
+      "waiver": "ai_allowed_with_evidence"
+    },
+    "P-07": {
+      "title": "同族可换位：按键可旋转移入排针中间，ESD/保护小件与按键换位靠近被保护接口",
+      "priority": "L1_electrical",
+      "severity": "ERROR",
+      "status": "user_confirmed_2026-12-22_L-116",
+      "authorization": "用户明确：两个按键通过旋转可以放到两排针中间，对应的几个 ESD 可以和两按键互换位置。",
+      "applicability": {
+        "switches": [
+          "SW1",
+          "SW2"
+        ],
+        "swapped_protection": [
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6"
+        ],
+        "connector_side_reserve_caps": [
+          "C8",
+          "C9"
+        ]
+      },
+      "placement_intent": [
+        "按键竖排（SW1 rot90 / SW2 rot270）置于两排针之间的中部，等距对称于板中心线；优先 L2 可达，不压排针丝印/焊盘。",
+        "ESD 二极管下移到 J1 与排针下端之间的原按键区，按高速/入口优先级靠近连接器；可另起第二排布置预留电容。",
+        "换位后必须重跑 P-05b 全量跨器件丝印/焊盘/钻孔净距与方向性接口检查；不得只按焊盘 AABB 判通过。"
+      ],
+      "waiver": "user_only"
+    },
+    "P-08": {
+      "title": "布局收口可回收板高：U1 组与排针同步平移，保持相对布局与天线过伸比例",
+      "priority": "L0_mechanical",
+      "severity": "ERROR",
+      "status": "established_2026-12-22_L-116",
+      "action": "当 L0/L1 与全部净距通过后，允许整体平移 U1 与其两侧随动阻容，并同步平移 J2/J3（保持 15.24mm 行距与各自相对关系），缩小矩形板框高度。",
+      "invariants": [
+        "U1 与 J2/J3 的相对纵向间隙不变，避免 U1 轮廓丝印撞排针丝印（实测 U1 单独下移 3.2mm 会产生 J2/J3↔U1 −0.227mm 重叠）。",
+        "板框缩后重算 U1 天线 keepout 与过伸长度（本例保持 6mm 过伸，keepout 随 U1 下移 3.0mm，板高 49.8→46.8mm）。",
+        "所有器件焊盘/封装丝印须在缩后板框内，重跑 P-05b、P-06、钻孔审计与所有离线测试。"
+      ],
+      "evidence": "layout-final.json、layout-final-silk.json、layout-final-interface.json（L-116）",
+      "waiver": "user_only"
+    },
+    "P-09": {
+      "title": "声明组的同向/同链元件中心轴对齐（布局整理经验；不得压过 L0–L2）",
+      "priority": "L4_aesthetics",
+      "severity": "ERROR",
+      "status": "established_2026-12-23_L-119_P107",
+      "center_definition": "component_copper_pad_envelope_center = midpoint of union AABB of that component pads (mm); not the raw library anchor for asymmetric footprints",
+      "axes": {
+        "x": "竖直中心线：所有成员中心同 x（例：右侧竖放的 R3/R4/R9）",
+        "y": "水平中心线：所有成员中心同 y（例：功率路径横排的 F1/D7）"
+      },
+      "default_tolerance_mm": 0.01,
+      "declared_in": "placement-spec.alignmentGroups[{id,refs[],axis:\"x\"|\"y\",max_deviation_mm?,rationale?}]",
+      "violation_code": "P09_COMPONENT_AXIS_MISALIGNED",
+      "assertion": "pcb-preflight.js assertComponentAxisAlignment(); runPcbPreflight() consumes spec.alignmentGroups",
+      "selection_layers": [
+        "L1 电学优先：相连焊盘直连/≤2折弯先按 R-04/P100 对齐焊盘中心，目的是消掉折弯；这是最强的对齐理由。",
+        "L2 功能轴线：同一串联/并联功率或信号链的相邻器件，横排共用中心 y、竖排共用中心 x，使读图方向与后续走线走廊连续。",
+        "L3 外观轨道：同向、同角色且相邻的无源件可成列/成行（如右侧竖放电阻列）；不得把无关器件为了“整齐”强行等距，也不得等距代替优先级更高的净距/邻近约束。"
+      ],
+      "guardrails": [
+        "只对可自由移动的小器件（电阻/二极管/小电容等）微调；U1/U2/J1/J2/J3/结构孔是锚点，不因对齐而移动。",
+        "先满足 L0 板内/孔、L1 P-04、P-05b 丝印/焊盘/钻孔、板高与天线 keepout；若对齐会破坏这些约束，保留原位置或只移动到不越界的最接近值，并将声明组标为 waived（不得 AI 重排优先级）。",
+        "对齐只改 x/y 平移，不改变旋转/网络/焊盘极性；改后必须重开回读 + P-05b 全量审计 + 原生 DRC。"
+      ],
+      "evidence": "L-119: R3/R4/R9 center x=23.9497mm; F1/D7 center y=24.3510mm; layout-final-align.json + align-l119-apply.json",
+      "waiver": "ai_allowed_with_evidence"
+    }
+  }
+}

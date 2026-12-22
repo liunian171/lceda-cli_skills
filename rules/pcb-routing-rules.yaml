@@ -1,0 +1,158 @@
+# G4b PCB routing rules (project-specific; complements rules/pcb-placement-rules.yaml)
+version: g4b-routing-rules-v1
+status: major_usb_pairs_routed_L-121_waiting_user_confirmation
+references:
+  - D:\开源项目\开源仓库\lceda-layout-skill (SKILL.md Phase3, LCEDA-RULES RT-03/04/11/16/17/33, CU-13, PW-01)
+  - C:\Users\liunian\Downloads\pcb-layout-review\pcb-layout-review (SKILL.md, references/design.md, references/lceda.md)
+priority_order:
+  - critical_clock_diff_analog
+  - protection_and_power_entry
+  - general_signal
+  - power_pour_and_gnd_plane
+  - cleanup_and_silk
+differential_pairs:
+  must_define_in_eda_before_route: true
+  required_pairs:
+    USB_IN_DIFF: {positive: USB_DP_IN, negative: USB_DM_IN}
+    USB_OUT_DIFF: {positive: USB_DP, negative: USB_DM}
+  default_length_tolerance_mm: 0.254
+  preferred_same_layer_for_long_run: true
+  max_via_transitions_per_net_near_source_and_load: 2
+  prohibit_mid_route_layer_hop_back: true
+  route_bottom_long_run_allowed: true
+corners:
+  prefer_quarter_arc_90: true
+  arc_radius_mm_range: [0.15, 0.5]
+  prohibit_90_degree_corner_without_arc_or_45_chamfer: true
+  radius_policy_L122:
+    absolute_dfm_floor_mm: 0.15
+    measured_api_quantization_mm: 0.00015
+    default_new_arc_mm: 0.30
+    practical_range_mm: [0.30, 0.50]
+    tight_fanout_exception: '空间/切线长度不足时可用0.18–0.25mm，但须保持相切、通过DRC，并重新核对差分总长。'
+    high_speed_aspiration: '若将来做>=480Mbps或受控90Ω签核，弯角半径宜按>=3×线宽(如0.6mm/0.2mm线)或更大评估；本板ESP32-C3原生USB为Full-Speed 12Mbps，当前短弧属于DFM可制造、信号风险小的局部布线。'
+    apply_to_existing: '已通过DRC/相切/等长且处在紧凑通道的r0.18–0.32mm弧不单独重画；新布线或重布时默认0.30mm，增大半径后必须重测间距、总长及差分容差。'
+  straight_short_same_net_L130:
+    status: user_confirmed_2026-12-23
+    rule: '同一网络的焊盘距离较短，且在既有布局限制下已尝试而无法通过小幅平移使焊盘居中/同轴时，允许直接用单一直线连接这两个同网焊盘，不强制为90°折线或圆弧。'
+    applicability:
+      - '两端必须属于同一网络；不能跨异网焊盘本体或既有异网铜。'
+      - '优先仍按R-04/P100尝试小幅平移可自由移动的无源件使焊盘中心同轴；若受器件固定、邻近净距、已验收布局或通道限制不能安全居中，才使用直连例外。'
+      - '短距离为工程量级启发式：≤3.5mm且不产生明显绕远；超过该量级、跨区或有多处障碍时，仍按长线规范横平竖直、优先相切圆弧或45°倒角，禁止硬直角。'
+    single_straight_segment:
+      tangent_arc_required: false
+      round_angle_required: false
+      reason_record_required: '在布线 apply/清单注明直接同网短接及不能先居中的布局限制证据。'
+    verification: '仍需DRC/几何审计；几何审计对单段任意角直线不判直线转角违规，多段长线仍执行≤45°或圆弧相切。'
+    machine_gate_L131: 'ROUTE_LONG_NON_ORTHOGONAL：单段斜直连>3.500mm ERROR；短直连仅针对已尝试不能居中且布局受限的同网局部对。D7.1→C1.1=3.17mm属短例外；曾试正交化但引3条Clearance，已回退保留通过DRC的短直连。'
+  enforcement_L116:
+    allowed: ['45° chamfer (equal legs)', '90° circular arc tangent to both straight segments']
+    forbidden: ['two straight segments meeting orthogonally without chamfer/arc', 'line-only staircase/zigzag']
+    applies_to: 'all routed copper nets on every layer, not just USB/differential pairs'
+    audit_gap: 'L-105 已有禁令但 pcb_Drc/既有生成脚本未落机判，L-110 的自动折线仍产生大量硬直角；布线验收需新增 corner audit，任何违规即 ERROR。'
+via_constraints:
+  min_outer_diameter_mm: 0.5
+  min_hole_diameter_mm: 0.3
+  via_in_pad: prohibited
+pad_alignment:
+  heuristic: 'connected pads with straight or <=2-bend route should align one coordinate to make straight'
+  level: 'L1_electrical_pad_alignment（布线驱动；仅相连焊盘为消折弯而对齐）'
+  actual_aligned_pairs_historical_L102: [R4.2/U1.13, R8.2/U1.7, R10.2/U1.8, R9.2/U1.16, C4.1/U2.2, C6.1/U1.1, C7.1/R7.2, R5.2/LED1.2, R6.2/LED2.1]
+  verify_after: [pcb-snapshot-probe.js, placement spec, preflight, geometry audit, pcb_Drc.check, tests]
+  placement_axis_alignment_L119:
+    rule_ref: P-09
+    distinction: 'R-04/P100 只回答“为走直连接焊盘要挪谁”；L-119/P107 回答“没有直接走线约束的器件如何成列/成行排整齐”，用组件铜焊盘包络中心与显式 alignmentGroups，二者不可互相替代。'
+    current_verified_groups:
+      - {id: right_vertical_resistor_rail, refs: [R3, R4, R9], axis: x, spread_mm: 0.0}
+      - {id: usb_vbus_series_power_axis, refs: [F1, D7], axis: y, spread_mm: 0.00005}
+    evidence: 'design/esp32c3-pcb-final/layout-final-align-preflight.json；rules/pcb-placement-rules.yaml P-09；playbook P107'
+avoid_pad_gap:
+  do_not_route_between_two_pads_of_same_component_when_outer_bypass_exists: true
+  example: 'USB_DM_IN used to pass between R2.1/R2.2 on Top; rerouted via R2.2 above on Top/Bottom outer bypass'
+protection:
+  esd_tvs_required_at_usb:
+    - {ref: D2, part: PESD5V0S1BL, nets: ['+5V','GND']}
+    - {ref: D3, part: PESD5V0S1BL, nets: ['USB_DP_IN','GND']}
+    - {ref: D4, part: PESD5V0S1BL, nets: ['USB_DM_IN','GND']}
+    - {ref: D5, part: PESD5V0S1BL, nets: ['CC1','GND']}
+    - {ref: D6, part: PESD5V0S1BL, nets: ['CC2','GND']}
+  placement_rule: 'ESD should be near connector/entry pins with short low-inductance path to GND; current D2-D6 placed Bottom near J1 and routed locally'
+  pending: ['PTC/self-resetting fuse on VBUS', 'VBUS anti-backfeed/blocking', 'USB D+/D- small shunt cap reserve']
+legacy_rule_defects_found:
+  - code: R-01
+    issue: 'No rule required actual differential-pair object; script had routed DP/DM as independent nets and initially produced length mismatch 7.675mm/1.246mm before DRC caught it'
+    fix: 'must_define_in_eda_before_route + length tolerance <=0.254 + length tuning'
+  - code: R-02
+    issue: 'No rule preferred same-layer long runs; USB_DM_IN had Bottom->Top->Bottom mid-route hops (4 vias)'
+    fix: 'preferred_same_layer_for_long_run/max_via_transitions=2; simplified to 2 vias long Bottom run'
+  - code: R-03
+    issue: 'No rule prohibited routing through a component two-pad gap when outside bypass exists; USB_DM_IN Top passed between R2 pads'
+    fix: 'avoid pad gap rule; rerouted outside R2.2'
+  - code: R-04
+    issue: 'No pad-alignment heuristic; tiny 0.078mm/0.002mm offsets caused jogs'
+    fix: 'pad_alignment heuristic + P100; aligned R4/R8/R10/R9/C4/C6/C7/R5/R6'
+  - code: R-05
+    issue: 'No rule required arc corners; first Tier1 routes used right angles'
+    fix: 'prefer_quarter_arc_90; 48 arcs final'
+  - code: R-06
+    issue: 'Schematic was previously completed/frozen; adding D2-D4 then D5-D6 in separate rounds reopened it but did not rerun the full original schematic acceptance flow (snapshot/netlist diff/wire-audit/coincide/DRC/render/round-accept/status reopen+refreeze)'
+    fix: 'schematic_change_lifecycle below: any schematic edit reopens status; run full schematic acceptance flow before PCB import; do not treat local sch_Drc only as closure'
+  - code: R-07
+    issue: 'Protection components were added in two batches (D2-D4 then D5-D6) with PCB import between; user requires all planned protection components added to schematic in one batch before PCB update'
+    fix: 'protection_batch_policy below: collect all protection parts (ESD/PTC/anti-backfeed/caps) in schematic first, then single PCB import/layout'
+  - code: R-08
+    issue: 'D2-D6 were placed on Bottom without asking single-sided vs double-sided at PCB start; user says default single-sided unless explicitly approved double-sided'
+    fix: 'placement_side_policy below: ask/record at PCB start; default Top-only; Bottom SMD needs explicit user approval; current D2-D6 Bottom is an unresolved deviation'
+schematic_change_lifecycle:
+  reopen_status_on_any_edit: true
+  required_flow:
+    - pre_change_snapshot_and_backup
+    - schematic_edit
+    - sch_Drc_check
+    - sch_Netlist_vs_expected_diff
+    - wire_audit_and_check_coincide
+    - render_visual_check
+    - round_accept_or_equivalent
+    - update_docs_and_refreeze_status
+  forbid_local_drc_only_closure: true
+protection_batch_policy:
+  add_all_planned_protection_to_schematic_before_pcb_import: true
+  planned_parts: ['D2-D6 ESD (done)', 'PTC/self-resetting fuse on VBUS (pending)', 'VBUS anti-backfeed/blocking (pending)', 'USB D+/D- shunt cap reserve (pending)']
+  forbid_incremental_pcb_import_between_protection_batches: true
+placement_side_policy:
+  ask_at_pcb_start: true
+  default: single_sided_top_only
+  user_confirmed_2026-12-22: '当前是只在顶层放置元件'  # Top-only, no double-sided
+  double_sided_requires_explicit_user_approval: true
+  current_deviation: 'resolved L-116: all 36 components are on Top; no Bottom components'
+layer_assignment_plan_L116:
+  required_before_routing: true
+  deliverable: '逐网络列出主走层/允许换层次数/参考平面与布线理由；内层只能用于完整参考平面或成组总线，不得把整个内层仅留给单根次要信号。'
+  default_layer_roles:
+    L1_top: '短关键信号、差分对扇出、去耦局部连线'
+    L2_inner1: '完整 GND 参考平面（若暂为未布阶段可清空，但布线前须先定型）'
+    L3_inner2: '电源平面或成组高速/总线；若仅有一根 EN 且无明确层规划，视为规划缺失，不得开始批量布线'
+    L4_bottom: '长距离低速信号、电源/地回流补充；避免形成不可回收的切割'
+  utilization_review: '布线后报告每层：铺铜/平面状态、走线网络数、长度、换层过孔及参考平面完整性；单网孤例层必须给出原因或整改。'
+  implementation_L120:
+    plan_file: design/esp32c3-pcb-final/layer-plan-L120.json
+    status: '计划已写并验证；L2 GND/L3 电源平面尚未铺铜实现，只有 L1 的 USB_DP/USB_DM 已布。'
+    first_batch: ['USB_DP', 'USB_DM']
+    first_batch_geometry: 'L1 only, width 0.20mm, 8 lines + 6 tangent arcs, 0 vias; DP length 3.8323mm, DM 3.6800mm, diff 0.1523mm <= 0.254mm.'
+    caveat: 'MCU 侧局部逃逸/引出；R3/R4 源端间距3.0mm至MCU端间距1.5mm，扇出段不保证恒定耦合间距，不等同完整90Ω受控差分验证；输入长对与其余层/网络未布。'
+  geometry_audit_L120:
+    script: scripts/audit/pcb-route-geometry-audit.py
+    checked: 'line-only turn <=45°, arc radius .15-.50mm (±.001 API quantization), arc-line tangency <=8°, plan layer allowance, via limit, inner layer not single-net.'
+    evidence: 'design/esp32c3-pcb-final/post-route-L120-geom-audit2.json ok=true errors=0'
+  second_batch_L121:
+    scope: '用户确认后继续；本轮只完成关键高速链路 USB_IN_DIFF：USB_DP_IN/USB_DM_IN。'
+    topology: 'Bottom长干线 DP x24.20 / DM x24.75 中心距.55mm，等宽.20mm；Top入口汇合、ESD/预留电容分支、R3.1/R4.1端短桩；6孔全部为显式锚点（DP_IN4/DM_IN2）。'
+    route_script: scripts/build/esp32c3-l121-usb-in-diff.js
+    length_tuning: 'DP_IN较短，在Bottom x23.02–24.20、y22–27做1.18mm左向等长绕线（四角r.20），避开J3 TH列；最终原生长度 DP_IN60.5360mm / DM_IN60.6389mm，差.1028mm≤.254mm。'
+    evidence: 'post-route-L121-geom-audit.json ok=true errors0；post-route-L121-drc.json仅111条未布线ConnectionError，无Clearance/DifferentialPair；post-route-L121-net-probe.json。'
+    still_not_done: '电源入口/电源轨、GPIO/UART、GND/电源平面与铺铜、板级丝印、全板DRC0/制造签核均未完成。等待用户对主要USB差分布线的确认。'
+layout_scope_policy_L116:
+  current_stage: major_usb_pairs_routed_waiting_confirmation_L121
+  current_scope_L120: 'L-120首批布 USB_OUT_DIFF；用户确认后L-121继续布 USB_IN_DIFF。当前只完成两组USB关键链路，等待用户查看后确认再继续电源入口/电源轨等。未加铺铜或丝印。'
+  user_instruction: '改元件布局后不要再新增布线；可删除，不得添加。仅为已明确的优先级高走线可先于次要元件布置，其余布线等待再次授权。'
+  cleanup_done: '已清除 L-110~L-115 超范围新增的 313 直线/125 圆弧/56 过孔/4 铺铜/32 板级丝印；PCB 回到 0 布线、0 过孔、0 铺铜的布局态。'

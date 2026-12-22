@@ -1,0 +1,350 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-v10-annotate",
+  "pages": {
+   "P1": {
+    "created": [
+     {
+      "id": "763793a788ff9192",
+      "prefix": "USB 保护："
+     },
+     {
+      "id": "079555a32d2a240f",
+      "prefix": "TX/RX 状态灯（绿色）"
+     }
+    ],
+    "updated": [],
+    "skipped": [],
+    "before": [
+     "Arduino UNO R3 最小系统板 · P1  USB 输入与 CH340",
+     "1  USB-C 输入 · J1",
+     "2  CH340C USB-UART · U2"
+    ],
+    "afterCount": 5,
+    "after": [
+     {
+      "id": "519826ea12d62485",
+      "content": "Arduino UNO R3 最小系统板 · P1  USB 输入与 CH340C 串口",
+      "x": 30,
+      "y": 795
+     },
+     {
+      "id": "dc387eb3d23ee43e",
+      "content": "1  USB-C 输入 · J1",
+      "x": 28,
+      "y": 764
+     },
+     {
+      "id": "04d67af7c8dba8e3",
+      "content": "2  CH340C USB-UART · U2",
+      "x": 588,
+      "y": 764
+     },
+     {
+      "id": "763793a788ff9192",
+      "content": "USB 保护：F1 500mA PTC → U5 LM66100 → +5V；C10 100nF、D2 USBLC6-2SC6 ESD",
+      "x": 50,
+      "y": 738
+     },
+     {
+      "id": "079555a32d2a240f",
+      "content": "TX/RX 状态灯（绿色）：LED3=TX→D0，LED4=RX→D1；低电平点亮，串联 1kΩ",
+      "x": 690,
+      "y": 660
+     }
+    ]
+   },
+   "P2": {
+    "created": [
+     {
+      "id": "149abb1c963be32a",
+      "prefix": "C12 10µF："
+     }
+    ],
+    "updated": [],
+    "skipped": [],
+    "before": [
+     "Arduino UNO R3 最小系统板 · P2  电源 / 复位 / 状态指",
+     "3  5V / 3.3V 电源 · U3",
+     "4  复位电路 · SW1",
+     "5  状态指示 · LED"
+    ],
+    "afterCount": 5,
+    "after": [
+     {
+      "id": "519826ea12d62485",
+      "content": "Arduino UNO R3 最小系统板 · P2  电源 / 复位 / 状态指示",
+      "x": 30,
+      "y": 795
+     },
+     {
+      "id": "5c11ca21a9d481ac",
+      "content": "3  5V / 3.3V 电源 · U3",
+      "x": 28,
+      "y": 764
+     },
+     {
+      "id": "3218faca1516cfd9",
+      "content": "4  复位电路 · SW1",
+      "x": 338,
+      "y": 764
+     },
+     {
+      "id": "9afb77874af52f98",
+      "content": "5  状态指示 · LED",
+      "x": 588,
+      "y": 764
+     },
+     {
+      "id": "149abb1c963be32a",
+      "content": "C12 10µF：+5V 输入储能；C7 10µF：+3V3 输出",
+      "x": 35,
+      "y": 740
+     }
+    ]
+   },
+   "P3": {
+    "created": [],
+    "updated": [],
+    "skipped": [
+     "J7 note already at (300,140) or missing"
+    ],
+    "before": [
+     "Arduino UNO R3 最小系统板 · P3  ATmega328P 主控",
+     "6  16MHz 晶振 Y1",
+     "7  ATmega328P-AU 主控 U1",
+     "8  UNO R3 接口 · J2-J5/J7 排母 · J6 ICSP 排针",
+     "测试点：TP1 +5V · TP2 RESET · TP3 +3V3 · TP4",
+     "J6 ICSP 编程口（2×3 排针）：1 D12/MISO · 2 +5V ·",
+     "J7 I2C OLED 排母：1 GND / 2 +5V / 3 SCL=A5 "
+    ],
+    "afterCount": 7,
+    "after": [
+     {
+      "id": "519826ea12d62485",
+      "content": "Arduino UNO R3 最小系统板 · P3  ATmega328P 主控 / 晶振 / 排针",
+      "x": 30,
+      "y": 795
+     },
+     {
+      "id": "cee44b9f380ab02a",
+      "content": "6  16MHz 晶振 Y1",
+      "x": 28,
+      "y": 764
+     },
+     {
+      "id": "7ac8fb1b4f1613d9",
+      "content": "7  ATmega328P-AU 主控 U1",
+      "x": 308,
+      "y": 764
+     },
+     {
+      "id": "b92fa23745af07f0",
+      "content": "8  UNO R3 接口 · J2-J5/J7 排母 · J6 ICSP 排针",
+      "x": 28,
+      "y": 354
+     },
+     {
+      "id": "ab53b927ca928f8c",
+      "content": "测试点：TP1 +5V · TP2 RESET · TP3 +3V3 · TP4 D0/TX · TP5 GND · TP6 D1/RX",
+      "x": 50,
+      "y": 320
+     },
+     {
+      "id": "3101221442037677",
+      "content": "J6 ICSP 编程口（2×3 排针）：1 D12/MISO · 2 +5V · 3 D13/SCK · 4 D11/MOSI · 5 RESET · 6 GND",
+      "x": 430,
+      "y": 44
+     },
+     {
+      "id": "e33b5a7dab39298c",
+      "content": "J7 I2C OLED 排母：1 GND / 2 +5V / 3 SCL=A5 / 4 SDA=A4（VCC=5V）",
+      "x": 300,
+      "y": 140
+     }
+    ]
+   },
+   "P4": {
+    "created": [
+     {
+      "id": "4ada172f10b7c79f",
+      "prefix": "使用说明"
+     },
+     {
+      "id": "6760e2b65377223a",
+      "prefix": "1. 供电："
+     },
+     {
+      "id": "3dfc13f6da3782ac",
+      "prefix": "VIN 经 D1"
+     },
+     {
+      "id": "a2b1ab2014e17c93",
+      "prefix": "2. +5V 引脚为双向电源口"
+     },
+     {
+      "id": "173b3035b6299bae",
+      "prefix": "3. 指示："
+     },
+     {
+      "id": "e755d60080c12f42",
+      "prefix": "4. 下载/复位："
+     },
+     {
+      "id": "946b76587badf5cf",
+      "prefix": "5. 编程："
+     },
+     {
+      "id": "92a3c1cd1217de1a",
+      "prefix": "6. J2（1×8 排母）"
+     },
+     {
+      "id": "a5150883b3d9c96c",
+      "prefix": "7. J3（1×6 排母）"
+     },
+     {
+      "id": "8646162d5e2442c5",
+      "prefix": "8. J7（1×4 排母）"
+     },
+     {
+      "id": "0215e76b0f3b6a70",
+      "prefix": "9. 测试点："
+     },
+     {
+      "id": "62672661b8bc4f86",
+      "prefix": "10. 安全边界："
+     },
+     {
+      "id": "94a49fc5089c95d7",
+      "prefix": "11. 接口形式："
+     }
+    ],
+    "updated": [],
+    "skipped": [],
+    "before": [
+     "Arduino UNO R3 最小系统板 · P4  项目明细表",
+     "本页集中展示图框明细表；P1~P3 图页已隐藏明细表，整页版心用于电路布局。"
+    ],
+    "afterCount": 15,
+    "after": [
+     {
+      "id": "ecb921ff15ce18b7",
+      "content": "Arduino UNO R3 最小系统板 · P4  项目明细表",
+      "x": 30,
+      "y": 795
+     },
+     {
+      "id": "e0b4958c9bc3e0ce",
+      "content": "本页集中展示图框明细表；P1~P3 图页已隐藏明细表，整页版心用于电路布局。",
+      "x": 30,
+      "y": 752
+     },
+     {
+      "id": "4ada172f10b7c79f",
+      "content": "使用说明（User Guide）",
+      "x": 30,
+      "y": 710
+     },
+     {
+      "id": "6760e2b65377223a",
+      "content": "1. 供电：USB-C 5V；或 VIN 外部 5V 级稳压电源（仅 ≤5.5V，禁止接 7–12V / 电池组）。",
+      "x": 30,
+      "y": 682
+     },
+     {
+      "id": "3dfc13f6da3782ac",
+      "content": "VIN 经 D1 SS14 防反接/防倒灌到 +5V；USB 经 F1 500mA PTC + U5 LM66100（CE=VOUT）到 +5V。",
+      "x": 30,
+      "y": 656
+     },
+     {
+      "id": "a2b1ab2014e17c93",
+      "content": "2. +5V 引脚为双向电源口：外部向 +5V 灌电时，禁止同时接 USB 或 VIN；+3V3 由 U3 AMS1117-3.3 输出，重载需评估散热。",
+      "x": 30,
+      "y": 630
+     },
+     {
+      "id": "173b3035b6299bae",
+      "content": "3. 指示：LED1=电源 +5V（绿）；LED2=D13（黄）；LED3=TX→D0（绿）；LED4=RX→D1（绿）；TX/RX 低电平点亮。",
+      "x": 30,
+      "y": 604
+     },
+     {
+      "id": "e755d60080c12f42",
+      "content": "4. 下载/复位：SW1 手动复位；DTR 经 C5 100nF 自动复位；RESET 有 R5 10kΩ 上拉、C13 100nF 滤波、D3 1N4148WS 钳位。",
+      "x": 30,
+      "y": 578
+     },
+     {
+      "id": "946b76587badf5cf",
+      "content": "5. 编程：USB 虚拟串口（CH340C，D0/D1）；或 J6 ICSP 2×3 排针：1 MISO(D12) / 2 +5V / 3 SCK(D13) / 4 MOSI(D11) / 5 RESET / 6 GND。",
+      "x": 30,
+      "y": 552
+     },
+     {
+      "id": "92a3c1cd1217de1a",
+      "content": "6. J2（1×8 排母）：1 +5V · 2 +5V · 3 RESET · 4 +3V3 · 5 +5V · 6 GND · 7 GND · 8 VIN（1 脚 NC）。",
+      "x": 30,
+      "y": 526
+     },
+     {
+      "id": "a5150883b3d9c96c",
+      "content": "7. J3（1×6 排母）：A0–A5；J4（1×8 排母）：D0–D7；J5（1×10 排母）：D8,D9,D10,D11,D12,D13,GND,AREF,A4,A5。",
+      "x": 30,
+      "y": 500
+     },
+     {
+      "id": "8646162d5e2442c5",
+      "content": "8. J7（1×4 排母）I2C OLED：1 GND · 2 +5V · 3 SCL=A5 · 4 SDA=A4；R10/R11 4.7kΩ 上拉到 +5V（OLED 模块须支持 5V 供电）。",
+      "x": 30,
+      "y": 474
+     },
+     {
+      "id": "0215e76b0f3b6a70",
+      "content": "9. 测试点：TP1 +5V · TP2 RESET · TP3 +3V3 · TP4 D0/TX · TP5 GND · TP6 D1/RX。",
+      "x": 30,
+      "y": 448
+     },
+     {
+      "id": "62672661b8bc4f86",
+      "content": "10. 安全边界：D2 USBLC6-2SC6 保护 VBUS/D+/D−；F1 为 500mA PTC 粗保护，非精确限流；VIN 为非受控 5V 输入，请勿超压/反接。",
+      "x": 30,
+      "y": 422
+     },
+     {
+      "id": "94a49fc5089c95d7",
+      "content": "11. 接口形式：J2–J5、J7 为排母；J6 ICSP 为排针；原理图级校核，未做样机/EMC/热验证（详见 design/uno-improve/README.md）。",
+      "x": 30,
+      "y": 396
+     }
+    ]
+   }
+  },
+  "errors": [],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "saves": [
+   {
+    "tag": "P1",
+    "save": true
+   },
+   {
+    "tag": "P2",
+    "save": true
+   },
+   {
+    "tag": "P3",
+    "save": true
+   },
+   {
+    "tag": "P4",
+    "save": true
+   }
+  ],
+  "p4TextCount": 15,
+  "p4HasGuide": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 37166
+}

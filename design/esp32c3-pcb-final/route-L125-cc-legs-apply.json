@@ -1,0 +1,55 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 0,
+   "arcs": 0,
+   "vias": 0
+  },
+  "preserved": {
+   "lines": 55,
+   "arcs": 30,
+   "vias": 10
+  },
+  "created": [
+   {
+    "net": "CC1",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "7e7419e4720b664e",
+     "740b4305af6b6bc5",
+     "a6090ad006163d47",
+     "8c623f2bd260ca7c",
+     "7f79ccc575da265d"
+    ],
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "CC2",
+    "layer": 1,
+    "width": 0.2,
+    "ids": [
+     "98b7c83a2504c28b",
+     "c49d1b29bf4fc6af",
+     "a356d151896b5874",
+     "5d92682dbb49b559",
+     "cd12e71300efd52d"
+    ],
+    "lines": 3,
+    "arcs": 2
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 61,
+   "arcs": 34,
+   "vias": 10
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 6563
+}

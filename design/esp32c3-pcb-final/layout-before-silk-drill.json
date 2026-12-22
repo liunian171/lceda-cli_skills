@@ -1,0 +1,67 @@
+{
+ "method": "silk ink boundary (centerline - w/2) to drill wall (circle; SLOT max-dimension conservative)",
+ "thresholds": {
+  "min_mm": 0.15,
+  "green_mm": 0.2
+ },
+ "drill_count": 24,
+ "summary": {
+  "errors": 1,
+  "warnings": 4,
+  "green": 8155
+ },
+ "error_pairs": [
+  {
+   "silkRef": "F1",
+   "silkPrim": "e9",
+   "drillOwner": "J2",
+   "drillPin": "5",
+   "drillType": "ROUND",
+   "clearanceMm": 0.149,
+   "verdict": "ERROR",
+   "crossOwner": true
+  }
+ ],
+ "warn_pairs": [
+  {
+   "silkRef": "J1",
+   "silkPrim": "e50",
+   "drillOwner": "J1",
+   "drillPin": "3",
+   "drillType": "SLOT",
+   "clearanceMm": 0.1971,
+   "verdict": "WARN",
+   "crossOwner": false
+  },
+  {
+   "silkRef": "J1",
+   "silkPrim": "e52",
+   "drillOwner": "J1",
+   "drillPin": "4",
+   "drillType": "SLOT",
+   "clearanceMm": 0.1971,
+   "verdict": "WARN",
+   "crossOwner": false
+  },
+  {
+   "silkRef": "J1",
+   "silkPrim": "e51",
+   "drillOwner": "J1",
+   "drillPin": "3",
+   "drillType": "SLOT",
+   "clearanceMm": 0.1978,
+   "verdict": "WARN",
+   "crossOwner": false
+  },
+  {
+   "silkRef": "J1",
+   "silkPrim": "e53",
+   "drillOwner": "J1",
+   "drillPin": "4",
+   "drillType": "SLOT",
+   "clearanceMm": 0.1978,
+   "verdict": "WARN",
+   "crossOwner": false
+  }
+ ]
+}

@@ -465,4 +465,197 @@ const warnRulesOf = (pf) => pf.warnings.map((w) => w.rule);
   assert.deepEqual(rulesOf(good), []);
 }
 
+// ---------------------------------------------------------------------------
+// L-115: special-net netflags, wire-vs-body, frame centering, cluster proximity, local shared net tree
+// ---------------------------------------------------------------------------
+{
+  // ㉒ special power/ground nets must use netflags, not visible Name wire labels; flag type must match
+  const bad = pfApi.createPreflight();
+  bad.assertSpecialNetSymbols(
+    [{ key: 'Name', text: '+5V', valueVisible: true, x: 500, y: 645 }, { key: 'Name', text: 'GND', valueVisible: true, x: 530, y: 635 }],
+    [{ type: 'Power', net: '+5V' }, { type: 'Power', net: 'GND' }],
+  );
+  const br = rulesOf(bad);
+  assert.equal(br.filter((r) => r === 'POWER_NET_USES_NAME_LABEL').length, 2, JSON.stringify(br));
+  assert(br.includes('SPECIAL_NET_WRONG_FLAG_TYPE'), 'GND must not use Power flag');
+  const ok = pfApi.createPreflight();
+  ok.assertSpecialNetSymbols(
+    [{ key: 'Name', text: '+5V', valueVisible: false }, { key: 'Name', text: 'XTAL1', valueVisible: true }, { key: 'NET', text: '+5V' }],
+    [{ type: 'Power', net: '+5V' }, { type: 'Ground', net: 'GND' }, { type: 'AnalogGround', net: 'AGND' }],
+  );
+  assert.deepEqual(rulesOf(ok), []);
+}
+
+{
+  // ㉓ DTR wire (905,385→965,385) crosses C11 body (pins 955,375/415) → must be flagged
+  const c11 = { ref: 'C11', kind: 'cap', worldPins: [{ n: '1', x: 955, y: 415 }, { n: '2', x: 955, y: 375 }] };
+  const bad = pfApi.createPreflight();
+  bad.assertWireBodyClearance([{ net: 'DTR', x1: 905, y1: 385, x2: 965, y2: 385 }], [c11]);
+  assert.deepEqual(rulesOf(bad), ['WIRE_CROSSES_COMPONENT_BODY']);
+  assert.equal(bad.errors[0].detail.component, 'C11');
+  assert.equal(bad.errors[0].detail.net, 'DTR');
+
+  // wires attached to C11 pins / routed away from body pass; the +5V rail is split at C11.1 so the attached sub-segment terminates at its pin
+  const ok2 = pfApi.createPreflight();
+  ok2.assertWireBodyClearance([
+    { net: '+5V', x1: 955, y1: 415, x2: 1000, y2: 415 },
+    { net: 'DTR', x1: 905, y1: 440, x2: 965, y2: 440 },
+    { net: 'GND', x1: 955, y1: 375, x2: 955, y2: 355 },
+  ], [c11]);
+  assert.deepEqual(rulesOf(ok2), []);
+
+  // U5 CE→VOUT wrap around sparse pins 4/5 is allowed: only segments attached to its pins touch the hull
+  const u5 = { ref: 'U5', worldPins: [{ n: '1', x: 340, y: 670 }, { n: '2', x: 340, y: 660 }, { n: '3', x: 340, y: 650 }, { n: '4', x: 420, y: 650 }, { n: '5', x: 420, y: 660 }, { n: '6', x: 420, y: 670 }] };
+  const wrap = pfApi.createPreflight();
+  wrap.assertWireBodyClearance([
+    { net: '+5V', x1: 340, y1: 650, x2: 320, y2: 650 }, { net: '+5V', x1: 320, y1: 650, x2: 320, y2: 610 },
+    { net: '+5V', x1: 320, y1: 610, x2: 485, y2: 610 }, { net: '+5V', x1: 485, y1: 610, x2: 485, y2: 670 },
+    { net: '+5V', x1: 485, y1: 670, x2: 420, y2: 670 },
+  ], [u5]);
+  assert.deepEqual(rulesOf(wrap), []);
+}
+
+{
+  // ㉔ frame centering: frame [20..550,20..760] center (285,390); top-heavy content fails, centered passes
+  const frame = { key: 'P1c1', x1: 20, y1: 20, x2: 550, y2: 760 };
+  const bad = pfApi.createPreflight();
+  bad.assertFrameCentering([{ x: 50, y: 265 }, { x: 510, y: 738 }], frame);
+  assert.deepEqual(rulesOf(bad), ['FRAME_CONTENT_NOT_CENTERED']);
+  assert(bad.errors[0].detail.offset.dy > 100);
+  const ok = pfApi.createPreflight();
+  ok.assertFrameCentering([{ x: 100, y: 100 }, { x: 470, y: 680 }], frame);
+  assert.deepEqual(rulesOf(ok), []);
+}
+
+{
+  // ㉕ isolated passives: C10 at (80,690/710) is >80 from F1 anchor pins (180/220,670) → flagged; nearby passes
+  const bad = pfApi.createPreflight();
+  bad.assertClusterProximity([{ ref: 'C10', anchor: 'F1', points: [{ x: 80, y: 690 }, { x: 80, y: 710 }], anchorPoints: [{ x: 180, y: 670 }, { x: 220, y: 670 }] }]);
+  assert.deepEqual(rulesOf(bad), ['COMPONENT_CLUSTER_TOO_FAR']);
+  assert(bad.errors[0].detail.gap > 100);
+  const ok = pfApi.createPreflight();
+  ok.assertClusterProximity([{ ref: 'C10', anchor: 'F1', points: [{ x: 120, y: 690 }, { x: 120, y: 710 }], anchorPoints: [{ x: 180, y: 670 }, { x: 220, y: 670 }] }]);
+  assert.deepEqual(rulesOf(ok), []);
+}
+
+{
+  // ㉖ local shared tree: Y1.1 + C3.1 must be one WIRE group with exactly one visible label
+  const badSplit = pfApi.createPreflight();
+  badSplit.assertLocalNetSharedTree('XTAL1', ['Y1.1', 'C3.1'], [
+    { key: 'w_y1', net: 'XTAL1', segs: [[70, 570, 130, 570]], pins: ['Y1.1'] },
+    { key: 'w_c3', net: 'XTAL1', segs: [[75, 640, 135, 640]], pins: ['C3.1'] },
+  ], [{ net: 'XTAL1', wire: 'w_y1', x: 100, y: 570, visible: true }, { net: 'XTAL1', wire: 'w_c3', x: 105, y: 640, visible: true }]);
+  assert.deepEqual(rulesOf(badSplit), ['LOCAL_NET_NOT_SHARED_TREE']);
+
+  const badLabels = pfApi.createPreflight();
+  badLabels.assertLocalNetSharedTree('XTAL1', ['Y1.1', 'C3.1'], [
+    { key: 'w_x1', net: 'XTAL1', segs: [[70, 570, 130, 570], [130, 570, 130, 640], [135, 640, 130, 640]], pins: ['Y1.1', 'C3.1'] },
+  ], [{ net: 'XTAL1', wire: 'w_x1', x: 100, y: 570, visible: true }, { net: 'XTAL1', wire: 'w_x1', x: 105, y: 640, visible: true }]);
+  assert.deepEqual(rulesOf(badLabels), ['LOCAL_NET_LABEL_COUNT']);
+
+  const ok = pfApi.createPreflight();
+  ok.assertLocalNetSharedTree('XTAL1', ['Y1.1', 'C3.1'], [
+    { key: 'w_x1', net: 'XTAL1', segs: [[70, 570, 130, 570], [130, 570, 130, 640], [135, 640, 130, 640], [130, 620, 80, 620]], pins: ['Y1.1', 'C3.1'] },
+  ], [{ net: 'XTAL1', wire: 'w_x1', x: 80, y: 620, visible: true }]);
+  assert.deepEqual(rulesOf(ok), []);
+}
+
+// ---------------------------------------------------------------------------
+// L-118: local decoupling cap must share target rail flag; crystal load cap vertical/horizontal rail/GND below/branch label
+// ---------------------------------------------------------------------------
+{
+  // ㉙ shared flag with target pin passes; isolated own-flag caps fail (C10 VBUS_IN / C7 +3V3 pre-L-118)
+  const ok = pfApi.createPreflight();
+  ok.assertCapPowerFlagSharing(
+    [{ ref: 'C10', net: 'VBUS_IN', pin: 'C10.1', group: 'g_c10' }, { ref: 'C7', net: '+3V3', pin: 'C7.1', group: 'g_c7' }],
+    [
+      { key: 'g_c10', pins: ['C10.1', 'F1.1'], flags: [{ type: 'Power', net: 'VBUS_IN', x: 150, y: 560 }] },
+      { key: 'g_c7', pins: ['C7.1', 'U3.4'], flags: [{ type: 'Power', net: '+3V3', x: 240, y: 460 }] },
+    ],
+    { targets: { C10: 'F1', C7: 'U3' } },
+  );
+  assert.deepEqual(rulesOf(ok), []);
+  const badOwn = pfApi.createPreflight();
+  badOwn.assertCapPowerFlagSharing(
+    [{ ref: 'C10', net: 'VBUS_IN', pin: 'C10.1', group: 'g_c10_own' }, { ref: 'C7', net: '+3V3', pin: 'C7.1', group: 'g_c7_own' }],
+    [
+      { key: 'g_c10_own', pins: ['C10.1'], flags: [{ type: 'Power', net: 'VBUS_IN', x: 75, y: 570 }] },
+      { key: 'g_c7_own', pins: ['C7.1'], flags: [{ type: 'Power', net: '+3V3', x: 190, y: 350 }] },
+    ],
+    { targets: { C10: 'F1', C7: 'U3' } },
+  );
+  assert.equal(rulesOf(badOwn).filter((r) => r === 'CAP_POWER_TARGET_NOT_SHARED').length, 2, JSON.stringify(rulesOf(badOwn)));
+  const badNoFlag = pfApi.createPreflight();
+  badNoFlag.assertCapPowerFlagSharing(
+    [{ ref: 'C12', net: '+5V', pin: 'C12.1', group: 'g_bad' }],
+    [{ key: 'g_bad', pins: ['C12.1', 'U3.3'], flags: [] }],
+    { targets: { C12: 'U3' } },
+  );
+  assert.deepEqual(rulesOf(badNoFlag), ['CAP_POWER_FLAG_NOT_SHARED']);
+  const badWrongTarget = pfApi.createPreflight();
+  badWrongTarget.assertCapPowerFlagSharing(
+    [{ ref: 'C7', net: '+3V3', pin: 'C7.1', group: 'g_wrong' }],
+    [{ key: 'g_wrong', pins: ['C7.1', 'D1.2'], flags: [{ type: 'Power', net: '+3V3', x: 240, y: 460 }] }],
+    { targets: { C7: 'U3' } },
+  );
+  assert(rulesOf(badWrongTarget).includes('CAP_POWER_TARGET_NOT_SHARED'));
+}
+
+{
+  // ㉚ crystal layout: good L-118 layout passes
+  const good = {
+    net: 'XTAL1', y1Pin: { x: 130, y: 570 }, cap: { ref: 'C3', signal: { x: 80, y: 570 }, gnd: { x: 80, y: 540 } }, gndFlag: { x: 80, y: 500 },
+    segs: [[80, 570, 115, 570], [115, 570, 130, 570], [115, 570, 115, 600]], labels: [{ text: 'XTAL1', x: 115, y: 600, visible: true }],
+  };
+  const ok = pfApi.createPreflight(); ok.assertCrystalLoadLayout([good]); assert.deepEqual(rulesOf(ok), []);
+  // E48-style horizontal C3: signal pin left of GND pin on same y → not vertical
+  const hollow = pfApi.createPreflight();
+  hollow.assertCrystalLoadLayout([{ ...good, cap: { ref: 'C3', signal: { x: 135, y: 640 }, gnd: { x: 165, y: 640 } }, gndFlag: { x: 225, y: 640 } }]);
+  assert(rulesOf(hollow).includes('CRYSTAL_LOAD_CAP_NOT_VERTICAL'), JSON.stringify(rulesOf(hollow)));
+  // GND flag above/not below bottom pin
+  const up = pfApi.createPreflight(); up.assertCrystalLoadLayout([{ ...good, gndFlag: { x: 80, y: 580 } }]);
+  assert(rulesOf(up).includes('CRYSTAL_LOAD_GND_NOT_BELOW'));
+  const side = pfApi.createPreflight(); side.assertCrystalLoadLayout([{ ...good, gndFlag: { x: 115, y: 500 } }]);
+  assert(rulesOf(side).includes('CRYSTAL_LOAD_GND_NOT_BELOW'));
+  // Y1 pin on different y than load cap signal pin
+  const offRail = pfApi.createPreflight(); offRail.assertCrystalLoadLayout([{ ...good, y1Pin: { x: 130, y: 560 } }]);
+  assert(rulesOf(offRail).includes('CRYSTAL_LOAD_NOT_ON_HORIZONTAL_RAIL'));
+  // winding detour path (old E48 XTAL2-style) fails route horizontal
+  const wind = pfApi.createPreflight();
+  wind.assertCrystalLoadLayout([{ ...good, segs: [[80, 570, 80, 540], [80, 540, 130, 540], [130, 540, 130, 570]], labels: [{ text: 'XTAL1', x: 80, y: 530, visible: true }] }]);
+  assert(rulesOf(wind).includes('CRYSTAL_LOAD_ROUTE_NOT_HORIZONTAL'), JSON.stringify(rulesOf(wind)));
+  // label on path midpoint instead of dedicated branch stub
+  const mid = pfApi.createPreflight();
+  mid.assertCrystalLoadLayout([{ ...good, segs: [[80, 570, 130, 570]], labels: [{ text: 'XTAL1', x: 100, y: 570, visible: true }] }]);
+  assert(rulesOf(mid).includes('CRYSTAL_LABEL_NOT_ON_BRANCH'), JSON.stringify(rulesOf(mid)));
+}
+
+// ---------------------------------------------------------------------------
+// L-119: same-net local branch order must be identifier → capacitor → target pin
+// ---------------------------------------------------------------------------
+{
+  // Good C10: Power VBUS_IN(75,560) — C10.1(110,560) — F1.1(180,560)
+  const goodC10 = { net: 'VBUS_IN', ref: 'C10', capPin: { x: 110, y: 560 }, identifiers: [{ kind: 'flag', name: 'VBUS_IN', x: 75, y: 560 }], targets: [{ ref: 'F1', pin: '1', x: 180, y: 560 }], segs: [[75, 560, 110, 560], [110, 560, 180, 560]] };
+  const ok = pfApi.createPreflight(); ok.assertCapBetweenIdentifierAndPin([goodC10]); assert.deepEqual(rulesOf(ok), []);
+  // Bad old C10: C10(110) — flag(150) — F1.1(180); flag between cap and target
+  const badOldC10 = { ...goodC10, identifiers: [{ kind: 'flag', name: 'VBUS_IN', x: 150, y: 560 }], segs: [[110, 560, 150, 560], [150, 560, 180, 560]] };
+  const bad = pfApi.createPreflight(); bad.assertCapBetweenIdentifierAndPin([badOldC10]); assert.deepEqual(rulesOf(bad), ['CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN']);
+  // Good Y1: XTAL1 label branch node(55,570) — C3.1(80,570) — Y1.1(130,570)
+  const goodY1 = { net: 'XTAL1', ref: 'C3', capPin: { x: 80, y: 570 }, identifiers: [{ kind: 'label', name: 'XTAL1', x: 55, y: 600 }], targets: [{ ref: 'Y1', pin: '1', x: 130, y: 570 }], segs: [[55, 570, 55, 600], [55, 570, 80, 570], [80, 570, 130, 570]] };
+  const okY = pfApi.createPreflight(); okY.assertCapBetweenIdentifierAndPin([goodY1]); assert.deepEqual(rulesOf(okY), []);
+  // Bad old Y1 (L-118): C3(80) — label node(115,570) — Y1.1(130); label branch is between cap and Y1
+  const badOldY1 = { ...goodY1, identifiers: [{ kind: 'label', name: 'XTAL1', x: 115, y: 600 }], segs: [[115, 570, 115, 600], [80, 570, 115, 570], [115, 570, 130, 570]] };
+  const badY = pfApi.createPreflight(); badY.assertCapBetweenIdentifierAndPin([badOldY1]); assert.deepEqual(rulesOf(badY), ['CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN']);
+  // Good C12 (L-119): +5V flag(50,480) — C12.1(50,450) — U3.3(100,450)
+  const goodC12 = { net: '+5V', ref: 'C12', capPin: { x: 50, y: 450 }, identifiers: [{ kind: 'flag', name: '+5V', x: 50, y: 480 }], targets: [{ ref: 'U3', pin: '3', x: 100, y: 450 }], segs: [[50, 450, 50, 480], [50, 450, 75, 450], [75, 450, 100, 450]] };
+  const okC12 = pfApi.createPreflight(); okC12.assertCapBetweenIdentifierAndPin([goodC12]); assert.deepEqual(rulesOf(okC12), []);
+  // Bad old C12: flag route attaches at junction 75 between C12(50) and U3.3(100)
+  const badOldC12 = { ...goodC12, identifiers: [{ kind: 'flag', name: '+5V', x: 185, y: 400 }], segs: [[185, 400, 75, 400], [75, 400, 75, 450], [50, 450, 75, 450], [75, 450, 100, 450]] };
+  const badC12 = pfApi.createPreflight(); badC12.assertCapBetweenIdentifierAndPin([badOldC12]); assert.deepEqual(rulesOf(badC12), ['CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN']);
+  // U1.4 exemplar: flag(410,645) — C8.1(440,645) — U1.4(560,645)
+  const okEx = pfApi.createPreflight(); okEx.assertCapBetweenIdentifierAndPin([{ net: '+5V', ref: 'C8', capPin: { x: 440, y: 645 }, identifiers: [{ kind: 'flag', name: '+5V', x: 410, y: 645 }], targets: [{ ref: 'U1', pin: '4', x: 560, y: 645 }], segs: [[410, 645, 440, 645], [440, 645, 560, 645]] }]); assert.deepEqual(rulesOf(okEx), []);
+  // Missing identifier/target is an explicit failure (no silent skip)
+  const miss = pfApi.createPreflight(); miss.assertCapBetweenIdentifierAndPin([{ ...goodC10, identifiers: [], targets: [] }]); assert.deepEqual(rulesOf(miss), ['CAP_IDENTIFIER_OR_TARGET_MISSING']);
+}
+
 console.log('preflight.test.cjs: PASS');

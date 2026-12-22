@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "value": {
+  "removed": {
+   "lines": 313,
+   "arcs": 125,
+   "vias": 56,
+   "pours": 4,
+   "strings": 32
+  },
+  "layers": [
+   {
+    "id": 1,
+    "name": "Top Layer",
+    "type": "SIGNAL"
+   },
+   {
+    "id": 2,
+    "name": "Bottom Layer",
+    "type": "SIGNAL"
+   },
+   {
+    "id": 15,
+    "name": "Inner1",
+    "type": "SIGNAL"
+   },
+   {
+    "id": 16,
+    "name": "Inner2",
+    "type": "SIGNAL"
+   }
+  ],
+  "remaining": {
+   "lines": 0,
+   "arcs": 0,
+   "vias": 0,
+   "pours": 0,
+   "strings": 0,
+   "components": 36
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 13065
+}

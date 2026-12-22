@@ -1,0 +1,539 @@
+{
+  "schema": "lceda-pcb-placement-spec-v1",
+  "version": "g4a-v1",
+  "date": "2026-12-20",
+  "units": "mm",
+  "project": {
+    "name": "ESP32-C3 最小系统板",
+    "pcb_uuid": "4945e25ee5f84cd8",
+    "source": "G4a v1"
+  },
+  "board": {
+    "width": 25.4,
+    "height": 53.0
+  },
+  "stackup": {
+    "layers": 4,
+    "primary": "4L"
+  },
+  "headers": {
+    "left": "J2",
+    "right": "J3"
+  },
+  "breadboard": {
+    "required": true,
+    "row_pitch_mm": 15.24,
+    "tolerance_mm": 0.2
+  },
+  "silk": {
+    "modePerSide": {
+      "left": "names",
+      "right": "names"
+    },
+    "textHeightMm": 1.0
+  },
+  "antenna": {
+    "ref": "U1",
+    "keepout": {
+      "minX": 3.7,
+      "minY": 53.0,
+      "maxX": 21.7,
+      "maxY": 59.0
+    },
+    "note": "N4 PCB antenna overhang 6mm; no board/copper under keepout"
+  },
+  "components": [
+    {
+      "ref": "U1",
+      "role": "module",
+      "x": 12.7,
+      "y": 45.9,
+      "rot": 0
+    },
+    {
+      "ref": "J1",
+      "role": "usb_connector",
+      "x": 12.7,
+      "y": 3.65,
+      "rot": 0
+    },
+    {
+      "ref": "J2",
+      "role": "header",
+      "x": 5.08,
+      "y": 25.0,
+      "rot": 90
+    },
+    {
+      "ref": "J3",
+      "role": "header",
+      "x": 20.32,
+      "y": 27.3,
+      "rot": 90
+    },
+    {
+      "ref": "SW1",
+      "role": "reset_button",
+      "x": 8.0,
+      "y": 9.8,
+      "rot": 0
+    },
+    {
+      "ref": "SW2",
+      "role": "boot_button",
+      "x": 16.6,
+      "y": 9.8,
+      "rot": 180
+    },
+    {
+      "ref": "R1",
+      "role": "cc_pulldown",
+      "x": 6.3,
+      "y": 4.4,
+      "rot": 90
+    },
+    {
+      "ref": "R2",
+      "role": "cc_pulldown",
+      "x": 19.1,
+      "y": 4.4,
+      "rot": 90
+    },
+    {
+      "ref": "R5",
+      "role": "led_series_r",
+      "x": 7.5,
+      "y": 15.2,
+      "rot": 0
+    },
+    {
+      "ref": "LED1",
+      "role": "power_indicator",
+      "x": 10.2,
+      "y": 15.2,
+      "rot": 180
+    },
+    {
+      "ref": "R6",
+      "role": "led_series_r",
+      "x": 7.5,
+      "y": 18.4,
+      "rot": 0
+    },
+    {
+      "ref": "LED2",
+      "role": "user_indicator",
+      "x": 10.2,
+      "y": 18.4,
+      "rot": 0
+    },
+    {
+      "ref": "R7",
+      "role": "en_pullup",
+      "x": 7.5,
+      "y": 21.1,
+      "rot": 0
+    },
+    {
+      "ref": "C7",
+      "role": "cap_en_rc",
+      "x": 10.2,
+      "y": 21.1,
+      "rot": 0
+    },
+    {
+      "ref": "R8",
+      "role": "strap_pullup",
+      "x": 7.5,
+      "y": 23.8,
+      "rot": 0
+    },
+    {
+      "ref": "R9",
+      "role": "strap_pullup",
+      "x": 10.2,
+      "y": 23.8,
+      "rot": 0
+    },
+    {
+      "ref": "R10",
+      "role": "strap_pullup",
+      "x": 12.9,
+      "y": 23.8,
+      "rot": 0
+    },
+    {
+      "ref": "U2",
+      "role": "regulator",
+      "x": 12.7,
+      "y": 29.0,
+      "rot": 0
+    },
+    {
+      "ref": "C2",
+      "role": "cap_bulk_ldo_out",
+      "x": 7.2,
+      "y": 29.0,
+      "rot": 270
+    },
+    {
+      "ref": "C4",
+      "role": "cap_hf_ldo_out",
+      "x": 7.2,
+      "y": 32.0,
+      "rot": 270
+    },
+    {
+      "ref": "C3",
+      "role": "cap_hf_ldo_in",
+      "x": 17.8,
+      "y": 30.6,
+      "rot": 270
+    },
+    {
+      "ref": "C1",
+      "role": "cap_bulk_ldo_in",
+      "x": 17.9,
+      "y": 33.8,
+      "rot": 270
+    },
+    {
+      "ref": "R4",
+      "role": "usb_series_r",
+      "x": 23.75,
+      "y": 43.8,
+      "rot": 90
+    },
+    {
+      "ref": "R3",
+      "role": "usb_series_r",
+      "x": 23.75,
+      "y": 46.7,
+      "rot": 90
+    },
+    {
+      "ref": "C5",
+      "role": "cap_bulk_mcu",
+      "x": 1.5,
+      "y": 45.5,
+      "rot": 270
+    },
+    {
+      "ref": "C6",
+      "role": "cap_hf_mcu",
+      "x": 1.5,
+      "y": 50.0,
+      "rot": 270
+    }
+  ],
+  "clusters": [
+    {
+      "id": "ldo",
+      "kind": "power",
+      "refs": [
+        "U2",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "id": "usb",
+      "kind": "small",
+      "refs": [
+        "J1",
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "mcu",
+      "kind": "small",
+      "refs": [
+        "U1",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "reset_boot",
+      "kind": "small",
+      "refs": [
+        "SW1",
+        "SW2",
+        "R7",
+        "C7",
+        "R10"
+      ]
+    },
+    {
+      "id": "indicator",
+      "kind": "small",
+      "refs": [
+        "R5",
+        "LED1",
+        "R6",
+        "LED2"
+      ]
+    },
+    {
+      "id": "strapping",
+      "kind": "small",
+      "refs": [
+        "R8",
+        "R9"
+      ]
+    },
+    {
+      "id": "headers",
+      "kind": "small",
+      "refs": [
+        "J2",
+        "J3"
+      ]
+    },
+    {
+      "id": "usb_series",
+      "kind": "small",
+      "refs": [
+        "R3",
+        "R4"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "ref": "SW1",
+      "kind": "button",
+      "sizeMm": [
+        5.1,
+        5.1
+      ]
+    },
+    {
+      "ref": "SW2",
+      "kind": "button",
+      "sizeMm": [
+        5.1,
+        5.1
+      ]
+    },
+    {
+      "ref": "LED1",
+      "kind": "indicator"
+    },
+    {
+      "ref": "LED2",
+      "kind": "indicator"
+    }
+  ],
+  "proximityRelations": [
+    {
+      "id": "C6_to_U1_3V3",
+      "class": "decoupling_hf",
+      "from": {
+        "ref": "C6",
+        "pin": "1"
+      },
+      "to": {
+        "ref": "U1",
+        "pin": "1"
+      }
+    },
+    {
+      "id": "C5_to_U1_3V3",
+      "class": "decoupling_bulk",
+      "from": {
+        "ref": "C5",
+        "pin": "1"
+      },
+      "to": {
+        "ref": "U1",
+        "pin": "1"
+      }
+    },
+    {
+      "id": "C3_to_U2_VIN",
+      "class": "decoupling_hf",
+      "from": {
+        "ref": "C3",
+        "pin": "1"
+      },
+      "to": {
+        "ref": "U2",
+        "pin": "3"
+      }
+    },
+    {
+      "id": "C1_to_U2_VIN",
+      "class": "decoupling_bulk",
+      "from": {
+        "ref": "C1",
+        "pin": "1"
+      },
+      "to": {
+        "ref": "U2",
+        "pin": "3"
+      }
+    },
+    {
+      "id": "C4_to_U2_VOUT",
+      "class": "decoupling_hf",
+      "from": {
+        "ref": "C4",
+        "pin": "1"
+      },
+      "to": {
+        "ref": "U2",
+        "pin": "2"
+      }
+    },
+    {
+      "id": "C2_to_U2_VOUT",
+      "class": "decoupling_bulk",
+      "from": {
+        "ref": "C2",
+        "pin": "1"
+      },
+      "to": {
+        "ref": "U2",
+        "pin": "2"
+      }
+    },
+    {
+      "id": "R3_to_U1_DP",
+      "class": "usb_series_r",
+      "from": {
+        "ref": "R3",
+        "pin": "2"
+      },
+      "to": {
+        "ref": "U1",
+        "pin": "14"
+      }
+    },
+    {
+      "id": "R4_to_U1_DM",
+      "class": "usb_series_r",
+      "from": {
+        "ref": "R4",
+        "pin": "2"
+      },
+      "to": {
+        "ref": "U1",
+        "pin": "13"
+      }
+    },
+    {
+      "id": "R1_to_J1_CC1",
+      "class": "cc_pulldown",
+      "from": {
+        "ref": "R1",
+        "pin": "1"
+      },
+      "to": {
+        "ref": "J1",
+        "pin": "A5"
+      }
+    },
+    {
+      "id": "R2_to_J1_CC2",
+      "class": "cc_pulldown",
+      "from": {
+        "ref": "R2",
+        "pin": "1"
+      },
+      "to": {
+        "ref": "J1",
+        "pin": "B5"
+      }
+    },
+    {
+      "id": "C7_to_U1_EN",
+      "class": "en_rc",
+      "from": {
+        "ref": "C7",
+        "pin": "1"
+      },
+      "to": {
+        "ref": "U1",
+        "pin": "2"
+      }
+    },
+    {
+      "id": "R7_to_U1_EN",
+      "class": "en_rc",
+      "from": {
+        "ref": "R7",
+        "pin": "2"
+      },
+      "to": {
+        "ref": "U1",
+        "pin": "2"
+      }
+    },
+    {
+      "id": "R10_to_U1_IO9",
+      "class": "strap_pullup",
+      "from": {
+        "ref": "R10",
+        "pin": "2"
+      },
+      "to": {
+        "ref": "U1",
+        "pin": "8"
+      }
+    },
+    {
+      "id": "R8_to_U1_IO8",
+      "class": "strap_pullup",
+      "from": {
+        "ref": "R8",
+        "pin": "2"
+      },
+      "to": {
+        "ref": "U1",
+        "pin": "7"
+      }
+    },
+    {
+      "id": "R9_to_U1_IO2",
+      "class": "strap_pullup",
+      "from": {
+        "ref": "R9",
+        "pin": "2"
+      },
+      "to": {
+        "ref": "U1",
+        "pin": "16"
+      }
+    },
+    {
+      "id": "R5_to_LED1",
+      "class": "led_series_r",
+      "from": {
+        "ref": "R5",
+        "pin": "2"
+      },
+      "to": {
+        "ref": "LED1",
+        "pin": "2"
+      }
+    },
+    {
+      "id": "R6_to_LED2",
+      "class": "led_series_r",
+      "from": {
+        "ref": "R6",
+        "pin": "2"
+      },
+      "to": {
+        "ref": "LED2",
+        "pin": "1"
+      }
+    }
+  ],
+  "waivers": [],
+  "decisions": []
+}

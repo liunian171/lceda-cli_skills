@@ -1,0 +1,1297 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "rule": "P-04",
+      "code": "P04_PROXIMITY_TOO_FAR",
+      "msg": "C4_to_U2_VOUT: 7.334mm > 2mm",
+      "priority": "L1_electrical",
+      "severity": "ERROR",
+      "refs": [
+        "C4",
+        "U2"
+      ],
+      "detail": {
+        "id": "C4_to_U2_VOUT",
+        "class": "decoupling_hf",
+        "from": {
+          "ref": "C4",
+          "pin": "1"
+        },
+        "to": {
+          "ref": "U2",
+          "pin": "2"
+        },
+        "edge_gap_mm": 7.334,
+        "limit_mm": 2,
+        "manhattan_estimate_mm": 12.169,
+        "manhattan_limit_mm": 3
+      }
+    },
+    {
+      "rule": "P-04",
+      "code": "P04_PROXIMITY_TOO_FAR",
+      "msg": "C2_to_U2_VOUT: 6.514mm > 5mm",
+      "priority": "L1_electrical",
+      "severity": "ERROR",
+      "refs": [
+        "C2",
+        "U2"
+      ],
+      "detail": {
+        "id": "C2_to_U2_VOUT",
+        "class": "decoupling_bulk",
+        "from": {
+          "ref": "C2",
+          "pin": "1"
+        },
+        "to": {
+          "ref": "U2",
+          "pin": "2"
+        },
+        "edge_gap_mm": 6.514,
+        "limit_mm": 5,
+        "manhattan_estimate_mm": 9.469,
+        "manhattan_limit_mm": 8
+      }
+    },
+    {
+      "rule": "P-04",
+      "code": "P04_PROXIMITY_TOO_FAR",
+      "msg": "C7_to_U1_EN: 28.654mm > 5mm",
+      "priority": "L1_electrical",
+      "severity": "ERROR",
+      "refs": [
+        "C7",
+        "U1"
+      ],
+      "detail": {
+        "id": "C7_to_U1_EN",
+        "class": "en_rc",
+        "from": {
+          "ref": "C7",
+          "pin": "1"
+        },
+        "to": {
+          "ref": "U1",
+          "pin": "2"
+        },
+        "edge_gap_mm": 28.654,
+        "limit_mm": 5,
+        "manhattan_estimate_mm": 34.851,
+        "manhattan_limit_mm": 8
+      }
+    },
+    {
+      "rule": "P-04",
+      "code": "P04_PROXIMITY_TOO_FAR",
+      "msg": "R7_to_U1_EN: 28.517mm > 5mm",
+      "priority": "L1_electrical",
+      "severity": "ERROR",
+      "refs": [
+        "R7",
+        "U1"
+      ],
+      "detail": {
+        "id": "R7_to_U1_EN",
+        "class": "en_rc",
+        "from": {
+          "ref": "R7",
+          "pin": "2"
+        },
+        "to": {
+          "ref": "U1",
+          "pin": "2"
+        },
+        "edge_gap_mm": 28.517,
+        "limit_mm": 5,
+        "manhattan_estimate_mm": 33.604,
+        "manhattan_limit_mm": 8
+      }
+    },
+    {
+      "rule": "P-04",
+      "code": "P04_PROXIMITY_TOO_FAR",
+      "msg": "R10_to_U1_IO9: 18.619mm > 5mm",
+      "priority": "L1_electrical",
+      "severity": "ERROR",
+      "refs": [
+        "R10",
+        "U1"
+      ],
+      "detail": {
+        "id": "R10_to_U1_IO9",
+        "class": "strap_pullup",
+        "from": {
+          "ref": "R10",
+          "pin": "2"
+        },
+        "to": {
+          "ref": "U1",
+          "pin": "8"
+        },
+        "edge_gap_mm": 18.619,
+        "limit_mm": 5,
+        "manhattan_estimate_mm": 27.302,
+        "manhattan_limit_mm": 8
+      }
+    },
+    {
+      "rule": "P-04",
+      "code": "P04_PROXIMITY_TOO_FAR",
+      "msg": "R8_to_U1_IO8: 18.398mm > 5mm",
+      "priority": "L1_electrical",
+      "severity": "ERROR",
+      "refs": [
+        "R8",
+        "U1"
+      ],
+      "detail": {
+        "id": "R8_to_U1_IO8",
+        "class": "strap_pullup",
+        "from": {
+          "ref": "R8",
+          "pin": "2"
+        },
+        "to": {
+          "ref": "U1",
+          "pin": "7"
+        },
+        "edge_gap_mm": 18.398,
+        "limit_mm": 5,
+        "manhattan_estimate_mm": 23.404,
+        "manhattan_limit_mm": 8
+      }
+    },
+    {
+      "rule": "P-04",
+      "code": "P04_PROXIMITY_TOO_FAR",
+      "msg": "R9_to_U1_IO2: 25.823mm > 5mm",
+      "priority": "L1_electrical",
+      "severity": "ERROR",
+      "refs": [
+        "R9",
+        "U1"
+      ],
+      "detail": {
+        "id": "R9_to_U1_IO2",
+        "class": "strap_pullup",
+        "from": {
+          "ref": "R9",
+          "pin": "2"
+        },
+        "to": {
+          "ref": "U1",
+          "pin": "16"
+        },
+        "edge_gap_mm": 25.823,
+        "limit_mm": 5,
+        "manhattan_estimate_mm": 35.598,
+        "manhattan_limit_mm": 8
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_SILK_OVERLAPS_PAD",
+      "msg": "text \"C2\" overlaps pad U2.4",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "refs": [
+        "C2",
+        "U2"
+      ],
+      "detail": {
+        "text": "C2",
+        "key": "Designator",
+        "ref": "C2",
+        "padRef": "U2",
+        "pad": "4",
+        "box": [
+          8.307,
+          29.668,
+          9.45,
+          31.04
+        ],
+        "padBbox": [
+          8.5611,
+          27.1996,
+          10.9004,
+          30.7988
+        ]
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_SILK_OVERLAPS_PAD",
+      "msg": "text \"C5\" overlaps pad U1.4",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "refs": [
+        "C5",
+        "U1"
+      ],
+      "detail": {
+        "text": "C5",
+        "key": "Designator",
+        "ref": "C5",
+        "padRef": "U1",
+        "pad": "4",
+        "box": [
+          2.607,
+          46.168,
+          3.75,
+          47.54
+        ],
+        "padBbox": [
+          2.9502,
+          46.8986,
+          4.9492,
+          47.8993
+        ]
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_SILK_OVERLAPS_PAD",
+      "msg": "text \"C5\" overlaps pad U1.5",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "refs": [
+        "C5",
+        "U1"
+      ],
+      "detail": {
+        "text": "C5",
+        "key": "Designator",
+        "ref": "C5",
+        "padRef": "U1",
+        "pad": "5",
+        "box": [
+          2.607,
+          46.168,
+          3.75,
+          47.54
+        ],
+        "padBbox": [
+          2.9502,
+          45.4,
+          4.9492,
+          46.4007
+        ]
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_SILK_OVERLAPS_PAD",
+      "msg": "text \"C6\" overlaps pad U1.1",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "refs": [
+        "C6",
+        "U1"
+      ],
+      "detail": {
+        "text": "C6",
+        "key": "Designator",
+        "ref": "C6",
+        "padRef": "U1",
+        "pad": "1",
+        "box": [
+          2.464,
+          50.145,
+          3.607,
+          51.517
+        ],
+        "padBbox": [
+          2.9502,
+          51.3994,
+          4.9492,
+          52.4002
+        ]
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_SILK_OVERLAPS_PAD",
+      "msg": "text \"C6\" overlaps pad U1.2",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "refs": [
+        "C6",
+        "U1"
+      ],
+      "detail": {
+        "text": "C6",
+        "key": "Designator",
+        "ref": "C6",
+        "padRef": "U1",
+        "pad": "2",
+        "box": [
+          2.464,
+          50.145,
+          3.607,
+          51.517
+        ],
+        "padBbox": [
+          2.9502,
+          49.9008,
+          4.9492,
+          50.9016
+        ]
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_SILK_OVERLAPS_PAD",
+      "msg": "text \"R3\" overlaps pad U1.14",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "refs": [
+        "R3",
+        "U1"
+      ],
+      "detail": {
+        "text": "R3",
+        "key": "Designator",
+        "ref": "R3",
+        "padRef": "U1",
+        "pad": "14",
+        "box": [
+          21.743,
+          45.239,
+          22.886,
+          46.61
+        ],
+        "padBbox": [
+          20.4508,
+          45.4,
+          22.4498,
+          46.4007
+        ]
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_SILK_OVERLAPS_PAD",
+      "msg": "text \"R4\" overlaps pad U1.12",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "refs": [
+        "R4",
+        "U1"
+      ],
+      "detail": {
+        "text": "R4",
+        "key": "Designator",
+        "ref": "R4",
+        "padRef": "U1",
+        "pad": "12",
+        "box": [
+          21.743,
+          42.339,
+          22.886,
+          43.71
+        ],
+        "padBbox": [
+          20.4508,
+          42.4002,
+          22.4498,
+          43.401
+        ]
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_SILK_OVERLAPS_PAD",
+      "msg": "text \"SW1\" overlaps pad J2.1",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "refs": [
+        "SW1",
+        "J2"
+      ],
+      "detail": {
+        "text": "SW1",
+        "key": "Designator",
+        "ref": "SW1",
+        "padRef": "J2",
+        "pad": "1",
+        "box": [
+          4.5,
+          12.604,
+          6.557,
+          13.747
+        ],
+        "padBbox": [
+          4.2926,
+          12.7216,
+          5.8674,
+          14.4208
+        ]
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_SILK_OUTSIDE_BOARD",
+      "msg": "text U1 (attribute) outside board",
+      "priority": "L3_readability",
+      "severity": "ERROR",
+      "refs": [
+        "U1"
+      ],
+      "detail": {
+        "box": [
+          2.421,
+          59.23,
+          3.793,
+          60.373
+        ],
+        "text": {
+          "id": "b82ec9467e400433e85",
+          "parent": "b82ec9467e400433",
+          "ref": "U1",
+          "key": "Designator",
+          "text": "U1",
+          "x": 2.4211,
+          "y": 59.2295,
+          "fontSize": 1.143,
+          "alignMode": 3,
+          "rotation": 0,
+          "visible": true,
+          "layer": 3,
+          "rawParentId": "b82ec9467e400433",
+          "kind": "attribute"
+        }
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTER_TOO_SPREAD",
+      "msg": "cluster reset_boot radius 9.192mm > 8mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "SW1",
+        "SW2",
+        "R7",
+        "C7",
+        "R10"
+      ],
+      "detail": {
+        "cluster": "reset_boot",
+        "radius": 9.192,
+        "limit": 8
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTERS_TOO_CLOSE",
+      "msg": "clusters ldo/reset_boot centroid 13.844mm < 17.278mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "U2",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "SW1",
+        "SW2",
+        "R7",
+        "C7",
+        "R10"
+      ],
+      "detail": {
+        "a": "ldo",
+        "b": "reset_boot",
+        "centroid_distance_mm": 13.844,
+        "required_mm": 17.278
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTERS_TOO_CLOSE",
+      "msg": "clusters ldo/strapping centroid 7.993mm < 9.436mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "U2",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "R8",
+        "R9"
+      ],
+      "detail": {
+        "a": "ldo",
+        "b": "strapping",
+        "centroid_distance_mm": 7.993,
+        "required_mm": 9.436
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTERS_TOO_CLOSE",
+      "msg": "clusters ldo/headers centroid 4.732mm < 15.792mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "U2",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "J2",
+        "J3"
+      ],
+      "detail": {
+        "a": "ldo",
+        "b": "headers",
+        "centroid_distance_mm": 4.732,
+        "required_mm": 15.792
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTERS_TOO_CLOSE",
+      "msg": "clusters usb/reset_boot centroid 13.076mm < 17.597mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "J1",
+        "R1",
+        "R2",
+        "SW1",
+        "SW2",
+        "R7",
+        "C7",
+        "R10"
+      ],
+      "detail": {
+        "a": "usb",
+        "b": "reset_boot",
+        "centroid_distance_mm": 13.076,
+        "required_mm": 17.597
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTERS_TOO_CLOSE",
+      "msg": "clusters reset_boot/indicator centroid 2.213mm < 13.285mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "SW1",
+        "SW2",
+        "R7",
+        "C7",
+        "R10",
+        "R5",
+        "LED1",
+        "R6",
+        "LED2"
+      ],
+      "detail": {
+        "a": "reset_boot",
+        "b": "indicator",
+        "centroid_distance_mm": 2.213,
+        "required_mm": 13.285
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTERS_TOO_CLOSE",
+      "msg": "clusters reset_boot/strapping centroid 7.03mm < 12.542mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "SW1",
+        "SW2",
+        "R7",
+        "C7",
+        "R10",
+        "R8",
+        "R9"
+      ],
+      "detail": {
+        "a": "reset_boot",
+        "b": "strapping",
+        "centroid_distance_mm": 7.03,
+        "required_mm": 12.542
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTERS_TOO_CLOSE",
+      "msg": "clusters reset_boot/headers centroid 9.181mm < 18.898mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "SW1",
+        "SW2",
+        "R7",
+        "C7",
+        "R10",
+        "J2",
+        "J3"
+      ],
+      "detail": {
+        "a": "reset_boot",
+        "b": "headers",
+        "centroid_distance_mm": 9.181,
+        "required_mm": 18.898
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTERS_TOO_CLOSE",
+      "msg": "clusters indicator/headers centroid 10.112mm < 11.799mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "R5",
+        "LED1",
+        "R6",
+        "LED2",
+        "J2",
+        "J3"
+      ],
+      "detail": {
+        "a": "indicator",
+        "b": "headers",
+        "centroid_distance_mm": 10.112,
+        "required_mm": 11.799
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTERS_TOO_CLOSE",
+      "msg": "clusters strapping/headers centroid 4.511mm < 11.056mm",
+      "priority": "L4_aesthetics",
+      "severity": "WARN",
+      "refs": [
+        "R8",
+        "R9",
+        "J2",
+        "J3"
+      ],
+      "detail": {
+        "a": "strapping",
+        "b": "headers",
+        "centroid_distance_mm": 4.511,
+        "required_mm": 11.056
+      }
+    },
+    {
+      "rule": "P-03",
+      "code": "P03_INTERACTIVE_TOO_FAR_FROM_EDGE",
+      "msg": "SW2 (button) 8.8mm from edge > 8.467mm",
+      "priority": "L2_usability",
+      "severity": "WARN",
+      "refs": [
+        "SW2"
+      ],
+      "detail": {
+        "ref": "SW2",
+        "kind": "button",
+        "edge_distance_mm": 8.8,
+        "edge_max_mm": 8.467,
+        "visibility": "two_d_only"
+      }
+    },
+    {
+      "rule": "P-03",
+      "code": "P03_INTERACTIVE_TOO_FAR_FROM_EDGE",
+      "msg": "LED1 (indicator) 10.2mm from edge > 8.467mm",
+      "priority": "L2_usability",
+      "severity": "WARN",
+      "refs": [
+        "LED1"
+      ],
+      "detail": {
+        "ref": "LED1",
+        "kind": "indicator",
+        "edge_distance_mm": 10.2,
+        "edge_max_mm": 8.467,
+        "visibility": "two_d_only"
+      }
+    },
+    {
+      "rule": "P-03",
+      "code": "P03_INTERACTIVE_TOO_FAR_FROM_EDGE",
+      "msg": "LED2 (indicator) 10.2mm from edge > 8.467mm",
+      "priority": "L2_usability",
+      "severity": "WARN",
+      "refs": [
+        "LED2"
+      ],
+      "detail": {
+        "ref": "LED2",
+        "kind": "indicator",
+        "edge_distance_mm": 10.2,
+        "edge_max_mm": 8.467,
+        "visibility": "two_d_only"
+      }
+    },
+    {
+      "rule": "P-05",
+      "code": "P05_TEXT_OVERLAPS_TEXT",
+      "msg": "text \"C4\" overlaps \"U2\"",
+      "priority": "L3_readability",
+      "severity": "WARN",
+      "refs": [
+        "C4",
+        "U2"
+      ],
+      "detail": {
+        "a": "C4",
+        "b": "U2"
+      }
+    }
+  ],
+  "infos": [
+    {
+      "rule": "P-01",
+      "code": "P01_HEADER_BAND_OK",
+      "msg": "J2 edge band 4.293mm >= 1.7mm",
+      "detail": {
+        "ref": "J2",
+        "side": "left",
+        "distance_mm": 4.293,
+        "mode": "names",
+        "text_height_mm": 1,
+        "min_mm": 1.7,
+        "max_mm": null
+      }
+    },
+    {
+      "rule": "P-01",
+      "code": "P01_HEADER_BAND_OK",
+      "msg": "J3 edge band 4.329mm >= 1.7mm",
+      "detail": {
+        "ref": "J3",
+        "side": "right",
+        "distance_mm": 4.329,
+        "mode": "names",
+        "text_height_mm": 1,
+        "min_mm": 1.7,
+        "max_mm": null
+      }
+    },
+    {
+      "rule": "P-01b",
+      "code": "P01B_ROW_PITCH_OK",
+      "msg": "row pitch 15.24mm within 15.24±0.2mm",
+      "detail": {
+        "refs": [
+          "J2",
+          "J3"
+        ],
+        "row_pitch_mm": 15.24,
+        "target_mm": 15.24,
+        "tolerance_mm": 0.2,
+        "required": true
+      }
+    },
+    {
+      "rule": "P-02",
+      "code": "P02_CLUSTER_SUMMARY",
+      "msg": "cluster summary computed",
+      "detail": {
+        "clusters": [
+          {
+            "id": "ldo",
+            "kind": "power",
+            "refs": [
+              "U2",
+              "C1",
+              "C2",
+              "C3",
+              "C4"
+            ],
+            "cx": 12.56,
+            "cy": 30.88,
+            "radius": 6.086,
+            "limit": 10
+          },
+          {
+            "id": "usb",
+            "kind": "small",
+            "refs": [
+              "J1",
+              "R1",
+              "R2"
+            ],
+            "cx": 12.7,
+            "cy": 4.15,
+            "radius": 6.405,
+            "limit": 8
+          },
+          {
+            "id": "mcu",
+            "kind": "small",
+            "refs": [
+              "U1",
+              "C5",
+              "C6"
+            ],
+            "cx": 5.233,
+            "cy": 47.133,
+            "radius": 7.568,
+            "limit": 8
+          },
+          {
+            "id": "reset_boot",
+            "kind": "small",
+            "refs": [
+              "SW1",
+              "SW2",
+              "R7",
+              "C7",
+              "R10"
+            ],
+            "cx": 11.04,
+            "cy": 17.12,
+            "radius": 9.192,
+            "limit": 8
+          },
+          {
+            "id": "indicator",
+            "kind": "small",
+            "refs": [
+              "R5",
+              "LED1",
+              "R6",
+              "LED2"
+            ],
+            "cx": 8.85,
+            "cy": 16.8,
+            "radius": 2.093,
+            "limit": 8
+          },
+          {
+            "id": "strapping",
+            "kind": "small",
+            "refs": [
+              "R8",
+              "R9"
+            ],
+            "cx": 8.85,
+            "cy": 23.8,
+            "radius": 1.35,
+            "limit": 8
+          },
+          {
+            "id": "headers",
+            "kind": "small",
+            "refs": [
+              "J2",
+              "J3"
+            ],
+            "cx": 12.7,
+            "cy": 26.15,
+            "radius": 7.706,
+            "limit": 8
+          },
+          {
+            "id": "usb_series",
+            "kind": "small",
+            "refs": [
+              "R3",
+              "R4"
+            ],
+            "cx": 23.75,
+            "cy": 45.25,
+            "radius": 1.45,
+            "limit": 8
+          }
+        ]
+      }
+    },
+    {
+      "rule": "P-03",
+      "code": "P03_INTERACTIVE_EDGE_OK",
+      "msg": "SW1 (button) 8mm from edge <= 8.467mm",
+      "detail": {
+        "ref": "SW1",
+        "kind": "button",
+        "edge_distance_mm": 8,
+        "edge_max_mm": 8.467,
+        "visibility": "two_d_only"
+      }
+    },
+    {
+      "rule": "P-04",
+      "code": "P04_RELATION_SUMMARY",
+      "msg": "all proximity relationships measured",
+      "detail": {
+        "relations": [
+          {
+            "id": "C6_to_U1_3V3",
+            "class": "decoupling_hf",
+            "from": {
+              "ref": "C6",
+              "pin": "1"
+            },
+            "to": {
+              "ref": "U1",
+              "pin": "1"
+            },
+            "edge_gap_mm": 1.078,
+            "limit_mm": 2,
+            "manhattan_estimate_mm": 3.647,
+            "manhattan_limit_mm": 3
+          },
+          {
+            "id": "C5_to_U1_3V3",
+            "class": "decoupling_bulk",
+            "from": {
+              "ref": "C5",
+              "pin": "1"
+            },
+            "to": {
+              "ref": "U1",
+              "pin": "1"
+            },
+            "edge_gap_mm": 4.29,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 7.849,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "C3_to_U2_VIN",
+            "class": "decoupling_hf",
+            "from": {
+              "ref": "C3",
+              "pin": "1"
+            },
+            "to": {
+              "ref": "U2",
+              "pin": "3"
+            },
+            "edge_gap_mm": 0.481,
+            "limit_mm": 2,
+            "manhattan_estimate_mm": 2.131,
+            "manhattan_limit_mm": 3
+          },
+          {
+            "id": "C1_to_U2_VIN",
+            "class": "decoupling_bulk",
+            "from": {
+              "ref": "C1",
+              "pin": "1"
+            },
+            "to": {
+              "ref": "U2",
+              "pin": "3"
+            },
+            "edge_gap_mm": 2.293,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 5.73,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "C4_to_U2_VOUT",
+            "class": "decoupling_hf",
+            "from": {
+              "ref": "C4",
+              "pin": "1"
+            },
+            "to": {
+              "ref": "U2",
+              "pin": "2"
+            },
+            "edge_gap_mm": 7.334,
+            "limit_mm": 2,
+            "manhattan_estimate_mm": 12.169,
+            "manhattan_limit_mm": 3
+          },
+          {
+            "id": "C2_to_U2_VOUT",
+            "class": "decoupling_bulk",
+            "from": {
+              "ref": "C2",
+              "pin": "1"
+            },
+            "to": {
+              "ref": "U2",
+              "pin": "2"
+            },
+            "edge_gap_mm": 6.514,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 9.469,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "R3_to_U1_DP",
+            "class": "usb_series_r",
+            "from": {
+              "ref": "R3",
+              "pin": "2"
+            },
+            "to": {
+              "ref": "U1",
+              "pin": "14"
+            },
+            "edge_gap_mm": 1.089,
+            "limit_mm": 3,
+            "manhattan_estimate_mm": 3.851,
+            "manhattan_limit_mm": 5
+          },
+          {
+            "id": "R4_to_U1_DM",
+            "class": "usb_series_r",
+            "from": {
+              "ref": "R4",
+              "pin": "2"
+            },
+            "to": {
+              "ref": "U1",
+              "pin": "13"
+            },
+            "edge_gap_mm": 0.895,
+            "limit_mm": 3,
+            "manhattan_estimate_mm": 2.454,
+            "manhattan_limit_mm": 5
+          },
+          {
+            "id": "R1_to_J1_CC1",
+            "class": "cc_pulldown",
+            "from": {
+              "ref": "R1",
+              "pin": "1"
+            },
+            "to": {
+              "ref": "J1",
+              "pin": "A5"
+            },
+            "edge_gap_mm": 4.794,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 7.518,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "R2_to_J1_CC2",
+            "class": "cc_pulldown",
+            "from": {
+              "ref": "R2",
+              "pin": "1"
+            },
+            "to": {
+              "ref": "J1",
+              "pin": "B5"
+            },
+            "edge_gap_mm": 4.317,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 7.018,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "C7_to_U1_EN",
+            "class": "en_rc",
+            "from": {
+              "ref": "C7",
+              "pin": "1"
+            },
+            "to": {
+              "ref": "U1",
+              "pin": "2"
+            },
+            "edge_gap_mm": 28.654,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 34.851,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "R7_to_U1_EN",
+            "class": "en_rc",
+            "from": {
+              "ref": "R7",
+              "pin": "2"
+            },
+            "to": {
+              "ref": "U1",
+              "pin": "2"
+            },
+            "edge_gap_mm": 28.517,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 33.604,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "R10_to_U1_IO9",
+            "class": "strap_pullup",
+            "from": {
+              "ref": "R10",
+              "pin": "2"
+            },
+            "to": {
+              "ref": "U1",
+              "pin": "8"
+            },
+            "edge_gap_mm": 18.619,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 27.302,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "R8_to_U1_IO8",
+            "class": "strap_pullup",
+            "from": {
+              "ref": "R8",
+              "pin": "2"
+            },
+            "to": {
+              "ref": "U1",
+              "pin": "7"
+            },
+            "edge_gap_mm": 18.398,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 23.404,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "R9_to_U1_IO2",
+            "class": "strap_pullup",
+            "from": {
+              "ref": "R9",
+              "pin": "2"
+            },
+            "to": {
+              "ref": "U1",
+              "pin": "16"
+            },
+            "edge_gap_mm": 25.823,
+            "limit_mm": 5,
+            "manhattan_estimate_mm": 35.598,
+            "manhattan_limit_mm": 8
+          },
+          {
+            "id": "R5_to_LED1",
+            "class": "led_series_r",
+            "from": {
+              "ref": "R5",
+              "pin": "2"
+            },
+            "to": {
+              "ref": "LED1",
+              "pin": "2"
+            },
+            "edge_gap_mm": 0.395,
+            "limit_mm": 3,
+            "manhattan_estimate_mm": 1.199,
+            "manhattan_limit_mm": 5
+          },
+          {
+            "id": "R6_to_LED2",
+            "class": "led_series_r",
+            "from": {
+              "ref": "R6",
+              "pin": "2"
+            },
+            "to": {
+              "ref": "LED2",
+              "pin": "1"
+            },
+            "edge_gap_mm": 1.894,
+            "limit_mm": 3,
+            "manhattan_estimate_mm": 2.698,
+            "manhattan_limit_mm": 5
+          }
+        ]
+      }
+    }
+  ],
+  "waived": [],
+  "rejected_waivers": [],
+  "decisions": [
+    {
+      "id": "D-01",
+      "rule_a": "P-01",
+      "rule_b": "P-01b",
+      "winner": "P-01b",
+      "reason": "C-01 声明必须跨插面包板；L2 排距 15.24mm 优先于 L3 排针贴边；两排仅可同向平移。",
+      "priority_order": [
+        "L0_mechanical",
+        "L1_electrical",
+        "L2_usability",
+        "L3_readability",
+        "L4_aesthetics"
+      ],
+      "winner_priority": "L2_usability",
+      "applicable_findings": {
+        "rule_a": 2,
+        "rule_b": 1,
+        "winner": 1
+      },
+      "date": "2026-12-20",
+      "source": "pcb-placement-rules.yaml",
+      "valid": true
+    },
+    {
+      "id": "D-02",
+      "rule_a": "P-04",
+      "rule_b": "P-02",
+      "winner": "P-04",
+      "reason": "L1 电气邻近优先于 L4 簇美观；去耦先靠近目标脚。",
+      "priority_order": [
+        "L0_mechanical",
+        "L1_electrical",
+        "L2_usability",
+        "L3_readability",
+        "L4_aesthetics"
+      ],
+      "winner_priority": "L1_electrical",
+      "applicable_findings": {
+        "rule_a": 8,
+        "rule_b": 11,
+        "winner": 8
+      },
+      "date": "2026-12-20",
+      "source": "pcb-placement-rules.yaml",
+      "valid": true
+    },
+    {
+      "id": "D-03",
+      "rule_a": "P-05",
+      "rule_b": "P-01",
+      "winner": "P-05",
+      "reason": "先保焊盘丝印净空；空间不足时降字高（记录）或移背面，不牺牲焊盘。",
+      "priority_order": [
+        "L0_mechanical",
+        "L1_electrical",
+        "L2_usability",
+        "L3_readability",
+        "L4_aesthetics"
+      ],
+      "winner_priority": "L3_readability",
+      "applicable_findings": {
+        "rule_a": 10,
+        "rule_b": 2,
+        "winner": 10
+      },
+      "date": "2026-12-20",
+      "source": "pcb-placement-rules.yaml",
+      "valid": true
+    }
+  ],
+  "rules_version": 3,
+  "rules_kind": "lceda-pcb-placement-rules",
+  "spec_version": "g4a-v1",
+  "snapshot_source": "eda-readback",
+  "counts": {
+    "errors": 16,
+    "warnings": 14,
+    "infos": 6,
+    "waived": 0,
+    "decisions": 3
+  },
+  "by_error_code": {
+    "P04_PROXIMITY_TOO_FAR": 7,
+    "P05_SILK_OVERLAPS_PAD": 8,
+    "P05_SILK_OUTSIDE_BOARD": 1
+  }
+}

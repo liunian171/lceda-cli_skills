@@ -742,3 +742,155 @@ netMap 逐键差异: 0
 - `scripts/build/gen_esp32c3_minimal.py`：E42 布局（c12 GND 居中、c21 C5@120/C6@160,y=265 + 母线/中点 GND、c22 SW 2/4 入网 + EN/IO9 同构 + GND@(200,560)/(200,660)、c33 标签 (270,560)）；`esp32c3-annotate-pages.js` 文本同步；`clusters/`、`expected-netmap.json`、`plan-summary.json`、`apply/*` 已重生成；`design/backups/esp32c3-pre-e42/` 为整改前备份。
 - `scripts/audit/esp32c3_e41_audit.py`：`EXPECTED_NC` 更新为 `J1.A8,J1.B8,SW1.1,SW1.3,SW2.1,SW2.3`（E42 后）。`esp32c3_l079_audit.py`：`VALUE_TEXT_HIDDEN` 只判 `={Value}`（`={Manufacturer Part}` 允许隐藏）。
 - `design/esp32c3-minimal/evidence/e42-final/`：终态 snapshot-P1..P4、wire-audit/graph/coincide P1–P3、accept-P1..P3、e42-audit、l079-after-audit；`shots/e42-P1..P4.png` 渲染图。
+
+
+### E46（L-088）新增/更新脚本
+
+| 脚本 | 用途与验收 |
+|---|---|
+| `scripts/lib/pcb_rules_to_json.py` | 把 canonical `rules/pcb-placement-rules.yaml` 生成 `rules/pcb-placement-rules.json`（Node/EDA 无 YAML 依赖）；Python 回归断言二者等价。 |
+| `scripts/lib/pcb-preflight.js` | **PCB 摆放纯函数断言库**：L0 板内/天线 keepout + P-01/P-01b/P-02/P-03(2D)/P-04/P-05 + `estimateTextBox`/`resolveConflicts`/`applyWaivers`；不依赖 EDA。输入 `placement-spec + geometry-snapshot + rules JSON`，返回 errors/warnings/infos/waived/rejected/decisions。 |
+| `scripts/lib/pcb-preflight.test.cjs` | Node 负例/权限/基线回归：真实 v1→`ok:false`（P-04 7 + P-05 9），真实 v2 actual→`ok:true`（0 ERROR，15 条 P-02 L4 WARN）；P-01/P-01b/L0/P-04/P-05 负例；L1 AI waiver 被拒、user 可用；L3 AI 需 reason+evidence。命令 `node scripts/lib/pcb-preflight.test.cjs` → PASS。 |
+| `scripts/lib/pcb_plan_snapshot.py` | 离线从 spec + `02-imported-geometry.json` + holes 生成 planned geometry snapshot（mm；按器件 rot 旋转局部焊盘并交换 90/270 的矩形宽高）；用于写前预判/负例；**不替代 EDA actual readback**。 |
+| `scripts/build/esp32c3-pcb-g4a-v2-apply.src.js` + `scripts/build/gen_esp32c3_pcb_g4a_v2_apply.py` → `scripts/build/esp32c3-pcb-g4a-v2-apply.js` | **G4a-v2 唯一 apply**（生成式内联 spec/planned snapshot/rules/preflight）：先 preflight（不通过 return 不写）→ guard 当前 PCB/26 件/4层/1板框/2机械/4孔 → 写入 spec 的 26 器件坐标/旋转 → 隐藏所有可见属性文字 → save/回读。输出 `design/pcb-g4a/19-g4a-v2-apply-result.json`。 |
+| `tests/test_pcb_placement_rules.py` | Python 回归 10 tests：YAML==JSON、C-01~C-04 冻结、v1/v2 JSON schema、实际几何重叠/间距/边/孔、v1/v2 preflight、PCB netmap 25/97/26 diff0、调用 Node tests、apply 结果、规范标题 v0.3。 |
+| `scripts/audit/pcb-snapshot-probe.js`（只读探针，`lceda-pro invoke --code-file`） | 从 EDA 实际回读 pads(x/y/rot/pad shape)、attrs、strings、holes → mm geometry snapshot；**坑：按 `p.rot` 交换 90/270 的 w/h**。产出 `design/pcb-g4a/geometry-snapshot-v1.json` / `geometry-snapshot-v2-actual.json`。 |
+
+E46 证据/规则：`rules/pcb-placement-rules.{yaml,json}`、`schemas/pcb-placement-spec.schema.json`、`design/pcb-g4a/{placement-spec-v1,placement-spec-v2,geometry-snapshot-v2-planned,geometry-snapshot-v2-actual,preflight-v1,preflight-v2-actual,19-g4a-v2-apply-result,20-pcb-netmap-v2,21-drc-after-v2,22-v2-geometry-audit}.json`、截图 `23/24`。状态：E46 完成至 G4a-v2 仅摆放；G4b/真实丝印/E45 叠层未开始。
+
+
+### L-089 新增只读审计脚本
+
+| 脚本 | 用途 |
+|---|---|
+| `scripts/audit/pcb-footprint-silk-audit.py` | 只读解析 `.epcb2` 嵌入 FOOTPRINT 的 Top Silk layerId=3 POLY（L/ARC/CIRCLE），按器件 x/y/angle 转 mm，算丝印墨迹（中心线±线宽/2）到实际焊盘 AABB 的净距及不同器件丝印互压；输出 `design/pcb-g4a/29-footprint-silk-audit.json`。当前：36 组丝印×它件焊盘重叠、225 段对不同器件丝印互压（13 对归属器件）。不替代 P-05b 正式断言；待用户确认阈值/规则后接入 preflight。 |
+
+
+| `scripts/audit/pcb-interface-clearance.py` | L-091 方向性接口试算：读 `29-footprint-silk-audit.json` 的 silkSegments + 实际 geometry snapshot；按接近轴投影带内最外侧材料选 silk-silk / silk-pad / pad-pad；输出 `design/pcb-g4a/30-interface-clearance-v2.json`。当前 325 对：23 ERROR（15 silk-silk +8 silk-pad），0 WARN，302 green（阈值0.15/0.20，YAML P-05b provisional）。尚未接入 preflight。 |
+
+
+### L-092 新增/更新（G4a-v3 重排）
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/build/esp32c3-pcb-g4a-v3-apply.src.js` + `gen_esp32c3_pcb_g4a_v3_apply.py` → `esp32c3-pcb-g4a-v3-apply.js` | G4a-v3 唯一 apply（生成式内联 v3 spec/planned snapshot/preflight/rules）；写前备份 `design/backups/esp32c3-pre-pcb-g4a-v3/`；实际结果 `design/pcb-g4a/31-g4a-v3-apply-result.json`。 |
+| `design/pcb-g4a/32-footprint-silk-v3.json`、`33-interface-clearance-v3.json` | G4a-v3 实际回读的封装丝印与方向性 P-05b（0.15/0.20）审计：ERROR0/WARN12/绿区313；v2的23 ERROR 清零。 |
+| `design/pcb-g4a/34-preflight-v3-actual.json`、`35-pcb-netmap-v3.json`、`36-v3-geometry-audit.json`、`37-drc-after-v3.json`、`38/39` 截图 | v3实际preflight（0 ERROR/18 WARN）、网表diff0、焊盘最小间距0.399/边0.305/孔≥1.759、严格DRC仅105未连、真实GUI。 |
+| `rules/pcb-placement-rules.yaml/json` | 新增 `P-06`（L2b_placement_density，WARN/优化目标）与 `priority_order` 的 L2b 层；P-05b仍 provisional trial。 |
+
+
+### L-095~L-097 新增（PCB 经验/丝印脚本）
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/build/esp32c3-pcb-passive-silk-markers.js` | 项目库 C0603/C0805/R0603 丝印标记 profile：电容竖短线（0603 16mil/3mil、0805 20mil/4mil）、电阻横短线（0603 16mil/3mil）；可重复执行的后读校验脚本。 |
+| `scripts/build/esp32c3-pcb-g4a-v4-footprint-trim.js` | 最初把被动器件完整外框裁成中心 tick 的历史脚本（保留作可追溯）。 |
+| `docs/cli-playbook.md` P96 | `openInEditor→getDocumentSource→updateDocumentSource` 的项目库封装改法、墓碑行坑、标记坐标/单位与新脚本说明。 |
+| `docs/log.md` L-094~L-097 | A-plan 对称布局、孔位、阻容丝印形状、随封装增长参数与9P原理图器件定位。 |
+
+
+### L-099 更新（G4a-v5 收尾）
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/audit/pcb-snapshot-probe.js` | 修正 ELLIPSE/OVAL 焊盘 mm/mil 混合单位与 pin.rotation 宽高交换；旧 v2–v4 证据保留历史。 |
+| `design/pcb-g4a/60…69`、`placement-spec-v5.json`、`geometry-snapshot-v5-actual.json` | G4a-v5 实际证据：9+9 排针、49.8mm 板高、机械轮廓下移、P-05b 全绿 325、preflight 0err/22warn、几何审计、网表、DRC、原理图 DRC、GUI 截图。 |
+| `design/esp32c3-minimal/expected-netmap-v5.json` | 排针功能迁移后的期望网表（25网/97连接；J2.10=IO5→J3.2）。 |
+| `docs/cli-playbook.md` P97 | 板框 IPCB_Polygon 修改、快照探针单位/旋转坑、9+9 导入手顺。 |
+
+
+### L-100 新增（G4b 布线启动）
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/build/esp32c3-pcb-g4b-route-usb.js` | Tier1 USB/CC 六网手工布线脚本（32段0.20mm线+6个Ø0.5/孔0.3过孔；可重跑清空重建）。 |
+| `design/pcb-g4a/70-g4b-usb-route-result.json`、`71-g4b-drc-after-usb.json` | 布线结果与严格DRC：仅91未连接，无间距/尺寸错误。 |
+| `design/pcb-g4a/74-g4b-routing-plan.json` | 布线优先级计划：Tier1 USB/CC已布；Tier2电源/EN；Tier3一般GPIO/UART/LED；Tier4 GND铺铜/地孔。 |
+| `docs/cli-playbook.md` P98 | 走线/过孔API、本板DRC最小间距、viaSize 0.5/0.3、Bottom避TH焊盘/安装孔、优先级与坑。 |
+
+
+### L-114 新增（UNO R3 最小系统板原理图完善，2026-12-22）
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/audit/lcsc-datasheet.py` | 由 LCSC 料号（经 EDA `lib_Device.getByLcscIds` 的 `otherProperty.Datasheet`）或手册页 URL 下载具体料号 PDF，输出 PDF+`index.json`；空链接记 `NO_DATASHEET_LINK` 并回退原厂。用法：`python scripts/audit/lcsc-datasheet.py --lcsc C2687116 --session <sid> --out-dir design/uno-improve/datasheets/lcsc` 或 `--url <page>`。 |
+| `scripts/build/uno-v10-apply-p1.js` | P1 USB/串口：加 F1 PTC + U5 LM66100（CE=VOUT）+ D2 USBLC6 + C10/C11；删 R1/R2、USB_DP/DN 直连 U2.5/6；TX/RX 绿灯 LED3/LED4+R8/R9；C6 Name→={Value}；支持 `resumeAfterDelete` 续建。 |
+| `scripts/build/uno-v10-apply-p2.js` | P2 电源/复位：加 C12 10µF、C13 100nF、D3 1N4148WS；重建 RESET 树（C5.2/R5.1/SW1.1/C13.1/D3.A）；SW1.1=RESET/SW1.3=GND，SW1.2/4 显式 NC；C7/C12/C13 属性修复。 |
+| `scripts/build/uno-v10-apply-p3.js` | P3 主控/排针：C8/C9/C2 改竖直并直连 U1.4/18/20；J2–J5 换 2.54mm 排母（同坐标，J2.1 保留 NC）；加 J7 4P 排母 OLED + R10/R11 4.7k 上拉；TP1–TP6 测试点；标题与 ICSP/TP/J7 注释。 |
+| `scripts/build/uno-v10-annotate.js` | 零网表注释：P1 USB 保护链/TX/RX 含义、P2 C12/C7 说明、P3 OLED 注释位置修正、P4 使用说明（13 条文本）；幂等。 |
+| `design/uno-improve/README.md` / `selection-and-datasheets.md` | 本轮拓扑、变更/验收/未验证项、数据手册依据与 API 实测；`evidence/` 存 live 回读/netMap diff/审计/format validate/渲染，`datasheets/` 存 PDF。 |
+| `docs/cli-playbook.md` P102 / P103 | LCSC 数据手册链路（无 API/SSR/空链接回退/手册救命）；apply 的 projectId 一致性、恢复模式、Text.modify 异步覆盖、TP Name 单独隐藏、wire-audit 隐藏 Global attr 位置等。 |
+
+
+### L-115 补强（UNO R3 画后 7 条可读性反馈，2026-12-22；只读审计 + 规范/断言）
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/lib/preflight.js` 新增导出 | `assertSpecialNetSymbols(labels, flags, opts)`：可见普通 Name 不得承载 +5V/+3V3/GND/VIN 等特殊网 → `POWER_NET_USES_NAME_LABEL`；flag 类型匹配 → `SPECIAL_NET_WRONG_FLAG_TYPE`。`assertWireBodyClearance(segs, comps, opts)`：导线穿过器件本体/pin hull+pad → `WIRE_CROSSES_COMPONENT_BODY`（优先 `bodyBBox`，端点接该器件 pin 的段豁免；缺省代理对连接器耳可能误报）。`assertFrameCentering(points, frame, opts)`：内容 bbox 中心偏移 > max(25,10%×框尺寸) → `FRAME_CONTENT_NOT_CENTERED`。`assertClusterProximity(targets, {maxGap:80})`：从属小件与所服务 anchor pin-hull 间隙 >80 → `COMPONENT_CLUSTER_TOO_FAR`。`assertLocalNetSharedTree(net, localPins, groups, labels)`：本地同网引脚须同一 WIRE 组且恰 1 个可见 Name → `LOCAL_NET_NOT_SHARED_TREE` / `LOCAL_NET_LABEL_COUNT`。`assertDefaultFont` 已有，改为活页全量运行。 |
+| `scripts/lib/preflight.test.cjs` | 新增 L-115 测试（P3 U1 +5V Name 场景、C11×DTR [905,385→965,385] 穿体、U5 CE→VOUT 绕脚豁免、P1 c1 偏上、C10→F1 gap、XTAL1 双独立桩/标签数等）；运行 `node scripts/lib/preflight.test.cjs` → PASS。 |
+| `design/uno-improve/L115-post-drawing-review.md` | 7 条用户反馈 → 规范类别/现有条款/缺口/存量或本轮来源/修复建议的完整映射；`design/uno-improve/evidence/l115-live-probe.json`、`l115-issue-findings.json`、`l115-issue-facts.txt` 为 live 只读实读与机检结果。 |
+| `docs/cli-playbook.md` P104 | 画后活页可读性审计清单：wire-audit/graph/coincide/DRC 0 ≠ 可读性通过；新断言用法/规则名/假阳性说明；修复 8 步（本轮未改图，登记 B-27/E48）。 |
+| `AGENTS.md` 17（修订）、23（新增） | 同网跨主要元件两侧禁止绕半圈（U3 +3V3 反例，U5 CE→VOUT 少连接侧例外）；新增 ㉒~㉘ 七类可读性/簇归属/构图/活页审计规范。 |
+
+### L-116 新增（布局阶段）
+- `scripts/audit/pcb-silk-drill-audit.py`：只读封装丝印墨迹↔TH/NPTH钻孔/槽孔净距审计（0.15 ERROR/0.20绿）；配合 `pcb-footprint-silk-audit.py`、`pcb-interface-clearance.py` 可在布局态发现 F1丝印压J2.5钻孔等 P-05b 漏项。用法见脚本头；本轮证据 `design/esp32c3-pcb-final/layout-final-silk-drill.json`（0 ERROR/4 WARN均J1自身库）。
+
+
+### L-117 / E48 新增（UNO R3 七条画后问题整改，2026-12-22）
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/build/uno-e48-apply.js` | E48 唯一 apply 脚本；args `{page:'P1'|'P2'|'P3'}`（projectId 默认当前工程；若传必须等于当前 UUID）。P1：两框整帧平移、C10→(110,550)、C11(990,305)/C6(1060,305)+延长 +5V 轨、隐藏特殊网 Name、字号归零；P2：c2/c3 平移、拆 U3 +3V3 环绕（U3.2/U3.4/C7.1 就近 Power flag）、C12→(50,430) 直接连 U3.3 +5V 树、U3.1 GND 改道(85,500)、C7 字号归零；P3：晶振 XTAL1/2 本地共享树+分支标签、U1/J2/J5/J6 全部特殊网 netflag、R10/R11→(915,185)/(915,225) rot180 直连 J7+共用 +5V。最终 live 由 live 自身 headless 会话执行三次 `v.ok True/errors []/drc []/save True`。 |
+| `design/uno-improve/E48-remediation-report.md` | E48 执行/验收报告：逐项改动坐标、最终计数、审计、目检、事故与恢复、边界。 |
+| `design/uno-improve/evidence/e48-final-P{1,2,3,4}-{snap,wire-audit,graph,coincide,drc}.json`、`e48-final-P*.png`、`e48-final-P2-u3.png`、`e48-final-P3-crystal.png`、`e48-final-P3-u1-left.png` | live 最终审计与 renderRegion 图像证据；`e48-after-probe.json`/`e48-issue-findings.json` 为新断言结果；`e48-disk-final-files.json` 为落盘哈希/mtime/validate；`e48-visible-reopen-probe.json` 为重开可见窗口只读回读。 |
+| `docs/cli-playbook.md` P105 | 长 invoke 超时/并发 probe 导致内存跨页脏；`lceda-pro stop` + 备份回滚 + live 自身 headless apply；禁止跨路径复制 `.esch2`（path/UUID 绑定）；netflag 不可 modify 需删建；wire 重建方向归一/旧组定位用无序线匹配；居中外扩符号图形与排除注释；flag 放置避让 stub 列。 |
+| `design/snapshots/uno-improve-after-E48-P{1,2,3,4}.json` | E48 后四页四件套快照；对比基线 `uno-improve-before-E48-P*.json`：netMap 逐键等同，四页 DRC 0。 |
+
+### L-118 新增（C10/C7 旗标合并与 Y1 晶振基准布局，2026-12-23）
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/build/uno-l118-apply.js` | L-118 唯一 apply 脚本；args `{page:'P1'|'P2'|'P3'}`。P1：C10→(110,540)，删除独立 VBUS_IN@(75,570)，共享 F1.1 的 Power VBUS_IN@(150,560)（C10.1 110,560—Flag150,560—F1.1 180,560），C10 GND 线 [110,500→110,520]。P2：删除 C7 独立 +3V3@(190,350)，C7.1(150,320)—(210,320)—U3.4(210,460)—共享 Power +3V3@(240,460)，U3.2 左侧 flag 保留。P3：C3→(80,555) rot270、C4→(215,555) rot270（22pF ±15件→pin1上570/pin2下540）；GND flags(80,500)/(215,500) 正下方；XTAL1/XTAL2 水平 rail y570 + 节点上短分支标签@(115,600)/(195,600)。live headless 三次 ok/save/drc[]，10.7/9.0/15.9s。 |
+| `scripts/lib/preflight.js` 新增导出 | `assertCapPowerFlagSharing(caps, groups, opts)`：`CAP_POWER_FLAG_NOT_SHARED` / `CAP_POWER_TARGET_NOT_SHARED`（局部同网电容必须与目标脚同组共享同网 Power flag）；`assertCrystalLoadLayout(items)`：`CRYSTAL_LOAD_CAP_NOT_VERTICAL` / `CRYSTAL_LOAD_GND_NOT_BELOW` / `CRYSTAL_LOAD_NOT_ON_HORIZONTAL_RAIL` / `CRYSTAL_LOAD_ROUTE_NOT_HORIZONTAL` / `CRYSTAL_LABEL_NOT_ON_BRANCH`。 |
+| `scripts/lib/preflight.test.cjs` | 新增 L-118 两组正/反例测试：C10/C7 旧独立旗标判 `CAP_POWER_TARGET_NOT_SHARED`、共享正例 pass；晶振旧横放/ GND 不在下/不同 rail/绕行路径/主干中点标签均命中对应规则、本次基准布局 pass；`node scripts/lib/preflight.test.cjs` PASS。 |
+| `design/uno-improve/L118-wiring-norms-report.md` | L-118 报告：三项改动坐标/近景/验收 + 规范与约束一般化映射（AGENTS 17/18/23 增补、两条新断言、四原则、边界）。 |
+| `design/uno-improve/evidence/l118-*`、`design/snapshots/uno-improve-after-L118-P*.json` | live 最终审计/渲染/落盘哈希/重开可见 probe：`l118-final-P{1,2,3,4}-{snap,wire-audit,graph,coincide,drc}.json`、`l118-final-P1..P4.png`、`l118-final-P1-c10.png`、`l118-final-P2-u3.png`、`l118-final-P3-crystal.png`、`l118-issue-findings.json`、`l118-disk-final-files.json`、`l118-visible-reopen-probe.json`。 |
+| `docs/cli-playbook.md` P106 | 局部同网电容共享唯一 Power 旗标；晶振负载/模拟滤波电容默认竖直 rot270、GND 正下方、上端水平 rail、短分支标签；world pin ±15/±20 偏移陷阱；规范化四条方法与新断言。 |
+
+### L-119 元件对齐
+- `scripts/build/esp32c3-l119-align-pcb.js`：幂等布局脚本（R9.x→23.95、F1.y→24.35），只 modify 后保存，不创建任何走线/过孔/铺铜/文字。
+- `scripts/lib/pcb-preflight.js`：新增 `componentAlignmentCenter` 与 `assertComponentAxisAlignment`；`runPcbPreflight` 消费 placement-spec.alignmentGroups，按 P-09 输出 `P09_COMPONENT_AXIS_ALIGNED` / `P09_COMPONENT_AXIS_MISALIGNED`。示例 `design/pcb-g4a/placement-spec-v7-align.json`。
+
+
+### L-119/L-120 新增（UNO R3 同网局部支路顺序“标识 → 电容 → 目标引脚”，2026-12-23）
+
+> 编号说明：并行 ESP32-C3 任务占用了 L-119 日志号；本项 UNO 工作代码/证据用 `l119` 前缀，日志/playbook 用 L-120/P108。
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/build/uno-l119-apply.js` | L-119 唯一 apply 脚本；args `{page:'P1'|'P2'|'P3'}`；基线 L-118 终态（37/40、28/19、47/84）。P1 C10：VBUS_IN旗标→(75,560) 外侧左，rail `75→110(C10.1)→180(F1.1)`；C1：CH_V3标签→(640,320) 外侧左分支，rail `640,295→665→790`。P2 C7：+3V3旗标→(120,320) 外侧左，树 `120→150(C7.1)→210,320→210,460(U3.4)`；C12：+5V旗标→(35,480) 经(35,450)，树 `35,450→50(C12.1)→75,450→100(U3.3)`+D1.2支路；随后整个 c1 电路（D1/U3/C7/C12、7 flags、7 wires、属性）整体右移+30x 保持框居中（c1内容bbox [65,260,240,500]，P2c1 dx=-7.5/dy=-10 通过）。P3：XTAL1标签分支→外侧左节点(55,570)/标签(55,600)，rail `[55→80(C3.1)→130(Y1.1)]`；XTAL2→外侧右节点(230,570)/标签(230,600)，rail `[170(Y1.2)→215(C4.1)→230]`；C9→(970,515)（pin1@970,535/pin2@970,495，Name@986,470，GND@970,465线[970,465→970,495]），+5V旗标→(1015,515) rot180，树 `900(U1.18)→970(C9.1)→1015,535`+`1015,515→1015,535`；C2 AREF rail `900(U1.20)→1050(C2.1)→1085`，标签移至(1085,555)。`shiftClusterInFrame` 实现在脚本内：netflag 删除重建、wire组删除重建、实际器件move+属性偏移。live headless三次 13.3/33.0/21.7s，均 ok/save/drc[]。 |
+| `scripts/lib/preflight.js` 新增导出 | `assertCapBetweenIdentifierAndPin(items)`：局部同网支路顺序（标识→电容→目标引脚）；错误 `CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN`、`CAP_IDENTIFIER_OR_TARGET_MISSING`；输入 `{net,ref,capPin:{x,y},identifiers:[{kind,name,x,y}],targets:[{ref,pin,x,y}],segs}`；同网图按节点切段后要求存在标识节点与目标脚节点使 capPin 位于两者路径之间且不等于两端。`assertCrystalLoadLayout` 标签分支检查放宽为可挂轨道上电容外侧节点（顺序交新断言）。 |
+| `scripts/lib/preflight.test.cjs` | 新增 L-119 测试组：C10 正例/旧旗标在中间反例、新 Y1 正例/旧标签夹中间反例、新 C12 正例/旧节点中间反例、U1.4基准正例、缺标识/目标负例；`node scripts/lib/preflight.test.cjs` PASS。 |
+| `design/uno-improve/L119-routing-order-report.md` | L-119/L-120 报告：规则定义/基准/例外、8处旧问题→新坐标、P2整簇+30居中、验收、规范补强表、方法坑与边界。 |
+| `design/uno-improve/evidence/l119-*`、`design/snapshots/uno-improve-after-L119-P*.json` | live最终证据：`l119-live-p1..p3.json`、`l119-after-probe.json`、`l119-issue-findings.json`（新态capOrder全0）、`l119-before-findings.json`（旧L-118态抓出8项）、`l119-final-P{1,2,3,4}-{snap,wire-audit,graph,coincide,drc}.json`、`l119-final-P1..P4.png`、`l119-final-P1-c10.png`/`l119-final-P1-c1.png`/`l119-final-P2-u3.png`/`l119-final-P3-crystal.png`/`l119-final-P3-c9c2.png`、`l119-disk-final-files.json`、`l119-visible-reopen-probe.json`。 |
+| `docs/cli-playbook.md` P108 | 规则/反例/基准、最终坐标、落盘坑（异名旗标碰撞、C9 Name、外移后框居中需整簇平移+30、flag/wire重建、crystal断言放宽、旧probe对照）。 |
+
+### L-120 首批受控布线/断言
+- `scripts/build/esp32c3-l120-usb-out-pair.js`：专用 USB_OUT_DIFF 两网相切圆弧生成器（L1、w.20mm、0过孔、幂等、仅自身两网）。
+- `scripts/audit/pcb-route-geometry-audit.py geometry out [--plan plan]`：离线检查纯直线硬直角、圆弧半径、弧线相切、计划允许层/单网内层/过孔上限。`tests/test_pcb_route_geometry_audit.py` 5例；实测首批 geom-audit2 ok/errors0。
+- `design/esp32c3-pcb-final/layer-plan-L120.json`：逐网层分配计划（L1短关键/L2完整GND/L3电源/L4长线与总线）；仅计划，未做内层铺铜。
+
+
+### L-121 USB_IN_DIFF 成对布线
+- `scripts/build/esp32c3-l121-usb-in-diff.js`：仅USB_DP_IN/USB_DM_IN，保留已布USB_OUT；Bottom并行干线x24.20/x24.75、Top入口/保护分支、6显式过孔、DP等长绕线；幂等重跑。
+- 实测几何审计42线25弧6孔全绿；原生DP_IN60.5360mm/DM_IN60.6389mm差.1028mm，DRC仅111未布线ConnectionError，两网无Clearance/DiffPair错误。
+
+
+### L-122 VBUS_FUSED 粗直线（电源入口首段）
+- `scripts/build/esp32c3-l122-vbus-fused.js`：F1.2→D7.2 Top直线w0.50mm、0孔/弧，幂等。实测几何审计ok，DRC仅109未布线ConnectionError；USB_VBUS/EXT_5V/+5V/+3V3仍未布。
+- 圆弧半径规则见 `rules/pcb-routing-rules.yaml corners.radius_policy_L122`、P109：默认新弧.30-.50mm；已有紧空间.18-.32mm对USB Full-Speed够用，受控高速>=3×线宽目标未签核。
+
+
+### L-124 USB_VBUS 外绕布线
+- `scripts/build/esp32c3-l124-usb-vbus.js`：A4/B4向上出线避开J1槽区；Bottom经显式4孔与x7.00主干接D2/F1；B4支路绕行DP_IN底层ESD树（x15.10→y13.20→x8.70→y8.801）。实测55线30弧10孔几何审计ok，原生DRC仅105未布线ConnectionError。
+

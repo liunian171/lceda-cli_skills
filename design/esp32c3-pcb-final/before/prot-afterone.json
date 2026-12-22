@@ -1,0 +1,81 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "rawKeys": [
+    "async",
+    "primitiveType",
+    "primitiveId",
+    "componentType",
+    "x",
+    "y",
+    "subPartName",
+    "rotation",
+    "mirror",
+    "addIntoBom",
+    "addIntoPcb",
+    "net"
+   ],
+   "id": "480e8144e46a344f",
+   "name": "Drawing-Symbol_A4",
+   "comp": {
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "uuid": "3596e7b73dc1e613",
+    "name": "Drawing-Symbol_A4"
+   },
+   "ctype": "sheet",
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "bom": true,
+   "net": "",
+   "pins": []
+  },
+  {
+   "rawKeys": [
+    "async",
+    "primitiveType",
+    "primitiveId",
+    "componentType",
+    "x",
+    "y",
+    "subPartName",
+    "rotation",
+    "mirror",
+    "addIntoBom",
+    "addIntoPcb",
+    "net"
+   ],
+   "id": "c45ab8b1d757f73b",
+   "des": "D?",
+   "name": "PESD5V0S1BL",
+   "comp": {
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "uuid": "eac6b80782fb5081",
+    "name": "PESD5V0S1BL"
+   },
+   "ctype": "part",
+   "x": 120,
+   "y": 580,
+   "rot": 0,
+   "bom": true,
+   "net": "",
+   "pins": [
+    {
+     "n": "1",
+     "name": "1",
+     "x": 100,
+     "y": 580
+    },
+    {
+     "n": "2",
+     "name": "2",
+     "x": 140,
+     "y": 580
+    }
+   ]
+  }
+ ],
+ "logs": [],
+ "durationMs": 1188
+}

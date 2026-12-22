@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-l119-apply",
+  "page": "P2",
+  "ts": "2026-12-22T17:44:24.177Z",
+  "errors": [],
+  "steps": [
+   "P2: +3V3 flag→(120,320): Flag—C7.1(150,320)—(210,320)—(210,460) U3.4; +5V flag→(35,480) via (35,450): Flag—C12.1(50,450)—(75,450)—U3.3(100,450), D1.2 branch via (75,400)-(185,400)-(185,370); then whole c1 circuit shifted +30 x (all coords +30) for frame centering; hiddenNames=7"
+  ],
+  "projectId": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+  "before": {
+   "comps": 28,
+   "wires": 19,
+   "groups": 19
+  },
+  "after": {
+   "comps": 28,
+   "wires": 19,
+   "groups": 19
+  },
+  "drc": [],
+  "save": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 31104
+}

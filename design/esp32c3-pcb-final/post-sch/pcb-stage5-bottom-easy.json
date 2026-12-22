@@ -1,0 +1,59 @@
+{
+ "ok": true,
+ "value": {
+  "routes": [
+   {
+    "net": "EN",
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "EN",
+    "ok": true,
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "net": "EN",
+    "ok": true,
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "net": "IO4",
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "IO10",
+    "ok": true,
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "net": "RXD",
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "TXD",
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   }
+  ],
+  "errors": [],
+  "ok": true,
+  "saved": true,
+  "counts": {
+   "lines": 177,
+   "arcs": 76,
+   "vias": 41
+  }
+ },
+ "logs": [],
+ "durationMs": 15846
+}

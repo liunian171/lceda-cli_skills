@@ -1,0 +1,106 @@
+{
+ "ok": true,
+ "value": {
+  "tag": "uno-v10-apply-p1",
+  "steps": [],
+  "errors": [
+   {
+    "code": "COMP_ADD_FAILED",
+    "detail": "F1 {\"code\":\"PROJECT_NOT_FOUND\",\"message\":\"工程不存在或未打开：dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be\"}"
+   },
+   {
+    "code": "COMP_ADD_FAILED",
+    "detail": "U5 {\"code\":\"PROJECT_NOT_FOUND\",\"message\":\"工程不存在或未打开：dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be\"}"
+   },
+   {
+    "code": "COMP_ADD_FAILED",
+    "detail": "D2 {\"code\":\"PROJECT_NOT_FOUND\",\"message\":\"工程不存在或未打开：dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be\"}"
+   },
+   {
+    "code": "COMP_ADD_FAILED",
+    "detail": "C10 {\"code\":\"PROJECT_NOT_FOUND\",\"message\":\"工程不存在或未打开：dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be\"}"
+   },
+   {
+    "code": "COMP_ADD_FAILED",
+    "detail": "LED3 {\"code\":\"PROJECT_NOT_FOUND\",\"message\":\"工程不存在或未打开：dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be\"}"
+   },
+   {
+    "code": "COMP_ADD_FAILED",
+    "detail": "LED4 {\"code\":\"PROJECT_NOT_FOUND\",\"message\":\"工程不存在或未打开：dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be\"}"
+   },
+   {
+    "code": "COMP_ADD_FAILED",
+    "detail": "R8 {\"code\":\"PROJECT_NOT_FOUND\",\"message\":\"工程不存在或未打开：dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be\"}"
+   },
+   {
+    "code": "COMP_ADD_FAILED",
+    "detail": "R9 {\"code\":\"PROJECT_NOT_FOUND\",\"message\":\"工程不存在或未打开：dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be\"}"
+   },
+   {
+    "code": "COMP_ADD_FAILED",
+    "detail": "C11 {\"code\":\"PROJECT_NOT_FOUND\",\"message\":\"工程不存在或未打开：dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be\"}"
+   },
+   {
+    "code": "NEW_COMP_MISSING",
+    "detail": "F1"
+   },
+   {
+    "code": "NEW_COMP_MISSING",
+    "detail": "U5"
+   },
+   {
+    "code": "NEW_COMP_MISSING",
+    "detail": "D2"
+   },
+   {
+    "code": "NEW_COMP_MISSING",
+    "detail": "C10"
+   },
+   {
+    "code": "NEW_COMP_MISSING",
+    "detail": "LED3"
+   },
+   {
+    "code": "NEW_COMP_MISSING",
+    "detail": "LED4"
+   },
+   {
+    "code": "NEW_COMP_MISSING",
+    "detail": "R8"
+   },
+   {
+    "code": "NEW_COMP_MISSING",
+    "detail": "R9"
+   },
+   {
+    "code": "NEW_COMP_MISSING",
+    "detail": "C11"
+   }
+  ],
+  "warnings": [],
+  "projectId": "dbbd2804007078ce3018b6f0892637b77e004a25ff90a02d667246d1664b69be",
+  "before": {
+   "comps": 20,
+   "wires": 25,
+   "attrs": 582
+  },
+  "drcBefore": [
+   {
+    "type": "warn",
+    "rule": "ATTRMATCHCODE"
+   }
+  ],
+  "mode": "APPLY",
+  "preflight": {
+   "errors": 0,
+   "newSegs": 40,
+   "existingSegs": 24
+  },
+  "delWiresRet": true,
+  "delCompsRet": true,
+  "createdComponents": [],
+  "aborted": "COMPONENT_VERIFY_FAILED"
+ },
+ "logs": [],
+ "durationMs": 18775
+}

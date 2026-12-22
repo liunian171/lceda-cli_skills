@@ -1,0 +1,15 @@
+﻿const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const out={steps:[]}; const page=`394c8e9db00ce82c`;
+const t=await eda.dmt_EditorControl.openDocument(page); await eda.dmt_EditorControl.waitForDocumentReady(t,20000); await eda.dmt_EditorControl.activateDocument(t); await sleep(800);
+const cs=await eda.sch_PrimitiveComponent.getAll(); const j2=cs.find(x=>x.getState_Designator()===`J2`), j3=cs.find(x=>x.getState_Designator()===`J3`); if(!j2||!j3||j2.getState_Component().name!==`PZ254V-11-10P`||j3.getState_Component().name!==`PZ254V-11-08P`)return {ok:false,stage:`guard`,j2:j2?.getState_Component(),j3:j3?.getState_Component()};
+const ws=await eda.sch_PrimitiveWire.getAll(); const wireIds=[]; for(const w of ws){const net=w.getState_Net(); if([`+5V`,`+3V3`,`GND`,`EN`,`IO0`,`IO1`,`IO2`,`IO3`,`IO4`,`IO5`,`IO6`,`IO7`,`IO8`,`IO9`,`IO10`,`RXD`,`TXD`].includes(net)){const l=w.getState_Line(); const isJ2=Math.min(l[0],l[2])===270&&Math.min(l[1],l[3])>=235&&Math.max(l[1],l[3])<=325&&l[0]>270; const isJ3=Math.min(l[0],l[2])===840&&Math.min(l[1],l[3])>=245&&Math.max(l[1],l[3])<=315&&l[0]>840; if(isJ2||isJ3)wireIds.push(w.getState_PrimitiveId());}}
+if(wireIds.length!==18)return {ok:false,stage:`wire-guard`,wireIds};
+const delW=await eda.sch_PrimitiveWire.delete(wireIds); const delC=await eda.sch_PrimitiveComponent.delete([j2.getState_PrimitiveId(),j3.getState_PrimitiveId()]); await sleep(900); out.steps.push({delW,delC,n:wireIds.length});
+const dev=(await eda.lib_Device.search(`PZ254V-11-09P`))[0];
+const n2=await eda.sch_PrimitiveComponent.create({uuid:dev.uuid,libraryUuid:dev.libraryUuid},250,275); const n3=await eda.sch_PrimitiveComponent.create({uuid:dev.uuid,libraryUuid:dev.libraryUuid},820,285); await sleep(900);
+for(const [c,des] of [[n2,`J2`],[n3,`J3`]]){await eda.sch_PrimitiveComponent.modify(c.getState_PrimitiveId(),{rotation:180,designator:des});} await sleep(900);
+const nets2=[`+5V`,`+3V3`,`GND`,`EN`,`IO0`,`IO1`,`IO2`,`IO3`,`IO4`]; const nets3=[`GND`,`IO5`,`IO6`,`IO7`,`IO8`,`IO9`,`IO10`,`RXD`,`TXD`];
+const starts2=[330,360,400,370,370,370,370,370,370]; const starts3=[980,930,930,930,930,930,930,930,930]; const made=[];
+for(let i=0;i<9;i++){const y2=235+10*i; try{const w=await eda.sch_PrimitiveWire.create([starts2[i],y2,270,y2],nets2[i]); made.push({side:`J2`,pin:i+1,net:nets2[i],ok:!!w});}catch(e){made.push({side:`J2`,pin:i+1,net:nets2[i],err:String(e)});} const y3=245+10*i; try{const w=await eda.sch_PrimitiveWire.create([starts3[i],y3,840,y3],nets3[i]); made.push({side:`J3`,pin:i+1,net:nets3[i],ok:!!w});}catch(e){made.push({side:`J3`,pin:i+1,net:nets3[i],err:String(e)});}}
+await sleep(1400); out.made=made; out.saved=!!(await eda.sch_Document.save()); const d=await eda.pcb_Document?.save?.().catch?.(()=>null);
+const after=await eda.sch_PrimitiveComponent.getAll(); out.after=after.filter(c=>[`J2`,`J3`].includes(c.getState_Designator())).map(c=>({des:c.getState_Designator(),id:c.getState_PrimitiveId(),comp:c.getState_Component(),x:c.getState_X(),y:c.getState_Y(),rot:c.getState_Rotation()})); out.ok=!!out.saved&&made.every(m=>m.ok); return out;

@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "value": {
+  "pairs": [
+   {
+    "name": "USB_IN_DIFF",
+    "positiveNet": "USB_DP_IN",
+    "negativeNet": "USB_DM_IN"
+   },
+   {
+    "name": "USB_OUT_DIFF",
+    "positiveNet": "USB_DP",
+    "negativeNet": "USB_DM"
+   }
+  ],
+  "lengths": {
+   "USB_DP": 150.878701,
+   "USB_DM": 144.880821
+  }
+ },
+ "logs": [],
+ "durationMs": 689
+}

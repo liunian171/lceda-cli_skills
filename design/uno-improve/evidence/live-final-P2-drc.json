@@ -1,0 +1,89 @@
+{
+ "ok": true,
+ "value": {
+  "total": 0,
+  "byType": {},
+  "items": [],
+  "wireNets": [
+   {
+    "id": "d8e795e77b8c39c0",
+    "net": "VIN"
+   },
+   {
+    "id": "2e881f988cd86100",
+    "net": "+5V"
+   },
+   {
+    "id": "d7f18ba0488c4f3a",
+    "net": "+3V3"
+   },
+   {
+    "id": "1b26b9c10a3f7fae",
+    "net": "GND"
+   },
+   {
+    "id": "bac56074a06e3c78",
+    "net": "GND"
+   },
+   {
+    "id": "06c834c89c96e762",
+    "net": "+5V"
+   },
+   {
+    "id": "15da0824c22626d0",
+    "net": "DTR"
+   },
+   {
+    "id": "0d806b3eba6a4f91",
+    "net": "+5V"
+   },
+   {
+    "id": "e1e271f2d71226eb",
+    "net": "PWR_LED"
+   },
+   {
+    "id": "f7b694d29715d3ce",
+    "net": "GND"
+   },
+   {
+    "id": "b59ddf31a13e4101",
+    "net": "D13"
+   },
+   {
+    "id": "2ee6824fdfd45af1",
+    "net": "D13_LED"
+   },
+   {
+    "id": "874e6ad298c99690",
+    "net": "GND"
+   },
+   {
+    "id": "b6ed852b110c52af",
+    "net": "+5V"
+   },
+   {
+    "id": "90554d59b26cbd10",
+    "net": "GND"
+   },
+   {
+    "id": "ec72c9e265f21ed4",
+    "net": "RESET"
+   },
+   {
+    "id": "4f55773f2dd35691",
+    "net": "+5V"
+   },
+   {
+    "id": "3b6fb1d4fa08e5d7",
+    "net": "GND"
+   },
+   {
+    "id": "623b9724bc73db1e",
+    "net": "GND"
+   }
+  ],
+  "emptyNetWires": []
+ },
+ "logs": [],
+ "durationMs": 1546
+}

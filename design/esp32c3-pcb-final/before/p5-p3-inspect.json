@@ -1,0 +1,569 @@
+{
+ "ok": true,
+ "value": {
+  "flags": [
+   {
+    "id": "235f8d1d5ef348db",
+    "comp": "Power-5V",
+    "net": "USB_VBUS",
+    "x": 70,
+    "y": 660,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "46cc998355b598e5",
+      "key": "Name",
+      "val": "USB_VBUS",
+      "x": 70,
+      "y": 670,
+      "vis": true,
+      "align": 6
+     },
+     {
+      "id": "ce7cdf1abe734116",
+      "key": "Global Net Name",
+      "val": "USB_VBUS",
+      "x": 70,
+      "y": 670,
+      "vis": false,
+      "align": 6
+     }
+    ]
+   },
+   {
+    "id": "4cd5e36e089f07c2",
+    "comp": "Power-5V",
+    "net": "EXT_5V",
+    "x": 340,
+    "y": 560,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "3408f27788850a9d",
+      "key": "Name",
+      "val": "EXT_5V",
+      "x": 340,
+      "y": 570,
+      "vis": true,
+      "align": 6
+     },
+     {
+      "id": "41546f5b30cc775d",
+      "key": "Global Net Name",
+      "val": "EXT_5V",
+      "x": 340,
+      "y": 570,
+      "vis": false,
+      "align": 6
+     }
+    ]
+   },
+   {
+    "id": "adaaab63f9377470",
+    "comp": "Power-5V",
+    "net": "+5V",
+    "x": 600,
+    "y": 660,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "c1b82d924998a5b0",
+      "key": "Name",
+      "val": "+5V",
+      "x": 600,
+      "y": 670,
+      "vis": true,
+      "align": 6
+     },
+     {
+      "id": "20e70a09e5b29e3d",
+      "key": "Global Net Name",
+      "val": "+5V",
+      "x": 600,
+      "y": 670,
+      "vis": false,
+      "align": 6
+     }
+    ]
+   },
+   {
+    "id": "875d725de5480c8d",
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 250,
+    "y": 590,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "cb89e3a87922e5ec",
+      "key": "Name",
+      "val": "GND",
+      "x": 250,
+      "y": 565,
+      "vis": false,
+      "align": 5
+     },
+     {
+      "id": "d653496aea32953d",
+      "key": "Global Net Name",
+      "val": "GND",
+      "x": 250,
+      "y": 565,
+      "vis": false,
+      "align": 5
+     }
+    ]
+   },
+   {
+    "id": "2ec3d2d63276e9a0",
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 250,
+    "y": 390,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "b8f499f9419dbe38",
+      "key": "Name",
+      "val": "GND",
+      "x": 250,
+      "y": 365,
+      "vis": false,
+      "align": 5
+     },
+     {
+      "id": "0cdb5883c06f37fd",
+      "key": "Global Net Name",
+      "val": "GND",
+      "x": 250,
+      "y": 365,
+      "vis": false,
+      "align": 5
+     }
+    ]
+   },
+   {
+    "id": "5a55e16fd9e835ea",
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 250,
+    "y": 300,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "fd8fa437ab4a31ff",
+      "key": "Name",
+      "val": "GND",
+      "x": 250,
+      "y": 275,
+      "vis": false,
+      "align": 5
+     },
+     {
+      "id": "751a03835e5020d9",
+      "key": "Global Net Name",
+      "val": "GND",
+      "x": 250,
+      "y": 275,
+      "vis": false,
+      "align": 5
+     }
+    ]
+   },
+   {
+    "id": "a14e32fd57035514",
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 250,
+    "y": 210,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "8ecd9ee74994440a",
+      "key": "Name",
+      "val": "GND",
+      "x": 250,
+      "y": 185,
+      "vis": false,
+      "align": 5
+     },
+     {
+      "id": "5de0877d49d1a67e",
+      "key": "Global Net Name",
+      "val": "GND",
+      "x": 250,
+      "y": 185,
+      "vis": false,
+      "align": 5
+     }
+    ]
+   },
+   {
+    "id": "5b875eb448fbc20f",
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 250,
+    "y": 120,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "e39af951431841e6",
+      "key": "Name",
+      "val": "GND",
+      "x": 250,
+      "y": 95,
+      "vis": false,
+      "align": 5
+     },
+     {
+      "id": "949342246989d758",
+      "key": "Global Net Name",
+      "val": "GND",
+      "x": 250,
+      "y": 95,
+      "vis": false,
+      "align": 5
+     }
+    ]
+   },
+   {
+    "id": "bf639233e76d2872",
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 610,
+    "y": 390,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "4a3324125edd113e",
+      "key": "Name",
+      "val": "GND",
+      "x": 610,
+      "y": 365,
+      "vis": false,
+      "align": 5
+     },
+     {
+      "id": "fe710bb0cc90f332",
+      "key": "Global Net Name",
+      "val": "GND",
+      "x": 610,
+      "y": 365,
+      "vis": false,
+      "align": 5
+     }
+    ]
+   },
+   {
+    "id": "92628cd1015d9c46",
+    "comp": "Ground-GND",
+    "net": "GND",
+    "x": 610,
+    "y": 300,
+    "rot": 0,
+    "attrs": [
+     {
+      "id": "713e9f67c5ed8d4e",
+      "key": "Name",
+      "val": "GND",
+      "x": 610,
+      "y": 275,
+      "vis": false,
+      "align": 5
+     },
+     {
+      "id": "bafc53363bbc2430",
+      "key": "Global Net Name",
+      "val": "GND",
+      "x": 610,
+      "y": 275,
+      "vis": false,
+      "align": 5
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "id": "e90950f8624dc64d",
+    "x": 58,
+    "y": 664,
+    "content": "7  用户指示 LED（IO3）",
+    "color": "#FFA500",
+    "size": 14,
+    "bold": true
+   },
+   {
+    "id": "64149c69bc9623ef",
+    "x": 68,
+    "y": 394,
+    "content": "8  J2 扩展排针（1×10）",
+    "color": "#FFA500",
+    "size": 14,
+    "bold": true
+   },
+   {
+    "id": "0bc915d266c136ed",
+    "x": 658,
+    "y": 394,
+    "content": "9  J3 扩展排针（1×8）",
+    "color": "#FFA500",
+    "size": 14,
+    "bold": true
+   },
+   {
+    "id": "40aa5ac9a6213d66",
+    "x": 30,
+    "y": 795,
+    "content": "ESP32-C3 最小系统板 · P3  扩展排针与指示",
+    "color": "#1E90FF",
+    "size": 18,
+    "bold": true
+   },
+   {
+    "id": "87f37a668be4930a",
+    "x": 700,
+    "y": 720,
+    "content": "排针定义与说明",
+    "color": "#1E90FF",
+    "size": 14,
+    "bold": true
+   },
+   {
+    "id": "1112c7e3163bebca",
+    "x": 700,
+    "y": 700,
+    "content": "J2（1×10）：1=+5V，2=+3V3，3=GND，4=EN",
+    "color": "#333333",
+    "size": 13,
+    "bold": false
+   },
+   {
+    "id": "8863c47a9106e000",
+    "x": 700,
+    "y": 680,
+    "content": "5=IO0，6=IO1，7=IO2，8=IO3，9=IO4，10=IO5",
+    "color": "#333333",
+    "size": 13,
+    "bold": false
+   },
+   {
+    "id": "e1730c724a1032d9",
+    "x": 700,
+    "y": 660,
+    "content": "J3（1×8）：1=GND，2=IO6，3=IO7，4=IO8",
+    "color": "#333333",
+    "size": 13,
+    "bold": false
+   },
+   {
+    "id": "1cefc81ee6ccb7f6",
+    "x": 700,
+    "y": 640,
+    "content": "5=IO9，6=IO10，7=RXD，8=TXD",
+    "color": "#333333",
+    "size": 13,
+    "bold": false
+   },
+   {
+    "id": "95e7861d76dbfd12",
+    "x": 700,
+    "y": 620,
+    "content": "用户 LED2：IO3 高电平点亮，限流 R6=1kΩ。",
+    "color": "#333333",
+    "size": 13,
+    "bold": false
+   },
+   {
+    "id": "9e6f90231fb15a1f",
+    "x": 700,
+    "y": 600,
+    "content": "LED1 为 +3V3 电源指示灯（见 P1）。",
+    "color": "#333333",
+    "size": 13,
+    "bold": false
+   },
+   {
+    "id": "8850db1972824f9e",
+    "x": 700,
+    "y": 580,
+    "content": "RXD/TXD 为 UART0 接口（3.3V 逻辑）。",
+    "color": "#333333",
+    "size": 13,
+    "bold": false
+   }
+  ],
+  "wireNames": [
+   {
+    "id": "04e2539f58899f8c",
+    "parent": "68bace2f9f58f932",
+    "val": "IO3",
+    "vis": true,
+    "x": 160,
+    "y": 560
+   },
+   {
+    "id": "3719ae6ecd16ff4f",
+    "parent": "6649b805c2441224",
+    "val": "LED_USER",
+    "vis": true,
+    "x": 270,
+    "y": 560
+   },
+   {
+    "id": "40af6d1caa7af0a0",
+    "parent": "72252786ba133e03",
+    "val": "GND",
+    "vis": false,
+    "x": 380,
+    "y": 560
+   },
+   {
+    "id": "ac751ef27f91fa9c",
+    "parent": "8dd31a85e047f036",
+    "val": "EXT_5V",
+    "vis": true,
+    "x": 300,
+    "y": 235
+   },
+   {
+    "id": "4aaf381add484573",
+    "parent": "f735f62a689a008a",
+    "val": "GND",
+    "vis": true,
+    "x": 910,
+    "y": 245
+   },
+   {
+    "id": "b5c156bdbaedbb9f",
+    "parent": "2c26c2756f0c9523",
+    "val": "+3V3",
+    "vis": true,
+    "x": 315,
+    "y": 245
+   },
+   {
+    "id": "ace8f87f691ac272",
+    "parent": "7971632a3b480731",
+    "val": "IO5",
+    "vis": true,
+    "x": 885,
+    "y": 255
+   },
+   {
+    "id": "8fd27dd20bf32a65",
+    "parent": "d58ddc80ada7c37a",
+    "val": "GND",
+    "vis": true,
+    "x": 335,
+    "y": 255
+   },
+   {
+    "id": "a0d4fcb4f5ef1d90",
+    "parent": "0d9092121e07668f",
+    "val": "IO6",
+    "vis": true,
+    "x": 885,
+    "y": 265
+   },
+   {
+    "id": "6f8959565631ad63",
+    "parent": "1b427e62aa38cb9f",
+    "val": "EN",
+    "vis": true,
+    "x": 320,
+    "y": 265
+   },
+   {
+    "id": "256a541e4a0297ce",
+    "parent": "51182ff68a67d141",
+    "val": "IO7",
+    "vis": true,
+    "x": 885,
+    "y": 275
+   },
+   {
+    "id": "ee48303b6315408b",
+    "parent": "4145384fff4cb674",
+    "val": "IO0",
+    "vis": true,
+    "x": 320,
+    "y": 275
+   },
+   {
+    "id": "b36526339b80d96c",
+    "parent": "9f42a0182583c6ba",
+    "val": "IO8",
+    "vis": true,
+    "x": 885,
+    "y": 285
+   },
+   {
+    "id": "87ac7a1d0bbffe0d",
+    "parent": "177b844552335519",
+    "val": "IO1",
+    "vis": true,
+    "x": 320,
+    "y": 285
+   },
+   {
+    "id": "67129bd62bcd99e6",
+    "parent": "24615b428f805589",
+    "val": "IO9",
+    "vis": true,
+    "x": 885,
+    "y": 295
+   },
+   {
+    "id": "028bce456cfdbfbd",
+    "parent": "4656deb2d69ca854",
+    "val": "IO2",
+    "vis": true,
+    "x": 320,
+    "y": 295
+   },
+   {
+    "id": "28a9a6eabafae8b2",
+    "parent": "e590a6ce4b3c5a46",
+    "val": "IO10",
+    "vis": true,
+    "x": 885,
+    "y": 305
+   },
+   {
+    "id": "da63a747da124c4d",
+    "parent": "5b30619f9fba400a",
+    "val": "IO3",
+    "vis": true,
+    "x": 320,
+    "y": 305
+   },
+   {
+    "id": "2c35e309b5608d60",
+    "parent": "23534469c4113a92",
+    "val": "RXD",
+    "vis": true,
+    "x": 885,
+    "y": 315
+   },
+   {
+    "id": "228e2de8c9df635c",
+    "parent": "5128e7321cf7b038",
+    "val": "IO4",
+    "vis": true,
+    "x": 320,
+    "y": 315
+   },
+   {
+    "id": "b92501583663cd92",
+    "parent": "f579393eec2fa917",
+    "val": "TXD",
+    "vis": true,
+    "x": 885,
+    "y": 325
+   }
+  ]
+ },
+ "logs": [],
+ "durationMs": 1611
+}

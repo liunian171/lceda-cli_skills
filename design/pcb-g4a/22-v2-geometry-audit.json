@@ -1,0 +1,66 @@
+{
+  "components": 26,
+  "pads": 111,
+  "min_pad_to_edge_mm": 0.343,
+  "min_pad_to_edge_ref": {
+    "ref": "R7",
+    "pin": "1"
+  },
+  "min_intercomponent_pad_gap_mm": 0.182,
+  "min_gap_pair": [
+    "C4.1",
+    "+3V3",
+    "U2.3",
+    "+5V"
+  ],
+  "overlapping_pad_pairs": 0,
+  "pairs_under_0_15mm": 0,
+  "pairs_under_0_25mm": [
+    [
+      0.182,
+      "C4.1",
+      "+3V3",
+      "U2.3",
+      "+5V"
+    ]
+  ],
+  "hole_clearances": [
+    {
+      "id": "H1",
+      "min_gap_mm": 2.596,
+      "nearest": [
+        "R1",
+        "1",
+        "CC1"
+      ]
+    },
+    {
+      "id": "H2",
+      "min_gap_mm": 2.596,
+      "nearest": [
+        "R2",
+        "1",
+        "CC2"
+      ]
+    },
+    {
+      "id": "H3",
+      "min_gap_mm": 1.759,
+      "nearest": [
+        "J2",
+        "10",
+        "IO5"
+      ]
+    },
+    {
+      "id": "H4",
+      "min_gap_mm": 1.761,
+      "nearest": [
+        "J3",
+        "8",
+        "TXD"
+      ]
+    }
+  ],
+  "note": "actual EDA readback, pad bbox rotated per pad.rot; 0.15mm screening threshold; not a fab DFM sign-off"
+}

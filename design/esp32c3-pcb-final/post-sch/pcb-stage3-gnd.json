@@ -1,0 +1,104 @@
+{
+ "ok": true,
+ "value": {
+  "vias": [
+   {
+    "x": 2.45,
+    "y": 45,
+    "id": "06e2975271a7179d"
+   },
+   {
+    "x": 0.79,
+    "y": 48.16,
+    "id": "966e1046889544f3"
+   },
+   {
+    "x": 5.4,
+    "y": 36.7,
+    "id": "6d5be7ebcc26e374"
+   },
+   {
+    "x": 12.56,
+    "y": 40.7,
+    "id": "2de2ee738c48a729"
+   },
+   {
+    "x": 14.76,
+    "y": 44.3,
+    "id": "b4274396cb18e1dc"
+   }
+  ],
+  "routes": [
+   {
+    "net": "GND",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "net": "GND",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "GND",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "GND",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "GND",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "GND",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "GND",
+    "n": 1,
+    "ok": true
+   },
+   {
+    "net": "GND",
+    "n": 1,
+    "ok": true
+   }
+  ],
+  "errors": [],
+  "ok": true,
+  "c6": {
+   "x": 1.49
+  },
+  "pours": [
+   {
+    "layer": 15,
+    "net": "GND",
+    "fills": 23
+   },
+   {
+    "layer": 16,
+    "net": "+3V3",
+    "fills": 5
+   },
+   {
+    "layer": 1,
+    "net": "GND",
+    "fills": 87
+   },
+   {
+    "layer": 2,
+    "net": "GND",
+    "fills": 22
+   }
+  ],
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 23155
+}

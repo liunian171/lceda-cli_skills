@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "saved": true,
+  "id": "993e2c377e5630ee",
+  "route": {
+   "net": "VBUS_FUSED",
+   "layer": 1,
+   "w": 0.5,
+   "a": [
+    9.901,
+    24.351
+   ],
+   "b": [
+    12.266,
+    24.351
+   ]
+  },
+  "removed": 0,
+  "countsBefore": {
+   "lines": 42,
+   "arcs": 25,
+   "vias": 6
+  },
+  "countsAfter": {
+   "lines": 43,
+   "arcs": 25,
+   "vias": 6
+  }
+ },
+ "logs": [],
+ "durationMs": 3097
+}

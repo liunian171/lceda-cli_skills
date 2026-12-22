@@ -1,0 +1,56 @@
+{
+ "method": "silk ink boundary (centerline - w/2) to drill wall (circle; SLOT max-dimension conservative)",
+ "thresholds": {
+  "min_mm": 0.15,
+  "green_mm": 0.2
+ },
+ "drill_count": 24,
+ "summary": {
+  "errors": 0,
+  "warnings": 4,
+  "green": 8156
+ },
+ "error_pairs": [],
+ "warn_pairs": [
+  {
+   "silkRef": "J1",
+   "silkPrim": "e50",
+   "drillOwner": "J1",
+   "drillPin": "3",
+   "drillType": "SLOT",
+   "clearanceMm": 0.1971,
+   "verdict": "WARN",
+   "crossOwner": false
+  },
+  {
+   "silkRef": "J1",
+   "silkPrim": "e52",
+   "drillOwner": "J1",
+   "drillPin": "4",
+   "drillType": "SLOT",
+   "clearanceMm": 0.1971,
+   "verdict": "WARN",
+   "crossOwner": false
+  },
+  {
+   "silkRef": "J1",
+   "silkPrim": "e51",
+   "drillOwner": "J1",
+   "drillPin": "3",
+   "drillType": "SLOT",
+   "clearanceMm": 0.1978,
+   "verdict": "WARN",
+   "crossOwner": false
+  },
+  {
+   "silkRef": "J1",
+   "silkPrim": "e53",
+   "drillOwner": "J1",
+   "drillPin": "4",
+   "drillType": "SLOT",
+   "clearanceMm": 0.1978,
+   "verdict": "WARN",
+   "crossOwner": false
+  }
+ ]
+}

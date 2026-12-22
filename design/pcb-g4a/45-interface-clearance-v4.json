@@ -1,0 +1,91 @@
+{
+  "method": "P-05b directional interface trial: approach axis by anchor delta; per side compare outermost facing material (silk ink extent vs pad copper extent); both silk→silk-silk, one silk→silk-pad, both pad→pad-pad; clearance = ink boundary to object boundary (AABB pads); ink = centerline±w/2",
+  "note": "trial audit only; P-05b not yet wired into pcb-preflight.js; own footprint silk is informational only",
+  "thresholds": {
+    "min_clearance_mm": 0.15,
+    "green_clearance_mm": 0.2,
+    "status": "provisional_trial_user_2026-12-21"
+  },
+  "component_pair_count": 325,
+  "summary": {
+    "error_below_min_pairs": 0,
+    "warn_between_min_and_green_pairs": 1,
+    "at_or_above_green_pairs": 324,
+    "error_by_interface": {},
+    "warn_by_interface": {
+      "silk-silk": 1
+    },
+    "error_bucket_counts": {}
+  },
+  "error_pairs": [],
+  "warn_pairs": [
+    {
+      "a": "J2",
+      "b": "U1",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 37.9438,
+        "silk_extent_mm": 38.746,
+        "band_mm": [
+          3.683,
+          6.477
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 39.4005,
+        "silk_extent_mm": 38.9001,
+        "band_mm": [
+          3.683,
+          6.477
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1541,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e4",
+        "silkPrimB": "e50"
+      }
+    }
+  ],
+  "near_pairs_below_green": [
+    {
+      "a": "J2",
+      "b": "U1",
+      "axis": "y",
+      "sideA": "top",
+      "sideB": "bottom",
+      "faceA": {
+        "object": "silk",
+        "pad_extent_mm": 37.9438,
+        "silk_extent_mm": 38.746,
+        "band_mm": [
+          3.683,
+          6.477
+        ]
+      },
+      "faceB": {
+        "object": "silk",
+        "pad_extent_mm": 39.4005,
+        "silk_extent_mm": 38.9001,
+        "band_mm": [
+          3.683,
+          6.477
+        ]
+      },
+      "interface": "silk-silk",
+      "clearance_mm": 0.1541,
+      "bucket": "between_min_and_green",
+      "verdict": "WARN_near_green",
+      "detail": {
+        "silkPrimA": "e4",
+        "silkPrimB": "e50"
+      }
+    }
+  ]
+}

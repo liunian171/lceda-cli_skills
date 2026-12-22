@@ -1,0 +1,230 @@
+{
+  "plan_version": "g4a-v0.1",
+  "units": "mm",
+  "board": {
+    "width": 25.4,
+    "height": 53.0,
+    "corner": "rect"
+  },
+  "antenna": {
+    "overhang_mm": 6.0,
+    "module_anchor_y": 45.9,
+    "antenna_start_y": 53.0,
+    "note": "WROOM-02-N4: 18x20x3.2mm; antenna area top 6mm; top edge to pin1 center 7.1mm per datasheet v1.7 Fig 11-1; antenna overhangs top edge"
+  },
+  "mounting_holes": [
+    {
+      "id": "H1",
+      "x": 2.2,
+      "y": 4.0,
+      "drill_mm": 2.2,
+      "type": "NPTH",
+      "note": "M2.0 clearance; optional enhancement over Blue Pill"
+    },
+    {
+      "id": "H2",
+      "x": 23.2,
+      "y": 4.0,
+      "drill_mm": 2.2,
+      "type": "NPTH"
+    },
+    {
+      "id": "H3",
+      "x": 2.2,
+      "y": 36.0,
+      "drill_mm": 2.2,
+      "type": "NPTH"
+    },
+    {
+      "id": "H4",
+      "x": 23.2,
+      "y": 36.0,
+      "drill_mm": 2.2,
+      "type": "NPTH"
+    }
+  ],
+  "placements": [
+    {
+      "ref": "U1",
+      "x": 12.7,
+      "y": 45.9,
+      "rot": 0,
+      "note": "module; antenna overhang top"
+    },
+    {
+      "ref": "J1",
+      "x": 12.7,
+      "y": 3.65,
+      "rot": 0,
+      "note": "USB-C at bottom short edge"
+    },
+    {
+      "ref": "J2",
+      "x": 5.08,
+      "y": 25.0,
+      "rot": 90,
+      "note": "left long edge 1x10 header; pin1 bottom"
+    },
+    {
+      "ref": "J3",
+      "x": 20.32,
+      "y": 27.3,
+      "rot": 90,
+      "note": "right long edge 1x8 header; pin1 bottom"
+    },
+    {
+      "ref": "SW1",
+      "x": 8.0,
+      "y": 9.8,
+      "rot": 0,
+      "note": "RESET/EN"
+    },
+    {
+      "ref": "SW2",
+      "x": 16.6,
+      "y": 9.8,
+      "rot": 180,
+      "note": "BOOT/IO9; active pads face inward"
+    },
+    {
+      "ref": "R1",
+      "x": 6.3,
+      "y": 4.4,
+      "rot": 90,
+      "note": "CC1 5.1k near J1 left"
+    },
+    {
+      "ref": "R2",
+      "x": 19.1,
+      "y": 4.4,
+      "rot": 90,
+      "note": "CC2 5.1k near J1 right"
+    },
+    {
+      "ref": "R5",
+      "x": 7.5,
+      "y": 15.2,
+      "rot": 0,
+      "note": "PWR LED resistor"
+    },
+    {
+      "ref": "LED1",
+      "x": 10.2,
+      "y": 15.2,
+      "rot": 180,
+      "note": "PWR LED"
+    },
+    {
+      "ref": "R6",
+      "x": 7.5,
+      "y": 18.4,
+      "rot": 0,
+      "note": "USER LED resistor"
+    },
+    {
+      "ref": "LED2",
+      "x": 10.2,
+      "y": 18.4,
+      "rot": 0,
+      "note": "USER LED"
+    },
+    {
+      "ref": "R7",
+      "x": 7.5,
+      "y": 21.1,
+      "rot": 0,
+      "note": "EN 10k"
+    },
+    {
+      "ref": "C7",
+      "x": 10.2,
+      "y": 21.1,
+      "rot": 0,
+      "note": "EN 1uF"
+    },
+    {
+      "ref": "R8",
+      "x": 7.5,
+      "y": 23.8,
+      "rot": 0,
+      "note": "IO8 10k"
+    },
+    {
+      "ref": "R9",
+      "x": 10.2,
+      "y": 23.8,
+      "rot": 0,
+      "note": "IO2 10k"
+    },
+    {
+      "ref": "R10",
+      "x": 12.9,
+      "y": 23.8,
+      "rot": 0,
+      "note": "IO9 10k"
+    },
+    {
+      "ref": "U2",
+      "x": 12.7,
+      "y": 29.0,
+      "rot": 0,
+      "note": "AMS1117 SOT-223"
+    },
+    {
+      "ref": "C2",
+      "x": 7.2,
+      "y": 29.0,
+      "rot": 270,
+      "note": "3V3 LDO output bulk; left of VOUT tab"
+    },
+    {
+      "ref": "C4",
+      "x": 7.2,
+      "y": 32.0,
+      "rot": 270,
+      "note": "3V3 LDO output HF"
+    },
+    {
+      "ref": "C3",
+      "x": 17.8,
+      "y": 30.6,
+      "rot": 270,
+      "note": "5V LDO input HF; right of pin3"
+    },
+    {
+      "ref": "C1",
+      "x": 17.9,
+      "y": 33.8,
+      "rot": 270,
+      "note": "5V LDO input bulk; right of pin3"
+    },
+    {
+      "ref": "R4",
+      "x": 23.75,
+      "y": 43.8,
+      "rot": 90,
+      "note": "USB_DM 22R near U1.13"
+    },
+    {
+      "ref": "R3",
+      "x": 23.75,
+      "y": 46.7,
+      "rot": 90,
+      "note": "USB_DP 22R near U1.14"
+    },
+    {
+      "ref": "C5",
+      "x": 1.5,
+      "y": 45.5,
+      "rot": 270,
+      "note": "3V3 bulk near U1.1 (left side)"
+    },
+    {
+      "ref": "C6",
+      "x": 1.5,
+      "y": 50.0,
+      "rot": 270,
+      "note": "3V3 HF near U1.1 (left side)"
+    }
+  ]
+}

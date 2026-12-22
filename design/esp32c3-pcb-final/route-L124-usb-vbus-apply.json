@@ -1,0 +1,126 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 9,
+   "arcs": 2,
+   "vias": 4
+  },
+  "preserved": {
+   "lines": 43,
+   "arcs": 25,
+   "vias": 6
+  },
+  "vias": [
+   {
+    "x": 10.3,
+    "y": 7,
+    "tag": "A4B9",
+    "id": "a84e81435603c50f"
+   },
+   {
+    "x": 15.1,
+    "y": 8.801,
+    "tag": "B4A9",
+    "id": "1d88e89ab4487f8a"
+   },
+   {
+    "x": 7,
+    "y": 8.801,
+    "tag": "D2.1/bus star",
+    "id": "0efcc011ab1934ed"
+   },
+   {
+    "x": 6.6,
+    "y": 24.351,
+    "tag": "F1.1",
+    "id": "e77e1ca5501bbf28"
+   }
+  ],
+  "created": [
+   {
+    "layer": 1,
+    "width": 0.4,
+    "ids": [
+     "f16c386ab922835c"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "layer": 1,
+    "width": 0.4,
+    "ids": [
+     "c83bb6cdd7629ffd"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "layer": 1,
+    "width": 0.3,
+    "ids": [
+     "f2089e8f44bced70"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "layer": 1,
+    "width": 0.4,
+    "ids": [
+     "c46df4a6c0bcac87"
+    ],
+    "lines": 1,
+    "arcs": 0
+   },
+   {
+    "layer": 2,
+    "width": 0.4,
+    "ids": [
+     "d62f8c781196e2d4",
+     "6da458ead01f3168",
+     "b638ad4f3cd3beb2"
+    ],
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "layer": 2,
+    "width": 0.4,
+    "ids": [
+     "0a0e3a5cfbbf9b87",
+     "9b5034fb84d0d6a6",
+     "e3046bfe22d6fea2",
+     "a5cf62bd114c03d0",
+     "35787487b5a3d1c6",
+     "7c60351c23f41238",
+     "285be617f67475af"
+    ],
+    "lines": 4,
+    "arcs": 3
+   },
+   {
+    "layer": 2,
+    "width": 0.4,
+    "ids": [
+     "4f49a23cfea0166e",
+     "3c65de43370ee306",
+     "9d940d6319f249c4"
+    ],
+    "lines": 2,
+    "arcs": 1
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 55,
+   "arcs": 30,
+   "vias": 10
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 7673
+}

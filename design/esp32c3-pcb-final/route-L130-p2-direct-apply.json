@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "rule": "straight_short_same_net_L130",
+  "removed": {
+   "lines": 0,
+   "arcs": 0,
+   "vias": 0
+  },
+  "preserved": {
+   "lines": 70,
+   "arcs": 37,
+   "vias": 11
+  },
+  "created": [
+   {
+    "net": "EN",
+    "a": [
+     2.212,
+     38.801
+    ],
+    "b": [
+     2.212,
+     40.5
+    ],
+    "reason": "R7.2↔C7.1 short .699mm at which ref loss/rise delay near U1.2; only these two EN pads are within local RC, other EN pads pending",
+    "id": "6c96c0458ce040d2",
+    "lengthMm": 1.699
+   },
+   {
+    "net": "IO8",
+    "a": [
+     2.212,
+     36.701
+    ],
+    "b": [
+     3.95,
+     36.7
+    ],
+    "reason": "R8.2↔U1.7 only 1.738mm, essentially horizontal, already same row; no centring move can improve without disturbing accepted rail",
+    "id": "a06e536800e59a7e",
+    "lengthMm": 1.738
+   },
+   {
+    "net": "IO9",
+    "a": [
+     2.212,
+     35.199
+    ],
+    "b": [
+     3.95,
+     35.199
+    ],
+    "reason": "R10.2↔U1.8 1.738mm exact horizontal same row; straight direct",
+    "id": "d223ac6cefe3a05e",
+    "lengthMm": 1.738
+   },
+   {
+    "net": "IO2",
+    "a": [
+     23.95,
+     42.7
+    ],
+    "b": [
+     21.45,
+     42.7
+    ],
+    "reason": "R9.2↔U1.16 2.500mm exact horizontal same row across clear corridor; no centring move needed",
+    "id": "d7ad9655690048ff",
+    "lengthMm": 2.5
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 74,
+   "arcs": 37,
+   "vias": 11
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 5216
+}

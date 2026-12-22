@@ -1,0 +1,72 @@
+{
+ "ok": true,
+ "value": {
+  "deleted": {
+   "lines": [
+    "3bb925abbbc359c7",
+    "3c209e559a0b7a69",
+    "46551fe5eaaee30c",
+    "43865f3d1b774b0a",
+    "7cb2b093fe88b01e",
+    "c2c67fdef493a343",
+    "ce97faaa7857a5ae",
+    "c4adccd06c013cb7"
+   ],
+   "arcs": [
+    "f95918a9a889e7ac",
+    "d9eee5e87c8a199f",
+    "962375869d384477",
+    "b67272c97e59a4db"
+   ]
+  },
+  "routes": [
+   {
+    "net": "EN",
+    "layer": 2,
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   },
+   {
+    "net": "EN",
+    "layer": 2,
+    "ok": true,
+    "lines": 2,
+    "arcs": 1
+   },
+   {
+    "net": "EN",
+    "layer": 16,
+    "ok": true,
+    "lines": 3,
+    "arcs": 2
+   }
+  ],
+  "errors": [],
+  "pours": [
+   {
+    "net": "GND",
+    "layer": 15,
+    "fills": 23
+   },
+   {
+    "net": "+3V3",
+    "layer": 16,
+    "fills": 5
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "fills": 85
+   },
+   {
+    "net": "GND",
+    "layer": 2,
+    "fills": 22
+   }
+  ],
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 12050
+}

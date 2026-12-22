@@ -1,0 +1,181 @@
+{
+ "project": "06510fed4095edb453cb41b70b00c1d1f09f67e935ab59a5028c7c84fcdfd881",
+ "generatedAt": "2026-12-22T17:04:51.910Z",
+ "checks": {
+  "P1": {
+   "counts": {
+    "realComps": 15,
+    "flags": 21,
+    "wires": 40,
+    "sourceGroups": 40,
+    "drc": 0
+   },
+   "specialNetSymbols": [],
+   "localCrystalTrees": [],
+   "wireCrossesBody": [
+    {
+     "rule": "WIRE_CROSSES_COMPONENT_BODY",
+     "detail": {
+      "component": "J1",
+      "rect": {
+       "x0": 326,
+       "x1": 394,
+       "y0": 196,
+       "y1": 354
+      },
+      "seg": [
+       345,
+       180,
+       345,
+       200
+      ],
+      "net": "GND",
+      "key": "24bce1acfc448f90"
+     }
+    }
+   ],
+   "frameCentering": [],
+   "proximity": [],
+   "nonDefaultFonts": [],
+   "capPowerFlagSharing": [],
+   "capItems": [
+    {
+     "ref": "C6",
+     "net": "+5V",
+     "group": "e066003686a5cd6b"
+    },
+    {
+     "ref": "C10",
+     "net": "VBUS_IN",
+     "group": "4dcc9ce94b5079e9"
+    },
+    {
+     "ref": "C11",
+     "net": "+5V",
+     "group": "e066003686a5cd6b"
+    }
+   ],
+   "crystalLayout": []
+  },
+  "P2": {
+   "counts": {
+    "realComps": 13,
+    "flags": 14,
+    "wires": 19,
+    "sourceGroups": 19,
+    "drc": 0
+   },
+   "specialNetSymbols": [],
+   "localCrystalTrees": [],
+   "wireCrossesBody": [],
+   "frameCentering": [],
+   "proximity": [],
+   "nonDefaultFonts": [],
+   "capPowerFlagSharing": [],
+   "capItems": [
+    {
+     "ref": "C7",
+     "net": "+3V3",
+     "group": "ceb287d24fd72cc0"
+    },
+    {
+     "ref": "C12",
+     "net": "+5V",
+     "group": "e692ad23f2a955d3"
+    }
+   ],
+   "crystalLayout": []
+  },
+  "P3": {
+   "counts": {
+    "realComps": 21,
+    "flags": 25,
+    "wires": 84,
+    "sourceGroups": 84,
+    "drc": 0
+   },
+   "specialNetSymbols": [],
+   "localCrystalTrees": [
+    {
+     "net": "XTAL1",
+     "localPins": [
+      "Y1.1",
+      "C3.1"
+     ],
+     "errors": []
+    },
+    {
+     "net": "XTAL2",
+     "localPins": [
+      "Y1.2",
+      "C4.1"
+     ],
+     "errors": []
+    }
+   ],
+   "wireCrossesBody": [],
+   "frameCentering": [],
+   "proximity": [],
+   "nonDefaultFonts": [],
+   "capPowerFlagSharing": [],
+   "capItems": [
+    {
+     "ref": "C8",
+     "net": "+5V",
+     "group": "d9120cd532f5a198"
+    },
+    {
+     "ref": "C9",
+     "net": "+5V",
+     "group": "8cccf9b824730e8b"
+    }
+   ],
+   "crystalLayout": [
+    {
+     "net": "XTAL1",
+     "cap": "C3",
+     "capRot": 270,
+     "errors": []
+    },
+    {
+     "net": "XTAL2",
+     "cap": "C4",
+     "capRot": 270,
+     "errors": []
+    }
+   ]
+  }
+ },
+ "summary": {
+  "P1": {
+   "specialNetSymbols": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 1,
+   "framesOffCenter": 0,
+   "isolatedPassives": 0,
+   "nonDefaultFonts": 0,
+   "capPowerFlagSharing": 0,
+   "crystalLayout": 0
+  },
+  "P2": {
+   "specialNetSymbols": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 0,
+   "framesOffCenter": 0,
+   "isolatedPassives": 0,
+   "nonDefaultFonts": 0,
+   "capPowerFlagSharing": 0,
+   "crystalLayout": 0
+  },
+  "P3": {
+   "specialNetSymbols": 0,
+   "localCrystalTrees": 0,
+   "wireCrossesBody": 0,
+   "framesOffCenter": 0,
+   "isolatedPassives": 0,
+   "nonDefaultFonts": 0,
+   "capPowerFlagSharing": 0,
+   "crystalLayout": 0
+  }
+ }
+}

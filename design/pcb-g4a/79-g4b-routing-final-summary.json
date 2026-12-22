@@ -1,0 +1,2 @@
+﻿
+{"ok":true,"value":{"lengthsMm":{"USB_DP_IN":59.851,"USB_DM_IN":59.847,"USB_DP":3.746,"USB_DM":3.746,"CC1":12.143,"CC2":9.685},"diffPairs":[{"name":"USB_IN_DIFF","positiveNet":"USB_DP_IN","negativeNet":"USB_DM_IN"},{"name":"USB_OUT_DIFF","positiveNet":"USB_DP","negativeNet":"USB_DM"}],"lines":76,"arcs":48,"vias":7,"components":31,"R4y":40.448},"logs":[],"durationMs":9}

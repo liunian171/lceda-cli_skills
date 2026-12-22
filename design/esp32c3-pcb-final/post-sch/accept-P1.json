@@ -1,0 +1,276 @@
+{
+ "verdict": "PASS",
+ "inputs": {
+  "pre": "design/esp32c3-pcb-final/before/snapshot-P1.json",
+  "post": "design/esp32c3-pcb-final/post-sch/snapshot-P1.json",
+  "audit": "design/esp32c3-pcb-final/post-sch/wire-audit-P1.json",
+  "graph": "design/esp32c3-pcb-final/post-sch/wire-graph-P1.json",
+  "coincide": "design/esp32c3-pcb-final/post-sch/coincide-P1.json"
+ },
+ "snapshotCounts": {
+  "wireCount": {
+   "pre": 34,
+   "post": 24
+  },
+  "segCount": {
+   "pre": 72,
+   "post": 62
+  },
+  "componentCount": {
+   "pre": 31,
+   "post": 26
+  },
+  "labelCount": {
+   "pre": 49,
+   "post": 34
+  },
+  "netCount": {
+   "pre": 25,
+   "post": 28
+  },
+  "connCount": {
+   "pre": 107,
+   "post": 117
+  }
+ },
+ "netmapDiff": {
+  "addedNets": [
+   "EXT_5V",
+   "USB_VBUS",
+   "VBUS_FUSED"
+  ],
+  "removedNets": [],
+  "changedNets": [
+   {
+    "net": "+5V",
+    "plus": [
+     "D7.1",
+     "D8.1"
+    ],
+    "minus": [
+     "D2.1",
+     "J1.A4B9",
+     "J1.B4A9",
+     "J2.1"
+    ]
+   },
+   {
+    "net": "GND",
+    "plus": [
+     "C8.2",
+     "C9.2"
+    ],
+    "minus": []
+   },
+   {
+    "net": "USB_DM_IN",
+    "plus": [
+     "C9.1"
+    ],
+    "minus": []
+   },
+   {
+    "net": "USB_DP_IN",
+    "plus": [
+     "C8.1"
+    ],
+    "minus": []
+   }
+  ],
+  "diffKeys": 7
+ },
+ "checks": {
+  "netmap_key_diff": {
+   "pass": true,
+   "detail": {
+    "diffKeys": 7,
+    "allowed": 7,
+    "addedNets": [
+     "EXT_5V",
+     "USB_VBUS",
+     "VBUS_FUSED"
+    ],
+    "removedNets": [],
+    "changedNets": [
+     {
+      "net": "+5V",
+      "plus": [
+       "D7.1",
+       "D8.1"
+      ],
+      "minus": [
+       "D2.1",
+       "J1.A4B9",
+       "J1.B4A9",
+       "J2.1"
+      ]
+     },
+     {
+      "net": "GND",
+      "plus": [
+       "C8.2",
+       "C9.2"
+      ],
+      "minus": []
+     },
+     {
+      "net": "USB_DM_IN",
+      "plus": [
+       "C9.1"
+      ],
+      "minus": []
+     },
+     {
+      "net": "USB_DP_IN",
+      "plus": [
+       "C8.1"
+      ],
+      "minus": []
+     }
+    ]
+   }
+  },
+  "drc_clean": {
+   "pass": true,
+   "detail": {
+    "pre": 0,
+    "post": 0,
+    "max": 0,
+    "postByType": {}
+   }
+  },
+  "audit_geometry_zero": {
+   "pass": true,
+   "detail": {
+    "overlap(same,diff)": [
+     0,
+     0
+    ],
+    "tJunction": [
+     0,
+     0
+    ],
+    "endpoint": [
+     0,
+     0
+    ],
+    "crossing": [
+     0,
+     0
+    ]
+   }
+  },
+  "audit_diff_pair_short_zero": {
+   "pass": true,
+   "detail": {
+    "count": 0
+   }
+  },
+  "audit_labels_dangling_zero": {
+   "pass": true,
+   "detail": {
+    "danglingCount": 0
+   }
+  },
+  "audit_wire_net_consistent": {
+   "pass": true,
+   "detail": {
+    "declaredButMissing": [],
+    "emptyNetWires": []
+   }
+  },
+  "graph_no_error": {
+   "pass": true,
+   "detail": {
+    "err": null
+   }
+  },
+  "graph_geometry_zero": {
+   "pass": true,
+   "detail": {
+    "counts": {
+     "overlap": [
+      0,
+      0
+     ],
+     "tJunction": [
+      0,
+      0
+     ],
+     "endpoint": [
+      0,
+      0
+     ],
+     "crossing": [
+      0,
+      0
+     ]
+    },
+    "nonOrthogonal": 0
+   }
+  },
+  "graph_pins_mid_zero": {
+   "pass": true,
+   "detail": {
+    "midContacts": 0,
+    "items": []
+   }
+  },
+  "graph_single_net_per_group": {
+   "pass": true,
+   "detail": {
+    "multiNetGroups": []
+   }
+  },
+  "graph_wire_count_matches_snapshot": {
+   "pass": true,
+   "detail": {
+    "graphWires": 24,
+    "snapshotWireCount": 24,
+    "lines": 43,
+    "groupsWithLines": 24,
+    "multiLineGroups": 7
+   }
+  },
+  "coincide_ok": {
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "pinCount": 51,
+    "labelCount": 39,
+    "pinCoincidences": 0,
+    "labelCoincidences": 0
+   }
+  },
+  "blind_b2_b5_zero": {
+   "pass": true,
+   "detail": {
+    "OFFWIRE": 0,
+    "CLASH": 0,
+    "COLUMN_IRREGULAR": 0,
+    "UNNAMED": 0
+   }
+  },
+  "blind_b1_not_stale": {
+   "pass": true,
+   "detail": {
+    "orphanTotal": 15,
+    "stale": [],
+    "symbolNameArtifacts": 15,
+    "note": "netflag 符号的可见 Name 属性会被盲检列为 ORPHAN（父级为器件，非导线）；陈旧残留（父级不在器件表）判 FAIL"
+   }
+  }
+ },
+ "warnings": [
+  {
+   "check": "blind_B1_netflag_artifact",
+   "count": 15,
+   "note": "全部为现存器件的 Name 属性（netflag 符号文字），非导线标签悬空"
+  }
+ ],
+ "issues": [],
+ "blindSummary": {
+  "ORPHAN": 15
+ },
+ "renderNote": "脚本不判读渲染图；须另跑 scripts/audit/render_page.py --region ... --out design/shots/... 目检并保留截图"
+}

@@ -1,0 +1,444 @@
+{
+ "ok": true,
+ "value": {
+  "pours": [
+   {
+    "id": "9fecc5778017efd1",
+    "net": "+3V3",
+    "layer": 16,
+    "fills": 5
+   },
+   {
+    "id": "cb899a28721029ee",
+    "net": "GND",
+    "layer": 1,
+    "fills": 82
+   },
+   {
+    "id": "18d0900c471fb398",
+    "net": "GND",
+    "layer": 2,
+    "fills": 23
+   }
+  ],
+  "drc": [
+   {
+    "name": "Clearance Error",
+    "list": [
+     {
+      "name": "Track to Via",
+      "list": [
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Track to Via",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Track",
+         "suffix": "(USB_DP_IN): e1685"
+        },
+        "obj2": {
+         "typeName": "Via",
+         "suffix": "(USB_DM_IN): e164"
+        },
+        "layer": "Bottom Layer",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0.15mm",
+          "shouldBe": ">= 0.152mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err1",
+          "position": {
+           "x": 47.05118,
+           "y": 29.429135000000002
+          },
+          "name": "copperThickness1oz",
+          "obj1": "87b814e7bdfd18ae",
+          "obj1Type": "Track",
+          "obj2": "f996ec4e8c9fccaa",
+          "obj2Type": "Via",
+          "minDistance": 0.5905499999999995,
+          "clearance": 0.59843,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           2
+          ],
+          "obj1Suffix": "(USB_DP_IN): e1685",
+          "obj2Suffix": "(USB_DM_IN): e164"
+         }
+        },
+        "objs": [
+         "87b814e7bdfd18ae",
+         "f996ec4e8c9fccaa"
+        ],
+        "globalIndex": "err1",
+        "pos": {
+         "x": 47.05118,
+         "y": 29.429135000000002
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Via"
+       },
+       {
+        "visible": true,
+        "errorType": "Clearance Error",
+        "errorObjType": "Track to Via",
+        "ruleName": "copperThickness1oz",
+        "ruleTypeName": "Safe Spacing",
+        "obj1": {
+         "typeName": "Track",
+         "suffix": "(IO7): e1625"
+        },
+        "obj2": {
+         "typeName": "Via",
+         "suffix": "(GND): e183"
+        },
+        "layer": "Bottom Layer",
+        "explanation": {
+         "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+         "param": {
+          "minDistance": "0.15mm",
+          "shouldBe": ">= 0.152mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+         },
+         "errData": {
+          "globalIndex": "err2",
+          "position": {
+           "x": 49.44882,
+           "y": 161.71259500000002
+          },
+          "name": "copperThickness1oz",
+          "obj1": "9b05dbe653227fa0",
+          "obj1Type": "Track",
+          "obj2": "2de2ee738c48a729",
+          "obj2Type": "Via",
+          "minDistance": 0.590550000000003,
+          "clearance": 0.59843,
+          "errorType": "Safe Spacing",
+          "isInSameComponent": false,
+          "layerIds": [
+           2
+          ],
+          "obj1Suffix": "(IO7): e1625",
+          "obj2Suffix": "(GND): e183"
+         }
+        },
+        "objs": [
+         "9b05dbe653227fa0",
+         "2de2ee738c48a729"
+        ],
+        "globalIndex": "err2",
+        "pos": {
+         "x": 49.44882,
+         "y": 161.71259500000002
+        },
+        "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Via"
+       }
+      ],
+      "count": 2,
+      "title": [
+       "Track",
+       "to",
+       "Via",
+       "(2)"
+      ],
+      "visible": true
+     }
+    ],
+    "visible": true,
+    "count": 2,
+    "title": [
+     "Clearance Error",
+     "(2)"
+    ]
+   },
+   {
+    "name": "Differential Pair Error",
+    "list": [
+     {
+      "name": "Track to Track",
+      "list": [
+       {
+        "visible": true,
+        "errorType": "Differential Pair Error",
+        "errorObjType": "Track to Track",
+        "ruleName": "differentialPair",
+        "ruleTypeName": "Differential Pair",
+        "obj1": {
+         "suffix": "(USB_DP_IN)",
+         "typeName": "Track"
+        },
+        "obj2": {
+         "suffix": "(USB_DM_IN)",
+         "typeName": "Track"
+        },
+        "explanation": {
+         "str": "{obj1} to {obj2} length tolerance is {width}, should be {shouldBe}",
+         "param": {
+          "width": "12.375mm",
+          "shouldBe": "<=0.254mm",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "DifferentPairLengthError"
+         },
+         "errData": {
+          "globalIndex": "err0",
+          "position": {
+           "x": 63.779529999999994,
+           "y": 90.35407999999998
+          },
+          "name": "differentialPair",
+          "net_P": "USB_DP_IN",
+          "net_N": "USB_DM_IN",
+          "toleranceScope": 1,
+          "toleranceUnit": "mm",
+          "value_P": 341.73514508496805,
+          "value_N": 390.45389310706156,
+          "unableComputeDelay": false,
+          "errorType": "Differential Pair Error"
+         }
+        },
+        "objs": [
+         "USB_DP_IN",
+         "USB_DM_IN"
+        ],
+        "globalIndex": "err0",
+        "globalIndexIsNet": true,
+        "pos": {
+         "x": 63.779529999999994,
+         "y": 90.35407999999998
+        },
+        "parentId": "DRCTab|_|Errors|_|Differential Pair Error|_|Track to Track"
+       }
+      ],
+      "count": 1,
+      "title": [
+       "Track",
+       "to",
+       "Track",
+       "(1)"
+      ],
+      "visible": true
+     }
+    ],
+    "visible": true,
+    "count": 1,
+    "title": [
+     "Differential Pair Error",
+     "(1)"
+    ]
+   },
+   {
+    "name": "Connection Error",
+    "list": [
+     {
+      "name": "GND",
+      "list": [
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "TH Pad",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "TH Pad",
+         "suffix": "(GND): J1_1"
+        },
+        "isFree": false,
+        "net": "GND",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err3",
+          "position": {
+           "x": 32.992,
+           "y": 21.515079999999998
+          },
+          "name": "Common",
+          "obj1": "f6e60070be26d661e57",
+          "obj1Type": "TH Pad",
+          "net": "GND",
+          "isFree": false,
+          "layerIds": [
+           12
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(GND): J1_1"
+         }
+        },
+        "objs": [
+         "f6e60070be26d661e57"
+        ],
+        "globalIndex": "err3",
+        "pos": {
+         "x": 32.992,
+         "y": 21.515079999999998
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+       },
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "SMD Pad",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "SMD Pad",
+         "suffix": "(GND): J1_A1B12"
+        },
+        "isFree": false,
+        "net": "GND",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err4",
+          "position": {
+           "x": 37.4016,
+           "y": 23.681079999999998
+          },
+          "name": "Common",
+          "obj1": "f6e60070be26d661e49",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "isFree": false,
+          "layerIds": [
+           1
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(GND): J1_A1B12"
+         }
+        },
+        "objs": [
+         "f6e60070be26d661e49"
+        ],
+        "globalIndex": "err4",
+        "pos": {
+         "x": 37.4016,
+         "y": 23.681079999999998
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+       },
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "TH Pad",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "TH Pad",
+         "suffix": "(GND): J1_2"
+        },
+        "isFree": false,
+        "net": "GND",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err5",
+          "position": {
+           "x": 67.00800000000001,
+           "y": 21.515079999999998
+          },
+          "name": "Common",
+          "obj1": "f6e60070be26d661e60",
+          "obj1Type": "TH Pad",
+          "net": "GND",
+          "isFree": false,
+          "layerIds": [
+           12
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(GND): J1_2"
+         }
+        },
+        "objs": [
+         "f6e60070be26d661e60"
+        ],
+        "globalIndex": "err5",
+        "pos": {
+         "x": 67.00800000000001,
+         "y": 21.515079999999998
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+       },
+       {
+        "visible": true,
+        "errorType": "Connection Error",
+        "errorObjType": "SMD Pad",
+        "ruleName": "Common",
+        "obj1": {
+         "typeName": "SMD Pad",
+         "suffix": "(GND): J1_B1A12"
+        },
+        "isFree": false,
+        "net": "GND",
+        "explanation": {
+         "str": "{obj1} is disconnected from other objects of the same network",
+         "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+         },
+         "errData": {
+          "globalIndex": "err6",
+          "position": {
+           "x": 62.5984,
+           "y": 23.681079999999998
+          },
+          "name": "Common",
+          "obj1": "f6e60070be26d661e38",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "isFree": false,
+          "layerIds": [
+           1
+          ],
+          "errorType": "No Connection",
+          "obj1Suffix": "(GND): J1_B1A12"
+         }
+        },
+        "objs": [
+         "f6e60070be26d661e38"
+        ],
+        "globalIndex": "err6",
+        "pos": {
+         "x": 62.5984,
+         "y": 23.681079999999998
+        },
+        "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+       }
+      ],
+      "doNotTranslate": true,
+      "count": 4,
+      "title": "GND (4)",
+      "visible": true
+     }
+    ],
+    "visible": true,
+    "count": 4,
+    "title": [
+     "Connection Error",
+     "(4)"
+    ]
+   }
+  ],
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 4688
+}

@@ -1,0 +1,964 @@
+{
+ "ok": true,
+ "value": {
+  "steps": [
+   {
+    "rect": [
+     20,
+     480,
+     800,
+     740
+    ],
+    "id": "db6bd7be1e96fe8a"
+   },
+   {
+    "rect": [
+     20,
+     60,
+     800,
+     455
+    ],
+    "id": "ff1a64b2406eb648"
+   },
+   {
+    "text": "ESP32-C3 最小系统板 · P5  USB保护与电源隔离",
+    "id": "2b03cb6a3560f4e8"
+   },
+   {
+    "text": "1  VBUS 保护与双源阻断 · F1 / D2 / D7 / D8",
+    "id": "13aaa4e8b176adf9"
+   },
+   {
+    "text": "2  USB 数据/CC 静电防护与对地电容预留 · D3–D6 / C8–C9",
+    "id": "7027e76968d57a2c"
+   },
+   {
+    "text": "设计说明（P5 · USB保护）",
+    "id": "9372ca8a8d60f134"
+   },
+   {
+    "text": "1. USB_VBUS 经 F1（保持500mA/跳闸1A）与 D7 到 +5V。",
+    "id": "c69f2c8eae97682f"
+   },
+   {
+    "text": "2. EXT_5V 经 D8 到 +5V；D7/D8 互为反向阻断。",
+    "id": "01dc461f927f2466"
+   },
+   {
+    "text": "3. D7/D8 为 1N5819HW；正向压降450mV@1A，待实测。",
+    "id": "f76c768bc253c027"
+   },
+   {
+    "text": "4. D2 在 F1 前的 USB_VBUS；D3–D6 保护 DP/DM/CC。",
+    "id": "fd260e9bfc072e4e"
+   },
+   {
+    "text": "5. C8/C9 为 10pF C0G 对地预留，默认 DNP 不贴。",
+    "id": "a22848404fa646c0"
+   },
+   {
+    "text": "6. EXT_5V 与 USB 可双源续接；外部输入不得超过5.25V。",
+    "id": "413724e8dc7418ac"
+   },
+   {
+    "text": "7. 改保护后须复验 USB 枚举、U2 压差与 LDO 温升。",
+    "id": "293466f54c0d2843"
+   }
+  ],
+  "errors": [],
+  "wires": [
+   {
+    "id": "ae1413bb27f4bd64",
+    "net": "USB_VBUS",
+    "pts": [
+     [
+      70,
+      660
+     ],
+     [
+      120,
+      660
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "ae1413bb27f4bd64",
+    "net": "USB_VBUS",
+    "pts": [
+     [
+      120,
+      660
+     ],
+     [
+      270,
+      660
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "ae1413bb27f4bd64",
+    "net": "USB_VBUS",
+    "pts": [
+     [
+      140,
+      590
+     ],
+     [
+      120,
+      590
+     ],
+     [
+      120,
+      660
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "93b9ff226296fdbe",
+    "net": "VBUS_FUSED",
+    "pts": [
+     [
+      330,
+      660
+     ],
+     [
+      420,
+      660
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "08572b2a73469a47",
+    "net": "+5V",
+    "pts": [
+     [
+      460,
+      660
+     ],
+     [
+      520,
+      660
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "08572b2a73469a47",
+    "net": "+5V",
+    "pts": [
+     [
+      520,
+      660
+     ],
+     [
+      600,
+      660
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "08572b2a73469a47",
+    "net": "+5V",
+    "pts": [
+     [
+      460,
+      560
+     ],
+     [
+      520,
+      560
+     ],
+     [
+      520,
+      660
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "3e8d4a35df2e4a30",
+    "net": "EXT_5V",
+    "pts": [
+     [
+      340,
+      560
+     ],
+     [
+      420,
+      560
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "f56302d540f4b102",
+    "net": "GND",
+    "pts": [
+     [
+      180,
+      590
+     ],
+     [
+      250,
+      590
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "d9f1372688acdf3d",
+    "net": "GND",
+    "pts": [
+     [
+      180,
+      390
+     ],
+     [
+      250,
+      390
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "5be2e9ecf7d0f192",
+    "net": "GND",
+    "pts": [
+     [
+      180,
+      300
+     ],
+     [
+      250,
+      300
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "d60de7cbf814787f",
+    "net": "GND",
+    "pts": [
+     [
+      180,
+      210
+     ],
+     [
+      250,
+      210
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "ebf5caf5ede16dc9",
+    "net": "GND",
+    "pts": [
+     [
+      180,
+      120
+     ],
+     [
+      250,
+      120
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "3aa1438cf633d6f4",
+    "net": "GND",
+    "pts": [
+     [
+      535,
+      390
+     ],
+     [
+      610,
+      390
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "ca7f80fb86884970",
+    "net": "GND",
+    "pts": [
+     [
+      535,
+      300
+     ],
+     [
+      610,
+      300
+     ]
+    ],
+    "label": false
+   },
+   {
+    "id": "785a9294a35f7940",
+    "net": "USB_DP_IN",
+    "pts": [
+     [
+      50,
+      390
+     ],
+     [
+      140,
+      390
+     ]
+    ],
+    "label": true
+   },
+   {
+    "id": "35e4f5e9f2b95f58",
+    "net": "USB_DM_IN",
+    "pts": [
+     [
+      50,
+      300
+     ],
+     [
+      140,
+      300
+     ]
+    ],
+    "label": true
+   },
+   {
+    "id": "d43bbdc383c90ec7",
+    "net": "CC1",
+    "pts": [
+     [
+      50,
+      210
+     ],
+     [
+      140,
+      210
+     ]
+    ],
+    "label": true
+   },
+   {
+    "id": "24705865f311b4fe",
+    "net": "CC2",
+    "pts": [
+     [
+      50,
+      120
+     ],
+     [
+      140,
+      120
+     ]
+    ],
+    "label": true
+   },
+   {
+    "id": "d0097530ddb3a518",
+    "net": "USB_DP_IN",
+    "pts": [
+     [
+      405,
+      390
+     ],
+     [
+      505,
+      390
+     ]
+    ],
+    "label": true
+   },
+   {
+    "id": "e2e8c4af744f232f",
+    "net": "USB_DM_IN",
+    "pts": [
+     [
+      405,
+      300
+     ],
+     [
+      505,
+      300
+     ]
+    ],
+    "label": true
+   }
+  ],
+  "flags": [
+   {
+    "type": "Power",
+    "net": "USB_VBUS",
+    "x": 70,
+    "y": 660,
+    "rot": 0,
+    "id": "235f8d1d5ef348db"
+   },
+   {
+    "type": "Power",
+    "net": "EXT_5V",
+    "x": 340,
+    "y": 560,
+    "rot": 0,
+    "id": "4cd5e36e089f07c2"
+   },
+   {
+    "type": "Power",
+    "net": "+5V",
+    "x": 600,
+    "y": 660,
+    "rot": 0,
+    "id": "adaaab63f9377470"
+   },
+   {
+    "type": "Ground",
+    "net": "GND",
+    "x": 250,
+    "y": 590,
+    "rot": 0,
+    "id": "875d725de5480c8d"
+   },
+   {
+    "type": "Ground",
+    "net": "GND",
+    "x": 250,
+    "y": 390,
+    "rot": 0,
+    "id": "2ec3d2d63276e9a0"
+   },
+   {
+    "type": "Ground",
+    "net": "GND",
+    "x": 250,
+    "y": 300,
+    "rot": 0,
+    "id": "5a55e16fd9e835ea"
+   },
+   {
+    "type": "Ground",
+    "net": "GND",
+    "x": 250,
+    "y": 210,
+    "rot": 0,
+    "id": "a14e32fd57035514"
+   },
+   {
+    "type": "Ground",
+    "net": "GND",
+    "x": 250,
+    "y": 120,
+    "rot": 0,
+    "id": "5b875eb448fbc20f"
+   },
+   {
+    "type": "Ground",
+    "net": "GND",
+    "x": 610,
+    "y": 390,
+    "rot": 0,
+    "id": "bf639233e76d2872"
+   },
+   {
+    "type": "Ground",
+    "net": "GND",
+    "x": 610,
+    "y": 300,
+    "rot": 0,
+    "id": "92628cd1015d9c46"
+   }
+  ],
+  "ok": true,
+  "saved": true,
+  "attrs": [
+   {
+    "id": "d156ed0b4ab31ef4",
+    "parent": "480e8144e46a344f",
+    "key": "Drawed",
+    "val": "",
+    "x": 599,
+    "y": 77,
+    "font": 15,
+    "align": 2,
+    "rot": 0
+   },
+   {
+    "id": "2a0fd5254e886c10",
+    "parent": "480e8144e46a344f",
+    "key": "Reviewed",
+    "val": "",
+    "x": 599,
+    "y": 57,
+    "font": 15,
+    "align": 2,
+    "rot": 0
+   },
+   {
+    "id": "49ad712e07c3429d",
+    "parent": "480e8144e46a344f",
+    "key": "Part Number",
+    "val": "",
+    "x": 1051,
+    "y": 97,
+    "font": 15,
+    "align": 2,
+    "rot": 0
+   },
+   {
+    "id": "5d1b2453320a0bd7",
+    "parent": "c45ab8b1d757f73b",
+    "key": "Designator",
+    "val": "D2",
+    "x": 150,
+    "y": 600,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "620d2a940933d7c4",
+    "parent": "c45ab8b1d757f73b",
+    "key": "Name",
+    "val": "={Manufacturer Part}",
+    "x": 150,
+    "y": 570,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "4401a2cdadf370fc",
+    "parent": "285dc2a630e37ea6",
+    "key": "Designator",
+    "val": "D3",
+    "x": 150,
+    "y": 400,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "eb0abc032dac320d",
+    "parent": "285dc2a630e37ea6",
+    "key": "Name",
+    "val": "={Manufacturer Part}",
+    "x": 150,
+    "y": 370,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "b49d3a7d85b92e9c",
+    "parent": "f0cd4355b647d033",
+    "key": "Designator",
+    "val": "D4",
+    "x": 150,
+    "y": 310,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "ec916703d13cae40",
+    "parent": "f0cd4355b647d033",
+    "key": "Name",
+    "val": "={Manufacturer Part}",
+    "x": 150,
+    "y": 280,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "9e99dbfcc340787f",
+    "parent": "2c6b76c0032040ff",
+    "key": "Designator",
+    "val": "D5",
+    "x": 150,
+    "y": 220,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "69906c4b08d27d4f",
+    "parent": "2c6b76c0032040ff",
+    "key": "Name",
+    "val": "={Manufacturer Part}",
+    "x": 150,
+    "y": 190,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "5a499a6f185643f1",
+    "parent": "0e114677a0538b14",
+    "key": "Designator",
+    "val": "D6",
+    "x": 150,
+    "y": 130,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "61c059b212c6b232",
+    "parent": "0e114677a0538b14",
+    "key": "Name",
+    "val": "={Manufacturer Part}",
+    "x": 150,
+    "y": 100,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "c3bc9c4a07081182",
+    "parent": "cf752ebf709b1775",
+    "key": "Designator",
+    "val": "F1",
+    "x": 280,
+    "y": 665,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "d14d02f4e67806af",
+    "parent": "cf752ebf709b1775",
+    "key": "Name",
+    "val": "={Manufacturer Part}",
+    "x": 280,
+    "y": 645,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "ea42f18ca0b42333",
+    "parent": "a45ea3e07c0e7654",
+    "key": "Designator",
+    "val": "C8",
+    "x": 515,
+    "y": 400,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "4b8f276c65d24962",
+    "parent": "a45ea3e07c0e7654",
+    "key": "Name",
+    "val": "={Value}",
+    "x": 515,
+    "y": 370,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "fef6df7f7e52efa0",
+    "parent": "05aad971adf40a24",
+    "key": "Designator",
+    "val": "C9",
+    "x": 515,
+    "y": 310,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "87bbb380b594d51e",
+    "parent": "05aad971adf40a24",
+    "key": "Name",
+    "val": "={Value}",
+    "x": 515,
+    "y": 280,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "a3184cd5cf031e40",
+    "parent": "9cdd192613ef92ce",
+    "key": "Designator",
+    "val": "D7",
+    "x": 435,
+    "y": 670,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "13b3d88c831bfe68",
+    "parent": "9cdd192613ef92ce",
+    "key": "Name",
+    "val": "={Manufacturer Part}",
+    "x": 435,
+    "y": 640,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "e6129c006123f84c",
+    "parent": "5371696d4e513e87",
+    "key": "Designator",
+    "val": "D8",
+    "x": 435,
+    "y": 570,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "582189f0565df44e",
+    "parent": "5371696d4e513e87",
+    "key": "Name",
+    "val": "={Manufacturer Part}",
+    "x": 435,
+    "y": 540,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "46cc998355b598e5",
+    "parent": "235f8d1d5ef348db",
+    "key": "Name",
+    "val": "USB_VBUS",
+    "x": 70,
+    "y": 670,
+    "font": null,
+    "align": 6,
+    "rot": 0
+   },
+   {
+    "id": "3408f27788850a9d",
+    "parent": "4cd5e36e089f07c2",
+    "key": "Name",
+    "val": "EXT_5V",
+    "x": 340,
+    "y": 570,
+    "font": null,
+    "align": 6,
+    "rot": 0
+   },
+   {
+    "id": "c1b82d924998a5b0",
+    "parent": "adaaab63f9377470",
+    "key": "Name",
+    "val": "+5V",
+    "x": 600,
+    "y": 670,
+    "font": null,
+    "align": 6,
+    "rot": 0
+   },
+   {
+    "id": "7e508bae4d5f8eea",
+    "parent": "785a9294a35f7940",
+    "key": "Name",
+    "val": "USB_DP_IN",
+    "x": 95,
+    "y": 390,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "7301613d49d71c39",
+    "parent": "35e4f5e9f2b95f58",
+    "key": "Name",
+    "val": "USB_DM_IN",
+    "x": 95,
+    "y": 300,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "73529f2df6aff3c5",
+    "parent": "d43bbdc383c90ec7",
+    "key": "Name",
+    "val": "CC1",
+    "x": 95,
+    "y": 210,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "f4903e4414cf48d2",
+    "parent": "24705865f311b4fe",
+    "key": "Name",
+    "val": "CC2",
+    "x": 95,
+    "y": 120,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "cf01c1d5a592b3fa",
+    "parent": "d0097530ddb3a518",
+    "key": "Name",
+    "val": "USB_DP_IN",
+    "x": 455,
+    "y": 390,
+    "font": null,
+    "align": null,
+    "rot": 0
+   },
+   {
+    "id": "17b9ca648fd91689",
+    "parent": "e2e8c4af744f232f",
+    "key": "Name",
+    "val": "USB_DM_IN",
+    "x": 455,
+    "y": 300,
+    "font": null,
+    "align": null,
+    "rot": 0
+   }
+  ],
+  "summary": {
+   "components": 36,
+   "nets": 28,
+   "conns": 117
+  },
+  "netDiff": {
+   "GND": [
+    "C1.2",
+    "C2.2",
+    "C3.2",
+    "C4.2",
+    "C5.2",
+    "C6.2",
+    "C7.2",
+    "C8.2",
+    "C9.2",
+    "D2.2",
+    "D3.2",
+    "D4.2",
+    "D5.2",
+    "D6.2",
+    "J1.1",
+    "J1.2",
+    "J1.3",
+    "J1.4",
+    "J1.A1B12",
+    "J1.B1A12",
+    "J2.3",
+    "J3.1",
+    "LED1.1",
+    "LED2.2",
+    "R1.2",
+    "R2.2",
+    "SW1.4",
+    "SW2.4",
+    "U1.19",
+    "U1.9",
+    "U2.1"
+   ],
+   "USB_DM_IN": [
+    "C9.1",
+    "D4.1",
+    "J1.A7",
+    "J1.B7",
+    "R4.1"
+   ],
+   "USB_DP_IN": [
+    "C8.1",
+    "D3.1",
+    "J1.A6",
+    "J1.B6",
+    "R3.1"
+   ],
+   "CC2": [
+    "D6.1",
+    "J1.B5",
+    "R2.1"
+   ],
+   "CC1": [
+    "D5.1",
+    "J1.A5",
+    "R1.1"
+   ],
+   "USB_VBUS": [
+    "D2.1",
+    "F1.1",
+    "J1.A4B9",
+    "J1.B4A9"
+   ],
+   "+5V": [
+    "C1.1",
+    "C3.1",
+    "D7.1",
+    "D8.1",
+    "U2.3"
+   ],
+   "+3V3": [
+    "C2.1",
+    "C4.1",
+    "C5.1",
+    "C6.1",
+    "J2.2",
+    "R10.1",
+    "R5.1",
+    "R7.1",
+    "R8.1",
+    "R9.1",
+    "U1.1",
+    "U2.2",
+    "U2.4"
+   ],
+   "EXT_5V": [
+    "D8.2",
+    "J2.1"
+   ],
+   "VBUS_FUSED": [
+    "D7.2",
+    "F1.2"
+   ]
+  },
+  "drc": {
+   "count": 2,
+   "items": [
+    {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "USB_VBUS、USB_VBUS、USB_VBUS",
+     "primitives": [
+      {
+       "primitiveId": "ae1413bb27f4bd64",
+       "sheet": "2d291eebec12a2df",
+       "name": "$5N1"
+      }
+     ]
+    },
+    {
+     "type": "warn",
+     "rule": "ONENETNAME",
+     "net": "+5V、+5V、+5V",
+     "primitives": [
+      {
+       "primitiveId": "08572b2a73469a47",
+       "sheet": "2d291eebec12a2df",
+       "name": "$5N3"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "logs": [],
+ "durationMs": 69296
+}

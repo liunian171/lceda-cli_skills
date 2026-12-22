@@ -1,0 +1,445 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "q": {
+    "kw": "AMS1117-5.0",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "79340f013bd84d0bbd6dcf10c87efecf",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"电源管理\",\"线性稳压器(LDO)\"]",
+    "ordinal": "0",
+    "name": "AMS1117-5.0",
+    "symbolName": "AMS1117-5.0_C880753",
+    "symbolUuid": "b84ac89f6fac42f19174e0f0091f0fbf",
+    "footprintName": "SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+    "footprintUuid": "126a582a48b04e91ad87a339a89b4562",
+    "model3DName": "SOT-89-3_L4.3-W2.5-H1.6-LS4.1-P1.50",
+    "model3DUuid": "6db690b7897d4d18a30d90c1b89525ee",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20241014/A02D9C6B8CB1A6B2B94FD57109DF8D8D.jpg",
+    "description": "输出极性:正极;工作电压:18V;输出电压:5V;输出电流:1A;电源纹波抑制比(PSRR):70dB@(120Hz);输出类型:固定;",
+    "manufacturer": "Slkor(萨科微)",
+    "manufacturerId": "AMS1117-5.0",
+    "supplier": "LCSC",
+    "supplierId": "C880753",
+    "otherProperty": "{\"LCSC Part Name\":\"5V 1A 18V\",\"Supplier Part\":\"C880753\",\"Manufacturer\":\"Slkor(萨科微)\",\"Manufacturer Part\":\"AMS1117-5.0\",\"Supplier Footprint\":\"SOT-89-3\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/AMS1117-5.0/943374.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"b84ac89f6fac42f19174e0f0091f0fbf\",\"Designator\":\"U?\",\"Footprint\":\"126a5",
+    "symbol": "{\"name\":\"AMS1117-5.0_C880753\",\"uuid\":\"b84ac89f6fac42f19174e0f0091f0fbf\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR\",\"uuid\":\"126a582a48b04e91ad87a339a89b4562\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SOT-89-3_L4.3-W2.5-H1.6-LS4.1-P1.50\",\"uuid\":\"6db690b7897d4d18a30d90c1b89525ee\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "ADJ/GND",
+     "x": -40,
+     "y": 10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "VOUT",
+     "x": -40,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "VIN",
+     "x": -40,
+     "y": -10,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -30,
+    "minY": -20,
+    "maxX": 30,
+    "maxY": 20
+   }
+  },
+  {
+   "q": {
+    "kw": "AMS1117-5.0",
+    "pick": 1
+   },
+   "err": null,
+   "item": {
+    "uuid": "833643322c8940f8bc79b45beae0bff5",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"电源管理\",\"线性稳压器(LDO)\"]",
+    "ordinal": "1",
+    "name": "AMS1117-5.0(AT)",
+    "symbolName": "AMS1117-5.0(AT)",
+    "symbolUuid": "da4719bab8444b06a60276d9e5caf31f",
+    "footprintName": "SOT-223-3_L6.6-W3.5-P2.30-LS7.0-BL",
+    "footprintUuid": "3c0c5d3fab2b4b9c8d1d4cdedadbd9e4",
+    "model3DName": "SOT-223-3_L6.6-W3.5-P2.30-LS7.0-BL",
+    "model3DUuid": "70c5beeaad75409796bf2242a7fdccd9",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20260511/27FB044AD748FCBBF66D496C64A43665.jpg",
+    "description": "输出极性:正极;工作电压:15V;输出电压:5V;输出电流:1A;电源纹波抑制比(PSRR):-;输出类型:固定;",
+    "manufacturer": "AOTE(奥特)",
+    "manufacturerId": "AMS1117-5.0(AT)",
+    "supplier": "LCSC",
+    "supplierId": "C54899527",
+    "otherProperty": "{\"LCSC Part Name\":\"AMS1117-5.0(AT)\",\"Supplier Part\":\"C54899527\",\"Manufacturer\":\"AOTE(奥特)\",\"Manufacturer Part\":\"AMS1117-5.0(AT)\",\"Supplier Footprint\":\"SOT-223\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/AMS1117-5.0(AT)/58419474.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"da4719bab8444b06a60276d9e5caf31f\",\"Designator\":\"U?\",\"Fo",
+    "symbol": "{\"name\":\"AMS1117-5.0(AT)\",\"uuid\":\"da4719bab8444b06a60276d9e5caf31f\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SOT-223-3_L6.6-W3.5-P2.30-LS7.0-BL\",\"uuid\":\"3c0c5d3fab2b4b9c8d1d4cdedadbd9e4\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SOT-223-3_L6.6-W3.5-P2.30-LS7.0-BL\",\"uuid\":\"70c5beeaad75409796bf2242a7fdccd9\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "GND",
+     "x": -40,
+     "y": 10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "Vout",
+     "x": -40,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "Vin",
+     "x": -40,
+     "y": -10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "Vout",
+     "x": 40,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -30,
+    "minY": -20,
+    "maxX": 30,
+    "maxY": 20
+   }
+  },
+  {
+   "q": {
+    "kw": "SMD0805P050TF",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "9ede11ffb205451181524842b29c23af",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"TVS/保险丝/板级保护\",\"自恢复保险丝\"]",
+    "ordinal": "0",
+    "name": "SMD0805P050TF",
+    "symbolName": "SMD0805P050TF_C438897",
+    "symbolUuid": "68be52d2abd84caf818521cdee7fce6e",
+    "footprintName": "F0805",
+    "footprintUuid": "b117aa10d878488fa68fa88a1d517f4c",
+    "model3DName": "F0805_L2.1-W1.4-H0.8",
+    "model3DUuid": "57e2aa106f9143e8b6ab832aebb31c78",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20250604/B7D27F3C05DF71669B24971363CC018D.jpg",
+    "description": "耐压(Vmax):6V;最大电流(Imax):100A;保持电流(Ihold):500mA;跳闸电流(Itrip):1A;",
+    "manufacturer": "PTTC(聚鼎)",
+    "manufacturerId": "SMD0805P050TF",
+    "supplier": "LCSC",
+    "supplierId": "C438897",
+    "otherProperty": "{\"LCSC Part Name\":\"6V 500mA 0805自恢复\",\"Supplier Part\":\"C438897\",\"Manufacturer\":\"PTTC(聚鼎)\",\"Manufacturer Part\":\"SMD0805P050TF\",\"Supplier Footprint\":\"0805\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/SMD0805P050TF/437535.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"68be52d2abd84caf818521cdee7fce6e\",\"Designator\":\"F?\",\"Footprint\":\"",
+    "symbol": "{\"name\":\"SMD0805P050TF_C438897\",\"uuid\":\"68be52d2abd84caf818521cdee7fce6e\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"F0805\",\"uuid\":\"b117aa10d878488fa68fa88a1d517f4c\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"F0805_L2.1-W1.4-H0.8\",\"uuid\":\"57e2aa106f9143e8b6ab832aebb31c78\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "2",
+     "name": "2",
+     "x": 20,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "1",
+     "name": "1",
+     "x": -20,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -13,
+    "minY": -3,
+    "maxX": 13,
+    "maxY": 3
+   }
+  },
+  {
+   "q": {
+    "kw": "PESD5V0S1BL",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "7f97549545ca49d98f81080da4e01bd7",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"TVS/保险丝/板级保护\",\"静电和浪涌保护(TVS/ESD)\"]",
+    "ordinal": "0",
+    "name": "PESD5V0S1BL",
+    "symbolName": "PESD5V0S1BL_C2912556",
+    "symbolUuid": "fc1fd2d48ded40c6ad5b7673d95d3d39",
+    "footprintName": "DFN1006-2L-BI-1",
+    "footprintUuid": "520666f678b64a7f83396be6326a4cde",
+    "model3DName": "DFN1006-2L-BI-1",
+    "model3DUuid": "4f73e746f3be4d299816d29f03249d6e",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20250524/FA3BFAAE01F2683A3BCF0627AE7DCC7E.jpg",
+    "description": "反向截止电压(Vrwm):5V;钳位电压:10V;峰值脉冲电流(Ipp):8A@8/20us;峰值脉冲功率(Ppp):80W@8/20us;击穿电压(VBR):8.4V;",
+    "manufacturer": "TECH PUBLIC(台舟)",
+    "manufacturerId": "PESD5V0S1BL",
+    "supplier": "LCSC",
+    "supplierId": "C2912556",
+    "otherProperty": "{\"LCSC Part Name\":\"ESD 5V截止 峰值浪涌电流：8A@8/20us\",\"Supplier Part\":\"C2912556\",\"Manufacturer\":\"TECH PUBLIC(台舟)\",\"Manufacturer Part\":\"PESD5V0S1BL\",\"Supplier Footprint\":\"DFN1006-2(0402)\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/PESD5V0S1BL/3195402.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"fc1fd2d48ded40c6ad5b7673d95d3d39\",\"Desig",
+    "symbol": "{\"name\":\"PESD5V0S1BL_C2912556\",\"uuid\":\"fc1fd2d48ded40c6ad5b7673d95d3d39\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"DFN1006-2L-BI-1\",\"uuid\":\"520666f678b64a7f83396be6326a4cde\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"DFN1006-2L-BI-1\",\"uuid\":\"4f73e746f3be4d299816d29f03249d6e\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "1",
+     "x": -20,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "2",
+     "x": 20,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -10.5,
+    "minY": -6.5,
+    "maxX": 10.5,
+    "maxY": 6.5
+   }
+  },
+  {
+   "q": {
+    "kw": "USBLC6-2SC6",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "1e5e214711544da8ba71fb2137ae703f",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"TVS/保险丝/板级保护\",\"静电和浪涌保护(TVS/ESD)\"]",
+    "ordinal": "0",
+    "name": "USBLC6-2SC6",
+    "symbolName": "USBLC6-2SC6_C2687116",
+    "symbolUuid": "e5c8198e70f04987968abe2e8a11202b",
+    "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+    "footprintUuid": "3c60dc918974420eb4105dc403eb98d3",
+    "model3DName": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+    "model3DUuid": "18da8f6c14a34920b3e136b5c401a119",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20230105/0F1E6676C6CCA0F1116C4948B6D46454.jpg",
+    "description": "极性:-;反向工作电压(Vrwm):5V;钳位电压:15V;峰值脉冲电流(Ipp):6A@8/20us;峰值脉冲功率(Ppp):150W@8/20us;击穿电压(VBR):6V;",
+    "manufacturer": "UMW(友台半导体)",
+    "manufacturerId": "USBLC6-2SC6",
+    "supplier": "LCSC",
+    "supplierId": "C2687116",
+    "otherProperty": "{\"LCSC Part Name\":\"超低漏电流、低钳位电压的ESD、EFT、浪涌防护器件\",\"Supplier Part\":\"C2687116\",\"Manufacturer\":\"UMW(友台半导体)\",\"Manufacturer Part\":\"USBLC6-2SC6\",\"Supplier Footprint\":\"SOT-23-6\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/USBLC6-2SC6/2790619.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"e5c8198e70f04987968abe2e8a11202b\",\"Designator\":\"D?\"",
+    "symbol": "{\"name\":\"USBLC6-2SC6_C2687116\",\"uuid\":\"e5c8198e70f04987968abe2e8a11202b\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL\",\"uuid\":\"3c60dc918974420eb4105dc403eb98d3\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95\",\"uuid\":\"18da8f6c14a34920b3e136b5c401a119\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "I/O1",
+     "x": -45,
+     "y": 10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "GND",
+     "x": -45,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "I/O2",
+     "x": -45,
+     "y": -10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "I/O2",
+     "x": 45,
+     "y": -10,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "5",
+     "name": "VBUS",
+     "x": 45,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    },
+    {
+     "number": "6",
+     "name": "I/O1",
+     "x": 45,
+     "y": 10,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -35,
+    "minY": -20,
+    "maxX": 35,
+    "maxY": 20
+   }
+  },
+  {
+   "q": {
+    "kw": "AMS1117-3.3",
+    "pick": 0
+   },
+   "err": null,
+   "item": {
+    "uuid": "710e85d0901e4548925bb3e21a646fdd",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "classification": "[\"电源管理\",\"线性稳压器(LDO)\"]",
+    "ordinal": "0",
+    "name": "AMS1117-3.3",
+    "symbolName": "AMS1117-3.3_C2891839",
+    "symbolUuid": "f9bf0646a08f40bebd227f0a9ae9831c",
+    "footprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+    "footprintUuid": "20c29e37a9b84b4197418483096f9c05",
+    "model3DName": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+    "model3DUuid": "925194bf9823436183a3e0b978a8d076",
+    "imageUuid": "https://alimg.szlcsc.com/upload/public/product/middle/20230107/9342BFB74685EE093512E6DD84A06211.jpg",
+    "description": "输出极性:正极;工作电压:18V;输出电压:3.3V;输出电压:3.3V;输出电流:1A;电源纹波抑制比(PSRR):60dB@(120Hz);输出类型:固定;",
+    "manufacturer": "YONGYUTAI(永裕泰)",
+    "manufacturerId": "AMS1117-3.3",
+    "supplier": "LCSC",
+    "supplierId": "C2891839",
+    "otherProperty": "{\"LCSC Part Name\":\"3.3V 1A 12V\",\"Supplier Part\":\"C2891839\",\"Manufacturer\":\"YONGYUTAI(永裕泰)\",\"Manufacturer Part\":\"AMS1117-3.3\",\"Supplier Footprint\":\"SOT-223\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://item.szlcsc.com/datasheet/AMS1117-3.3/3119758.html\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"f9bf0646a08f40bebd227f0a9ae9831c\",\"Designator\":\"U?\",\"Footprint\"",
+    "symbol": "{\"name\":\"AMS1117-3.3_C2891839\",\"uuid\":\"f9bf0646a08f40bebd227f0a9ae9831c\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "footprint": "{\"name\":\"SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR\",\"uuid\":\"20c29e37a9b84b4197418483096f9c05\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}",
+    "model3D": "{\"name\":\"SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30\",\"uuid\":\"925194bf9823436183a3e0b978a8d076\",\"libraryUuid\":\"0819f05c4eef4c71ace90d822a990e87\"}"
+   },
+   "geoKeys": [
+    "uuid",
+    "bodyBBox",
+    "fullBBox",
+    "pins",
+    "textAnchors"
+   ],
+   "pins": [
+    {
+     "number": "1",
+     "name": "ADJ(GND)",
+     "x": -60,
+     "y": 10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "2",
+     "name": "VOUT",
+     "x": -60,
+     "y": 0,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "3",
+     "name": "VIN",
+     "x": -60,
+     "y": -10,
+     "rot": 180,
+     "length": 10
+    },
+    {
+     "number": "4",
+     "name": "VOUT",
+     "x": 50,
+     "y": 0,
+     "rot": 0,
+     "length": 10
+    }
+   ],
+   "bbox": {
+    "minX": -50,
+    "minY": -20,
+    "maxX": 40,
+    "maxY": 20
+   }
+  }
+ ],
+ "logs": [],
+ "durationMs": 1883
+}

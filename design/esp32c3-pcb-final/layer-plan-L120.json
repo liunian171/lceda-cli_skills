@@ -1,0 +1,450 @@
+{
+  "schema": "lceda-pcb-layer-assignment-plan-v1",
+  "version": "L-128-usb-ext5v-and-5v",
+  "date": "2026-12-23",
+  "pcb_uuid": "4945e25ee5f84cd8",
+  "warning": "电气层分配计划；已布关键高速USB两对，其余网络仅规划未布。未铺铜，L2/L3平面尚未实现，不得把计划当成已完成铜层。",
+  "layers": {
+    "1": {
+      "name": "Top",
+      "role": "SMD器件所在层；短关键线、局部扇出、去耦与LED/按键本地线"
+    },
+    "15": {
+      "name": "Inner1",
+      "role": "完整GND参考平面；禁止作为普通信号绕行层"
+    },
+    "16": {
+      "name": "Inner2",
+      "role": "电源分配层：+5V、+3V3宽线/铜区；仅在参考平面完成后按需走成组低速总线，禁止单根EN占位"
+    },
+    "2": {
+      "name": "Bottom",
+      "role": "长距离走线层：USB_IN成对干线、GPIO/RXD/TXD等成组总线；尽量整层短同走"
+    }
+  },
+  "priority_order": [
+    "P0_critical_usb_diff",
+    "P1_protection_power_entry",
+    "P2_clock_reset_straps",
+    "P3_general_io_bus",
+    "P4_leds_misc",
+    "P5_pours_stitch_refill_cleanup"
+  ],
+  "implementation_status": "USB data+VBUS+fuse+EXT_5V+5V routed. CC resistor legs partial only. +3V3/EN/straps/GPIO/UART/LED/planes not done.",
+  "actual_routed_nets": [
+    "USB_DP_IN",
+    "USB_DM_IN",
+    "USB_DP",
+    "USB_DM",
+    "VBUS_FUSED",
+    "USB_VBUS",
+    "EXT_5V",
+    "+5V"
+  ],
+  "actual_unrouted_nets": [
+    "+3V3",
+    "EN",
+    "IO9",
+    "IO8",
+    "IO2",
+    "IO0",
+    "IO1",
+    "IO3",
+    "IO4",
+    "IO5",
+    "IO6",
+    "IO7",
+    "IO10",
+    "RXD",
+    "TXD",
+    "LED_PWR",
+    "LED_USER",
+    "GND"
+  ],
+  "nets": [
+    {
+      "net": "USB_DP",
+      "priority": "P0",
+      "class": "usb_highspeed_diff",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1"
+      ],
+      "max_vias_per_net": 0,
+      "status": "routed_L120",
+      "reason": "R3.2→U1.14 MCU输出侧短对，L1同层，0孔，3.8323mm"
+    },
+    {
+      "net": "USB_DM",
+      "priority": "P0",
+      "class": "usb_highspeed_diff",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1"
+      ],
+      "max_vias_per_net": 0,
+      "status": "routed_L120",
+      "reason": "R4.2→U1.13 与USB_DP配对，L1同层，0孔，3.6800mm；长度差.1523mm；局部逃逸段非恒距"
+    },
+    {
+      "net": "USB_DP_IN",
+      "priority": "P0",
+      "class": "usb_highspeed_diff",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 4,
+      "status": "routed_L121",
+      "reason": "J1.A6+B6、D3.1、C8.1(DNP)、R3.1；Bottom干线x24.20与DM x24.75间距.55mm，Top入口/保护/端短桩；4孔显式锚点；原生长度60.5360mm"
+    },
+    {
+      "net": "USB_DM_IN",
+      "priority": "P0",
+      "class": "usb_highspeed_diff",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "routed_L121",
+      "reason": "J1.A7+B7、D4.1、C9.1(DNP)、R4.1；Bottom下绕J1/H2后沿x24.75上行与DP并行；Top入口/保护/端短桩；2孔；原生长度60.6389mm"
+    },
+    {
+      "net": "USB_VBUS",
+      "priority": "P1",
+      "class": "power_entry",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 4,
+      "status": "routed_L124",
+      "reason": "L-124: J1 A4B9/B4A9各自向上出线到显式孔(10.30,7.00)/(15.10,8.801)，Bottom y8.801汇合到D2星点(7.00,8.801)；B4支路经x15.10/y13.20/x8.70绕过DP_IN底部ESD树，x7.00干线到F1孔(6.60,24.351)；Top.40/Bottom.40mm，4孔；实长42.7207mm"
+    },
+    {
+      "net": "VBUS_FUSED",
+      "priority": "P1",
+      "class": "power_entry",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 0,
+      "status": "routed_L122",
+      "reason": "F1.2→D7.2 Top直线w0.50mm，0孔，中心y按24.351对齐，实长2.365mm"
+    },
+    {
+      "net": "+5V",
+      "priority": "P1",
+      "class": "power_rail",
+      "primary_layer": "16",
+      "allowed_layers": [
+        "1",
+        "15",
+        "16",
+        "2"
+      ],
+      "max_vias_per_net": null,
+      "status": "routed_L128",
+      "reason": "L128: D8.1→D7.1 w.40直连；D7.1→C1.1 w.40直连；C1.1经右侧x19.0通道（r.25两弧）至U2.3 w.30；干线同一铜带叠接同网C3.1焊盘。Top only无孔，实长14.8281mm；全部+5V焊盘连通"
+    },
+    {
+      "net": "+3V3",
+      "priority": "P1",
+      "class": "power_rail",
+      "primary_layer": "16",
+      "allowed_layers": [
+        "1",
+        "15",
+        "16",
+        "2"
+      ],
+      "max_vias_per_net": null,
+      "status": "partial_routed_L129",
+      "reason": "已布 U2.2→C4.1 Top直连w.30mm实长2.1965mm；其余C2/C4/U2.4/R5/R7/R8/R9/C5/C6/U1.1未布，整网未完成"
+    },
+    {
+      "net": "EXT_5V",
+      "priority": "P1",
+      "class": "power_entry",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 1,
+      "status": "routed_L126",
+      "reason": "J2.1 TH→Bottom x6.35下行→via(6.35,21.90)→Top直线D8.2；w.30mm，r.25mm，实长17.346mm，1孔"
+    },
+    {
+      "net": "CC1",
+      "priority": "P1",
+      "class": "usb_config",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "J1.A5→R1.1/D5.1局部短"
+    },
+    {
+      "net": "CC2",
+      "priority": "P1",
+      "class": "usb_config",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "J1.B5→R2.1/D6.1局部短"
+    },
+    {
+      "net": "EN",
+      "priority": "P2",
+      "class": "control",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 3,
+      "status": "partial_routed_L130_local_direct",
+      "reason": "按 straight_short_same_net_L130：局部短同网直连已布；其余焊盘/远端排针分支待续"
+    },
+    {
+      "net": "IO9",
+      "priority": "P2",
+      "class": "strap_boot",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "partial_routed_L130_local_direct",
+      "reason": "按 straight_short_same_net_L130：局部短同网直连已布；其余焊盘/远端排针分支待续"
+    },
+    {
+      "net": "IO8",
+      "priority": "P2",
+      "class": "strap",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "partial_routed_L130_local_direct",
+      "reason": "按 straight_short_same_net_L130：局部短同网直连已布；其余焊盘/远端排针分支待续"
+    },
+    {
+      "net": "IO2",
+      "priority": "P2",
+      "class": "strap",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "partial_routed_L130_local_direct",
+      "reason": "按 straight_short_same_net_L130：局部短同网直连已布；其余焊盘/远端排针分支待续"
+    },
+    {
+      "net": "IO0",
+      "priority": "P3",
+      "class": "gpio_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.18→J2.5 Bottom主干"
+    },
+    {
+      "net": "IO1",
+      "priority": "P3",
+      "class": "gpio_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.17→J2.6 Bottom主干"
+    },
+    {
+      "net": "IO3",
+      "priority": "P3",
+      "class": "gpio_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.15→J2.8→R6/LED2分支Bottom主干Top局部"
+    },
+    {
+      "net": "IO4",
+      "priority": "P3",
+      "class": "gpio_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.3→J2.9"
+    },
+    {
+      "net": "IO5",
+      "priority": "P3",
+      "class": "gpio_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.4→J3.2"
+    },
+    {
+      "net": "IO6",
+      "priority": "P3",
+      "class": "gpio_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.5→J3.3"
+    },
+    {
+      "net": "IO7",
+      "priority": "P3",
+      "class": "gpio_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.6→J3.4"
+    },
+    {
+      "net": "IO10",
+      "priority": "P3",
+      "class": "gpio_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.10→J3.7"
+    },
+    {
+      "net": "RXD",
+      "priority": "P3",
+      "class": "uart_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.11→J3.8与TXD成组"
+    },
+    {
+      "net": "TXD",
+      "priority": "P3",
+      "class": "uart_bus",
+      "primary_layer": "2",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 2,
+      "status": "planned_unrouted",
+      "reason": "U1.12→J3.9"
+    },
+    {
+      "net": "LED_PWR",
+      "priority": "P4",
+      "class": "indicator",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1"
+      ],
+      "max_vias_per_net": 0,
+      "status": "planned_unrouted",
+      "reason": "R5.2→LED1.2局部短Top"
+    },
+    {
+      "net": "LED_USER",
+      "priority": "P4",
+      "class": "indicator",
+      "primary_layer": "1",
+      "allowed_layers": [
+        "1",
+        "2"
+      ],
+      "max_vias_per_net": 1,
+      "status": "planned_unrouted",
+      "reason": "R6.2→LED2.1局部短Top"
+    },
+    {
+      "net": "GND",
+      "priority": "P5",
+      "class": "ground_plane",
+      "primary_layer": "15",
+      "allowed_layers": [
+        "1",
+        "15",
+        "2"
+      ],
+      "max_vias_per_net": null,
+      "status": "planned_unrouted",
+      "reason": "L2完整GND参考面；Top/Bottom局部铺铜与缝合孔在关键走线完成后；本轮未实现"
+    }
+  ],
+  "first_batch_authorized": [
+    "USB_DP",
+    "USB_DM"
+  ],
+  "second_batch_completed": [
+    "USB_DP_IN",
+    "USB_DM_IN"
+  ],
+  "deferred_until_user_confirms": true,
+  "partial_routed_nets": [
+    "CC1",
+    "CC2",
+    "+3V3",
+    "EN",
+    "IO9",
+    "IO8",
+    "IO2"
+  ]
+}

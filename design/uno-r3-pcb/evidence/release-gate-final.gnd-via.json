@@ -1,0 +1,390 @@
+{
+  "ok": true,
+  "scope": "advisory circle-to-AABB same-net pad proximity; not DRC/DFM signoff",
+  "net": "GND",
+  "parameters": {
+    "contact_tolerance_mm": 0.03,
+    "unreferenced_via_warn_distance_mm": 0.15
+  },
+  "rule": "same-net via placement preference: pad-outside tangent > small edge overlap for connectivity > inside pad with named waiver",
+  "process_caveat": "inside-pad waiver is an adjacency/no-room acceptance only; it is not via-in-pad process approval and cannot override project via_in_pad forbid/filled_only/restricted rules",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "9a32e4af5f48382f",
+        "net": "GND",
+        "x": 6.4,
+        "y": 37.2,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "e80c332bbd1405ee",
+        "net": "GND",
+        "x": 4.8,
+        "y": 36,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "9f7020b010e1800b",
+        "net": "GND",
+        "x": 31.8,
+        "y": 30.8,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "a44e10b6ccc01c97",
+        "net": "GND",
+        "x": 17,
+        "y": 44.2,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "4434671d27a0d966",
+        "net": "GND",
+        "x": 15.4,
+        "y": 44.2,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "24b140a97cb013ce",
+        "net": "GND",
+        "x": 31.4,
+        "y": 29,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "804d39d490d281ca",
+        "net": "GND",
+        "x": 17.2,
+        "y": 35.4,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "38bc7d8bf9e8e231",
+        "net": "GND",
+        "x": 21,
+        "y": 33,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "0327e49cb158b048",
+        "net": "GND",
+        "x": 11.2,
+        "y": 30.6,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "b49e230e757f5d86",
+        "net": "GND",
+        "x": 14.8,
+        "y": 30.4,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "bc912e0f574e4052",
+        "net": "GND",
+        "x": 42.2,
+        "y": 43.6,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "43ffeb16b656b6da",
+        "net": "GND",
+        "x": 46.4,
+        "y": 40,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "7cd3b7eb05b93c42",
+        "net": "GND",
+        "x": 26,
+        "y": 33.4,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "83842526234028bb",
+        "net": "GND",
+        "x": 46.6,
+        "y": 38.2,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "d850fe1806da5e93",
+        "net": "GND",
+        "x": 33.4,
+        "y": 29.025,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "b1774c9ba14ebde8",
+        "net": "GND",
+        "x": 42.2,
+        "y": 38.8,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "443036dc79d79646",
+        "net": "GND",
+        "x": 44.8,
+        "y": 30,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "dc443758c7d23365",
+        "net": "GND",
+        "x": 44.4,
+        "y": 35.4,
+        "dia": 0.5994,
+        "hole": 0.2997,
+        "filled": false
+      }
+    }
+  ],
+  "infos": [
+    {
+      "code": "VIA_OUTSIDE_PAD_TANGENT",
+      "net": "GND",
+      "via": {
+        "id": "878790e8a448436e",
+        "net": "GND",
+        "x": 49.57,
+        "y": 44.42,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      },
+      "pad": "C13.2",
+      "clearance_mm": -0.0182
+    }
+  ],
+  "vias": [
+    {
+      "x": 6.4,
+      "y": 37.2,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 4.8,
+      "y": 36,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 31.8,
+      "y": 30.8,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 17,
+      "y": 44.2,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 15.4,
+      "y": 44.2,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 31.4,
+      "y": 29,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 17.2,
+      "y": 35.4,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 21,
+      "y": 33,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 11.2,
+      "y": 30.6,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 14.8,
+      "y": 30.4,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 42.2,
+      "y": 43.6,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 46.4,
+      "y": 40,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 26,
+      "y": 33.4,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 46.6,
+      "y": 38.2,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 33.4,
+      "y": 29.025,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 49.57,
+      "y": 44.42,
+      "hits": [
+        {
+          "pad": "C13.2",
+          "pad_layer": 1,
+          "clearance_mm": -0.0182,
+          "penetration_mm": 0.0182,
+          "tier": "TANGENT",
+          "waived": null
+        }
+      ],
+      "best": "TANGENT"
+    },
+    {
+      "x": 42.2,
+      "y": 38.8,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 44.8,
+      "y": 30,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 44.4,
+      "y": 35.4,
+      "hits": [],
+      "best": null
+    }
+  ]
+}

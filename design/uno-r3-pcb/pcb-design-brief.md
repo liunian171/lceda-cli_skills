@@ -2,7 +2,7 @@
 
 > 日期 2026-12-23 · 记录者：AI 执行/审查 · 对象：`design/uno-r3-pcb/workcopy/UNO-R3-PCB`（仅副本） · 基线：用户原工程 `06510fed…` 四页 DRC 0、40 网/177 连接、49 器件；副本 `a5ddf979…`。
 >
-> **执行后状态更新（2026-12-23，优先生效）**：最终 49 件全 Top；322段/87过孔/2 GND实填铺铜；原生 DRC `passed, 0 violations`，重开后仍 passed；routing-policy v0.2 PASS 0 error/0 warning。R4 最终位于(9.5,31.0)（较本文件下文工作版上移0.75mm以释放USB通道）；其余位置/参数详见 `placement-plan.json`与`final-route-plan.json`。低层几何审计仍 FAIL 126个90°直线硬角；丝印/3D/DFM/Gerber/热/阻抗等 OPEN。详见 `README.md`、`skill-pcb-gap-review.md`。
+> **执行后状态更新（2026-12-23 L-170，最终）**：已补齐45°切角（126硬角→0 error；448线/87过孔/0弧）与102条丝印（Top47功能字+Bottom55含49/49位号索引）；重新铺铜/关闭重开，原生DRC passed0，routing-policy v0.3 PASS，统一release gate带snapshot PASS、releaseReady=true、无hard failure（viaPlacement18/referenceSilk49轴对齐为advisory warnings）。丝印非制造级1:1/DFM最终确认，Gerber/钻孔/BOM/坐标/3D/热/载流/阻抗/EMC等仍OPEN，不能投板。详见 `README.md`。
 > 状态标记：FROZEN=已冻结输入；EST=估算/待核；OPEN=未验证；PASS 只用于有回读证据的检查。
 
 ## 0. 文档控制与证据

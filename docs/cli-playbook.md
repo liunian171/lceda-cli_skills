@@ -2090,3 +2090,13 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - J1 USB-C 有DRC可引用的隐藏铜对象（本轮e55/e56）不在pin/primitivePad列表里；连接器主体应作为keepout，而不是穿过body布线。DRC Safe Spacing需自写映射obj id→ref/pin/net；`getDrcResult` NoConnection代表对象可能是isolated group的via/pad，不能只当pad中心没接触，必要时用底部GND trace到TH GND pin验证。
 - `pcb_PrimitivePour.create('GND',layer,poly,'solid',false,...)`→save→`rebuildAllCopperRegions()`→等8-12s→`getCopperRegion().pourFills`/`PrimitivePoured.getAll`；最终Top94/Bottom37 fills。fill非空仍可能18个SMD GND孤岛，需stitch；stitch通过位置必须同时避开顶层+底层铜，不能只看top。手动改via用 `pcb_PrimitiveVia.modify(id,{diameter:rawMil})`；改route后要清线/整包重apply并重铺再DRC。
 - 验收分家：原生DRC passed0 + routing policy PASS≠低层几何/整体合格；本轮policy PASS但几何126硬角FAIL，且丝印0/制板包无。pptl: 项目脚本/证据见 `design/uno-r3-pcb/README.md`与 `skill-pcb-gap-review.md`。
+
+### P114 · PCB 开画前必须实际发“Kickoff 确认卡”（L-169）
+- **坑**：读完原理图后直接按自己的偏好选板框/层数/装配面/验收并 `importChanges`/摆放，即使做到DRC0，也是把应由用户拍板的产品/工艺决策静默当成AI默认。L-165 的 UNO实做就是反例：2层/68.58×53.34mm/4×Ø3.2孔/Top-only 均未经用户确认。
+- **正确顺序**：任何 PCB 写操作前先读 `docs/pcb-kickoff-checklist.md`；只读查活原理图+已有Brief/决定→列“已确认/仍需用户决定/AI可自主执行”→把未决的 K1机械、K2层叠工艺装配、K3电源保护热、K4关键信号、K5交付验收、K6丝印位号一次问完（每组带推荐+影响，可用 ask_user_question）。**未回复前只读可继续，任何建PCB/导入/板框孔/摆放/布线/铺铜/丝印写入一律不做**；不得拿EDA默认2层/默认规则/AI偏好当用户确认。
+- 用户明确“你决定/按推荐”才可代定，记“AI决定（非用户确认）”并保留OPEN风险；回答写 Brief决策表+log后再G4a。连续执行模式不免用户决策项。该门见 SKILL.md PCB模式开头、AGENTS开场8/硬约束25、流程文档G3→G4a、Brief模板；契约测试 `tests/test_pcb_kickoff_gate.py`。
+
+### P114 · PCB收尾：45°切角替换直角与Bottom位号索引表（2026-12-23 L-170）
+- 对 `ROUTE_SHARP_LINE_CORNER` 不必把每条线重做弧：离线读取geometry audit的detail.ids/xy，针对degree-2的90°角按两邻线各内缩 c=min(cap,0.45×邻线长) 并用新增同宽45°斜线连接，新线两端转角各45°；分支/via端不动。先写preview geometry跑audit再备份、清旧line重写全部、rebuild pours、重开DRC/policy/gate。UNO：126硬角→448线(原322+126)/0弧/0error；原生DRC仍passed0，线长微减，需更新policy长度说明。
+- 密集Top板可用Bottom位号索引表满足每件可见位号：将全部ref按类型分组排成规则行列（UNO 49件10×5，0.72mm），布前用实际geometry pad/via/NPTH包围盒做碰撞筛查；`referenceSilk`的REF_SILK_NOT_AXIS_ALIGNED只是advisory，Bottom索引表不贴件中心会触发49 WARN。Bottom文字源mirror=false按本版EDA实测；仍需实体翻板/1:1 DFM确认。
+- `pcb-release-gate.py` release PASS必须带--snapshot；不带给FAIL snapshotChecks，开发只可用--allow-partial（PARTIAL/releaseReady=false）。UNO最终`release-gate-final.json`: PASS/releaseReady=true，五项0errors，但只代表离线规则范围，不替代制造/热/SI签核。

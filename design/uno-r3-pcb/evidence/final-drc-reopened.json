@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "value": {
+  "checkRet": "[]",
+  "checkErr": null,
+  "res": {
+   "state": "passed",
+   "totalCount": 0,
+   "failedItems": 0,
+   "violations": [],
+   "checkedAt": 1798026673571
+  }
+ },
+ "logs": [],
+ "durationMs": 8296
+}

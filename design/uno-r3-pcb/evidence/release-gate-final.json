@@ -1,0 +1,58 @@
+{
+  "schema": "lceda-pcb-release-gate-v1",
+  "ok": true,
+  "verdict": "PASS",
+  "failedChecks": [],
+  "snapshotChecks": "RAN",
+  "missingChecks": [],
+  "releaseReady": true,
+  "checks": [
+    {
+      "name": "policy",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\release-gate-final.policy.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "geometry",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\release-gate-final.geometry.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "viaPlacement",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\release-gate-final.gnd-via.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "referenceSilk",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\release-gate-final.reference-silk.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "padAxisAdvisory",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\release-gate-final.pad-axis.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    }
+  ],
+  "scope": "offline generic policy/style gate; native DRC must be in geometry.drc and passed; not DFM/current/thermal/SI/manufacturing signoff; release PASS requires --snapshot",
+  "note": "referenceSilk/padAxisAdvisory may be warnings-only; their report ok semantics apply. Policy and geometry gates are hard. PARTIAL is development-only and is not release-ready."
+}

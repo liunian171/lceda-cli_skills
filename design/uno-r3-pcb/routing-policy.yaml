@@ -1,9 +1,10 @@
 schema: lceda-pcb-routing-policy-v1
-version: 2
-name: uno-r3-pcb-2l-v0.2
+version: 3
+name: uno-r3-pcb-2l-v0.3
 scope: project
-description: UNO R3 minimal system board, 2-layer FR4 1.6mm 1oz, top-only; route vFinal actual readback policy. DRC0 is native
-  EDA result; electrical/thermal/EMC/DFM remain open.
+description: UNO R3 minimal system board, 2-layer FR4 1.6mm 1oz, top-only; final readback after 45-degree corner chamfer + silkscreen. Offline
+  release gate PASS (policy/geometry/viaPlacement/referenceSilk/padAxisAdvisory); native DRC passed. Thermal/impedance/EMC/DFM/manufacturing still
+  OPEN.
 defaults:
   bend:
     radius_ratio_min: 2
@@ -17,9 +18,8 @@ classes:
     - 1
     - 2
     min_track_width_mm: 0.4
-    notes: USB VBUS/VIN/protected inputs. Design uses 0.4mm (15.75mil) on 1oz external copper; IPC-2221 external ΔT10°C estimate
-      ~1A > PTC hold 0.5A, internal short bottom section more conservative; calculation EST, thermal/voltage-drop not bench
-      verified.
+    notes: USB VBUS/VIN/protected inputs. Design uses 0.4mm (15.75mil) on 1oz external copper; IPC-2221 external ΔT10°C estimate ~1A > PTC hold
+      0.5A, internal short bottom section more conservative; calculation EST, thermal/voltage-drop not bench verified.
   power_rail:
     role: power_rail
     layers:
@@ -53,8 +53,7 @@ classes:
     - 2
     min_track_width_mm: 0.2
     max_vias: 6
-    notes: 12Mbit/s USB FS; pair route near-equal, short; 90Ω controlled impedance NOT available on generic 2-layer stack,
-      open risk.
+    notes: 12Mbit/s USB FS; pair route near-equal, short; 90Ω controlled impedance NOT available on generic 2-layer stack, open risk.
   clock:
     role: clock
     layers:
@@ -187,8 +186,8 @@ length_tuning:
     - USB_DP
     - USB_DN
     tolerance_mm: 5.0
-    note: USB_FS actual DP 21.2mm / DN 26.0mm skew 4.8mm≈0.3ns at 12Mbit/s; project accepts length skew under 5mm as FS preference
-      only. 90Ω controlled impedance and eye/EMC remain OPEN (generic 2-layer not impedance-controlled).
+    note: 'Final measured after chamfer: USB_DP 21.0008mm, USB_DN 25.5607mm, skew 4.5599mm < 5mm project FS preference. This is not controlled-impedance/eye/EMC
+      signoff; generic 2-layer 90ohm OPEN.'
 assembly:
   require_recorded_plan: true
   plan: top_only

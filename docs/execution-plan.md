@@ -757,3 +757,12 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 - **完成**：导入49件/192焊盘→outline68.58×53.34+4×Ø3.2 NPTH→49件Top-only摆放→项目policy→两层手工/自研网格A*全布通→双面GND pour实填→18处GND stitch/trunk→原生DRC 0→关闭重开复核0；policy audit PASS；完整证据/报告 `design/uno-r3-pcb/README.md`、`skill-pcb-gap-review.md`。
 - **状态**：**PCB铜层布线+铺铜+DRC闭环已完成（副本）**；**未完成**：丝印/使用标识、3D/DFM/Gerber/钻孔/BOM/坐标、USB受控阻抗/热/载流/EMC/ESD、几何风格（126个90°直线硬角FAIL）。后续 E50/B-31：PCB skill 工具泛化与收尾自动化；B-32：UNO样机/制造签核。
 - **方法审计**：本次未修改通用skill/rules（仅追加记录）；具体缺口/优先级见 gap review。
+
+## 38. L-169 PCB 开画前 Kickoff 确认门（2026-12-23，已完成）
+- **问题**：L-165读完skill/原理图未向用户询问板框、层叠、装配面、验收范围即自选默认并开始PCB写操作；用户指出需要完善skill。
+- **产出**：`docs/pcb-kickoff-checklist.md`（K1–K6必问清单、提问模板、回答固化与正反例）；`SKILL.md` 先读第6条+PCB模式开头强制P0门；`AGENTS.md` 开场8/硬约束25/文档地图；`docs/pcb-design-process.md` G3→G4a P0门；`docs/pcb-design-brief-template.md` 强制先问；`docs/cli-playbook.md` P114；`tests/test_pcb_kickoff_gate.py` 3项契约测试OK。
+- **验收/边界**：仅文档与测试变更，未调用EDA/未改工程；此门是对话级流程约束（未回复前只读可继续、PCB写操作不得执行；用户授权代定需标记AI决定非用户确认），不能替代自动布局布线工具。
+
+## L-170 · UNO R3 PCB 副本收尾（2026-12-23）
+- **已完成**：45° chamfer消除126硬角，geometry audit0；Top47+Bottom55板级丝印，49/49位号可见；重开后原生DRC passed0；统一release gate带snapshot PASS releaseReady=true五项全ok。证据 `design/uno-r3-pcb/evidence/final-geometry.json`/`final-snapshot.json`/`final-drc-reopened.json`/`release-gate-final.json`。
+- **仍 OPEN**：机械/板框/层叠/装配/验收范围未按新Kickoff Gate向用户确认；本板未制造签核：Gerber/钻孔/BOM/坐标/3D/DFM/阻抗/热/载流/EMC未做，Bottom索引表未实体翻板确认。不得直接投板。

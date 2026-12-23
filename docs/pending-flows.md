@@ -715,3 +715,12 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 
 ### B-32 · UNO R3 副本PCB待收尾/签核（2026-12-23 L-165；OPEN）→ E50
 - 已 `24-drc-reopened.json` passed0（49件/40网/322线/87孔/2实填GND pour）；**未做**：丝印（151 attrs hidden、STRING0）、报警/使用标识/逐脚名/板名版本、3D/DFM、Gerber/钻孔/BOM/坐标、USB受控阻抗（DP21.2/DN26.0 skew4.8mm）、LDO热/载流/EMC/ESD实测；机械尺寸为AI候选未确认。**不可宣称可投板。**
+
+### B-33 · PCB 开画前缺少强制用户确认门（L-165 根因；L-169 已补规范，已关闭）
+- **现象/证据**：L-165 读 skill 与原理图后未问用户即选择2层/外形68.58×53.34/4孔/Top-only并进入PCB写操作；用户明确反馈“没有触发要绘制pcb前的相关提问”。
+- **整改**：新增 `docs/pcb-kickoff-checklist.md`；SKILL先读第6条+PCB模式开头“开画前强制确认（Kickoff Gate；先问再做，P0）”；AGENTS开场8+硬约束25；流程文档G3→G4a P0门；Brief模板强制；P114；3项契约测试 OK。硬规则：任何PCB写操作前，板框/孔/接口、层叠/工艺/装配、电源/保护/热、关键信号、交付/验收、丝印/位号若无上游记录或用户授权必须先实际提问，未回复前只读不写；用户授权代定记AI决定非用户确认。
+- **残余边界**：目前只能靠指令+文档测试约束，不是工具强制；后续可把brief决策来源字段纳入自动前置门（OPEN）。
+
+### B-32 更新（2026-12-23 L-170）
+- **离线收尾已完成**：chamfer后 geometry audit0；native DRC reopened passed0；routing-policy v0.3 PASS；`release-gate-final.json` PASS/releaseReady=true（policy/geometry/viaPlacement/referenceSilk/padAxis五项ok；advisory warnings via18/轴对齐49）。49/49板级位号可见（Bottom索引表），Top功能字47条。
+- **仍 OPEN / 避免夸大**：按 L-169 新 Kickoff Gate，板框尺寸/孔位/层叠/装配/交付范围未获用户明确确认；未出制造包/Gerber/钻孔/BOM/坐标/3D/DFM；未做热/载流/受控阻抗/EMI/ESD实测；Bottom索引表未实体翻板逐字确认。`releaseReady=true`只是统一离线gate字段，不等于可投板。

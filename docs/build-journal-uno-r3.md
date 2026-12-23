@@ -817,3 +817,9 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 - **做了什么/拿到什么**：活API四页DRC0/40网177连接/49件；副本导入同netMap；列表底层默认2层、空PCB；按 brief/policy 摆49件/写outline+NPTH；自研两层A*路由并针对DRC反馈多轮修复（NC焊盘/圆角接入点/连接器隐藏铜、+5V/RESET/R4局部调整、18处GND stitch/trunk）；最终322线段/87过孔/双面GND fills94/37；关机重开DRC passed0、policy PASS、几何风格126硬角FAIL。
 - **因果反思**：规范对“电气连通/DRC/重铺/重开证据”很有效；工具链对从零跨板则仍是手工研究型：无通用导出、schema偏ESP32、policy与几何gate不一致、丝印/DFM缺失。DRC0不是一次生成，而是显示读回+修正循环的产物。
 - **下一步**：先做B-31通用工具/规范P0，再谈B-32丝印/制造/样机；本板保持副本为DRC0但不可投板，详见`design/uno-r3-pcb/README.md`与`skill-pcb-gap-review.md`。
+
+## §45 · L-170 UNO R3 PCB 副本收尾（2026-12-23）
+- **目标**：用户要求补严 release gate 后把 UNO PCB 整完。先提交 gate 补严 b4fcdb7（无snapshot默认硬FAIL、--allow-partial仅PARTIAL，10项测试OK，已推）。
+- **执行**：旧板DRC0但126硬角+无丝印→离线45°切角规划/预览审计通过→backup→清旧322线写448线→rebuild→DRC passed0；丝印按实际pad/via/hole碰撞规划Top47+Bottom55→写入102 strings→referenceSilk errors0 found49/49。关闭重开最终session6d2f06d3：DRC passed0、geometry448线/87孔/2实填pours、snapshot102 strings、统一gate PASS五项ok/releaseReady=true（warning via18/轴对齐49仅advisory）。
+- **审查/副作用**：原件只读未改，副本是唯一写入；备份pre-chamfer保留(.gitignore忽略)；未新增铜网表变动，切角仅缩短/新增45线，policy lengths略减仍通过；未改保护/器件。临时脚本在ignored design/_tmp，证据入`design/uno-r3-pcb/evidence`。
+- **边界**：任务在系统加载新硬约束25 Kickoff Gate前已完成收尾；其要求确认的板框/孔位/层叠/装配/交付范围仍未获用户明确确认，制造/热/SI/DFM仍OPEN。下一步若出Gerber/投板应先向用户确认Kickoff项。

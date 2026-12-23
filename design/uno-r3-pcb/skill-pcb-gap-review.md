@@ -72,3 +72,9 @@
 - **已回应**：新增 `docs/pcb-general-practices.md`；`SKILL.md` 已纠正 `preserveSilos`/先save后rebuild/真fill回读口径与Bottom丝印镜像措辞；两处通用审计脚本（GND via、近轴对齐）参数化，新单测通过。因此本文关于“preserveSilos口径冲突”的部分视为**已修正**；应保留修订记录，不再把旧摘要当现行。
 - **仍未解决**：placement schema/preflight 的ESP32强耦合、无通用EDA→routing-geometry导出器、`pcb-snapshot-probe`硬编码与单位注释、policy audit 与低层硬角审计不统一、无丝印/stitch/DRC解析自动工具、隐藏封装铜未文档化、制造交付/热/SI未验证。新通用实践是规则文档改进，不是上述工具链缺口的落地。
 - **新增审阅意见**：通用实践 VIA-02 允许“四周完全封死时落入焊盘内，具名豁免即可”；这比 SKILL“盘中孔默认按普通无填平通孔风险，filled/restricted需板厂证据”的口径更宽，应明确**waiver只能接受风险，不能代替填平/塞孔工艺证据/SMT评估**，否则有被用作绕过via_in_pad forbid的风险。SILK-03“每元件必须可见位号”比旧文档“隐藏需装配图补偿”更严，需统一项目取舍。
+
+## 7. L-170 收尾后的复核
+- **已关闭（针对本板）**：L-167新增统一 `pcb-release-gate.py` 并实测UNO geometry FAIL；lead补 L-168 使无snapshot默认硬FAIL、`--allow-partial`仅PARTIAL/releaseReady=false（提交 b4fcdb7，已推送）。
+- **本板 P0/P1 阻塞已消**：126个90°直线硬角经项目脚本45°切角（126 chamfers，0弧），实际EDA回读 geometry audit 0 error；49/49位号可见见Bottom参考索引表，Top47个功能标签；`release-gate-final.json` PASS/releaseReady=true，5项ok、0 errors，advisory warnings仅viaPlacement18（GND远程stitch）和referenceSilk49轴对齐（Bottom索引表非近件放置）。
+- **仍未落地为通用工具**：文档§12的placement core/profile、通用EDA导出、自动丝印排版/自动GND stitch/DRC诊断、制造/热/SI等OPEN仍然成立；本板的自研chamfer/silk脚本只是项目脚本，不是通用skill能力，也未回写为自动工具。
+- **本板制造未签核**：release gate通过仅表示其离线规则范围；Gerber/钻孔/BOM/坐标/3D、板厂DFM、USB受控阻抗（skew4.5599mm只是FS偏好内的长度差）、LDO热、载流、EMI/ESD均未实测。不要对外称可投板。

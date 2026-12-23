@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "value": {
+  "stage": "done",
+  "ok": true,
+  "before": {
+   "lines": 322,
+   "vias": 87
+  },
+  "deleted": true,
+  "created": 448,
+  "save1": true,
+  "rebuildReturned": 2,
+  "after": {
+   "lines": 448,
+   "vias": 87,
+   "poured": 2
+  },
+  "pours": [
+   {
+    "layer": 1,
+    "fills": 94
+   },
+   {
+    "layer": 2,
+    "fills": 37
+   }
+  ],
+  "save2": true
+ },
+ "logs": [],
+ "durationMs": 28123
+}

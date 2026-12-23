@@ -2622,3 +2622,10 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 新增文档 `docs/pcb-silk-classification-and-alignment.md`，明确与前序流程的联系：开工前要求基线/K6→布局阶段LQ13同阶段→placementOrder LQ12→LQ08/LQ11对齐→LQ01–LQ05→LQ15分类对齐。SKILL.md 先读第8条 + K6 段落、pcb-requirements-summary-template §7、pcb-layout-quality-assertions.md §7 均已更新。
 - 单测：新增 tests/test_pcb_silk_assertions.py 6项；layout-quality原有17项仍PASS。
 - **更严断言下 candidate10 旧 release PASS 作废**：用更新 spec 重跑 `actual-candidate10-layout-quality-expanded.json` FAIL283 = LQ08 1 + LQ15 ref not aligned46 + footprint-silk overlap84 + user direction47 + user font mismatch46 + user missing7 + user align47 + user near5；`actual-candidate10-release-gate-expanded.json`: FAIL failedChecks=[layoutQualityChecks], releaseReady=false。原因：旧91条丝印是按“只避焊盘/文本、1.0mm全字高、任意就近”自动摆放，新规则要求位号居中、用户丝印90°+1.6mm、避封装丝印、补齐 LED/SW1/TP/USB 用户丝印。**板尚未按新规则重排，仍需重排丝印+J3上移0.30mm并重验DRC；此前 PASS 不能作为最终结论。**
+
+### 2026-12-24 L-189 按 LQ15 重排：J3 对齐已修，丝印重排受空间阻挡未完成
+- r2 副本：J3 y 35.8→35.5mm 与 J2 同排（J2/J3中心y均35.499）；移动后 DRC 出现2个 Safe Spacing（A5 track 165ab6…/1587d7… vs J3.5的 TH Pad b6da… 由 J3上移导致）。把 A5 的4条原有短段删除并改走 y34.0 水平绕行后接回 J3.6，A5 连接保持；重建铺铜后 DRC passed0。candidate11 geometry=440线/91孔/4铺铜。**尚未写回实际工程**（实际仍 candidate10）。
+- 尝试按 LQ15 重排全部103条丝印：新 planner 强制 位号对齐/居中元件(±0.12既有 tol，实际用±0.10)，用户丝印 rot90 + class 字号（header_pin1.6 / indicator1.0 / button1.6 / test_point1.6 / usb1.6）、目标 pad 或组件中心均可；避焊盘、避 footprint silk 笔画、避已放文字。
+- 结果：即使放开±0.10与 pad/component 双中心，仍有20个标签0可行候选，无法得到完整计划（未应用到板）：refs C7,C9,LED2；user J5.6 D13/J5.8 AREF/J5.9 A4、J6全部6条、J7.2 +5V/J7.3 A5、LED2 D13、SW1 RESET、TP2 RESET/TP3 +3V3/TP4 D0/TP5 GND。
+- 阻挡原因（实测）：J6 上方被 SW1 的封装丝印/焊盘占据，且 J6 封装丝印矩形把内部封住；TP2等被板边/TP自身封装框和 J5 通孔焊盘夹住，1.6mm竖排字宽+字长放不下（RESET 需约5.2mm高）；J7 靠右板边余量不足；C7/C9/LED2 的封装丝印包围中心线，1.0mm位号也找不到既对齐又不重叠的槽。
+- **需板级/规则决策才能继续**：①移动 TP1–6（或 J5）腾出正面空间，或允许测试点用更小字高/侧面排布，②J6 周边需挪 SW1 或允许把 ICSP 用户丝印放背面/外部，③C7/C9/LED2 位号需允许边对齐或在封装外留解释。当前 r2 副本已 J3对齐&DRC0但旧丝印仍未过 LQ15（实际 candidate10 同样因新断言 FAIL283）；**不说已重排完成。**\n

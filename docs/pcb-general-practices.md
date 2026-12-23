@@ -219,10 +219,10 @@
 | `pcb-gnd-via-placement-audit.py` | 同网过孔相对同网焊盘：外相切/边重叠/焊盘内豁免 | geometry+snapshot `--net GND --allow-inside ...` | AABB 圆近似；不是 DRC/DFM 签核；为警告级规划门 |
 | `pcb-reference-silk-audit.py` | 每个元件有可见位号、字号阈值、轴对齐警告 | snapshot `--min-mm` | 只看板级 strings；原生 ATTR/封装图形另回读/审计 |
 | `pcb-pad-axis-alignment-audit.py` | 同向近轴同网焊盘候选、已声明对齐组偏差、朝向相反排除 | snapshot `--near-mm --near-span-mm --tol-mm --expect` | advisory；不自动改板；不等同几何/DRC |
-| `pcb-release-gate.py` | 统一离线 release gate：同时跑 policy audit 与低层几何硬角/相切/半径审计，可选叠加接地过孔/位号/近轴对齐检查 | `--geometry --policy --out [--plan --snapshot --net --allow-inside --allow-hidden --arc-r-min-mm ...]` | 单一 PASS/FAIL；任一硬项 FAIL 则整体 FAIL；**不执行原生 DRC/DFM/热/电流/SI**；DRC 证据仍放在几何 `drc` 字段或独立原生流程 |
+| `pcb-release-gate.py` | 统一离线 release gate：同时跑 policy audit 与低层几何硬角/相切/半径审计，**release PASS 必须带 `--snapshot`** 叠加接地过孔/位号/近轴对齐检查 | `--geometry --policy --out --snapshot <snapshot.json> [--plan ... --net ... --allow-inside ... --allow-hidden ... --arc-r-min-mm ...]`；开发 smoke 可显式 `--allow-partial` | 完整通过才 `verdict=PASS, releaseReady=true`；任一硬项 FAIL整体FAIL；缺 snapshot 默认硬 FAIL `snapshotChecks`，`--allow-partial` 仅 `PARTIAL, releaseReady=false`；**不执行原生 DRC/DFM/热/电流/SI**；DRC证据仍在几何`drc`或独立原生流程 |
 | `pcb-footprint-silk-audit.py` / `pcb-silk-drill-audit.py` | 封装内置丝印↔焊盘/钻孔净距 | PCB/封装+snapshot+geometry | 既有 P-05/P-05b；需真实渲染/DFM 补充 |
 
-所有断言输出只是工程门禁的一个维度：最终仍需目标板厂 DFM、原生 DRC、网络连通/回读、热/载流/电压降、SI/PI/EMC/安规等专项证据。**禁止用 policy PASS 单独替代几何审计结论**；统一门禁 `pcb-release-gate.py` 默认要求两者都 PASS，低层几何审计的默认半径/斜线是紧档示例，非目标板通用阈值，需按项目 policy/工艺通过 `--arc-r-min-mm/--arc-r-max-mm/--max-long-diagonal-mm` 明确覆盖。
+所有断言输出只是工程门禁的一个维度：最终仍需目标板厂 DFM、原生 DRC、网络连通/回读、热/载流/电压降、SI/PI/EMC/安规等专项证据。**禁止用 policy PASS 单独替代几何审计结论**；统一门禁 `pcb-release-gate.py` 的 release 通过要求 `--snapshot` 且 policy+低层几何+via/silk/近轴全部执行并通过，`releaseReady=true`；不带 snapshot 默认 FAIL `snapshotChecks`（`snapshotChecks=NOT_CHECKED`），`--allow-partial` 只允许开发 smoke 并返回 `PARTIAL/releaseReady=false`，不能用于发布。低层几何审计的默认半径/斜线是紧档示例，非目标板通用阈值，需按项目 policy/工艺通过 `--arc-r-min-mm/--arc-r-max-mm/--max-long-diagonal-mm` 明确覆盖。
 
 ---
 

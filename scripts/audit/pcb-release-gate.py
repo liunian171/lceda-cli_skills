@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Unified offline PCB release gate for generic geometry/policy + optional silk/via checks.
+"""Unified offline PCB release gate for generic geometry/policy + required snapshot checks for release PASS.
 
 Runs independent checks and returns one fail-closed verdict. Neither policy PASS alone nor
-native DRC0 alone is accepted as full style/DFM release.
+native DRC0 alone is accepted as full style/DFM release. Omitting --snapshot is a hard FAIL
+unless the dev-only --allow-partial flag is passed; that path yields PARTIAL, releaseReady=false.
 
 Required:
   --geometry <geo.json> --policy <project-policy.yaml|json> --out <gate.json>
@@ -13,6 +14,7 @@ Optional:
   --allow-inside REF.PIN,...           geometry-only no-room waiver; NOT via-in-pad process approval
   --allow-hidden REF,...               documented hidden-reference compensation waiver (WARNING only)
   --ref-min-mm 0.45                    minimum board-level reference font height
+  --allow-partial                      DEV ONLY: run policy+geometry only without snapshot; PARTIAL / never release-ready
   --arc-r-min-mm / --arc-r-max-mm / --max-long-diagonal-mm
                                        project-specific low-level profile thresholds
   --near-mm 1.0 --near-span-mm 5.0 --tol-mm 0.01
@@ -46,6 +48,7 @@ def main():
     ap.add_argument("--geometry",required=True);ap.add_argument("--policy",required=True);ap.add_argument("--out",required=True)
     ap.add_argument("--plan");ap.add_argument("--snapshot");ap.add_argument("--net",default="GND")
     ap.add_argument("--allow-inside",default="");ap.add_argument("--allow-hidden",default="")
+    ap.add_argument("--allow-partial",action="store_true",help="development only: allow policy+geometry-only PARTIAL without snapshot; never release-ready")
     ap.add_argument("--ref-min-mm",type=float,default=.45)
     ap.add_argument("--arc-r-min-mm",type=float);ap.add_argument("--arc-r-max-mm",type=float);ap.add_argument("--max-long-diagonal-mm",type=float)
     ap.add_argument("--near-mm",type=float,default=1.0);ap.add_argument("--near-span-mm",type=float,default=5.0);ap.add_argument("--tol-mm",type=float,default=.01)
@@ -75,11 +78,23 @@ def main():
         for ex in a.expect:axis_args+=["--expect",ex]
         checks.append(run_check("padAxisAdvisory","pcb-pad-axis-alignment-audit.py",axis_args,axis_rep))
     failed=[c["name"] for c in checks if not c["ok"]]
-    out_data={"schema":"lceda-pcb-release-gate-v1","ok":not failed,"verdict":"PASS" if not failed else "FAIL","failedChecks":failed,
-              "checks":checks,"scope":"offline generic policy/style gate; native DRC must be in geometry.drc and passed; not DFM/current/thermal/SI/manufacturing signoff",
-              "note":"referenceSilk/padAxisAdvisory may be warnings-only; their report ok semantics apply. Policy and geometry gates are hard."}
+    missing_checks=[]
+    snapshot_state="RAN" if a.snapshot else ("NOT_CHECKED_PARTIAL_ALLOWED" if a.allow_partial else "NOT_CHECKED")
+    if not a.snapshot:
+        missing_checks=["viaPlacement","referenceSilk","padAxisAdvisory"]
+        if not a.allow_partial:
+            checks.append({"name":"snapshotChecks","ok":False,"returncode":None,"report":None,"verdict":"NOT_CHECKED","errors":None,"stderr":"no --snapshot supplied: reference-designator and same-net via checks were not run; pass --snapshot for a release gate (--allow-partial is dev-only)"})
+            failed=[c["name"] for c in checks if not c["ok"]]
+    full=bool(a.snapshot)
+    ok=not failed
+    verdict="FAIL" if failed else ("PASS" if full else "PARTIAL")
+    out_data={"schema":"lceda-pcb-release-gate-v1","ok":ok,"verdict":verdict,"failedChecks":failed,
+              "snapshotChecks":snapshot_state,"missingChecks":missing_checks,"releaseReady":bool(full and not failed),
+              "checks":checks,"scope":"offline generic policy/style gate; native DRC must be in geometry.drc and passed; not DFM/current/thermal/SI/manufacturing signoff; release PASS requires --snapshot",
+              "note":"referenceSilk/padAxisAdvisory may be warnings-only; their report ok semantics apply. Policy and geometry gates are hard. PARTIAL is development-only and is not release-ready."}
+
     out.write_text(json.dumps(out_data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"ok":out_data["ok"],"verdict":out_data["verdict"],"failedChecks":failed,"checks":[{k:c[k] for k in ("name","ok","errors")} for c in checks]},ensure_ascii=False))
+    print(json.dumps({"ok":out_data["ok"],"verdict":out_data["verdict"],"releaseReady":out_data["releaseReady"],"snapshotChecks":snapshot_state,"failedChecks":failed,"checks":[{k:c[k] for k in ("name","ok","errors")} for c in checks]},ensure_ascii=False))
     return 0 if out_data["ok"] else 1
 
 

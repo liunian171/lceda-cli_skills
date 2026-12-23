@@ -952,7 +952,7 @@ E46 证据/规则：`rules/pcb-placement-rules.{yaml,json}`、`schemas/pcb-place
 
 
 ### 通用 release gate 与规范收紧（2026-12-23 L-167）
-- `scripts/audit/pcb-release-gate.py`：统一离线门禁，强制同时运行 policy audit + 低层几何审计（含 `ROUTE_SHARP_LINE_CORNER`、弧相切/半径等），可选 `--snapshot` 叠加接地过孔/位号/近轴对齐；单一 `ok/verdict/failedChecks`。参数：`--arc-r-min-mm --arc-r-max-mm --max-long-diagonal-mm`（低层默认紧档非通用）、`--net --allow-inside --allow-hidden --ref-min-mm --expect`。不执行原生 DRC/DFM/热/载流/SI。实测 UNO `final-geometry-reopened.json`+`routing-policy.yaml`：policy PASS、geometry 126个90°硬角 → gate FAIL failedChecks=[geometry]。
+- `scripts/audit/pcb-release-gate.py`：统一离线门禁，强制同时运行 policy audit + 低层几何审计（含 `ROUTE_SHARP_LINE_CORNER`、弧相切/半径等）。**完整 release PASS 必须带 `--snapshot`**，同时执行 viaPlacement/referenceSilk/padAxisAdvisory；输出 `ok/verdict/failedChecks/snapshotChecks/missingChecks/releaseReady`。缺 snapshot 默认硬 FAIL `snapshotChecks`/`NOT_CHECKED`；仅开发 smoke 可显式 `--allow-partial`（`verdict=PARTIAL, releaseReady=false`，不用于发布）。参数：`--arc-r-min-mm --arc-r-max-mm --max-long-diagonal-mm`（低层默认紧档非通用）、`--net --allow-inside --allow-hidden --ref-min-mm --expect`。不执行原生 DRC/DFM/热/载流/SI。实测 UNO `final-geometry-reopened.json`+`routing-policy.yaml`：无 snapshot→FAIL `[snapshotChecks]`；带 snapshot→FAIL `[geometry,referenceSilk]`（126硬角+49缺位号）。
 - `pcb-gnd-via-placement-audit.py`：`--allow-inside` 仅布局无外置空间风险接受；输出 `process_caveat` 明示不是填平/塞孔/SMT批准，也不能绕过项目 `via_in_pad` forbid/filled_only/restricted。`--net` 参数化、通用 `VIA_*` 码。
 - `pcb-reference-silk-audit.py`：默认每元件可见位号；`--allow-hidden REF,...` 仅登记项目隐藏补偿豁免 WARNING，仍需装配图/BOM/坐标补偿证据。
 - `tests/test_pcb_release_gate.py`、`tests/test_pcb_generic_practice_audits.py` 新增覆盖；相关测试套件通过。

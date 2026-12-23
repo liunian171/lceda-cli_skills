@@ -2489,3 +2489,9 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 位号口径：通用规范改为默认每元件可见位号；隐藏须有装配图/BOM/坐标补偿及项目批准记录，`--allow-hidden` 仅登记WARNING不生成证据，安全/使用信息不可省；本项目仍选择全部可见位号。
 - 新增`scripts/audit/pcb-release-gate.py`：统一运行 policy audit+低层几何审计，可选via/silk/axis；统一PASS/FAIL。实测UNO：policy True0error、geometry 126 `ROUTE_SHARP_LINE_CORNER` → gate FAIL failedChecks=[geometry]（design/_tmp/gate-uno-check.json）。
 - 新增`tests/test_pcb_release_gate.py`（smoke双PASS与policy PASS+硬角FAIL），扩展`tests/test_pcb_generic_practice_audits.py`（process caveat、hidden waiver）；8项相关测试通过（随后全套复核）。
+
+### 2026-12-23 L-168 release gate 补严：snapshot 必查 / 未检查硬 FAIL / 显式 PARTIAL
+- **来源**：lead 在 L-167 复核后指出 `--snapshot` 是可选的，完整 release 可能名义 `PASS` 却没查丝印/via；用户要求补齐。
+- **代码**：`scripts/audit/pcb-release-gate.py` 新增 `--allow-partial`。无 `--snapshot` 默认把 `snapshotChecks` 作为硬失败，输出 `verdict=FAIL, releaseReady=false, snapshotChecks=NOT_CHECKED, failedChecks` 含 `snapshotChecks`，`missingChecks=[viaPlacement,referenceSilk,padAxisAdvisory]`；显式 `--allow-partial` 才返回 `verdict=PARTIAL, releaseReady=false, snapshotChecks=NOT_CHECKED_PARTIAL_ALLOWED`，仅供开发 smoke，不是发布通过。带 snapshot 完整执行时 `releaseReady` 仅全项通过为 true。
+- **测试**：`tests/test_pcb_release_gate.py` 4例：显式 partial、缺 snapshot 硬FAIL、policy PASS但硬角FAIL、合成snapshot全5项PASS；与 generic/pad-axis共10项OK。`SKILL.md`、`docs/pcb-general-practices.md`、`docs/pcb-routing-policy.md`、`scripts/README.md`同步口径。
+- **实跑**：UNO geometry（DRC passed、policy PASS）不带snapshot→FAIL `[geometry,snapshotChecks]`，`snapshotChecks=NOT_CHECKED`；smoke `--allow-partial`→PARTIAL/releaseReady=false；smoke无snapshot→FAIL snapshotChecks。L-167 当时未知快照的release缺口已关闭。

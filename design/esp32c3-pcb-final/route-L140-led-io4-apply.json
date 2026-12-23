@@ -1,0 +1,67 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 5,
+   "arcs": 1,
+   "vias": 1
+  },
+  "preserved": {
+   "lines": 147,
+   "arcs": 68,
+   "vias": 30
+  },
+  "vias": [
+   {
+    "net": "IO4",
+    "x": 2.5,
+    "y": 42.7,
+    "id": "bb69e2bdc9eba6ed"
+   }
+  ],
+  "created": [
+   {
+    "net": "LED_PWR",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R5.2-LED1.2 short direct Top 1.516mm"
+   },
+   {
+    "net": "LED_USER",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "LED2.1-R6.2 short direct Top 1.516mm"
+   },
+   {
+    "net": "IO4",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.3 IO4 short west stub to via"
+   },
+   {
+    "net": "IO4",
+    "layer": 16,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "L3 route shifts east x3.2 to clear new IO5/6/7 via field; down then east into J2.9 TH"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 153,
+   "arcs": 70,
+   "vias": 31
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 6270
+}

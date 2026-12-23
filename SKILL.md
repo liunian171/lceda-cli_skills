@@ -1,11 +1,14 @@
 ---
 name: lceda-cluster-pipeline
-description: 用嘉立创EDA专业版 CLI 进行可核验的簇级原理图流水线：需求→选型→布线→簇→页→单簇 apply JS，以及 netMap/DRC/几何验收。
+description: 用嘉立创EDA专业版 CLI/API 进行可核验的硬件工程开发。覆盖原理图簇级流水线（需求→选型→布线→簇→页→单簇 apply），以及 PCB 摆放/路由策略、铺铜与地平面、过孔、测试点、原生 DRC 和证据闭环。
 ---
 
-# 嘉立创EDA 簇级原理图流水线 Skill
+# 嘉立创EDA 工程开发 Skill
 
-当用户要“从硬件需求生成/改造原理图”“把 UNO R3 的经验复用到别的工程”“按功能簇分图页”时使用本 Skill。
+两种工作模式，共用“先证据、后写入、再回读验收”的硬边界：
+
+- **原理图模式**：需求 → 选型 → 跳线规划 → 功能簇 → 图页 → 单簇 apply。见下方。
+- **PCB 模式**：摆放到冻结 → 网络类/路由策略 → 关键网/电源/地 → 重铺/回读 → 审计与专项复核。见“PCB 模式”一节。
 
 ## 先读
 
@@ -13,8 +16,9 @@ description: 用嘉立创EDA专业版 CLI 进行可核验的簇级原理图流�
 2. `docs/generic-schematic-format.md`：7 个 schema、引脚旋转口径、跨文件校验。
 3. `docs/cluster-to-pages-design.md`：簇→页设计规则。
 4. `scripts/design/README.md`：阶段入口与离线/真实 EDA 边界。
+5. **做 PCB 时加读**：`docs/pcb-routing-policy.md`、`docs/pcb-domain-guidance.md`、`docs/pcb-silkscreen-and-via-layout.md`、`docs/pcb-placement-rules.md`、`docs/pcb-design-process.md`；当前项目自己的 policy/placement-spec/layer-plan/证据索引。
 
-## 离线流水线
+## 原理图模式
 
 ```bash
 python scripts/design/run_pipeline.py \
@@ -22,21 +26,106 @@ python scripts/design/run_pipeline.py \
   --out-dir <out-dir>
 ```
 
-输出：`selection.json`、`wiring-plan.json`、`page-plan.json`、`clusters/<id>.json`、
-`clusters/<id>.src.js`、`clusters/<id>.js`、`pipeline-summary.json`。
-字段与示例见 `docs/generic-schematic-format.md`。
+输出：`selection.json`、`wiring-plan.json`、`page-plan.json`、`clusters/<id>.json`、`clusters/<id>.src.js`、`clusters/<id>.js`、`pipeline-summary.json`。字段与示例见 `docs/generic-schematic-format.md`。
 
-## 生成后必须做的真实 EDA 验收
+### 原理图现状认知规范（先读状态，再改；不直接读 `.eprj3/.esch2` 文件）
+
+**结论：了解当前原理图，第一手依据应是活工程 API 产出的结构化摘要，不是直接读原始原理图文件；但“会话/工程身份、源 LINE 真几何、磁盘哈希、写后验收”仍必须用各自专用接口。** 只读或改动前先做一次“原理图现状摘要”，不要先靠猜、靠旧快照或靠肉眼翻源文件。
+
+1. **标准入口（只读，一次拿全页）**：
+   ```bash
+   lceda-pro session list   # 先确认目标工程在哪个 alive session；同工程只读串行
+   lceda-pro invoke --session <sid> --timeout 180000 \
+     --code-file scripts/audit/schematic-brief.js --args '{"detail":false}' \
+     > design/<project>-schematic-brief.json
+   ```
+   `schematic-brief.js` 自动发现当前 Schematic 的所有页，逐页只读打开/激活并恢复原激活页；输出 `schema:"schematic-brief/v1"`：`project`、`pageOrder`、`netMap`（来自 `sch_Netlist.getNetlist()` 的网表真相：net → `位号.引脚`）、每页 `counts`、`components`（位号/已解析显示值 `value`（`Value` 属性或 `={Value}`/`={Manufacturer Part}` 模板解析，如 C7=10uF、U3=AMS1117-3.3、Y1=16MHz）/name/`mpn`/`description`/x,y,rot + 每脚 pinNumber/pinName/world坐标/NC）、`netflags`、`drc{total,byType,items}`、`notes`（自由注释，可反映设计意图）；`detail:true` 额外给 `wireGroups`（源 LINE 真几何+各组 Name 标签）、`frames`、`labels` 等。
+2. **按问题选层，别把摘要当唯一真相**：
+   | 想了解 | 首选接口/脚本 | 说明 |
+   |---|---|---|
+   | 当前有哪些页/器件/值/引脚名/NC/图框/注释 | `schematic-brief.js`（活 API） | 一次调用即可概览；页面顺序、页名、标题栏开关都带出；实读 U3=AMS1117-3.3、Y1=16MHz、C10=100nF、C7=10uF |
+   | 电气连接/网络成员（设计真相） | `schematic-brief.js` 的 `netMap`；细验用 `scripts/audit/snapshot.js` | 以 `netMap` 逐键为准，不只比网络数 |
+   | 导线的真实几何（尤其分支/T接组） | 活 API `sys_FileManager.getDocumentSource('active')` 的源 `LINE` 记录（`schematic-brief.js --args '{"detail":true}'` 或 `wire-audit.js`/`wire-graph-audit.js`） | `wire.getAll().line` 对多 LINE 分支组是伪几何，不可用于几何结论 |
+   | 设计规则/几何问题 | `wire-audit.js` / `wire-graph-audit.js` / `check-coincide.js` / `drc-dump.js` / `scripts/lib/preflight.js` | 只读审计；写完仍必须重跑并对比基线 |
+   | 视觉可读性（文字压线/重叠/方向） | `scripts/audit/render-region.js`（`sch_Document.renderRegion`） | 不能用 `getCurrentRenderedAreaImage`（会冻结旧帧）；render 不画图框/明细表 |
+   | 设计需求/为什么这样选型 | 项目 `design/` 报告、requirements、AGENTS/execution-plan/pending-flows | 原理图只编码“怎么连”，需求/额定值/未验证边界在文档；不要把推断当图上有的事实 |
+3. **不推荐直接读 `.eprj3/.esch2` 作为认知入口**：原始文件是 EDA 内部序列化（本地工程含路径/UUID 绑定；目录可能残留非活动 `.esch2`；导线方向/属性/隐藏 Name 等是落盘表示），直接读容易把非活动文件、旧缓存、线方向或自动名当设计事实；跨路径复制 `.esch2` 还会导致页面加载失败（P105）。原始文件只用于：备份/整目录哈希、`format validate --lenient`、Git diff、离线归档；需要源 LINE 时优先经活 API `getDocumentSource` 取当前活动页，而不是绕过 EDA 直接解析。
+4. **准确度顺序（本 skill 约定）**：活工程 API 结构化摘要（`schematic-brief` + `netMap` + DRC）＞ 活工程源 LINE / 专用审计脚本 ＞ 已存 `design/snapshots/*.json` 历史基线（只用于对比，不能冒充当前状态）＞ 直接解析原始 `.esch2`（仅离线/备份辅助，不作现状唯一依据）。**任何写操作前先 `schematic-brief` + `snapshot.js` 存基线；写后重新 `schematic-brief` + 验收链，逐键 diff `netMap`。**
+5. **摘要不能代替验收**：`drc.total=0` / 摘要计数一致只是第一层；写后仍需 AGENTS 的 wire-audit/graph/coincide/round-accept/preflight/renderRegion 目检；不要把 `invoke` 的 `ok:true` 当业务成功。
+
+### 生成后必须做的真实 EDA 验收
 
 1. 只在**副本**上执行；写前说明改动并 `snapshot.js` 存基线。
 2. 用 `lceda-pro invoke --session <sid> --code-file <clusters/id.js>` 执行单簇 apply。
 3. 回读 `netMap`（逐键 diff）、`wire-audit.js`、`wire-graph-audit.js`、`check-coincide.js`、`round-accept.py`、`renderRegion`。
 4. 将结果追加到 `docs/log.md`，未验证项登记 `docs/pending-flows.md`，状态回写 `docs/execution-plan.md`。
 
-## 硬边界
+## PCB 模式
 
-- 不修改原件；生成器的 `CREATE/KEEP` 状态机只保证不重复创建，不等于真实落盘验收。
-- 引脚 `pins[].x/y` 是未旋转符号偏移；世界坐标 = anchor + R_ccw(rotation)·pin。
-- 电容 90/270，电阻/二极管/LED 0/180；电源/地用 netflag；5 栅格、正交、每组一棵连通树。
-- `cluster_generator` 的真实 EDA 写入尚未实测；不要把 mock 通过说成已落盘。
+### 先分清规则层次
+
+| 层 | 文件 | 用法 |
+|---|---|---|
+| 稳定通用规则/模板 | `docs/pcb-routing-policy.md`、`rules/pcb-routing-policy.yaml`、`schemas/pcb-routing-policy.schema.json` | 复制模板到**项目 policy**，按本板电流/叠层/板厂填写；不要把模板数值当普适真理 |
+| 通用离线审计 | `scripts/audit/pcb-routing-policy-audit.py` | 读项目几何+policy；查网络类宽度/层/过孔上限、宽度相关圆弧、长斜线、铺铜/多网分割平面、地缝合、via-in-pad、重复/近同址过孔与钻孔重叠、蛇形/等长组、teardrops 统计、单双面、测试点、叠层、DRC 门 |
+| 低层几何审计 | `scripts/audit/pcb-route-geometry-audit.py` | 查纯直线硬角/相切等；默认是 ESP32-C3 紧凑档，其他板用 `--arc-r-min-mm/--arc-r-max-mm/--max-long-diagonal-mm` 或新 policy |
+| 摆放规则 | `docs/pcb-placement-rules.md`、`rules/pcb-placement-rules.yaml`、`scripts/lib/pcb-preflight.js` | 先摆对再布线；消费 placement-spec + geometry-snapshot |
+| 通用工程实践（跨板可复用） | `docs/pcb-general-practices.md` | 层分配/参考面、非关键网最短+换层、过孔相切优先、铺铜默认参数与实填回读、丝印位号与近轴焊盘对齐、并发/回滚闭环；数值以项目 policy 为准 |
+| 项目历史/战术规则 | `rules/pcb-routing-rules.yaml`、`design/esp32c3-pcb-final/*` | ESP32-C3 的实测记录/轮次状态，不是通用模板；状态以最新回读为准 |
+| 特定方向简报 | `docs/pcb-domain-guidance.md` | 大电流、精密模拟/开尔文、开关电源热回路、RF/高速差分、ESD/EMC、双面/热/DFT 的检查表与 OPEN 边界 |
+
+### 标准流程（G4b → G5 前）
+
+1. **先冻结上游**：原理图网表/DRC、器件封装、板框/机械、装配面计划（Top-only 或双面）、叠层/板厂工艺/阻抗策略、已确认的改动范围。上游缺口回退登记，不在 PCB 偷偷改选型/保护。
+2. **写项目路由 policy**：从 `rules/pcb-routing-policy.yaml` 复制，明确网络类别/关键网、层角色、参考平面、允许宽度/铺铜/过孔、圆弧与斜线带宽、测试点、waiver 规则。模板 `nets:{}` 故意 fail-closed；不填项目计划不能签核。
+3. **布线/铺铜按优先级**：关键高速/时钟/模拟 → 保护/电源入口 → 电源轨/大电流 → 普通信号 → GND 平面/铺铜/缝合/热过孔 → 丝印/DFT。每次只改授权范围；项目需要连续推进时按用户授权边界执行并记录。
+4. **写后真回读**：保存→关闭/重开或等待持久化→回读源几何/铜皮/焊盘/DRC；修改后**重铺铜并回读 `POURED`/copper region 非空**。`invoke ok:true`、只有 `POUR` 边框、空 `POURED:[]`、`state:notChecked` 都不是完成。
+5. **通用离线审计**：
+   ```bash
+   python scripts/audit/pcb-routing-policy-audit.py \
+     --geometry <project-routing-geometry.json> \
+     --policy <project-routing-policy.yaml> \
+     --out <routing-policy-audit.json>
+   ```
+   输入几何字段/单位/回读口径见 `docs/pcb-routing-policy.md` §4。脚本退出码 0 只对应 JSON `ok:true`；还要读 `errors/warnings/waived/checks`。显式泪滴用 `teardrops[]`；蛇形/等长小弧标 `arcRole:"serpentine"` 并用 `length_tuning.groups` 查实际铜长极差，不套普通弯曲半径；重复/近同址过孔由 `via_integrity` 检出。
+6. **专项与原生 DRC**：按 `docs/pcb-domain-guidance.md` 对当前板涉及的专项列 PASS/EST/OPEN；真实执行 `pcb_Drc.check(true,false,true)` + `getDrcResult()`；最终必须 `passed` 且 violations 空。中间可显式 `allow_connection_errors:true` 仅接纳未布连接，不能用于最终签核。
+7. **整板验收**：摆放 preflight、网络/连通回读、policy audit（含线宽/圆弧/铜皮/层/过孔/TP/装配/叠层/DRC）、原生 DRC、铜箔 fill/孤岛/铜颈人工或专项、渲染/3D/丝印/可测试性/板厂 DFM；全部硬项有证据才 PASS。不要用 DRC0 代替载流/热/SI/EMI/天线/DFM。
+8. **收尾记录**：证据 JSON/截图/命令/哈希；未验证项写 OPEN；经验回写文档；临时副本/探针清掉，原工程不动。
+
+### 关键硬边界
+
+- **通用 ≠ 某板实测**：每块板的数值由需求/器件手册/叠层/板厂/电流/信号类别决定；示例只作 fixture。不要把 `PWR_30A` 类名当 30 A 合格证。
+- **旧规则不要照抄**：旧 `pcb-routing-rules.yaml` 的固定半径/斜线/层角色/Top-only 等含 ESP32-C3 项目决策；新项目先写自己的 policy。
+- **GND/铺铜是完成态的一部分**：仅线/弧/孔全连不等于板完成；平面/铺铜必须实填、回读、重铺后验证。当前新审计只证明在场/实填，不证明每条回流连续/载流足够。
+- **盘中孔**：默认按普通无填平通孔处理并报风险；`filled`/`restricted` 需要板厂工艺证据/原因，DRC0 不能证明 SMT 不漏锡。
+- **叠层/DFM/专项**：回读总厚量级异常（如 mil/mm 错）要报错；板厂叠层、Gerber、钻孔、阻焊、钢网、热/EMI/SI 等仍是独立签核项，未验证写 OPEN。
+- **参考板/导入板不是签核样板**：先同哈希副本只读取证、详细 DRC + 原理图/PCB netlist 对比、记录版本/失败；可学布局/布线模式，不可直接抄网络映射/宣称DRC0。梁山派副本即实测 DRC failed16（近同址重复过孔/平面间距/netlist mismatch）。
+- **生成器/写入边界**：`cluster_generator` 的真实 EDA 写入尚未实测；原理图/PCB 任何写操作前备份/快照并只在授权副本，写后按对应验收链回读。新离线审计不直接写 EDA，也不替代原生 DRC。
 - 复用模块库暂未实现；设计参考 `docs/reusable-module-design.md`。
+
+## 快速示例与测试
+
+```bash
+# 通用 policy 审计的合成 PASS 夹具
+python scripts/audit/pcb-routing-policy-audit.py \
+  --geometry examples/pcb-routing/smoke-geometry.json \
+  --policy examples/pcb-routing/smoke-policy.yaml \
+  --out examples/pcb-routing/smoke-audit.json
+
+# 本次新增单测（20 例）
+python -m unittest tests.test_pcb_routing_policy
+
+# 既有原理图/摆放/路由回归
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+电源分析仪实例见 `examples/pcb-routing/policy-example.yaml` 与 `design/power-analyzer-pcb-review/REPORT.md`：展示“原生 DRC passed 但 policy FAIL（via-in-pad/叠层/异常弧等）”。梁山派实例见 `examples/pcb-routing/policy-liangshan-example.yaml` 与 `design/liangshan-pi-pcb-review/REPORT.md`：展示密集 QFP+SDRAM 双面布局、四层平面、蛇形等长弧/teardrops、零盘中孔，也暴露导入副本的原生 DRC 失败的重复过孔/平面间隔/netlist mismatch——参考板不是自动签核样板。
+
+
+### 通用 PCB 实板实践入口（由四层板实测提炼，跨板复用）
+
+- 通用规则：`docs/pcb-general-practices.md`（LAYER/ROUTE/VIA/POUR/SILK/ALIGN/CHANGE 规则与参数化边界）。
+- 项目证据册（只作实例，不作通用阈值）：`docs/pcb-actual-routing-lessons-L120-L150.md`。
+- 关键 API 口径：铺铜默认参数即可，**先 save 再 rebuild**；必须回读实际 poured/fills 非空，且实填≠网络连通（还需就近同网过孔/线并原生 DRC 0）。
+- 关键丝印口径：Bottom 层天然镜像，源文字 mirror 设置按 EDA 实测（不能想当然）；Top 放装配后可见的引脚名/重要信息，Bottom 放标题版本/背面位号；板级文字常在 snapshot `strings[]` 而非 `texts[]`。
+- 关键机检：`pcb-release-gate.py --geometry ... --policy ... --out ... [--plan --snapshot]` 统一运行 policy+低层几何（含硬角）及可选 via/silk/近轴审计，统一 PASS/FAIL；单独 `pcb-routing-policy-audit.py` 不能替代硬角审计。`pcb-gnd-via-placement-audit.py --net <net>`（外相切>边重叠>盘内豁免；**盘内豁免不是填平/SMT工艺批准，不能绕过 via_in_pad policy**）、`pcb-reference-silk-audit.py`（默认每元件可见位号；隐藏须有装配补偿并登记 WARNING）、`pcb-pad-axis-alignment-audit.py`（同向近轴焊盘候选与声明对齐组）。参数/证据/OPEN 边界见通用实践文档 §8–§10。

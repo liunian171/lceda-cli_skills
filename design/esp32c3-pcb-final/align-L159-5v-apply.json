@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 5,
+   "arcs": 2,
+   "vias": 0
+  },
+  "preserved": {
+   "lines": 189,
+   "arcs": 87,
+   "vias": 46
+  },
+  "ids": [
+   "c464c92ad43d22ac",
+   "f897acd019debc0d",
+   "34dcf2150ab3e8f2",
+   "09de3b4ec4e8eeca",
+   "3459015b2d1f1196",
+   "1c96e2c491252d1e",
+   "43cdf350f53e3f5b",
+   "ee20acef03a8e55e"
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 195,
+   "arcs": 89,
+   "vias": 46
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 8022
+}

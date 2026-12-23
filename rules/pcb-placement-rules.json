@@ -266,6 +266,37 @@
       ],
       "evidence": "L-119: R3/R4/R9 center x=23.9497mm; F1/D7 center y=24.3510mm; layout-final-align.json + align-l119-apply.json",
       "waiver": "ai_allowed_with_evidence"
+    },
+    "P-10": {
+      "title": "相邻元件焊盘近轴候选对齐：两元件各自焊盘在X或Y方向位置非常接近时，先判断是否可对齐到同轴/同行",
+      "priority": "L4_aesthetics_with_L1_tiebreak",
+      "severity": "WARN_to_ACTION",
+      "status": "user_confirmed_2026-12-23_L-161",
+      "trigger": {
+        "scope": "任意两个不同元件的功能相关焊盘（尤其串联/并联/续流/滤波/同排保护等有电气连接或同链关系的焊盘）",
+        "same_orientation_required": true,
+        "orientation_rule": "两个元件的朝向/放置方向必须一致：按回读rotation取模360°后必须相同（同向同向，不允许仅同轴；0°与180°、90°与270°视为相反朝向，不进入自动候选）。朝向不同或相反的不自动提示，除非人工明确评估镜像/极性/引脚映射且不改变网表。D7/D8均rot180，C1/C2均rot270，符合。",
+        "near_axis_candidate_mm": 1.0,
+        "note": "“非常接近”先按1.00mm工程启发式筛选；X中心差或Y中心差≤该阈值且另一轴间距大于阈值时进入候选评估，阈值可按封装/板厂调整，不替代DRC。"
+      },
+      "action": [
+        "先判断两焊盘是否存在连接/同链关系；若是，评估将其中一个可动元件沿近轴平移，使对应焊盘中心X相同（竖列焊盘）或Y相同（横排焊盘）。",
+        "例：D7(13.90,24.35)与D8(13.00,21.90)为同链+5V/EXT_5V保护器件；D8右移0.90mm到x=13.90后，D8.1≈15.535/D7.1≈15.535、D8.2≈12.264/D7.2≈12.266形成同列焊盘；C2(17.55,21.906)右移0.30mm后与C1/C3/C4同为x=17.85。",
+        "对齐后同步重布受影响连接：能缩短/变直就更新；原本短直连若转弯角超过≤45°约束，可用焊盘内过渡点、微调或保留并记录，不得为了对齐制造几何违规或DRC错误。",
+        "迁移元件后其位号丝印一并移动（如D8背面位号随器件x=13.90；C2位号对齐C1标注列）。"
+      ],
+      "preconditions": [
+        "移动前检查板框/孔/天线keepout、邻件本体与焊盘净距、丝印/过孔、热与接口可达性；主要锚点/U1/J1/J2/J3不得为对齐随意移动。",
+        "若对齐导致P-05/P-05b/clearance/几何角/DRC失败，则回到对齐前位置并写明阻挡原因；不得牺牲硬约束换整齐。"
+      ],
+      "validation": [
+        "回读组件实际中心/旋转（焊盘中心由实际bbox重算，不用原始anchor猜）；重布受影响网络；重建铺铜后重开原生DRC、几何审计、位号/丝印审计。"
+      ],
+      "evidence": "L-159/L-160: D8→x13.90 aligned to D7; C2→x17.85 aligned to C1/C3/C4; geom audit ok lines195/arcs89/vias46 errors0; DRC 0 errors; reference silk 36/36.",
+      "assertion": {
+        "suggested": "在placement/geometry审计中先筛选两元件回读rotation归一后朝向/放置方向一致，再枚举GND/power/signal同网或同链焊盘对：|Δx|∈(0,1.00]且|Δy|>1.00→候选X对齐；|Δy|∈(0,1.00]且|Δx|>1.00→候选Y对齐；输出 PAD_NEAR_AXIS_ALIGN_CANDIDATE WARN，并在移动后验证中心误差≤0.01mm、无DRC回归。朝向不同不自动提示；不同网同向可列人工评估但不得为对齐擅自改网表。"
+      },
+      "waiver": "ai_allowed_with_evidence"
     }
   }
 }

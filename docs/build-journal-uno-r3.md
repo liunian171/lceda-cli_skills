@@ -799,3 +799,21 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 | 方法集缺什么？ | 已补 P108：顺序判据（标识—电容—目标脚）；标量共享/竖直只是必要条件；外移标识要查异名旗标/标签碰撞（C12 +5V vs U3.2 +3V3；C9 Name vs +5V文字）；外移后按框居中重算 bbox，必要时整簇平移（P2c1 +30）；`assertCapBetweenIdentifierAndPin` 机检。 |
 | 产物有副作用吗？ | live 最终 P1/P2/P3 `.esch2`+`.eprj3` 更新（P4未改）；备份`uno-r3-pre-l119-20261223`保留；netMap逐键相同40/177；scratch中揭出的碰撞/居中问题均在写live前修正；无live失败写/脏数据；临时scratch/探针/调试证据已清理，仅保留最终`l119-*`成果+旧态findings。 |
 | 留了什么给人？ | `design/uno-improve/L119-routing-order-report.md`（规则、逐项坐标、验收、例外、坑）；AGENTS 23㉚/㉛+落地条；`scripts/lib/preflight.js`/`preflight.test.cjs`新断言测试；`scripts/build/uno-l119-apply.js`；`evidence/l119-*`与`design/snapshots/uno-improve-after-L119-P*.json`；docs/log L-120、pending B-30关闭、execution §36、journal §42、playbook P108、scripts README、design README；可见会话 df872c74… 打开最终态。 |
+
+---
+
+## 43. 2026-12-23 L-163：原理图现状认知规范与 `schematic-brief`（规范补强，无 EDA 写入）
+
+| 问 | 答 |
+|---|---|
+| 用户问什么/现状缺口？ | 问当前 skill 有没有规范让 AI 用更直接方式了解原理图绘制/设计现状而不直接读文件，或读原理图才最准确。核查 SKILL.md：原理图模式只有生成→真实验收链（snapshot/wire-audit/round-accept/render），缺“先读现状”的集中规范；AGENTS 只有开场读文档/确认会话/snapshot 与零散约束；scripts 有 snapshot/wire-audit/dump-page/dump-all-pages 等，但缺一个通用、一次拿全页概要的只读入口（本轮 l118/l119 每次临时写 probe 即症状）。 |
+| 结论是什么/依据？ | 直接读原始 `.eprj3/.esch2` 不是最准确直接的入口：它们是 EDA 内部序列化（path/UUID绑定、可能残留非活动 `.esch2`、导线方向/隐藏自动Name），且本轮先前已实测跨路径复制 `.esch2` 导致页面加载失败；`wire.getAll().line` 分支组是伪几何（AGENTS16），需源 LINE。设计现状=活 API 读出的 netMap（`sch_Netlist.getNetlist()`）、DRC、器件/引脚/NC/attrs、源LINE与renderRegion；需求/额定/未验证边界在design文档，不在图上。 |
+| 做了什么？ | 新增只读 `scripts/audit/schematic-brief.js`：自动发现当前 Schematic 所有页、逐页激活读取、恢复原激活页；默认摘要 fields project/pageOrder/netMap/counts/components/netflags/notes/drc；detail:true 加源LINE wireGroups等。实测当前 UNO 可见会话 `007a5cc5…`：14.0s、ok:true、24KB，project0651…、4页pageOrder正确、netMap40/177、DRC0；counts P1 37/15/21/40/40、P2 28/13/14/19/19、P3 47/21/25/84/84、P4 1/0/0/0/0 与L-119终态一致；输出 `evidence/uno-schematic-brief-final.json`；未写工程。SKILL.md、AGENTS 24、playbook P110、scripts README、execution §37、log L-163 落盘。 |
+| 未验证/边界？ | 仅对当前 UNO 工程实测；其他工程若有非 Schematic 页/特殊组件可能需扩充字段；brief是认知入口，不替代 wire-audit/graph/coincide/round-accept/preflight/renderRegion；未改 EDA/PCB/BOM；设计意图无法仅从图读出，需结合项目文档。旧 snapshots 只作对比，不能冒充当前状态。 |
+| 留了什么？ | SKILL.md“原理图现状认知规范”；AGENTS硬约束24；playbook P110；`scripts/audit/schematic-brief.js`+scripts README；证据 `design/uno-improve/evidence/uno-schematic-brief-final.json`；log L-163/execution §37/journal §43。 |
+
+## §44 · L-165 UNO R3 PCB 从原理图到可回读 DRC0（2026-12-23）
+- **当时想法/依据**：用户要检验 skill PCB 部分并按要求画板。先读 SKILL/PCB docs与 live原理图；不修改原件，复制工作副本。
+- **做了什么/拿到什么**：活API四页DRC0/40网177连接/49件；副本导入同netMap；列表底层默认2层、空PCB；按 brief/policy 摆49件/写outline+NPTH；自研两层A*路由并针对DRC反馈多轮修复（NC焊盘/圆角接入点/连接器隐藏铜、+5V/RESET/R4局部调整、18处GND stitch/trunk）；最终322线段/87过孔/双面GND fills94/37；关机重开DRC passed0、policy PASS、几何风格126硬角FAIL。
+- **因果反思**：规范对“电气连通/DRC/重铺/重开证据”很有效；工具链对从零跨板则仍是手工研究型：无通用导出、schema偏ESP32、policy与几何gate不一致、丝印/DFM缺失。DRC0不是一次生成，而是显示读回+修正循环的产物。
+- **下一步**：先做B-31通用工具/规范P0，再谈B-32丝印/制造/样机；本板保持副本为DRC0但不可投板，详见`design/uno-r3-pcb/README.md`与`skill-pcb-gap-review.md`。

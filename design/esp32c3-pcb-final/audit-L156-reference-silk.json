@@ -1,0 +1,649 @@
+{
+  "ok": true,
+  "rules": {
+    "every_component_has_visible_reference": true,
+    "min_font_mm": 0.45,
+    "preferred_axis_alignment": true
+  },
+  "component_count": 36,
+  "with_reference": 36,
+  "top_refs": 20,
+  "bottom_refs": 16,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C1",
+      "dx_mm": 1.3,
+      "dy_mm": 0.999,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C2",
+      "dx_mm": 1.2,
+      "dy_mm": 0.606,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C3",
+      "dx_mm": 1.15,
+      "dy_mm": 0.9,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C4",
+      "dx_mm": 1.2,
+      "dy_mm": 0.699,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "J1",
+      "dx_mm": 1.95,
+      "dy_mm": 4.0,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R1",
+      "dx_mm": 0.9,
+      "dy_mm": 1.75,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R2",
+      "dx_mm": 0.9,
+      "dy_mm": 1.75,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "SW1",
+      "dx_mm": 0.65,
+      "dy_mm": 4.05,
+      "side": "Top"
+    }
+  ],
+  "rows": [
+    {
+      "ref": "C1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        16.55,
+        24.521
+      ],
+      "component_center": [
+        17.85,
+        25.52
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        16.35,
+        21.3
+      ],
+      "component_center": [
+        17.55,
+        21.906
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        16.7,
+        30.15
+      ],
+      "component_center": [
+        17.85,
+        31.05
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C4",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        16.65,
+        27.851
+      ],
+      "component_center": [
+        17.85,
+        28.55
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C5",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        1.25,
+        43
+      ],
+      "component_center": [
+        1.246,
+        43
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "C6",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        1.49,
+        45.81
+      ],
+      "component_center": [
+        1.49,
+        45.81
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "C7",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        1.51,
+        40.3
+      ],
+      "component_center": [
+        1.513,
+        40.5
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    },
+    {
+      "ref": "C8",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        11.25,
+        12
+      ],
+      "component_center": [
+        11.2,
+        11.1
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    },
+    {
+      "ref": "C9",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        14.2,
+        12
+      ],
+      "component_center": [
+        14.2,
+        11.1
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    },
+    {
+      "ref": "D2",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        7.8,
+        8.8
+      ],
+      "component_center": [
+        7.8,
+        8.8
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "D3",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        9.9,
+        8.8
+      ],
+      "component_center": [
+        9.9,
+        8.8
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "D4",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        12,
+        8.8
+      ],
+      "component_center": [
+        12,
+        8.8
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "D5",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        14.1,
+        8.8
+      ],
+      "component_center": [
+        14.1,
+        8.8
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "D6",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        16.2,
+        8.8
+      ],
+      "component_center": [
+        16.2,
+        8.8
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "D7",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        13.9,
+        24.35
+      ],
+      "component_center": [
+        13.9,
+        24.35
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "D8",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        13,
+        21.9
+      ],
+      "component_center": [
+        13,
+        21.9
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "F1",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        8.8,
+        24.35
+      ],
+      "component_center": [
+        8.8,
+        24.35
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "J1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.6096,
+      "text_center": [
+        14.65,
+        7.65
+      ],
+      "component_center": [
+        12.7,
+        3.65
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "J2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.6096,
+      "text_center": [
+        5.08,
+        32.45
+      ],
+      "component_center": [
+        5.08,
+        20.89
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    },
+    {
+      "ref": "J3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.6096,
+      "text_center": [
+        20.32,
+        32.45
+      ],
+      "component_center": [
+        20.32,
+        20.89
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    },
+    {
+      "ref": "LED1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.6096,
+      "text_center": [
+        3.52,
+        5.85
+      ],
+      "component_center": [
+        3.515,
+        6.85
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    },
+    {
+      "ref": "LED2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.6096,
+      "text_center": [
+        21.89,
+        5.85
+      ],
+      "component_center": [
+        21.885,
+        6.85
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    },
+    {
+      "ref": "R1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        5.4,
+        2.65
+      ],
+      "component_center": [
+        6.3,
+        4.4
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R10",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        1.46,
+        35.199
+      ],
+      "component_center": [
+        1.46,
+        35.199
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "R2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        20,
+        2.65
+      ],
+      "component_center": [
+        19.1,
+        4.4
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        22.93,
+        40.45
+      ],
+      "component_center": [
+        23.95,
+        40.45
+      ],
+      "aligned_axis": "Y",
+      "mirror": null
+    },
+    {
+      "ref": "R4",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        22.93,
+        37.45
+      ],
+      "component_center": [
+        23.95,
+        37.448
+      ],
+      "aligned_axis": "Y",
+      "mirror": null
+    },
+    {
+      "ref": "R5",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        1.25,
+        7.604
+      ],
+      "component_center": [
+        1.25,
+        7.604
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "R6",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        24.15,
+        7.604
+      ],
+      "component_center": [
+        24.15,
+        7.604
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "R7",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        1.46,
+        38.8
+      ],
+      "component_center": [
+        1.46,
+        38.8
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "R8",
+      "found": true,
+      "side": "Bottom",
+      "font_mm": 0.508,
+      "text_center": [
+        1.46,
+        36.7
+      ],
+      "component_center": [
+        1.46,
+        36.7
+      ],
+      "aligned_axis": "XY",
+      "mirror": null
+    },
+    {
+      "ref": "R9",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.508,
+      "text_center": [
+        24.92,
+        43.45
+      ],
+      "component_center": [
+        23.95,
+        43.454
+      ],
+      "aligned_axis": "Y",
+      "mirror": null
+    },
+    {
+      "ref": "SW1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.6096,
+      "text_center": [
+        10,
+        20.55
+      ],
+      "component_center": [
+        9.35,
+        16.5
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "SW2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.6096,
+      "text_center": [
+        16.05,
+        20.55
+      ],
+      "component_center": [
+        16.05,
+        16.5
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    },
+    {
+      "ref": "U1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.7112,
+      "text_center": [
+        12.7,
+        32.65
+      ],
+      "component_center": [
+        12.7,
+        39.7
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    },
+    {
+      "ref": "U2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 0.7112,
+      "text_center": [
+        12.7,
+        25.56
+      ],
+      "component_center": [
+        12.7,
+        29
+      ],
+      "aligned_axis": "X",
+      "mirror": null
+    }
+  ]
+}

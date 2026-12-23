@@ -1,0 +1,69 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 9,
+   "arcs": 5,
+   "vias": 2
+  },
+  "preserved": {
+   "lines": 178,
+   "arcs": 85,
+   "vias": 36
+  },
+  "vias": [
+   {
+    "x": 20.02,
+    "y": 42,
+    "tag": "U1.15/J2.8 main",
+    "id": "676fd4a1f31deff2"
+   },
+   {
+    "x": 22.5,
+    "y": 8.357,
+    "tag": "R6.1 branch",
+    "id": "6119b3b7ba9d9ec2"
+   }
+  ],
+  "created": [
+   {
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.15 IO3 short direct to via main, 1.638mm"
+   },
+   {
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R6.1 IO3 short direct to viaR6, 1.65mm"
+   },
+   {
+    "layer": 16,
+    "w": 0.2,
+    "lines": 5,
+    "arcs": 4,
+    "note": "Inner2 L3 west x17 down; cross under EN via at y20.2; lane x7.2 between TH vias and EN wall into J2.8 TH from right"
+   },
+   {
+    "layer": 2,
+    "w": 0.2,
+    "lines": 2,
+    "arcs": 1,
+    "note": "Bottom straight north x22.5 corridor, rounded corner west into via main"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 187,
+   "arcs": 90,
+   "vias": 38
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 7619
+}

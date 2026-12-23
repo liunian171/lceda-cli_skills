@@ -742,3 +742,18 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 - 仅实布 USB_DP/USB_DM：L1、w0.20mm、8直线6相切弧、0过孔；原生长度DP3.8323mm/DM3.6801mm差0.1523mm；两网无ConnectionError，总计125→121，仅未布线错误无Clearance/DiffPair。其他网/内层/铺铜未动；非全板DRC0。
 - 本轮是局部逃逸短对，共层/相切/等长有证据，恒定耦合间距/90Ω受控阻抗未验证；等待用户确认再继续。
 
+
+---
+
+## 37. L-163 原理图现状认知规范与只读摘要脚本 schematic-brief（2026-12-23，已完成）
+
+- **回答/问题**：怎样让 AI 更直接了解当前原理图绘制/设计现状，不直接读原理图文件？结论：主入口应为活 API 只读结构化摘要 + netMap + DRC；源 LINE 经 `getDocumentSource` 获取用于真几何；原始 `.eprj3/.esch2` 仅作备份/哈希/format validate/Git diff，不作现状唯一依据。
+- **新增**：`scripts/audit/schematic-brief.js`（只读、通用、自动发现当前 Schematic 所有页并恢复原激活页；`schema:"schematic-brief/v1"`；默认摘要含 project/pageOrder/netMap/counts/components/netflags/notes/drc；`detail:true` 加源 LINE wireGroups/frames/labels/attrs）。
+- **实测**：UNO 当前可见会话 `007a5cc5-0cd2-4fcf-be19-3c35effdf87f` 只读调用成功约14.0s，输出 `design/uno-improve/evidence/uno-schematic-brief-final.json`：project 0651…；P1-P4 pageOrder 正确；netMap 40网/177连接；四页 DRC0；counts P1 37/15/21/40/40、P2 28/13/14/19/19、P3 47/21/25/84/84、P4 1/0/0/0/0（components/realComponents/netflags/wires/wireGroups），与 L-119 终态一致；未写工程。
+- **规范落盘**：`SKILL.md` 新增“原理图现状认知规范（先读状态，再改；不直接读 `.eprj3/.esch2` 文件）”；`AGENTS.md` 新硬约束24；`docs/cli-playbook.md` P110；`scripts/README.md` 条目；log L-163、journal §43。边界：摘要不替代 wire-audit/graph/coincide/round-accept/preflight/renderRegion；设计需求/额定值/未验证项看 design 文档/requirements/执行表；未改原理图/PCB/BOM。
+
+## L-165 · UNO R3 PCB 首次全流程实做（2026-12-23）
+- **目标/范围**：用户要求读 UNO R3 原理图、通读 skill PCB 规范后按流程绘制 PCB；只写工作副本 `design/uno-r3-pcb/workcopy/UNO-R3-PCB/`。
+- **完成**：导入49件/192焊盘→outline68.58×53.34+4×Ø3.2 NPTH→49件Top-only摆放→项目policy→两层手工/自研网格A*全布通→双面GND pour实填→18处GND stitch/trunk→原生DRC 0→关闭重开复核0；policy audit PASS；完整证据/报告 `design/uno-r3-pcb/README.md`、`skill-pcb-gap-review.md`。
+- **状态**：**PCB铜层布线+铺铜+DRC闭环已完成（副本）**；**未完成**：丝印/使用标识、3D/DFM/Gerber/钻孔/BOM/坐标、USB受控阻抗/热/载流/EMC/ESD、几何风格（126个90°直线硬角FAIL）。后续 E50/B-31：PCB skill 工具泛化与收尾自动化；B-32：UNO样机/制造签核。
+- **方法审计**：本次未修改通用skill/rules（仅追加记录）；具体缺口/优先级见 gap review。

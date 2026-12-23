@@ -1,0 +1,83 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0
+  },
+  "preserved": {
+   "lines": 115,
+   "arcs": 53,
+   "vias": 21
+  },
+  "vias": [
+   {
+    "x": 5.6,
+    "y": 44.201,
+    "tag": "EN upper via",
+    "id": "37faa21d5a7a2d47"
+   },
+   {
+    "x": 8.8,
+    "y": 20.8,
+    "tag": "EN SW1/J2 via",
+    "id": "cb55d675efe26326"
+   }
+  ],
+  "created": [
+   {
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R7.2-C7.1 local direct retained"
+   },
+   {
+    "layer": 1,
+    "w": 0.18,
+    "lines": 2,
+    "arcs": 1,
+    "note": "from C7.1 pad copper through U1.4/U1.5 0.50mm gap (w.18) to viaEN2"
+   },
+   {
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.2 EN to viaEN2"
+   },
+   {
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "SW1.2 to viaSW short direct"
+   },
+   {
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "SW1.2 to J2.4 TH short direct"
+   },
+   {
+    "layer": 16,
+    "w": 0.2,
+    "lines": 2,
+    "arcs": 1,
+    "note": "Inner2 L3 trunk viaEN2 east then south x8.8 -> viaSW"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 124,
+   "arcs": 55,
+   "vias": 23
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 6703
+}

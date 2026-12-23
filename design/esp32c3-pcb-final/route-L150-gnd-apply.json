@@ -1,0 +1,60 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "created": [
+   {
+    "id": "290b1af6d6b6938e",
+    "layer": 1,
+    "name": "GND_Top_L150"
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "layer": 2,
+    "name": "GND_Bottom_L150"
+   }
+  ],
+  "poured": [
+   {
+    "id": "290b1af6d6b6938e",
+    "layer": 1
+   },
+   {
+    "id": "b26ead0460925706",
+    "layer": 15
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "layer": 2
+   }
+  ],
+  "pours": [
+   {
+    "id": "b26ead0460925706",
+    "layer": 15,
+    "net": "GND",
+    "name": "GND_INNER1_L150",
+    "silos": true
+   },
+   {
+    "id": "290b1af6d6b6938e",
+    "layer": 1,
+    "net": "GND",
+    "name": "GND_TOP_L150",
+    "silos": true
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "layer": 2,
+    "net": "GND",
+    "name": "GND_BOTTOM_L150",
+    "silos": true
+   }
+  ],
+  "errors": [],
+  "rebuiltLen": 3,
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 18060
+}

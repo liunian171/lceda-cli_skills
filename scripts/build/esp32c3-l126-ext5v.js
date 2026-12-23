@@ -10,7 +10,7 @@ for(const v of oldV.filter(own))await eda.pcb_PrimitiveVia.delete([v.getState_Pr
 try{
  const via=await eda.pcb_PrimitiveVia.create(NET,V.x*MM,V.y*MM,.30*MM,.50*MM);out.ids.push(via.getState_PrimitiveId());await sleep(120);
  // Top straight pad centre -> via centre, width .30mm.
- let o=await eda.pcb_PrimitiveLine.create(NET,1,11.364*MM,21.90*MM,V.x*MM,V.y*MM,.30*MM,false);out.ids.push(o.getState_PrimitiveId());await sleep(120);
+ let o=await eda.pcb_PrimitiveLine.create(NET,1,12.264*MM,21.90*MM,V.x*MM,V.y*MM,.30*MM,false);out.ids.push(o.getState_PrimitiveId());await sleep(120);
  // Bottom via -> corner fillet start (6.35,10.979) -> arc end (6.10,10.729) -> J2.1 centre.
  o=await eda.pcb_PrimitiveLine.create(NET,2,V.x*MM,V.y*MM,6.35*MM,10.979*MM,.30*MM,false);out.ids.push(o.getState_PrimitiveId());await sleep(120);
  o=await eda.pcb_PrimitiveArc.create(NET,2,6.35*MM,10.979*MM,6.10*MM,10.729*MM,-90,.30*MM,1,false);out.ids.push(o.getState_PrimitiveId());await sleep(120);

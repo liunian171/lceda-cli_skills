@@ -1,0 +1,86 @@
+{
+ "ok": true,
+ "value": {
+  "created": [
+   {
+    "text": "ESP32-C3 MIN SYS V1.0",
+    "x": 6.2,
+    "y": 0.75,
+    "id": "c30f4552e0ffaa10"
+   },
+   {
+    "text": "USB-C",
+    "x": 11.2,
+    "y": 45.95,
+    "id": "516cd4dbe3068e27"
+   },
+   {
+    "text": "EN",
+    "x": 7.1,
+    "y": 17.7,
+    "id": "222d52e5203a966d"
+   },
+   {
+    "text": "BOOT",
+    "x": 14.2,
+    "y": 17.7,
+    "id": "890f54e2accf793d"
+   },
+   {
+    "text": "PWR",
+    "x": 4.6,
+    "y": 8,
+    "id": "b95eb3a3a403526b"
+   },
+   {
+    "text": "USER",
+    "x": 18.8,
+    "y": 8,
+    "id": "7f1a94a8dff0e00d"
+   }
+  ],
+  "errors": [],
+  "readback": [
+   {
+    "text": "ESP32-C3 MIN SYS V1.0",
+    "x": 6.2,
+    "y": 0.75,
+    "layer": 3
+   },
+   {
+    "text": "USB-C",
+    "x": 11.2,
+    "y": 45.95,
+    "layer": 3
+   },
+   {
+    "text": "EN",
+    "x": 7.1,
+    "y": 17.7,
+    "layer": 3
+   },
+   {
+    "text": "BOOT",
+    "x": 14.2,
+    "y": 17.7,
+    "layer": 3
+   },
+   {
+    "text": "PWR",
+    "x": 4.6,
+    "y": 8,
+    "layer": 3
+   },
+   {
+    "text": "USER",
+    "x": 18.8,
+    "y": 8,
+    "layer": 3
+   }
+  ],
+  "saved": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 4655
+}

@@ -1,0 +1,79 @@
+{
+ "ok": true,
+ "value": {
+  "stage": "done",
+  "ok": true,
+  "createdVias": [
+   "d7219d6835889128",
+   "51f5b0333b3ce1ed",
+   "95d2c2d4d6d74748",
+   "cd33cdeed3547af2",
+   "5802fe81450650c9",
+   "0941daccab2f8afd",
+   "bab9fdc0cf185996",
+   "66d597c93061cb83",
+   "0df64309e8360bcd",
+   "718d772b74d6e3c6",
+   "9e69a945e01e893c",
+   "e7b22aed10302767",
+   "691474caf6753a22",
+   "5b324802cbf21f5f",
+   "aa5c3b36a97615a5",
+   "92a4e9ba21168e4d"
+  ],
+  "createdLines": [
+   "9824859610ddde2e",
+   "21f13a371e58f51d",
+   "3db673932d203e04",
+   "267e53ab3cf48033",
+   "b4512a48bd007ff2",
+   "f81a98ff97d96b15",
+   "ab335c68ea56d24b",
+   "6d37f018a379dabf",
+   "99addeeec3267d2e",
+   "e183ebc649dd10f5",
+   "f113def01281e573",
+   "ad3c58f66c13b3bc",
+   "71e132a5c451f8b0",
+   "d6ed8bbf1e9febc9",
+   "7d843f84f991b70f",
+   "81c18656e78c5144",
+   "d32da9f710256138",
+   "0e78877e811f2ff0",
+   "a1b77325d7817622",
+   "381a15ac7ad6848f",
+   "ff8e19aa98685439",
+   "34bef1a6a3472937"
+  ],
+  "before": {
+   "vias": 68,
+   "lines": 274,
+   "pours": 2
+  },
+  "save1": true,
+  "rebuildReturned": 2,
+  "poured": 2,
+  "pours": [
+   {
+    "id": "259bb5d8c6b08876",
+    "layer": 1,
+    "net": "GND",
+    "fills": 92
+   },
+   {
+    "id": "003ba300b8ebb916",
+    "layer": 2,
+    "net": "GND",
+    "fills": 37
+   }
+  ],
+  "save2": true,
+  "after": {
+   "vias": 84,
+   "lines": 296,
+   "poured": 2
+  }
+ },
+ "logs": [],
+ "durationMs": 16433
+}

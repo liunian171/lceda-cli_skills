@@ -1,0 +1,302 @@
+{
+ "ok": true,
+ "value": {
+  "stage": "done",
+  "ok": true,
+  "wrote": true,
+  "saved": true,
+  "specVersion": "uno-pcb-v0.1-draft",
+  "preflight": {
+   "errors": [],
+   "ok": true
+  },
+  "outline": {
+   "id": "3192003f29770569",
+   "layer": 11,
+   "source": [
+    "R",
+    0,
+    2100,
+    2700,
+    2100,
+    0,
+    0
+   ]
+  },
+  "holes": [
+   {
+    "id": "H1",
+    "primitiveId": "87dbfc9e19a10d3d"
+   },
+   {
+    "id": "H2",
+    "primitiveId": "84089109b77f1a9f"
+   },
+   {
+    "id": "H3",
+    "primitiveId": "e38ff8df77aebf8f"
+   },
+   {
+    "id": "H4",
+    "primitiveId": "037fb747d48c8c6c"
+   }
+  ],
+  "moved": [
+   {
+    "ref": "J1",
+    "ret": true
+   },
+   {
+    "ref": "J2",
+    "ret": true
+   },
+   {
+    "ref": "J3",
+    "ret": true
+   },
+   {
+    "ref": "J4",
+    "ret": true
+   },
+   {
+    "ref": "J5",
+    "ret": true
+   },
+   {
+    "ref": "J6",
+    "ret": true
+   },
+   {
+    "ref": "J7",
+    "ret": true
+   },
+   {
+    "ref": "U1",
+    "ret": true
+   },
+   {
+    "ref": "U2",
+    "ret": true
+   },
+   {
+    "ref": "U3",
+    "ret": true
+   },
+   {
+    "ref": "U5",
+    "ret": true
+   },
+   {
+    "ref": "D1",
+    "ret": true
+   },
+   {
+    "ref": "D2",
+    "ret": true
+   },
+   {
+    "ref": "D3",
+    "ret": true
+   },
+   {
+    "ref": "F1",
+    "ret": true
+   },
+   {
+    "ref": "SW1",
+    "ret": true
+   },
+   {
+    "ref": "Y1",
+    "ret": true
+   },
+   {
+    "ref": "C3",
+    "ret": true
+   },
+   {
+    "ref": "C4",
+    "ret": true
+   },
+   {
+    "ref": "C1",
+    "ret": true
+   },
+   {
+    "ref": "C2",
+    "ret": true
+   },
+   {
+    "ref": "C5",
+    "ret": true
+   },
+   {
+    "ref": "C6",
+    "ret": true
+   },
+   {
+    "ref": "C7",
+    "ret": true
+   },
+   {
+    "ref": "C8",
+    "ret": true
+   },
+   {
+    "ref": "C9",
+    "ret": true
+   },
+   {
+    "ref": "C10",
+    "ret": true
+   },
+   {
+    "ref": "C11",
+    "ret": true
+   },
+   {
+    "ref": "C12",
+    "ret": true
+   },
+   {
+    "ref": "C13",
+    "ret": true
+   },
+   {
+    "ref": "R3",
+    "ret": true
+   },
+   {
+    "ref": "R4",
+    "ret": true
+   },
+   {
+    "ref": "R5",
+    "ret": true
+   },
+   {
+    "ref": "R6",
+    "ret": true
+   },
+   {
+    "ref": "R7",
+    "ret": true
+   },
+   {
+    "ref": "R8",
+    "ret": true
+   },
+   {
+    "ref": "R9",
+    "ret": true
+   },
+   {
+    "ref": "LED1",
+    "ret": true
+   },
+   {
+    "ref": "LED2",
+    "ret": true
+   },
+   {
+    "ref": "LED3",
+    "ret": true
+   },
+   {
+    "ref": "LED4",
+    "ret": true
+   },
+   {
+    "ref": "R10",
+    "ret": true
+   },
+   {
+    "ref": "R11",
+    "ret": true
+   },
+   {
+    "ref": "TP1",
+    "ret": true
+   },
+   {
+    "ref": "TP2",
+    "ret": true
+   },
+   {
+    "ref": "TP3",
+    "ret": true
+   },
+   {
+    "ref": "TP4",
+    "ret": true
+   },
+   {
+    "ref": "TP5",
+    "ret": true
+   },
+   {
+    "ref": "TP6",
+    "ret": true
+   }
+  ],
+  "hiddenAttrs": 49,
+  "visibleAttrFailures": 0,
+  "readback": {
+   "componentCount": 49,
+   "mismatches": [],
+   "outlines": 1,
+   "outlineSources": [
+    [
+     "R",
+     0,
+     2100,
+     2700,
+     2100,
+     0,
+     0
+    ]
+   ],
+   "holes": [
+    {
+     "n": "H1",
+     "x": 4,
+     "y": 4.501,
+     "metallization": false,
+     "layer": 12
+    },
+    {
+     "n": "H2",
+     "x": 64.579,
+     "y": 4.501,
+     "metallization": false,
+     "layer": 12
+    },
+    {
+     "n": "H3",
+     "x": 4,
+     "y": 48.801,
+     "metallization": false,
+     "layer": 12
+    },
+    {
+     "n": "H4",
+     "x": 64.579,
+     "y": 48.801,
+     "metallization": false,
+     "layer": 12
+    }
+   ],
+   "visibleAttrs": 0,
+   "hiddenAttrs": 151,
+   "lines": 0,
+   "vias": 0,
+   "strings": 0,
+   "layers": [
+    "Top Layer",
+    "Bottom Layer"
+   ]
+  }
+ },
+ "logs": [],
+ "durationMs": 9747
+}

@@ -1,0 +1,280 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": [
+   {
+    "text": "USB-C",
+    "layer": 3
+   },
+   {
+    "text": "EN",
+    "layer": 3
+   },
+   {
+    "text": "ESP32-C3 MIN SYS V1.0",
+    "layer": 3
+   },
+   {
+    "text": "BOOT",
+    "layer": 3
+   },
+   {
+    "text": "PWR",
+    "layer": 3
+   },
+   {
+    "text": "USER",
+    "layer": 3
+   }
+  ],
+  "created": [
+   {
+    "text": "USB-C",
+    "layer": 3,
+    "x": 12.7,
+    "y": 7.55
+   },
+   {
+    "text": "SW1 EN",
+    "layer": 3,
+    "x": 9.35,
+    "y": 20.55
+   },
+   {
+    "text": "SW2 BOOT",
+    "layer": 3,
+    "x": 16.05,
+    "y": 20.55
+   },
+   {
+    "text": "LED1 PWR",
+    "layer": 3,
+    "x": 3.52,
+    "y": 5.9
+   },
+   {
+    "text": "LED2 USER",
+    "layer": 3,
+    "x": 21.89,
+    "y": 5.9
+   },
+   {
+    "text": "U1 ESP32-C3",
+    "layer": 3,
+    "x": 12.7,
+    "y": 32.55
+   },
+   {
+    "text": "U2 LDO",
+    "layer": 3,
+    "x": 12.7,
+    "y": 25.56
+   },
+   {
+    "text": "J2",
+    "layer": 3,
+    "x": 5.08,
+    "y": 32.45
+   },
+   {
+    "text": "J3",
+    "layer": 3,
+    "x": 20.32,
+    "y": 32.45
+   },
+   {
+    "text": "R1",
+    "layer": 3,
+    "x": 6.3,
+    "y": 2.65
+   },
+   {
+    "text": "R2",
+    "layer": 3,
+    "x": 19.1,
+    "y": 2.65
+   },
+   {
+    "text": "R3",
+    "layer": 3,
+    "x": 22.95,
+    "y": 40.45
+   },
+   {
+    "text": "R4",
+    "layer": 3,
+    "x": 22.95,
+    "y": 37.45
+   },
+   {
+    "text": "R9",
+    "layer": 3,
+    "x": 24.9,
+    "y": 43.45
+   },
+   {
+    "text": "ESP32-C3 MIN SYS V1.0",
+    "layer": 4,
+    "x": 12.7,
+    "y": 23
+   },
+   {
+    "text": "REV 1.0  2026-12",
+    "layer": 4,
+    "x": 12.7,
+    "y": 20.3
+   }
+  ],
+  "readback": [
+   {
+    "text": "USB-C",
+    "layer": 3,
+    "x": 12.7,
+    "y": 7.55,
+    "size": 28,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "SW1 EN",
+    "layer": 3,
+    "x": 9.35,
+    "y": 20.55,
+    "size": 24,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "SW2 BOOT",
+    "layer": 3,
+    "x": 16.05,
+    "y": 20.55,
+    "size": 24,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "LED1 PWR",
+    "layer": 3,
+    "x": 3.52,
+    "y": 5.9,
+    "size": 20,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "LED2 USER",
+    "layer": 3,
+    "x": 21.89,
+    "y": 5.9,
+    "size": 20,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "U1 ESP32-C3",
+    "layer": 3,
+    "x": 12.7,
+    "y": 32.55,
+    "size": 28,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "U2 LDO",
+    "layer": 3,
+    "x": 12.7,
+    "y": 25.56,
+    "size": 24,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "J2",
+    "layer": 3,
+    "x": 5.08,
+    "y": 32.45,
+    "size": 24,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "J3",
+    "layer": 3,
+    "x": 20.32,
+    "y": 32.45,
+    "size": 24,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R1",
+    "layer": 3,
+    "x": 6.3,
+    "y": 2.65,
+    "size": 18,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R2",
+    "layer": 3,
+    "x": 19.1,
+    "y": 2.65,
+    "size": 18,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R3",
+    "layer": 3,
+    "x": 22.95,
+    "y": 40.45,
+    "size": 18,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R4",
+    "layer": 3,
+    "x": 22.95,
+    "y": 37.45,
+    "size": 18,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R9",
+    "layer": 3,
+    "x": 24.9,
+    "y": 43.45,
+    "size": 18,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "ESP32-C3 MIN SYS V1.0",
+    "layer": 4,
+    "x": 12.7,
+    "y": 23,
+    "size": 40,
+    "align": 5,
+    "mirror": true
+   },
+   {
+    "text": "REV 1.0  2026-12",
+    "layer": 4,
+    "x": 12.7,
+    "y": 20.3,
+    "size": 28,
+    "align": 5,
+    "mirror": true
+   }
+  ],
+  "errors": [],
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 29186
+}

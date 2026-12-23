@@ -1,0 +1,123 @@
+{
+  "name": "Arduino UNO R3 最小系统板 · 原理图",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-19 21:03:03",
+  "updated_at": "2026-12-19 21:03:03",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "3bb1ad71adbe85c2",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "3bb1ad71adbe85c2",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "c8e41e34fb8970bd": {
+        "uuid": "c8e41e34fb8970bd",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "eb8c348139fa9967": {
+        "uuid": "eb8c348139fa9967",
+        "name": "Schematic1",
+        "board": "c8e41e34fb8970bd",
+        "source": "",
+        "version": "1797961516121",
+        "updateTime": 1797961516121
+      }
+    },
+    "sheets": {
+      "1ea7c759aced6d86": {
+        "uuid": "1ea7c759aced6d86",
+        "title": "USB输入与串口",
+        "schematic_uuid": "eb8c348139fa9967",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797961461295",
+        "updateTime": 1797961461295
+      },
+      "602cb164be67eaef": {
+        "uuid": "602cb164be67eaef",
+        "title": "主控晶振排针",
+        "schematic_uuid": "eb8c348139fa9967",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797961516121",
+        "updateTime": 1797961516121
+      },
+      "0603b73e03590200": {
+        "uuid": "0603b73e03590200",
+        "title": "电源与复位指示",
+        "schematic_uuid": "eb8c348139fa9967",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797961494473",
+        "updateTime": 1797961494473
+      },
+      "0fd386047b36706a": {
+        "uuid": "0fd386047b36706a",
+        "title": "项目明细表",
+        "schematic_uuid": "eb8c348139fa9967",
+        "zIndex": 8,
+        "source": "",
+        "version": "1797875944228",
+        "updateTime": 1797875944228
+      }
+    },
+    "pcbs": {
+      "fe8c60b4ce2be218": {
+        "uuid": "fe8c60b4ce2be218",
+        "title": "PCB1",
+        "board": "c8e41e34fb8970bd",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798018735641",
+        "updateTime": 1798018735641
+      }
+    },
+    "panels": {
+      "5d031bf1b4a5fc95": {
+        "uuid": "5d031bf1b4a5fc95",
+        "title": "主控与晶振排针",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

@@ -1,0 +1,859 @@
+{
+  "source": "D:\\666WorkSpace\\LCEDA_WorkSpace\\立创·梁山派开发板\\pcb\\PCB.epcb2",
+  "sourceSha256": "d3da81d3ee4032f2cee90a29abdca13b786a03046e0eaafc80da0d5229585317",
+  "project": {
+    "name": "立创·梁山派开发板",
+    "sheets": [
+      "core",
+      "interface"
+    ],
+    "boardCount": 1
+  },
+  "api_readback_on_identical_copy": {
+    "edaVersion": "lceda-pro 4.1.128",
+    "counts": {
+      "Component": 85,
+      "Pad": 593,
+      "Line": 2438,
+      "Arc": 164,
+      "Via": 429,
+      "Pour": 9,
+      "Polyline": 222,
+      "Fill": 4,
+      "Region": 53,
+      "String": 101,
+      "Dimension": 7,
+      "Attribute": 287,
+      "Image": 1
+    },
+    "drcState": "failed",
+    "drcTotalCount": 16,
+    "drcFailedItems": 0,
+    "ruleName": "",
+    "differentialPairs": [],
+    "usbLengthsMm": {
+      "USB_D+": null,
+      "USB_D-": null
+    }
+  },
+  "board": {
+    "outline": "rounded rectangle with 4 corners",
+    "width_mm": 45.0,
+    "height_mm": 69.992,
+    "cornerRadius_mm": 3.81,
+    "originMm": [
+      80.391,
+      5.055
+    ]
+  },
+  "stackup": {
+    "totalThicknessMil": 62.99399999999999,
+    "totalThicknessMm": 1.600048,
+    "unit": "mil",
+    "copperLayers": [
+      {
+        "id": 1,
+        "name": "Top Layer",
+        "kind": "TOP",
+        "thicknessMil": 1.3779999999999997
+      },
+      {
+        "id": 15,
+        "name": "GND",
+        "kind": "PLANE",
+        "thicknessMil": 1.3779999999999997
+      },
+      {
+        "id": 16,
+        "name": "3V3",
+        "kind": "PLANE",
+        "thicknessMil": 1.3779999999999997
+      },
+      {
+        "id": 2,
+        "name": "Bottom Layer",
+        "kind": "BOTTOM",
+        "thicknessMil": 1.3779999999999997
+      }
+    ]
+  },
+  "layerFill": {
+    "15": {
+      "polygonItemsByNet": {
+        "GND": 29
+      },
+      "polygonItemsTotal": 29
+    },
+    "16": {
+      "polygonItemsByNet": {
+        "3V3": 4,
+        "5V_DAP": 1,
+        "5V": 8,
+        "AGND": 5
+      },
+      "polygonItemsTotal": 18
+    }
+  },
+  "components": {
+    "count": 85,
+    "top": 65,
+    "bottom": 20,
+    "bottomRefs": [
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C23",
+      "CARD1",
+      "D7",
+      "D8",
+      "R11",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "U2",
+      "U3"
+    ],
+    "identified": {
+      "U1": "GD32F450ZGT6 LQFP144 (schematic attr LCSC Part Name)",
+      "U2": "W9825G6KH-6I SDRAM (schematic Manufacturer Part)",
+      "X1": "32.768 kHz crystal",
+      "X2": "25 MHz crystal"
+    }
+  },
+  "lineRouting": {
+    "byLayer": {
+      "1": {
+        "lines": 1407,
+        "nets": 133,
+        "length_mm": 2079.1,
+        "widths_mil": {
+          "5.5": 27,
+          "6": 1056,
+          "8": 29,
+          "10": 248,
+          "15": 12,
+          "20": 27,
+          "25": 8
+        }
+      },
+      "2": {
+        "lines": 1031,
+        "nets": 101,
+        "length_mm": 2170.9,
+        "widths_mil": {
+          "5.5": 76,
+          "6": 797,
+          "10": 128,
+          "15": 3,
+          "20": 27
+        }
+      }
+    },
+    "orientation": {
+      "L1_45deg": {
+        "count": 573,
+        "length_mm": 723.6
+      },
+      "L1_H": {
+        "count": 397,
+        "length_mm": 824.9
+      },
+      "L1_V": {
+        "count": 393,
+        "length_mm": 490.9
+      },
+      "L1_oblique_other": {
+        "count": 44,
+        "length_mm": 39.7
+      },
+      "L2_45deg": {
+        "count": 460,
+        "length_mm": 626.4
+      },
+      "L2_V": {
+        "count": 299,
+        "length_mm": 1051.3
+      },
+      "L2_H": {
+        "count": 238,
+        "length_mm": 453.0
+      },
+      "L2_oblique_other": {
+        "count": 34,
+        "length_mm": 40.2
+      }
+    }
+  },
+  "arcs": {
+    "count": 164,
+    "nets": 12,
+    "arcNets": {
+      "EXMC_A4": 20,
+      "EXMC_A5": 20,
+      "EXMC_A2": 18,
+      "EXMC_A3": 16,
+      "EXMC_A1": 16,
+      "EXMC_D0": 16,
+      "EXMC_D1": 16,
+      "PE1": 12,
+      "EXMC_A0": 8,
+      "EXMC_D14": 8,
+      "EXMC_D6": 7,
+      "EXMC_D15": 7
+    },
+    "byNet": [
+      {
+        "net": "EXMC_A0",
+        "arcs": 8,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 1.6
+      },
+      {
+        "net": "EXMC_A1",
+        "arcs": 16,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 3.19
+      },
+      {
+        "net": "EXMC_A2",
+        "arcs": 18,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 3.59
+      },
+      {
+        "net": "EXMC_A3",
+        "arcs": 16,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 3.19
+      },
+      {
+        "net": "EXMC_A4",
+        "arcs": 20,
+        "layers": [
+          2
+        ],
+        "arcLengthMm": 3.99
+      },
+      {
+        "net": "EXMC_A5",
+        "arcs": 20,
+        "layers": [
+          2
+        ],
+        "arcLengthMm": 3.99
+      },
+      {
+        "net": "EXMC_D0",
+        "arcs": 16,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 3.19
+      },
+      {
+        "net": "EXMC_D1",
+        "arcs": 16,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 3.19
+      },
+      {
+        "net": "EXMC_D14",
+        "arcs": 8,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 2.39
+      },
+      {
+        "net": "EXMC_D15",
+        "arcs": 7,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 2.09
+      },
+      {
+        "net": "EXMC_D6",
+        "arcs": 7,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 2.79
+      },
+      {
+        "net": "PE1",
+        "arcs": 12,
+        "layers": [
+          1
+        ],
+        "arcLengthMm": 4.79
+      }
+    ],
+    "allWidthMil": [
+      6
+    ],
+    "angleHistogram": {
+      "-90": 83,
+      "90": 81
+    },
+    "radiusMmHistogram": {
+      "0.127": 130,
+      "0.254": 19,
+      "0.191": 8,
+      "0.19": 7
+    },
+    "totalLengthMm": 38.0,
+    "interpretation": "All arcs on EXMC_A0-A5/D0/D1/D6/D14/D15/PE1 are small-radius alternating +-90deg serpentine waves; treat as length-tuning copper, not normal bend; exact timing groups/targets OPEN."
+  },
+  "teardrops": {
+    "count": 1138,
+    "byLayer": {
+      "1": 755,
+      "2": 383
+    },
+    "nets": 132,
+    "distinctRefs": 1706
+  },
+  "vias": {
+    "count": 429,
+    "nets": 102,
+    "gndCount": 193,
+    "holeMilOuterMilCounts": {
+      "7.992/17.992": 291,
+      "7.874/17.717": 59,
+      "7.992/17.717": 1,
+      "12.008/24.016": 76,
+      "10.0/20.0": 2
+    },
+    "nearCoincidentGroups": [
+      {
+        "x_mm": 105.51,
+        "y_mm": 35.215,
+        "count": 3,
+        "excess": 2,
+        "nets": [
+          "EXMC_A0"
+        ],
+        "ids": [
+          "e2642",
+          "e3166",
+          "e3460"
+        ]
+      },
+      {
+        "x_mm": 111.0143,
+        "y_mm": 35.1566,
+        "count": 3,
+        "excess": 2,
+        "nets": [
+          "PC2"
+        ],
+        "ids": [
+          "e147",
+          "e2844",
+          "e12797"
+        ]
+      },
+      {
+        "x_mm": 98.7717,
+        "y_mm": 44.8001,
+        "count": 2,
+        "excess": 1,
+        "nets": [
+          "EXMC_D11"
+        ],
+        "ids": [
+          "e2125",
+          "e5571"
+        ]
+      },
+      {
+        "x_mm": 99.0959,
+        "y_mm": 38.7061,
+        "count": 2,
+        "excess": 1,
+        "nets": [
+          "PE1"
+        ],
+        "ids": [
+          "e2180",
+          "e3496"
+        ]
+      },
+      {
+        "x_mm": 100.664,
+        "y_mm": 31.3692,
+        "count": 2,
+        "excess": 1,
+        "nets": [
+          "EXMC_A4"
+        ],
+        "ids": [
+          "e2726",
+          "e3116"
+        ]
+      },
+      {
+        "x_mm": 104.9997,
+        "y_mm": 32.7749,
+        "count": 2,
+        "excess": 1,
+        "nets": [
+          "EXMC_A3"
+        ],
+        "ids": [
+          "e998",
+          "e2601"
+        ]
+      },
+      {
+        "x_mm": 105.5164,
+        "y_mm": 34.2849,
+        "count": 2,
+        "excess": 1,
+        "nets": [
+          "EXMC_A1"
+        ],
+        "ids": [
+          "e2093",
+          "e3157"
+        ]
+      },
+      {
+        "x_mm": 105.5309,
+        "y_mm": 33.3842,
+        "count": 2,
+        "excess": 1,
+        "nets": [
+          "EXMC_A2"
+        ],
+        "ids": [
+          "e1370",
+          "e2589"
+        ]
+      },
+      {
+        "x_mm": 107.1658,
+        "y_mm": 48.7011,
+        "count": 2,
+        "excess": 1,
+        "nets": [
+          "EXMC_D1"
+        ],
+        "ids": [
+          "e3541",
+          "e4892"
+        ]
+      },
+      {
+        "x_mm": 110.729,
+        "y_mm": 36.5046,
+        "count": 2,
+        "excess": 1,
+        "nets": [
+          "LCD_DE"
+        ],
+        "ids": [
+          "e620",
+          "e12792"
+        ]
+      }
+    ],
+    "nearCoincidentGroupCount": 10,
+    "excessVias": 12,
+    "viaCentersInSmdViasPolicyAudit": 0,
+    "viaInPadCheck": true
+  },
+  "pours": {
+    "polygonPours": [
+      {
+        "id": "e1733",
+        "name": "POUR11",
+        "net": "GND",
+        "layer": 1,
+        "fillCount": 8,
+        "filled": true,
+        "solid": "SOLID"
+      },
+      {
+        "id": "e2122",
+        "name": "POUR2",
+        "net": "5V_DAP",
+        "layer": 1,
+        "fillCount": 3,
+        "filled": true,
+        "solid": "SOLID"
+      },
+      {
+        "id": "e3570",
+        "name": "POUR4",
+        "net": "3V3",
+        "layer": 1,
+        "fillCount": 19,
+        "filled": true,
+        "solid": "SOLID"
+      },
+      {
+        "id": "e7724",
+        "name": "POUR1",
+        "net": "$1N98537",
+        "layer": 1,
+        "fillCount": 7,
+        "filled": true,
+        "solid": "SOLID"
+      },
+      {
+        "id": "e8425",
+        "name": "POUR8",
+        "net": "GND",
+        "layer": 1,
+        "fillCount": 9,
+        "filled": true,
+        "solid": "SOLID"
+      },
+      {
+        "id": "e9502",
+        "name": "POUR_5V",
+        "net": "5V",
+        "layer": 1,
+        "fillCount": 10,
+        "filled": true,
+        "solid": "SOLID"
+      },
+      {
+        "id": "e17117",
+        "name": "POUR3",
+        "net": "GND",
+        "layer": 1,
+        "fillCount": 112,
+        "filled": true,
+        "solid": "SOLID"
+      },
+      {
+        "id": "e17650",
+        "name": "POUR_GND",
+        "net": "GND",
+        "layer": 2,
+        "fillCount": 59,
+        "filled": true,
+        "solid": "SOLID"
+      },
+      {
+        "id": "e52121",
+        "name": "POUR_5VDAP",
+        "net": "5V_DAP",
+        "layer": 1,
+        "fillCount": 5,
+        "filled": true,
+        "solid": "SOLID"
+      }
+    ],
+    "filledCount": 9
+  },
+  "policyAuditExample": {
+    "verdict": "FAIL",
+    "errors": 11,
+    "errorsByCode": {
+      "ROUTE_COINCIDENT_VIA_GROUP": 10,
+      "DRC_VIOLATIONS": 1
+    },
+    "lengthTuning": [
+      {
+        "name": "EXMC_ADDR_LOW_A0_A5",
+        "nets": [
+          "EXMC_A0",
+          "EXMC_A1",
+          "EXMC_A2",
+          "EXMC_A3",
+          "EXMC_A4",
+          "EXMC_A5"
+        ],
+        "toleranceMm": 1.5,
+        "lengthsMm": {
+          "EXMC_A0": 16.0053,
+          "EXMC_A1": 15.6988,
+          "EXMC_A2": 15.4041,
+          "EXMC_A3": 15.425,
+          "EXMC_A4": 15.0018,
+          "EXMC_A5": 14.7212
+        },
+        "minMm": 14.7212,
+        "maxMm": 16.0053,
+        "spreadMm": 1.2841,
+        "ok": true
+      }
+    ],
+    "planeNetsByLayer": {
+      "1": [
+        "$1N98537",
+        "3V3",
+        "5V",
+        "5V_DAP",
+        "GND"
+      ],
+      "15": [
+        "GND"
+      ],
+      "16": [
+        "3V3",
+        "5V",
+        "5V_DAP",
+        "AGND"
+      ],
+      "2": [
+        "GND"
+      ]
+    }
+  },
+  "drcViolations": {
+    "total": 16,
+    "groups": [
+      {
+        "rule": "Plane_innerPlane",
+        "errorType": "Safe Spacing",
+        "obj1Type": "Plane Zone",
+        "obj2Type": "Plane Zone",
+        "count": 1
+      },
+      {
+        "rule": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1Type": "Hole",
+        "obj2Type": "Hole",
+        "count": 14
+      },
+      {
+        "rule": "Import Changes",
+        "errorType": "Netlist Error",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist",
+        "count": 1
+      }
+    ],
+    "raw": [
+      {
+        "ruleName": "Plane_innerPlane",
+        "errorType": "Safe Spacing",
+        "obj1": "e5041",
+        "obj2": "e5040",
+        "layerIds": [
+          16
+        ],
+        "position": {
+          "x": 3795.030191828234,
+          "y": 538.123446404202
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e147",
+        "obj2": "e12797",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4374.640799999999,
+          "y": 1384.1162
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e620",
+        "obj2": "e12792",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4363.4095,
+          "y": 1437.1894
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e998",
+        "obj2": "e2601",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4137.8446,
+          "y": 1290.3496
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e2589",
+        "obj2": "e1370",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4158.7581,
+          "y": 1314.3367
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e2844",
+        "obj2": "e147",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4374.640799999999,
+          "y": 1384.1162
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e2844",
+        "obj2": "e12797",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4374.640799999999,
+          "y": 1384.1162
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e3116",
+        "obj2": "e2726",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 3967.1491999999994,
+          "y": 1235.0074
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e3157",
+        "obj2": "e2093",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4154.1887,
+          "y": 1349.8194999999998
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e3166",
+        "obj2": "e2642",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4157.9367999999995,
+          "y": 1386.4192
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e3460",
+        "obj2": "e2642",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4157.9367999999995,
+          "y": 1386.4192
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e3460",
+        "obj2": "e3166",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4157.9367999999995,
+          "y": 1386.4192
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e3496",
+        "obj2": "e2180",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 3905.4119999999994,
+          "y": 1523.8625
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e4892",
+        "obj2": "e3541",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 4223.1273,
+          "y": 1917.3668
+        }
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "obj1": "e5571",
+        "obj2": "e2125",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 3892.6480999999994,
+          "y": 1763.7819
+        }
+      },
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "obj1": "",
+        "obj2": null,
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1273 @@
+{
+  "silk": {
+    "componentAttributes": {
+      "count": 232,
+      "valueVisibleCount": 0,
+      "keyVisibleCount": 0,
+      "keys": {
+        "Footprint": 62,
+        "Designator": 85,
+        "Device": 85
+      },
+      "fontSizeMilCounts": {
+        "45": 140,
+        "67.5": 85,
+        "32": 4,
+        "1": 3
+      },
+      "note": "All board-level ATTRs have valueVisible=false/keyVisible=false; automatic refdes/device/footprint attributes are hidden in this import."
+    },
+    "visibleStringsByLayer": {
+      "3": {
+        "count": 21,
+        "fontSizeMilCounts": {
+          "40": 10,
+          "50": 4,
+          "60": 2,
+          "70": 3,
+          "100": 1,
+          "110": 1
+        },
+        "fontSizeMmCounts": {
+          "1.016": 10,
+          "1.27": 4,
+          "1.524": 2,
+          "1.778": 3,
+          "2.54": 1,
+          "2.794": 1
+        },
+        "strokeWidthMilCounts": {
+          "8": 1,
+          "10": 20
+        },
+        "strokeWidthMmCounts": {
+          "0.203": 1,
+          "0.254": 20
+        },
+        "angleMod360Counts": {
+          "0.0": 15,
+          "270.0": 6
+        },
+        "originCounts": {
+          "LEFT_BOTTOM": 21
+        },
+        "fontFamilyCounts": {
+          "default": 1,
+          "Arial": 19,
+          "楷体": 1
+        },
+        "mirrorCounts": {
+          "False": 21
+        },
+        "reverseCounts": {
+          "False": 21
+        }
+      },
+      "4": {
+        "count": 80,
+        "fontSizeMilCounts": {
+          "45": 3,
+          "50": 77
+        },
+        "fontSizeMmCounts": {
+          "1.143": 3,
+          "1.27": 77
+        },
+        "strokeWidthMilCounts": {
+          "10": 80
+        },
+        "strokeWidthMmCounts": {
+          "0.254": 80
+        },
+        "angleMod360Counts": {
+          "0.0": 80
+        },
+        "originCounts": {
+          "RIGHT_MIDDLE": 40,
+          "LEFT_MIDDLE": 39,
+          "LEFT_BOTTOM": 1
+        },
+        "fontFamilyCounts": {
+          "Arial": 80
+        },
+        "mirrorCounts": {
+          "False": 80
+        },
+        "reverseCounts": {
+          "False": 80
+        }
+      }
+    },
+    "topStrings": [
+      {
+        "id": "e1",
+        "text": "WWW.LCKFB.COM",
+        "xMm": 92.96,
+        "yMm": 54.97,
+        "fontMil": 100,
+        "fontMm": 2.54,
+        "strokeMm": 0.203,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "default"
+      },
+      {
+        "id": "e38",
+        "text": "V1.0.2",
+        "xMm": 103.87,
+        "yMm": 64.73,
+        "fontMil": 50,
+        "fontMm": 1.27,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e3691",
+        "text": "RESET",
+        "xMm": 100.78,
+        "yMm": 22.67,
+        "fontMil": 50,
+        "fontMm": 1.27,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e3692",
+        "text": "BOOT0",
+        "xMm": 91.68,
+        "yMm": 22.67,
+        "fontMil": 50,
+        "fontMm": 1.27,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e3693",
+        "text": "KEY_UP",
+        "xMm": 109.45,
+        "yMm": 22.67,
+        "fontMil": 50,
+        "fontMm": 1.27,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e3695",
+        "text": " GD32F450 ",
+        "xMm": 89.0,
+        "yMm": 53.04,
+        "fontMil": 70,
+        "fontMm": 1.778,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e3697",
+        "text": " TFT ",
+        "xMm": 88.62,
+        "yMm": 57.12,
+        "fontMil": 70,
+        "fontMm": 1.778,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e3704",
+        "text": " RGB ",
+        "xMm": 88.35,
+        "yMm": 67.94,
+        "fontMil": 70,
+        "fontMm": 1.778,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e3708",
+        "text": "   P1   ",
+        "xMm": 82.85,
+        "yMm": 13.99,
+        "fontMil": 60,
+        "fontMm": 1.524,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e3716",
+        "text": "   P2   ",
+        "xMm": 118.4,
+        "yMm": 13.99,
+        "fontMil": 60,
+        "fontMm": 1.524,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e21886",
+        "text": "梁山派",
+        "xMm": 101.52,
+        "yMm": 65.84,
+        "fontMil": 110,
+        "fontMm": 2.794,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "楷体"
+      },
+      {
+        "id": "e23715",
+        "text": "TX0",
+        "xMm": 90.33,
+        "yMm": 13.5,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 270.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e23716",
+        "text": "RX0",
+        "xMm": 91.33,
+        "yMm": 13.61,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 270.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e23718",
+        "text": "GND",
+        "xMm": 92.33,
+        "yMm": 13.89,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 270.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e23719",
+        "text": "SWD",
+        "xMm": 93.33,
+        "yMm": 14.0,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 270.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e23720",
+        "text": "CLK",
+        "xMm": 94.33,
+        "yMm": 13.61,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 270.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e23721",
+        "text": "5V",
+        "xMm": 95.33,
+        "yMm": 12.88,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 270.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e27665",
+        "text": "LED1",
+        "xMm": 96.94,
+        "yMm": 17.37,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e27666",
+        "text": "LED2",
+        "xMm": 99.8,
+        "yMm": 17.37,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e27667",
+        "text": "LED3",
+        "xMm": 102.66,
+        "yMm": 17.37,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      },
+      {
+        "id": "e27668",
+        "text": "LED4",
+        "xMm": 105.51,
+        "yMm": 17.37,
+        "fontMil": 40,
+        "fontMm": 1.016,
+        "strokeMm": 0.254,
+        "angleMod360": 0.0,
+        "origin": "LEFT_BOTTOM",
+        "font": "Arial"
+      }
+    ],
+    "bottomStringsSummary": {
+      "note": "All Bottom-side STRINGs are horizontal (angle 0) in source; bottom layer itself supplies mirroring when viewed from Top. Origin RIGHT_MIDDLE/LEFT_MIDDLE align labels on the two sides of the header zones.",
+      "yRowsCount": 22,
+      "yMinMm": 17.38,
+      "yMaxMm": 65.64,
+      "rowPitchMm": [
+        0.02,
+        0.71,
+        1.83,
+        2.52,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54,
+        2.54
+      ],
+      "headerPadRowsCount": 20,
+      "stringRowMatchesHeaderPadYWithin0_05mm": 21,
+      "stringsAlignedToHeaderPadYWithin0_05mm": 79,
+      "xRangeMm": [
+        87.46,
+        118.33
+      ],
+      "offHeaderRowStrings": [
+        {
+          "text": "VBAT",
+          "xMm": 93.99,
+          "yMm": 21.75
+        }
+      ]
+    },
+    "polylines": {
+      "3": {
+        "count": 2,
+        "widthMilCounts": {
+          "10": 2
+        },
+        "widthMmCounts": {
+          "0.254": 2
+        },
+        "note": "vector footprint/board silkscreen strokes; bottom has many short 6mil strokes around header label zones, top only two arcs at title/brand area."
+      },
+      "4": {
+        "count": 201,
+        "widthMilCounts": {
+          "6": 200,
+          "8": 1
+        },
+        "widthMmCounts": {
+          "0.152": 200,
+          "0.203": 1
+        },
+        "note": "vector footprint/board silkscreen strokes; bottom has many short 6mil strokes around header label zones, top only two arcs at title/brand area."
+      }
+    }
+  },
+  "viaToPadTraceRelation": {
+    "total": 429,
+    "viaInPadCount": 0,
+    "note": "direct fanout = via center incident to a LINE whose other endpoint lies in same-net same-layer SMD pad AABB; midroute/branch = via has incident same-net track endpoint(s) but no direct pad in one hop; plane/stitch = no same-net LINE endpoint at the via (connected by plane/pours or redundant). Geometry approximation, not DRC.",
+    "categories": {
+      "directToSameNetSmdPad": 131,
+      "midrouteOrBranchNoDirectPad": 163,
+      "noTrackAtVia_planeStitchOrPourOnly": 135
+    },
+    "categorySummary": {
+      "directToPad": {
+        "count": 131,
+        "byNetTop": {
+          "GND": 38,
+          "3V3": 16,
+          "EXMC_D1": 3,
+          "PF6": 2,
+          "PF9": 2,
+          "EXMC_D10": 2,
+          "EXMC_D9": 2,
+          "EXMC_D8": 2,
+          "EXMC_A4": 2,
+          "$1N98538": 2,
+          "EXMC_D15": 2,
+          "EXMC_D3": 2
+        },
+        "viaHoleOuterMilTop": {
+          "8.0/18.0": 108,
+          "7.874/17.717": 15,
+          "12.0/24.0": 6,
+          "8.0/17.717": 1,
+          "10.0/20.0": 1
+        }
+      },
+      "midroute": {
+        "count": 163,
+        "byNetTop": {
+          "GND": 38,
+          "3V3": 15,
+          "LED3": 4,
+          "5V": 4,
+          "PC2": 3,
+          "LCD_DE": 3,
+          "EXMC_A10": 3,
+          "EXMC_D11": 3,
+          "PC3": 3,
+          "EXMC_A0": 3,
+          "LCD_BL": 3,
+          "EXMC_NE3": 3
+        },
+        "viaHoleOuterMilTop": {
+          "8.0/18.0": 137,
+          "12.0/24.0": 13,
+          "7.874/17.717": 12,
+          "10.0/20.0": 1
+        }
+      },
+      "planeStitch": {
+        "count": 135,
+        "byNetTop": {
+          "GND": 117,
+          "5V_DAP": 11,
+          "3V3": 5,
+          "5V": 2
+        },
+        "viaHoleOuterMilTop": {
+          "12.0/24.0": 57,
+          "8.0/18.0": 46,
+          "7.874/17.717": 32
+        }
+      }
+    },
+    "directFanout": {
+      "viaOccurrences": 131,
+      "uniqueViaCenters": 129,
+      "stubLength": {
+        "n": 131,
+        "minMm": 0.356,
+        "medianMm": 1.074,
+        "p75Mm": 1.567,
+        "p95Mm": 2.413,
+        "maxMm": 5.023
+      },
+      "centerDistance": {
+        "n": 131,
+        "minMm": 0.425,
+        "medianMm": 1.09,
+        "p75Mm": 1.569,
+        "p95Mm": 2.317,
+        "maxMm": 5.028
+      },
+      "stubWidthMmCounts": {
+        "0.1524": 70,
+        "0.2032": 1,
+        "0.254": 52,
+        "0.508": 8
+      },
+      "viaSizeHoleOuterMmCounts": {
+        "0.203/0.457": 108,
+        "0.2/0.45": 15,
+        "0.203/0.45": 1,
+        "0.305/0.61": 6,
+        "0.254/0.508": 1
+      },
+      "directionOctantFromPadToVia": {
+        "270": 41,
+        "90": 41,
+        "45": 2,
+        "180": 26,
+        "0": 18,
+        "225": 2,
+        "315": 1
+      },
+      "cardinalDirectionCount": 119,
+      "byPadRefTop": {
+        "FPC1": 18,
+        "FPC2": 17,
+        "U1": 15,
+        "U2": 12,
+        "CN1": 6,
+        "CARD1": 5,
+        "U3": 3,
+        "C21": 2,
+        "C26": 2,
+        "C7": 2,
+        "SW3": 2,
+        "X2": 2,
+        "R8": 2,
+        "C23": 2,
+        "R14": 2,
+        "C13": 2,
+        "C10": 2,
+        "R21": 2,
+        "C20": 2,
+        "C24": 1,
+        "C18": 1,
+        "C17": 1,
+        "LED5": 1,
+        "C8": 1,
+        "C6": 1
+      }
+    },
+    "byRef": [
+      {
+        "ref": "U1",
+        "count": 15,
+        "length": {
+          "n": 15,
+          "minMm": 0.66,
+          "medianMm": 1.176,
+          "p75Mm": 1.445,
+          "p95Mm": 2.413,
+          "maxMm": 2.512
+        },
+        "widthMmCounts": {
+          "0.1524": 14,
+          "0.2032": 1
+        }
+      },
+      {
+        "ref": "U2",
+        "count": 12,
+        "length": {
+          "n": 12,
+          "minMm": 1.14,
+          "medianMm": 1.415,
+          "p75Mm": 1.428,
+          "p95Mm": 1.443,
+          "maxMm": 1.485
+        },
+        "widthMmCounts": {
+          "0.1524": 12
+        }
+      },
+      {
+        "ref": "FPC1",
+        "count": 18,
+        "length": {
+          "n": 18,
+          "minMm": 1.109,
+          "medianMm": 1.678,
+          "p75Mm": 2.084,
+          "p95Mm": 2.316,
+          "maxMm": 2.317
+        },
+        "widthMmCounts": {
+          "0.1524": 17,
+          "0.254": 1
+        }
+      },
+      {
+        "ref": "FPC2",
+        "count": 17,
+        "length": {
+          "n": 17,
+          "minMm": 0.936,
+          "medianMm": 1.358,
+          "p75Mm": 2.592,
+          "p95Mm": 4.287,
+          "maxMm": 5.023
+        },
+        "widthMmCounts": {
+          "0.1524": 10,
+          "0.254": 7
+        }
+      },
+      {
+        "ref": "CN1",
+        "count": 6,
+        "length": {
+          "n": 6,
+          "minMm": 0.902,
+          "medianMm": 0.927,
+          "p75Mm": 0.927,
+          "p95Mm": 0.927,
+          "maxMm": 0.982
+        },
+        "widthMmCounts": {
+          "0.1524": 4,
+          "0.508": 2
+        }
+      },
+      {
+        "ref": "CARD1",
+        "count": 5,
+        "length": {
+          "n": 5,
+          "minMm": 0.356,
+          "medianMm": 0.878,
+          "p75Mm": 1.147,
+          "p95Mm": 1.147,
+          "maxMm": 1.781
+        },
+        "widthMmCounts": {
+          "0.254": 4,
+          "0.508": 1
+        }
+      },
+      {
+        "ref": "U3",
+        "count": 3,
+        "length": {
+          "n": 3,
+          "minMm": 0.551,
+          "medianMm": 1.569,
+          "p75Mm": 1.569,
+          "p95Mm": 1.569,
+          "maxMm": 1.606
+        },
+        "widthMmCounts": {
+          "0.1524": 2,
+          "0.254": 1
+        }
+      },
+      {
+        "ref": "X2",
+        "count": 2,
+        "length": {
+          "n": 2,
+          "minMm": 0.622,
+          "medianMm": 0.859,
+          "p75Mm": 0.622,
+          "p95Mm": 0.622,
+          "maxMm": 1.095
+        },
+        "widthMmCounts": {
+          "0.254": 2
+        }
+      },
+      {
+        "ref": "SW3",
+        "count": 2,
+        "length": {
+          "n": 2,
+          "minMm": 0.518,
+          "medianMm": 1.338,
+          "p75Mm": 0.518,
+          "p95Mm": 0.518,
+          "maxMm": 2.159
+        },
+        "widthMmCounts": {
+          "0.1524": 1,
+          "0.254": 1
+        }
+      },
+      {
+        "ref": "C13",
+        "count": 2,
+        "length": {
+          "n": 2,
+          "minMm": 0.543,
+          "medianMm": 1.028,
+          "p75Mm": 0.543,
+          "p95Mm": 0.543,
+          "maxMm": 1.513
+        },
+        "widthMmCounts": {
+          "0.254": 2
+        }
+      },
+      {
+        "ref": "C14",
+        "count": 1,
+        "length": {
+          "n": 1,
+          "minMm": 0.975,
+          "medianMm": 0.975,
+          "p75Mm": 0.975,
+          "p95Mm": 0.975,
+          "maxMm": 0.975
+        },
+        "widthMmCounts": {
+          "0.254": 1
+        }
+      },
+      {
+        "ref": "C15",
+        "count": 1,
+        "length": {
+          "n": 1,
+          "minMm": 0.735,
+          "medianMm": 0.735,
+          "p75Mm": 0.735,
+          "p95Mm": 0.735,
+          "maxMm": 0.735
+        },
+        "widthMmCounts": {
+          "0.254": 1
+        }
+      },
+      {
+        "ref": "C16",
+        "count": 1,
+        "length": {
+          "n": 1,
+          "minMm": 2.713,
+          "medianMm": 2.713,
+          "p75Mm": 2.713,
+          "p95Mm": 2.713,
+          "maxMm": 2.713
+        },
+        "widthMmCounts": {
+          "0.254": 1
+        }
+      },
+      {
+        "ref": "C17",
+        "count": 1,
+        "length": {
+          "n": 1,
+          "minMm": 1.058,
+          "medianMm": 1.058,
+          "p75Mm": 1.058,
+          "p95Mm": 1.058,
+          "maxMm": 1.058
+        },
+        "widthMmCounts": {
+          "0.254": 1
+        }
+      },
+      {
+        "ref": "C18",
+        "count": 1,
+        "length": {
+          "n": 1,
+          "minMm": 0.485,
+          "medianMm": 0.485,
+          "p75Mm": 0.485,
+          "p95Mm": 0.485,
+          "maxMm": 0.485
+        },
+        "widthMmCounts": {
+          "0.254": 1
+        }
+      },
+      {
+        "ref": "C23",
+        "count": 2,
+        "length": {
+          "n": 2,
+          "minMm": 0.504,
+          "medianMm": 0.569,
+          "p75Mm": 0.504,
+          "p95Mm": 0.504,
+          "maxMm": 0.633
+        },
+        "widthMmCounts": {
+          "0.254": 2
+        }
+      }
+    ],
+    "examplesShortest": [
+      {
+        "pad": "CARD1.4",
+        "net": "3V3",
+        "offsetMm": [
+          -0.0,
+          1.136
+        ],
+        "stubMm": 0.356,
+        "stubWidthMm": 0.254,
+        "viaDiaHoleMm": [
+          0.4572,
+          0.2032
+        ]
+      },
+      {
+        "pad": "C9.2",
+        "net": "3V3",
+        "offsetMm": [
+          -0.423,
+          -0.031
+        ],
+        "stubMm": 0.391,
+        "stubWidthMm": 0.254,
+        "viaDiaHoleMm": [
+          0.4572,
+          0.2032
+        ]
+      },
+      {
+        "pad": "R22.2",
+        "net": "$1N150243",
+        "offsetMm": [
+          -0.001,
+          -0.447
+        ],
+        "stubMm": 0.448,
+        "stubWidthMm": 0.1524,
+        "viaDiaHoleMm": [
+          0.45,
+          0.2
+        ]
+      },
+      {
+        "pad": "C22.1",
+        "net": "GND",
+        "offsetMm": [
+          -0.39,
+          -0.583
+        ],
+        "stubMm": 0.482,
+        "stubWidthMm": 0.254,
+        "viaDiaHoleMm": [
+          0.4572,
+          0.2032
+        ]
+      },
+      {
+        "pad": "C20.2",
+        "net": "3V3",
+        "offsetMm": [
+          -0.49,
+          -0.045
+        ],
+        "stubMm": 0.484,
+        "stubWidthMm": 0.254,
+        "viaDiaHoleMm": [
+          0.4572,
+          0.2032
+        ]
+      },
+      {
+        "pad": "C18.1",
+        "net": "GND",
+        "offsetMm": [
+          -0.001,
+          -0.485
+        ],
+        "stubMm": 0.485,
+        "stubWidthMm": 0.254,
+        "viaDiaHoleMm": [
+          0.4572,
+          0.2032
+        ]
+      },
+      {
+        "pad": "C20.1",
+        "net": "GND",
+        "offsetMm": [
+          -0.497,
+          -0.011
+        ],
+        "stubMm": 0.488,
+        "stubWidthMm": 0.254,
+        "viaDiaHoleMm": [
+          0.4572,
+          0.2032
+        ]
+      },
+      {
+        "pad": "C5.1",
+        "net": "GND",
+        "offsetMm": [
+          0.534,
+          0.356
+        ],
+        "stubMm": 0.502,
+        "stubWidthMm": 0.254,
+        "viaDiaHoleMm": [
+          0.4572,
+          0.2032
+        ]
+      },
+      {
+        "pad": "C23.2",
+        "net": "GND",
+        "offsetMm": [
+          -0.049,
+          0.573
+        ],
+        "stubMm": 0.504,
+        "stubWidthMm": 0.254,
+        "viaDiaHoleMm": [
+          0.4572,
+          0.2032
+        ]
+      },
+      {
+        "pad": "C29.2",
+        "net": "GND",
+        "offsetMm": [
+          -0.514,
+          0.0
+        ],
+        "stubMm": 0.515,
+        "stubWidthMm": 0.508,
+        "viaDiaHoleMm": [
+          0.45,
+          0.2
+        ]
+      },
+      {
+        "pad": "SW3.3",
+        "net": "RESET",
+        "offsetMm": [
+          0.034,
+          0.554
+        ],
+        "stubMm": 0.518,
+        "stubWidthMm": 0.1524,
+        "viaDiaHoleMm": [
+          0.4572,
+          0.2032
+        ]
+      },
+      {
+        "pad": "R18.1",
+        "net": "3V3",
+        "offsetMm": [
+          0.012,
+          0.533
+        ],
+        "stubMm": 0.52,
+        "stubWidthMm": 0.254,
+        "viaDiaHoleMm": [
+          0.45,
+          0.2
+        ]
+      }
+    ],
+    "examplesLongest": [
+      {
+        "pad": "FPC2.37",
+        "net": "LCD_RST",
+        "offsetMm": [
+          -0.004,
+          -5.028
+        ],
+        "stubMm": 5.023,
+        "stubWidthMm": 0.1524
+      },
+      {
+        "pad": "FPC2.8",
+        "net": "LCD_R3",
+        "offsetMm": [
+          -0.001,
+          -4.291
+        ],
+        "stubMm": 4.287,
+        "stubWidthMm": 0.1524
+      },
+      {
+        "pad": "FPC2.18",
+        "net": "LCD_G5",
+        "offsetMm": [
+          0.008,
+          -3.59
+        ],
+        "stubMm": 3.584,
+        "stubWidthMm": 0.1524
+      },
+      {
+        "pad": "FPC2.17",
+        "net": "LCD_G4",
+        "offsetMm": [
+          0.055,
+          -3.212
+        ],
+        "stubMm": 3.159,
+        "stubWidthMm": 0.1524
+      },
+      {
+        "pad": "C16.2",
+        "net": "3V3",
+        "offsetMm": [
+          1.925,
+          -1.916
+        ],
+        "stubMm": 2.713,
+        "stubWidthMm": 0.254
+      },
+      {
+        "pad": "FPC2.22",
+        "net": "GND",
+        "offsetMm": [
+          0.001,
+          2.592
+        ],
+        "stubMm": 2.592,
+        "stubWidthMm": 0.254
+      },
+      {
+        "pad": "U1.130",
+        "net": "GND",
+        "offsetMm": [
+          -2.562,
+          0.025
+        ],
+        "stubMm": 2.512,
+        "stubWidthMm": 0.2032
+      },
+      {
+        "pad": "U1.139",
+        "net": "LCD_B6",
+        "offsetMm": [
+          -2.166,
+          0.029
+        ],
+        "stubMm": 2.413,
+        "stubWidthMm": 0.1524
+      }
+    ],
+    "representativeU1U2": [
+      {
+        "pad": "U1.130",
+        "net": "GND",
+        "padCenterMm": [
+          92.21,
+          39.14
+        ],
+        "viaCenterMm": [
+          89.65,
+          39.17
+        ],
+        "offsetMm": [
+          -2.56,
+          0.03
+        ],
+        "stubMm": 2.51
+      },
+      {
+        "pad": "U1.139",
+        "net": "LCD_B6",
+        "padCenterMm": [
+          92.21,
+          34.64
+        ],
+        "viaCenterMm": [
+          90.05,
+          34.67
+        ],
+        "offsetMm": [
+          -2.17,
+          0.03
+        ],
+        "stubMm": 2.41
+      },
+      {
+        "pad": "U1.140",
+        "net": "LCD_B7",
+        "padCenterMm": [
+          92.21,
+          34.15
+        ],
+        "viaCenterMm": [
+          90.51,
+          34.07
+        ],
+        "offsetMm": [
+          -1.7,
+          -0.07
+        ],
+        "stubMm": 1.71
+      },
+      {
+        "pad": "U1.18",
+        "net": "PF6",
+        "padCenterMm": [
+          102.66,
+          30.19
+        ],
+        "viaCenterMm": [
+          102.66,
+          28.89
+        ],
+        "offsetMm": [
+          -0.01,
+          -1.3
+        ],
+        "stubMm": 1.22
+      },
+      {
+        "pad": "U1.20",
+        "net": "PF8",
+        "padCenterMm": [
+          103.66,
+          30.19
+        ],
+        "viaCenterMm": [
+          103.66,
+          31.28
+        ],
+        "offsetMm": [
+          0.0,
+          1.09
+        ],
+        "stubMm": 1.09
+      },
+      {
+        "pad": "U1.21",
+        "net": "PF9",
+        "padCenterMm": [
+          104.16,
+          30.19
+        ],
+        "viaCenterMm": [
+          104.16,
+          31.76
+        ],
+        "offsetMm": [
+          0.0,
+          1.57
+        ],
+        "stubMm": 1.57
+      },
+      {
+        "pad": "U2.45",
+        "net": "EXMC_D10",
+        "padCenterMm": [
+          97.18,
+          43.81
+        ],
+        "viaCenterMm": [
+          98.6,
+          43.81
+        ],
+        "offsetMm": [
+          1.42,
+          0.0
+        ],
+        "stubMm": 1.42
+      },
+      {
+        "pad": "U2.44",
+        "net": "EXMC_D9",
+        "padCenterMm": [
+          97.18,
+          43.01
+        ],
+        "viaCenterMm": [
+          98.6,
+          43.05
+        ],
+        "offsetMm": [
+          1.42,
+          0.04
+        ],
+        "stubMm": 1.37
+      },
+      {
+        "pad": "U2.42",
+        "net": "EXMC_D8",
+        "padCenterMm": [
+          97.18,
+          41.41
+        ],
+        "viaCenterMm": [
+          98.6,
+          41.42
+        ],
+        "offsetMm": [
+          1.42,
+          0.0
+        ],
+        "stubMm": 1.37
+      },
+      {
+        "pad": "U2.35",
+        "net": "EXMC_A11",
+        "padCenterMm": [
+          97.18,
+          35.81
+        ],
+        "viaCenterMm": [
+          98.6,
+          35.81
+        ],
+        "offsetMm": [
+          1.42,
+          0.0
+        ],
+        "stubMm": 1.43
+      },
+      {
+        "pad": "U2.33",
+        "net": "EXMC_A8",
+        "padCenterMm": [
+          97.18,
+          34.21
+        ],
+        "viaCenterMm": [
+          98.6,
+          34.21
+        ],
+        "offsetMm": [
+          1.42,
+          0.0
+        ],
+        "stubMm": 1.43
+      },
+      {
+        "pad": "U2.34",
+        "net": "EXMC_A9",
+        "padCenterMm": [
+          97.18,
+          35.01
+        ],
+        "viaCenterMm": [
+          98.6,
+          35.01
+        ],
+        "offsetMm": [
+          1.42,
+          -0.0
+        ],
+        "stubMm": 1.44
+      }
+    ]
+  }
+}

@@ -10,7 +10,10 @@ for(const v of oldV.filter(own))await eda.pcb_PrimitiveVia.delete([v.getState_Pr
 const line=async(layer,a,b,w)=>{const o=await eda.pcb_PrimitiveLine.create(NET,layer,a[0]*MM,a[1]*MM,b[0]*MM,b[1]*MM,w*MM,false);out.ids.push(o.getState_PrimitiveId());await sleep(120);};
 const arc=async(layer,a,b,ang,w)=>{const o=await eda.pcb_PrimitiveArc.create(NET,layer,a[0]*MM,a[1]*MM,b[0]*MM,b[1]*MM,ang,w*MM,1,false);out.ids.push(o.getState_PrimitiveId());await sleep(120);};
 try{
- await line(1,[14.635,21.90],[15.535,24.351],W1); // D8.1->D7.1 existing link
+ // L-159: D8 aligned with D7 at x=13.9. Route D8.1->inside-pad transition(15.42,22.2)->D7.1 so turns at
+ // transition ~24deg and at D7.1 into the 43.1deg C1 link are both <=45deg.
+ await line(1,[15.535,21.900],[15.420,22.200],W1);
+ await line(1,[15.420,22.200],[15.535,24.351],W1);
  // L-131: D7.1->C1.1 is a 3.17mm local same-net direct link. Orthogonal alternative produced 3 DRC clearance errors
  // against adjacent objects and was reverted. short-direct limit is 3.5mm; this remains an allowed direct short exception.
  await line(1,[15.535,24.351],[17.851,26.52],W1); // D7.1->C1.1 direct short same-net lead

@@ -1,0 +1,101 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 6,
+   "arcs": 4,
+   "vias": 0
+  },
+  "preserved": {
+   "lines": 121,
+   "arcs": 54,
+   "vias": 23
+  },
+  "vias": [
+   {
+    "net": "CC1",
+    "x": 13.774,
+    "y": 9.8,
+    "id": "d2452c7b79601be6"
+   },
+   {
+    "net": "CC1",
+    "x": 6.35,
+    "y": 2.9,
+    "id": "b7a0ff69bf75905a"
+   },
+   {
+    "net": "CC2",
+    "x": 15.875,
+    "y": 9.8,
+    "id": "9b722ca5ae259d17"
+   },
+   {
+    "net": "CC2",
+    "x": 19,
+    "y": 2.9,
+    "id": "c2adf2f492f6e94d"
+   }
+  ],
+  "created": [
+   {
+    "net": "CC1",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "L125 CC1 J1.A5->R1.1 Top leg retained"
+   },
+   {
+    "net": "CC2",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "L125 CC2 J1.B5->R2.1 Top leg retained"
+   },
+   {
+    "net": "CC1",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "D5.1 short stub to via"
+   },
+   {
+    "net": "CC2",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "D6.1 short stub to via"
+   },
+   {
+    "net": "CC1",
+    "layer": 16,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "L3 inner route D5 via up/west/down to bridge via on CC1 Top"
+   },
+   {
+    "net": "CC2",
+    "layer": 16,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "L3 inner route D6 via up/east/down to bridge via on CC2 Top"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 135,
+   "arcs": 62,
+   "vias": 27
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 10731
+}

@@ -1,0 +1,56 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 7,
+   "arcs": 4,
+   "vias": 1
+  },
+  "preserved": {
+   "lines": 133,
+   "arcs": 59,
+   "vias": 27
+  },
+  "vias": [
+   {
+    "x": 24.8,
+    "y": 42.7,
+    "tag": "R9.2 right via",
+    "id": "2d939ae17ade05cb"
+   }
+  ],
+  "created": [
+   {
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.16-R9.2 verified local direct"
+   },
+   {
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R9.2 east continuation to via"
+   },
+   {
+    "layer": 16,
+    "w": 0.2,
+    "lines": 5,
+    "arcs": 4,
+    "note": "Inner2 L3 trunk: x24.0 down clear of USB vias; through J3/J2 TH gaps y19.60; left x3.5 up to J2.7 row; enter TH from left"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 140,
+   "arcs": 63,
+   "vias": 28
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 6679
+}

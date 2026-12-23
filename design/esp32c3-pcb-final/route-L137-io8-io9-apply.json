@@ -1,0 +1,99 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 14,
+   "arcs": 6,
+   "vias": 3
+  },
+  "preserved": {
+   "lines": 105,
+   "arcs": 49,
+   "vias": 19
+  },
+  "vias": [
+   {
+    "net": "IO8",
+    "x": 19.8,
+    "y": 36.7,
+    "tag": "IO8 U1.7 extension",
+    "id": "21809800da762751"
+   },
+   {
+    "net": "IO9",
+    "x": 19.8,
+    "y": 35.199,
+    "tag": "IO9 U1.8 extension",
+    "id": "72f3f22f6ac14225"
+   }
+  ],
+  "created": [
+   {
+    "net": "IO8",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R8.2-U1.7 local direct retained"
+   },
+   {
+    "net": "IO8",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.7 collinear east extension to viaH8"
+   },
+   {
+    "net": "IO8",
+    "layer": 2,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "Bottom via east, south x21.98, west into J3.5"
+   },
+   {
+    "net": "IO9",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R10.2-U1.8 local direct retained"
+   },
+   {
+    "net": "IO9",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.8 collinear east extension to viaH9"
+   },
+   {
+    "net": "IO9",
+    "layer": 2,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "Bottom via east x21.60, south, west into J3.6 with r.15 safe corner"
+   },
+   {
+    "net": "IO9",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 4,
+    "arcs": 3,
+    "note": "SW2.2 Top-only route south through J3.1/J3.2 gap y12.0, east x22.5, north, west into J3.6 TH top"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 119,
+   "arcs": 56,
+   "vias": 21
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 7730
+}

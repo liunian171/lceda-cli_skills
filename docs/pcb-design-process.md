@@ -154,6 +154,7 @@ Blue Pill 是可核对的公开形态参考，不是本板的电路模板：
 
 **G4b 布线/铺铜**：
 
+- **通用执行入口（2026-12-23 补）**：先把本板网络类、层/参考面、铺铜/过孔/单双面/测试点/叠层与 DRC 门写成项目 policy，按 [`pcb-routing-policy.md`](pcb-routing-policy.md) 做真实回读+离线审计；大电流、精密模拟/开尔文、SMPS、RF/高速等按 [`pcb-domain-guidance.md`](pcb-domain-guidance.md) 做专项 PASS/EST/OPEN。DRC0 不能代替铺铜实填/载流/热/SI/DFM 证据。
 - 先关键网络（天线区域验收 → USB → 电源/去耦 → 时钟/复位/strapping → 低速 IO/LED/排针），再铺地/铺铜/缝合；不把飞线消完当完成。
 - 每一步增量 DRC/网表；坏布局回 G4a 改，不在错误布局上硬绕线。
 

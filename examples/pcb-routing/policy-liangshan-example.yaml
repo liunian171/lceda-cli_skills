@@ -1,0 +1,150 @@
+# Worked example from the imported 立创·梁山派开发板 PCB review (2026-12-23).
+# The imported copy is a layout-style reference, NOT an electrically verified
+# golden board: native DRC reports plane clearance, duplicate via drills and a
+# schematic/PCB netlist mismatch. This policy is for exercising the audit fields
+# on its geometry; it is not a universal preset or approval to waive those DRCs.
+schema: lceda-pcb-routing-policy-v1
+version: 1
+name: liangshan-pi-worked-example
+scope: project_example
+description: "GD32F450/SDRAM 4-layer dense routing reference; inferred serpentine length groups must be confirmed by datasheet/timing owner."
+
+unclassified_nets: ignore
+defaults:
+  bend:
+    radius_ratio_min: 0.8
+    radius_ratio_max: 10.5
+    abs_min_mm: 0.10
+
+classes:
+  power_plane_net:
+    role: power_and_ground_area
+    layers: [1, 2]
+    min_track_width_mm: 0.19
+  memory_bus:
+    role: parallel_memory_bus_with_serpentine
+    layers: [1, 2]
+    min_track_width_mm: 0.15
+    max_track_width_mm: 0.16
+  display_bus:
+    role: rgb_8080_display_parallel
+    layers: [1, 2]
+    min_track_width_mm: 0.13
+    max_track_width_mm: 0.16
+  general_signal:
+    role: low_speed_control
+    layers: [1, 2]
+
+nets:
+  GND: {class: power_plane_net}
+  3V3: {class: power_plane_net}
+  5V: {class: power_plane_net}
+  5V_DAP: {class: power_plane_net, layers: [1]}
+  A3V3: {class: power_plane_net}
+  AGND: {class: power_plane_net}
+  EXMC_A0: {class: memory_bus}
+  EXMC_A1: {class: memory_bus}
+  EXMC_A2: {class: memory_bus}
+  EXMC_A3: {class: memory_bus}
+  EXMC_A4: {class: memory_bus}
+  EXMC_A5: {class: memory_bus}
+  EXMC_A6: {class: memory_bus}
+  EXMC_A7: {class: memory_bus}
+  EXMC_A8: {class: memory_bus}
+  EXMC_A9: {class: memory_bus}
+  EXMC_A10: {class: memory_bus}
+  EXMC_A11: {class: memory_bus}
+  EXMC_A12: {class: memory_bus}
+  EXMC_D0: {class: memory_bus}
+  EXMC_D1: {class: memory_bus}
+  EXMC_D2: {class: memory_bus}
+  EXMC_D3: {class: memory_bus}
+  EXMC_D4: {class: memory_bus}
+  EXMC_D5: {class: memory_bus}
+  EXMC_D6: {class: memory_bus}
+  EXMC_D7: {class: memory_bus}
+  EXMC_D8: {class: memory_bus}
+  EXMC_D9: {class: memory_bus}
+  EXMC_D10: {class: memory_bus}
+  EXMC_D11: {class: memory_bus}
+  EXMC_D12: {class: memory_bus}
+  EXMC_D13: {class: memory_bus}
+  EXMC_D14: {class: memory_bus}
+  EXMC_D15: {class: memory_bus}
+  EXMC_NE3: {class: memory_bus}
+  EXMC_NOE: {class: memory_bus}
+  EXMC_NWE: {class: memory_bus}
+  PE1: {class: memory_bus}             # serpentine clock/strobe-like net on this board; exact role OPEN
+  LCD_R3: {class: display_bus}
+  LCD_R4: {class: display_bus, max_track_width_mm: 0.16}
+  LCD_R5: {class: display_bus, max_track_width_mm: 0.16}
+  LCD_R6: {class: display_bus}
+  LCD_R7: {class: display_bus}
+  LCD_G2: {class: display_bus}
+  LCD_G3: {class: display_bus}
+  LCD_G4: {class: display_bus}
+  LCD_G5: {class: display_bus}
+  LCD_G6: {class: display_bus}
+  LCD_G7: {class: display_bus}
+  LCD_B3: {class: display_bus}
+  LCD_B5: {class: display_bus}
+  LCD_B6: {class: display_bus}
+  LCD_B7: {class: display_bus}
+  LCD_DE: {class: display_bus}
+  LCD_VSYNC: {class: display_bus}
+  LCD_HSYNC: {class: display_bus}
+  LCD_CLK: {class: display_bus}
+  LCD_BL: {class: display_bus}
+  LCD_RST: {class: display_bus}
+  RESET: {class: general_signal}
+  BOOT0: {class: general_signal}
+  BOOT1: {class: general_signal}
+
+via_in_pad:
+  # This board has no via centre inside an SMD pad AABB (review measured 0/429),
+  # showing dense QFP+TSOP fanout can stay dog-bone/via-outside-pad.
+  default: forbid
+  allow_filled: true
+  allowed_refs: []
+  allowed: []
+  evidence: ""
+
+via_integrity:
+  coincident_tolerance_mm: 0.005
+  min_hole_to_hole_mm: 0.0
+
+length_tuning:
+  # Inferred from the observed serpentine subset only; confirm with GD32/SDRAM
+  # timing requirements and the real clock/data groups before enforcing.
+  groups:
+    - name: EXMC_ADDR_LOW_A0_A5
+      nets: [EXMC_A0, EXMC_A1, EXMC_A2, EXMC_A3, EXMC_A4, EXMC_A5]
+      tolerance_mm: 1.5
+      note: "geometry-inferred group; includes true arc length, not teardrops"
+
+assembly:
+  require_recorded_plan: true
+  plan: double_sided
+  allowed_sides: [top, bottom]
+  note: "SDRAM U2 and seven 100nF decoupling capacitors are mounted Bottom, largely under top MCU U1."
+
+ground:
+  net: GND
+
+stackup:
+  total_mm_range: [1.4, 1.8]         # readback 62.994 mil = 1.600 mm
+  required_planes:
+    - {layer: 15, net: GND, kind: ground_plane}
+    - {layer: 16, net: 3V3, kind: power_plane}
+    - {layer: 16, net: 5V, kind: power_plane}
+    - {layer: 16, net: 5V_DAP, kind: power_plane}
+    - {layer: 16, net: AGND, kind: ground_plane}
+
+test_points:
+  required_nets: []                  # no dedicated TP* found; not fabricated
+
+signoff:
+  require_native_drc: true
+  allow_connection_errors: false
+
+waivers: []

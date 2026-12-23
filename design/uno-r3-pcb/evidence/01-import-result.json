@@ -1,0 +1,106 @@
+{
+ "ok": true,
+ "value": {
+  "stage": "done",
+  "ok": true,
+  "wrote": true,
+  "saved": true,
+  "project": {
+   "uuid": "a5ddf97954652fc1bf4f126c6bb330237e0a34f5ad0bf5d346d7d9bd8c209b16",
+   "name": "Arduino UNO R3 最小系统板 · 原理图"
+  },
+  "pcb": {
+   "name": "PCB1",
+   "uuid": "fe8c60b4ce2be218",
+   "ready": true,
+   "act": true
+  },
+  "before": {
+   "components": 0,
+   "layers": [
+    "Top Layer",
+    "Bottom Layer"
+   ]
+  },
+  "importReturn": true,
+  "after": {
+   "components": 49,
+   "freeAndCompPads": 192,
+   "netlistComponents": 49,
+   "netlistNets": 0,
+   "netlistKeys": [
+    "version",
+    "projectId",
+    "components",
+    "designRule",
+    "netClass",
+    "equalLengthNetGroup",
+    "differentialPair",
+    "differentialPairGroups"
+   ]
+  },
+  "layers": [
+   {
+    "id": 1,
+    "name": "Top Layer"
+   },
+   {
+    "id": 2,
+    "name": "Bottom Layer"
+   }
+  ],
+  "stackup": {
+   "unit": "mil",
+   "totalThickness": 62.99311199999999,
+   "layers": [
+    {
+     "layerId": 3,
+     "name": "Top Silkscreen Layer",
+     "thickness": 0
+    },
+    {
+     "layerId": 7,
+     "name": "Top Paste Mask Layer",
+     "thickness": 0
+    },
+    {
+     "layerId": 5,
+     "name": "Top Solder Mask Layer",
+     "thickness": 0.3937007
+    },
+    {
+     "layerId": 1,
+     "name": "Top Layer",
+     "thickness": 1.3789524499999999
+    },
+    {
+     "layerId": 361,
+     "name": "Dielectric1",
+     "thickness": 59.448805699999994
+    },
+    {
+     "layerId": 2,
+     "name": "Bottom Layer",
+     "thickness": 1.37795245
+    },
+    {
+     "layerId": 6,
+     "name": "Bottom Solder Mask Layer",
+     "thickness": 0.3937007
+    },
+    {
+     "layerId": 8,
+     "name": "Bottom Paste Mask Layer",
+     "thickness": 0
+    },
+    {
+     "layerId": 4,
+     "name": "Bottom Silkscreen Layer",
+     "thickness": 0
+    }
+   ]
+  }
+ },
+ "logs": [],
+ "durationMs": 9085
+}

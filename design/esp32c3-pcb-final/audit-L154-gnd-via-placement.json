@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "rule": "GND via: outside tangent preferred; <=0.03mm edge contact accepted for connectivity; inside pad requires named waiver",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "GND_VIA_EDGE_OVERLAP_ACCEPTED_FOR_CONNECTIVITY",
+      "via": {
+        "id": "d22f86d7dfd57a1b",
+        "net": "GND",
+        "x": 1.29999994,
+        "y": 41.06999914,
+        "hole": 0.29972,
+        "dia": 0.49784
+      },
+      "pad": "C7.2",
+      "penetration_mm": 0.1005
+    }
+  ],
+  "vias": [
+    {
+      "x": 1.29999994,
+      "y": 41.06999914,
+      "hits": [
+        {
+          "pad": "C5.2",
+          "distance_mm": 0.224,
+          "penetration_mm": 0.0249,
+          "tier": "TANGENT",
+          "waived": null
+        },
+        {
+          "pad": "C7.2",
+          "distance_mm": 0.1484,
+          "penetration_mm": 0.1005,
+          "tier": "EDGE_OVERLAP",
+          "waived": null
+        }
+      ],
+      "best": "TANGENT"
+    },
+    {
+      "x": 0.7900009600000001,
+      "y": 45.130001179999994,
+      "hits": [
+        {
+          "pad": "C6.2",
+          "distance_mm": 0.2293,
+          "penetration_mm": 0.0196,
+          "tier": "TANGENT",
+          "waived": null
+        }
+      ],
+      "best": "TANGENT"
+    },
+    {
+      "x": 17.9799996,
+      "y": 30.35000026,
+      "hits": [
+        {
+          "pad": "C3.2",
+          "distance_mm": 0.0,
+          "penetration_mm": 0.2489,
+          "tier": "INSIDE_PAD",
+          "waived": true
+        }
+      ],
+      "best": "INSIDE_PAD"
+    },
+    {
+      "x": 5.198999,
+      "y": 33.70099939999999,
+      "hits": [
+        {
+          "pad": "U1.9",
+          "distance_mm": 0.2498,
+          "penetration_mm": 0,
+          "tier": "TANGENT",
+          "waived": null
+        }
+      ],
+      "best": "TANGENT"
+    },
+    {
+      "x": 12.560000279999999,
+      "y": 37.79899983999999,
+      "hits": [
+        {
+          "pad": "U1.19",
+          "distance_mm": 0.2502,
+          "penetration_mm": 0,
+          "tier": "TANGENT",
+          "waived": null
+        }
+      ],
+      "best": "TANGENT"
+    },
+    {
+      "x": 13.66000062,
+      "y": 37.79899983999999,
+      "hits": [
+        {
+          "pad": "U1.19",
+          "distance_mm": 0.2502,
+          "penetration_mm": 0,
+          "tier": "TANGENT",
+          "waived": null
+        }
+      ],
+      "best": "TANGENT"
+    },
+    {
+      "x": 14.76000096,
+      "y": 37.79899983999999,
+      "hits": [
+        {
+          "pad": "U1.19",
+          "distance_mm": 0.2502,
+          "penetration_mm": 0,
+          "tier": "TANGENT",
+          "waived": null
+        }
+      ],
+      "best": "TANGENT"
+    }
+  ]
+}

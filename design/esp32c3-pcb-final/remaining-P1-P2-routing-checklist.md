@@ -25,3 +25,7 @@
 ## 进度
 - L-125: CC1/CC2 A5/B5→R1/R2 Top legs done (6 lines4 arcs r.25). D5.1/D6.1 branches remain. Current lines61 arcs34 vias10 DRC103 ConnectionError, no other errors.
 
+
+## L-135~L-138 结果
+- +3V3整网完成；P2 EN/IO2/IO8/IO9完整通过几何审计与原生DRC（只剩68未布线错误，其中无P2）。Layer16内层已实际用于IO2/EN双网。CC D5/D6仍待；P3/P4/GND/pour未动。
+

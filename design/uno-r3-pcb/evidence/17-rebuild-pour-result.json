@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "value": {
+  "beforePours": 2,
+  "save1": true,
+  "rebuildReturned": 2,
+  "pouredCount": 2,
+  "pours": [
+   {
+    "id": "259bb5d8c6b08876",
+    "layer": 1,
+    "net": "GND",
+    "name": "GND_TOP",
+    "silos": false,
+    "fills": 94
+   },
+   {
+    "id": "003ba300b8ebb916",
+    "layer": 2,
+    "net": "GND",
+    "name": "GND_BOTTOM",
+    "silos": false,
+    "fills": 37
+   }
+  ],
+  "save2": true,
+  "pouredAfterSave": 2,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 17697
+}

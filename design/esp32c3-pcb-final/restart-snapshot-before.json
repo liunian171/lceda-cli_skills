@@ -1,0 +1,14 @@
+{
+ "ok": false,
+ "error": {
+  "code": "EXECUTION_ERROR",
+  "message": "documentUuidOrTabId 必须为非空字符串（文档 UUID 或标签页 ID）",
+  "cause": {
+   "name": "SYS_ApiError",
+   "code": "INVALID_PARAM",
+   "extraKeys": [
+    "details"
+   ]
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "created": [
+   {
+    "x": 1.4,
+    "y": 40.5,
+    "note": "C7.2 right pad edge",
+    "id": "bc0d6366d4ca6e8d"
+   },
+   {
+    "x": 2.1,
+    "y": 42,
+    "note": "C5.2 right pad edge",
+    "id": "b61c9c734bfff993"
+   },
+   {
+    "x": 0.79,
+    "y": 45.15,
+    "note": "C6.2 bottom pad edge",
+    "id": "26dc3eac38b67c96"
+   },
+   {
+    "x": 17.98,
+    "y": 30.35,
+    "note": "C3.2 pad right-side interior/edge (clearance .51 to L3 IO10 x18.5 and 1.01 to IO3 x17.0)",
+    "id": "c55a58caf9f2776d"
+   },
+   {
+    "x": 5.25,
+    "y": 33.701,
+    "note": "U1.9 right pad edge",
+    "id": "5efa5b393915f4c8"
+   },
+   {
+    "x": 12.56,
+    "y": 38.4,
+    "note": "U1.19 EPAD bottom-left cell",
+    "id": "9d74d501bdf50886"
+   },
+   {
+    "x": 13.66,
+    "y": 38.4,
+    "note": "U1.19 EPAD bottom-middle cell",
+    "id": "5ee9e93307ecd56e"
+   },
+   {
+    "x": 14.76,
+    "y": 38.4,
+    "note": "U1.19 EPAD bottom-right cell",
+    "id": "55a07ef5d65a354e"
+   }
+  ],
+  "errors": [],
+  "tracks": [
+   {
+    "id": "81512986bdafe793",
+    "x": 12.56,
+    "y1": 38.4,
+    "y2": 40.599
+   },
+   {
+    "id": "35c987d1e8fe81ba",
+    "x": 13.66,
+    "y1": 38.4,
+    "y2": 40.599
+   },
+   {
+    "id": "ae07db21e86d936c",
+    "x": 14.76,
+    "y1": 38.4,
+    "y2": 40.599
+   }
+  ],
+  "saved1": true,
+  "rebuiltLen": 4,
+  "poured": 4,
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 32642
+}

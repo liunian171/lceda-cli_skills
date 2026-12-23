@@ -1,0 +1,107 @@
+{
+ "ok": true,
+ "value": {
+  "checkRet": "[{\"name\":\"Connection Error\",\"list\":[{\"name\":\"GND\",\"list\":[{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"SMD Pad\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(GND): U1_3\"},\"isFree\":false,\"net\":\"GND\",\"explanation\":{\"str\":\"{obj1} is disconnected from other objects of the",
+  "checkErr": null,
+  "res": {
+   "state": "failed",
+   "totalCount": 6,
+   "failedItems": 0,
+   "violations": [
+    {
+     "ruleName": "Common",
+     "errorType": "No Connection",
+     "layerIds": [
+      1
+     ],
+     "position": {
+      "x": 1363.4331000000002,
+      "y": 1208.6612999999988
+     },
+     "obj1": "6a84b98b72c58bace41",
+     "obj1Type": "SMD Pad",
+     "explanation": "Common",
+     "globalIndex": "err515"
+    },
+    {
+     "ruleName": "Common",
+     "errorType": "No Connection",
+     "layerIds": [
+      1
+     ],
+     "position": {
+      "x": 1363.4331000000002,
+      "y": 1145.6692999999993
+     },
+     "obj1": "6a84b98b72c58bace39",
+     "obj1Type": "SMD Pad",
+     "explanation": "Common",
+     "globalIndex": "err516"
+    },
+    {
+     "ruleName": "Common",
+     "errorType": "No Connection",
+     "layerIds": [
+      12
+     ],
+     "position": {
+      "x": 1826.7716999999998,
+      "y": 1574.8031
+     },
+     "obj1": "e7b22aed10302767",
+     "obj1Type": "Via",
+     "explanation": "Common",
+     "globalIndex": "err517"
+    },
+    {
+     "ruleName": "Common",
+     "errorType": "No Connection",
+     "layerIds": [
+      1
+     ],
+     "position": {
+      "x": 1956.6939000000002,
+      "y": 1775.5906
+     },
+     "obj1": "3f68b761af94e2f2e14",
+     "obj1Type": "SMD Pad",
+     "explanation": "Common",
+     "globalIndex": "err518"
+    },
+    {
+     "ruleName": "Common",
+     "errorType": "No Connection",
+     "layerIds": [
+      12
+     ],
+     "position": {
+      "x": 1661.4173,
+      "y": 1464.5669
+     },
+     "obj1": "92a4e9ba21168e4d",
+     "obj1Type": "Via",
+     "explanation": "Common",
+     "globalIndex": "err519"
+    },
+    {
+     "ruleName": "Common",
+     "errorType": "No Connection",
+     "layerIds": [
+      1
+     ],
+     "position": {
+      "x": 1707.4331000000002,
+      "y": 1177.1652999999992
+     },
+     "obj1": "6a84b98b72c58bace23",
+     "obj1Type": "SMD Pad",
+     "explanation": "Common",
+     "globalIndex": "err520"
+    }
+   ],
+   "checkedAt": 1798017461262
+  }
+ },
+ "logs": [],
+ "durationMs": 3382
+}

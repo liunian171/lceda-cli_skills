@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "value": {
+  "drc": [],
+  "pours": [
+   "1d48df2f0dcda8fe",
+   "1004ce6591c0b980",
+   "55d9cfca3fee115d",
+   "327405d8235bfbb1"
+  ],
+  "counts": {
+   "lines": 194,
+   "arcs": 89,
+   "vias": 46,
+   "strings": 57
+  }
+ },
+ "logs": [],
+ "durationMs": 1139
+}

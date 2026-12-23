@@ -1,0 +1,95 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 14,
+   "arcs": 8,
+   "vias": 3
+  },
+  "preserved": {
+   "lines": 165,
+   "arcs": 78,
+   "vias": 33
+  },
+  "vias": [
+   {
+    "net": "IO5",
+    "x": 2.5,
+    "y": 41.45,
+    "id": "2a470ad12744b18e"
+   },
+   {
+    "net": "IO6",
+    "x": 5.4,
+    "y": 39.7,
+    "id": "887b2684d34d1825"
+   },
+   {
+    "net": "IO7",
+    "x": 2.1,
+    "y": 37.8,
+    "id": "3cb63408b35c7b8b"
+   }
+  ],
+  "created": [
+   {
+    "net": "IO5",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.4 short direct west-south to viaIO5, 1.474mm"
+   },
+   {
+    "net": "IO5",
+    "layer": 15,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "Inner1 L2 east/right-side lane x22.4 down -> J3.2 TH from right"
+   },
+   {
+    "net": "IO6",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.5 short direct east to viaIO6 1.45mm, clear of EN"
+   },
+   {
+    "net": "IO6",
+    "layer": 15,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "Inner1 L2 east lane x21.8 down -> J3.3 TH from right"
+   },
+   {
+    "net": "IO7",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.6 short direct west-south to viaIO7, 1.895mm"
+   },
+   {
+    "net": "IO7",
+    "layer": 15,
+    "w": 0.2,
+    "lines": 4,
+    "arcs": 3,
+    "note": "Inner1 L2 left lane x2.1 through J2 gap y17.08 -> J3.4 TH from left"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 178,
+   "arcs": 85,
+   "vias": 36
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 8836
+}

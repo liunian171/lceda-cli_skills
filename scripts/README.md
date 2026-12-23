@@ -894,3 +894,65 @@ E46 证据/规则：`rules/pcb-placement-rules.{yaml,json}`、`schemas/pcb-place
 ### L-124 USB_VBUS 外绕布线
 - `scripts/build/esp32c3-l124-usb-vbus.js`：A4/B4向上出线避开J1槽区；Bottom经显式4孔与x7.00主干接D2/F1；B4支路绕行DP_IN底层ESD树（x15.10→y13.20→x8.70→y8.801）。实测55线30弧10孔几何审计ok，原生DRC仅105未布线ConnectionError。
 
+---
+
+## PCB 路由通用策略与审计（2026-12-23 新增）
+
+> 规范：`docs/pcb-routing-policy.md`（通用层）与 `docs/pcb-domain-guidance.md`（大电流/精密模拟/开关电源/RF 高速等特定方向简报）。旧 `rules/pcb-routing-rules.yaml` 是 ESP32-C3 项目历史/战术规则，不把它当跨板默认值。
+
+| 脚本/文件 | 用途 | 调用/输入 | 输出与边界 |
+|---|---|---|---|
+| `scripts/audit/pcb-routing-policy-audit.py` | 离线 policy 驱动路由审计：网络类层/线宽/过孔上限、宽度相关弧半径、长斜线、大电流铺铜/层覆盖/实填、多网分割平面实际网络、GND 缝合数量、via-in-pad 模式、**近同址重复过孔/钻孔重叠**、**蛇形等长组实际铜长极差**、单双面计划、测试点、叠层厚度、原生 DRC 门；支持具名 waiver；蛇形弧按 `arcRole:serpentine` 单独处理，teardrops 独立统计 | `--geometry geo.json --policy policy.yaml --out report.json`；mm JSON/YAML。输入：lines/arcs/vias + 可选 pours/teardrops/pads/components/testPoints/stackup/drc | JSON verdict PASS/FAIL、errors/warnings/infos/waived、per-net 统计、`checks.viaIntegrity/lengthTuning/teardrops/planeNetsByLayer`；退出码 0=无 active errors/1=FAIL。**只读离线静态审计**；不写 EDA、不替代原生 DRC/板厂 DFM；铜颈/热载流/SI/EMI/平面区域间距仍需专项/原生 DRC |
+| `rules/pcb-routing-policy.yaml` + `schemas/pcb-routing-policy.schema.json` | 通用 starter policy 模板与机器 schema；`defaults`<`classes`<`nets` 合并；`nets:{}`、`assembly.plan:null` 故意要求项目填写 | `jsonschema.validate(policy, schema)`；复制到项目后填写 nets/工艺阈值 | 模板数值为评审起点，不是普适常数；`scope:generic_starter`。示例 `examples/pcb-routing/policy-example.yaml` 来自电源分析仪 review，不是出厂预设 |
+| `examples/pcb-routing/smoke-*` | 合成最小 PASS 夹具（一条信号线+GND via+参考面+TP+DRC passed），用于学习 CLI/输出 | 见 `examples/pcb-routing/README.md` | `smoke-audit.json` PASS；只测试 schema/算法，无 EDA 操作 |
+| `tests/test_pcb_routing_policy.py` | unittest 20 例：PASS、schema、宽度/层、铺铜缺/未填/缺层、弧半径比/abs、serpentine 跳普通弯且计长、teardrop 不计弯、长度组通过/超差/缺网、近同址过孔组/异网同址/钻孔重叠、斜线、过孔上限、via-in-pad forbid/filled/restricted、TP、plane/stitch、DRC 缺/未检查/violations/中间开放、单双面、叠层、未分类网/waiver、CLI、旧审计阈值覆盖 | `python -m unittest tests.test_pcb_routing_policy` | 20 tests OK（offline；不依赖 EDA）。测试中 `base_geo/base_policy` 是合成 fixture，不是实板读数 |
+| `scripts/audit/pcb-route-geometry-audit.py`（更新） | 低层几何审计保持原默认（ESP32-C3 紧档 .15–.50 mm / 3.5 mm）；新增 `--arc-r-min-mm`、`--arc-r-max-mm`、`--max-long-diagonal-mm` 覆盖 | 旧调用不变；其他板按类别用新 policy 审计并/或显式覆盖旧器 | 旧测试 5 例仍兼容；**不再把旧默认半径当通用要求**；`ROUTE_SHARP_LINE_CORNER`/相切等仍由本器负责 |
+| `design/power-analyzer-pcb-review/` | 复盘证据：`export_policy_geometry.py`→`target-geometry.json`（1042线/621弧/335孔/53个含plane的填充对象/524 pads/6 TP）；`policy-audit-example.json` 用示例 policy 跑出 FAIL 99（94 via-in-pad、1 叠层异常、1 LCD 长斜线、1 极小弧绝对半径+2 弧比）；原工程只读 | `python design/power-analyzer-pcb-review/export_policy_geometry.py` 后按 README 调用 | 真实证据但 policy 为 `project_example`；示例故意严格，不代表目标板全部不合格；完整分析见其 `REPORT.md` |
+| `design/liangshan-pi-pcb-review/` | 立创·梁山派开发板复盘：`probe-output.json`/`pads-output.json` 只读副本回读；`export_policy_geometry.py`→`target-geometry.json`（2438线/164蛇形弧/1138 tears/429via/85件/stackup total1.600048mm）；`policy-audit-example.json` 用 `examples/pcb-routing/policy-liangshan-example.yaml` 得 FAIL 11（原生DRC 16违规：1平面间距+14 hole pairs+1netlist mismatch；10组近同址过孔多12个对应14 hole pairs；等长组A0-A5 spread1.284mm通过示例1.5mm；via-in-pad 0/429）；`analyze_wiring_logic.py`→`wiring-logic.json` 记录同网拓扑/异网间距/跨层交点近似（非DRC） | `python design/liangshan-pi-pcb-review/export_policy_geometry.py`、`analyze_wiring_logic.py`；完整 `REPORT.md` | 导入副本原生 DRC **failed**，只能当布局风格参考；未修改原工程/未waive DRC。连线逻辑结论：EXMC_D0点对3T树、RESET复位树、3V3/GND多局部去耦簇+平面、异网直段最小边距约0.1524mm/同层不交、Top-Bottom约1600异网交叉靠内层隔离 |
+| `design/liangshan-pi-pcb-review/analyze_silk_vias.py` → `silk-via-evidence.json`、`SILK-VIA-REPORT.md` | 丝印：232 ATTR全隐藏、101可见STRING(Top21/Bottom80)、字号1.016–2.794mm/线宽0.254多数、Bottom79/80标签y对齐排针引脚行、Top功能字视觉居中/旋转组；过孔位置：429via=131直接同网SMD焊盘短线+163中途/分支+135平面/stitch，0盘中孔；短扇出线中位约1.07mm、p95约2.41mm、119/131沿行法向 | `python design/liangshan-pi-pcb-review/analyze_silk_vias.py` | 通用规范见 `docs/pcb-silkscreen-and-via-layout.md`；ATTR全隐藏但无装配图、原生DRC failed16，不能照抄为通用默认/签核；丝印估算框不等于真实字形/板厂DFM，via分类为近似几何 |
+
+**实测口径补充**：新审计在离线合成 fixture + 电源分析仪/梁山派源数据导出上验证；**本轮未新增真实 EDA 写铺铜/改过孔脚本**，真实写入仍按原流程备份→写→重开→重铺→回读→原生 DRC。几何输入中 `pours[].filled`/`vias[].filled` 必须来自真实回读或明确 false，不可由 DRC passed 推断为已填。`pcb-route-geometry-audit.py` 原有 5 例 + 新路由策略 20 例 + 摆放17例一起回归；梁山派导入副本的原生 DRC 失败/重复孔/netlist mismatch 已如实记录，不当作通过。
+
+
+## L-135~L-146 实板布线/铺铜/丝印脚本（ESP32-C3，2026-12-23）
+
+- `esp32c3-l135-3v3-main.js`：+3V3整网，Top/Bottom局部+7显式过孔。`esp32c3-l136-io2.js`：IO2 R9→via→L3(layer16)绕TH到J2.7。
+- `esp32c3-l137-p2-io8-io9.js`：IO8/IO9 Bottom并行通道及SW2.2顶层绕行。`esp32c3-l138-p2-en.js`：EN Top窄通道+L3主干。
+- `esp32c3-l139-cc-esd-l3.js`：CC1/CC2 ESD分支L3小跳线（各2孔）。`esp32c3-l140-led-io4.js`：LED_PWR/LED_USER短直连；IO4移至L3 x3.2→J2.9。
+- `esp32c3-l141-right-io-l3.js`：IO10/RXD/TXD右侧L3三通道入J3.7/8/9。`esp32c3-l143-inner1-io567.js`：IO5/6/7走Inner1(layer15)。`esp32c3-l144-inner1-io01.js`：IO0/IO1 Top弯引+L2直达J2.5/6。
+- `esp32c3-l146-io3.js`：IO3 L3主干→J2.8 + Bottom x22.5 R6分支，2过孔。最终全部27信号/电源网连通；几何187线90弧38孔 audit ok，DRC仅GND39条。
+- `esp32c3-l147-gnd-pour.js`：旧参数空填充复现记录（已被L150替代工作流）。`esp32c3-l150-gnd-finalize.js`：验证的铺铜API `solid+preserveSilos=true→save→rebuild`；Top/Bottom成功实填。**实填后GND DRC仍48条未整网连通，不得当完成**；GND stitch/tracks待做。
+- `esp32c3-l149-silk-layout.js`：删除旧板级文字并生成Top19条（USB-C+J2/J3脚名，alignMode=5居中）/Bottom2条（标题版本，mirror=true）；已保存回读。证据与复盘见`docs/pcb-actual-routing-lessons-L120-L150.md`。
+
+- `scripts/audit/pcb-reference-silk-audit.py`：L-155/156 全元件可见位号断言（36/36、字号≥阈值、居中轴对齐WARN）；`scripts/audit/pcb-gnd-via-placement-audit.py`：GND过孔相切优先/边压/焊盘内具名豁免分类；均只读离线估算，需真实渲染/DFM复核。
+
+- `scripts/audit/pcb-pad-axis-alignment-audit.py` + `tests/test_pcb_pad_axis_alignment.py`：P-10同向元件近轴焊盘候选/预期轴对齐断言（advisory WARN；不改板）。
+
+### L-163 新增：原理图现状只读摘要（`scripts/audit/schematic-brief.js`，2026-12-23）
+
+| 脚本/产物 | 用途 |
+|---|---|
+| `scripts/audit/schematic-brief.js` | **通用只读原理图现状摘要**（首个入口，替代临时 probe/直接翻 .esch2）。自动发现当前 Schematic 所有页，逐页只读激活并恢复原页；输出 `schema:"schematic-brief/v1"`：project、pageOrder、netMap（`sch_Netlist.getNetlist()`，40网/177连接实测）、每页 counts（components/realComponents/netflags/wires/wireGroups/labels/visibleLabels/frames/texts/drc）、components（ref/value/name/x,y,rot + pins n/name/x/y/nc）、netflags、notes、drc{total,byType,items}；`args:{"detail":true}` 追加 wireGroups（活 API `getDocumentSource('active')` 源 LINE 真几何+Name 标签）、frames、labels、rawComponents（全部 attrs）。用法 `lceda-pro invoke --session <sid> --timeout 180000 --code-file scripts/audit/schematic-brief.js --args '{"detail":false}' > design/<project>-schematic-brief.json`；可选 `pages:['P1','USB输入与串口',uuid]` 过滤。实测 UNO 可见会话 007a5cc5… 14.0s/ok:true/24KB，证据 `design/uno-improve/evidence/uno-schematic-brief-final.json`。不替代 wire-audit/graph/coincide/preflight/renderRegion/round-accept 验收。 |
+
+- 实测：PowerShell 直接 `lceda-pro invoke ... > out.json` 可能得 0 字节；用 Python `subprocess.run(capture_output=True)` 捕获 stdout 后 `json.loads` 写入正常（UNO 当前会话 14.0s、ok:true、24KB stdout）。只读调用可重试，写操作超时/空输出时按 P105 处理，不要盲目重发。
+
+- **字段/稳定性说明**：`components[].value` 已解析为实际显示值（`Value` 属性或 Name 模板 `={Value}`/`={Manufacturer Part}`；同时给 `mpn`/`description`/`name`）。每页 `getAll` 内置最多4次重新 activate+等待重试（实测可见会话偶发 `SYS_ApiError: 获取所有器件失败`）；加固后 UNO 连续两次完整成功 19.4s/18.9s、4页无 error、netMap 40网/177连接。
+
+## L-165 · UNO R3 PCB 工作副本项目脚本（2026-12-23）
+目录 `design/uno-r3-pcb/scripts/`，不修改通用skill：`01-import.js`（导入）、`02-pcb-snapshot.js`（mm回读）、`03-place.js`（outline/NPTH/placement）、`04-drc.js`、`07-diagnose-drc.js`（native DRC→对象映射）、`route_uno.py`（两层网格A*试验+补丁重跑）、`06-apply-routes.js`/`06a-clear-routes.js`、`14-gnd-pour.js`/`17-rebuild-pour.js`、`23-final-geometry.js`（EDA→policy geometry导出）、`gnd-stitch-plan.py`。最终结果及缺口：`design/uno-r3-pcb/README.md`、`skill-pcb-gap-review.md`。
+
+
+## 通用实践审计（2026-12-23，跨项目可复用）
+- `docs/pcb-general-practices.md`：通用 LAYER/ROUTE/VIA/POUR/SILK/ALIGN/CHANGE 规则与参数化边界；`SKILL.md`、`docs/pcb-routing-policy.md`、`docs/pcb-placement-rules.md`、`docs/pcb-silkscreen-and-via-layout.md` 已接入。
+- `scripts/audit/pcb-gnd-via-placement-audit.py --net <NET> [--allow-inside REF.PIN,...] [--contact-mm .03]`：通用同网过孔相对焊盘分层：外相切优先，其次边重叠，焊盘内必须具名豁免；输出 `VIA_*` 通用码（旧项目报告里的 `GND_VIA_*` 为历史版本）。AABB 圆近似，不替代原生 DRC/DFM。
+- `scripts/audit/pcb-reference-silk-audit.py`：每元件有可见板级位号、字号下限、轴对齐警告（只查 board strings，原生 ATTR/封装图形另查）。
+- `scripts/audit/pcb-pad-axis-alignment-audit.py`：P-10 同向同网焊盘近轴候选 WARN、声明对齐组偏差异常 ERROR、相反朝向自动排除；不自动改板。默认 near 1.0mm/span 5.0mm/tol .01mm 均为 advisory，可由参数覆盖。
+- `tests/test_pcb_generic_practice_audits.py` + `tests/test_pcb_pad_axis_alignment.py`：通用断言正反例回归；与既有 placement/geometry/routing policy 测试共同运行。
+- 通用化原则：本文/规范只保留判断顺序、约束形状与机检方法；坐标、网络名、层号、阈值数值、waiver 留在项目证据/项目 policy。
+
+
+### 通用 release gate 与规范收紧（2026-12-23 L-167）
+- `scripts/audit/pcb-release-gate.py`：统一离线门禁，强制同时运行 policy audit + 低层几何审计（含 `ROUTE_SHARP_LINE_CORNER`、弧相切/半径等），可选 `--snapshot` 叠加接地过孔/位号/近轴对齐；单一 `ok/verdict/failedChecks`。参数：`--arc-r-min-mm --arc-r-max-mm --max-long-diagonal-mm`（低层默认紧档非通用）、`--net --allow-inside --allow-hidden --ref-min-mm --expect`。不执行原生 DRC/DFM/热/载流/SI。实测 UNO `final-geometry-reopened.json`+`routing-policy.yaml`：policy PASS、geometry 126个90°硬角 → gate FAIL failedChecks=[geometry]。
+- `pcb-gnd-via-placement-audit.py`：`--allow-inside` 仅布局无外置空间风险接受；输出 `process_caveat` 明示不是填平/塞孔/SMT批准，也不能绕过项目 `via_in_pad` forbid/filled_only/restricted。`--net` 参数化、通用 `VIA_*` 码。
+- `pcb-reference-silk-audit.py`：默认每元件可见位号；`--allow-hidden REF,...` 仅登记项目隐藏补偿豁免 WARNING，仍需装配图/BOM/坐标补偿证据。
+- `tests/test_pcb_release_gate.py`、`tests/test_pcb_generic_practice_audits.py` 新增覆盖；相关测试套件通过。

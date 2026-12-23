@@ -62,7 +62,8 @@ class TestRouteGeometryAudit(unittest.TestCase):
         self.assertIn("ROUTE_ARC_NOT_TANGENT", [e["code"] for e in r2["errors"]])
 
     def test_inner_layer_single_net_and_unplanned_net_rejected(self):
-        geo = {"lines": [{"id": "e", "net": "EN", "layer": 16, "x1": 0, "y1": 0, "x2": 1, "y2": 0, "w": .2}], "arcs": [], "vias": []}
+        # L-138: EN/IO2 are now explicitly allowed on inner L3 (layer16); an unplanned IO0 trace there is not.
+        geo = {"lines": [{"id": "e", "net": "IO0", "layer": 16, "x1": 0, "y1": 0, "x2": 1, "y2": 0, "w": .2}], "arcs": [], "vias": []}
         r = self.run_audit(geo, plan=True)
         codes = [e["code"] for e in r["errors"]]
         self.assertIn("ROUTE_LAYER_NOT_ALLOWED", codes)

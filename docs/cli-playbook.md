@@ -2054,3 +2054,39 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - **是否要增大**：按工程目的分级。①制造/DRC：够用，0.18–0.32mm对0.20mm线完全可制造；②ESP32-C3原生USB是Full-Speed 12Mbps，短弧r≈1–1.6倍线宽不会带来实质性USB-FS信号完整性风险；③若是480Mbps/受控阻抗/严格高速，通常弯角半径希望≥3×线宽（0.2mm线→≥0.6mm），现有0.18–0.32不足偏紧；④紧空间逃逸弧0.18–0.25可保留，新布/重布默认0.30–0.50mm，优先更大但不为美观重画已验收弧，因为改半径会改弧长→破坏差分等长，并占切线长度可能碰焊盘。规则 `corners.radius_policy_L122` 固化。
 - **可复用经验/脚本**：几何生成：生成期断言→写前审计→保存→close/open重开→回读→原生DRC→几何审计；源坐标取实际焊盘中心，弧端点API量化±.00015，半径容差要计入。半径增大后重算直/弧长：r90替换两段r，弧长πr/2，相对直角省(2−π/2)r；差分长度差≤.254mm。原生长度`getNetLength`单位mil；DRC原生差分对错误报mm。专用`esp32c3-l120-usb-out-pair.js`、`esp32c3-l121-usb-in-diff.js`是回归脚本；新布采用独立单网/成对脚本并保留其他网铜。via是分支/换层锚点，不应被纯直线硬角审计误判；单段斜直引线允许，多段须圆角/45°倒角。新普通信号默认r.30。
 - **L-122继续布线**：电源入口第一段 `VBUS_FUSED` F1.2→D7.2 top直线，宽0.50mm（熔断后主路径加粗，增大通流、降低压降），中心y=24.351对齐；无弧无孔。`esp32c3-l122-vbus-fused.js`幂等只重建自身。实测lines42→43 arcs25 vias6；几何审计ok/errors0；DRC ConnectionError111→109，VBUS_FUSED不再报错且无其他类错误。仅是电源入口第一段，USB_VBUS/EXT_5V/+5V/+3V3仍未布，不宣称主供电完成。
+
+
+### P110 四层实板布线与跨层经验（L-135~L-146）
+- `pcb_Layer.getAllLayers()`真实层号：Top1、Bottom2、Inner1=15、Inner2=16，均type=SIGNAL；Silk=3/4。布线要分配L3与L2，不要让L3单网或把全部长线堆外层。
+- 内层仍避让所有通孔via/TH pad；.20mm轨经验中心距：轨↔轨.352mm、轨↔via .502mm、via↔via .652mm（以原生DRC为准）。被已有内层墙分割时按用户偏好优先最短+显式过孔换层。
+- 重开读取snapshot/geom逐ID差分；外部同时改动时只定点回滚确认项，禁止整板旧备份覆盖。
+
+### P111 板级丝印与GND铺铜API（L-148~L-150）
+- 板级文字用`pcb_PrimitiveString.create(layer,x*MM,y*MM,text,'default',fontSize,lineWidth,alignMode,rot,reverse,expansion,mirror,lock)`；`alignMode=5`居中。回读去`strings`，`texts`可能空；写前删旧层文字防重复。
+- 丝印要装配后可见：Top外露边带放重要接口/脚名，Bottom放标题/版本/背面位号。**Bottom层的镜像方向按具体EDA/版本实测**：本版实测Bottom源文字`mirror=false`即可从底面正常读；不要想当然设置 mirror=true。项目实例的排针脚名放塑壳外侧并纵坐标对齐各焊盘行中心。
+- 铺铜实测配方：闭合外框→`pcb_PrimitivePour.create('GND',layer,polygon)`（可选参数都有默认值）→**先 save**→`rebuildAllCopperRegions()`→等待→重开回读。旧结论“`preserveSilos=false` 时输出空/必须 true”已纠正：该参数决定是否保留孤岛；关键是先保存再重建。成功时 `pcb_PrimitivePoured.getAll()` 与 `getCopperRegion().pourFills` 非空。
+- 实填≠连通：本项目铺铜后GND DRC 39→48；必须接缝/消孤岛后原生DRC passed才算GND完成。
+
+
+### P112 默认参数铺铜复核（L-152~L-153）
+- `pcb_PrimitivePour.create('GND', layer, polygon)` 可省略全部可选参数，默认解析为 solid、preserveSilos=false、priority0、lineWidth0.2、自动名POURn。
+- 用户L3 POUR1默认铺铜外框R,-210,2035,1390,2305覆盖整板；同参数克隆到Top/Bottom/Inner1后重开回读fills=85/24/22，加L3 22段；原生DRC GND ConnectionError从35降到8（剩U1_19等孤立焊盘），证明确实有效。此前内缩小框/先rebuild后save导致空填充，不可误归因于silos=true。
+
+**P110 · L-163：原理图现状认知——先读活 API 结构化摘要（schematic-brief），不直接读原始 `.esch2`（2026-12-23，实测）**
+- **问题**：AI 想了解当前原理图绘制/设计状态时，过去每次临时写 probe、或误以为要直接翻 `.esch2`/`.eprj3`。结论：**读原始原理图文件不是最直接/最可靠的入口**；EDA 活 API 的结构化摘要 + netMap + DRC 才是主依据，只有分支导线真几何需经活 API `getDocumentSource` 取源 LINE，磁盘原始文件只用于备份/哈希/format validate/Git diff。
+- **标准命令**：`lceda-pro session list` 确认目标工程 alive session → `lceda-pro invoke --session <sid> --timeout 180000 --code-file scripts/audit/schematic-brief.js --args '{"detail":false}' > design/<project>-schematic-brief.json`。脚本自动发现当前 Schematic 所有页，逐页只读激活并恢复原页，默认约14s/24KB。实测 UNO 会话 `007a5cc5-…`：`value.schema=schematic-brief/v1`，project `06510fed…`，pageOrder P1-P4，`netMap` 40网/177连接；每页 `counts` P1 components37/real15/flags21/wires40/groups40/labels98(vis55)/frames2/texts5/drc0；P2 28/13/14/19/19/61(33)/3/5/0；P3 47/21/25/84/84/156(100)/3/7/0；P4 1/0/0/0/0/1(1)/0/15/0；四页 DRC total0。输出证据 `design/uno-improve/evidence/uno-schematic-brief-final.json`。
+- **输出字段**：`schema, source, generatedAt, project{uuid,friendlyName}, pageOrder[{tag,uuid,name}], netMap{net:[ref.pin,...]}`；每页 `{tag,uuid,name,showTitleBlock,counts,components[{ref,value,name,x,y,rot,pins[{n,name,x,y,nc}]}],netflags[{net,x,y,rot}],notes[{content,x,y}],drc{total,byType,error,items}}`；`detail:true` 追加 `wireGroups[{id,net,nets,segments(源LINE),labels}]`、`frames`、`labels`、`rawComponents`（含全部 attrs）。注意 `labels` 含器件属性与隐藏 wire Name；`wires` 是 API 对象数，导线真几何用 `detail.wireGroups`（源 LINE）。
+- **按问题选层**：页/器件/值/引脚名/NC/图框/注释 → schematic-brief；电气设计真相 → netMap；复杂网络/分支真实几何 → wireGroups(源LINE)/wire-audit/wire-graph-audit；几何/可读性规则 → check-coincide/preflight；视觉压线 → renderRegion；设计需求/为什么这样 → requirements/design 报告/执行表（原理图只编码“怎么连”，不含额定余量/验证状态）。
+- **为何不直接读 `.esch2/.eprj3`**：内部序列化、本地工程 path/UUID 绑定、目录可能残留非活动 `.esch2`、导线方向与自动隐藏 Name 是落盘表示；直接解析易误把非活动/旧缓存/自动名当设计真相；跨路径复制 `.esch2` 会加载失败（P105）。需要源 LINE 时用 `getDocumentSource('active')` 取当前页，不绕过 EDA。历史 `design/snapshots/*.json` 只作对比基线，不能冒充当前状态。
+- **写前写后**：写前 brief + `snapshot.js`；写后重新 brief + wire-audit/graph/coincide/round-accept/preflight/renderRegion，逐键 diff netMap；`invoke ok:true`、`drc.total=0`、计数一致不等于完成。规范已写入 `SKILL.md`“原理图现状认知规范”与 `AGENTS.md` 约束24。
+
+- **实测小坑（重定向）**：在 PowerShell 里直接 `lceda-pro invoke ... > file.json` 本次得到 0 字节空文件；改用 Python `subprocess.run([...], capture_output=True)` 取 stdout 再 `json.loads`/写文件正常（24KB stdout，14.0s）。遇到空输出不要重发写操作（本脚本只读）；先用 Python subprocess 或 `| Out-File` 捕获。证据 `evidence/uno-schematic-brief-final.json`（49KB 格式化）。
+
+- **实测加固（同轮）**：① 初版 `components[].value` 直接取 `getState_Value()` 得空、`name` 只显示 `={Value}`/`={Manufacturer Part}` 模板——不可把模板当器件值；已改为读取该器件 attrs 的 `Value`/`Manufacturer Part` 并解析 Name 模板，输出 `value`=实际显示值、`name`、`mpn`（如 C7 10uF/CL21A106KAYNNNE、U3 AMS1117-3.3、Y1 16MHz/ECS-160-18-5PXEN-TR、C10 100nF/CL10B104KB8NNNC）、`description` 截断。② 一次重跑曾遇 P3 `SYS_ApiError: 获取所有器件失败`（可见/user 会话短时激活未稳/并发切页），其余页正常；已给每页 `getAll` 加最多4次重新 activate+等待重试。加固后连续两次完整成功（19.4s/18.9s，4页全无 error，netMap 40/177）。证据仍为 `design/uno-improve/evidence/uno-schematic-brief-final.json`（覆盖为加固版输出）。遇到单页此类错误不要断言电路坏，重试或改用稳定 headless 会话只读。
+
+### P113 · UNO R3 从空PCB实做的操作坑（2026-12-23 L-165）
+- 每次 `lceda-pro invoke` 都要在同一代码里 `openDocument(pcbUuid)`→`waitForDocumentReady(returnedTab)`→`activateDocument(returnedTab)`→sleep；否则当前doc可能仍是原理图页，PCB API返回null/空并非空板。导入用 `pcb_Document.importChanges(undefined,true)`→save，会自动散放板外，仍需自己画outline/孔/摆位。
+- `getAllPinsByPrimitiveId` 的pad bbox/旋转与 `pad` 数组要从当前API实测取单位；旧 `pcb-snapshot-probe` 的OVAL/ELLIPSE混合单位注释不能直接信。router inclusion要包含无网络的NC焊盘（仍阻挡异网铜）并只在接入节点用真实ELLIPSE圆/OVAL胶囊内点判断。
+- J1 USB-C 有DRC可引用的隐藏铜对象（本轮e55/e56）不在pin/primitivePad列表里；连接器主体应作为keepout，而不是穿过body布线。DRC Safe Spacing需自写映射obj id→ref/pin/net；`getDrcResult` NoConnection代表对象可能是isolated group的via/pad，不能只当pad中心没接触，必要时用底部GND trace到TH GND pin验证。
+- `pcb_PrimitivePour.create('GND',layer,poly,'solid',false,...)`→save→`rebuildAllCopperRegions()`→等8-12s→`getCopperRegion().pourFills`/`PrimitivePoured.getAll`；最终Top94/Bottom37 fills。fill非空仍可能18个SMD GND孤岛，需stitch；stitch通过位置必须同时避开顶层+底层铜，不能只看top。手动改via用 `pcb_PrimitiveVia.modify(id,{diameter:rawMil})`；改route后要清线/整包重apply并重铺再DRC。
+- 验收分家：原生DRC passed0 + routing policy PASS≠低层几何/整体合格；本轮policy PASS但几何126硬角FAIL，且丝印0/制板包无。pptl: 项目脚本/证据见 `design/uno-r3-pcb/README.md`与 `skill-pcb-gap-review.md`。

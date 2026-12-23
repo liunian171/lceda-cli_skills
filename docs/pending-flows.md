@@ -708,3 +708,10 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 
 - **B-29 · 布线障碍数据缺口（L-123实测）**：J1的Slot Region不包含在pad AABB/普通几何审计中，Top 0.40mm线从连接器SMD下穿会触发Track↔Slot Region 3项Clearance；USB_VBUS试布已全部回滚，无残留。须将连接器槽区/孔禁入轮廓加入离线障碍模型再重试。证据 `post-route-L123-drc.json`、`post-route-L123-usb-vbus-rollback.json`。
 
+
+### B-31 · UNO R3 PCB 实做暴露的 skill PCB 通用工具链缺口（2026-12-23 L-165；OPEN）→ E50
+- 现象：`schemas/pcb-placement-spec.schema.json` / `scripts/lib/pcb-preflight.js` 强依赖ESP32 `antenna`/`breadboard15.24`/`headers.left|right`，UNO顶/底排母不能如实填写；`pcb-snapshot-probe.js`硬编码ESP32 UUID/板框且OVAL/ELLIPSE单位注释与当次API实测不一致；无通用EDA→routing-geometry导出器（本轮项目内自写），policy PASS仍可几何角审计FAIL126，SKILL.md preserveSilos摘要与实测文档冲突；缺通用丝印/stitch/DRC解析/重放runner。
+- 证据：`design/uno-r3-pcb/skill-pcb-gap-review.md`、`evidence/routing-policy-audit-reopened.json`、`geometry-style-audit.json`、`final-route-plan.json`。
+
+### B-32 · UNO R3 副本PCB待收尾/签核（2026-12-23 L-165；OPEN）→ E50
+- 已 `24-drc-reopened.json` passed0（49件/40网/322线/87孔/2实填GND pour）；**未做**：丝印（151 attrs hidden、STRING0）、报警/使用标识/逐脚名/板名版本、3D/DFM、Gerber/钻孔/BOM/坐标、USB受控阻抗（DP21.2/DN26.0 skew4.8mm）、LDO热/载流/EMC/ESD实测；机械尺寸为AI候选未确认。**不可宣称可投板。**

@@ -1,0 +1,5 @@
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms)); const MM=39.37007874015748; const pi=await eda.dmt_Project.getCurrentProjectInfo(); if(!String(pi.uuid).startsWith('a5dd')) throw new Error('NOT_COPY');
+const pcbs=await eda.dmt_Pcb.getAllPcbsInfo(); const tab=await eda.dmt_EditorControl.openDocument(pcbs[0].uuid); await eda.dmt_EditorControl.waitForDocumentReady(tab,30000); await eda.dmt_EditorControl.activateDocument(tab); await sleep(800);
+const c=(await eda.pcb_PrimitiveComponent.getAll()).find(c=>c.getState_Designator()==='R4'); if(!c) throw new Error('NO_R4'); const before={x:c.getState_X()*0.0254,y:c.getState_Y()*0.0254,rot:c.getState_Rotation()};
+const ret=await eda.pcb_PrimitiveComponent.modify(c.getState_PrimitiveId(),{x:+(9.5*MM).toFixed(4),y:+(31.0*MM).toFixed(4),rotation:0}); await sleep(800); const saved=await eda.pcb_Document.save(); await sleep(1500);
+const c2=(await eda.pcb_PrimitiveComponent.getAll()).find(c=>c.getState_Designator()==='R4'); return {before,ret:!!ret,saved,after:{x:c2.getState_X()*0.0254,y:c2.getState_Y()*0.0254,rot:c2.getState_Rotation()}};

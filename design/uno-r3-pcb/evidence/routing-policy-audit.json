@@ -1,0 +1,743 @@
+{
+ "schema": "lceda-pcb-routing-policy-audit-v1",
+ "ok": true,
+ "verdict": "PASS",
+ "policy": {
+  "name": "uno-r3-pcb-2l-v0.2",
+  "schema": "lceda-pcb-routing-policy-v1",
+  "scope": "project"
+ },
+ "counts": {
+  "errors": 0,
+  "warnings": 0,
+  "infos": 1,
+  "waived": 0,
+  "errors_by_code": {},
+  "warnings_by_code": {}
+ },
+ "summary": {
+  "netsRouted": 40,
+  "netRules": 40,
+  "lines": 322,
+  "arcs": 0,
+  "vias": 87,
+  "pours": 2,
+  "pads": 192,
+  "bottomComponentRefs": [],
+  "viaInPad": 0,
+  "teardrops": 0,
+  "coincidentViaGroups": 0,
+  "coincidentViaExcess": 0,
+  "overlappingViaHoles": 0,
+  "drcState": "passed",
+  "stackupTotalMm": 1.6,
+  "testPointsMissing": []
+ },
+ "errors": [],
+ "warnings": [],
+ "infos": [
+  {
+   "severity": "INFO",
+   "code": "ROUTE_LENGTH_GROUP_OK",
+   "msg": "length group USB_FS: spread 4.800mm <= 5.0mm",
+   "detail": {
+    "nets": [
+     "USB_DP",
+     "USB_DN"
+    ],
+    "toleranceMm": 5.0,
+    "lengthsMm": {
+     "USB_DP": 21.2,
+     "USB_DN": 26.0
+    },
+    "minMm": 21.2,
+    "maxMm": 26.0,
+    "spreadMm": 4.8,
+    "ok": true
+   }
+  }
+ ],
+ "waived": [],
+ "nets": {
+  "+3V3": {
+   "class": "power_3v3",
+   "lines": 12,
+   "arcs": 0,
+   "vias": 5,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.3
+   ],
+   "lineLengthMm": 64.6,
+   "copperLengthMm": 64.6,
+   "filledPourLayers": []
+  },
+  "+5V": {
+   "class": "power_rail",
+   "lines": 63,
+   "arcs": 0,
+   "vias": 18,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.4
+   ],
+   "lineLengthMm": 223.4313,
+   "copperLengthMm": 223.4313,
+   "filledPourLayers": []
+  },
+  "A0": {
+   "class": "analog",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 29.4,
+   "copperLengthMm": 29.4,
+   "filledPourLayers": []
+  },
+  "A1": {
+   "class": "analog",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 26.4,
+   "copperLengthMm": 26.4,
+   "filledPourLayers": []
+  },
+  "A2": {
+   "class": "analog",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 26.2,
+   "copperLengthMm": 26.2,
+   "filledPourLayers": []
+  },
+  "A3": {
+   "class": "analog",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 24.4,
+   "copperLengthMm": 24.4,
+   "filledPourLayers": []
+  },
+  "A4": {
+   "class": "analog",
+   "lines": 12,
+   "arcs": 0,
+   "vias": 4,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 70.6,
+   "copperLengthMm": 70.6,
+   "filledPourLayers": []
+  },
+  "A5": {
+   "class": "analog",
+   "lines": 14,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 67.2,
+   "copperLengthMm": 67.2,
+   "filledPourLayers": []
+  },
+  "AREF": {
+   "class": "analog",
+   "lines": 7,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 35.4,
+   "copperLengthMm": 35.4,
+   "filledPourLayers": []
+  },
+  "CC1": {
+   "class": "led",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 1.2,
+   "copperLengthMm": 1.2,
+   "filledPourLayers": []
+  },
+  "CC2": {
+   "class": "led",
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 2.2967,
+   "copperLengthMm": 2.2967,
+   "filledPourLayers": []
+  },
+  "CH_V3": {
+   "class": "power_3v3",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.3
+   ],
+   "lineLengthMm": 2.8,
+   "copperLengthMm": 2.8,
+   "filledPourLayers": []
+  },
+  "D0": {
+   "class": "gpio",
+   "lines": 12,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 75.2,
+   "copperLengthMm": 75.2,
+   "filledPourLayers": []
+  },
+  "D1": {
+   "class": "gpio",
+   "lines": 10,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 74.4,
+   "copperLengthMm": 74.4,
+   "filledPourLayers": []
+  },
+  "D10": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 21.4,
+   "copperLengthMm": 21.4,
+   "filledPourLayers": []
+  },
+  "D11": {
+   "class": "gpio",
+   "lines": 7,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 42.8,
+   "copperLengthMm": 42.8,
+   "filledPourLayers": []
+  },
+  "D12": {
+   "class": "gpio",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 33.0,
+   "copperLengthMm": 33.0,
+   "filledPourLayers": []
+  },
+  "D13": {
+   "class": "gpio",
+   "lines": 10,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 73.4,
+   "copperLengthMm": 73.4,
+   "filledPourLayers": []
+  },
+  "D13_LED": {
+   "class": "led",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 0.6,
+   "copperLengthMm": 0.6,
+   "filledPourLayers": []
+  },
+  "D2": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 50.8,
+   "copperLengthMm": 50.8,
+   "filledPourLayers": []
+  },
+  "D3": {
+   "class": "gpio",
+   "lines": 5,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 45.0,
+   "copperLengthMm": 45.0,
+   "filledPourLayers": []
+  },
+  "D4": {
+   "class": "gpio",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 41.8,
+   "copperLengthMm": 41.8,
+   "filledPourLayers": []
+  },
+  "D5": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 34.4,
+   "copperLengthMm": 34.4,
+   "filledPourLayers": []
+  },
+  "D6": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 32.6,
+   "copperLengthMm": 32.6,
+   "filledPourLayers": []
+  },
+  "D7": {
+   "class": "gpio",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 31.4,
+   "copperLengthMm": 31.4,
+   "filledPourLayers": []
+  },
+  "D8": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 18.8,
+   "copperLengthMm": 18.8,
+   "filledPourLayers": []
+  },
+  "D9": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 19.6,
+   "copperLengthMm": 19.6,
+   "filledPourLayers": []
+  },
+  "DTR": {
+   "class": "reset",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 1.0,
+   "copperLengthMm": 1.0,
+   "filledPourLayers": []
+  },
+  "GND": {
+   "class": "ground",
+   "lines": 49,
+   "arcs": 0,
+   "vias": 19,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.3
+   ],
+   "lineLengthMm": 82.8565,
+   "copperLengthMm": 82.8565,
+   "filledPourLayers": [
+    "1",
+    "2"
+   ]
+  },
+  "PWR_LED": {
+   "class": "led",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 0.6,
+   "copperLengthMm": 0.6,
+   "filledPourLayers": []
+  },
+  "RESET": {
+   "class": "reset",
+   "lines": 23,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 102.6,
+   "copperLengthMm": 102.6,
+   "filledPourLayers": []
+  },
+  "RX_LED": {
+   "class": "led",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 0.6,
+   "copperLengthMm": 0.6,
+   "filledPourLayers": []
+  },
+  "TX_LED": {
+   "class": "led",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 0.6,
+   "copperLengthMm": 0.6,
+   "filledPourLayers": []
+  },
+  "USB_DN": {
+   "class": "usb_fs_diff",
+   "lines": 10,
+   "arcs": 0,
+   "vias": 4,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 26.0,
+   "copperLengthMm": 26.0,
+   "filledPourLayers": []
+  },
+  "USB_DP": {
+   "class": "usb_fs_diff",
+   "lines": 9,
+   "arcs": 0,
+   "vias": 5,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 21.2,
+   "copperLengthMm": 21.2,
+   "filledPourLayers": []
+  },
+  "VBUS_FUSED": {
+   "class": "power_entry",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.4
+   ],
+   "lineLengthMm": 0.8,
+   "copperLengthMm": 0.8,
+   "filledPourLayers": []
+  },
+  "VBUS_IN": {
+   "class": "power_entry",
+   "lines": 11,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.4
+   ],
+   "lineLengthMm": 26.6,
+   "copperLengthMm": 26.6,
+   "filledPourLayers": []
+  },
+  "VIN": {
+   "class": "power_entry",
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.4
+   ],
+   "lineLengthMm": 4.0,
+   "copperLengthMm": 4.0,
+   "filledPourLayers": []
+  },
+  "XTAL1": {
+   "class": "clock",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.25
+   ],
+   "lineLengthMm": 13.6,
+   "copperLengthMm": 13.6,
+   "filledPourLayers": []
+  },
+  "XTAL2": {
+   "class": "clock",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.25
+   ],
+   "lineLengthMm": 11.8,
+   "copperLengthMm": 11.8,
+   "filledPourLayers": []
+  }
+ },
+ "checks": {
+  "viaInPad": {
+   "mode": "forbid",
+   "inPad": [],
+   "checked": true
+  },
+  "testPoints": {
+   "required": 6,
+   "presentNets": [
+    "+3V3",
+    "+5V",
+    "D0",
+    "D1",
+    "GND",
+    "RESET"
+   ]
+  },
+  "viaIntegrity": {
+   "coincidentGroups": [],
+   "overlappingHoles": [],
+   "coincidentToleranceMm": 0.005,
+   "minHoleToHoleMm": 0.3
+  },
+  "teardrops": {
+   "count": 0,
+   "byLayer": {}
+  },
+  "lengthTuning": [
+   {
+    "name": "USB_FS",
+    "nets": [
+     "USB_DP",
+     "USB_DN"
+    ],
+    "toleranceMm": 5.0,
+    "lengthsMm": {
+     "USB_DP": 21.2,
+     "USB_DN": 26.0
+    },
+    "minMm": 21.2,
+    "maxMm": 26.0,
+    "spreadMm": 4.8,
+    "ok": true
+   }
+  ],
+  "planeNetsByLayer": {
+   "1": [
+    "GND"
+   ],
+   "2": [
+    "GND"
+   ]
+  }
+ }
+}

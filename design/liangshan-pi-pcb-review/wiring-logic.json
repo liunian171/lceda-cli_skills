@@ -1,0 +1,787 @@
+{
+  "sameNetTopology": {
+    "method": "endpoint clusters tol .03mm; endpoint attached to pad AABB (same net) or via copper radius .28mm; via connects layer1<->2; graph on clustered endpoints/pad pins. Serpentine arcs included as edges. Approximate research graph, not EDA connectivity/DRC signoff.",
+    "netCount": 133,
+    "branchingNets": 44,
+    "examples": {
+      "EXMC_D0": {
+        "stats": {
+          "pins": 3,
+          "components": 1,
+          "trackComponents": 1,
+          "nodes": 45,
+          "edges": 44,
+          "branches": 1,
+          "leaves": 3,
+          "cycleRank": 0,
+          "vias": 2
+        },
+        "components": [
+          {
+            "nodes": 45,
+            "pads": [
+              "FPC1.13",
+              "U1.85",
+              "U2.2"
+            ],
+            "branchDegrees": [
+              3
+            ]
+          }
+        ]
+      },
+      "EXMC_D2": {
+        "stats": {
+          "pins": 4,
+          "components": 1,
+          "trackComponents": 1,
+          "nodes": 20,
+          "edges": 19,
+          "branches": 2,
+          "leaves": 4,
+          "cycleRank": 0,
+          "vias": 2
+        },
+        "components": [
+          {
+            "nodes": 20,
+            "pads": [
+              "FPC1.15",
+              "P2.3",
+              "U1.114",
+              "U2.5"
+            ],
+            "branchDegrees": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "EXMC_A0": {
+        "stats": {
+          "pins": 2,
+          "components": 1,
+          "trackComponents": 1,
+          "nodes": 21,
+          "edges": 22,
+          "branches": 0,
+          "leaves": 2,
+          "cycleRank": 2,
+          "vias": 3
+        },
+        "components": [
+          {
+            "nodes": 21,
+            "pads": [
+              "U1.10",
+              "U2.23"
+            ],
+            "branchDegrees": []
+          }
+        ]
+      },
+      "EXMC_NWE": {
+        "stats": {
+          "pins": 3,
+          "components": 1,
+          "trackComponents": 1,
+          "nodes": 23,
+          "edges": 22,
+          "branches": 1,
+          "leaves": 3,
+          "cycleRank": 0,
+          "vias": 2
+        },
+        "components": [
+          {
+            "nodes": 23,
+            "pads": [
+              "FPC1.10",
+              "P2.2",
+              "U1.119"
+            ],
+            "branchDegrees": [
+              3
+            ]
+          }
+        ]
+      },
+      "LCD_CLK": {
+        "stats": {
+          "pins": 3,
+          "components": 1,
+          "trackComponents": 1,
+          "nodes": 17,
+          "edges": 16,
+          "branches": 0,
+          "leaves": 2,
+          "cycleRank": 0,
+          "vias": 1
+        },
+        "components": [
+          {
+            "nodes": 17,
+            "pads": [
+              "FPC2.29",
+              "P2.7",
+              "U1.92"
+            ],
+            "branchDegrees": []
+          }
+        ]
+      },
+      "LCD_R4": {
+        "stats": {
+          "pins": 6,
+          "components": 1,
+          "trackComponents": 1,
+          "nodes": 60,
+          "edges": 59,
+          "branches": 1,
+          "leaves": 3,
+          "cycleRank": 0,
+          "vias": 3
+        },
+        "components": [
+          {
+            "nodes": 60,
+            "pads": [
+              "D8.2",
+              "FPC2.9",
+              "P1.5",
+              "U1.103",
+              "USB1.A7",
+              "USB1.B7"
+            ],
+            "branchDegrees": [
+              3
+            ]
+          }
+        ]
+      },
+      "RESET": {
+        "stats": {
+          "pins": 6,
+          "components": 1,
+          "trackComponents": 1,
+          "nodes": 26,
+          "edges": 25,
+          "branches": 2,
+          "leaves": 4,
+          "cycleRank": 0,
+          "vias": 2
+        },
+        "components": [
+          {
+            "nodes": 26,
+            "pads": [
+              "C30.1",
+              "P2.33",
+              "R19.1",
+              "SW3.3",
+              "SW3.4",
+              "U1.25"
+            ],
+            "branchDegrees": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "BOOT0": {
+        "stats": {
+          "pins": 5,
+          "components": 1,
+          "trackComponents": 1,
+          "nodes": 18,
+          "edges": 17,
+          "branches": 0,
+          "leaves": 2,
+          "cycleRank": 0,
+          "vias": 1
+        },
+        "components": [
+          {
+            "nodes": 18,
+            "pads": [
+              "P1.27",
+              "R17.2",
+              "SW2.3",
+              "SW2.4",
+              "U1.138"
+            ],
+            "branchDegrees": []
+          }
+        ]
+      },
+      "PE1": {
+        "stats": {
+          "pins": 2,
+          "components": 1,
+          "trackComponents": 1,
+          "nodes": 28,
+          "edges": 28,
+          "branches": 0,
+          "leaves": 2,
+          "cycleRank": 1,
+          "vias": 2
+        },
+        "components": [
+          {
+            "nodes": 28,
+            "pads": [
+              "U1.142",
+              "U2.39"
+            ],
+            "branchDegrees": []
+          }
+        ]
+      },
+      "3V3": {
+        "stats": {
+          "pins": 63,
+          "components": 43,
+          "trackComponents": 38,
+          "nodes": 186,
+          "edges": 143,
+          "branches": 1,
+          "leaves": 77,
+          "cycleRank": 0,
+          "vias": 36
+        },
+        "components": [
+          {
+            "nodes": 5,
+            "pads": [
+              "C25.2",
+              "U1.62"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 6,
+            "pads": [
+              "C21.1",
+              "U1.72"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 4,
+            "pads": [
+              "C26.2",
+              "U1.39"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 6,
+            "pads": [
+              "C19.1",
+              "U1.131"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 6,
+            "pads": [
+              "C7.1",
+              "U1.121"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 5,
+            "pads": [
+              "C13.2",
+              "U2.49"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 7,
+            "pads": [
+              "C22.2",
+              "U1.52"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 1,
+            "pads": [
+              "R13.2"
+            ],
+            "branchDegrees": []
+          }
+        ]
+      },
+      "GND": {
+        "stats": {
+          "pins": 98,
+          "components": 189,
+          "trackComponents": 176,
+          "nodes": 544,
+          "edges": 358,
+          "branches": 20,
+          "leaves": 369,
+          "cycleRank": 3,
+          "vias": 193
+        },
+        "components": [
+          {
+            "nodes": 6,
+            "pads": [
+              "C26.1",
+              "U1.38"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 6,
+            "pads": [
+              "C7.2",
+              "U1.120"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 13,
+            "pads": [
+              "C27.2",
+              "U4.2",
+              "USB1.1",
+              "USB1.A1",
+              "USB1.B12"
+            ],
+            "branchDegrees": [
+              4,
+              3
+            ]
+          },
+          {
+            "nodes": 3,
+            "pads": [
+              "U1.130"
+            ],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 4,
+            "pads": [],
+            "branchDegrees": []
+          },
+          {
+            "nodes": 29,
+            "pads": [
+              "C6.1",
+              "C8.1"
+            ],
+            "branchDegrees": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "nodes": 6,
+            "pads": [
+              "C30.2",
+              "SW3.1",
+              "SW3.2"
+            ],
+            "branchDegrees": [
+              3
+            ]
+          },
+          {
+            "nodes": 2,
+            "pads": [
+              "R22.1",
+              "R23.1"
+            ],
+            "branchDegrees": []
+          }
+        ]
+      }
+    },
+    "trackComponentCountDistribution": {
+      "1": 122,
+      "2": 7,
+      "38": 1,
+      "176": 1,
+      "4": 1,
+      "13": 1
+    },
+    "componentCountDistribution": {
+      "1": 120,
+      "2": 8,
+      "43": 1,
+      "189": 1,
+      "3": 1,
+      "8": 1,
+      "19": 1
+    }
+  },
+  "differentNetSpacing": {
+    "method": "straight LINE segments only on same layer; edge gap = centerline distance - half widths; arcs/teardrops/pads/vias/planes excluded",
+    "segmentsAnalyzed": 2425,
+    "nearestDistributionMaxGapMm": 1.0,
+    "minTrackEdgeGapMm": 0.15239,
+    "pairCountsAtOrBelowMm": {
+      "0.0": 0,
+      "0.1": 0,
+      "0.127": 0,
+      "0.15": 0,
+      "0.1524": 13,
+      "0.16": 21,
+      "0.2": 160,
+      "0.25": 442,
+      "0.3": 950,
+      "0.4": 2371,
+      "0.5": 3219
+    },
+    "nearestTrackCountsAtOrBelowMm": {
+      "0.1524": 16,
+      "0.16": 25,
+      "0.2": 180,
+      "0.25": 466,
+      "0.3": 871,
+      "0.4": 1550,
+      "0.5": 1794,
+      "1.0": 2218
+    },
+    "segmentsWithNearestAtOrBelow1mm": 2218,
+    "closestPairs": [
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "LCD_R5",
+          "LCD_R4"
+        ],
+        "ids": [
+          "e9042",
+          "e9135"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1397,
+          0.1397
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "LCD_R5",
+          "LCD_R4"
+        ],
+        "ids": [
+          "e9043",
+          "e9135"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1397,
+          0.1397
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "EXMC_D2",
+          "EXMC_D3"
+        ],
+        "ids": [
+          "e5520",
+          "e5529"
+        ],
+        "layer": 1,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "EXMC_D2",
+          "EXMC_D3"
+        ],
+        "ids": [
+          "e5520",
+          "e5530"
+        ],
+        "layer": 1,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "LCD_R5",
+          "LCD_R4"
+        ],
+        "ids": [
+          "e9122",
+          "e9133"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1397,
+          0.1397
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "LCD_R5",
+          "LCD_R4"
+        ],
+        "ids": [
+          "e9123",
+          "e9133"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1397,
+          0.1397
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "LCD_R4",
+          "LCD_R5"
+        ],
+        "ids": [
+          "e244",
+          "e9122"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1397,
+          0.1397
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "EXMC_D15",
+          "EXMC_D0"
+        ],
+        "ids": [
+          "e4197",
+          "e4659"
+        ],
+        "layer": 1,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "EXMC_D15",
+          "EXMC_D0"
+        ],
+        "ids": [
+          "e4197",
+          "e4737"
+        ],
+        "layer": 1,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "EXMC_D15",
+          "EXMC_D0"
+        ],
+        "ids": [
+          "e4197",
+          "e4741"
+        ],
+        "layer": 1,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "LCD_R5",
+          "LCD_R4"
+        ],
+        "ids": [
+          "e243",
+          "e244"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1397,
+          0.1397
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "LCD_R5",
+          "LCD_R4"
+        ],
+        "ids": [
+          "e243",
+          "e9133"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1397,
+          0.1397
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "LCD_R5",
+          "LCD_R4"
+        ],
+        "ids": [
+          "e243",
+          "e9406"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1397,
+          0.1397
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "EXMC_D2",
+          "EXMC_D3"
+        ],
+        "ids": [
+          "e5519",
+          "e5529"
+        ],
+        "layer": 1,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1524,
+        "nets": [
+          "LCD_R5",
+          "LCD_R4"
+        ],
+        "ids": [
+          "e9123",
+          "e9135"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1397,
+          0.1397
+        ]
+      },
+      {
+        "gapMm": 0.1558,
+        "nets": [
+          "LCD_G7",
+          "LCD_G3"
+        ],
+        "ids": [
+          "e2672",
+          "e7371"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1558,
+        "nets": [
+          "LCD_G7",
+          "LCD_G3"
+        ],
+        "ids": [
+          "e2674",
+          "e7371"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1558,
+        "nets": [
+          "LCD_G7",
+          "LCD_G3"
+        ],
+        "ids": [
+          "e2674",
+          "e7373"
+        ],
+        "layer": 2,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1568,
+        "nets": [
+          "PE6",
+          "PE5"
+        ],
+        "ids": [
+          "e2770",
+          "e2772"
+        ],
+        "layer": 1,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      },
+      {
+        "gapMm": 0.1568,
+        "nets": [
+          "PE6",
+          "PE5"
+        ],
+        "ids": [
+          "e2770",
+          "e2782"
+        ],
+        "layer": 1,
+        "widthsMm": [
+          0.1524,
+          0.1524
+        ]
+      }
+    ],
+    "gapAtExactly1524umPairs": 15,
+    "topBottomDifferentNetStraightCrossings": 1600,
+    "topBottomDifferentNetUniquePairs": 1272
+  }
+}

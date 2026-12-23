@@ -1,0 +1,73 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 12,
+   "arcs": 8,
+   "vias": 2
+  },
+  "preserved": {
+   "lines": 166,
+   "arcs": 77,
+   "vias": 34
+  },
+  "vias": [
+   {
+    "net": "IO1",
+    "x": 19.5,
+    "y": 40.6,
+    "id": "c9529f18d5faeede"
+   },
+   {
+    "net": "IO0",
+    "x": 18.2,
+    "y": 39.1,
+    "id": "b9af4e85de0ff7b9"
+   }
+  ],
+  "created": [
+   {
+    "net": "IO1",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 2,
+    "arcs": 1,
+    "note": "U1.17 Top left then bend south to viaIO1"
+   },
+   {
+    "net": "IO1",
+    "layer": 15,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "Inner1 L2 west above IO6 lane to x3.0, down left of J2 pads, east into J2.6 TH"
+   },
+   {
+    "net": "IO0",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 2,
+    "arcs": 1,
+    "note": "U1.18 Top left then bend south to viaIO0 at y39.1, below IO6 L2 lane"
+   },
+   {
+    "net": "IO0",
+    "layer": 15,
+    "w": 0.2,
+    "lines": 5,
+    "arcs": 4,
+    "note": "Inner1 L2 x16.2 down below EN via, west y19.5, up x6.8 then J2.5 TH"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 178,
+   "arcs": 85,
+   "vias": 36
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 8524
+}

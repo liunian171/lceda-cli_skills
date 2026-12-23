@@ -1,0 +1,3 @@
+{"type":"DOCHEAD","ticket":4176}||{"docType":"SCH","client":"ff4a1ae3dac6517f","uuid":"d5a1095b2bb096d0","updateTime":1797274725320,"version":"1797274725320","editVersion":"4.1.128","user":{"uuid":"5dfafee35c5745c38792b26fb6191e2f","username":"liunian171","nickname":"流年171"}}|
+{"type":"META","ticket":6,"id":"META"}||{"title":"Schematic1_1","source":"","board":"","zIndex":null}|
+{"type":"DELETE_DOC","ticket":4176,"id":"DELETE_DOC"}||{"isDelete":true}

@@ -1,0 +1,97 @@
+{
+ "ok": true,
+ "value": {
+  "modified": [
+   {
+    "id": "b26ead0460925706",
+    "name": "GND_INNER1_L150",
+    "silos": false
+   },
+   {
+    "id": "290b1af6d6b6938e",
+    "name": "GND_TOP_L150",
+    "silos": false
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "name": "GND_BOTTOM_L150",
+    "silos": false
+   }
+  ],
+  "before": [
+   {
+    "id": "b26ead0460925706",
+    "name": "GND_INNER1_L150",
+    "layer": 15,
+    "net": "GND",
+    "silos": true,
+    "fills": 3
+   },
+   {
+    "id": "290b1af6d6b6938e",
+    "name": "GND_TOP_L150",
+    "layer": 1,
+    "net": "GND",
+    "silos": true,
+    "fills": 3
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "name": "GND_BOTTOM_L150",
+    "layer": 2,
+    "net": "GND",
+    "silos": true,
+    "fills": 3
+   },
+   {
+    "id": "1d48df2f0dcda8fe",
+    "name": "POUR1",
+    "layer": 16,
+    "net": "GND",
+    "silos": false,
+    "fills": 22
+   }
+  ],
+  "after": [
+   {
+    "id": "b26ead0460925706",
+    "name": "GND_INNER1_L150",
+    "layer": 15,
+    "net": "GND",
+    "silos": false,
+    "fills": null
+   },
+   {
+    "id": "290b1af6d6b6938e",
+    "name": "GND_TOP_L150",
+    "layer": 1,
+    "net": "GND",
+    "silos": false,
+    "fills": null
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "name": "GND_BOTTOM_L150",
+    "layer": 2,
+    "net": "GND",
+    "silos": false,
+    "fills": null
+   },
+   {
+    "id": "1d48df2f0dcda8fe",
+    "name": "POUR1",
+    "layer": 16,
+    "net": "GND",
+    "silos": false,
+    "fills": 22
+   }
+  ],
+  "errors": [],
+  "rebuiltLen": 1,
+  "poured": 1,
+  "saved": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 19777
+}

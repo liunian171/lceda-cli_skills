@@ -4,6 +4,8 @@
 > 来源：用户口述 5 条摆放要求（排针边距/丝印带、同功能就近、易用性可达可见、关键邻近距离、丝印不压他件焊盘）+ 实测基线；C-01~C-04 为用户逐条确认。  
 > 定位：这是**规范 + 可机判规则来源**；具体实现与验收执行记录见 §4.7、`rules/pcb-placement-rules.yaml`、`scripts/lib/pcb-preflight.js`、`design/pcb-g4a/`，流程状态见 `docs/pending-flows.md` B-24 / `docs/execution-plan.md` §29（E46）。
 
+> **丝印质量补充（2026-12-23）**：P-01/P-05/P-05b 的文档间隙、丝印带、压焊盘/钻孔/墨迹检查是必要的**可读性底线**，但不覆盖字号层级、方向/底层正读、引脚标签按脚距行对齐、品牌/版本区、功能标签视觉居中、隐藏位号需装配补偿。通用细则与梁山派实测见 [`pcb-silkscreen-and-via-layout.md`](pcb-silkscreen-and-via-layout.md)。另：`pcb-snapshot-probe`/`estimateTextBox` 的估算框不完整建模底层镜像/非等宽字形，底层需底视渲染/gerber/实物验证；P-05 为估算不替代真实丝印 DFM。
+
 ---
 
 ## 0. 为什么需要这一层
@@ -693,3 +695,12 @@ waivers:
 - `align-l119-apply.json`：首跑只改 R9/F1，保存成功；再次运行 `changes:[]` 幂等，`before={lines:0,arcs:0,vias:0,pours:0,strings:0}`。保存→重开后 `layout-final-align.json`：36件全Top，R3/R4/R9 实际中心 x 全为 **23.9497mm**，F1/D7 实际中心 y 为 **24.35095 / 24.351mm**（差0.00005mm）。
 - `layout-final-align-preflight.json`：`ok:true, errors:0`，两个 P-09 组均 `P09_COMPONENT_AXIS_ALIGNED`，P-04 仍17/17；25条 WARN 均 P-02/P-03非电学非净距。`layout-final-align-interface.json` 630/630 绿；`layout-final-align-silk.json` 跨器件丝印↔焊盘21156对、丝印↔丝印7对全绿；丝印↔钻孔0 ERROR/4 WARN仅J1自身库；顶层异器件最小焊盘间隙0.2019mm。
 - `layout-final-align-drc.json`：只有125未布线Connection Error，0走线/0过孔/0铺铜/0板级文字；**不是 DRC0，未进入布线阶段**。Node预检 PASS；Python 17 tests OK。
+
+---
+
+## 16. P-10 相邻元件焊盘近轴候选对齐（通用化）
+
+- 当两个元件放置方向相同（rotation 取模归一后一致；相反朝向不自动候选）且相邻焊盘在 X 或 Y 方向非常接近时，先评估能否沿该轴对齐。经验候选阈值约 1.0 mm，另轴超过阈值，按项目密度/板厂调整。
+- 对齐前先核对板边/keepout、本体/焊盘/丝印/钻孔净距、电气邻近与热/可测试性；主要器件/结构/接口锚点不得随意移动；不同网不得为对齐改网表。
+- 对齐后必须重布受影响网络、同步移动对应位号丝印、重建铺铜，并重跑原生 DRC、几何与丝印/位号审计；不能为对齐制造硬角或间隙违规。
+- 通用机判：`scripts/audit/pcb-pad-axis-alignment-audit.py`（同向同网近轴候选 WARN、声明对齐组偏差 ERROR、反向朝向排除）；`--expect REF1:REF2:x|y` 可声明已对齐组。机械摘要见 `docs/pcb-general-practices.md` §6，项目实例见 `docs/pcb-actual-routing-lessons-L120-L150.md` §11。

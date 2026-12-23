@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "saved": true,
+  "deleted": [
+   "49e8c935a53f5485",
+   "2397b02dc241cc7e"
+  ],
+  "remaining": 0
+ },
+ "logs": [],
+ "durationMs": 5132
+}

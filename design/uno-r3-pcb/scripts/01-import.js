@@ -1,0 +1,28 @@
+/** UNO R3 PCB step 1: guarded schematic-to-PCB import on the dedicated working copy only. */
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const out={stage:'init',ok:false,wrote:false,saved:false};
+const args=(typeof __CLI__!=='undefined'&&__CLI__.args)||{};
+const pi=await eda.dmt_Project.getCurrentProjectInfo();
+if(args.projectId&&String(pi.uuid)!==String(args.projectId)) throw new Error('PROJECT_MISMATCH '+pi.uuid);
+out.project={uuid:pi.uuid,name:pi.friendlyName};
+const pcbs=await eda.dmt_Pcb.getAllPcbsInfo();
+if(pcbs.length!==1) throw new Error('EXPECTED_ONE_PCB got '+pcbs.length);
+const tab=await eda.dmt_EditorControl.openDocument(pcbs[0].uuid);
+const ready=await eda.dmt_EditorControl.waitForDocumentReady(tab,30000);
+const act=await eda.dmt_EditorControl.activateDocument(tab); await sleep(1000);
+const cur=await eda.dmt_SelectControl.getCurrentDocumentInfo();
+if(cur.documentType!==3||String(cur.uuid)!==String(pcbs[0].uuid)) throw new Error('NOT_ACTIVE_PCB');
+out.pcb={name:pcbs[0].name,uuid:pcbs[0].uuid,ready,act};
+const before=await eda.pcb_PrimitiveComponent.getAll();
+if(before.length!==0) throw new Error('PCB_NOT_EMPTY_COMPONENTS '+before.length);
+out.before={components:0,layers:(await eda.pcb_Layer.getAllLayers()).filter(l=>l.type==='SIGNAL'&&l.layerStatus===1).map(l=>l.name)};
+out.importReturn=await eda.pcb_Document.importChanges(undefined,true);
+out.wrote=true; await sleep(1500);
+out.saved=await eda.pcb_Document.save(); await sleep(2000);
+const after=await eda.pcb_PrimitiveComponent.getAll();
+const pads=await eda.pcb_PrimitivePad.getAll();
+const nl=JSON.parse(await eda.pcb_Net.getNetlist());
+out.after={components:after.length,freeAndCompPads:pads.length,netlistComponents:Object.keys(nl.components||{}).length,netlistNets:Array.isArray(nl.netlist)?nl.netlist.length:Object.keys(nl.nets||{}).length,netlistKeys:Object.keys(nl)};
+const layers=(await eda.pcb_Layer.getAllLayers()).filter(l=>l.type==='SIGNAL'&&l.layerStatus===1); out.layers=layers.map(l=>({id:l.id,name:l.name}));
+const st=await eda.pcb_Layer.getStackup(); out.stackup={unit:st.unit,totalThickness:st.totalThickness,layers:(st.layers||[]).map(l=>({layerId:l.layerId,name:l.layerName,thickness:l.thickness}))};
+out.ok=out.saved===true&&after.length>0; out.stage=out.ok?'done':'postcheck'; return out;

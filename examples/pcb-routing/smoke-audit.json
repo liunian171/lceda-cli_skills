@@ -1,0 +1,81 @@
+{
+ "schema": "lceda-pcb-routing-policy-audit-v1",
+ "ok": true,
+ "verdict": "PASS",
+ "policy": {
+  "name": "smoke-example",
+  "schema": "lceda-pcb-routing-policy-v1",
+  "scope": "project_example"
+ },
+ "counts": {
+  "errors": 0,
+  "warnings": 0,
+  "infos": 0,
+  "waived": 0,
+  "errors_by_code": {},
+  "warnings_by_code": {}
+ },
+ "summary": {
+  "netsRouted": 2,
+  "netRules": 5,
+  "lines": 2,
+  "arcs": 0,
+  "vias": 1,
+  "pours": 1,
+  "pads": 0,
+  "bottomComponentRefs": [],
+  "viaInPad": 0,
+  "drcState": "passed",
+  "stackupTotalMm": 1.6,
+  "testPointsMissing": []
+ },
+ "errors": [],
+ "warnings": [],
+ "infos": [],
+ "waived": [],
+ "nets": {
+  "GND": {
+   "class": null,
+   "lines": 1,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 2.0,
+   "filledPourLayers": [
+    "15"
+   ]
+  },
+  "SIG": {
+   "class": "signal",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 2.0,
+   "filledPourLayers": []
+  }
+ },
+ "checks": {
+  "viaInPad": {
+   "mode": "allow",
+   "inPad": [],
+   "checked": false
+  },
+  "testPoints": {
+   "required": 1,
+   "presentNets": [
+    "VIN_SENSE"
+   ]
+  }
+ }
+}

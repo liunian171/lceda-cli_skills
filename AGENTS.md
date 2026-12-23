@@ -239,6 +239,12 @@
    - **L-118 增补断言落地（2026-12-23）**：`assertCapPowerFlagSharing`、`assertCrystalLoadLayout` 已在 `scripts/lib/preflight.js` 导出并由 `scripts/lib/preflight.test.cjs` 覆盖（`node scripts/lib/preflight.test.cjs` PASS）；两规则只针对局部电源电容与晶振簇，尚未接入 generator 模板/Python 镜像。L-118 对 UNO R3 的 C10/C7 旗标合并与晶振重画已完成并真实落盘：`design/uno-improve/L118-wiring-norms-report.md`、`scripts/build/uno-l118-apply.js`、`evidence/l118-*`；E48/B-27 已关闭。
    - **L-119 增补断言落地（2026-12-23）**：`assertCapBetweenIdentifierAndPin` 已在 `scripts/lib/preflight.js` 导出并由 `scripts/lib/preflight.test.cjs` 正反测试覆盖（C10/U1.4/Y1/C12 正反例；`node scripts/lib/preflight.test.cjs` PASS）；尚未接入 generator 模板/Python 镜像。L-119 对 P1 C10/C1、P2 C7/C12（并将整个 c1 电路右移 30 保持框居中）、P3 C3/C4/C9/C2 的顺序整改已完成并真实 live 落盘：`design/uno-improve/L119-routing-order-report.md`、`scripts/build/uno-l119-apply.js`、`evidence/l119-*`；`l119-issue-findings.json` capOrder 全 0，仅 P1 J1 pin-hull 代理已知假阳性 1 条。
 
+24. **原理图现状认知规范：先读活页结构化摘要，不直接读原始原理图文件（2026-12-23 L-163）**：
+   - **标准入口**：只读/改动前先运行 `lceda-pro invoke --session <sid> --timeout 180000 --code-file scripts/audit/schematic-brief.js --args '{"detail":false}' > design/<project>-schematic-brief.json`；它自动发现当前 Schematic 所有页，逐页读取并恢复原激活页，输出 `schema:"schematic-brief/v1"`：`project`、`pageOrder`、`netMap`（来自 `sch_Netlist.getNetlist()`，net → `位号.引脚`）、每页 `counts`、`components`（位号/值/name/world x,y/rot + 每脚 pinNumber/pinName/world坐标/NC）、`netflags`、`drc{total,byType,items}`、`notes`；`detail:true` 额外给 `wireGroups`（活 API `getDocumentSource('active')` 的源 LINE 真几何+Name 标签）、`frames`、`labels`。**先摘要，再决定是否打开细节；不要靠旧快照或猜当前图。**
+   - **答案口径/准确度层级**：活工程 API 结构化摘要（`schematic-brief` + `netMap` + DRC）＞ 活工程源 LINE/专用审计（`wire-audit.js`、`wire-graph-audit.js`、`check-coincide.js`、`preflight.js`）＞ 已存 `design/snapshots/*.json` 历史基线（仅用于对比，不得冒充当前）＞ 直接解析原始 `.esch2`（只作备份/哈希/`format validate --lenient`/Git diff 辅助，不作现状唯一依据）。`wire.getAll().line` 对分支组是伪几何，几何结论必须用源 LINE；视觉可读性用 `renderRegion`，不能用会冻结旧帧的 `getCurrentRenderedAreaImage`；设计需求/选型理由看 `design/` 报告/requirements/执行表，不把推断当图上事实。
+   - **为什么不直接读 `.eprj3/.esch2`**：原始文件是 EDA 内部序列化（本地工程含 path/UUID 绑定、目录可能残留非活动 `.esch2`、导线方向/自动隐藏 Name 等落盘表示），直接解析易把非活动文件/旧缓存/自动名当事实；跨路径复制 `.esch2` 甚至会页面加载失败（P105）。需要真实几何时经活 API `getDocumentSource` 取当前活动页源 LINE，不绕过 EDA 解析磁盘文件。
+   - **写前写后**：写前 `schematic-brief` + `snapshot.js` 存基线；写后重新 `schematic-brief` + 完整验收链，逐键 diff `netMap`。摘要只解决“先看懂当前图”，不替代 wire-audit/graph/coincide/round-accept/preflight/renderRegion 目检；`invoke ok:true`/`drc.total=0`/计数一致不是完成。完整方法见 `SKILL.md`“原理图现状认知规范”与 `docs/cli-playbook.md` P110。
+
 ---
 
 ## 五、文档地图
@@ -402,3 +408,5 @@ DRC 0 项（原 1 warn：USB2/3/4 的 10 个 SHELL 悬空脚已按用户决定�
 ### 七.3 一句话
 
 **先读清单再动手；一个改动一个脚本；用户一开口就停手；草稿不留痕；反思要变成规则。**
+
+- **R7（2026-12-23 L-133，用户明确）**：禁止“无病呻吟式”汇报。已经明确知道下一步要做什么时，直接调用工具执行；不得在未尝试/未产出时用大段“我需要如何搜索、我不会假称完成、当前仍无进展”占位。汇报只列已落盘/已验证结果、真实失败的原生证据及回滚、下一步正在做的单一动作；不得拿过期计数反复复述为现状。

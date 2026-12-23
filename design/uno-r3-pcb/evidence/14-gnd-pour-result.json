@@ -1,0 +1,39 @@
+{
+ "ok": true,
+ "value": {
+  "stage": "done",
+  "ok": true,
+  "errors": [
+   "created 259bb5d8c6b08876 layer 1",
+   "created 003ba300b8ebb916 layer 2"
+  ],
+  "existingPourCount": 0,
+  "save1": true,
+  "rebuildReturned": 2,
+  "pouredCount": 2,
+  "pours": [
+   {
+    "id": "259bb5d8c6b08876",
+    "layer": 1,
+    "net": "GND",
+    "name": "GND_TOP",
+    "method": "solid",
+    "silos": false,
+    "fills": 91
+   },
+   {
+    "id": "003ba300b8ebb916",
+    "layer": 2,
+    "net": "GND",
+    "name": "GND_BOTTOM",
+    "method": "solid",
+    "silos": false,
+    "fills": 35
+   }
+  ],
+  "save2": true,
+  "pouredCountAfterSave": 2
+ },
+ "logs": [],
+ "durationMs": 16889
+}

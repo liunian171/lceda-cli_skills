@@ -4,18 +4,38 @@
 
 > 赛事硬性要求：GitHub 公开仓库、中文 README + 目标验收表、从启动起保留真实连续 commit/PR、至少 3 个可运行测试案例、演示视频。本仓库按此持续记录。
 
-## 当前状态（2026-12-20，L-075）
+## 当前状态（2026-12-23：原理图流水线 + PCB 通用路由能力扩展）
 
 | 项 | 状态 |
 |---|---|
 | 活动工程 | UNO R3 最小系统板本地 `.eprj3` 副本（B机 `304c5d4a…`）；4 图页，38 网络 / 137 连接，四页 DRC 0 |
-| 原理图 | E30/E31/E32/E34/E35/E27/E36 已完成；P1/P2/P3 布局、标签、属性已收口；只有原理图，无 PCB |
-| 通用流水线 | **E38 已完成离线工具链**：7 个 schema、需求→选型、选型→布线、簇→页、簇级 EDA 生成器、端到端编排 |
-| 测试 | `tests/` 6 个测试脚本，合计 282 个 unittest（含 Node mock EDA）；全部通过 |
+| 原理图 | UNO R3：E30/E31/E32/E34/E35/E27/E36 已完成；P1/P2/P3 布局、标签、属性已收口，只有原理图。另：ESP32-C3/电源分析仪已有 PCB 证据，不能把 UNO R3 状态当全仓库状态 |
+| 通用流水线 | **E38 已完成离线工具链**：原理图流水线 7 个 schema（另增 `pcb-routing-policy.schema.json`）、需求→选型、选型→布线、簇→页、簇级 EDA 生成器、端到端编排 |
+| 测试 | `tests/` 9 个 Python 测试脚本；当前全量 339 例中 337 通过，2 例为未改动的既有原理图 `test_cluster_generator` 断言（生成产物 stale / L-079 静态镜像期望与现实现差异），待原负责人处理；路由策略 `test_pcb_routing_policy` 20/20、含摆放/旧几何在内 PCB 定向回归 42/42、Node `pcb-preflight.test.cjs` PASS |
 | 复用模块库 | 按用户要求延后；设计参考见 [docs/reusable-module-design.md](docs/reusable-module-design.md) |
-| 未完成 | E37 USB 拓展坞副本试点、真实 EDA 写入验收、E29/E28/E26/E23/E20/E24/E21、PCB/BOM/制造文件/视频等 |
+| 未完成 | E37 USB 拓展坞副本试点、真实 EDA 写入验收、E29/E28/E26/E23/E20/E24/E21、BOM/制造文件/视频等；ESP32-C3 PCB 仍在布线中（具体以 `design/esp32c3-pcb-final/` 最新证据为准） |
+| PCB 通用能力 | `docs/pcb-routing-policy.md`（通用路由/铺铜/多网分割平面/过孔/测试点/验收）+ `docs/pcb-domain-guidance.md`（特定方向简报）+ `rules/pcb-routing-policy.yaml` + 离线审计器 `scripts/audit/pcb-routing-policy-audit.py`（20 例单测）；梁山派复盘补充蛇形等长弧/显式泪滴/近同址重复过孔与导入参考板完整性检查 |
 
 > 说明：`cluster_generator.py` 生成的 apply JS 尚未在真实 `lceda-pro` 会话执行，只有离线 mock EDA 状态机测试；任何真实落盘前必须在副本上走 `snapshot → apply → 回读 → DRC → gate`。
+
+## PCB 模式入口
+
+PCB 工作不再只依赖 ESP32-C3 的紧凑 USB 规则：先按 `rules/pcb-routing-policy.yaml` 建**项目 policy**，再按 `docs/pcb-routing-policy.md` 的流程布线与回读；大电流/精密模拟/开关电源/RF 高速等按 `docs/pcb-domain-guidance.md` 做专项复核。旧 `rules/pcb-routing-rules.yaml` 作为 ESP32-C3 历史/战术规则保留，其固定半径、层角色、单双面决策不是通用默认。
+
+```bash
+# 合成 PASS 示例
+python scripts/audit/pcb-routing-policy-audit.py \
+  --geometry examples/pcb-routing/smoke-geometry.json \
+  --policy examples/pcb-routing/smoke-policy.yaml \
+  --out examples/pcb-routing/smoke-audit.json
+
+# 新增测试
+python -m unittest tests.test_pcb_routing_policy
+```
+
+电源分析仪的复盘证据与 worked-example 在 [`design/power-analyzer-pcb-review/`](design/power-analyzer-pcb-review/REPORT.md) 和 [`examples/pcb-routing/`](examples/pcb-routing/README.md)。
+梁山派开发板的复盘在 [`design/liangshan-pi-pcb-review/REPORT.md`](design/liangshan-pi-pcb-review/REPORT.md)：重点参考其四层地/分割电源平面、QFP+SDRAM 双面叠放、无盘中孔 dog-bone 扇出、蛇形弧/显式泪滴，同时注意该导入副本原生 DRC 实际 failed 16（重复过孔/平面间距/网表 mismatch），只作布局风格参考。
+丝印（字号/线宽/方向/相对位置/隐藏位号）与过孔—焊盘扇出位置规范单列在 [`docs/pcb-silkscreen-and-via-layout.md`](docs/pcb-silkscreen-and-via-layout.md)，专项实测见 [`design/liangshan-pi-pcb-review/SILK-VIA-REPORT.md`](design/liangshan-pi-pcb-review/SILK-VIA-REPORT.md)。
 
 ## 快速开始
 

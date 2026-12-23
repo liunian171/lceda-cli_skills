@@ -1,0 +1,2090 @@
+{
+ "ok": true,
+ "value": {
+  "state": "failed",
+  "total": 88,
+  "count": 88,
+  "errors": [
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 243.7003,
+     "y": 1340.5508499999999
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "VBUS_IN",
+     "layer": 1,
+     "x1": 251.9685,
+     "y1": 1346.4567,
+     "x2": 196.8504,
+     "y2": 1346.4567,
+     "w": 15.748
+    },
+    "obj2": {
+     "kind": "pad",
+     "ref": "J1",
+     "n": "B8",
+     "net": "",
+     "x": 266.3,
+     "y": 1328.7
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err186"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 960.8268,
+     "y": 1683.9564999999998
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "RESET",
+     "layer": 1,
+     "x1": 1527.5591,
+     "y1": 1685.0394000000001,
+     "x2": 929.1339,
+     "y2": 1685.0394000000001,
+     "w": 7.874
+    },
+    "obj2": {
+     "kind": "pad",
+     "ref": "U2",
+     "n": "11",
+     "net": "",
+     "x": 960.8,
+     "y": 1648.5
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err187"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1010.8268,
+     "y": 1683.9564999999998
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "RESET",
+     "layer": 1,
+     "x1": 1527.5591,
+     "y1": 1685.0394000000001,
+     "x2": 929.1339,
+     "y2": 1685.0394000000001,
+     "w": 7.874
+    },
+    "obj2": {
+     "kind": "pad",
+     "ref": "U2",
+     "n": "10",
+     "net": "",
+     "x": 1010.8,
+     "y": 1648.5
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err188"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1060.8268,
+     "y": 1683.9564999999998
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "RESET",
+     "layer": 1,
+     "x1": 1527.5591,
+     "y1": 1685.0394000000001,
+     "x2": 929.1339,
+     "y2": 1685.0394000000001,
+     "w": 7.874
+    },
+    "obj2": {
+     "kind": "pad",
+     "ref": "U2",
+     "n": "9",
+     "net": "",
+     "x": 1060.8,
+     "y": 1648.5
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err189"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1675.8755933469877,
+     "y": 1212.5984
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D11",
+     "layer": 1,
+     "x1": 1622.0472,
+     "y1": 1212.5984,
+     "x2": 2039.3701,
+     "y2": 1212.5984,
+     "w": 7.874
+    },
+    "obj2": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "22",
+     "net": "",
+     "x": 1707.4,
+     "y": 1208.7
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err190"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1732.2835,
+     "y": 1118.1102
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "AREF",
+     "layer": 1,
+     "x1": 1732.2835,
+     "y1": 1141.7323,
+     "x2": 1732.2835,
+     "y2": 1118.1102,
+     "w": 7.874
+    },
+    "obj2": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "19",
+     "net": "",
+     "x": 1707.4,
+     "y": 1114.2
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err191"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1700.7873999999997,
+     "y": 1110.2362
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "+5V",
+     "layer": 1,
+     "x1": 1700.7873999999997,
+     "y1": 1110.2362,
+     "x2": 1700.7873999999997,
+     "y2": 1086.6142,
+     "w": 15.748
+    },
+    "obj2": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "19",
+     "net": "",
+     "x": 1707.4,
+     "y": 1114.2
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err192"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1721.5467605303102,
+     "y": 1123.0318000000002
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "19",
+     "net": "",
+     "x": 1707.4,
+     "y": 1114.2
+    },
+    "obj2": {
+     "kind": "via",
+     "net": "AREF",
+     "x": 1732.2835,
+     "y": 1118.1102
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err193"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1,
+     12
+    ],
+    "pos": {
+     "x": 1738.189,
+     "y": 1118.1102
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "19",
+     "net": "",
+     "x": 1707.4,
+     "y": 1114.2
+    },
+    "obj2": {
+     "kind": "via",
+     "net": "AREF",
+     "x": 1732.2835,
+     "y": 1118.1102
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err194"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1875.98475,
+     "y": 1133.8583
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C2",
+     "n": "2",
+     "net": "GND",
+     "x": 1858.3,
+     "y": 1145.7
+    },
+    "obj2": {
+     "kind": "via",
+     "net": "AREF",
+     "x": 1889.7638000000002,
+     "y": 1133.8583
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err195"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1712.5983999999996,
+     "y": 1110.2362
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "19",
+     "net": "",
+     "x": 1707.4,
+     "y": 1114.2
+    },
+    "obj2": {
+     "kind": "via",
+     "net": "+5V",
+     "x": 1700.7873999999997,
+     "y": 1110.2362
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err196"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1,
+     12
+    ],
+    "pos": {
+     "x": 1706.6929,
+     "y": 1110.2362
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "19",
+     "net": "",
+     "x": 1707.4,
+     "y": 1114.2
+    },
+    "obj2": {
+     "kind": "via",
+     "net": "+5V",
+     "x": 1700.7873999999997,
+     "y": 1110.2362
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err197"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 705.9453590809371,
+     "y": 1458.686821971039
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U2",
+     "n": "1",
+     "net": "GND",
+     "x": 710.8,
+     "y": 1422.3
+    },
+    "obj2": {
+     "kind": "via",
+     "net": "+5V",
+     "x": 700.7874000000002,
+     "y": 1472.4409
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err198"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1,
+     12
+    ],
+    "pos": {
+     "x": 224.9983,
+     "y": 1162.2439
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "VBUS_IN",
+     "layer": 1,
+     "x1": 196.8504,
+     "y1": 1165.3543,
+     "x2": 251.9685,
+     "y2": 1165.3543,
+     "w": 15.748
+    },
+    "obj2": {
+     "kind": "unknown",
+     "id": "550d289faf26d680e55"
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err199"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1,
+     12
+    ],
+    "pos": {
+     "x": 224.99830000000003,
+     "y": 1354.7640999999999
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "VBUS_IN",
+     "layer": 1,
+     "x1": 251.9685,
+     "y1": 1346.4567,
+     "x2": 196.8504,
+     "y2": 1346.4567,
+     "w": 15.748
+    },
+    "obj2": {
+     "kind": "unknown",
+     "id": "550d289faf26d680e56"
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err200"
+   },
+   {
+    "rule": "copperThickness1oz",
+    "type": "Safe Spacing",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1908.908407456038,
+     "y": 1832.9525571539516
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J3",
+     "n": "5",
+     "net": "A4",
+     "x": 1916.9,
+     "y": 1866.1
+    },
+    "obj2": {
+     "kind": "via",
+     "net": "A1",
+     "x": 1905.5117999999998,
+     "y": 1818.8976
+    },
+    "exp": "copperThickness1oz",
+    "globalIndex": "err201"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 498.0308999999997,
+     "y": 1589.8781
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U5",
+     "n": "4",
+     "net": "GND",
+     "x": 498,
+     "y": 1589.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err202"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 472.4409,
+     "y": 1589.8781
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U5",
+     "n": "5",
+     "net": "GND",
+     "x": 472.4,
+     "y": 1589.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err203"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 266.3382999999999,
+     "y": 1385.8265000000001
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J1",
+     "n": "A1B12",
+     "net": "GND",
+     "x": 266.3,
+     "y": 1385.8
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err204"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 244.67829999999992,
+     "y": 1429.9225000000001
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J1",
+     "n": "1",
+     "net": "GND",
+     "x": 244.7,
+     "y": 1429.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err205"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 266.3382999999999,
+     "y": 1133.8585000000003
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J1",
+     "n": "B1A12",
+     "net": "GND",
+     "x": 266.3,
+     "y": 1133.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err206"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 244.67829999999978,
+     "y": 1089.7624999999998
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J1",
+     "n": "2",
+     "net": "GND",
+     "x": 244.7,
+     "y": 1089.8
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err207"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1363.4331000000002,
+     "y": 1145.6692999999993
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "5",
+     "net": "GND",
+     "x": 1363.4,
+     "y": 1145.7
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err208"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1363.4331000000002,
+     "y": 1208.6612999999988
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "3",
+     "net": "GND",
+     "x": 1363.4,
+     "y": 1208.7
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err209"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1858.2686999999999,
+     "y": 1145.6693
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C2",
+     "n": "2",
+     "net": "GND",
+     "x": 1858.3,
+     "y": 1145.7
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err210"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1858.2686999999999,
+     "y": 1082.6772000000003
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C9",
+     "n": "2",
+     "net": "GND",
+     "x": 1858.3,
+     "y": 1082.7
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err211"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 472.4409,
+     "y": 1520.3581
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U5",
+     "n": "2",
+     "net": "GND",
+     "x": 472.4,
+     "y": 1520.4
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err212"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 649.6062000000002,
+     "y": 1692.9134
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C6",
+     "n": "2",
+     "net": "GND",
+     "x": 649.6,
+     "y": 1692.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err213"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 649.6071999999999,
+     "y": 1622.0472
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C11",
+     "n": "2",
+     "net": "GND",
+     "x": 649.6,
+     "y": 1622
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err214"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 440.9458,
+     "y": 1370.0787
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C10",
+     "n": "2",
+     "net": "GND",
+     "x": 440.9,
+     "y": 1370.1
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err215"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 403.67570000000006,
+     "y": 1309.0551
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "R3",
+     "n": "2",
+     "net": "GND",
+     "x": 403.7,
+     "y": 1309.1
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err216"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1850.3938999999996,
+     "y": 1541.3432000000003
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "SW1",
+     "n": "3",
+     "net": "GND",
+     "x": 1850.4,
+     "y": 1541.3
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err217"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1783.4644999999998,
+     "y": 1574.8031
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C7",
+     "n": "2",
+     "net": "GND",
+     "x": 1783.5,
+     "y": 1574.8
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err218"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 608.2281999999997,
+     "y": 803.1545999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "LED1",
+     "n": "1",
+     "net": "GND",
+     "x": 608.2,
+     "y": 803.2
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err219"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 608.3071999999992,
+     "y": 716.5354
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "LED2",
+     "n": "2",
+     "net": "GND",
+     "x": 608.3,
+     "y": 716.5
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err220"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 919.2952999999989,
+     "y": 1866.1407
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J2",
+     "n": "7",
+     "net": "GND",
+     "x": 919.3,
+     "y": 1866.1
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err221"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 819.2952999999989,
+     "y": 1866.1407
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J2",
+     "n": "6",
+     "net": "GND",
+     "x": 819.3,
+     "y": 1866.1
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err222"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 403.67570000000006,
+     "y": 1190.9448999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "R4",
+     "n": "2",
+     "net": "GND",
+     "x": 403.7,
+     "y": 1190.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err223"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1244.0934999999997,
+     "y": 1177.1654
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C8",
+     "n": "2",
+     "net": "GND",
+     "x": 1244.1,
+     "y": 1177.2
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err224"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 710.8268,
+     "y": 1422.3431
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U2",
+     "n": "1",
+     "net": "GND",
+     "x": 710.8,
+     "y": 1422.3
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err225"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 834.6465999999999,
+     "y": 1338.5827
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C1",
+     "n": "2",
+     "net": "GND",
+     "x": 834.6,
+     "y": 1338.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err226"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1707.4331000000002,
+     "y": 1177.1652999999992
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U1",
+     "n": "21",
+     "net": "GND",
+     "x": 1707.4,
+     "y": 1177.2
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err227"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 80.11829999999975,
+     "y": 1429.9225000000001
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J1",
+     "n": "4",
+     "net": "GND",
+     "x": 80.1,
+     "y": 1429.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err228"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 80.11829999999975,
+     "y": 1089.7624999999998
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J1",
+     "n": "3",
+     "net": "GND",
+     "x": 80.1,
+     "y": 1089.8
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err229"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 590.5512,
+     "y": 1234.2875999999999
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "D2",
+     "n": "2",
+     "net": "GND",
+     "x": 590.6,
+     "y": 1234.3
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err230"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1031.4969999999998,
+     "y": 1279.5276000000001
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C3",
+     "n": "2",
+     "net": "GND",
+     "x": 1031.5,
+     "y": 1279.5
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err231"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1593.3049999999994,
+     "y": 1484.2531
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "U3",
+     "n": "1",
+     "net": "GND",
+     "x": 1593.3,
+     "y": 1484.3
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err232"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1614.1731,
+     "y": 1732.2835
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C12",
+     "n": "2",
+     "net": "GND",
+     "x": 1614.2,
+     "y": 1732.3
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err233"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1956.6939000000002,
+     "y": 1775.5906
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C13",
+     "n": "2",
+     "net": "GND",
+     "x": 1956.7,
+     "y": 1775.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err234"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1031.4969999999994,
+     "y": 925.1968999999999
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "C4",
+     "n": "2",
+     "net": "GND",
+     "x": 1031.5,
+     "y": 925.2
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err235"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2186.6142,
+     "y": 1368.8975999999998
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J6",
+     "n": "6",
+     "net": "GND",
+     "x": 2186.6,
+     "y": 1368.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err236"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1244.0945,
+     "y": 480.31499999999994
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "TP5",
+     "n": "1",
+     "net": "GND",
+     "x": 1244.1,
+     "y": 480.3
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err237"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2118.5039000000006,
+     "y": 212.59839999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J5",
+     "n": "7",
+     "net": "GND",
+     "x": 2118.5,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err238"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2519.6849999999995,
+     "y": 519.2913000000001
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J7",
+     "n": "1",
+     "net": "GND",
+     "x": 2519.7,
+     "y": 519.3
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err239"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     2
+    ],
+    "pos": {
+     "x": 2244.0945,
+     "y": 618.11025
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "AREF",
+     "layer": 2,
+     "x1": 2244.0945,
+     "y1": 992.126,
+     "x2": 2244.0945,
+     "y2": 244.09449999999998,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err240"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2218.5039000000006,
+     "y": 212.59839999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J5",
+     "n": "8",
+     "net": "AREF",
+     "x": 2218.5,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err241"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 2145.6693,
+     "y": 1299.2126000000003
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "RESET",
+     "layer": 1,
+     "x1": 2133.8583,
+     "y1": 1299.2126000000003,
+     "x2": 2157.4803,
+     "y2": 1299.2126000000003,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err242"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2186.6142,
+     "y": 1268.8975999999998
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J6",
+     "n": "5",
+     "net": "RESET",
+     "x": 2186.6,
+     "y": 1268.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err243"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 1811.0236,
+     "y": 1401.5748000000003
+    },
+    "obj1": {
+     "kind": "via",
+     "net": "+5V",
+     "x": 1811.0236,
+     "y": 1401.5748000000003
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err244"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 1986.6142000000002,
+     "y": 1368.8975999999998
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J6",
+     "n": "2",
+     "net": "+5V",
+     "x": 1986.6,
+     "y": 1368.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err245"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     2
+    ],
+    "pos": {
+     "x": 1787.4016000000001,
+     "y": 1629.9212499999999
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "A5",
+     "layer": 2,
+     "x1": 1787.4016000000001,
+     "y1": 1417.3228,
+     "x2": 1787.4016000000001,
+     "y2": 1842.5197,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err246"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 1816.9290999999996,
+     "y": 1866.1416999999994
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J3",
+     "n": "6",
+     "net": "A5",
+     "x": 1816.9,
+     "y": 1866.1
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err247"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     2
+    ],
+    "pos": {
+     "x": 2448.8189,
+     "y": 488.18899999999996
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "A5",
+     "layer": 2,
+     "x1": 2448.8189,
+     "y1": 732.2835,
+     "x2": 2448.8189,
+     "y2": 244.09449999999998,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err248"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2418.5039000000006,
+     "y": 212.59839999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J5",
+     "n": "10",
+     "net": "A5",
+     "x": 2418.5,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err249"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1885.8267999999998,
+     "y": 1842.5197
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "A4",
+     "layer": 1,
+     "x1": 1881.8898,
+     "y1": 1842.5197,
+     "x2": 1889.7638000000002,
+     "y2": 1842.5197,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err250"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 1916.9290999999996,
+     "y": 1866.1416999999994
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J3",
+     "n": "5",
+     "net": "A4",
+     "x": 1916.9,
+     "y": 1866.1
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err251"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     2
+    ],
+    "pos": {
+     "x": 2086.6142,
+     "y": 1901.5748000000003
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "A2",
+     "layer": 2,
+     "x1": 2086.6142,
+     "y1": 1913.3858,
+     "x2": 2086.6142,
+     "y2": 1889.7638000000002,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err252"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2116.9290999999994,
+     "y": 1866.1416999999994
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J3",
+     "n": "3",
+     "net": "A2",
+     "x": 2116.9,
+     "y": 1866.1
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err253"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 2188.9764,
+     "y": 1830.70865
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "A1",
+     "layer": 1,
+     "x1": 2188.9764,
+     "y1": 1818.8976,
+     "x2": 2188.9764,
+     "y2": 1842.5197,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err254"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2216.9290999999994,
+     "y": 1866.1416999999994
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J3",
+     "n": "2",
+     "net": "A1",
+     "x": 2216.9,
+     "y": 1866.1
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err255"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     2
+    ],
+    "pos": {
+     "x": 708.6614,
+     "y": 448.8189
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D4",
+     "layer": 2,
+     "x1": 708.6614,
+     "y1": 661.4173,
+     "x2": 708.6614,
+     "y2": 236.2205,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err256"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 679.9252999999999,
+     "y": 212.59739999999994
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J4",
+     "n": "5",
+     "net": "D4",
+     "x": 679.9,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err257"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 409.4488,
+     "y": 248.03149999999994
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D1",
+     "layer": 1,
+     "x1": 409.4488,
+     "y1": 259.8425,
+     "x2": 409.4488,
+     "y2": 236.2205,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err258"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 379.9252999999999,
+     "y": 212.59739999999994
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J4",
+     "n": "2",
+     "net": "D1",
+     "x": 379.9,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err259"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1590.5512,
+     "y": 251.96849999999998
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D9",
+     "layer": 1,
+     "x1": 1590.5512,
+     "y1": 259.8425,
+     "x2": 1590.5512,
+     "y2": 244.09449999999998,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err260"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 1618.5039000000006,
+     "y": 212.59839999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J5",
+     "n": "2",
+     "net": "D9",
+     "x": 1618.5,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err261"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1685.0394000000001,
+     "y": 259.84254999999996
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D10",
+     "layer": 1,
+     "x1": 1685.0394000000001,
+     "y1": 275.5906,
+     "x2": 1685.0394000000001,
+     "y2": 244.09449999999998,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err262"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 1718.5039000000006,
+     "y": 212.59839999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J5",
+     "n": "3",
+     "net": "D10",
+     "x": 1718.5,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err263"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 2047.2441000000003,
+     "y": 1338.5827
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D11",
+     "layer": 1,
+     "x1": 2039.3701,
+     "y1": 1338.5827,
+     "x2": 2055.1181,
+     "y2": 1338.5827,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err264"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2086.6142,
+     "y": 1368.8975999999998
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J6",
+     "n": "4",
+     "net": "D11",
+     "x": 2086.6,
+     "y": 1368.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err265"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1787.4016000000001,
+     "y": 267.71655
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D11",
+     "layer": 1,
+     "x1": 1787.4016000000001,
+     "y1": 291.3386,
+     "x2": 1787.4016000000001,
+     "y2": 244.09449999999998,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err266"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 1818.5039000000006,
+     "y": 212.59839999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J5",
+     "n": "4",
+     "net": "D11",
+     "x": 1818.5,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err267"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1952.7559,
+     "y": 629.92125
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D12",
+     "layer": 1,
+     "x1": 1952.7559,
+     "y1": 1015.748,
+     "x2": 1952.7559,
+     "y2": 244.09449999999998,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err268"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 1918.5039000000006,
+     "y": 212.59839999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J5",
+     "n": "5",
+     "net": "D12",
+     "x": 1918.5,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err269"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 1992.1260000000002,
+     "y": 720.47245
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D13",
+     "layer": 1,
+     "x1": 1992.1260000000002,
+     "y1": 1196.8504,
+     "x2": 1992.1260000000002,
+     "y2": 244.09449999999998,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err270"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2018.5039000000006,
+     "y": 212.59839999999997
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J5",
+     "n": "6",
+     "net": "D13",
+     "x": 2018.5,
+     "y": 212.6
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err271"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     1
+    ],
+    "pos": {
+     "x": 2055.1181,
+     "y": 1216.5354499999999
+    },
+    "obj1": {
+     "kind": "line",
+     "net": "D13",
+     "layer": 1,
+     "x1": 2055.1181,
+     "y1": 1196.8504,
+     "x2": 2055.1181,
+     "y2": 1236.2205,
+     "w": 7.874
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err272"
+   },
+   {
+    "rule": "Common",
+    "type": "No Connection",
+    "layerIds": [
+     12
+    ],
+    "pos": {
+     "x": 2086.6142,
+     "y": 1268.8975999999998
+    },
+    "obj1": {
+     "kind": "pad",
+     "ref": "J6",
+     "n": "3",
+     "net": "D13",
+     "x": 2086.6,
+     "y": 1268.9
+    },
+    "obj2": null,
+    "exp": "Common",
+    "globalIndex": "err273"
+   }
+  ]
+ },
+ "logs": [],
+ "durationMs": 949
+}

@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lceda-pro.local/schemas/pcb-routing-policy.schema.json",
+  "title": "lceda-pcb-routing-policy-v1 — project-level routing classes and sign-off policy",
+  "description": "Machine-readable project routing policy consumed by scripts/audit/pcb-routing-policy-audit.py. Numeric constraints are project/fab decisions, not universal constants.",
+  "type": "object",
+  "required": ["schema", "name"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema": {"const": "lceda-pcb-routing-policy-v1"},
+    "version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "minLength": 1},
+    "scope": {"type": "string", "enum": ["generic_starter", "project", "project_example", "other"]},
+    "description": {"type": "string"},
+    "defaults": {"$ref": "#/$defs/routeRule"},
+    "unclassified_nets": {"type": "string", "enum": ["ignore", "warn", "error"], "default": "ignore"},
+    "classes": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/routeRule"}
+    },
+    "nets": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/netRule"}
+    },
+    "via_in_pad": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default": {"type": "string", "enum": ["allow", "warn", "forbid", "filled_only", "allow_filled_only", "restricted"]},
+        "allow_filled": {"type": "boolean"},
+        "allowed_refs": {"type": "array", "items": {"type": "string"}},
+        "allowed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ref": {"type": "string"},
+              "pad": {"type": "string"},
+              "net": {"type": "string"},
+              "reason": {"type": "string", "minLength": 1}
+            },
+            "required": ["reason"]
+          }
+        },
+        "evidence": {"type": "string"}
+      }
+    },
+    "via_integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coincident_tolerance_mm": {"type": "number", "minimum": 0, "maximum": 0.05},
+        "min_hole_to_hole_mm": {"type": "number", "minimum": 0},
+        "note": {"type": "string"}
+      }
+    },
+    "length_tuning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "note": {"type": "string"},
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "nets", "tolerance_mm"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "nets": {"type": "array", "items": {"type": "string"}, "minItems": 2, "uniqueItems": true},
+              "tolerance_mm": {"type": "number", "minimum": 0},
+              "note": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_recorded_plan": {"type": "boolean"},
+        "plan": {"type": ["string", "null"], "enum": ["top_only", "double_sided", null]},
+        "allowed_sides": {
+          "type": "array",
+          "items": {"type": "string", "enum": ["top", "bottom"]},
+          "uniqueItems": true
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "ground": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "net": {"type": "string"},
+        "min_vias": {"type": ["integer", "null"], "minimum": 0},
+        "note": {"type": "string"}
+      }
+    },
+    "stackup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total_mm_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "number", "exclusiveMinimum": 0}
+        },
+        "required_planes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["layer"],
+            "properties": {
+              "layer": {"type": "integer"},
+              "net": {"type": ["string", "null"]},
+              "kind": {"type": "string", "enum": ["ground_plane", "power_plane", "any"]}
+            }
+          }
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "test_points": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required_nets": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "layers": {"type": "array", "items": {"type": "integer"}},
+        "require_accessible": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    },
+    "signoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_native_drc": {"type": "boolean"},
+        "allow_connection_errors": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    },
+    "waivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "reason"],
+        "properties": {
+          "code": {"type": "string"},
+          "net": {"type": "string"},
+          "reason": {"type": "string", "minLength": 1},
+          "approved_by": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bendRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "radius_ratio_min": {"type": "number", "exclusiveMinimum": 0},
+        "radius_ratio_max": {"type": "number", "exclusiveMinimum": 0},
+        "abs_min_mm": {"type": "number", "minimum": 0},
+        "abs_max_mm": {"type": "number", "minimum": 0}
+      }
+    },
+    "diagonalRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_length_mm": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "pourRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": {"type": "boolean"},
+        "layers": {"type": "array", "items": {"type": "integer"}, "uniqueItems": true},
+        "min_count": {"type": "integer", "minimum": 1},
+        "require_filled": {"type": "boolean"}
+      }
+    },
+    "referenceRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": {"type": "boolean"},
+        "layer": {"type": "integer"},
+        "net": {"type": ["string", "null"]},
+        "kind": {"type": "string", "enum": ["ground_plane", "power_plane", "any"]}
+      }
+    },
+    "routeRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {"type": "string"},
+        "class": {"type": "string"},
+        "notes": {"type": "string"},
+        "layers": {"type": "array", "items": {"type": "integer"}, "uniqueItems": true},
+        "min_track_width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "max_track_width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "max_vias": {"type": "integer", "minimum": 0},
+        "bend": {"$ref": "#/$defs/bendRule"},
+        "diagonal": {"$ref": "#/$defs/diagonalRule"},
+        "pour": {"$ref": "#/$defs/pourRule"},
+        "reference": {"$ref": "#/$defs/referenceRule"}
+      }
+    },
+    "netRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class": {"type": "string"},
+        "layers": {"type": "array", "items": {"type": "integer"}, "uniqueItems": true},
+        "min_track_width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "max_track_width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "max_vias": {"type": "integer", "minimum": 0},
+        "bend": {"$ref": "#/$defs/bendRule"},
+        "diagonal": {"$ref": "#/$defs/diagonalRule"},
+        "pour": {"$ref": "#/$defs/pourRule"},
+        "reference": {"$ref": "#/$defs/referenceRule"}
+      }
+    }
+  }
+}

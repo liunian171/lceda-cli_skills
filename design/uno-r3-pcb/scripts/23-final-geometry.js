@@ -1,0 +1,17 @@
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms)); const MM=0.0254;
+const pi=await eda.dmt_Project.getCurrentProjectInfo(); if(!String(pi.uuid).startsWith('a5dd')) throw new Error('NOT_COPY');
+const pcbs=await eda.dmt_Pcb.getAllPcbsInfo(); const tab=await eda.dmt_EditorControl.openDocument(pcbs[0].uuid); await eda.dmt_EditorControl.waitForDocumentReady(tab,30000); await eda.dmt_EditorControl.activateDocument(tab); await sleep(900);
+const rnd=(v,n=4)=>+Number(v).toFixed(n); const norm=(r)=>((Number(r||0)%360)+360)%360;
+const cs=await eda.pcb_PrimitiveComponent.getAll(); const components=[],pads=[],testPoints=[];
+for(const c of cs){const ref=c.getState_Designator(); const x=rnd(c.getState_X()*MM),y=rnd(c.getState_Y()*MM),rot=rnd(norm(c.getState_Rotation()),2); const layerId=c.getState_Layer(); components.push({ref,x,y,rot,layer:layerId===1?'top':layerId===2?'bottom':layerId});
+ const pins=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId());
+ for(const p of pins){const s=p.pad||['RECT',0,0]; const type=String(s[0]||'RECT').toUpperCase(); let w=Number(s[1]||0)*MM,h=Number(s[2]||0)*MM; const pr=norm(p.rotation); if(pr%180===90){const t=w;w=h;h=t;} const px=p.x*MM,py=p.y*MM; const pad={ref,pin:String(p.padNumber),net:p.net||'',x:rnd(px),y:rnd(py),layer:p.layer,w:rnd(w),h:rnd(h),rotation:pr,smd:p.hole==null,bbox:[rnd(px-w/2),rnd(py-h/2),rnd(px+w/2),rnd(py+h/2)]}; pads.push(pad); if(/^TP[1-6]$/.test(ref)) testPoints.push({ref,net:p.net||'',x:rnd(px),y:rnd(py),layer:layerId,accessible:true}); }
+}
+const lines=(await eda.pcb_PrimitiveLine.getAll()).map(l=>({id:l.getState_PrimitiveId(),net:l.getState_Net(),layer:l.getState_Layer(),x1:rnd(l.startX*MM),y1:rnd(l.startY*MM),x2:rnd(l.endX*MM),y2:rnd(l.endY*MM),w:rnd(l.lineWidth*MM)}));
+const arcs=(await eda.pcb_PrimitiveArc.getAll()).map(a=>({id:a.getState_PrimitiveId(),net:a.getState_Net(),layer:a.getState_Layer()}));
+const vias=(await eda.pcb_PrimitiveVia.getAll()).map(v=>({id:v.getState_PrimitiveId(),net:v.getState_Net(),x:rnd(v.getState_X()*MM),y:rnd(v.getState_Y()*MM),dia:rnd(v.getState_Diameter()*MM),hole:rnd(v.getState_HoleDiameter()*MM),filled:false}));
+const pours=[]; for(const raw of await eda.pcb_PrimitivePour.getAll()){const p=await eda.pcb_PrimitivePour.get(raw.getState_PrimitiveId()); const reg=await p.getCopperRegion(); const fills=reg&&reg.pourFills?reg.pourFills.length:0; pours.push({id:p.getState_PrimitiveId(),net:p.getState_Net(),layer:p.getState_Layer(),name:p.getState_PourName(),kind:'pour',method:p.getState_PourFillMethod(),preserveSilos:p.getState_PreserveSilos(),filled:fills>0,fills}); }
+const st=await eda.pcb_Layer.getStackup(); const total=st.unit==='mil'?st.totalThickness*MM:st.totalThickness;
+let drcRes; try{drcRes=await eda.pcb_Drc.getDrcResult();}catch(e){drcRes={state:'error',error:String(e)};}
+const layers=(await eda.pcb_Layer.getAllLayers()).filter(l=>l.type==='SIGNAL'&&l.layerStatus===1).map(l=>({id:l.id,name:l.name}));
+return {schema:'lceda-pcb-routing-geometry-v1',source:'eda-readback',projectUuid:pi.uuid,pcbUuid:pcbs[0].uuid,units:'mm',generatedAt:Date.now(),layers,stackup:{unit:'mm',totalThicknessMm:rnd(total),mil:st.totalThickness},lines,arcs,vias,pours,pads,components,testPoints,drc:{state:drcRes.state,totalCount:drcRes.totalCount,violations:drcRes.violations||[]},counts:{components:components.length,pads:pads.length,lines:lines.length,arcs:arcs.length,vias:vias.length,pours:pours.length,testPoints:testPoints.length}};

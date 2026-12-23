@@ -1,0 +1,82 @@
+schema: lceda-pcb-routing-policy-v1
+name: smoke-example
+unclassified_nets: ignore
+classes:
+  signal:
+    layers:
+    - 1
+    - 2
+    min_track_width_mm: 0.15
+    max_track_width_mm: 0.5
+    bend:
+      radius_ratio_min: 2.5
+      radius_ratio_max: 3.5
+      abs_min_mm: 0.15
+  power:
+    min_track_width_mm: 0.25
+    pour:
+      required: true
+      layers:
+      - 1
+      - 2
+      require_filled: true
+    bend:
+      radius_ratio_min: 2.0
+      radius_ratio_max: 4.0
+      abs_min_mm: 0.15
+  diff:
+    layers:
+    - 1
+    - 2
+    diagonal:
+      max_length_mm: 3.5
+  analog:
+    layers:
+    - 1
+    max_vias: 0
+    reference:
+      required: true
+      layer: 15
+      net: GND
+      kind: ground_plane
+nets:
+  SIG:
+    class: signal
+  PWR:
+    class: power
+  USB_DP:
+    class: diff
+  USB_DM:
+    class: diff
+  VIN_SENSE:
+    class: analog
+via_in_pad:
+  default: allow
+assembly:
+  require_recorded_plan: true
+  plan: top_only
+  allowed_sides:
+  - top
+  - bottom
+ground:
+  net: GND
+  min_vias: 1
+stackup:
+  total_mm_range:
+  - 0.8
+  - 2.5
+  required_planes:
+  - layer: 15
+    net: GND
+    kind: ground_plane
+test_points:
+  required_nets:
+  - VIN_SENSE
+  layers:
+  - 1
+  - 2
+signoff:
+  require_native_drc: true
+  allow_connection_errors: false
+waivers: []
+scope: project_example

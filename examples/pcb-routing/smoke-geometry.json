@@ -1,0 +1,68 @@
+{
+  "lines": [
+    {
+      "id": "l1",
+      "net": "SIG",
+      "layer": 1,
+      "x1": 0,
+      "y1": 0,
+      "x2": 2,
+      "y2": 0,
+      "w": 0.254
+    },
+    {
+      "id": "l2",
+      "net": "GND",
+      "layer": 1,
+      "x1": 0,
+      "y1": 3,
+      "x2": 2,
+      "y2": 3,
+      "w": 0.254
+    }
+  ],
+  "arcs": [],
+  "vias": [
+    {
+      "id": "v1",
+      "net": "GND",
+      "x": 2,
+      "y": 3,
+      "dia": 0.61,
+      "hole": 0.305
+    }
+  ],
+  "pours": [
+    {
+      "id": "p1",
+      "net": "GND",
+      "layer": 15,
+      "kind": "plane",
+      "filled": true
+    }
+  ],
+  "pads": [],
+  "components": [
+    {
+      "ref": "U1",
+      "layer": 1
+    }
+  ],
+  "testPoints": [
+    {
+      "ref": "TP1",
+      "net": "VIN_SENSE",
+      "x": 1,
+      "y": 1,
+      "layer": 1,
+      "accessible": true
+    }
+  ],
+  "stackup": {
+    "totalThicknessMm": 1.6
+  },
+  "drc": {
+    "state": "passed",
+    "violations": []
+  }
+}

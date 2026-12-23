@@ -1,4 +1,10 @@
-# G4b PCB routing rules (project-specific; complements rules/pcb-placement-rules.yaml)
+# PROJECT-SPECIFIC / HISTORICAL: ESP32-C3 G4b routing decisions and run-state log.
+# Do NOT copy its fixed radii, layer roles, Top-only decision or L-xxx status to
+# other boards. Generic rules + machine schema + project policy template live in:
+#   docs/pcb-routing-policy.md, rules/pcb-routing-policy.yaml,
+#   schemas/pcb-routing-policy.schema.json, scripts/audit/pcb-routing-policy-audit.py
+# Domain briefs: docs/pcb-domain-guidance.md
+# status below is a historical milestone; latest project facts live in design/esp32c3-pcb-final.
 version: g4b-routing-rules-v1
 status: major_usb_pairs_routed_L-121_waiting_user_confirmation
 references:
@@ -156,3 +162,93 @@ layout_scope_policy_L116:
   current_scope_L120: 'L-120首批布 USB_OUT_DIFF；用户确认后L-121继续布 USB_IN_DIFF。当前只完成两组USB关键链路，等待用户查看后确认再继续电源入口/电源轨等。未加铺铜或丝印。'
   user_instruction: '改元件布局后不要再新增布线；可删除，不得添加。仅为已明确的优先级高走线可先于次要元件布置，其余布线等待再次授权。'
   cleanup_done: '已清除 L-110~L-115 超范围新增的 313 直线/125 圆弧/56 过孔/4 铺铜/32 板级丝印；PCB 回到 0 布线、0 过孔、0 铺铜的布局态。'
+autonomous_progress_policy_L132:
+  status: user_directive_2026-12-23
+  user_directive: '自己继续，到给模块IO布线前都不用停下来。'
+  forbidden_stop_reasons:
+    - '尚未找到安全路径'
+    - '本轮没有新增可验收铜'
+    - '当前通道较拥挤'
+  required_when_path_blocked:
+    - '把受阻net拆成可独立推进的局部段/替代过孔或换层方案，优先尝试可验证的小步。'
+    - '若几何方案失败，保存原生DRC错误对象证据并回滚；报告具体失败拓扑，不得用空泛“未找到”作结。'
+    - '继续推进其他不受阻的P1/P2网络，不停下等待用户逐小步确认。'
+  report_state: '只有真正完成P2并具备实测证据，或到达用户指定的模块IO布线前门禁，才结束自主推进。'
+reporting_hygiene_L133:
+  status: user_directive_2026-12-23
+  forbidden: '已经知道下一步要做什么、却没有执行工具/没有新增验证结果，只反复解释困难、预判失败或声明“不会假称已完成”的汇报。'
+  required: '直接执行；仅汇报已完成的修改、实测结果、真实拒绝/回滚原因以及下一步正在执行的单一动作。禁止把旧计数与“本轮无进展”长文当作交付。'
+  note: '规范的稳定基线以最新实测为准：L-132 为77直线/37圆弧/11过孔、91未布线ConnectionError、无其他类别错误；历史正文中的74/93等仅代表旧时点。'
+
+noncritical_network_shortest_via_policy_L145:
+  status: user_directive_2026-12-23
+  scope: '不敏感/低速IO、LED、UART、启动配置等非关键网络'
+  preference: '优先最短可行路径与最近可用过孔；遇到阻隔直接显式过孔换层通过，不为保持单层而绕行；仍须满足圆角正交、≥.152mm净距、避让同层TH焊盘/过孔，写入前确定短直连例外<=3.5mm。关键USB差分/电源保持原定层与宽度策略。'
+
+
+silk_board_layout_L149:
+  status: user_confirmed_2026-12-23
+  scope: '板级丝印；封装自带丝印仍服从 rules/pcb-placement-rules.yaml P-05/P-05b/drill 净距，不重复生成位号。'
+  visibility: '必须考虑焊接装配后可见：不得放于连接器塑壳、排针塑壳、模块/按键/LED本体下方；放外侧露出的板边带并对齐对应焊盘行。'
+  layer_split: 'Top Silk layer3 放重要信息：逐脚网络名/引脚号、接口功能、极性、装配标记；Bottom Silk layer4 放次要信息：板名、版本、日期；Bottom层天然镜像，源STRING mirror=false从底面正常读。'
+  alignment: '使用 CENter alignMode=5 或以同一轴线居中对齐；排针名垂直对齐各自焊盘行。'
+  font: '重要文字0.8–1.0mm高；本项目脚名.813mm、USB-C .610mm、Bottom标题1.016mm；丝印线宽内部6。'
+  evidence: 'post-silk-L149-v2-snapshot.json Top19(USB-C+J2/J3 18脚名) Bottom2；Top距焊盘最小约.647mm；Bottom距TH焊盘.369mm；与封装silk框无新增重叠。'
+  pitfall: 'snapshot.texts为空不等于无板级文字，要看snapshot.strings；写前按layer删除旧文字防重复。'
+
+gnd_pour_api_L150:
+  status: verified_api_fill_but_net_incomplete
+  recipe: '默认参数即可：create(GND,layer,polygon)（省略可选参数解析为solid/preserveSilos=false/priority0/lineWidth0.2）→ save FIRST → rebuildAllCopperRegions → wait → reopen → pcb_PrimitivePoured.getAll().用户默认外框R,-210,2035,1390,2305已验证整板可填。'
+  verified: 'Top1/Bottom2/Inner1 layer15 each produced pourFills length3; after reopen poured objects retained.'
+  pitfall: 'preserveSilos=false且未先保存时返回空数组/无填充；仅POUR边框不等于铺铜。preserveSilos=true可能遗留孤岛。'
+  completion_rule: '实填≠GND整网连通：本项目铺铜前GND ConnectionError39，铺铜实填后变48；必须补GND过孔/走线/缝合或消孤岛并重跑原生DRC至verdict passed、violations空才能称完成。'
+
+gnd_pour_api_L151_correction:
+  status: user_L3_pour_observed
+  observed_POUR1: 'layer16 Inner2, net GND, POUR1, pourFillMethod solid, preserveSilos=false, priority0, lineWidth0.2, polygon R,-210,2035,1390,2305 (internal raw units, larger than board), fills22 after reopen.'
+  corrected_cause: '先保存再重建是关键；preserveSilos=true并非成功必要条件。preserveSilos=false会剔除孤岛，只有真正连通的铜才保留。'
+  our_result: 'L150三块设false后无填充，已删除空边框；POUR1保留，DRC GND ConnectionError44→35，仍非连通完成。'
+
+gnd_pour_api_L153_defaults_clarification:
+  user_actual: '用户POUR1是EDA默认参数铺铜。保存态solid/preserveSilos=false/priority0/lineWidth0.2是默认解析值，不是用户手工配置。'
+  verified_call: "pcb_PrimitivePour.create('GND',15,poly)仅传必填参数→自动name POUR2+上述默认属性→save→rebuild→fills22,poured4。"
+  proven_recipe: '闭合且覆盖整板的大外框（用户R,-210,2035,1390,2305默认外框可复现）+默认参数+先save再rebuild。'
+
+gnd_via_local_policy_L154:
+  status: user_confirmed
+  rule: '每个GND焊盘或一组就近GND焊盘附近应有就近GND过孔；允许过孔打在焊盘边上/边缘内。'
+  implementation: '本项目BGA/模块中心热焊盘用三个底格过孔+顶层GND短线串接九个单元；其余孤立SMD GND端各补过孔于焊盘边并重建铺铜。'
+  final_evidence: 'post-route-L154-geom-audit.json ok errors0 (193 line/90 arc/46 via); post-route-L154-drc.json ConnectionError0 Clearance0 DiffPair0。'
+
+gnd_via_placement_priority_L154:
+  priority: [outside_tangent, small_edge_overlap_only_for_connectivity, inside_pad_with_waiver]
+  process_gate_note: 'L-167通用纠正：具名waiver仅作“无外置/边压空间”的布局风险接受记录，不能代替板厂填平/塞孔/SMT评估，不得绕过项目policy via_in_pad forbid/filled_only/restricted。'
+  contact: '实体接触必须>0；严格零重叠相切可能原生DRC不计连通，可用约0.02mm微重叠。'
+  shared_via: '相邻同网焊盘可共用一个边沿接地孔（C7.2/C5.2共用1.30,41.070）。'
+  inside_waiver_required: 'C3.2 via(17.980,30.350) inside right edge: left blocked L3 IO3 x17.0, right blocked L3 IO10 x18.5/Bottom +3V3 x18.8, above C3.1 +5V, below C4.1 +3V3.'
+  assertion: 'scripts/audit/pcb-gnd-via-placement-audit.py geometry snapshot out --allow-inside C3.2'
+  final: 'post-route-L154 DRC 0 errors, geom 193 line/90 arc/45 via audit ok >'
+
+silk_reference_designator_assertion_L155:
+  status: user_confirmed
+  project_stricter_choice: '本项目选择全部元件均有可见位号；通用规则允许项目在提供装配图/BOM/坐标补偿并记录批准范围时隐藏，--allow-hidden仅登记WARNING。'
+  rule: '每个元件必须有可见位号丝印；密集/无空间的位号可移到背面Bottom Silk，尽量与元件中心轴对齐；位号字号适当放大，线宽与字高按0.15比例匹配。'
+  implemented_sizes: 'IO脚名font60=1.524mm/line9；USB-C font32=0.813mm/line5；U1/U2 28→line4，J1/J2/J3/SW/LED 24→line4，R/C 20→line3；Bottom位号20→line3、标题40→line6、版本28→line4；公式max(3,round(.15*size))。'
+  assertion: 'python scripts/audit/pcb-reference-silk-audit.py snapshot out --min-mm .45 → 36/36 refs visible, errors0, axis-alignment warnings仅8个经空间避让的Top位号。'
+  placement_check: 'L149 v4: Top39/Bottom18文字；所有文字与via/同面pad/TH孔净距>=.15mm、无文字重叠/越界。'
+gnd_via_tangent_and_connectivity_L154_final:
+  final_vias: '7个GND过孔：共享(1.30,41.07)接C5/C7、C6(0.79,45.13)、U1.9(5.199,33.701)、U1.19(12.56/13.66/14.76,37.799)三个下缘相切、C3(17.98,30.35)具名焊盘内。'
+  pitfall: '严格几何零重叠相切可能不被原生DRC判连通，允许约0.02mm微重叠；过孔优先外相切，次选边沿压入/内，焊盘内必须记录四面受阻。'
+  final_result: 'L154 post-route DRC 0 errors; geom audit ok 193line/90arc/45via。'
+
+routing_optimization_L158:
+  status: verified
+  IO9: 'SW2.2顶层绕行→viaSW(18.950,13.500)短直+Bottom x18.95→y22.15→x20.8 T接J3.6；实长51.6958→45.0116mm，-12.9%；过孔2→3。'
+  rule: '低速IO可增加1个就地换层孔以显著缩短绕线；优先T接已有同网铜节点/焊盘，不在异网密集区硬塞汇合孔。'
+  evidence: 'post-opt-L158-geom-audit.json ok counts194line/89arc/46via errors0; post-opt-L158-drc.json 0 errors; backup pre-route-opt-L158'
+
+final_alignment_L159_L160:
+  D7_D8: 'D7(13.9,24.35,rot180)与D8(13.9,21.9,rot180)同x中心轴；对应+5V与EXT_5V焊盘列对齐。D8移动后同步重布EXT_5V与+5V，+5V焊盘内过渡点(15.42,22.20)让拐角≤45°。'
+  C1_C4: 'C1/C2/C3/C4均x=17.85竖列；C2移动后+3V3 C2.1→viaE更新为(17.849,22.906)。'
+  via_alignment: 'C6 GND via对齐到x=.706与+3V3 viaA同列；其他已对齐组见日志L159~160。'
+  final: 'geom audit ok 195line/89arc/46via errors0; native DRC 0; refs36/36。'

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline routing geometry assertions for ESP32-C3 PCB (L-120).
+"""Offline low-level routing geometry checks (legacy ESP32-C3 tight profile by default).
 
 Input: copper geometry JSON from pcb_geom_dump_final.js {lines,arcs,vias}; optional layer plan JSON.
 Checks:
@@ -10,6 +10,11 @@ Checks:
   ROUTE_UNPLANNED_NET / ROUTE_LAYER_NOT_ALLOWED / ROUTE_VIA_LIMIT_EXCEEDED.
   ROUTE_INNER_LAYER_SINGLE_NET: inner signal layer used by exactly one net (L3-only-EN anti-pattern).
 A degree>=3 node is treated as a deliberate branch/pad junction; only arcs there are tangency-checked.
+The historical defaults (arc .15-.50 mm and long-diagonal >3.5 mm) came from
+the tightly-spaced ESP32-C3 USB bring-up.  They are NOT universal PCB rules.
+For a cross-board/project policy use pcb-routing-policy-audit.py, or override
+--arc-r-min-mm / --arc-r-max-mm / --max-long-diagonal-mm for this low-level pass.
+
 No EDA dependency; evidence/exit status is the report, not invoke ok:true.
 """
 from __future__ import annotations
@@ -30,11 +35,14 @@ def clamp(x): return max(-1.0, min(1.0, x))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("geometry"); ap.add_argument("out"); ap.add_argument("--plan")
+    ap.add_argument("--arc-r-min-mm", type=float, default=0.15, help="tight-profile absolute arc radius floor (default 0.15)")
+    ap.add_argument("--arc-r-max-mm", type=float, default=0.5, help="tight-profile absolute arc radius ceiling (default 0.5); use a project bend policy for other styles")
+    ap.add_argument("--max-long-diagonal-mm", type=float, default=3.5, help="max single oblique straight segment for the tight profile; raise for reviewed low-speed/power classes")
     a = ap.parse_args(); geo = json.loads(Path(a.geometry).read_text(encoding="utf-8-sig")); geo = geo.get("value", geo)
     lines, arcs, vias = geo.get("lines", []), geo.get("arcs", []), geo.get("vias", [])
     errors, warnings, infos = [], [], []
     E = lambda code, msg, detail: errors.append(dict(code=code, msg=msg, detail=detail))
-    tol, rmin, rmax, short_direct_max = 0.003, 0.15, 0.5, 3.5
+    tol, rmin, rmax, short_direct_max = 0.003, a.arc_r_min_mm, a.arc_r_max_mm, a.max_long_diagonal_mm
     # Cluster endpoints within tol using neighboring integer cells; keep the first seen exact point
     # for angle measurements (never quantize coordinates before computing tangency).
     cells = {}

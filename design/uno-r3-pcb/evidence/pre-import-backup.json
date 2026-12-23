@@ -1,0 +1,87 @@
+﻿[
+    {
+        "rel":  "Arduino UNO R3 最小系统板 · 原理图.eprj3",
+        "bytes":  3327,
+        "sha256":  "CAD27E47E780CE01094F72DE4AE722944E62B3F3D40BA4B189ECC78601C4207A"
+    },
+    {
+        "rel":  "eprj3-intro.md",
+        "bytes":  5831,
+        "sha256":  null
+    },
+    {
+        "rel":  "panel\\主控与晶振排针.epan2",
+        "bytes":  673,
+        "sha256":  "8C3B47FE37CA5496EE7BE367F07F6E15C10A2503496B6351BFB1C87E62C2B1AE"
+    },
+    {
+        "rel":  "pcb\\PCB1.epcb2",
+        "bytes":  400,
+        "sha256":  "25904901CEED2A8F17F2E59F30D889BA8522B53F78683BEE2F230FF5D0F4FFB6"
+    },
+    {
+        "rel":  "sch\\Schematic1\\MAIN_USB_1.esch2",
+        "bytes":  1317560,
+        "sha256":  "41B38633588438740EB63BB3DC57E9819CF84E6CE588AFD4639A1FDA71E15B18"
+    },
+    {
+        "rel":  "sch\\Schematic1\\MAIN_USB_2.esch2",
+        "bytes":  1317565,
+        "sha256":  "078EFE9EAB086EFEF828AC51FEB7B2ECC5E0C2C31617A5F26D40F305C93364A3"
+    },
+    {
+        "rel":  "sch\\Schematic1\\P2.esch2",
+        "bytes":  70445,
+        "sha256":  "6CE14F8A4425F061F2937618C54871DD0FE25782D003089008305BAC628E384B"
+    },
+    {
+        "rel":  "sch\\Schematic1\\P3.esch2",
+        "bytes":  70445,
+        "sha256":  "72702D4F319C1B2C087570A37C3EC3966823C07559A84496439FB08509E6781C"
+    },
+    {
+        "rel":  "sch\\Schematic1\\Schematic1.ecfg",
+        "bytes":  397,
+        "sha256":  "A5CF08D6663ED68662ED3339EAC00C0B40F067340E3FD0C79D2494E79E4A7972"
+    },
+    {
+        "rel":  "sch\\Schematic1\\USB输入与串口.esch2",
+        "bytes":  1119519,
+        "sha256":  "39D92FD902737A666C496427A032C7FC0A0192A36601057B8D5DE6512609095A"
+    },
+    {
+        "rel":  "sch\\Schematic1\\主控晶振排针.esch2",
+        "bytes":  1219568,
+        "sha256":  "5A4C184DA9CC1329DE58AC51C6A7C0C246D4C336D49E1109582B3E0FE7214245"
+    },
+    {
+        "rel":  "sch\\Schematic1\\电源与复位指示.esch2",
+        "bytes":  850191,
+        "sha256":  "C2E5AE054D1D07AB72E129BD74D2CFE6BC1D04DB4483C0DCDE2B9E0E510F16A9"
+    },
+    {
+        "rel":  "sch\\Schematic1\\电源与复位指示_1.esch2",
+        "bytes":  385071,
+        "sha256":  "0E53B0BD895394DA391522736200F45AD7660CFCA32486A39231D731491D56E6"
+    },
+    {
+        "rel":  "sch\\Schematic1\\电源与复位指示_2.esch2",
+        "bytes":  1317578,
+        "sha256":  "BB97802E63E2446BF136A336E632D03C56E63EDC746FDADB09ACC787EC56C55F"
+    },
+    {
+        "rel":  "sch\\Schematic1\\项目明细表.esch2",
+        "bytes":  89379,
+        "sha256":  "06C19B0CF14252738E82287CE4E8DCE76CAF3410E0061C04408332A670AF5E9F"
+    },
+    {
+        "rel":  "sch\\Schematic1_1\\P1.esch2",
+        "bytes":  70411,
+        "sha256":  "B5B6ED86E211D3BF5CAB87C8DC7081B0E42AFF8536E5075E1AE3335F2E378BCC"
+    },
+    {
+        "rel":  "sch\\Schematic1_1\\Schematic1_1.ecfg",
+        "bytes":  457,
+        "sha256":  "A3F3419F7CF84465F3D31B04F544735EF081EF361366AE7B736A842C317F05EA"
+    }
+]

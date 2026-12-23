@@ -1,0 +1,114 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 14,
+   "arcs": 6,
+   "vias": 4
+  },
+  "preserved": {
+   "lines": 179,
+   "arcs": 83,
+   "vias": 43
+  },
+  "vias": [
+   {
+    "net": "IO8",
+    "x": 19.8,
+    "y": 36.7,
+    "tag": "IO8 U1.7 extension",
+    "id": "ca216272c920740b"
+   },
+   {
+    "net": "IO9",
+    "x": 19.8,
+    "y": 35.199,
+    "tag": "IO9 U1.8 extension",
+    "id": "3a6c82513431f5ed"
+   },
+   {
+    "net": "IO9",
+    "x": 18.95,
+    "y": 13.5,
+    "tag": "IO9 SW2.2 local via",
+    "id": "58e8376a2e22606b"
+   }
+  ],
+  "created": [
+   {
+    "net": "IO8",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R8.2-U1.7 local direct retained"
+   },
+   {
+    "net": "IO8",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.7 collinear east extension to viaH8"
+   },
+   {
+    "net": "IO8",
+    "layer": 2,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "Bottom via east, south x21.98, west into J3.5"
+   },
+   {
+    "net": "IO9",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R10.2-U1.8 local direct retained"
+   },
+   {
+    "net": "IO9",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.8 collinear east extension to viaH9"
+   },
+   {
+    "net": "IO9",
+    "layer": 2,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "Bottom via east x21.60, south, west into J3.6 with r.15 safe corner"
+   },
+   {
+    "net": "IO9",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "SW2.2 IO9 east short 1.051mm to local via"
+   },
+   {
+    "net": "IO9",
+    "layer": 2,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "Bottom from viaSW north x18.95, east through J3.5/J3.6 gap y22.15, up x20.8 into same-net J3.6 TH and T-merges into interior of main horizontal line"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 194,
+   "arcs": 89,
+   "vias": 46
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 8234
+}

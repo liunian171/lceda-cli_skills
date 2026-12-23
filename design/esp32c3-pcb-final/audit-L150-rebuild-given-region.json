@@ -1,0 +1,150 @@
+{
+ "ok": true,
+ "value": {
+  "before": [
+   {
+    "id": "b26ead0460925706",
+    "layer": 15,
+    "net": "GND",
+    "name": "GND_INNER1_L150",
+    "fills": 3
+   },
+   {
+    "id": "290b1af6d6b6938e",
+    "layer": 1,
+    "net": "GND",
+    "name": "GND_TOP_L150",
+    "fills": 3
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "layer": 2,
+    "net": "GND",
+    "name": "GND_BOTTOM_L150",
+    "fills": 3
+   },
+   {
+    "id": "1d48df2f0dcda8fe",
+    "layer": 16,
+    "net": "GND",
+    "name": "POUR1",
+    "fills": 22
+   }
+  ],
+  "steps": [
+   {
+    "method": "p.rebuildCopperRegion()",
+    "returnType": "[object Object]",
+    "pouredCount": 4
+   },
+   {
+    "method": "rebuildAllCopperRegions()",
+    "returnType": "[object Array]",
+    "length": 4,
+    "pouredCount": 4
+   }
+  ],
+  "pouredBefore": 4,
+  "target": {
+   "id": "290b1af6d6b6938e",
+   "name": "GND_TOP_L150",
+   "layer": 1,
+   "net": "GND"
+  },
+  "afterSingle": [
+   {
+    "id": "b26ead0460925706",
+    "layer": 15,
+    "net": "GND",
+    "name": "GND_INNER1_L150",
+    "fills": 3
+   },
+   {
+    "id": "290b1af6d6b6938e",
+    "layer": 1,
+    "net": "GND",
+    "name": "GND_TOP_L150",
+    "fills": 3
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "layer": 2,
+    "net": "GND",
+    "name": "GND_BOTTOM_L150",
+    "fills": 3
+   },
+   {
+    "id": "1d48df2f0dcda8fe",
+    "layer": 16,
+    "net": "GND",
+    "name": "POUR1",
+    "fills": 22
+   }
+  ],
+  "afterAll": [
+   {
+    "id": "b26ead0460925706",
+    "layer": 15,
+    "net": "GND",
+    "name": "GND_INNER1_L150",
+    "fills": 3
+   },
+   {
+    "id": "290b1af6d6b6938e",
+    "layer": 1,
+    "net": "GND",
+    "name": "GND_TOP_L150",
+    "fills": 3
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "layer": 2,
+    "net": "GND",
+    "name": "GND_BOTTOM_L150",
+    "fills": 3
+   },
+   {
+    "id": "1d48df2f0dcda8fe",
+    "layer": 16,
+    "net": "GND",
+    "name": "POUR1",
+    "fills": 22
+   }
+  ],
+  "saved": true,
+  "afterSave": [
+   {
+    "id": "b26ead0460925706",
+    "layer": 15,
+    "net": "GND",
+    "name": "GND_INNER1_L150",
+    "fills": 3
+   },
+   {
+    "id": "290b1af6d6b6938e",
+    "layer": 1,
+    "net": "GND",
+    "name": "GND_TOP_L150",
+    "fills": 3
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "layer": 2,
+    "net": "GND",
+    "name": "GND_BOTTOM_L150",
+    "fills": 3
+   },
+   {
+    "id": "1d48df2f0dcda8fe",
+    "layer": 16,
+    "net": "GND",
+    "name": "POUR1",
+    "fills": 22
+   }
+  ],
+  "pouredAfterSave": 4,
+  "ok": false
+ },
+ "logs": [],
+ "durationMs": 18462
+}

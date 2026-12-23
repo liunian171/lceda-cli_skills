@@ -1,0 +1,95 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 12,
+   "arcs": 6,
+   "vias": 3
+  },
+  "preserved": {
+   "lines": 140,
+   "arcs": 63,
+   "vias": 28
+  },
+  "vias": [
+   {
+    "net": "IO10",
+    "x": 19.5,
+    "y": 33.701,
+    "id": "66969f5a91af7077"
+   },
+   {
+    "net": "RXD",
+    "x": 23.45,
+    "y": 35.199,
+    "id": "7a1285ee1cccece9"
+   },
+   {
+    "net": "TXD",
+    "x": 23.2,
+    "y": 35.88,
+    "id": "67a3378e7079372c"
+   }
+  ],
+  "created": [
+   {
+    "net": "IO10",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.10 west extension to via"
+   },
+   {
+    "net": "IO10",
+    "layer": 16,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "L3 west/down/into J3.7 TH from left"
+   },
+   {
+    "net": "RXD",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.11 east short to via"
+   },
+   {
+    "net": "RXD",
+    "layer": 16,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "L3 x22.2 corridor into J3.8 TH from right"
+   },
+   {
+    "net": "TXD",
+    "layer": 1,
+    "w": 0.2,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.12 TXD short direct to via(23.2,35.88), 1.932mm"
+   },
+   {
+    "net": "TXD",
+    "layer": 16,
+    "w": 0.2,
+    "lines": 3,
+    "arcs": 2,
+    "note": "L3 x21.6 corridor r.15 to J3.9 TH from right"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 152,
+   "arcs": 69,
+   "vias": 31
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 7366
+}

@@ -1,0 +1,2621 @@
+{
+ "schema": "lceda-pcb-routing-policy-audit-v1",
+ "ok": false,
+ "verdict": "FAIL",
+ "policy": {
+  "name": "liangshan-pi-worked-example",
+  "schema": "lceda-pcb-routing-policy-v1",
+  "scope": "project_example"
+ },
+ "counts": {
+  "errors": 11,
+  "warnings": 0,
+  "infos": 1,
+  "waived": 0,
+  "errors_by_code": {
+   "ROUTE_COINCIDENT_VIA_GROUP": 10,
+   "DRC_VIOLATIONS": 1
+  },
+  "warnings_by_code": {}
+ },
+ "summary": {
+  "netsRouted": 133,
+  "netRules": 63,
+  "lines": 2438,
+  "arcs": 164,
+  "vias": 429,
+  "pours": 56,
+  "pads": 591,
+  "bottomComponentRefs": [
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C23",
+   "CARD1",
+   "D7",
+   "D8",
+   "R11",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "U2",
+   "U3"
+  ],
+  "viaInPad": 0,
+  "teardrops": 1138,
+  "coincidentViaGroups": 10,
+  "coincidentViaExcess": 12,
+  "overlappingViaHoles": 0,
+  "drcState": "failed",
+  "stackupTotalMm": 1.600048,
+  "testPointsMissing": []
+ },
+ "errors": [
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "3 coincident vias for net PC2 at (111.014,35.157); keep one",
+   "detail": {
+    "x": 111.0143,
+    "y": 35.1566,
+    "count": 3,
+    "excess": 2,
+    "nets": [
+     "PC2"
+    ],
+    "ids": [
+     "e147",
+     "e2844",
+     "e12797"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "2 coincident vias for net LCD_DE at (110.729,36.505); keep one",
+   "detail": {
+    "x": 110.729,
+    "y": 36.5046,
+    "count": 2,
+    "excess": 1,
+    "nets": [
+     "LCD_DE"
+    ],
+    "ids": [
+     "e620",
+     "e12792"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "2 coincident vias for net EXMC_A3 at (105.000,32.775); keep one",
+   "detail": {
+    "x": 104.9997,
+    "y": 32.7749,
+    "count": 2,
+    "excess": 1,
+    "nets": [
+     "EXMC_A3"
+    ],
+    "ids": [
+     "e998",
+     "e2601"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "2 coincident vias for net EXMC_A2 at (105.531,33.384); keep one",
+   "detail": {
+    "x": 105.5309,
+    "y": 33.3841,
+    "count": 2,
+    "excess": 1,
+    "nets": [
+     "EXMC_A2"
+    ],
+    "ids": [
+     "e1370",
+     "e2589"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "2 coincident vias for net EXMC_A1 at (105.516,34.285); keep one",
+   "detail": {
+    "x": 105.5164,
+    "y": 34.2849,
+    "count": 2,
+    "excess": 1,
+    "nets": [
+     "EXMC_A1"
+    ],
+    "ids": [
+     "e2093",
+     "e3157"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "2 coincident vias for net EXMC_D11 at (98.772,44.800); keep one",
+   "detail": {
+    "x": 98.7717,
+    "y": 44.8001,
+    "count": 2,
+    "excess": 1,
+    "nets": [
+     "EXMC_D11"
+    ],
+    "ids": [
+     "e2125",
+     "e5571"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "2 coincident vias for net PE1 at (99.096,38.706); keep one",
+   "detail": {
+    "x": 99.0959,
+    "y": 38.7061,
+    "count": 2,
+    "excess": 1,
+    "nets": [
+     "PE1"
+    ],
+    "ids": [
+     "e2180",
+     "e3496"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "3 coincident vias for net EXMC_A0 at (105.510,35.215); keep one",
+   "detail": {
+    "x": 105.51,
+    "y": 35.215,
+    "count": 3,
+    "excess": 2,
+    "nets": [
+     "EXMC_A0"
+    ],
+    "ids": [
+     "e2642",
+     "e3166",
+     "e3460"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "2 coincident vias for net EXMC_A4 at (100.664,31.369); keep one",
+   "detail": {
+    "x": 100.664,
+    "y": 31.3692,
+    "count": 2,
+    "excess": 1,
+    "nets": [
+     "EXMC_A4"
+    ],
+    "ids": [
+     "e2726",
+     "e3116"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_COINCIDENT_VIA_GROUP",
+   "msg": "2 coincident vias for net EXMC_D1 at (107.166,48.701); keep one",
+   "detail": {
+    "x": 107.1658,
+    "y": 48.7011,
+    "count": 2,
+    "excess": 1,
+    "nets": [
+     "EXMC_D1"
+    ],
+    "ids": [
+     "e3541",
+     "e4892"
+    ]
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "DRC_VIOLATIONS",
+   "msg": "native DRC not passed (16 violation(s))",
+   "detail": {
+    "count": 16,
+    "byType": {
+     "unknown": 16
+    },
+    "state": "failed"
+   }
+  }
+ ],
+ "warnings": [],
+ "infos": [
+  {
+   "severity": "INFO",
+   "code": "ROUTE_LENGTH_GROUP_OK",
+   "msg": "length group EXMC_ADDR_LOW_A0_A5: spread 1.284mm <= 1.5mm",
+   "detail": {
+    "nets": [
+     "EXMC_A0",
+     "EXMC_A1",
+     "EXMC_A2",
+     "EXMC_A3",
+     "EXMC_A4",
+     "EXMC_A5"
+    ],
+    "toleranceMm": 1.5,
+    "lengthsMm": {
+     "EXMC_A0": 16.0053,
+     "EXMC_A1": 15.6988,
+     "EXMC_A2": 15.4041,
+     "EXMC_A3": 15.425,
+     "EXMC_A4": 15.0018,
+     "EXMC_A5": 14.7212
+    },
+    "minMm": 14.7212,
+    "maxMm": 16.0053,
+    "spreadMm": 1.2841,
+    "ok": true
+   }
+  }
+ ],
+ "waived": [],
+ "nets": {
+  "$1N10096": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 4.9368,
+   "copperLengthMm": 4.9368,
+   "filledPourLayers": []
+  },
+  "$1N10111": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 5.0623,
+   "copperLengthMm": 5.0623,
+   "filledPourLayers": []
+  },
+  "$1N10401": {
+   "class": null,
+   "lines": 6,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 6.1752,
+   "copperLengthMm": 6.1752,
+   "filledPourLayers": []
+  },
+  "$1N10404": {
+   "class": null,
+   "lines": 9,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 7.3084,
+   "copperLengthMm": 7.3084,
+   "filledPourLayers": []
+  },
+  "$1N11503": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2032,
+    0.381
+   ],
+   "lineLengthMm": 6.9094,
+   "copperLengthMm": 6.9094,
+   "filledPourLayers": []
+  },
+  "$1N120024": {
+   "class": null,
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 1.3335,
+   "copperLengthMm": 1.3335,
+   "filledPourLayers": []
+  },
+  "$1N149493": {
+   "class": null,
+   "lines": 7,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 6.8728,
+   "copperLengthMm": 6.8728,
+   "filledPourLayers": []
+  },
+  "$1N150243": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 3.4649,
+   "copperLengthMm": 3.4649,
+   "filledPourLayers": []
+  },
+  "$1N95954": {
+   "class": null,
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 1.3294,
+   "copperLengthMm": 1.3294,
+   "filledPourLayers": []
+  },
+  "$1N95957": {
+   "class": null,
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 1.3254,
+   "copperLengthMm": 1.3254,
+   "filledPourLayers": []
+  },
+  "$1N95960": {
+   "class": null,
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 1.3214,
+   "copperLengthMm": 1.3214,
+   "filledPourLayers": []
+  },
+  "$1N98537": {
+   "class": null,
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.635
+   ],
+   "lineLengthMm": 2.1071,
+   "copperLengthMm": 2.1071,
+   "filledPourLayers": [
+    "1"
+   ]
+  },
+  "$1N98538": {
+   "class": null,
+   "lines": 10,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 8.2358,
+   "copperLengthMm": 8.2358,
+   "filledPourLayers": []
+  },
+  "$1N98568": {
+   "class": null,
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 1.306,
+   "copperLengthMm": 1.306,
+   "filledPourLayers": []
+  },
+  "3V3": {
+   "class": "power_plane_net",
+   "lines": 145,
+   "arcs": 0,
+   "vias": 36,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2032,
+    0.254,
+    0.381,
+    0.508
+   ],
+   "lineLengthMm": 105.4565,
+   "copperLengthMm": 105.4565,
+   "filledPourLayers": [
+    "1",
+    "16"
+   ]
+  },
+  "5V": {
+   "class": "power_plane_net",
+   "lines": 27,
+   "arcs": 0,
+   "vias": 7,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254,
+    0.381,
+    0.508
+   ],
+   "lineLengthMm": 67.1744,
+   "copperLengthMm": 67.1744,
+   "filledPourLayers": [
+    "1",
+    "16"
+   ]
+  },
+  "5V_DAP": {
+   "class": "power_plane_net",
+   "lines": 6,
+   "arcs": 0,
+   "vias": 16,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.508
+   ],
+   "lineLengthMm": 3.6675,
+   "copperLengthMm": 3.6675,
+   "filledPourLayers": [
+    "1",
+    "16"
+   ]
+  },
+  "A3V3": {
+   "class": "power_plane_net",
+   "lines": 32,
+   "arcs": 0,
+   "vias": 4,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254,
+    0.508
+   ],
+   "lineLengthMm": 60.9004,
+   "copperLengthMm": 60.9004,
+   "filledPourLayers": []
+  },
+  "AGND": {
+   "class": "power_plane_net",
+   "lines": 14,
+   "arcs": 0,
+   "vias": 4,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254,
+    0.508
+   ],
+   "lineLengthMm": 36.115,
+   "copperLengthMm": 36.115,
+   "filledPourLayers": [
+    "16"
+   ]
+  },
+  "BOOT0": {
+   "class": "general_signal",
+   "lines": 18,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 35.4416,
+   "copperLengthMm": 35.4416,
+   "filledPourLayers": []
+  },
+  "BOOT1": {
+   "class": "general_signal",
+   "lines": 21,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 27.194,
+   "copperLengthMm": 27.194,
+   "filledPourLayers": []
+  },
+  "EXMC_A0": {
+   "class": "memory_bus",
+   "lines": 17,
+   "arcs": 8,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 14.4093,
+   "copperLengthMm": 16.0053,
+   "filledPourLayers": []
+  },
+  "EXMC_A1": {
+   "class": "memory_bus",
+   "lines": 18,
+   "arcs": 16,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 12.507,
+   "copperLengthMm": 15.6988,
+   "filledPourLayers": []
+  },
+  "EXMC_A10": {
+   "class": "memory_bus",
+   "lines": 16,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 36.6272,
+   "copperLengthMm": 36.6272,
+   "filledPourLayers": []
+  },
+  "EXMC_A11": {
+   "class": "memory_bus",
+   "lines": 7,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 19.0577,
+   "copperLengthMm": 19.0577,
+   "filledPourLayers": []
+  },
+  "EXMC_A12": {
+   "class": "memory_bus",
+   "lines": 12,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 19.6152,
+   "copperLengthMm": 19.6152,
+   "filledPourLayers": []
+  },
+  "EXMC_A2": {
+   "class": "memory_bus",
+   "lines": 15,
+   "arcs": 18,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 11.8132,
+   "copperLengthMm": 15.4041,
+   "filledPourLayers": []
+  },
+  "EXMC_A3": {
+   "class": "memory_bus",
+   "lines": 19,
+   "arcs": 16,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 12.2332,
+   "copperLengthMm": 15.425,
+   "filledPourLayers": []
+  },
+  "EXMC_A4": {
+   "class": "memory_bus",
+   "lines": 18,
+   "arcs": 20,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 11.012,
+   "copperLengthMm": 15.0018,
+   "filledPourLayers": []
+  },
+  "EXMC_A5": {
+   "class": "memory_bus",
+   "lines": 18,
+   "arcs": 20,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 10.7313,
+   "copperLengthMm": 14.7212,
+   "filledPourLayers": []
+  },
+  "EXMC_A6": {
+   "class": "memory_bus",
+   "lines": 6,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 18.9216,
+   "copperLengthMm": 18.9216,
+   "filledPourLayers": []
+  },
+  "EXMC_A7": {
+   "class": "memory_bus",
+   "lines": 8,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 19.2477,
+   "copperLengthMm": 19.2477,
+   "filledPourLayers": []
+  },
+  "EXMC_A8": {
+   "class": "memory_bus",
+   "lines": 5,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 19.0998,
+   "copperLengthMm": 19.0998,
+   "filledPourLayers": []
+  },
+  "EXMC_A9": {
+   "class": "memory_bus",
+   "lines": 6,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 18.9851,
+   "copperLengthMm": 18.9851,
+   "filledPourLayers": []
+  },
+  "EXMC_D0": {
+   "class": "memory_bus",
+   "lines": 27,
+   "arcs": 16,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 23.002,
+   "copperLengthMm": 26.1939,
+   "filledPourLayers": []
+  },
+  "EXMC_D1": {
+   "class": "memory_bus",
+   "lines": 27,
+   "arcs": 16,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 21.8842,
+   "copperLengthMm": 25.0761,
+   "filledPourLayers": []
+  },
+  "EXMC_D10": {
+   "class": "memory_bus",
+   "lines": 17,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 34.845,
+   "copperLengthMm": 34.845,
+   "filledPourLayers": []
+  },
+  "EXMC_D11": {
+   "class": "memory_bus",
+   "lines": 19,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 34.0823,
+   "copperLengthMm": 34.0823,
+   "filledPourLayers": []
+  },
+  "EXMC_D12": {
+   "class": "memory_bus",
+   "lines": 15,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 32.4674,
+   "copperLengthMm": 32.4674,
+   "filledPourLayers": []
+  },
+  "EXMC_D13": {
+   "class": "memory_bus",
+   "lines": 15,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 28.117,
+   "copperLengthMm": 28.117,
+   "filledPourLayers": []
+  },
+  "EXMC_D14": {
+   "class": "memory_bus",
+   "lines": 19,
+   "arcs": 8,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 25.483,
+   "copperLengthMm": 27.8769,
+   "filledPourLayers": []
+  },
+  "EXMC_D15": {
+   "class": "memory_bus",
+   "lines": 19,
+   "arcs": 7,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 24.8058,
+   "copperLengthMm": 26.9004,
+   "filledPourLayers": []
+  },
+  "EXMC_D2": {
+   "class": "memory_bus",
+   "lines": 23,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 46.4533,
+   "copperLengthMm": 46.4533,
+   "filledPourLayers": []
+  },
+  "EXMC_D3": {
+   "class": "memory_bus",
+   "lines": 22,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 50.293,
+   "copperLengthMm": 50.293,
+   "filledPourLayers": []
+  },
+  "EXMC_D4": {
+   "class": "memory_bus",
+   "lines": 16,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 34.3075,
+   "copperLengthMm": 34.3075,
+   "filledPourLayers": []
+  },
+  "EXMC_D5": {
+   "class": "memory_bus",
+   "lines": 20,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 32.6814,
+   "copperLengthMm": 32.6814,
+   "filledPourLayers": []
+  },
+  "EXMC_D6": {
+   "class": "memory_bus",
+   "lines": 23,
+   "arcs": 7,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 31.0282,
+   "copperLengthMm": 33.8211,
+   "filledPourLayers": []
+  },
+  "EXMC_D7": {
+   "class": "memory_bus",
+   "lines": 18,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 35.733,
+   "copperLengthMm": 35.733,
+   "filledPourLayers": []
+  },
+  "EXMC_D8": {
+   "class": "memory_bus",
+   "lines": 15,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 37.8317,
+   "copperLengthMm": 37.8317,
+   "filledPourLayers": []
+  },
+  "EXMC_D9": {
+   "class": "memory_bus",
+   "lines": 19,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 36.0716,
+   "copperLengthMm": 36.0716,
+   "filledPourLayers": []
+  },
+  "EXMC_NE3": {
+   "class": "memory_bus",
+   "lines": 35,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 66.7229,
+   "copperLengthMm": 66.7229,
+   "filledPourLayers": []
+  },
+  "EXMC_NOE": {
+   "class": "memory_bus",
+   "lines": 33,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 50.9179,
+   "copperLengthMm": 50.9179,
+   "filledPourLayers": []
+  },
+  "EXMC_NWE": {
+   "class": "memory_bus",
+   "lines": 29,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 54.1949,
+   "copperLengthMm": 54.1949,
+   "filledPourLayers": []
+  },
+  "GND": {
+   "class": "power_plane_net",
+   "lines": 248,
+   "arcs": 0,
+   "vias": 193,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2032,
+    0.254,
+    0.508,
+    0.635
+   ],
+   "lineLengthMm": 168.1901,
+   "copperLengthMm": 168.1901,
+   "filledPourLayers": [
+    "1",
+    "15",
+    "2"
+   ]
+  },
+  "LCD_B3": {
+   "class": "display_bus",
+   "lines": 14,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 45.4572,
+   "copperLengthMm": 45.4572,
+   "filledPourLayers": []
+  },
+  "LCD_B5": {
+   "class": "display_bus",
+   "lines": 26,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 60.67,
+   "copperLengthMm": 60.67,
+   "filledPourLayers": []
+  },
+  "LCD_B6": {
+   "class": "display_bus",
+   "lines": 21,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 53.8591,
+   "copperLengthMm": 53.8591,
+   "filledPourLayers": []
+  },
+  "LCD_B7": {
+   "class": "display_bus",
+   "lines": 21,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 57.3982,
+   "copperLengthMm": 57.3982,
+   "filledPourLayers": []
+  },
+  "LCD_BL": {
+   "class": "display_bus",
+   "lines": 17,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 25.0529,
+   "copperLengthMm": 25.0529,
+   "filledPourLayers": []
+  },
+  "LCD_CLK": {
+   "class": "display_bus",
+   "lines": 18,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 51.0906,
+   "copperLengthMm": 51.0906,
+   "filledPourLayers": []
+  },
+  "LCD_DE": {
+   "class": "display_bus",
+   "lines": 29,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 71.1101,
+   "copperLengthMm": 71.1101,
+   "filledPourLayers": []
+  },
+  "LCD_G2": {
+   "class": "display_bus",
+   "lines": 16,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 47.6974,
+   "copperLengthMm": 47.6974,
+   "filledPourLayers": []
+  },
+  "LCD_G3": {
+   "class": "display_bus",
+   "lines": 19,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 50.5801,
+   "copperLengthMm": 50.5801,
+   "filledPourLayers": []
+  },
+  "LCD_G4": {
+   "class": "display_bus",
+   "lines": 15,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 41.9158,
+   "copperLengthMm": 41.9158,
+   "filledPourLayers": []
+  },
+  "LCD_G5": {
+   "class": "display_bus",
+   "lines": 15,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 37.461,
+   "copperLengthMm": 37.461,
+   "filledPourLayers": []
+  },
+  "LCD_G6": {
+   "class": "display_bus",
+   "lines": 17,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 49.9191,
+   "copperLengthMm": 49.9191,
+   "filledPourLayers": []
+  },
+  "LCD_G7": {
+   "class": "display_bus",
+   "lines": 13,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 41.175,
+   "copperLengthMm": 41.175,
+   "filledPourLayers": []
+  },
+  "LCD_HSYNC": {
+   "class": "display_bus",
+   "lines": 24,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 60.0656,
+   "copperLengthMm": 60.0656,
+   "filledPourLayers": []
+  },
+  "LCD_INT": {
+   "class": null,
+   "lines": 13,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 36.6206,
+   "copperLengthMm": 36.6206,
+   "filledPourLayers": []
+  },
+  "LCD_R3": {
+   "class": "display_bus",
+   "lines": 16,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 43.2985,
+   "copperLengthMm": 43.2985,
+   "filledPourLayers": []
+  },
+  "LCD_R4": {
+   "class": "display_bus",
+   "lines": 68,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1397,
+    0.1524
+   ],
+   "lineLengthMm": 117.4644,
+   "copperLengthMm": 117.4644,
+   "filledPourLayers": []
+  },
+  "LCD_R5": {
+   "class": "display_bus",
+   "lines": 50,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1397,
+    0.1524
+   ],
+   "lineLengthMm": 108.3242,
+   "copperLengthMm": 108.3242,
+   "filledPourLayers": []
+  },
+  "LCD_R6": {
+   "class": "display_bus",
+   "lines": 16,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 45.1993,
+   "copperLengthMm": 45.1993,
+   "filledPourLayers": []
+  },
+  "LCD_R7": {
+   "class": "display_bus",
+   "lines": 21,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 45.29,
+   "copperLengthMm": 45.29,
+   "filledPourLayers": []
+  },
+  "LCD_RST": {
+   "class": "display_bus",
+   "lines": 20,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 36.5581,
+   "copperLengthMm": 36.5581,
+   "filledPourLayers": []
+  },
+  "LCD_SCL": {
+   "class": null,
+   "lines": 22,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 47.2218,
+   "copperLengthMm": 47.2218,
+   "filledPourLayers": []
+  },
+  "LCD_SDA": {
+   "class": null,
+   "lines": 13,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 43.8841,
+   "copperLengthMm": 43.8841,
+   "filledPourLayers": []
+  },
+  "LCD_VSYNC": {
+   "class": "display_bus",
+   "lines": 20,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 56.8121,
+   "copperLengthMm": 56.8121,
+   "filledPourLayers": []
+  },
+  "LED1": {
+   "class": null,
+   "lines": 9,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 17.4457,
+   "copperLengthMm": 17.4457,
+   "filledPourLayers": []
+  },
+  "LED2": {
+   "class": null,
+   "lines": 13,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 37.7928,
+   "copperLengthMm": 37.7928,
+   "filledPourLayers": []
+  },
+  "LED3": {
+   "class": null,
+   "lines": 25,
+   "arcs": 0,
+   "vias": 4,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 57.6139,
+   "copperLengthMm": 57.6139,
+   "filledPourLayers": []
+  },
+  "LED4": {
+   "class": null,
+   "lines": 16,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 36.7951,
+   "copperLengthMm": 36.7951,
+   "filledPourLayers": []
+  },
+  "PA0": {
+   "class": null,
+   "lines": 17,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 33.4529,
+   "copperLengthMm": 33.4529,
+   "filledPourLayers": []
+  },
+  "PA1": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 10.24,
+   "copperLengthMm": 10.24,
+   "filledPourLayers": []
+  },
+  "PA10": {
+   "class": null,
+   "lines": 18,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 64.5436,
+   "copperLengthMm": 64.5436,
+   "filledPourLayers": []
+  },
+  "PA13": {
+   "class": null,
+   "lines": 14,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 61.3518,
+   "copperLengthMm": 61.3518,
+   "filledPourLayers": []
+  },
+  "PA14": {
+   "class": null,
+   "lines": 30,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 52.7573,
+   "copperLengthMm": 52.7573,
+   "filledPourLayers": []
+  },
+  "PA15": {
+   "class": null,
+   "lines": 7,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 12.4948,
+   "copperLengthMm": 12.4948,
+   "filledPourLayers": []
+  },
+  "PA2": {
+   "class": null,
+   "lines": 6,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 12.9311,
+   "copperLengthMm": 12.9311,
+   "filledPourLayers": []
+  },
+  "PA7": {
+   "class": null,
+   "lines": 6,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 13.4188,
+   "copperLengthMm": 13.4188,
+   "filledPourLayers": []
+  },
+  "PA9": {
+   "class": null,
+   "lines": 23,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 69.7989,
+   "copperLengthMm": 69.7989,
+   "filledPourLayers": []
+  },
+  "PB1": {
+   "class": null,
+   "lines": 6,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 16.0946,
+   "copperLengthMm": 16.0946,
+   "filledPourLayers": []
+  },
+  "PB12": {
+   "class": null,
+   "lines": 6,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 12.2271,
+   "copperLengthMm": 12.2271,
+   "filledPourLayers": []
+  },
+  "PB13": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 9.7316,
+   "copperLengthMm": 9.7316,
+   "filledPourLayers": []
+  },
+  "PB14": {
+   "class": null,
+   "lines": 6,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 13.6549,
+   "copperLengthMm": 13.6549,
+   "filledPourLayers": []
+  },
+  "PB15": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 11.6962,
+   "copperLengthMm": 11.6962,
+   "filledPourLayers": []
+  },
+  "PB3": {
+   "class": null,
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 5.8283,
+   "copperLengthMm": 5.8283,
+   "filledPourLayers": []
+  },
+  "PB4": {
+   "class": null,
+   "lines": 4,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 9.1233,
+   "copperLengthMm": 9.1233,
+   "filledPourLayers": []
+  },
+  "PB5": {
+   "class": null,
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 6.4171,
+   "copperLengthMm": 6.4171,
+   "filledPourLayers": []
+  },
+  "PC0": {
+   "class": null,
+   "lines": 24,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 14.6515,
+   "copperLengthMm": 14.6515,
+   "filledPourLayers": []
+  },
+  "PC1": {
+   "class": null,
+   "lines": 7,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 15.7188,
+   "copperLengthMm": 15.7188,
+   "filledPourLayers": []
+  },
+  "PC10": {
+   "class": null,
+   "lines": 19,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 40.2376,
+   "copperLengthMm": 40.2376,
+   "filledPourLayers": []
+  },
+  "PC11": {
+   "class": null,
+   "lines": 19,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 41.5602,
+   "copperLengthMm": 41.5602,
+   "filledPourLayers": []
+  },
+  "PC12": {
+   "class": null,
+   "lines": 15,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 24.5986,
+   "copperLengthMm": 24.5986,
+   "filledPourLayers": []
+  },
+  "PC13": {
+   "class": null,
+   "lines": 8,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 19.5935,
+   "copperLengthMm": 19.5935,
+   "filledPourLayers": []
+  },
+  "PC2": {
+   "class": null,
+   "lines": 54,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 27.578,
+   "copperLengthMm": 27.578,
+   "filledPourLayers": []
+  },
+  "PC3": {
+   "class": null,
+   "lines": 19,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 34.4933,
+   "copperLengthMm": 34.4933,
+   "filledPourLayers": []
+  },
+  "PC4": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 10.8459,
+   "copperLengthMm": 10.8459,
+   "filledPourLayers": []
+  },
+  "PC5": {
+   "class": null,
+   "lines": 6,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 14.9941,
+   "copperLengthMm": 14.9941,
+   "filledPourLayers": []
+  },
+  "PC8": {
+   "class": null,
+   "lines": 17,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 28.9174,
+   "copperLengthMm": 28.9174,
+   "filledPourLayers": []
+  },
+  "PC9": {
+   "class": null,
+   "lines": 13,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 29.2087,
+   "copperLengthMm": 29.2087,
+   "filledPourLayers": []
+  },
+  "PD2": {
+   "class": null,
+   "lines": 25,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 41.9101,
+   "copperLengthMm": 41.9101,
+   "filledPourLayers": []
+  },
+  "PD6": {
+   "class": null,
+   "lines": 6,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 11.1301,
+   "copperLengthMm": 11.1301,
+   "filledPourLayers": []
+  },
+  "PE0": {
+   "class": null,
+   "lines": 11,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 19.9242,
+   "copperLengthMm": 19.9242,
+   "filledPourLayers": []
+  },
+  "PE1": {
+   "class": "memory_bus",
+   "lines": 16,
+   "arcs": 12,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 11.7929,
+   "copperLengthMm": 16.5807,
+   "filledPourLayers": []
+  },
+  "PE2": {
+   "class": null,
+   "lines": 26,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 52.8886,
+   "copperLengthMm": 52.8886,
+   "filledPourLayers": []
+  },
+  "PE4": {
+   "class": null,
+   "lines": 18,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 56.7425,
+   "copperLengthMm": 56.7425,
+   "filledPourLayers": []
+  },
+  "PE5": {
+   "class": null,
+   "lines": 25,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 56.6366,
+   "copperLengthMm": 56.6366,
+   "filledPourLayers": []
+  },
+  "PE6": {
+   "class": null,
+   "lines": 30,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 60.9127,
+   "copperLengthMm": 60.9127,
+   "filledPourLayers": []
+  },
+  "PF11": {
+   "class": null,
+   "lines": 34,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 14.0859,
+   "copperLengthMm": 14.0859,
+   "filledPourLayers": []
+  },
+  "PF6": {
+   "class": null,
+   "lines": 14,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 29.9538,
+   "copperLengthMm": 29.9538,
+   "filledPourLayers": []
+  },
+  "PF7": {
+   "class": null,
+   "lines": 20,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 42.0345,
+   "copperLengthMm": 42.0345,
+   "filledPourLayers": []
+  },
+  "PF8": {
+   "class": null,
+   "lines": 18,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 38.4484,
+   "copperLengthMm": 38.4484,
+   "filledPourLayers": []
+  },
+  "PF9": {
+   "class": null,
+   "lines": 19,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 42.416,
+   "copperLengthMm": 42.416,
+   "filledPourLayers": []
+  },
+  "PG13": {
+   "class": null,
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 5.8451,
+   "copperLengthMm": 5.8451,
+   "filledPourLayers": []
+  },
+  "PG14": {
+   "class": null,
+   "lines": 9,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 9.3577,
+   "copperLengthMm": 9.3577,
+   "filledPourLayers": []
+  },
+  "PG15": {
+   "class": null,
+   "lines": 8,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 18.2928,
+   "copperLengthMm": 18.2928,
+   "filledPourLayers": []
+  },
+  "PG4": {
+   "class": null,
+   "lines": 6,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 18.7026,
+   "copperLengthMm": 18.7026,
+   "filledPourLayers": []
+  },
+  "PG5": {
+   "class": null,
+   "lines": 7,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 19.6303,
+   "copperLengthMm": 19.6303,
+   "filledPourLayers": []
+  },
+  "PG8": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 16.7477,
+   "copperLengthMm": 16.7477,
+   "filledPourLayers": []
+  },
+  "PG9": {
+   "class": null,
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 7.1213,
+   "copperLengthMm": 7.1213,
+   "filledPourLayers": []
+  },
+  "RESET": {
+   "class": "general_signal",
+   "lines": 26,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.1524
+   ],
+   "lineLengthMm": 40.0609,
+   "copperLengthMm": 40.0609,
+   "filledPourLayers": []
+  },
+  "VBAT": {
+   "class": null,
+   "lines": 4,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.1524,
+    0.381
+   ],
+   "lineLengthMm": 6.454,
+   "copperLengthMm": 6.454,
+   "filledPourLayers": []
+  }
+ },
+ "checks": {
+  "viaInPad": {
+   "mode": "forbid",
+   "inPad": [],
+   "checked": true
+  },
+  "testPoints": {
+   "required": 0,
+   "presentNets": []
+  },
+  "viaIntegrity": {
+   "coincidentGroups": [
+    {
+     "x": 111.0143,
+     "y": 35.1566,
+     "count": 3,
+     "excess": 2,
+     "nets": [
+      "PC2"
+     ],
+     "ids": [
+      "e147",
+      "e2844",
+      "e12797"
+     ]
+    },
+    {
+     "x": 110.729,
+     "y": 36.5046,
+     "count": 2,
+     "excess": 1,
+     "nets": [
+      "LCD_DE"
+     ],
+     "ids": [
+      "e620",
+      "e12792"
+     ]
+    },
+    {
+     "x": 104.9997,
+     "y": 32.7749,
+     "count": 2,
+     "excess": 1,
+     "nets": [
+      "EXMC_A3"
+     ],
+     "ids": [
+      "e998",
+      "e2601"
+     ]
+    },
+    {
+     "x": 105.5309,
+     "y": 33.3841,
+     "count": 2,
+     "excess": 1,
+     "nets": [
+      "EXMC_A2"
+     ],
+     "ids": [
+      "e1370",
+      "e2589"
+     ]
+    },
+    {
+     "x": 105.5164,
+     "y": 34.2849,
+     "count": 2,
+     "excess": 1,
+     "nets": [
+      "EXMC_A1"
+     ],
+     "ids": [
+      "e2093",
+      "e3157"
+     ]
+    },
+    {
+     "x": 98.7717,
+     "y": 44.8001,
+     "count": 2,
+     "excess": 1,
+     "nets": [
+      "EXMC_D11"
+     ],
+     "ids": [
+      "e2125",
+      "e5571"
+     ]
+    },
+    {
+     "x": 99.0959,
+     "y": 38.7061,
+     "count": 2,
+     "excess": 1,
+     "nets": [
+      "PE1"
+     ],
+     "ids": [
+      "e2180",
+      "e3496"
+     ]
+    },
+    {
+     "x": 105.51,
+     "y": 35.215,
+     "count": 3,
+     "excess": 2,
+     "nets": [
+      "EXMC_A0"
+     ],
+     "ids": [
+      "e2642",
+      "e3166",
+      "e3460"
+     ]
+    },
+    {
+     "x": 100.664,
+     "y": 31.3692,
+     "count": 2,
+     "excess": 1,
+     "nets": [
+      "EXMC_A4"
+     ],
+     "ids": [
+      "e2726",
+      "e3116"
+     ]
+    },
+    {
+     "x": 107.1658,
+     "y": 48.7011,
+     "count": 2,
+     "excess": 1,
+     "nets": [
+      "EXMC_D1"
+     ],
+     "ids": [
+      "e3541",
+      "e4892"
+     ]
+    }
+   ],
+   "overlappingHoles": [],
+   "coincidentToleranceMm": 0.005,
+   "minHoleToHoleMm": 0.0
+  },
+  "teardrops": {
+   "count": 1138,
+   "byLayer": {
+    "1": 755,
+    "2": 383
+   }
+  },
+  "lengthTuning": [
+   {
+    "name": "EXMC_ADDR_LOW_A0_A5",
+    "nets": [
+     "EXMC_A0",
+     "EXMC_A1",
+     "EXMC_A2",
+     "EXMC_A3",
+     "EXMC_A4",
+     "EXMC_A5"
+    ],
+    "toleranceMm": 1.5,
+    "lengthsMm": {
+     "EXMC_A0": 16.0053,
+     "EXMC_A1": 15.6988,
+     "EXMC_A2": 15.4041,
+     "EXMC_A3": 15.425,
+     "EXMC_A4": 15.0018,
+     "EXMC_A5": 14.7212
+    },
+    "minMm": 14.7212,
+    "maxMm": 16.0053,
+    "spreadMm": 1.2841,
+    "ok": true
+   }
+  ],
+  "planeNetsByLayer": {
+   "1": [
+    "$1N98537",
+    "3V3",
+    "5V",
+    "5V_DAP",
+    "GND"
+   ],
+   "15": [
+    "GND"
+   ],
+   "16": [
+    "3V3",
+    "5V",
+    "5V_DAP",
+    "AGND"
+   ],
+   "2": [
+    "GND"
+   ]
+  }
+ }
+}

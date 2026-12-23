@@ -53,3 +53,8 @@ __pycache__/
 .idea/
 Thumbs.db
 desktop.ini
+
+# Local working scratch and rollback backups (not part of deliverables)
+design/_tmp/
+design/_tmp_patch.js
+design/backups/

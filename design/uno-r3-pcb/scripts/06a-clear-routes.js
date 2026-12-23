@@ -1,0 +1,5 @@
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms)); const pi=await eda.dmt_Project.getCurrentProjectInfo(); if(!String(pi.uuid).startsWith('a5dd')) throw new Error('NOT_COPY');
+const pcbs=await eda.dmt_Pcb.getAllPcbsInfo(); const tab=await eda.dmt_EditorControl.openDocument(pcbs[0].uuid); await eda.dmt_EditorControl.waitForDocumentReady(tab,30000); await eda.dmt_EditorControl.activateDocument(tab); await sleep(800);
+const lines=await eda.pcb_PrimitiveLine.getAll(); const vias=await eda.pcb_PrimitiveVia.getAll(); const arcs=await eda.pcb_PrimitiveArc.getAll();
+let rl=null,rv=null; if(lines.length) rl=await eda.pcb_PrimitiveLine.delete(lines.map(l=>l.getState_PrimitiveId())); if(vias.length) rv=await eda.pcb_PrimitiveVia.delete(vias.map(v=>v.getState_PrimitiveId())); await sleep(1200); const saved=await eda.pcb_Document.save(); await sleep(1800);
+return {before:{lines:lines.length,vias:vias.length,arcs:arcs.length},deleteReturns:{lines:rl,vias:rv},saved,after:{lines:(await eda.pcb_PrimitiveLine.getAll()).length,vias:(await eda.pcb_PrimitiveVia.getAll()).length,components:(await eda.pcb_PrimitiveComponent.getAll()).length}};

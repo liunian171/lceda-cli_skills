@@ -1,0 +1,97 @@
+# Generic PCB routing policy — stable starter template (not a specific board).
+# The old rules/pcb-routing-rules.yaml is the ESP32-C3 project's historical /
+# tactical rule log.  Do not copy its board-specific numbers or L-xxx status to
+# another project.  Copy this file to the project, fill nets[] and adjust values
+# against the target fab/current/signal requirements, then run:
+#   python scripts/audit/pcb-routing-policy-audit.py --geometry <geo.json> --policy <project-policy.yaml>
+# Fields and geometry-export contract: docs/pcb-routing-policy.md
+schema: lceda-pcb-routing-policy-v1
+version: 1
+name: generic-pcb-routing-starter
+scope: generic_starter
+description: >
+  Fail-closed starter policy. Class values below are reviewed starting points,
+  not universal constants. Project policy must explicitly map nets to classes,
+  choose its stack/plane, assembly plan and DRC evidence. Missing evidence does
+  not silently pass.
+
+# Defaults are merged into every class/net. Omit a numeric constraint to leave
+# it unenforced; never use an unrelated board's number as a silent default.
+defaults:
+  bend:
+    radius_ratio_min: 2.0
+    radius_ratio_max: 6.0
+    abs_min_mm: 0.15
+  diagonal: {}
+
+unclassified_nets: warn
+
+# Reusable role templates. A project can override any field per class or net.
+classes:
+  power_high_current:
+    role: power_high_current
+    # High-current nets normally need a filled copper pour; layer set and
+    # min neck width must be project/fab specific. Override pour.required=false
+    # only with a calculated trace/via current budget.
+    pour:
+      required: true
+      require_filled: true
+    bend:
+      radius_ratio_min: 2.0
+      radius_ratio_max: 6.0
+      abs_min_mm: 0.15
+  power_rail:
+    role: power_rail
+    min_track_width_mm: 0.25
+  analog_small_signal:
+    role: analog_small_signal
+    layers: [1]
+    max_vias: 0
+    reference:
+      required: true
+      layer: 15
+      net: GND
+      kind: ground_plane
+  low_speed_digital:
+    role: low_speed_digital
+  high_speed_diff:
+    role: high_speed_diff
+    bend:
+      radius_ratio_min: 2.5
+      radius_ratio_max: 6.0
+      abs_min_mm: 0.15
+
+# Project net -> class/override map intentionally empty in this template.
+nets: {}
+
+# Top-level cross-net checks (all are opt-in except the fail-closed sign-off).
+signoff:
+  require_native_drc: true
+  allow_connection_errors: false
+via_in_pad:
+  default: warn          # allow | warn | forbid | filled_only | restricted
+  allow_filled: true
+  allowed_refs: []
+  allowed: []            # [{ref, pad, net, reason}] only used by restricted
+  evidence: ""           # cite fab process/capability when restricted items exist
+via_integrity:
+  coincident_tolerance_mm: 0.005   # two vias at the same spot are almost always a duplicate
+  min_hole_to_hole_mm: 0            # raise per fab capability if applying a DFM margin
+length_tuning:
+  # Optional parallel-bus / clock-data skew policy. Length = straight lines +
+  # true arc length (serpentine arcs included; teardrops do not belong in arcs).
+  # groups: [{name: SD_ADDR, nets: [A0, A1, ...], tolerance_mm: 1.5}]
+  groups: []
+assembly:
+  require_recorded_plan: true
+  plan: null             # project must set top_only or double_sided
+  allowed_sides: [top, bottom]
+ground:
+  net: GND
+  # min_vias: 0          # set a project-specific count/spacing budget if needed
+stackup:
+  # total_mm_range: [0.8, 2.5]    # replace with the chosen fab stack
+  required_planes: []
+test_points:
+  required_nets: []
+waivers: []

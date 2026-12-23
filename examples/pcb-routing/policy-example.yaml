@@ -1,0 +1,115 @@
+# Worked example derived from the 便携电源质量分析仪 PCB review (2026-12-23).
+# This is NOT a universal preset: numbers are project/fab/current decisions.
+# It exercises most fields of pcb-routing-policy-audit.py on a real mixed-signal
+# board: high-current pours, width-scaled bends, Top-only analog, USB pair,
+# corrected assembly plan, reference plane, test points and DRC sign-off.
+schema: lceda-pcb-routing-policy-v1
+version: 1
+name: quality-analyzer-worked-example
+scope: project_example
+description: "Examples taken from design/power-analyzer-pcb-review; adjust before reuse."
+
+unclassified_nets: ignore   # only key nets are classified in this teaching example
+
+defaults:
+  # This board is mostly ~3W arcs but deliberately uses tight (down to <1W)
+  # and large sweep transitions. The example records the reviewed tolerance
+  # band instead of pretending every arc is exactly 3W.
+  bend:
+    radius_ratio_min: 0.8
+    radius_ratio_max: 10.5
+    abs_min_mm: 0.15
+  diagonal: {}
+
+classes:
+  power_high_current:
+    role: power_high_current
+    pour:
+      required: true
+      layers: [1, 2]       # both outer copper layers, per this project's implementation
+      require_filled: true
+  power_rail:
+    role: power_rail
+    layers: [1, 2, 16]
+    min_track_width_mm: 0.25
+  analog_sense:
+    role: analog_small_signal
+    layers: [1]
+    max_vias: 0
+    reference:
+      required: true
+      layer: 15
+      net: GND
+      kind: ground_plane
+  low_speed_bus:
+    role: low_speed_bus
+    layers: [1, 2, 16]
+    diagonal:
+      max_length_mm: 12.0  # LCD_CLK/I²C long 45-degree routes are reviewed in this example
+  usb_fs:
+    role: high_speed_diff
+    layers: [1, 2]
+    diagonal:
+      max_length_mm: 3.5
+
+nets:
+  PWR_IN: {class: power_high_current}
+  A_HI: {class: power_high_current}
+  B_HI: {class: power_high_current}
+  VOUT_IN: {class: power_high_current}
+  3V3: {class: power_rail, max_vias: 15}
+  3V3A: {class: power_rail, layers: [1, 16], max_vias: 13}
+  IIN_RAW: {class: analog_sense}
+  IIN_SENSE: {class: analog_sense}
+  IOUT_RAW: {class: analog_sense}
+  IOUT_SENSE: {class: analog_sense}
+  VIN_SENSE: {class: analog_sense}
+  VOUT_SENSE: {class: analog_sense}
+  REF_A: {class: analog_sense}
+  REF_B: {class: analog_sense}
+  USB_D+: {class: usb_fs}
+  USB_D-: {class: usb_fs}
+  I2C_SCL: {class: low_speed_bus}
+  I2C_SDA: {class: low_speed_bus}
+  LCD_CLK: {class: low_speed_bus}
+
+via_in_pad:
+  # Deliberately strict in this example: the reviewed board uses ordinary through
+  # vias in SMD pads without process evidence. Change only after fab/process proof.
+  default: forbid
+  allow_filled: true
+  allowed_refs: []
+  allowed: []
+  evidence: ""
+
+via_integrity:
+  coincident_tolerance_mm: 0.005
+  min_hole_to_hole_mm: 0
+
+length_tuning:
+  groups: []
+
+assembly:
+  require_recorded_plan: true
+  plan: double_sided
+  allowed_sides: [top, bottom]
+
+ground:
+  net: GND
+  min_vias: 20             # example of a countable stitching budget, not a universal number
+
+stackup:
+  total_mm_range: [0.8, 2.5]   # standard rigid-board sanity window for this example
+  required_planes:
+    - {layer: 15, net: GND, kind: ground_plane}
+
+test_points:
+  required_nets: [VIN_RAW, 3V3, GND, CEN, SWD_CLK, SWD_IO]
+  layers: [1, 2]
+  require_accessible: false
+
+signoff:
+  require_native_drc: true
+  allow_connection_errors: false
+
+waivers: []

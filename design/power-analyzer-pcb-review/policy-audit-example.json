@@ -1,0 +1,3727 @@
+{
+ "schema": "lceda-pcb-routing-policy-audit-v1",
+ "ok": false,
+ "verdict": "FAIL",
+ "policy": {
+  "name": "quality-analyzer-worked-example",
+  "schema": "lceda-pcb-routing-policy-v1",
+  "scope": "project_example"
+ },
+ "counts": {
+  "errors": 99,
+  "warnings": 0,
+  "infos": 0,
+  "waived": 0,
+  "errors_by_code": {
+   "ROUTE_LONG_DIAGONAL": 1,
+   "ROUTE_ARC_RADIUS_RATIO_BELOW_MIN": 2,
+   "ROUTE_ARC_RADIUS_ABS_OUT_OF_RANGE": 1,
+   "ROUTE_VIA_IN_PAD_FORBIDDEN": 94,
+   "STACKUP_TOTAL_OUT_OF_RANGE": 1
+  },
+  "warnings_by_code": {}
+ },
+ "summary": {
+  "netsRouted": 94,
+  "netRules": 19,
+  "lines": 1042,
+  "arcs": 621,
+  "vias": 335,
+  "pours": 53,
+  "pads": 524,
+  "bottomComponentRefs": [
+   "C_vddgpio",
+   "D_led",
+   "D_pwr",
+   "ENC1",
+   "F1",
+   "F2",
+   "J1",
+   "J12",
+   "J2",
+   "J3",
+   "J4",
+   "J5",
+   "J6",
+   "J7",
+   "JP2",
+   "JP4",
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "SW1",
+   "SW2",
+   "TP2",
+   "TP3",
+   "TP4",
+   "TP5",
+   "TP6"
+  ],
+  "viaInPad": 94,
+  "drcState": "passed",
+  "stackupTotalMm": 0.176936,
+  "testPointsMissing": []
+ },
+ "errors": [
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LONG_DIAGONAL",
+   "msg": "LCD_CLK: oblique segment 13.318mm > class limit 12.0mm",
+   "detail": {
+    "net": "LCD_CLK",
+    "layer": 1,
+    "lengthMm": 13.3184,
+    "maxMm": 12.0,
+    "id": "e41bd439f6e83810"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_ARC_RADIUS_RATIO_BELOW_MIN",
+   "msg": "3V3: arc radius/track width 0.67 < 0.8",
+   "detail": {
+    "net": "3V3",
+    "layer": 1,
+    "ratio": 0.6667,
+    "minRatio": 0.8,
+    "radiusMm": 0.2,
+    "widthMm": 0.3,
+    "id": "016b1e5abcb52cd0"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_ARC_RADIUS_ABS_OUT_OF_RANGE",
+   "msg": "3V3: arc radius 0.0397mm < 0.15mm",
+   "detail": {
+    "net": "3V3",
+    "layer": 1,
+    "radiusMm": 0.0397,
+    "minMm": 0.15,
+    "id": "c47261d6f3282fa0"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_ARC_RADIUS_RATIO_BELOW_MIN",
+   "msg": "3V3: arc radius/track width 0.13 < 0.8",
+   "detail": {
+    "net": "3V3",
+    "layer": 1,
+    "ratio": 0.1322,
+    "minRatio": 0.8,
+    "radiusMm": 0.0397,
+    "widthMm": 0.3,
+    "id": "c47261d6f3282fa0"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (84.500,72.100) PWR_IN lies in SMD pad R1.1",
+   "detail": {
+    "x": 84.5,
+    "y": 72.1,
+    "viaNet": "PWR_IN",
+    "ref": "R1",
+    "pad": "1",
+    "padNet": "PWR_IN",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (86.240,69.565) 3V3A lies in SMD pad C_a_in.2",
+   "detail": {
+    "x": 86.2401,
+    "y": 69.565,
+    "viaNet": "3V3A",
+    "ref": "C_a_in",
+    "pad": "2",
+    "padNet": "3V3A",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (92.160,59.100) GND lies in SMD pad D_v1.1",
+   "detail": {
+    "x": 92.16,
+    "y": 59.1,
+    "viaNet": "GND",
+    "ref": "D_v1",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (79.203,73.899) A_HI lies in SMD pad R1.2",
+   "detail": {
+    "x": 79.203,
+    "y": 73.899,
+    "viaNet": "A_HI",
+    "ref": "R1",
+    "pad": "2",
+    "padNet": "A_HI",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (78.183,74.613) A_HI lies in SMD pad R1.2",
+   "detail": {
+    "x": 78.183,
+    "y": 74.613,
+    "viaNet": "A_HI",
+    "ref": "R1",
+    "pad": "2",
+    "padNet": "A_HI",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (85.300,73.800) PWR_IN lies in SMD pad R1.1",
+   "detail": {
+    "x": 85.3,
+    "y": 73.8,
+    "viaNet": "PWR_IN",
+    "ref": "R1",
+    "pad": "1",
+    "padNet": "PWR_IN",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (21.800,71.605) VOUT_IN lies in SMD pad R2.1",
+   "detail": {
+    "x": 21.7999,
+    "y": 71.605,
+    "viaNet": "VOUT_IN",
+    "ref": "R2",
+    "pad": "1",
+    "padNet": "VOUT_IN",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (13.003,70.300) GND lies in SMD pad C_ref_B.1",
+   "detail": {
+    "x": 13.0031,
+    "y": 70.3,
+    "viaNet": "GND",
+    "ref": "C_ref_B",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (17.200,67.800) GND lies in SMD pad U3.4",
+   "detail": {
+    "x": 17.2,
+    "y": 67.8,
+    "viaNet": "GND",
+    "ref": "U3",
+    "pad": "4",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (17.217,70.335) GND lies in SMD pad U3.2",
+   "detail": {
+    "x": 17.2168,
+    "y": 70.335,
+    "viaNet": "GND",
+    "ref": "U3",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (5.664,68.200) IOUT_N lies in SMD pad JP4.2",
+   "detail": {
+    "x": 5.6637,
+    "y": 68.2,
+    "viaNet": "IOUT_N",
+    "ref": "JP4",
+    "pad": "2",
+    "padNet": "IOUT_N",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (24.100,63.900) GND lies in SMD pad C_o_B.1",
+   "detail": {
+    "x": 24.1,
+    "y": 63.9,
+    "viaNet": "GND",
+    "ref": "C_o_B",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (25.800,62.380) GND lies in SMD pad C_v1_B.1",
+   "detail": {
+    "x": 25.8003,
+    "y": 62.3801,
+    "viaNet": "GND",
+    "ref": "C_v1_B",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (16.300,61.880) GND lies in SMD pad C_a2_B.1",
+   "detail": {
+    "x": 16.3,
+    "y": 61.8802,
+    "viaNet": "GND",
+    "ref": "C_a2_B",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (27.882,58.301) GND lies in SMD pad D_v2.1",
+   "detail": {
+    "x": 27.882,
+    "y": 58.301,
+    "viaNet": "GND",
+    "ref": "D_v2",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (29.286,59.634) 3V3A lies in SMD pad D_v2.2",
+   "detail": {
+    "x": 29.2856,
+    "y": 59.6338,
+    "viaNet": "3V3A",
+    "ref": "D_v2",
+    "pad": "2",
+    "padNet": "3V3A",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (24.100,59.000) 3V3A lies in SMD pad U5.1",
+   "detail": {
+    "x": 24.1,
+    "y": 59.0,
+    "viaNet": "3V3A",
+    "ref": "U5",
+    "pad": "1",
+    "padNet": "3V3A",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (80.157,72.100) IIN_N lies in SMD pad U2.1",
+   "detail": {
+    "x": 80.1569,
+    "y": 72.1,
+    "viaNet": "IIN_N",
+    "ref": "U2",
+    "pad": "1",
+    "padNet": "IIN_N",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (62.000,66.000) GND lies in SMD pad R_fb2.1",
+   "detail": {
+    "x": 62.0,
+    "y": 66.0,
+    "viaNet": "GND",
+    "ref": "R_fb2",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (59.799,63.100) GND lies in SMD pad U6.2",
+   "detail": {
+    "x": 59.7991,
+    "y": 63.1,
+    "viaNet": "GND",
+    "ref": "U6",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (52.413,66.400) GND lies in SMD pad C_in_hf.2",
+   "detail": {
+    "x": 52.4125,
+    "y": 66.4,
+    "viaNet": "GND",
+    "ref": "C_in_hf",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (50.765,63.700) GND lies in SMD pad C_in.2",
+   "detail": {
+    "x": 50.765,
+    "y": 63.7,
+    "viaNet": "GND",
+    "ref": "C_in",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (50.765,62.450) GND lies in SMD pad C_in.2",
+   "detail": {
+    "x": 50.765,
+    "y": 62.45,
+    "viaNet": "GND",
+    "ref": "C_in",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (48.397,59.341) GND lies in SMD pad D5.2",
+   "detail": {
+    "x": 48.3975,
+    "y": 59.3413,
+    "viaNet": "GND",
+    "ref": "D5",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (46.526,59.341) GND lies in SMD pad D5.2",
+   "detail": {
+    "x": 46.5263,
+    "y": 59.3413,
+    "viaNet": "GND",
+    "ref": "D5",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (49.400,56.600) GND lies in SMD pad C_out1.1",
+   "detail": {
+    "x": 49.4,
+    "y": 56.6,
+    "viaNet": "GND",
+    "ref": "C_out1",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (59.905,55.740) GND lies in SMD pad C_out2.1",
+   "detail": {
+    "x": 59.905,
+    "y": 55.74,
+    "viaNet": "GND",
+    "ref": "C_out2",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (60.105,54.460) GND lies in SMD pad C_out2.1",
+   "detail": {
+    "x": 60.105,
+    "y": 54.46,
+    "viaNet": "GND",
+    "ref": "C_out2",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (52.400,63.700) GND lies in SMD pad C_in.2",
+   "detail": {
+    "x": 52.4,
+    "y": 63.7,
+    "viaNet": "GND",
+    "ref": "C_in",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (52.400,62.450) GND lies in SMD pad C_in.2",
+   "detail": {
+    "x": 52.4,
+    "y": 62.45,
+    "viaNet": "GND",
+    "ref": "C_in",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (58.940,65.750) GND lies in SMD pad D6.1",
+   "detail": {
+    "x": 58.94,
+    "y": 65.75,
+    "viaNet": "GND",
+    "ref": "D6",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (55.500,53.500) 3V3A lies in SMD pad FB1.2",
+   "detail": {
+    "x": 55.5,
+    "y": 53.5,
+    "viaNet": "3V3A",
+    "ref": "FB1",
+    "pad": "2",
+    "padNet": "3V3A",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (90.350,45.950) GND lies in SMD pad J8.2",
+   "detail": {
+    "x": 90.3502,
+    "y": 45.9501,
+    "viaNet": "GND",
+    "ref": "J8",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (85.500,54.800) 3V3A lies in SMD pad R_n1.1",
+   "detail": {
+    "x": 85.5,
+    "y": 54.8,
+    "viaNet": "3V3A",
+    "ref": "R_n1",
+    "pad": "1",
+    "padNet": "3V3A",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (53.800,51.947) 3V3B lies in SMD pad F4.2",
+   "detail": {
+    "x": 53.8,
+    "y": 51.9466,
+    "viaNet": "3V3B",
+    "ref": "F4",
+    "pad": "2",
+    "padNet": "3V3B",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (1.369,18.525) KEY lies in SMD pad SW2.1",
+   "detail": {
+    "x": 1.3691,
+    "y": 18.5251,
+    "viaNet": "KEY",
+    "ref": "SW2",
+    "pad": "1",
+    "padNet": "KEY",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (12.800,10.100) GND lies in SMD pad C_enc.1",
+   "detail": {
+    "x": 12.8,
+    "y": 10.1,
+    "viaNet": "GND",
+    "ref": "C_enc",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (26.200,5.700) GND lies in SMD pad J13.3",
+   "detail": {
+    "x": 26.2,
+    "y": 5.7,
+    "viaNet": "GND",
+    "ref": "J13",
+    "pad": "3",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (34.600,5.700) GND lies in SMD pad J10.3",
+   "detail": {
+    "x": 34.6,
+    "y": 5.7,
+    "viaNet": "GND",
+    "ref": "J10",
+    "pad": "3",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (0.719,33.300) GND lies in SMD pad SW1.4",
+   "detail": {
+    "x": 0.719,
+    "y": 33.3,
+    "viaNet": "GND",
+    "ref": "SW1",
+    "pad": "4",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (5.419,33.300) GND lies in SMD pad SW1.3",
+   "detail": {
+    "x": 5.419,
+    "y": 33.3,
+    "viaNet": "GND",
+    "ref": "SW1",
+    "pad": "3",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (1.969,35.475) CEN lies in SMD pad SW1.2",
+   "detail": {
+    "x": 1.9691,
+    "y": 35.4749,
+    "viaNet": "CEN",
+    "ref": "SW1",
+    "pad": "2",
+    "padNet": "CEN",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (93.072,36.000) 3V3 lies in SMD pad D_bz.1",
+   "detail": {
+    "x": 93.0725,
+    "y": 36.0,
+    "viaNet": "3V3",
+    "ref": "D_bz",
+    "pad": "1",
+    "padNet": "3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (92.591,12.072) GND lies in SMD pad U10.7",
+   "detail": {
+    "x": 92.5905,
+    "y": 12.0724,
+    "viaNet": "GND",
+    "ref": "U10",
+    "pad": "7",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (73.467,1.237) SD_3V3 lies in SMD pad R_sd_pu5.1",
+   "detail": {
+    "x": 73.4673,
+    "y": 1.2368,
+    "viaNet": "SD_3V3",
+    "ref": "R_sd_pu5",
+    "pad": "1",
+    "padNet": "SD_3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (75.338,1.237) SD_3V3 lies in SMD pad R_sd_pu4.1",
+   "detail": {
+    "x": 75.3379,
+    "y": 1.2368,
+    "viaNet": "SD_3V3",
+    "ref": "R_sd_pu4",
+    "pad": "1",
+    "padNet": "SD_3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (79.178,1.206) SD_3V3 lies in SMD pad R_sd_pu3.1",
+   "detail": {
+    "x": 79.1779,
+    "y": 1.2058,
+    "viaNet": "SD_3V3",
+    "ref": "R_sd_pu3",
+    "pad": "1",
+    "padNet": "SD_3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (82.837,1.237) SD_3V3 lies in SMD pad R_sd_pu.1",
+   "detail": {
+    "x": 82.8368,
+    "y": 1.2368,
+    "viaNet": "SD_3V3",
+    "ref": "R_sd_pu",
+    "pad": "1",
+    "padNet": "SD_3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (72.064,42.752) TP_INT lies in SMD pad D_tp1.1",
+   "detail": {
+    "x": 72.0636,
+    "y": 42.7519,
+    "viaNet": "TP_INT",
+    "ref": "D_tp1",
+    "pad": "1",
+    "padNet": "TP_INT",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (70.600,41.100) LCD_BL_A lies in SMD pad R_bl.2",
+   "detail": {
+    "x": 70.6,
+    "y": 41.1,
+    "viaNet": "LCD_BL_A",
+    "ref": "R_bl",
+    "pad": "2",
+    "padNet": "LCD_BL_A",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (66.100,47.500) GND lies in SMD pad U7.2",
+   "detail": {
+    "x": 66.1,
+    "y": 47.5,
+    "viaNet": "GND",
+    "ref": "U7",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (68.300,48.300) GND lies in SMD pad R_en_lcd.1",
+   "detail": {
+    "x": 68.3,
+    "y": 48.3,
+    "viaNet": "GND",
+    "ref": "R_en_lcd",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (59.503,7.952) GND lies in SMD pad U1.1",
+   "detail": {
+    "x": 59.5028,
+    "y": 7.9519,
+    "viaNet": "GND",
+    "ref": "U1",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (63.605,9.200) GND lies in SMD pad C_vbat.2",
+   "detail": {
+    "x": 63.605,
+    "y": 9.2,
+    "viaNet": "GND",
+    "ref": "C_vbat",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (61.761,7.089) GND lies in SMD pad C_vbat_hf.2",
+   "detail": {
+    "x": 61.761,
+    "y": 7.089,
+    "viaNet": "GND",
+    "ref": "C_vbat_hf",
+    "pad": "2",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (69.900,7.996) 3V3 lies in SMD pad Q2.2",
+   "detail": {
+    "x": 69.9,
+    "y": 7.996,
+    "viaNet": "3V3",
+    "ref": "Q2",
+    "pad": "2",
+    "padNet": "3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (62.426,12.440) 3V3 lies in SMD pad R_cen.2",
+   "detail": {
+    "x": 62.4261,
+    "y": 12.4401,
+    "viaNet": "3V3",
+    "ref": "R_cen",
+    "pad": "2",
+    "padNet": "3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (60.915,8.961) 3V3 lies in SMD pad C_vbat.1",
+   "detail": {
+    "x": 60.9147,
+    "y": 8.9609,
+    "viaNet": "3V3",
+    "ref": "C_vbat",
+    "pad": "1",
+    "padNet": "3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (44.286,25.749) LCD_MOSI lies in SMD pad U1.25",
+   "detail": {
+    "x": 44.2855,
+    "y": 25.7488,
+    "viaNet": "LCD_MOSI",
+    "ref": "U1",
+    "pad": "25",
+    "padNet": "LCD_MOSI",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (41.000,24.200) LCD_CLK lies in SMD pad U1.27",
+   "detail": {
+    "x": 41.0,
+    "y": 24.2,
+    "viaNet": "LCD_CLK",
+    "ref": "U1",
+    "pad": "27",
+    "padNet": "LCD_CLK",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (45.548,25.752) LCD_DC lies in SMD pad U1.24",
+   "detail": {
+    "x": 45.5478,
+    "y": 25.7522,
+    "viaNet": "LCD_DC",
+    "ref": "U1",
+    "pad": "24",
+    "padNet": "LCD_DC",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (4.819,20.500) KEY lies in SMD pad R_key.2",
+   "detail": {
+    "x": 4.819,
+    "y": 20.5,
+    "viaNet": "KEY",
+    "ref": "R_key",
+    "pad": "2",
+    "padNet": "KEY",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (32.600,5.700) UART1_TX lies in SMD pad J10.1",
+   "detail": {
+    "x": 32.6,
+    "y": 5.7,
+    "viaNet": "UART1_TX",
+    "ref": "J10",
+    "pad": "1",
+    "padNet": "UART1_TX",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (33.600,5.700) UART1_RX lies in SMD pad J10.2",
+   "detail": {
+    "x": 33.6,
+    "y": 5.7,
+    "viaNet": "UART1_RX",
+    "ref": "J10",
+    "pad": "2",
+    "padNet": "UART1_RX",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (35.600,5.700) 3V3B lies in SMD pad J10.4",
+   "detail": {
+    "x": 35.6,
+    "y": 5.7,
+    "viaNet": "3V3B",
+    "ref": "J10",
+    "pad": "4",
+    "padNet": "3V3B",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (27.200,5.700) 3V3B lies in SMD pad J13.4",
+   "detail": {
+    "x": 27.2,
+    "y": 5.7,
+    "viaNet": "3V3B",
+    "ref": "J13",
+    "pad": "4",
+    "padNet": "3V3B",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (34.349,19.249) 3V3A lies in SMD pad R_i2c2.2",
+   "detail": {
+    "x": 34.349,
+    "y": 19.249,
+    "viaNet": "3V3A",
+    "ref": "R_i2c2",
+    "pad": "2",
+    "padNet": "3V3A",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (10.801,55.047) GND lies in SMD pad U9.1",
+   "detail": {
+    "x": 10.8007,
+    "y": 55.0474,
+    "viaNet": "GND",
+    "ref": "U9",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (8.021,53.400) GND lies in SMD pad C_lpo_in_hf.1",
+   "detail": {
+    "x": 8.0207,
+    "y": 53.4,
+    "viaNet": "GND",
+    "ref": "C_lpo_in_hf",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (13.300,39.320) 5V_DET lies in SMD pad C_det.2",
+   "detail": {
+    "x": 13.3,
+    "y": 39.3197,
+    "viaNet": "5V_DET",
+    "ref": "C_det",
+    "pad": "2",
+    "padNet": "5V_DET",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (13.300,40.700) GND lies in SMD pad C_det.1",
+   "detail": {
+    "x": 13.3,
+    "y": 40.7,
+    "viaNet": "GND",
+    "ref": "C_det",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (18.753,46.000) USB_D+ lies in SMD pad U8.1",
+   "detail": {
+    "x": 18.753,
+    "y": 46.0,
+    "viaNet": "USB_D+",
+    "ref": "U8",
+    "pad": "1",
+    "padNet": "USB_D+",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (25.540,43.003) 3V3 lies in SMD pad U8.7",
+   "detail": {
+    "x": 25.54,
+    "y": 43.0031,
+    "viaNet": "3V3",
+    "ref": "U8",
+    "pad": "7",
+    "padNet": "3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (22.100,44.000) GND lies in SMD pad U8.11",
+   "detail": {
+    "x": 22.1,
+    "y": 44.0001,
+    "viaNet": "GND",
+    "ref": "U8",
+    "pad": "11",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (24.888,38.403) GND lies in SMD pad R_pd.1",
+   "detail": {
+    "x": 24.888,
+    "y": 38.403,
+    "viaNet": "GND",
+    "ref": "R_pd",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (26.977,52.784) 3V3 lies in SMD pad D4.2",
+   "detail": {
+    "x": 26.9766,
+    "y": 52.7845,
+    "viaNet": "3V3",
+    "ref": "D4",
+    "pad": "2",
+    "padNet": "3V3",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (91.350,8.056) GND lies in SMD pad C_aud_byp.1",
+   "detail": {
+    "x": 91.3505,
+    "y": 8.0562,
+    "viaNet": "GND",
+    "ref": "C_aud_byp",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (93.856,18.788) AUD_EN lies in SMD pad R_aud_en.1",
+   "detail": {
+    "x": 93.8555,
+    "y": 18.7878,
+    "viaNet": "AUD_EN",
+    "ref": "R_aud_en",
+    "pad": "1",
+    "padNet": "AUD_EN",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (41.612,20.402) SD_D0 lies in SMD pad U1.30",
+   "detail": {
+    "x": 41.612,
+    "y": 20.4022,
+    "viaNet": "SD_D0",
+    "ref": "U1",
+    "pad": "30",
+    "padNet": "SD_D0",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (41.612,19.081) SD_D1 lies in SMD pad U1.31",
+   "detail": {
+    "x": 41.612,
+    "y": 19.0813,
+    "viaNet": "SD_D1",
+    "ref": "U1",
+    "pad": "31",
+    "padNet": "SD_D1",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (41.612,17.811) SD_D2 lies in SMD pad U1.32",
+   "detail": {
+    "x": 41.612,
+    "y": 17.8113,
+    "viaNet": "SD_D2",
+    "ref": "U1",
+    "pad": "32",
+    "padNet": "SD_D2",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (25.200,4.200) I2C_SCL lies in SMD pad J13.2",
+   "detail": {
+    "x": 25.2,
+    "y": 4.2,
+    "viaNet": "I2C_SCL",
+    "ref": "J13",
+    "pad": "2",
+    "padNet": "I2C_SCL",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (24.200,4.200) I2C_SDA lies in SMD pad J13.1",
+   "detail": {
+    "x": 24.2001,
+    "y": 4.2,
+    "viaNet": "I2C_SDA",
+    "ref": "J13",
+    "pad": "1",
+    "padNet": "I2C_SDA",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (59.000,21.600) UART1_TX lies in SMD pad U1.12",
+   "detail": {
+    "x": 59.0,
+    "y": 21.6,
+    "viaNet": "UART1_TX",
+    "ref": "U1",
+    "pad": "12",
+    "padNet": "UART1_TX",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (59.000,20.351) UART1_RX lies in SMD pad U1.11",
+   "detail": {
+    "x": 59.0,
+    "y": 20.3513,
+    "viaNet": "UART1_RX",
+    "ref": "U1",
+    "pad": "11",
+    "padNet": "UART1_RX",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (48.096,25.749) KEY lies in SMD pad U1.22",
+   "detail": {
+    "x": 48.0955,
+    "y": 25.7488,
+    "viaNet": "KEY",
+    "ref": "U1",
+    "pad": "22",
+    "padNet": "KEY",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (59.000,10.191) CEN lies in SMD pad U1.3",
+   "detail": {
+    "x": 59.0,
+    "y": 10.1913,
+    "viaNet": "CEN",
+    "ref": "U1",
+    "pad": "3",
+    "padNet": "CEN",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (43.016,25.749) LCD_CS lies in SMD pad U1.26",
+   "detail": {
+    "x": 43.0155,
+    "y": 25.7488,
+    "viaNet": "LCD_CS",
+    "ref": "U1",
+    "pad": "26",
+    "padNet": "LCD_CS",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (67.675,41.100) TP_RST lies in SMD pad D_tp2.1",
+   "detail": {
+    "x": 67.6751,
+    "y": 41.1,
+    "viaNet": "TP_RST",
+    "ref": "D_tp2",
+    "pad": "1",
+    "padNet": "TP_RST",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (83.691,12.138) GND lies in SMD pad J11.11",
+   "detail": {
+    "x": 83.691,
+    "y": 12.138,
+    "viaNet": "GND",
+    "ref": "J11",
+    "pad": "11",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (72.606,12.189) GND lies in SMD pad J11.12",
+   "detail": {
+    "x": 72.606,
+    "y": 12.189,
+    "viaNet": "GND",
+    "ref": "J11",
+    "pad": "12",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (88.077,69.615) GND lies in SMD pad C_a_in.1",
+   "detail": {
+    "x": 88.077,
+    "y": 69.615,
+    "viaNet": "GND",
+    "ref": "C_a_in",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (17.351,55.400) GND lies in SMD pad C_lpo_out_hf.1",
+   "detail": {
+    "x": 17.3513,
+    "y": 55.4,
+    "viaNet": "GND",
+    "ref": "C_lpo_out_hf",
+    "pad": "1",
+    "padNet": "GND",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_VIA_IN_PAD_FORBIDDEN",
+   "msg": "via at (5.066,28.575) R_LED1 lies in SMD pad D_pwr.1",
+   "detail": {
+    "x": 5.0656,
+    "y": 28.5751,
+    "viaNet": "R_LED1",
+    "ref": "D_pwr",
+    "pad": "1",
+    "padNet": "R_LED1",
+    "filledFlag": false
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "STACKUP_TOTAL_OUT_OF_RANGE",
+   "msg": "stack-up total 0.176936mm outside allowed range [0.8, 2.5]mm",
+   "detail": {
+    "totalMm": 0.176936,
+    "rangeMm": [
+     0.8,
+     2.5
+    ]
+   }
+  }
+ ],
+ "warnings": [],
+ "infos": [],
+ "waived": [],
+ "nets": {
+  "3V3": {
+   "class": "power_rail",
+   "lines": 84,
+   "arcs": 45,
+   "vias": 15,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.7
+   ],
+   "lineLengthMm": 254.0071,
+   "filledPourLayers": [
+    "1"
+   ]
+  },
+  "3V3A": {
+   "class": "power_rail",
+   "lines": 63,
+   "arcs": 35,
+   "vias": 13,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "lineLengthMm": 174.7416,
+   "filledPourLayers": [
+    "16"
+   ]
+  },
+  "3V3B": {
+   "class": null,
+   "lines": 12,
+   "arcs": 7,
+   "vias": 3,
+   "layers": [
+    "16"
+   ],
+   "widthsMm": [
+    0.5
+   ],
+   "lineLengthMm": 74.36,
+   "filledPourLayers": []
+  },
+  "5V_DET": {
+   "class": null,
+   "lines": 12,
+   "arcs": 9,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 61.2997,
+   "filledPourLayers": []
+  },
+  "AUDLN": {
+   "class": null,
+   "lines": 5,
+   "arcs": 6,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 34.9699,
+   "filledPourLayers": []
+  },
+  "AUDLP": {
+   "class": null,
+   "lines": 6,
+   "arcs": 8,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 36.3175,
+   "filledPourLayers": []
+  },
+  "AUD_EN": {
+   "class": null,
+   "lines": 11,
+   "arcs": 6,
+   "vias": 2,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 47.1054,
+   "filledPourLayers": []
+  },
+  "A_HI": {
+   "class": "power_high_current",
+   "lines": 5,
+   "arcs": 6,
+   "vias": 5,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    0.3
+   ],
+   "lineLengthMm": 17.5514,
+   "filledPourLayers": [
+    "1",
+    "2"
+   ]
+  },
+  "A_LO": {
+   "class": null,
+   "lines": 10,
+   "arcs": 9,
+   "vias": 0,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    0.25,
+    1.0
+   ],
+   "lineLengthMm": 68.0635,
+   "filledPourLayers": []
+  },
+  "A_LO_OUT": {
+   "class": null,
+   "lines": 1,
+   "arcs": 1,
+   "vias": 0,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    1.0
+   ],
+   "lineLengthMm": 4.007,
+   "filledPourLayers": []
+  },
+  "BST": {
+   "class": null,
+   "lines": 2,
+   "arcs": 1,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 1.5709,
+   "filledPourLayers": []
+  },
+  "BZ": {
+   "class": null,
+   "lines": 5,
+   "arcs": 3,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 38.3978,
+   "filledPourLayers": []
+  },
+  "B_HI": {
+   "class": "power_high_current",
+   "lines": 2,
+   "arcs": 1,
+   "vias": 3,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    0.25
+   ],
+   "lineLengthMm": 5.9363,
+   "filledPourLayers": [
+    "1",
+    "2"
+   ]
+  },
+  "B_LO": {
+   "class": null,
+   "lines": 8,
+   "arcs": 7,
+   "vias": 0,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    1.0
+   ],
+   "lineLengthMm": 46.9905,
+   "filledPourLayers": []
+  },
+  "B_LO_OUT": {
+   "class": null,
+   "lines": 2,
+   "arcs": 1,
+   "vias": 0,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    1.0
+   ],
+   "lineLengthMm": 0.8502,
+   "filledPourLayers": []
+  },
+  "B_Q4": {
+   "class": null,
+   "lines": 4,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 3.4429,
+   "filledPourLayers": []
+  },
+  "B_Q5": {
+   "class": null,
+   "lines": 4,
+   "arcs": 2,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 3.126,
+   "filledPourLayers": []
+  },
+  "CEN": {
+   "class": null,
+   "lines": 32,
+   "arcs": 16,
+   "vias": 7,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 89.0989,
+   "filledPourLayers": [
+    "1"
+   ]
+  },
+  "C_Q5": {
+   "class": null,
+   "lines": 5,
+   "arcs": 4,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 16.8196,
+   "filledPourLayers": []
+  },
+  "DL_UART0_RX": {
+   "class": null,
+   "lines": 6,
+   "arcs": 3,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 40.3765,
+   "filledPourLayers": []
+  },
+  "DL_UART0_TX": {
+   "class": null,
+   "lines": 6,
+   "arcs": 4,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 42.4139,
+   "filledPourLayers": []
+  },
+  "EN": {
+   "class": null,
+   "lines": 4,
+   "arcs": 2,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 3.5921,
+   "filledPourLayers": []
+  },
+  "ENC_A": {
+   "class": null,
+   "lines": 14,
+   "arcs": 9,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 37.9433,
+   "filledPourLayers": []
+  },
+  "ENC_B": {
+   "class": null,
+   "lines": 10,
+   "arcs": 7,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 39.2225,
+   "filledPourLayers": []
+  },
+  "ENC_SW": {
+   "class": null,
+   "lines": 20,
+   "arcs": 17,
+   "vias": 1,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 61.1716,
+   "filledPourLayers": []
+  },
+  "FB": {
+   "class": null,
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 5.6706,
+   "filledPourLayers": []
+  },
+  "GND": {
+   "class": null,
+   "lines": 99,
+   "arcs": 40,
+   "vias": 177,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254,
+    0.3
+   ],
+   "lineLengthMm": 77.9554,
+   "filledPourLayers": [
+    "1",
+    "15",
+    "16",
+    "2"
+   ]
+  },
+  "G_Q1": {
+   "class": null,
+   "lines": 8,
+   "arcs": 6,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254,
+    0.5
+   ],
+   "lineLengthMm": 4.3426,
+   "filledPourLayers": []
+  },
+  "I2C_SCL": {
+   "class": "low_speed_bus",
+   "lines": 39,
+   "arcs": 29,
+   "vias": 7,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 157.3925,
+   "filledPourLayers": []
+  },
+  "I2C_SDA": {
+   "class": "low_speed_bus",
+   "lines": 41,
+   "arcs": 32,
+   "vias": 6,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 156.9518,
+   "filledPourLayers": []
+  },
+  "IIN_N": {
+   "class": null,
+   "lines": 7,
+   "arcs": 7,
+   "vias": 1,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    0.254,
+    0.3
+   ],
+   "lineLengthMm": 22.6895,
+   "filledPourLayers": []
+  },
+  "IIN_RAW": {
+   "class": "analog_sense",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 2.7416,
+   "filledPourLayers": []
+  },
+  "IIN_SENSE": {
+   "class": "analog_sense",
+   "lines": 3,
+   "arcs": 2,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 3.4987,
+   "filledPourLayers": []
+  },
+  "IOUT_N": {
+   "class": null,
+   "lines": 4,
+   "arcs": 2,
+   "vias": 1,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 11.0842,
+   "filledPourLayers": []
+  },
+  "IOUT_RAW": {
+   "class": "analog_sense",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 2.6416,
+   "filledPourLayers": []
+  },
+  "IOUT_SENSE": {
+   "class": "analog_sense",
+   "lines": 4,
+   "arcs": 2,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 2.6822,
+   "filledPourLayers": []
+  },
+  "KEY": {
+   "class": null,
+   "lines": 14,
+   "arcs": 8,
+   "vias": 5,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 44.4087,
+   "filledPourLayers": []
+  },
+  "LCD_3V3": {
+   "class": null,
+   "lines": 14,
+   "arcs": 8,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 9.8705,
+   "filledPourLayers": []
+  },
+  "LCD_BL": {
+   "class": null,
+   "lines": 8,
+   "arcs": 3,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 26.1069,
+   "filledPourLayers": []
+  },
+  "LCD_BL_A": {
+   "class": null,
+   "lines": 3,
+   "arcs": 2,
+   "vias": 1,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 0.9824,
+   "filledPourLayers": []
+  },
+  "LCD_CLK": {
+   "class": "low_speed_bus",
+   "lines": 12,
+   "arcs": 6,
+   "vias": 4,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 40.4935,
+   "filledPourLayers": []
+  },
+  "LCD_CS": {
+   "class": null,
+   "lines": 8,
+   "arcs": 5,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 33.1748,
+   "filledPourLayers": []
+  },
+  "LCD_DC": {
+   "class": null,
+   "lines": 5,
+   "arcs": 2,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 39.9127,
+   "filledPourLayers": []
+  },
+  "LCD_MOSI": {
+   "class": null,
+   "lines": 6,
+   "arcs": 3,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 38.6855,
+   "filledPourLayers": []
+  },
+  "LCD_PWR_EN": {
+   "class": null,
+   "lines": 14,
+   "arcs": 8,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 46.115,
+   "filledPourLayers": []
+  },
+  "LCD_RST": {
+   "class": null,
+   "lines": 15,
+   "arcs": 12,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 37.5824,
+   "filledPourLayers": []
+  },
+  "LED": {
+   "class": null,
+   "lines": 12,
+   "arcs": 8,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 69.5506,
+   "filledPourLayers": []
+  },
+  "NTC_RAW": {
+   "class": null,
+   "lines": 4,
+   "arcs": 3,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 12.8685,
+   "filledPourLayers": []
+  },
+  "NTC_TAP": {
+   "class": null,
+   "lines": 5,
+   "arcs": 1,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 6.2645,
+   "filledPourLayers": []
+  },
+  "PWR_IN": {
+   "class": "power_high_current",
+   "lines": 10,
+   "arcs": 6,
+   "vias": 7,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.4,
+    0.5,
+    1.0
+   ],
+   "lineLengthMm": 18.3028,
+   "filledPourLayers": [
+    "1",
+    "2"
+   ]
+  },
+  "Q2_G": {
+   "class": null,
+   "lines": 4,
+   "arcs": 2,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 4.3479,
+   "filledPourLayers": []
+  },
+  "Q3_D": {
+   "class": null,
+   "lines": 4,
+   "arcs": 3,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 5.2562,
+   "filledPourLayers": []
+  },
+  "Q3_G": {
+   "class": null,
+   "lines": 4,
+   "arcs": 3,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 2.2731,
+   "filledPourLayers": []
+  },
+  "REF_A": {
+   "class": "analog_sense",
+   "lines": 7,
+   "arcs": 5,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 7.6764,
+   "filledPourLayers": []
+  },
+  "REF_B": {
+   "class": "analog_sense",
+   "lines": 12,
+   "arcs": 9,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 11.5946,
+   "filledPourLayers": []
+  },
+  "RTS": {
+   "class": null,
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 1.6014,
+   "filledPourLayers": []
+  },
+  "R_LED": {
+   "class": null,
+   "lines": 1,
+   "arcs": 1,
+   "vias": 1,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 0.7534,
+   "filledPourLayers": []
+  },
+  "R_LED1": {
+   "class": null,
+   "lines": 4,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 1.1578,
+   "filledPourLayers": []
+  },
+  "SD_3V3": {
+   "class": null,
+   "lines": 24,
+   "arcs": 12,
+   "vias": 7,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 27.7057,
+   "filledPourLayers": []
+  },
+  "SD_CD": {
+   "class": null,
+   "lines": 19,
+   "arcs": 11,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 31.8834,
+   "filledPourLayers": []
+  },
+  "SD_CLK": {
+   "class": null,
+   "lines": 16,
+   "arcs": 8,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 51.2943,
+   "filledPourLayers": []
+  },
+  "SD_CMD": {
+   "class": null,
+   "lines": 16,
+   "arcs": 10,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 54.4926,
+   "filledPourLayers": []
+  },
+  "SD_D0": {
+   "class": null,
+   "lines": 14,
+   "arcs": 6,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 44.7925,
+   "filledPourLayers": []
+  },
+  "SD_D1": {
+   "class": null,
+   "lines": 11,
+   "arcs": 10,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 42.2529,
+   "filledPourLayers": []
+  },
+  "SD_D2": {
+   "class": null,
+   "lines": 17,
+   "arcs": 12,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 46.3318,
+   "filledPourLayers": []
+  },
+  "SD_D3": {
+   "class": null,
+   "lines": 11,
+   "arcs": 6,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 46.5988,
+   "filledPourLayers": []
+  },
+  "SWD_CLK": {
+   "class": null,
+   "lines": 13,
+   "arcs": 10,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 13.9903,
+   "filledPourLayers": []
+  },
+  "SWD_IO": {
+   "class": null,
+   "lines": 11,
+   "arcs": 10,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 19.8578,
+   "filledPourLayers": []
+  },
+  "TP_INT": {
+   "class": null,
+   "lines": 16,
+   "arcs": 9,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 51.7767,
+   "filledPourLayers": []
+  },
+  "TP_RST": {
+   "class": null,
+   "lines": 20,
+   "arcs": 15,
+   "vias": 4,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 44.147,
+   "filledPourLayers": []
+  },
+  "U10_IN+": {
+   "class": null,
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 1.8035,
+   "filledPourLayers": []
+  },
+  "U10_IN-": {
+   "class": null,
+   "lines": 2,
+   "arcs": 1,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 1.5114,
+   "filledPourLayers": []
+  },
+  "U10_VO+": {
+   "class": null,
+   "lines": 2,
+   "arcs": 1,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 6.3107,
+   "filledPourLayers": []
+  },
+  "U10_VO-": {
+   "class": null,
+   "lines": 5,
+   "arcs": 3,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 8.2857,
+   "filledPourLayers": []
+  },
+  "U6_SW": {
+   "class": null,
+   "lines": 7,
+   "arcs": 3,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254,
+    0.5
+   ],
+   "lineLengthMm": 7.4804,
+   "filledPourLayers": []
+  },
+  "U7_SET": {
+   "class": null,
+   "lines": 3,
+   "arcs": 2,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 0.7459,
+   "filledPourLayers": []
+  },
+  "U8_RXD": {
+   "class": null,
+   "lines": 2,
+   "arcs": 1,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 3.2314,
+   "filledPourLayers": []
+  },
+  "U8_TXD": {
+   "class": null,
+   "lines": 2,
+   "arcs": 1,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 3.1455,
+   "filledPourLayers": []
+  },
+  "U9_OUT": {
+   "class": null,
+   "lines": 7,
+   "arcs": 3,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.3
+   ],
+   "lineLengthMm": 10.623,
+   "filledPourLayers": []
+  },
+  "UART1_RX": {
+   "class": null,
+   "lines": 12,
+   "arcs": 10,
+   "vias": 3,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 35.9297,
+   "filledPourLayers": []
+  },
+  "UART1_TX": {
+   "class": null,
+   "lines": 10,
+   "arcs": 8,
+   "vias": 3,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 37.6266,
+   "filledPourLayers": []
+  },
+  "USB_CC1": {
+   "class": null,
+   "lines": 4,
+   "arcs": 2,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 4.6294,
+   "filledPourLayers": []
+  },
+  "USB_CC2": {
+   "class": null,
+   "lines": 3,
+   "arcs": 2,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 4.0662,
+   "filledPourLayers": []
+  },
+  "USB_D+": {
+   "class": "usb_fs",
+   "lines": 9,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 15.3178,
+   "filledPourLayers": []
+  },
+  "USB_D-": {
+   "class": "usb_fs",
+   "lines": 9,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 15.3002,
+   "filledPourLayers": []
+  },
+  "USB_IN": {
+   "class": null,
+   "lines": 5,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 6.774,
+   "filledPourLayers": []
+  },
+  "USB_VBUS": {
+   "class": null,
+   "lines": 13,
+   "arcs": 9,
+   "vias": 2,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.254,
+    0.3,
+    0.4
+   ],
+   "lineLengthMm": 9.7069,
+   "filledPourLayers": []
+  },
+  "VDDGPIO": {
+   "class": null,
+   "lines": 1,
+   "arcs": 1,
+   "vias": 1,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 0.691,
+   "filledPourLayers": []
+  },
+  "VIN_DIV": {
+   "class": null,
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 3.9193,
+   "filledPourLayers": []
+  },
+  "VIN_RAW": {
+   "class": null,
+   "lines": 27,
+   "arcs": 19,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.25,
+    0.5
+   ],
+   "lineLengthMm": 56.0844,
+   "filledPourLayers": []
+  },
+  "VIN_SENSE": {
+   "class": "analog_sense",
+   "lines": 6,
+   "arcs": 4,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 5.5937,
+   "filledPourLayers": []
+  },
+  "VOUT_DIV": {
+   "class": null,
+   "lines": 3,
+   "arcs": 2,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 2.3618,
+   "filledPourLayers": []
+  },
+  "VOUT_IN": {
+   "class": "power_high_current",
+   "lines": 4,
+   "arcs": 3,
+   "vias": 5,
+   "layers": [
+    "2"
+   ],
+   "widthsMm": [
+    0.25
+   ],
+   "lineLengthMm": 13.4956,
+   "filledPourLayers": [
+    "1",
+    "2"
+   ]
+  },
+  "VOUT_SENSE": {
+   "class": "analog_sense",
+   "lines": 2,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.254
+   ],
+   "lineLengthMm": 8.7365,
+   "filledPourLayers": []
+  }
+ },
+ "checks": {
+  "viaInPad": {
+   "mode": "forbid",
+   "inPad": [
+    {
+     "x": 84.5,
+     "y": 72.1,
+     "viaNet": "PWR_IN",
+     "ref": "R1",
+     "pad": "1",
+     "padNet": "PWR_IN",
+     "filledFlag": false
+    },
+    {
+     "x": 86.2401,
+     "y": 69.565,
+     "viaNet": "3V3A",
+     "ref": "C_a_in",
+     "pad": "2",
+     "padNet": "3V3A",
+     "filledFlag": false
+    },
+    {
+     "x": 92.16,
+     "y": 59.1,
+     "viaNet": "GND",
+     "ref": "D_v1",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 79.203,
+     "y": 73.899,
+     "viaNet": "A_HI",
+     "ref": "R1",
+     "pad": "2",
+     "padNet": "A_HI",
+     "filledFlag": false
+    },
+    {
+     "x": 78.183,
+     "y": 74.613,
+     "viaNet": "A_HI",
+     "ref": "R1",
+     "pad": "2",
+     "padNet": "A_HI",
+     "filledFlag": false
+    },
+    {
+     "x": 85.3,
+     "y": 73.8,
+     "viaNet": "PWR_IN",
+     "ref": "R1",
+     "pad": "1",
+     "padNet": "PWR_IN",
+     "filledFlag": false
+    },
+    {
+     "x": 21.7999,
+     "y": 71.605,
+     "viaNet": "VOUT_IN",
+     "ref": "R2",
+     "pad": "1",
+     "padNet": "VOUT_IN",
+     "filledFlag": false
+    },
+    {
+     "x": 13.0031,
+     "y": 70.3,
+     "viaNet": "GND",
+     "ref": "C_ref_B",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 17.2,
+     "y": 67.8,
+     "viaNet": "GND",
+     "ref": "U3",
+     "pad": "4",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 17.2168,
+     "y": 70.335,
+     "viaNet": "GND",
+     "ref": "U3",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 5.6637,
+     "y": 68.2,
+     "viaNet": "IOUT_N",
+     "ref": "JP4",
+     "pad": "2",
+     "padNet": "IOUT_N",
+     "filledFlag": false
+    },
+    {
+     "x": 24.1,
+     "y": 63.9,
+     "viaNet": "GND",
+     "ref": "C_o_B",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 25.8003,
+     "y": 62.3801,
+     "viaNet": "GND",
+     "ref": "C_v1_B",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 16.3,
+     "y": 61.8802,
+     "viaNet": "GND",
+     "ref": "C_a2_B",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 27.882,
+     "y": 58.301,
+     "viaNet": "GND",
+     "ref": "D_v2",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 29.2856,
+     "y": 59.6338,
+     "viaNet": "3V3A",
+     "ref": "D_v2",
+     "pad": "2",
+     "padNet": "3V3A",
+     "filledFlag": false
+    },
+    {
+     "x": 24.1,
+     "y": 59.0,
+     "viaNet": "3V3A",
+     "ref": "U5",
+     "pad": "1",
+     "padNet": "3V3A",
+     "filledFlag": false
+    },
+    {
+     "x": 80.1569,
+     "y": 72.1,
+     "viaNet": "IIN_N",
+     "ref": "U2",
+     "pad": "1",
+     "padNet": "IIN_N",
+     "filledFlag": false
+    },
+    {
+     "x": 62.0,
+     "y": 66.0,
+     "viaNet": "GND",
+     "ref": "R_fb2",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 59.7991,
+     "y": 63.1,
+     "viaNet": "GND",
+     "ref": "U6",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 52.4125,
+     "y": 66.4,
+     "viaNet": "GND",
+     "ref": "C_in_hf",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 50.765,
+     "y": 63.7,
+     "viaNet": "GND",
+     "ref": "C_in",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 50.765,
+     "y": 62.45,
+     "viaNet": "GND",
+     "ref": "C_in",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 48.3975,
+     "y": 59.3413,
+     "viaNet": "GND",
+     "ref": "D5",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 46.5263,
+     "y": 59.3413,
+     "viaNet": "GND",
+     "ref": "D5",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 49.4,
+     "y": 56.6,
+     "viaNet": "GND",
+     "ref": "C_out1",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 59.905,
+     "y": 55.74,
+     "viaNet": "GND",
+     "ref": "C_out2",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 60.105,
+     "y": 54.46,
+     "viaNet": "GND",
+     "ref": "C_out2",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 52.4,
+     "y": 63.7,
+     "viaNet": "GND",
+     "ref": "C_in",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 52.4,
+     "y": 62.45,
+     "viaNet": "GND",
+     "ref": "C_in",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 58.94,
+     "y": 65.75,
+     "viaNet": "GND",
+     "ref": "D6",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 55.5,
+     "y": 53.5,
+     "viaNet": "3V3A",
+     "ref": "FB1",
+     "pad": "2",
+     "padNet": "3V3A",
+     "filledFlag": false
+    },
+    {
+     "x": 90.3502,
+     "y": 45.9501,
+     "viaNet": "GND",
+     "ref": "J8",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 85.5,
+     "y": 54.8,
+     "viaNet": "3V3A",
+     "ref": "R_n1",
+     "pad": "1",
+     "padNet": "3V3A",
+     "filledFlag": false
+    },
+    {
+     "x": 53.8,
+     "y": 51.9466,
+     "viaNet": "3V3B",
+     "ref": "F4",
+     "pad": "2",
+     "padNet": "3V3B",
+     "filledFlag": false
+    },
+    {
+     "x": 1.3691,
+     "y": 18.5251,
+     "viaNet": "KEY",
+     "ref": "SW2",
+     "pad": "1",
+     "padNet": "KEY",
+     "filledFlag": false
+    },
+    {
+     "x": 12.8,
+     "y": 10.1,
+     "viaNet": "GND",
+     "ref": "C_enc",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 26.2,
+     "y": 5.7,
+     "viaNet": "GND",
+     "ref": "J13",
+     "pad": "3",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 34.6,
+     "y": 5.7,
+     "viaNet": "GND",
+     "ref": "J10",
+     "pad": "3",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 0.719,
+     "y": 33.3,
+     "viaNet": "GND",
+     "ref": "SW1",
+     "pad": "4",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 5.419,
+     "y": 33.3,
+     "viaNet": "GND",
+     "ref": "SW1",
+     "pad": "3",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 1.9691,
+     "y": 35.4749,
+     "viaNet": "CEN",
+     "ref": "SW1",
+     "pad": "2",
+     "padNet": "CEN",
+     "filledFlag": false
+    },
+    {
+     "x": 93.0725,
+     "y": 36.0,
+     "viaNet": "3V3",
+     "ref": "D_bz",
+     "pad": "1",
+     "padNet": "3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 92.5905,
+     "y": 12.0724,
+     "viaNet": "GND",
+     "ref": "U10",
+     "pad": "7",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 73.4673,
+     "y": 1.2368,
+     "viaNet": "SD_3V3",
+     "ref": "R_sd_pu5",
+     "pad": "1",
+     "padNet": "SD_3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 75.3379,
+     "y": 1.2368,
+     "viaNet": "SD_3V3",
+     "ref": "R_sd_pu4",
+     "pad": "1",
+     "padNet": "SD_3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 79.1779,
+     "y": 1.2058,
+     "viaNet": "SD_3V3",
+     "ref": "R_sd_pu3",
+     "pad": "1",
+     "padNet": "SD_3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 82.8368,
+     "y": 1.2368,
+     "viaNet": "SD_3V3",
+     "ref": "R_sd_pu",
+     "pad": "1",
+     "padNet": "SD_3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 72.0636,
+     "y": 42.7519,
+     "viaNet": "TP_INT",
+     "ref": "D_tp1",
+     "pad": "1",
+     "padNet": "TP_INT",
+     "filledFlag": false
+    },
+    {
+     "x": 70.6,
+     "y": 41.1,
+     "viaNet": "LCD_BL_A",
+     "ref": "R_bl",
+     "pad": "2",
+     "padNet": "LCD_BL_A",
+     "filledFlag": false
+    },
+    {
+     "x": 66.1,
+     "y": 47.5,
+     "viaNet": "GND",
+     "ref": "U7",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 68.3,
+     "y": 48.3,
+     "viaNet": "GND",
+     "ref": "R_en_lcd",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 59.5028,
+     "y": 7.9519,
+     "viaNet": "GND",
+     "ref": "U1",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 63.605,
+     "y": 9.2,
+     "viaNet": "GND",
+     "ref": "C_vbat",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 61.761,
+     "y": 7.089,
+     "viaNet": "GND",
+     "ref": "C_vbat_hf",
+     "pad": "2",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 69.9,
+     "y": 7.996,
+     "viaNet": "3V3",
+     "ref": "Q2",
+     "pad": "2",
+     "padNet": "3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 62.4261,
+     "y": 12.4401,
+     "viaNet": "3V3",
+     "ref": "R_cen",
+     "pad": "2",
+     "padNet": "3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 60.9147,
+     "y": 8.9609,
+     "viaNet": "3V3",
+     "ref": "C_vbat",
+     "pad": "1",
+     "padNet": "3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 44.2855,
+     "y": 25.7488,
+     "viaNet": "LCD_MOSI",
+     "ref": "U1",
+     "pad": "25",
+     "padNet": "LCD_MOSI",
+     "filledFlag": false
+    },
+    {
+     "x": 41.0,
+     "y": 24.2,
+     "viaNet": "LCD_CLK",
+     "ref": "U1",
+     "pad": "27",
+     "padNet": "LCD_CLK",
+     "filledFlag": false
+    },
+    {
+     "x": 45.5478,
+     "y": 25.7522,
+     "viaNet": "LCD_DC",
+     "ref": "U1",
+     "pad": "24",
+     "padNet": "LCD_DC",
+     "filledFlag": false
+    },
+    {
+     "x": 4.819,
+     "y": 20.5,
+     "viaNet": "KEY",
+     "ref": "R_key",
+     "pad": "2",
+     "padNet": "KEY",
+     "filledFlag": false
+    },
+    {
+     "x": 32.6,
+     "y": 5.7,
+     "viaNet": "UART1_TX",
+     "ref": "J10",
+     "pad": "1",
+     "padNet": "UART1_TX",
+     "filledFlag": false
+    },
+    {
+     "x": 33.6,
+     "y": 5.7,
+     "viaNet": "UART1_RX",
+     "ref": "J10",
+     "pad": "2",
+     "padNet": "UART1_RX",
+     "filledFlag": false
+    },
+    {
+     "x": 35.6,
+     "y": 5.7,
+     "viaNet": "3V3B",
+     "ref": "J10",
+     "pad": "4",
+     "padNet": "3V3B",
+     "filledFlag": false
+    },
+    {
+     "x": 27.2,
+     "y": 5.7,
+     "viaNet": "3V3B",
+     "ref": "J13",
+     "pad": "4",
+     "padNet": "3V3B",
+     "filledFlag": false
+    },
+    {
+     "x": 34.349,
+     "y": 19.249,
+     "viaNet": "3V3A",
+     "ref": "R_i2c2",
+     "pad": "2",
+     "padNet": "3V3A",
+     "filledFlag": false
+    },
+    {
+     "x": 10.8007,
+     "y": 55.0474,
+     "viaNet": "GND",
+     "ref": "U9",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 8.0207,
+     "y": 53.4,
+     "viaNet": "GND",
+     "ref": "C_lpo_in_hf",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 13.3,
+     "y": 39.3197,
+     "viaNet": "5V_DET",
+     "ref": "C_det",
+     "pad": "2",
+     "padNet": "5V_DET",
+     "filledFlag": false
+    },
+    {
+     "x": 13.3,
+     "y": 40.7,
+     "viaNet": "GND",
+     "ref": "C_det",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 18.753,
+     "y": 46.0,
+     "viaNet": "USB_D+",
+     "ref": "U8",
+     "pad": "1",
+     "padNet": "USB_D+",
+     "filledFlag": false
+    },
+    {
+     "x": 25.54,
+     "y": 43.0031,
+     "viaNet": "3V3",
+     "ref": "U8",
+     "pad": "7",
+     "padNet": "3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 22.1,
+     "y": 44.0001,
+     "viaNet": "GND",
+     "ref": "U8",
+     "pad": "11",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 24.888,
+     "y": 38.403,
+     "viaNet": "GND",
+     "ref": "R_pd",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 26.9766,
+     "y": 52.7845,
+     "viaNet": "3V3",
+     "ref": "D4",
+     "pad": "2",
+     "padNet": "3V3",
+     "filledFlag": false
+    },
+    {
+     "x": 91.3505,
+     "y": 8.0562,
+     "viaNet": "GND",
+     "ref": "C_aud_byp",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 93.8555,
+     "y": 18.7878,
+     "viaNet": "AUD_EN",
+     "ref": "R_aud_en",
+     "pad": "1",
+     "padNet": "AUD_EN",
+     "filledFlag": false
+    },
+    {
+     "x": 41.612,
+     "y": 20.4022,
+     "viaNet": "SD_D0",
+     "ref": "U1",
+     "pad": "30",
+     "padNet": "SD_D0",
+     "filledFlag": false
+    },
+    {
+     "x": 41.612,
+     "y": 19.0813,
+     "viaNet": "SD_D1",
+     "ref": "U1",
+     "pad": "31",
+     "padNet": "SD_D1",
+     "filledFlag": false
+    },
+    {
+     "x": 41.612,
+     "y": 17.8113,
+     "viaNet": "SD_D2",
+     "ref": "U1",
+     "pad": "32",
+     "padNet": "SD_D2",
+     "filledFlag": false
+    },
+    {
+     "x": 25.2,
+     "y": 4.2,
+     "viaNet": "I2C_SCL",
+     "ref": "J13",
+     "pad": "2",
+     "padNet": "I2C_SCL",
+     "filledFlag": false
+    },
+    {
+     "x": 24.2001,
+     "y": 4.2,
+     "viaNet": "I2C_SDA",
+     "ref": "J13",
+     "pad": "1",
+     "padNet": "I2C_SDA",
+     "filledFlag": false
+    },
+    {
+     "x": 59.0,
+     "y": 21.6,
+     "viaNet": "UART1_TX",
+     "ref": "U1",
+     "pad": "12",
+     "padNet": "UART1_TX",
+     "filledFlag": false
+    },
+    {
+     "x": 59.0,
+     "y": 20.3513,
+     "viaNet": "UART1_RX",
+     "ref": "U1",
+     "pad": "11",
+     "padNet": "UART1_RX",
+     "filledFlag": false
+    },
+    {
+     "x": 48.0955,
+     "y": 25.7488,
+     "viaNet": "KEY",
+     "ref": "U1",
+     "pad": "22",
+     "padNet": "KEY",
+     "filledFlag": false
+    },
+    {
+     "x": 59.0,
+     "y": 10.1913,
+     "viaNet": "CEN",
+     "ref": "U1",
+     "pad": "3",
+     "padNet": "CEN",
+     "filledFlag": false
+    },
+    {
+     "x": 43.0155,
+     "y": 25.7488,
+     "viaNet": "LCD_CS",
+     "ref": "U1",
+     "pad": "26",
+     "padNet": "LCD_CS",
+     "filledFlag": false
+    },
+    {
+     "x": 67.6751,
+     "y": 41.1,
+     "viaNet": "TP_RST",
+     "ref": "D_tp2",
+     "pad": "1",
+     "padNet": "TP_RST",
+     "filledFlag": false
+    },
+    {
+     "x": 83.691,
+     "y": 12.138,
+     "viaNet": "GND",
+     "ref": "J11",
+     "pad": "11",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 72.606,
+     "y": 12.189,
+     "viaNet": "GND",
+     "ref": "J11",
+     "pad": "12",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 88.077,
+     "y": 69.615,
+     "viaNet": "GND",
+     "ref": "C_a_in",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 17.3513,
+     "y": 55.4,
+     "viaNet": "GND",
+     "ref": "C_lpo_out_hf",
+     "pad": "1",
+     "padNet": "GND",
+     "filledFlag": false
+    },
+    {
+     "x": 5.0656,
+     "y": 28.5751,
+     "viaNet": "R_LED1",
+     "ref": "D_pwr",
+     "pad": "1",
+     "padNet": "R_LED1",
+     "filledFlag": false
+    }
+   ],
+   "checked": true
+  },
+  "testPoints": {
+   "required": 6,
+   "presentNets": [
+    "3V3",
+    "CEN",
+    "GND",
+    "SWD_CLK",
+    "SWD_IO",
+    "VIN_RAW"
+   ]
+  }
+ }
+}

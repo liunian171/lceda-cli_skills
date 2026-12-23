@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "value": {
+  "created": [
+   {
+    "id": "1004ce6591c0b980",
+    "layer": 1,
+    "name": "GND_TOP_L152"
+   },
+   {
+    "id": "55d9cfca3fee115d",
+    "layer": 2,
+    "name": "GND_BOTTOM_L152"
+   },
+   {
+    "id": "b6d831c8e37c8bb4",
+    "layer": 15,
+    "name": "GND_INNER1_L152"
+   }
+  ],
+  "before": [
+   {
+    "id": "1d48df2f0dcda8fe",
+    "name": "POUR1",
+    "layer": 16,
+    "net": "GND",
+    "silos": false,
+    "fills": 22
+   }
+  ],
+  "after": [
+   {
+    "id": "1d48df2f0dcda8fe",
+    "name": "POUR1",
+    "layer": 16,
+    "net": "GND",
+    "silos": false,
+    "fills": 22
+   },
+   {
+    "id": "1004ce6591c0b980",
+    "name": "GND_TOP_L152",
+    "layer": 1,
+    "net": "GND",
+    "silos": false,
+    "fills": 85
+   },
+   {
+    "id": "55d9cfca3fee115d",
+    "name": "GND_BOTTOM_L152",
+    "layer": 2,
+    "net": "GND",
+    "silos": false,
+    "fills": 24
+   },
+   {
+    "id": "b6d831c8e37c8bb4",
+    "name": "GND_INNER1_L152",
+    "layer": 15,
+    "net": "GND",
+    "silos": false,
+    "fills": 22
+   }
+  ],
+  "errors": [],
+  "saved1": true,
+  "rebuiltLen": 4,
+  "poured": 4,
+  "saved": true,
+  "ok": true
+ },
+ "logs": [],
+ "durationMs": 19962
+}

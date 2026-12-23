@@ -1,0 +1,204 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": {
+   "lines": 26,
+   "arcs": 8,
+   "vias": 7
+  },
+  "preserved": {
+   "lines": 73,
+   "arcs": 37,
+   "vias": 11
+  },
+  "vias": [
+   {
+    "x": 0.706,
+    "y": 39.6,
+    "tag": "R7.1 rail",
+    "id": "ce177e6243c4b0ee"
+   },
+   {
+    "x": 2.6,
+    "y": 43.5,
+    "tag": "upper-left join",
+    "id": "3c439629cd46a687"
+   },
+   {
+    "x": 7.95,
+    "y": 29,
+    "tag": "U2.4",
+    "id": "02b7ef8dd171f423"
+   },
+   {
+    "x": 13.9,
+    "y": 29,
+    "tag": "U2.2 extension",
+    "id": "a9b4e5f45c9635b2"
+   },
+   {
+    "x": 18.8,
+    "y": 22.9,
+    "tag": "C2.1 join",
+    "id": "ce16cbcd1e6c7bcc"
+   },
+   {
+    "x": 23.95,
+    "y": 45.2,
+    "tag": "R9.1",
+    "id": "70d9bc81ba03627e"
+   },
+   {
+    "x": 5.5,
+    "y": 45.604,
+    "tag": "C6/U1.1 join",
+    "id": "e9de4c4ae36ac2f1"
+   }
+  ],
+  "created": [
+   {
+    "layer": 1,
+    "w": 0.3,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U2.2 -> C4.1 HF decoupler short direct"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R10.1-R8.1 pullup rail"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R8.1-R7.1 pullup rail"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R7.1 to viaA"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 1,
+    "arcs": 0,
+    "note": "C6.1 -> U1.1"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U1.1 -> viaG near collinear extension"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 2,
+    "arcs": 1,
+    "note": "R5.1 -> J2.2 TH, fillet"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 1,
+    "arcs": 0,
+    "note": "C5.1 -> viaB"
+   },
+   {
+    "layer": 1,
+    "w": 0.3,
+    "lines": 1,
+    "arcs": 0,
+    "note": "U2.4 -> viaC"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 1,
+    "arcs": 0,
+    "note": "viaH -> U2.2 continuation"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 1,
+    "arcs": 0,
+    "note": "C2.1 -> viaE"
+   },
+   {
+    "layer": 1,
+    "w": 0.25,
+    "lines": 1,
+    "arcs": 0,
+    "note": "R9.1 -> viaF"
+   },
+   {
+    "layer": 2,
+    "w": 0.3,
+    "lines": 1,
+    "arcs": 0,
+    "note": "viaC -> viaH trunk"
+   },
+   {
+    "layer": 2,
+    "w": 0.25,
+    "lines": 3,
+    "arcs": 2,
+    "note": "J2.2 TH bottom escape left/up x3.6 to viaB"
+   },
+   {
+    "layer": 2,
+    "w": 0.25,
+    "lines": 2,
+    "arcs": 1,
+    "note": "T from J2 trunk between J2.8/J2.9 to viaC"
+   },
+   {
+    "layer": 2,
+    "w": 0.25,
+    "lines": 2,
+    "arcs": 1,
+    "note": "viaA down-left rail -> viaB"
+   },
+   {
+    "layer": 2,
+    "w": 0.25,
+    "lines": 2,
+    "arcs": 1,
+    "note": "viaG -> viaB upper link"
+   },
+   {
+    "layer": 2,
+    "w": 0.3,
+    "lines": 2,
+    "arcs": 1,
+    "note": "viaH down x13.9 then right to viaE"
+   },
+   {
+    "layer": 2,
+    "w": 0.3,
+    "lines": 2,
+    "arcs": 1,
+    "note": "viaE up x18.8 to viaF (outside J3 pads)"
+   }
+  ],
+  "errors": [],
+  "counts": {
+   "lines": 101,
+   "arcs": 45,
+   "vias": 18
+  },
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 12513
+}

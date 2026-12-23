@@ -1,0 +1,8 @@
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms)); const pi=await eda.dmt_Project.getCurrentProjectInfo(); if(!String(pi.uuid).startsWith('a5dd')) throw new Error('NOT_COPY');
+const pcbs=await eda.dmt_Pcb.getAllPcbsInfo(); const tab=await eda.dmt_EditorControl.openDocument(pcbs[0].uuid); await eda.dmt_EditorControl.waitForDocumentReady(tab,30000); await eda.dmt_EditorControl.activateDocument(tab); await sleep(900);
+const map={}; for(const c of await eda.pcb_PrimitiveComponent.getAll()){ const ref=c.getState_Designator(); for(const p of await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId())){ map[p.primitiveId]={kind:'pad',ref,n:String(p.padNumber),net:p.net||'',x:+p.x.toFixed(2),y:+p.y.toFixed(2)}; } }
+for(const l of await eda.pcb_PrimitiveLine.getAll()){ map[l.getState_PrimitiveId()]={kind:'line',net:l.getState_Net(),layer:l.getState_Layer(),x1:l.startX,y1:l.startY,x2:l.endX,y2:l.endY,w:l.lineWidth}; }
+for(const v of await eda.pcb_PrimitiveVia.getAll()){ map[v.getState_PrimitiveId()]={kind:'via',net:v.getState_Net(),x:v.x,y:v.y}; }
+for(const a of await eda.pcb_PrimitiveArc.getAll()){ map[a.getState_PrimitiveId()]={kind:'arc',net:a.getState_Net()}; }
+const res=await eda.pcb_Drc.getDrcResult(); const errors=res.violations.map(v=>({rule:v.ruleName,type:v.errorType,layerIds:v.layerIds,pos:v.position,obj1:v.obj1?map[v.obj1]||{kind:'unknown',id:v.obj1}:null,obj2:v.obj2?map[v.obj2]||{kind:'unknown',id:v.obj2}:null,exp:v.explanation,globalIndex:v.globalIndex}));
+return {state:res.state,total:res.totalCount,count:errors.length,errors};

@@ -1,0 +1,86 @@
+{
+ "ok": true,
+ "value": {
+  "layers": [
+   {
+    "id": 1,
+    "name": "Top Layer",
+    "type": "SIGNAL"
+   },
+   {
+    "id": 2,
+    "name": "Bottom Layer",
+    "type": "SIGNAL"
+   },
+   {
+    "id": 3,
+    "name": "Top Silkscreen Layer",
+    "type": "SILKSCREEN"
+   },
+   {
+    "id": 4,
+    "name": "Bottom Silkscreen Layer",
+    "type": "SILKSCREEN"
+   },
+   {
+    "id": 15,
+    "name": "Inner1",
+    "type": "SIGNAL"
+   },
+   {
+    "id": 16,
+    "name": "Inner2",
+    "type": "SIGNAL"
+   }
+  ],
+  "poursBefore": [],
+  "steps": [
+   {
+    "step": "single",
+    "ret": "[object Object]"
+   },
+   {
+    "step": "all",
+    "ret": "[object Object]",
+    "len": 1
+   },
+   {
+    "step": "byLayer",
+    "ret": "[object Object]",
+    "len": 1
+   }
+  ],
+  "pouredBefore": 0,
+  "created": "b26ead0460925706",
+  "state": {
+   "net": "GND",
+   "layer": 15,
+   "method": "solid",
+   "silos": true,
+   "line": 0.2,
+   "priority": 0,
+   "polyType": "[object Object]",
+   "src": "R,19.68503937,19.68503937,960.6299212559999,1803.1496062919998,0,0"
+  },
+  "afterSingle": 1,
+  "afterAll": 1,
+  "afterByLayer": 1,
+  "poured": [
+   {
+    "id": "b26ead0460925706",
+    "layer": 15
+   }
+  ],
+  "poursAfter": [
+   {
+    "id": "b26ead0460925706",
+    "layer": 15,
+    "net": "GND",
+    "name": "GND_INNER1_L150"
+   }
+  ],
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 21917
+}

@@ -1,0 +1,62 @@
+{
+ "ok": true,
+ "value": {
+  "steps": [
+   {
+    "id": "6a7849bdb1dfd966",
+    "net": "GND",
+    "layer": 1,
+    "name": "GND_TOP_L147",
+    "method": "solid",
+    "line": 0.2,
+    "keys": [
+     "async",
+     "primitiveType",
+     "net",
+     "layer",
+     "complexPolygon",
+     "pourFillMethod",
+     "preserveSilos",
+     "pourName",
+     "pourPriority",
+     "lineWidth",
+     "primitiveLock",
+     "primitiveId"
+    ],
+    "poly": "[object Object]",
+    "rebuildRet": "[object Undefined] noLen",
+    "copperErr": "TypeError: Cannot read properties of undefined (reading 'slice')"
+   },
+   {
+    "id": "dcae1c56c3de437e",
+    "net": "GND",
+    "layer": 2,
+    "name": "GND_BOTTOM_L147",
+    "method": "solid",
+    "line": 0.2,
+    "keys": [
+     "async",
+     "primitiveType",
+     "net",
+     "layer",
+     "complexPolygon",
+     "pourFillMethod",
+     "preserveSilos",
+     "pourName",
+     "pourPriority",
+     "lineWidth",
+     "primitiveLock",
+     "primitiveId"
+    ],
+    "poly": "[object Object]",
+    "rebuildRet": "[object Undefined] noLen",
+    "copperErr": "TypeError: Cannot read properties of undefined (reading 'slice')"
+   }
+  ],
+  "pouredBefore": 0,
+  "pouredAfter": 0,
+  "all": 0
+ },
+ "logs": [],
+ "durationMs": 7480
+}

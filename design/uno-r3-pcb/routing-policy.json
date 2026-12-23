@@ -1,0 +1,302 @@
+{
+ "schema": "lceda-pcb-routing-policy-v1",
+ "version": 2,
+ "name": "uno-r3-pcb-2l-v0.2",
+ "scope": "project",
+ "description": "UNO R3 minimal system board, 2-layer FR4 1.6mm 1oz, top-only; route vFinal actual readback policy. DRC0 is native EDA result; electrical/thermal/EMC/DFM remain open.",
+ "defaults": {
+  "bend": {
+   "radius_ratio_min": 2,
+   "radius_ratio_max": 8,
+   "abs_min_mm": 0.15
+  }
+ },
+ "unclassified_nets": "error",
+ "classes": {
+  "power_entry": {
+   "role": "power_entry",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.4,
+   "notes": "USB VBUS/VIN/protected inputs. Design uses 0.4mm (15.75mil) on 1oz external copper; IPC-2221 external ΔT10°C estimate ~1A > PTC hold 0.5A, internal short bottom section more conservative; calculation EST, thermal/voltage-drop not bench verified."
+  },
+  "power_rail": {
+   "role": "power_rail",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.4,
+   "notes": "+5V distribution; LM66100 Imax 1.5A not a board load rating."
+  },
+  "power_3v3": {
+   "role": "power_3v3",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.3,
+   "notes": "AMS1117 output; current/thermal budget not verified."
+  },
+  "ground": {
+   "role": "ground",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.3,
+   "pour": {
+    "required": true,
+    "layers": [
+     2
+    ],
+    "min_count": 1,
+    "require_filled": true
+   }
+  },
+  "usb_fs_diff": {
+   "role": "usb_fs_diff",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.2,
+   "max_vias": 6,
+   "notes": "12Mbit/s USB FS; pair route near-equal, short; 90Ω controlled impedance NOT available on generic 2-layer stack, open risk."
+  },
+  "clock": {
+   "role": "clock",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.25,
+   "notes": "16MHz crystal; short, local, keep away from USB/IO switching."
+  },
+  "reset": {
+   "role": "reset",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.2,
+   "notes": "Reset network; short to MCU and switch, C13 close."
+  },
+  "analog": {
+   "role": "analog",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.2,
+   "notes": "Low-speed analog/AREF; reference to GND, no special precision requirement recorded."
+  },
+  "gpio": {
+   "role": "gpio",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.2,
+   "notes": "Low-speed GPIO/UART; 45° chamfer or rounded bends preferred."
+  },
+  "led": {
+   "role": "led",
+   "layers": [
+    1,
+    2
+   ],
+   "min_track_width_mm": 0.2,
+   "notes": "Indicator nets; ≤1k series resistors."
+  }
+ },
+ "nets": {
+  "VBUS_IN": {
+   "class": "power_entry"
+  },
+  "VBUS_FUSED": {
+   "class": "power_entry"
+  },
+  "VIN": {
+   "class": "power_entry"
+  },
+  "+5V": {
+   "class": "power_rail"
+  },
+  "+3V3": {
+   "class": "power_3v3"
+  },
+  "CH_V3": {
+   "class": "power_3v3"
+  },
+  "GND": {
+   "class": "ground"
+  },
+  "USB_DP": {
+   "class": "usb_fs_diff"
+  },
+  "USB_DN": {
+   "class": "usb_fs_diff"
+  },
+  "XTAL1": {
+   "class": "clock"
+  },
+  "XTAL2": {
+   "class": "clock"
+  },
+  "RESET": {
+   "class": "reset"
+  },
+  "DTR": {
+   "class": "reset"
+  },
+  "A0": {
+   "class": "analog"
+  },
+  "A1": {
+   "class": "analog"
+  },
+  "A2": {
+   "class": "analog"
+  },
+  "A3": {
+   "class": "analog"
+  },
+  "A4": {
+   "class": "analog"
+  },
+  "A5": {
+   "class": "analog"
+  },
+  "AREF": {
+   "class": "analog"
+  },
+  "D0": {
+   "class": "gpio"
+  },
+  "D1": {
+   "class": "gpio"
+  },
+  "D2": {
+   "class": "gpio"
+  },
+  "D3": {
+   "class": "gpio"
+  },
+  "D4": {
+   "class": "gpio"
+  },
+  "D5": {
+   "class": "gpio"
+  },
+  "D6": {
+   "class": "gpio"
+  },
+  "D7": {
+   "class": "gpio"
+  },
+  "D8": {
+   "class": "gpio"
+  },
+  "D9": {
+   "class": "gpio"
+  },
+  "D10": {
+   "class": "gpio"
+  },
+  "D11": {
+   "class": "gpio"
+  },
+  "D12": {
+   "class": "gpio"
+  },
+  "D13": {
+   "class": "gpio"
+  },
+  "CC1": {
+   "class": "led"
+  },
+  "CC2": {
+   "class": "led"
+  },
+  "PWR_LED": {
+   "class": "led"
+  },
+  "TX_LED": {
+   "class": "led"
+  },
+  "RX_LED": {
+   "class": "led"
+  },
+  "D13_LED": {
+   "class": "led"
+  }
+ },
+ "via_in_pad": {
+  "default": "forbid",
+  "allow_filled": false,
+  "evidence": ""
+ },
+ "via_integrity": {
+  "coincident_tolerance_mm": 0.005,
+  "min_hole_to_hole_mm": 0.3,
+  "note": "Explicit vias: 84 vias Ø0.6/0.3mm plus three Ø0.5/0.3mm (A1 near C13, U1.5 GND, C13.2 GND); no blind/buried, filled=false."
+ },
+ "length_tuning": {
+  "note": "USB FS pair controlled-impedance not signed; matching is a design preference, not timing sign-off.",
+  "groups": [
+   {
+    "name": "USB_FS",
+    "nets": [
+     "USB_DP",
+     "USB_DN"
+    ],
+    "tolerance_mm": 5.0,
+    "note": "USB_FS actual DP 21.2mm / DN 26.0mm skew 4.8mm≈0.3ns at 12Mbit/s; project accepts length skew under 5mm as FS preference only. 90Ω controlled impedance and eye/EMC remain OPEN (generic 2-layer not impedance-controlled)."
+   }
+  ]
+ },
+ "assembly": {
+  "require_recorded_plan": true,
+  "plan": "top_only",
+  "allowed_sides": [
+   "top"
+  ],
+  "note": "All 49 imported parts stay Top; no bottom SMD."
+ },
+ "ground": {
+  "net": "GND",
+  "min_vias": 10,
+  "note": "Every GND pad should reach pour through short path/via; count alone is not sign-off."
+ },
+ "stackup": {
+  "total_mm_range": [
+   1.5,
+   1.7
+  ],
+  "note": "Readback 62.993112mil≈1.6000mm EDA default 2-layer; board-house stack-up not yet signed off."
+ },
+ "test_points": {
+  "required_nets": [
+   "+5V",
+   "RESET",
+   "+3V3",
+   "D0",
+   "GND",
+   "D1"
+  ],
+  "layers": [
+   1
+  ],
+  "require_accessible": true,
+  "note": "TP1..TP6 single pads; probe access and coverage require manual review."
+ },
+ "signoff": {
+  "require_native_drc": true,
+  "allow_connection_errors": false,
+  "note": "Interim DRC No Connection allowed only before routing complete; final must be passed with empty violations."
+ },
+ "waivers": []
+}

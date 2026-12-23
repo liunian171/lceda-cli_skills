@@ -1,0 +1,56 @@
+{
+ "ok": true,
+ "value": {
+  "raw": 3,
+  "pours": [
+   {
+    "id": "b26ead0460925706",
+    "layer": 15,
+    "net": "GND",
+    "fills": 3,
+    "type": "[object Object]",
+    "keys": [
+     "async",
+     "primitiveType",
+     "pourPrimitiveId",
+     "pourFills",
+     "primitiveId",
+     "layer"
+    ]
+   },
+   {
+    "id": "290b1af6d6b6938e",
+    "layer": 1,
+    "net": "GND",
+    "fills": 3,
+    "type": "[object Object]",
+    "keys": [
+     "async",
+     "primitiveType",
+     "pourPrimitiveId",
+     "pourFills",
+     "primitiveId",
+     "layer"
+    ]
+   },
+   {
+    "id": "d8d4a480dc7d70e5",
+    "layer": 2,
+    "net": "GND",
+    "fills": 3,
+    "type": "[object Object]",
+    "keys": [
+     "async",
+     "primitiveType",
+     "pourPrimitiveId",
+     "pourFills",
+     "primitiveId",
+     "layer"
+    ]
+   }
+  ],
+  "poured": 3
+ },
+ "logs": [],
+ "durationMs": 16
+}

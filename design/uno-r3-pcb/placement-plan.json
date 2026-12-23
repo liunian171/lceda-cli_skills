@@ -1,0 +1,517 @@
+{
+ "schema": "uno-pcb-placement-plan/v1",
+ "version": "uno-pcb-v0.1-draft",
+ "units": "mm",
+ "date": "2026-12-23",
+ "project": {
+  "name": "Arduino UNO R3 最小系统板",
+  "projectUuid": "a5ddf97954652fc1bf4f126c6bb330237e0a34f5ad0bf5d346d7d9bd8c209b16",
+  "pcbUuid": "fe8c60b4ce2be218",
+  "workcopy": "design/uno-r3-pcb/workcopy/UNO-R3-PCB"
+ },
+ "board": {
+  "width": 68.58,
+  "height": 53.34,
+  "outlineLayer": 11,
+  "copperLayers": [
+   1,
+   2
+  ],
+  "copperLayerNames": [
+   "Top Layer",
+   "Bottom Layer"
+  ],
+  "stackupMil": 62.993112,
+  "assyPlan": "top_only",
+  "primarySide": 1
+ },
+ "holes": [
+  {
+   "id": "H1",
+   "x": 4,
+   "y": 4.5,
+   "diameter": 3.2,
+   "metallization": false
+  },
+  {
+   "id": "H2",
+   "x": 64.58,
+   "y": 4.5,
+   "diameter": 3.2,
+   "metallization": false
+  },
+  {
+   "id": "H3",
+   "x": 4,
+   "y": 48.8,
+   "diameter": 3.2,
+   "metallization": false
+  },
+  {
+   "id": "H4",
+   "x": 64.58,
+   "y": 48.8,
+   "diameter": 3.2,
+   "metallization": false
+  }
+ ],
+ "components": [
+  {
+   "ref": "J1",
+   "x": 4.4,
+   "y": 32,
+   "rot": 270,
+   "role": "USB-C 输入(16P, 竖直左边沿)"
+  },
+  {
+   "ref": "J2",
+   "x": 17,
+   "y": 47.4,
+   "rot": 0,
+   "role": "电源/复位/模拟排母 1x8"
+  },
+  {
+   "ref": "J3",
+   "x": 52.5,
+   "y": 47.4,
+   "rot": 180,
+   "role": "模拟 A0-A5 排母 1x6"
+  },
+  {
+   "ref": "J4",
+   "x": 16,
+   "y": 5.4,
+   "rot": 0,
+   "role": "数字 D0-D7 排母 1x8"
+  },
+  {
+   "ref": "J5",
+   "x": 50,
+   "y": 5.4,
+   "rot": 0,
+   "role": "数字 D8-D13/AREF/I2C 排母 1x10"
+  },
+  {
+   "ref": "J6",
+   "x": 53,
+   "y": 33.5,
+   "rot": 0,
+   "role": "ICSP 2x3 排针"
+  },
+  {
+   "ref": "J7",
+   "x": 64,
+   "y": 17,
+   "rot": 90,
+   "role": "OLED I2C 1x4 排母(右板边)"
+  },
+  {
+   "ref": "U1",
+   "x": 39,
+   "y": 29.5,
+   "rot": 270,
+   "role": "ATmega328P-AU 主控 TQFP-32"
+  },
+  {
+   "ref": "U2",
+   "x": 22.5,
+   "y": 39,
+   "rot": 0,
+   "role": "CH340C USB 串口"
+  },
+  {
+   "ref": "U3",
+   "x": 37.5,
+   "y": 40,
+   "rot": 0,
+   "role": "AMS1117-3.3 LDO"
+  },
+  {
+   "ref": "U5",
+   "x": 12,
+   "y": 39.5,
+   "rot": 0,
+   "role": "LM66100 USB 防倒灌"
+  },
+  {
+   "ref": "D1",
+   "x": 31.5,
+   "y": 44,
+   "rot": 0,
+   "role": "SS14 VIN→+5V"
+  },
+  {
+   "ref": "D2",
+   "x": 15,
+   "y": 32.5,
+   "rot": 0,
+   "role": "USBLC6-2SC6 ESD"
+  },
+  {
+   "ref": "D3",
+   "x": 55.5,
+   "y": 45.1,
+   "rot": 0,
+   "role": "1N4148WS 复位加速"
+  },
+  {
+   "ref": "F1",
+   "x": 9,
+   "y": 38.62,
+   "rot": 0,
+   "role": "PPTC 500mA"
+  },
+  {
+   "ref": "SW1",
+   "x": 50,
+   "y": 41,
+   "rot": 0,
+   "role": "复位按键"
+  },
+  {
+   "ref": "Y1",
+   "x": 30,
+   "y": 28,
+   "rot": 270,
+   "role": "16MHz 晶振"
+  },
+  {
+   "ref": "C3",
+   "x": 25.5,
+   "y": 32.5,
+   "rot": 0,
+   "role": "22pF XTAL1 负载"
+  },
+  {
+   "ref": "C4",
+   "x": 25.5,
+   "y": 23.5,
+   "rot": 0,
+   "role": "22pF XTAL2 负载"
+  },
+  {
+   "ref": "C1",
+   "x": 20.5,
+   "y": 34,
+   "rot": 0,
+   "role": "CH_V3 去耦100nF"
+  },
+  {
+   "ref": "C2",
+   "x": 46.5,
+   "y": 29.1,
+   "rot": 0,
+   "role": "AREF 去耦100nF"
+  },
+  {
+   "ref": "C5",
+   "x": 22.56,
+   "y": 44,
+   "rot": 0,
+   "role": "DTR-RESET 耦合100nF"
+  },
+  {
+   "ref": "C6",
+   "x": 15.5,
+   "y": 43,
+   "rot": 0,
+   "role": "+5V U2 储能10uF"
+  },
+  {
+   "ref": "C7",
+   "x": 44.3,
+   "y": 40,
+   "rot": 0,
+   "role": "+3V3 输出滤波10uF"
+  },
+  {
+   "ref": "C8",
+   "x": 32.3,
+   "y": 29.9,
+   "rot": 180,
+   "role": "U1 VCC 去耦100nF"
+  },
+  {
+   "ref": "C9",
+   "x": 46.5,
+   "y": 27.5,
+   "rot": 0,
+   "role": "U1 AVCC +5V 去耦100nF"
+  },
+  {
+   "ref": "C10",
+   "x": 10.5,
+   "y": 34.8,
+   "rot": 0,
+   "role": "VBUS_IN 去耦100nF"
+  },
+  {
+   "ref": "C11",
+   "x": 15.8,
+   "y": 41.2,
+   "rot": 0,
+   "role": "U2 VCC 去耦100nF"
+  },
+  {
+   "ref": "C12",
+   "x": 40,
+   "y": 44,
+   "rot": 0,
+   "role": "U3 输入滤波10uF"
+  },
+  {
+   "ref": "C13",
+   "x": 49,
+   "y": 45.1,
+   "rot": 0,
+   "role": "RESET 滤波100nF"
+  },
+  {
+   "ref": "R3",
+   "x": 9.5,
+   "y": 33.25,
+   "rot": 0,
+   "role": "CC1 下拉5.1k"
+  },
+  {
+   "ref": "R4",
+   "x": 9.5,
+   "y": 31,
+   "rot": 0,
+   "role": "CC2 下拉5.1k",
+   "note": "moved +0.75mm to release USB-C CC/USB breakout corridor; updated 2026-12-23"
+  },
+  {
+   "ref": "R5",
+   "x": 52,
+   "y": 45.1,
+   "rot": 0,
+   "role": "RESET 上拉10k"
+  },
+  {
+   "ref": "R6",
+   "x": 12,
+   "y": 20.4,
+   "rot": 0,
+   "role": "PWR LED 限流1k"
+  },
+  {
+   "ref": "R7",
+   "x": 12,
+   "y": 18.2,
+   "rot": 0,
+   "role": "D13 LED 限流1k"
+  },
+  {
+   "ref": "R8",
+   "x": 12,
+   "y": 16,
+   "rot": 0,
+   "role": "TX LED 限流1k"
+  },
+  {
+   "ref": "R9",
+   "x": 12,
+   "y": 13.8,
+   "rot": 0,
+   "role": "RX LED 限流1k"
+  },
+  {
+   "ref": "LED1",
+   "x": 14.7,
+   "y": 20.4,
+   "rot": 180,
+   "role": "PWR 绿色LED"
+  },
+  {
+   "ref": "LED2",
+   "x": 14.7,
+   "y": 18.2,
+   "rot": 180,
+   "role": "D13 黄色LED"
+  },
+  {
+   "ref": "LED3",
+   "x": 14.7,
+   "y": 16,
+   "rot": 180,
+   "role": "TX 绿色LED"
+  },
+  {
+   "ref": "LED4",
+   "x": 14.7,
+   "y": 13.8,
+   "rot": 180,
+   "role": "RX 绿色LED"
+  },
+  {
+   "ref": "R10",
+   "x": 56,
+   "y": 20.81,
+   "rot": 180,
+   "role": "A4 上拉4.7k"
+  },
+  {
+   "ref": "R11",
+   "x": 56,
+   "y": 18.27,
+   "rot": 180,
+   "role": "A5 上拉4.7k"
+  },
+  {
+   "ref": "TP1",
+   "x": 27.4,
+   "y": 8.2,
+   "rot": 0,
+   "role": "TP +5V"
+  },
+  {
+   "ref": "TP2",
+   "x": 31.6,
+   "y": 8.2,
+   "rot": 0,
+   "role": "TP RESET"
+  },
+  {
+   "ref": "TP3",
+   "x": 35.8,
+   "y": 8.2,
+   "rot": 0,
+   "role": "TP +3V3"
+  },
+  {
+   "ref": "TP4",
+   "x": 27.4,
+   "y": 12.2,
+   "rot": 0,
+   "role": "TP D0"
+  },
+  {
+   "ref": "TP5",
+   "x": 31.6,
+   "y": 12.2,
+   "rot": 0,
+   "role": "TP GND"
+  },
+  {
+   "ref": "TP6",
+   "x": 35.8,
+   "y": 12.2,
+   "rot": 0,
+   "role": "TP D1"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "usb",
+   "refs": [
+    "J1",
+    "R3",
+    "R4",
+    "D2",
+    "F1",
+    "C10"
+   ]
+  },
+  {
+   "id": "power_input",
+   "refs": [
+    "U5",
+    "D1",
+    "U3",
+    "C12",
+    "C7"
+   ]
+  },
+  {
+   "id": "usb_uart",
+   "refs": [
+    "U2",
+    "C1",
+    "C6",
+    "C11",
+    "C5"
+   ]
+  },
+  {
+   "id": "mcu",
+   "refs": [
+    "U1",
+    "C8",
+    "C9",
+    "C2"
+   ]
+  },
+  {
+   "id": "clock",
+   "refs": [
+    "Y1",
+    "C3",
+    "C4"
+   ]
+  },
+  {
+   "id": "reset",
+   "refs": [
+    "SW1",
+    "R5",
+    "D3",
+    "C13"
+   ]
+  },
+  {
+   "id": "headers",
+   "refs": [
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6",
+    "J7"
+   ]
+  },
+  {
+   "id": "leds",
+   "refs": [
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+   ]
+  },
+  {
+   "id": "i2c",
+   "refs": [
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "id": "testpoints",
+   "refs": [
+    "TP1",
+    "TP2",
+    "TP3",
+    "TP4",
+    "TP5",
+    "TP6"
+   ]
+  }
+ ],
+ "alternativesConsidered": [
+  {
+   "id": "A",
+   "summary": "4 layers as ESP32",
+   "rejected": "UNO 16MHz/12Mbps USB with only 2 signal layers suffices in initial design; cost/complexity lower; 4-layer not required by upstream."
+  },
+  {
+   "id": "B",
+   "summary": "U1 rot0",
+   "rejected": "XTAL pins bottom, A0-A5 left/top; rot270 puts D5-D12 bottom, A2-A5 top-right, A0/A1 right toward headers."
+  }
+ ]
+}

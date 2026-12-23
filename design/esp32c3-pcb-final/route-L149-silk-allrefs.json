@@ -1,0 +1,1270 @@
+{
+ "ok": true,
+ "value": {
+  "ok": true,
+  "removed": [
+   {
+    "text": "USB-C",
+    "layer": 3
+   },
+   {
+    "text": "5V",
+    "layer": 3
+   },
+   {
+    "text": "3V3",
+    "layer": 3
+   },
+   {
+    "text": "GND",
+    "layer": 3
+   },
+   {
+    "text": "EN",
+    "layer": 3
+   },
+   {
+    "text": "IO0",
+    "layer": 3
+   },
+   {
+    "text": "IO1",
+    "layer": 3
+   },
+   {
+    "text": "IO2",
+    "layer": 3
+   },
+   {
+    "text": "IO3",
+    "layer": 3
+   },
+   {
+    "text": "IO4",
+    "layer": 3
+   },
+   {
+    "text": "GND",
+    "layer": 3
+   },
+   {
+    "text": "IO5",
+    "layer": 3
+   },
+   {
+    "text": "IO6",
+    "layer": 3
+   },
+   {
+    "text": "IO7",
+    "layer": 3
+   },
+   {
+    "text": "IO8",
+    "layer": 3
+   },
+   {
+    "text": "IO9",
+    "layer": 3
+   },
+   {
+    "text": "IO10",
+    "layer": 3
+   },
+   {
+    "text": "RXD",
+    "layer": 3
+   },
+   {
+    "text": "TXD",
+    "layer": 3
+   },
+   {
+    "text": "J1",
+    "layer": 3
+   },
+   {
+    "text": "U1",
+    "layer": 3
+   },
+   {
+    "text": "U2",
+    "layer": 3
+   },
+   {
+    "text": "J2",
+    "layer": 3
+   },
+   {
+    "text": "J3",
+    "layer": 3
+   },
+   {
+    "text": "SW1",
+    "layer": 3
+   },
+   {
+    "text": "SW2",
+    "layer": 3
+   },
+   {
+    "text": "LED1",
+    "layer": 3
+   },
+   {
+    "text": "LED2",
+    "layer": 3
+   },
+   {
+    "text": "R1",
+    "layer": 3
+   },
+   {
+    "text": "R2",
+    "layer": 3
+   },
+   {
+    "text": "R3",
+    "layer": 3
+   },
+   {
+    "text": "R4",
+    "layer": 3
+   },
+   {
+    "text": "R9",
+    "layer": 3
+   },
+   {
+    "text": "C1",
+    "layer": 3
+   },
+   {
+    "text": "C2",
+    "layer": 3
+   },
+   {
+    "text": "C3",
+    "layer": 3
+   },
+   {
+    "text": "C4",
+    "layer": 3
+   },
+   {
+    "text": "C8",
+    "layer": 3
+   },
+   {
+    "text": "C9",
+    "layer": 3
+   },
+   {
+    "text": "C5",
+    "layer": 4
+   },
+   {
+    "text": "C6",
+    "layer": 4
+   },
+   {
+    "text": "C7",
+    "layer": 4
+   },
+   {
+    "text": "R5",
+    "layer": 4
+   },
+   {
+    "text": "R6",
+    "layer": 4
+   },
+   {
+    "text": "R7",
+    "layer": 4
+   },
+   {
+    "text": "R8",
+    "layer": 4
+   },
+   {
+    "text": "R10",
+    "layer": 4
+   },
+   {
+    "text": "F1",
+    "layer": 4
+   },
+   {
+    "text": "D2",
+    "layer": 4
+   },
+   {
+    "text": "D3",
+    "layer": 4
+   },
+   {
+    "text": "D4",
+    "layer": 4
+   },
+   {
+    "text": "D5",
+    "layer": 4
+   },
+   {
+    "text": "D6",
+    "layer": 4
+   },
+   {
+    "text": "D7",
+    "layer": 4
+   },
+   {
+    "text": "D8",
+    "layer": 4
+   },
+   {
+    "text": "ESP32-C3 MIN SYS V1.0",
+    "layer": 4
+   },
+   {
+    "text": "REV 1.0  2026-12",
+    "layer": 4
+   }
+  ],
+  "created": [
+   {
+    "text": "USB-C",
+    "layer": 3,
+    "x": 12.7,
+    "y": 7.92,
+    "size": 32,
+    "lineWidth": 5
+   },
+   {
+    "text": "5V",
+    "layer": 3,
+    "x": 1.55,
+    "y": 10.729,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "3V3",
+    "layer": 3,
+    "x": 1.55,
+    "y": 13.269,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "GND",
+    "layer": 3,
+    "x": 1.55,
+    "y": 15.809,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "EN",
+    "layer": 3,
+    "x": 1.55,
+    "y": 18.349,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO0",
+    "layer": 3,
+    "x": 1.55,
+    "y": 20.889,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO1",
+    "layer": 3,
+    "x": 1.55,
+    "y": 23.429,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO2",
+    "layer": 3,
+    "x": 1.55,
+    "y": 25.969,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO3",
+    "layer": 3,
+    "x": 1.55,
+    "y": 28.509,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO4",
+    "layer": 3,
+    "x": 1.55,
+    "y": 31.049,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "GND",
+    "layer": 3,
+    "x": 23.45,
+    "y": 10.729,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO5",
+    "layer": 3,
+    "x": 23.45,
+    "y": 13.269,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO6",
+    "layer": 3,
+    "x": 23.45,
+    "y": 15.809,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO7",
+    "layer": 3,
+    "x": 23.45,
+    "y": 18.349,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO8",
+    "layer": 3,
+    "x": 23.45,
+    "y": 20.889,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO9",
+    "layer": 3,
+    "x": 23.45,
+    "y": 23.429,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "IO10",
+    "layer": 3,
+    "x": 23.42,
+    "y": 25.969,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "RXD",
+    "layer": 3,
+    "x": 23.45,
+    "y": 28.509,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "TXD",
+    "layer": 3,
+    "x": 23.45,
+    "y": 31.049,
+    "size": 60,
+    "lineWidth": 9
+   },
+   {
+    "text": "J1",
+    "layer": 3,
+    "x": 14.65,
+    "y": 7.65,
+    "size": 24,
+    "lineWidth": 4
+   },
+   {
+    "text": "U1",
+    "layer": 3,
+    "x": 12.7,
+    "y": 32.65,
+    "size": 28,
+    "lineWidth": 4
+   },
+   {
+    "text": "U2",
+    "layer": 3,
+    "x": 12.7,
+    "y": 25.56,
+    "size": 28,
+    "lineWidth": 4
+   },
+   {
+    "text": "J2",
+    "layer": 3,
+    "x": 5.08,
+    "y": 32.45,
+    "size": 24,
+    "lineWidth": 4
+   },
+   {
+    "text": "J3",
+    "layer": 3,
+    "x": 20.32,
+    "y": 32.45,
+    "size": 24,
+    "lineWidth": 4
+   },
+   {
+    "text": "SW1",
+    "layer": 3,
+    "x": 10,
+    "y": 20.55,
+    "size": 24,
+    "lineWidth": 4
+   },
+   {
+    "text": "SW2",
+    "layer": 3,
+    "x": 16.05,
+    "y": 20.55,
+    "size": 24,
+    "lineWidth": 4
+   },
+   {
+    "text": "LED1",
+    "layer": 3,
+    "x": 3.52,
+    "y": 5.85,
+    "size": 24,
+    "lineWidth": 4
+   },
+   {
+    "text": "LED2",
+    "layer": 3,
+    "x": 21.89,
+    "y": 5.85,
+    "size": 24,
+    "lineWidth": 4
+   },
+   {
+    "text": "R1",
+    "layer": 3,
+    "x": 5.4,
+    "y": 2.65,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "R2",
+    "layer": 3,
+    "x": 20,
+    "y": 2.65,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "R3",
+    "layer": 3,
+    "x": 22.93,
+    "y": 40.45,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "R4",
+    "layer": 3,
+    "x": 22.93,
+    "y": 37.45,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "R9",
+    "layer": 3,
+    "x": 24.92,
+    "y": 43.45,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "C1",
+    "layer": 3,
+    "x": 16.55,
+    "y": 24.521,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "C2",
+    "layer": 3,
+    "x": 16.35,
+    "y": 21.3,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "C3",
+    "layer": 3,
+    "x": 16.7,
+    "y": 30.15,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "C4",
+    "layer": 3,
+    "x": 16.65,
+    "y": 27.851,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "C8",
+    "layer": 3,
+    "x": 11.25,
+    "y": 12,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "C9",
+    "layer": 3,
+    "x": 14.2,
+    "y": 12,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "C5",
+    "layer": 4,
+    "x": 1.25,
+    "y": 43,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "C6",
+    "layer": 4,
+    "x": 1.49,
+    "y": 45.81,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "C7",
+    "layer": 4,
+    "x": 1.51,
+    "y": 40.3,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "R5",
+    "layer": 4,
+    "x": 1.25,
+    "y": 7.604,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "R6",
+    "layer": 4,
+    "x": 24.15,
+    "y": 7.604,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "R7",
+    "layer": 4,
+    "x": 1.46,
+    "y": 38.8,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "R8",
+    "layer": 4,
+    "x": 1.46,
+    "y": 36.7,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "R10",
+    "layer": 4,
+    "x": 1.46,
+    "y": 35.199,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "F1",
+    "layer": 4,
+    "x": 8.8,
+    "y": 24.35,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "D2",
+    "layer": 4,
+    "x": 7.8,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "D3",
+    "layer": 4,
+    "x": 9.9,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "D4",
+    "layer": 4,
+    "x": 12,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "D5",
+    "layer": 4,
+    "x": 14.1,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "D6",
+    "layer": 4,
+    "x": 16.2,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "D7",
+    "layer": 4,
+    "x": 13.9,
+    "y": 24.35,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "D8",
+    "layer": 4,
+    "x": 13,
+    "y": 21.9,
+    "size": 20,
+    "lineWidth": 3
+   },
+   {
+    "text": "ESP32-C3 MIN SYS V1.0",
+    "layer": 4,
+    "x": 13,
+    "y": 43.5,
+    "size": 40,
+    "lineWidth": 6
+   },
+   {
+    "text": "REV 1.0  2026-12",
+    "layer": 4,
+    "x": 12.9,
+    "y": 41.5,
+    "size": 28,
+    "lineWidth": 4
+   }
+  ],
+  "readback": [
+   {
+    "text": "USB-C",
+    "layer": 3,
+    "x": 12.7,
+    "y": 7.92,
+    "size": 32,
+    "lineWidth": 5,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "5V",
+    "layer": 3,
+    "x": 1.55,
+    "y": 10.729,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "3V3",
+    "layer": 3,
+    "x": 1.55,
+    "y": 13.269,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "GND",
+    "layer": 3,
+    "x": 1.55,
+    "y": 15.809,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "EN",
+    "layer": 3,
+    "x": 1.55,
+    "y": 18.349,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO0",
+    "layer": 3,
+    "x": 1.55,
+    "y": 20.889,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO1",
+    "layer": 3,
+    "x": 1.55,
+    "y": 23.429,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO2",
+    "layer": 3,
+    "x": 1.55,
+    "y": 25.969,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO3",
+    "layer": 3,
+    "x": 1.55,
+    "y": 28.509,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO4",
+    "layer": 3,
+    "x": 1.55,
+    "y": 31.049,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "GND",
+    "layer": 3,
+    "x": 23.45,
+    "y": 10.729,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO5",
+    "layer": 3,
+    "x": 23.45,
+    "y": 13.269,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO6",
+    "layer": 3,
+    "x": 23.45,
+    "y": 15.809,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO7",
+    "layer": 3,
+    "x": 23.45,
+    "y": 18.349,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO8",
+    "layer": 3,
+    "x": 23.45,
+    "y": 20.889,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO9",
+    "layer": 3,
+    "x": 23.45,
+    "y": 23.429,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "IO10",
+    "layer": 3,
+    "x": 23.42,
+    "y": 25.969,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "RXD",
+    "layer": 3,
+    "x": 23.45,
+    "y": 28.509,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "TXD",
+    "layer": 3,
+    "x": 23.45,
+    "y": 31.049,
+    "size": 60,
+    "lineWidth": 9,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "J1",
+    "layer": 3,
+    "x": 14.65,
+    "y": 7.65,
+    "size": 24,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "U1",
+    "layer": 3,
+    "x": 12.7,
+    "y": 32.65,
+    "size": 28,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "U2",
+    "layer": 3,
+    "x": 12.7,
+    "y": 25.56,
+    "size": 28,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "J2",
+    "layer": 3,
+    "x": 5.08,
+    "y": 32.45,
+    "size": 24,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "J3",
+    "layer": 3,
+    "x": 20.32,
+    "y": 32.45,
+    "size": 24,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "SW1",
+    "layer": 3,
+    "x": 10,
+    "y": 20.55,
+    "size": 24,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "SW2",
+    "layer": 3,
+    "x": 16.05,
+    "y": 20.55,
+    "size": 24,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "LED1",
+    "layer": 3,
+    "x": 3.52,
+    "y": 5.85,
+    "size": 24,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "LED2",
+    "layer": 3,
+    "x": 21.89,
+    "y": 5.85,
+    "size": 24,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R1",
+    "layer": 3,
+    "x": 5.4,
+    "y": 2.65,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R2",
+    "layer": 3,
+    "x": 20,
+    "y": 2.65,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R3",
+    "layer": 3,
+    "x": 22.93,
+    "y": 40.45,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R4",
+    "layer": 3,
+    "x": 22.93,
+    "y": 37.45,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R9",
+    "layer": 3,
+    "x": 24.92,
+    "y": 43.45,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "C1",
+    "layer": 3,
+    "x": 16.55,
+    "y": 24.521,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "C2",
+    "layer": 3,
+    "x": 16.35,
+    "y": 21.3,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "C3",
+    "layer": 3,
+    "x": 16.7,
+    "y": 30.15,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "C4",
+    "layer": 3,
+    "x": 16.65,
+    "y": 27.851,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "C8",
+    "layer": 3,
+    "x": 11.25,
+    "y": 12,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "C9",
+    "layer": 3,
+    "x": 14.2,
+    "y": 12,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "C5",
+    "layer": 4,
+    "x": 1.25,
+    "y": 43,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "C6",
+    "layer": 4,
+    "x": 1.49,
+    "y": 45.81,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "C7",
+    "layer": 4,
+    "x": 1.51,
+    "y": 40.3,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R5",
+    "layer": 4,
+    "x": 1.25,
+    "y": 7.604,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R6",
+    "layer": 4,
+    "x": 24.15,
+    "y": 7.604,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R7",
+    "layer": 4,
+    "x": 1.46,
+    "y": 38.8,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R8",
+    "layer": 4,
+    "x": 1.46,
+    "y": 36.7,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "R10",
+    "layer": 4,
+    "x": 1.46,
+    "y": 35.199,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "F1",
+    "layer": 4,
+    "x": 8.8,
+    "y": 24.35,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "D2",
+    "layer": 4,
+    "x": 7.8,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "D3",
+    "layer": 4,
+    "x": 9.9,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "D4",
+    "layer": 4,
+    "x": 12,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "D5",
+    "layer": 4,
+    "x": 14.1,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "D6",
+    "layer": 4,
+    "x": 16.2,
+    "y": 8.8,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "D7",
+    "layer": 4,
+    "x": 13.9,
+    "y": 24.35,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "D8",
+    "layer": 4,
+    "x": 13,
+    "y": 21.9,
+    "size": 20,
+    "lineWidth": 3,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "ESP32-C3 MIN SYS V1.0",
+    "layer": 4,
+    "x": 13,
+    "y": 43.5,
+    "size": 40,
+    "lineWidth": 6,
+    "align": 5,
+    "mirror": false
+   },
+   {
+    "text": "REV 1.0  2026-12",
+    "layer": 4,
+    "x": 12.9,
+    "y": 41.5,
+    "size": 28,
+    "lineWidth": 4,
+    "align": 5,
+    "mirror": false
+   }
+  ],
+  "errors": [],
+  "saved": true
+ },
+ "logs": [],
+ "durationMs": 119835
+}

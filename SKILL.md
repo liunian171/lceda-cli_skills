@@ -17,6 +17,7 @@ description: 用嘉立创EDA专业版 CLI/API 进行可核验的硬件工程开�
 3. `docs/cluster-to-pages-design.md`：簇→页设计规则。
 4. `scripts/design/README.md`：阶段入口与离线/真实 EDA 边界。
 5. **做 PCB 时加读**：`docs/pcb-routing-policy.md`、`docs/pcb-domain-guidance.md`、`docs/pcb-silkscreen-and-via-layout.md`、`docs/pcb-placement-rules.md`、`docs/pcb-design-process.md`；当前项目自己的 policy/placement-spec/layer-plan/证据索引。
+6. **任何 PCB 写操作前必读**：`docs/pcb-kickoff-checklist.md`（开画前确认卡）；未完成其中的必问项，不得创建/导入/摆放/布线。
 
 ## 原理图模式
 
@@ -61,6 +62,25 @@ python scripts/design/run_pipeline.py \
 4. 将结果追加到 `docs/log.md`，未验证项登记 `docs/pending-flows.md`，状态回写 `docs/execution-plan.md`。
 
 ## PCB 模式
+
+### 开画前强制确认（Kickoff Gate；先问再做，P0）
+
+**触发条件：任何 PCB 写操作之前**——包括 `createPcb`/复制、`pcb_Document.importChanges`、画板框/孔、`pcb_PrimitiveComponent.modify` 摆放、走线、铺铜、丝印写入；只读读取原理图/网表/当前 PCB 不算写操作。
+
+1. **先只读摸底**：读 `docs/pcb-kickoff-checklist.md`；用活 API 读原理图摘要/netMap/DRC/封装，并查项目已有 Brief/对话决定。只知电气连接≠获授权决定怎么做板。
+2. **先列“开画前确认卡”**：分成「已有明确来源的已确认事实」「仍需用户决定」「AI 可自主执行」三类。只有第一类可由上游证据直接填；第二类必须实际向用户发问（可用 `ask_user_question`），不能只在回答里提一句或写进文档后继续画。
+3. **若以下项目没有上游明确记录/用户授权，就必须问**：
+   - **K1 机械/形态**：板框尺寸/外形/圆角、安装孔数量与位置、板厚限制、连接器所在边/朝向/过伸、按键/LED/测试点位置、外壳/铜柱、是否需要兼容标准扩展板或面包板（“像 UNO”≠官方 UNO 兼容）。
+   - **K2 层叠/工艺/装配**：2层还是4层、材料/板厚/铜厚/表面处理/板厂 rule profile、是否要求受控阻抗（如 USB 90Ω）、Top-only 还是双面、Bottom是否可放SMD。EDA默认2层/默认叠层不是用户确认。
+   - **K3 电源/保护/热**：输入电压范围、负载电流/同时供电限制、环境温度/热预算、现保护方案是否冻结不改、大电流路径/测试点。PCB阶段不得自行加减保护或换器件。
+   - **K4 关键信号/EMI**：USB/时钟/模拟/高速总线的速率、受控阻抗/差分/等长/参考面要求、开关/RF/隔离/EMI限制；未知时明确按低速通用规则并把专项记 OPEN。
+   - **K5 交付/验收**：只做 G4a 摆放、DRC0 布线样机，还是完整 release gate+制造包；是否要 Gerber/钻孔/BOM/坐标/3D/丝印图/DFM/热/载流；允许哪些 waiver/OPEN；本轮停止点。
+   - **K6 丝印/位号**：板名版本、脚名、极性、1脚、接口/按键/LED/测试点、供电/下载警告、文字语言；位号默认可见还是批准隐藏并给装配图/BOM/坐标补偿。
+4. **提问格式**：先报已确认事实与证据，再将真正未决项一次问完（建议≤5组，每项给至少一个推荐候选、理由和影响，例如“1A 2B … 其余按推荐”）。不要重复问上游已明确的事，也不要逐项审问；但不能因想保持连续执行而省略用户决策。
+5. **未回复前的行为**：**只读可继续，任何 PCB 写操作一律不得执行**，不要静默采用 EDA 默认/AI 偏好/模板值。用户明确说“你来定/按推荐”才可代定；必须记为 **AI决定（非用户确认）**，并保留相应风险 OPEN。
+6. **回答后固化**：将每项写入项目 `pcb-design-brief.md`（D-xx，来源=用户/上游/AI决定+日期）、更新 policy/placement-plan 依据并追加 `docs/log.md`；然后才能开始 G4a。布线中若出现需改板框/层数/叠层/装配面/保护的新选择，回本门补问并升版本。
+
+本清单与 `docs/pcb-design-process.md` 的 R0–R3/G0–G3、`docs/pcb-design-brief-template.md` 配套；连续执行模式只免审查式阶段暂停，**不免用户决策项**。依据案例见 `docs/pcb-kickoff-checklist.md` §6（L-165：读完原理图后未问板框/叠层/装配/验收就开画，是流程缺陷）。
 
 ### 先分清规则层次
 

@@ -3,6 +3,7 @@
 > 使用方法：复制为 `design/<project>/pcb-design-brief.md`，版本独立；`base_schematic_rev` / BOM / 网表证据必须可定位。  
 > 填写者：R1 需求、R2 架构/选型、R3 原理图/硬件负责人；R4 布局工程师只读此输入，发现缺口回退登记。  
 > 规则：`status` 只填 `TBD / EST / FROZEN / PASS / OPEN`；不确定不能留空默认，写 OPEN + 原因 + 负责人/阶段。
+> **开画前先问（强制）**：填写本 Brief 前先执行 `docs/pcb-kickoff-checklist.md` 的 Kickoff Gate。板框/孔/接口形态、层叠/装配、电源/保护/热边界、交付/验收和丝印/位号政策若没有上游明确记录或用户授权，必须向用户实际提问并等待回复；未回复前不得写 PCB。AI 推荐值=候选/AI决定（非用户确认），回答来源写入下方决策表并记 `docs/log.md`。
 
 ## 0. 文档控制
 

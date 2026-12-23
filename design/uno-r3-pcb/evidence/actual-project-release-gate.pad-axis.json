@@ -1,0 +1,685 @@
+{
+  "ok": true,
+  "rules": {
+    "same_rotation_mod360_required": true,
+    "near_axis_candidate_mm": 1.0,
+    "near_span_mm": 5.0,
+    "aligned_tolerance_mm": 0.01
+  },
+  "counts": {
+    "components": 49,
+    "candidates": 10,
+    "same_net_candidates": 10,
+    "aligned_reported": 12,
+    "broken_expected": 0,
+    "excluded_opposite_orientation_near_pairs": 89
+  },
+  "aligned": [
+    {
+      "refs": [
+        "C11",
+        "C6"
+      ],
+      "pads": [
+        "2",
+        "2"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          16.4998,
+          41.1988
+        ],
+        [
+          16.4998,
+          42.9997
+        ]
+      ],
+      "delta_mm": 0.0,
+      "same_net": true,
+      "net": "GND",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "C13",
+        "R5"
+      ],
+      "pads": [
+        "1",
+        "1"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          48.3006,
+          45.1003
+        ],
+        [
+          51.2471,
+          45.1002
+        ]
+      ],
+      "delta_mm": 0.0001,
+      "same_net": true,
+      "net": "RESET",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "C2",
+        "C9"
+      ],
+      "pads": [
+        "2",
+        "2"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          47.2009,
+          29.1008
+        ],
+        [
+          47.2009,
+          27.5006
+        ]
+      ],
+      "delta_mm": 0.0,
+      "same_net": true,
+      "net": "GND",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "C5",
+        "U2"
+      ],
+      "pads": [
+        "1",
+        "13"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          21.8592,
+          44.0004
+        ],
+        [
+          21.8643,
+          41.8719
+        ]
+      ],
+      "delta_mm": 0.0051,
+      "same_net": true,
+      "net": "DTR",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "C7",
+        "U3"
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          43.2993,
+          39.9999
+        ],
+        [
+          40.4698,
+          39.9999
+        ]
+      ],
+      "delta_mm": 0.0,
+      "same_net": true,
+      "net": "+3V3",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "D3",
+        "R5"
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          54.3281,
+          45.1003
+        ],
+        [
+          52.7533,
+          45.1002
+        ]
+      ],
+      "delta_mm": 0.0001,
+      "same_net": true,
+      "net": "+5V",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "F1",
+        "U5"
+      ],
+      "pads": [
+        "2",
+        "1"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          10.099,
+          38.6207
+        ],
+        [
+          11.3513,
+          38.6181
+        ]
+      ],
+      "delta_mm": 0.0025,
+      "same_net": true,
+      "net": "VBUS_FUSED",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "LED1",
+        "LED2"
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "axis": "x",
+      "rotation": [
+        180.0,
+        180.0
+      ],
+      "pad_centers": [
+        [
+          15.4482,
+          20.4013
+        ],
+        [
+          15.4508,
+          18.199
+        ]
+      ],
+      "delta_mm": 0.0026,
+      "same_net": true,
+      "net": "GND",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "R10",
+        "R11"
+      ],
+      "pads": [
+        "2",
+        "2"
+      ],
+      "axis": "x",
+      "rotation": [
+        180.0,
+        180.0
+      ],
+      "pad_centers": [
+        [
+          55.2476,
+          20.8102
+        ],
+        [
+          55.2476,
+          18.2702
+        ]
+      ],
+      "delta_mm": 0.0,
+      "same_net": true,
+      "net": "+5V",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "R3",
+        "R4"
+      ],
+      "pads": [
+        "2",
+        "2"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          10.2539,
+          33.2511
+        ],
+        [
+          10.2539,
+          31.0007
+        ]
+      ],
+      "delta_mm": 0.0,
+      "same_net": true,
+      "net": "GND",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "R6",
+        "R8"
+      ],
+      "pads": [
+        "1",
+        "1"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          11.2471,
+          20.3987
+        ],
+        [
+          11.2471,
+          15.9995
+        ]
+      ],
+      "delta_mm": 0.0,
+      "same_net": true,
+      "net": "+5V",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    },
+    {
+      "refs": [
+        "R8",
+        "R9"
+      ],
+      "pads": [
+        "1",
+        "1"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          11.2471,
+          15.9995
+        ],
+        [
+          11.2471,
+          13.7998
+        ]
+      ],
+      "delta_mm": 0.0,
+      "same_net": true,
+      "net": "+5V",
+      "kind": "pad_pair_aligned",
+      "code": "PAD_NEAR_AXIS_ALIGNED"
+    }
+  ],
+  "candidates": [
+    {
+      "refs": [
+        "C10",
+        "R3"
+      ],
+      "pads": [
+        "2",
+        "2"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          11.1989,
+          34.8006
+        ],
+        [
+          10.2539,
+          33.2511
+        ]
+      ],
+      "delta_mm": 0.9449,
+      "same_net": true,
+      "net": "GND",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    },
+    {
+      "refs": [
+        "C10",
+        "R4"
+      ],
+      "pads": [
+        "2",
+        "2"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          11.1989,
+          34.8006
+        ],
+        [
+          10.2539,
+          31.0007
+        ]
+      ],
+      "delta_mm": 0.9449,
+      "same_net": true,
+      "net": "GND",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    },
+    {
+      "refs": [
+        "C10",
+        "U5"
+      ],
+      "pads": [
+        "2",
+        "2"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          11.1989,
+          34.8006
+        ],
+        [
+          11.999,
+          38.6181
+        ]
+      ],
+      "delta_mm": 0.8001,
+      "same_net": true,
+      "net": "GND",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    },
+    {
+      "refs": [
+        "C11",
+        "C6"
+      ],
+      "pads": [
+        "1",
+        "1"
+      ],
+      "axis": "x",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          15.1002,
+          41.1988
+        ],
+        [
+          14.5008,
+          42.9997
+        ]
+      ],
+      "delta_mm": 0.5994,
+      "same_net": true,
+      "net": "+5V",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    },
+    {
+      "refs": [
+        "C11",
+        "U2"
+      ],
+      "pads": [
+        "1",
+        "16"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          15.1002,
+          41.1988
+        ],
+        [
+          18.0543,
+          41.8719
+        ]
+      ],
+      "delta_mm": 0.6731,
+      "same_net": true,
+      "net": "+5V",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    },
+    {
+      "refs": [
+        "C11",
+        "U5"
+      ],
+      "pads": [
+        "1",
+        "6"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          15.1002,
+          41.1988
+        ],
+        [
+          11.3513,
+          40.3834
+        ]
+      ],
+      "delta_mm": 0.8154,
+      "same_net": true,
+      "net": "+5V",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    },
+    {
+      "refs": [
+        "C11",
+        "U5"
+      ],
+      "pads": [
+        "2",
+        "4"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          16.4998,
+          41.1988
+        ],
+        [
+          12.6492,
+          40.3834
+        ]
+      ],
+      "delta_mm": 0.8154,
+      "same_net": true,
+      "net": "GND",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    },
+    {
+      "refs": [
+        "C11",
+        "U5"
+      ],
+      "pads": [
+        "2",
+        "5"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          16.4998,
+          41.1988
+        ],
+        [
+          11.999,
+          40.3834
+        ]
+      ],
+      "delta_mm": 0.8154,
+      "same_net": true,
+      "net": "GND",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    },
+    {
+      "refs": [
+        "C7",
+        "SW1"
+      ],
+      "pads": [
+        "2",
+        "3"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          45.3008,
+          39.9999
+        ],
+        [
+          47.0002,
+          39.1491
+        ]
+      ],
+      "delta_mm": 0.8508,
+      "same_net": true,
+      "net": "GND",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    },
+    {
+      "refs": [
+        "D2",
+        "R4"
+      ],
+      "pads": [
+        "2",
+        "2"
+      ],
+      "axis": "y",
+      "rotation": [
+        0.0,
+        0.0
+      ],
+      "pad_centers": [
+        [
+          15.0012,
+          31.3513
+        ],
+        [
+          10.2539,
+          31.0007
+        ]
+      ],
+      "delta_mm": 0.3505,
+      "same_net": true,
+      "net": "GND",
+      "code": "PAD_NEAR_AXIS_ALIGN_CANDIDATE",
+      "priority": "same_net"
+    }
+  ],
+  "broken_expected": [],
+  "excluded_opposite_orientation_near_pairs": 89,
+  "different_net_near_pairs": 33,
+  "waivable": true
+}

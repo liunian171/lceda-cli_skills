@@ -2100,3 +2100,7 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - 对 `ROUTE_SHARP_LINE_CORNER` 不必把每条线重做弧：离线读取geometry audit的detail.ids/xy，针对degree-2的90°角按两邻线各内缩 c=min(cap,0.45×邻线长) 并用新增同宽45°斜线连接，新线两端转角各45°；分支/via端不动。先写preview geometry跑audit再备份、清旧line重写全部、rebuild pours、重开DRC/policy/gate。UNO：126硬角→448线(原322+126)/0弧/0error；原生DRC仍passed0，线长微减，需更新policy长度说明。
 - 密集Top板可用Bottom位号索引表满足每件可见位号：将全部ref按类型分组排成规则行列（UNO 49件10×5，0.72mm），布前用实际geometry pad/via/NPTH包围盒做碰撞筛查；`referenceSilk`的REF_SILK_NOT_AXIS_ALIGNED只是advisory，Bottom索引表不贴件中心会触发49 WARN。Bottom文字源mirror=false按本版EDA实测；仍需实体翻板/1:1 DFM确认。
 - `pcb-release-gate.py` release PASS必须带--snapshot；不带给FAIL snapshotChecks，开发只可用--allow-partial（PARTIAL/releaseReady=false）。UNO最终`release-gate-final.json`: PASS/releaseReady=true，五项0errors，但只代表离线规则范围，不替代制造/热/SI签核。
+
+### P115 · 把工作副本整套PCB写回实际工程：先关可见会话、只回PCB元数据、实际活读复核（2026-12-23 L-171）
+- `.eprj3`是目录型工程，CLI help说明与可见编辑器双向同步；用户窗口仍开着空板时直接覆盖磁盘有内存回写风险。先live只读确认实际原工程为空（激活PCB后组件0），完整备份，再`session close --session … --destroy true`关原窗口；只复制`pcb/PCB1.epcb2`和项目`.eprj3`（其余原理图哈希逐一相等，不要覆盖sch），`lceda-pro open --path …`可见重开新session。
+- 写回后别信文件大小：在重开实际工程里调用与副本相同的只读Exporter（只把UUID guarda5dd→0651），确认projectUuid0651、组件/线/孔/pour/strings与副本final逐对象相等、DRC passed0、统一gate带snapshot PASS。PowerShell `| Set-Content -Encoding utf8`在PS5产生BOM，三个snapshot审计用utf-8 strict会JSONDecodeError；evidence需用utf-8-sig读→utf-8无BOM写再重跑，不把工具链ENCODING ERROR误判为板失败。

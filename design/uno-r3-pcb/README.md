@@ -1,10 +1,11 @@
-# UNO R3 最小系统板 · PCB 最终状态（2026-12-23 L-170）
+# UNO R3 最小系统板 · PCB 最终状态（2026-12-23 L-171）
 
 ## 1. 结论
+- **实际 EDA 工程现已包含最终 PCB。** L-171 写回后从实际工程活API重读：49件/192pad/448线/87过孔/2实填GND pour/102 strings，`actual-project-drc.json` passed0，`actual-project-release-gate.json` PASS/releaseReady=true五项全ok；与工作副本final geometry/snapshot逐对象相等（仅projectUuid/generatedAt不同）。
 - **工作副本 PCB 已完成离线 release gate 全项：`verdict=PASS, releaseReady=true, failedChecks=[]`。** 同时 `policy`、低层 `geometry`、`viaPlacement`、`referenceSilk`、`padAxisAdvisory` 五项全部 ok；原生 DRC `passed / 0 violations`，关闭重开新会话后再跑 DRC/导出仍通过。
 - 这块板现在是 **49 件、Top 单面、双层布线、双面 GND 实填、45° 切角、带 Top 功能丝印与 Bottom 位号索引的 DRC0/Gate PASS 样机稿**。
 - **但它仍不等于可直接下单制造的最终板**：没有 Gerber/钻孔/BOM/坐标/3D/板厂 DFM，没有阻抗、热、载流、EMC/ESD 实测；机械板框/孔位仍是 AI 工作版候选。release gate 明确只覆盖其列出的离线规则，不替代这些专项。
-- 原件未改；唯一 EDA 写入目录是 `design/uno-r3-pcb/workcopy/UNO-R3-PCB/`。
+- L-170先在 `design/uno-r3-pcb/workcopy/UNO-R3-PCB/` 完成；**L-171已把最终 PCB 写回实际 EDA 工程** `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图\` 并以可见会话重开验证。原件写前完整备份 `design/backups/uno-r3-actual-original-before-writeback/`（原PCB仅400字节空板）；只回了 `pcb/PCB1.epcb2` 与项目 `.eprj3` 保存元数据，原理图13个sch文件逐一哈希不变。
 
 ## 2. 最终实测读数（重新打开后的 final-* 证据）
 | 项目 | 最终值 |
@@ -38,6 +39,7 @@
 - 总结：126个硬角全部消除；没有使用弧或放宽阈值；沿用默认紧档半径/斜线参数也通过（geometry audit仅线切角，无弧）。
 
 ## 5. 最终验收证据（`design/uno-r3-pcb/evidence/`）
+- **实际工程写回验证**：`actual-project-geometry.json`（projectUuid `06510fed…`，drc passed）、`actual-project-snapshot.json`（102 strings/49 refs）、`actual-project-drc.json`、`actual-project-release-gate.json`及子报告 → PASS/releaseReady=true；实际可见会话 `8ade1ee9-1698-47ab-8d3b-8debc99571a4`（origin cli, headless=false）保留打开。
 - `final-geometry.json`：重开后 geometry；448 lines/87 vias/2 filled pours/49 comps/192 pads；由 `scripts/23-final-geometry.js` 从 EDA 活读导出。
 - `final-snapshot.json`：重开后 legacy snapshot；102 strings（49 refs全部 found）、151 hidden attrs、无板级可见自动属性；由`02-pcb-snapshot.js`导出。
 - `final-drc-reopened.json`：原生DRC passed0（`getDrcResult`）；关闭了写入会话，重开 `6d2f06d3…` 后再跑。
@@ -51,6 +53,7 @@
 - 设计输入：`pcb-design-brief.md`、`placement-plan.json`、`routing-policy.yaml/json` v0.3。
 
 ## 7. 仍未完成/不可夸大的边界
+- **写回实际工程的范围**：只复制完成后的PCB与项目元数据，不覆盖任何原理图/面板文件；实际工程目前是 L-171 最终状态。Kickoff项（机械/层叠/验收）仍未全部用户确认，制造/热/SI未做，见下。
 - **制造包/DFM OPEN**：未导出 Gerber、钻孔、BOM、Pick-and-Place、3D；未板厂叠层/阻焊/钢网/孔到边/字符线宽等独立 DFM 签核。
 - **电气专项 OPEN**：USB 90Ω差分受控阻抗、眼图、EMC/ESD、LDO热、载流/压降、整板电源完整性、安规均未做；设计宽度仅政策/估算，不是实测。
 - **机械/装配 OPEN**：68.58×53.34尺寸、4孔位是AI候选，未用户/结构确认；USB-C插拔/壳体/3D净空未验；Bottom ref map需实际翻转/1:1打印确认。

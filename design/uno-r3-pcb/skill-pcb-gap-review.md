@@ -78,3 +78,8 @@
 - **本板 P0/P1 阻塞已消**：126个90°直线硬角经项目脚本45°切角（126 chamfers，0弧），实际EDA回读 geometry audit 0 error；49/49位号可见见Bottom参考索引表，Top47个功能标签；`release-gate-final.json` PASS/releaseReady=true，5项ok、0 errors，advisory warnings仅viaPlacement18（GND远程stitch）和referenceSilk49轴对齐（Bottom索引表非近件放置）。
 - **仍未落地为通用工具**：文档§12的placement core/profile、通用EDA导出、自动丝印排版/自动GND stitch/DRC诊断、制造/热/SI等OPEN仍然成立；本板的自研chamfer/silk脚本只是项目脚本，不是通用skill能力，也未回写为自动工具。
 - **本板制造未签核**：release gate通过仅表示其离线规则范围；Gerber/钻孔/BOM/坐标/3D、板厂DFM、USB受控阻抗（skew4.5599mm只是FS偏好内的长度差）、LDO热、载流、EMI/ESD均未实测。不要对外称可投板。
+
+## 8. L-171 写回实际工程复核
+- 用户明确要求“eda实际工程里面也加上”：实际原工程原先为空PCB（400字节，live0器件）；先完整备份`design/backups/uno-r3-actual-original-before-writeback/`，关闭原可见会话后仅回写`pcb/PCB1.epcb2`与`.eprj3`保存元数据，重开可见会话`8ade1ee9…`。
+- 实际工程从活API重读 `evidence/actual-project-geometry.json`/`actual-project-snapshot.json`：49件/192pad/448线/87孔/2实填pours/102 strings，与工作副本final逐对象相等；`actual-project-drc.json` passed0；`actual-project-release-gate.json` PASS/releaseReady=true五项全ok。
+- 结论：工作副本与真实EDA工程现已一致；原理图13个sch文件哈希不变。制造/热/SI/DFM及Kickoff未确认项仍OPEN，不因写回原工程而改变。

@@ -724,3 +724,6 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 ### B-32 更新（2026-12-23 L-170）
 - **离线收尾已完成**：chamfer后 geometry audit0；native DRC reopened passed0；routing-policy v0.3 PASS；`release-gate-final.json` PASS/releaseReady=true（policy/geometry/viaPlacement/referenceSilk/padAxis五项ok；advisory warnings via18/轴对齐49）。49/49板级位号可见（Bottom索引表），Top功能字47条。
 - **仍 OPEN / 避免夸大**：按 L-169 新 Kickoff Gate，板框尺寸/孔位/层叠/装配/交付范围未获用户明确确认；未出制造包/Gerber/钻孔/BOM/坐标/3D/DFM；未做热/载流/受控阻抗/EMI/ESD实测；Bottom索引表未实体翻板逐字确认。`releaseReady=true`只是统一离线gate字段，不等于可投板。
+
+### B-32 再次更新（L-171）
+- 已写回实际EDA工程（仅PCB+元数据，sch未改），实际工程实际重读DRC passed0、统一gate PASS/releaseReady=true。备份 `uno-r3-actual-original-before-writeback`。边界仍：机械/层叠/交付Kickoff未确认，制造包/DFM/热/阻抗/EMC未做；实际可见会话8ade1ee9…保留。

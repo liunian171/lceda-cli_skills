@@ -823,3 +823,8 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 - **执行**：旧板DRC0但126硬角+无丝印→离线45°切角规划/预览审计通过→backup→清旧322线写448线→rebuild→DRC passed0；丝印按实际pad/via/hole碰撞规划Top47+Bottom55→写入102 strings→referenceSilk errors0 found49/49。关闭重开最终session6d2f06d3：DRC passed0、geometry448线/87孔/2实填pours、snapshot102 strings、统一gate PASS五项ok/releaseReady=true（warning via18/轴对齐49仅advisory）。
 - **审查/副作用**：原件只读未改，副本是唯一写入；备份pre-chamfer保留(.gitignore忽略)；未新增铜网表变动，切角仅缩短/新增45线，policy lengths略减仍通过；未改保护/器件。临时脚本在ignored design/_tmp，证据入`design/uno-r3-pcb/evidence`。
 - **边界**：任务在系统加载新硬约束25 Kickoff Gate前已完成收尾；其要求确认的板框/孔位/层叠/装配/交付范围仍未获用户明确确认，制造/热/SI/DFM仍OPEN。下一步若出Gerber/投板应先向用户确认Kickoff项。
+
+## §46 · L-171 将最终PCB写回实际工程（2026-12-23）
+- 用户要求实际EDA工程也加上；实际原工程live PCB为0件、磁盘400字节，与副本比仅PCB与epj保存时间不同，原理图逐字节同。
+- 先备份17文件至design/backups/uno-r3-actual-original-before-writeback，关闭原用户会话007a…，仅复制final PCB/epj后可见重开8ade…。实际活读geometry/snapshot与副本final逐对象相等，DRC passed0、gate PASS五项ok/releaseReady=true；PowerShell BOM曾致snapshot审计JSON读取失败，用utf-8-sig归一后重跑解决，非板问题。
+- 原件备份可回滚；原理图未改。制造/热/SI/Kickoff OPEN仍在。

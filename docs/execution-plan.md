@@ -766,3 +766,6 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 ## L-170 · UNO R3 PCB 副本收尾（2026-12-23）
 - **已完成**：45° chamfer消除126硬角，geometry audit0；Top47+Bottom55板级丝印，49/49位号可见；重开后原生DRC passed0；统一release gate带snapshot PASS releaseReady=true五项全ok。证据 `design/uno-r3-pcb/evidence/final-geometry.json`/`final-snapshot.json`/`final-drc-reopened.json`/`release-gate-final.json`。
 - **仍 OPEN**：机械/板框/层叠/装配/验收范围未按新Kickoff Gate向用户确认；本板未制造签核：Gerber/钻孔/BOM/坐标/3D/DFM/阻抗/热/载流/EMC未做，Bottom索引表未实体翻板确认。不得直接投板。
+
+## L-171 · UNO R3 最终 PCB 写回实际工程（2026-12-23）
+- 用户明确要求写回；已备份→关闭原可见会话→仅复制PCB+项目元数据→重开可见会话`8ade1ee9…`。实际活读49件/448线/87孔/2实填pours/102 strings，actual-project-drc passed0、actual-project-release-gate PASS/releaseReady=true五项全ok，与副本final逐对象相等；原理图未改。制造/热/SI/DFM仍OPEN。

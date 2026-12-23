@@ -33,7 +33,7 @@ headerAlignmentGroups:
     axis: x
     toleranceMm: 0.05
 placementOrder:
-  classes: [mechanical_io, power_protection, core_mcu, clock, decoupling, indicator, interface_pullup, testpoint]
+  classes: [mechanical_io, power_protection, core_mcu, clock, reset_support, decoupling, indicator, interface_pullup, testpoint]
 functionalLabels:
   - ref: J2
     side: top

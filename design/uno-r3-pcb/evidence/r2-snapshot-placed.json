@@ -2,7 +2,7 @@
  "ok": true,
  "value": {
   "schema": "uno-pcb-snapshot/v1",
-  "ts": 1798037215550,
+  "ts": 1798039764826,
   "project": {
    "uuid": "576b6185641bdae455dcbab10c13c2009e41da071ba137cc7bb9cc76b92340c1",
    "name": "Arduino UNO R3 最小系统板 · 原理图"
@@ -505,8 +505,8 @@
    },
    "C10": {
     "id": "c17429ac85dd895e",
-    "x": 9.5,
-    "y": 27.4,
+    "x": 10.5,
+    "y": 24.9,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -515,16 +515,16 @@
       "net": "VBUS_IN",
       "layer": 1,
       "rotation": 0,
-      "x": 8.8011,
-      "y": 27.399,
+      "x": 9.7993,
+      "y": 24.8996,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8992,
       "bbox": [
-       8.401,
-       26.9494,
-       9.2012,
-       27.8486
+       9.3993,
+       24.45,
+       10.1994,
+       25.3492
       ],
       "hole": null,
       "metallization": true
@@ -534,16 +534,16 @@
       "net": "GND",
       "layer": 1,
       "rotation": 0,
-      "x": 10.2006,
-      "y": 27.399,
+      "x": 11.1989,
+      "y": 24.8996,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8992,
       "bbox": [
-       9.8006,
-       26.9494,
-       10.6007,
-       27.8486
+       10.7988,
+       24.45,
+       11.5989,
+       25.3492
       ],
       "hole": null,
       "metallization": true
@@ -741,7 +741,7 @@
    "D2": {
     "id": "e1187f5aaec72d5a",
     "x": 15,
-    "y": 27.2,
+    "y": 24,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -751,15 +751,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 14.0513,
-      "y": 26.0502,
+      "y": 22.8498,
       "shape": "RECT",
       "w": 0.5309,
       "h": 1.0719,
       "bbox": [
        13.7858,
-       25.5143,
+       22.3139,
        14.3167,
-       26.5862
+       23.3858
       ],
       "hole": null,
       "metallization": true
@@ -770,15 +770,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 15.0012,
-      "y": 26.0502,
+      "y": 22.8498,
       "shape": "RECT",
       "w": 0.5309,
       "h": 1.0719,
       "bbox": [
        14.7358,
-       25.5143,
+       22.3139,
        15.2667,
-       26.5862
+       23.3858
       ],
       "hole": null,
       "metallization": true
@@ -789,15 +789,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 15.9512,
-      "y": 26.0502,
+      "y": 22.8498,
       "shape": "RECT",
       "w": 0.5309,
       "h": 1.0719,
       "bbox": [
        15.6858,
-       25.5143,
+       22.3139,
        16.2166,
-       26.5862
+       23.3858
       ],
       "hole": null,
       "metallization": true
@@ -808,15 +808,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 15.9512,
-      "y": 28.3489,
+      "y": 25.1485,
       "shape": "RECT",
       "w": 0.5309,
       "h": 1.0719,
       "bbox": [
        15.6858,
-       27.813,
+       24.6126,
        16.2166,
-       28.8849
+       25.6845
       ],
       "hole": null,
       "metallization": true
@@ -827,15 +827,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 15.0012,
-      "y": 28.3489,
+      "y": 25.1485,
       "shape": "RECT",
       "w": 0.5309,
       "h": 1.0719,
       "bbox": [
        14.7358,
-       27.813,
+       24.6126,
        15.2667,
-       28.8849
+       25.6845
       ],
       "hole": null,
       "metallization": true
@@ -846,15 +846,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 14.0513,
-      "y": 28.3489,
+      "y": 25.1485,
       "shape": "RECT",
       "w": 0.5309,
       "h": 1.0719,
       "bbox": [
        13.7858,
-       27.813,
+       24.6126,
        14.3167,
-       28.8849
+       25.6845
       ],
       "hole": null,
       "metallization": true
@@ -2123,7 +2123,7 @@
    "LED1": {
     "id": "ec9c2b293963bdbc",
     "x": 15,
-    "y": 21.2,
+    "y": 19.2,
     "rot": 180,
     "layer": 1,
     "pads": [
@@ -2133,15 +2133,15 @@
       "layer": 1,
       "rotation": 270,
       "x": 15.748,
-      "y": 21.2014,
+      "y": 19.1999,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8001,
       "bbox": [
        15.3479,
-       20.8013,
+       18.7998,
        16.148,
-       21.6014
+       19.5999
       ],
       "hole": null,
       "metallization": true
@@ -2152,15 +2152,15 @@
       "layer": 1,
       "rotation": 270,
       "x": 14.2519,
-      "y": 21.1988,
+      "y": 19.1999,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8001,
       "bbox": [
        13.8519,
-       20.7988,
+       18.7998,
        14.652,
-       21.5989
+       19.5999
       ],
       "hole": null,
       "metallization": true
@@ -2170,7 +2170,7 @@
    "LED2": {
     "id": "389ef961173adbb6",
     "x": 15,
-    "y": 18.6,
+    "y": 16.6,
     "rot": 180,
     "layer": 1,
     "pads": [
@@ -2180,15 +2180,15 @@
       "layer": 1,
       "rotation": 270,
       "x": 14.2494,
-      "y": 18.6004,
+      "y": 16.5989,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8001,
       "bbox": [
        13.8493,
-       18.2004,
+       16.1989,
        14.6494,
-       19.0005
+       16.999
       ],
       "hole": null,
       "metallization": true
@@ -2199,15 +2199,15 @@
       "layer": 1,
       "rotation": 270,
       "x": 15.7505,
-      "y": 18.6004,
+      "y": 16.5989,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8001,
       "bbox": [
        15.3505,
-       18.2004,
+       16.1989,
        16.1506,
-       19.0005
+       16.999
       ],
       "hole": null,
       "metallization": true
@@ -2217,7 +2217,7 @@
    "LED3": {
     "id": "241ff616b0c039a0",
     "x": 15,
-    "y": 16,
+    "y": 14,
     "rot": 180,
     "layer": 1,
     "pads": [
@@ -2227,15 +2227,15 @@
       "layer": 1,
       "rotation": 270,
       "x": 15.748,
-      "y": 15.9995,
+      "y": 14.0005,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8001,
       "bbox": [
        15.3479,
-       15.5994,
+       13.6004,
        16.148,
-       16.3995
+       14.4005
       ],
       "hole": null,
       "metallization": true
@@ -2246,15 +2246,15 @@
       "layer": 1,
       "rotation": 270,
       "x": 14.2519,
-      "y": 15.9995,
+      "y": 14.0005,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8001,
       "bbox": [
        13.8519,
-       15.5994,
+       13.6004,
        14.652,
-       16.3995
+       14.4005
       ],
       "hole": null,
       "metallization": true
@@ -2264,7 +2264,7 @@
    "LED4": {
     "id": "74bc7a41259b5768",
     "x": 15,
-    "y": 13.4,
+    "y": 11.4,
     "rot": 180,
     "layer": 1,
     "pads": [
@@ -2274,15 +2274,15 @@
       "layer": 1,
       "rotation": 270,
       "x": 15.748,
-      "y": 13.401,
+      "y": 11.3995,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8001,
       "bbox": [
        15.3479,
-       13.001,
+       10.9995,
        16.148,
-       13.8011
+       11.7996
       ],
       "hole": null,
       "metallization": true
@@ -2293,15 +2293,15 @@
       "layer": 1,
       "rotation": 270,
       "x": 14.2519,
-      "y": 13.401,
+      "y": 11.3995,
       "shape": "RECT",
       "w": 0.8001,
       "h": 0.8001,
       "bbox": [
        13.8519,
-       13.001,
+       10.9995,
        14.652,
-       13.8011
+       11.7996
       ],
       "hole": null,
       "metallization": true
@@ -2310,8 +2310,8 @@
    },
    "R3": {
     "id": "0b089e92caf4771a",
-    "x": 9.5,
-    "y": 25.2,
+    "x": 10.5,
+    "y": 28.6,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2320,16 +2320,16 @@
       "net": "CC1",
       "layer": 1,
       "rotation": 0,
-      "x": 8.7478,
-      "y": 25.1993,
+      "x": 9.746,
+      "y": 28.6004,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
-       8.3439,
-       24.7675,
-       9.1516,
-       25.6311
+       9.3421,
+       28.1686,
+       10.1498,
+       29.0322
       ],
       "hole": null,
       "metallization": true
@@ -2339,16 +2339,16 @@
       "net": "GND",
       "layer": 1,
       "rotation": 0,
-      "x": 10.254,
-      "y": 25.1993,
+      "x": 11.2522,
+      "y": 28.6004,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
-       9.8501,
-       24.7675,
-       10.6578,
-       25.6311
+       10.8483,
+       28.1686,
+       11.6561,
+       29.0322
       ],
       "hole": null,
       "metallization": true
@@ -2357,8 +2357,8 @@
    },
    "R4": {
     "id": "8a6a93c388e82bf9",
-    "x": 9.5,
-    "y": 23.2,
+    "x": 10.5,
+    "y": 26.9,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2367,16 +2367,16 @@
       "net": "CC2",
       "layer": 1,
       "rotation": 0,
-      "x": 8.7478,
-      "y": 23.2004,
+      "x": 9.746,
+      "y": 26.9011,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
-       8.3439,
-       22.7686,
-       9.1516,
-       23.6322
+       9.3421,
+       26.4693,
+       10.1498,
+       27.3329
       ],
       "hole": null,
       "metallization": true
@@ -2386,16 +2386,16 @@
       "net": "GND",
       "layer": 1,
       "rotation": 0,
-      "x": 10.254,
-      "y": 23.2004,
+      "x": 11.2522,
+      "y": 26.9011,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
-       9.8501,
-       22.7686,
-       10.6578,
-       23.6322
+       10.8483,
+       26.4693,
+       11.6561,
+       27.3329
       ],
       "hole": null,
       "metallization": true
@@ -2452,7 +2452,7 @@
    "R6": {
     "id": "a08c24a3d07c5f30",
     "x": 11.2,
-    "y": 21.2,
+    "y": 19.2,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2462,15 +2462,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 10.447,
-      "y": 21.1988,
+      "y": 19.1999,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
        10.0432,
-       20.767,
+       18.7681,
        10.8509,
-       21.6306
+       19.6317
       ],
       "hole": null,
       "metallization": true
@@ -2481,15 +2481,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 11.9532,
-      "y": 21.1988,
+      "y": 19.1999,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
        11.5494,
-       20.767,
+       18.7681,
        12.3571,
-       21.6306
+       19.6317
       ],
       "hole": null,
       "metallization": true
@@ -2499,7 +2499,7 @@
    "R7": {
     "id": "c3c5a28d8d57e96e",
     "x": 11.2,
-    "y": 18.6,
+    "y": 16.6,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2509,15 +2509,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 10.447,
-      "y": 18.6004,
+      "y": 16.5989,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
        10.0432,
-       18.1686,
+       16.1671,
        10.8509,
-       19.0322
+       17.0307
       ],
       "hole": null,
       "metallization": true
@@ -2528,15 +2528,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 11.9532,
-      "y": 18.6004,
+      "y": 16.5989,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
        11.5494,
-       18.1686,
+       16.1671,
        12.3571,
-       19.0322
+       17.0307
       ],
       "hole": null,
       "metallization": true
@@ -2546,7 +2546,7 @@
    "R8": {
     "id": "4b56089a3b6ad99e",
     "x": 11.2,
-    "y": 16,
+    "y": 14,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2556,15 +2556,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 10.447,
-      "y": 15.9995,
+      "y": 14.0005,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
        10.0432,
-       15.5677,
+       13.5687,
        10.8509,
-       16.4313
+       14.4323
       ],
       "hole": null,
       "metallization": true
@@ -2575,15 +2575,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 11.9532,
-      "y": 15.9995,
+      "y": 14.0005,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
        11.5494,
-       15.5677,
+       13.5687,
        12.3571,
-       16.4313
+       14.4323
       ],
       "hole": null,
       "metallization": true
@@ -2593,7 +2593,7 @@
    "R9": {
     "id": "75c7c8e7383092ca",
     "x": 11.2,
-    "y": 13.4,
+    "y": 11.4,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2603,15 +2603,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 10.447,
-      "y": 13.401,
+      "y": 11.3995,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
        10.0432,
-       12.9692,
+       10.9677,
        10.8509,
-       13.8328
+       11.8313
       ],
       "hole": null,
       "metallization": true
@@ -2622,15 +2622,15 @@
       "layer": 1,
       "rotation": 0,
       "x": 11.9532,
-      "y": 13.401,
+      "y": 11.3995,
       "shape": "RECT",
       "w": 0.8077,
       "h": 0.8636,
       "bbox": [
        11.5494,
-       12.9692,
+       10.9677,
        12.3571,
-       13.8328
+       11.8313
       ],
       "hole": null,
       "metallization": true
@@ -2818,8 +2818,8 @@
    },
    "TP1": {
     "id": "c2af46c49175fbbd",
-    "x": 26.8,
-    "y": 9.4,
+    "x": 26,
+    "y": 2,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2828,16 +2828,16 @@
       "net": "+5V",
       "layer": 1,
       "rotation": 0,
-      "x": 26.7995,
-      "y": 9.4005,
+      "x": 25.9994,
+      "y": 1.999,
       "shape": "RECT",
       "w": 3.7998,
       "h": 1.999,
       "bbox": [
-       24.8996,
-       8.401,
-       28.6995,
-       10.4
+       24.0995,
+       0.9995,
+       27.8994,
+       2.9985
       ],
       "hole": null,
       "metallization": true
@@ -2846,8 +2846,8 @@
    },
    "TP2": {
     "id": "b34e9ffd7e1d7262",
-    "x": 31.6,
-    "y": 9.4,
+    "x": 30.6,
+    "y": 2,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2856,16 +2856,16 @@
       "net": "RESET",
       "layer": 1,
       "rotation": 0,
-      "x": 31.6001,
-      "y": 9.4005,
+      "x": 30.5994,
+      "y": 1.999,
       "shape": "RECT",
       "w": 3.7998,
       "h": 1.999,
       "bbox": [
-       29.7002,
-       8.401,
-       33.5001,
-       10.4
+       28.6995,
+       0.9995,
+       32.4993,
+       2.9985
       ],
       "hole": null,
       "metallization": true
@@ -2874,8 +2874,8 @@
    },
    "TP3": {
     "id": "55476bfde34340dd",
-    "x": 36.4,
-    "y": 9.4,
+    "x": 35.2,
+    "y": 2,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2884,16 +2884,16 @@
       "net": "+3V3",
       "layer": 1,
       "rotation": 0,
-      "x": 36.4007,
-      "y": 9.4005,
+      "x": 35.1993,
+      "y": 1.999,
       "shape": "RECT",
       "w": 3.7998,
       "h": 1.999,
       "bbox": [
-       34.5008,
-       8.401,
-       38.3007,
-       10.4
+       33.2994,
+       0.9995,
+       37.0992,
+       2.9985
       ],
       "hole": null,
       "metallization": true
@@ -2902,8 +2902,8 @@
    },
    "TP4": {
     "id": "ebfa4c99e7237a28",
-    "x": 26.8,
-    "y": 12.8,
+    "x": 39.8,
+    "y": 2,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2912,16 +2912,16 @@
       "net": "D0",
       "layer": 1,
       "rotation": 0,
-      "x": 26.7995,
-      "y": 12.7991,
+      "x": 39.7993,
+      "y": 1.999,
       "shape": "RECT",
       "w": 3.7998,
       "h": 1.999,
       "bbox": [
-       24.8996,
-       11.7996,
-       28.6995,
-       13.7985
+       37.8993,
+       0.9995,
+       41.6992,
+       2.9985
       ],
       "hole": null,
       "metallization": true
@@ -2930,8 +2930,8 @@
    },
    "TP5": {
     "id": "722ce916b376913d",
-    "x": 31.6,
-    "y": 12.8,
+    "x": 44.4,
+    "y": 2,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2940,16 +2940,16 @@
       "net": "GND",
       "layer": 1,
       "rotation": 0,
-      "x": 31.6001,
-      "y": 12.7991,
+      "x": 44.3992,
+      "y": 1.999,
       "shape": "RECT",
       "w": 3.7998,
       "h": 1.999,
       "bbox": [
-       29.7002,
-       11.7996,
-       33.5001,
-       13.7985
+       42.4993,
+       0.9995,
+       46.2991,
+       2.9985
       ],
       "hole": null,
       "metallization": true
@@ -2958,8 +2958,8 @@
    },
    "TP6": {
     "id": "bf3902e422850ecd",
-    "x": 36.4,
-    "y": 12.8,
+    "x": 49,
+    "y": 2,
     "rot": 0,
     "layer": 1,
     "pads": [
@@ -2968,16 +2968,16 @@
       "net": "D1",
       "layer": 1,
       "rotation": 0,
-      "x": 36.4007,
-      "y": 12.7991,
+      "x": 48.9991,
+      "y": 1.999,
       "shape": "RECT",
       "w": 3.7998,
       "h": 1.999,
       "bbox": [
-       34.5008,
-       11.7996,
-       38.3007,
-       13.7985
+       47.0992,
+       0.9995,
+       50.8991,
+       2.9985
       ],
       "hole": null,
       "metallization": true
@@ -4528,8 +4528,8 @@
     "ref": "C10",
     "key": "Footprint",
     "text": "C0603",
-    "x": 9.5,
-    "y": 27.4,
+    "x": 10.5,
+    "y": 24.9,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -4540,8 +4540,8 @@
     "ref": "C10",
     "key": "Designator",
     "text": "C10",
-    "x": 7.9831,
-    "y": 28.3641,
+    "x": 8.9831,
+    "y": 25.8641,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -4552,8 +4552,8 @@
     "ref": "C10",
     "key": "Device",
     "text": "CL10B104KB8NNNC",
-    "x": 9.5,
-    "y": 27.4,
+    "x": 10.5,
+    "y": 24.9,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -4709,7 +4709,7 @@
     "key": "Footprint",
     "text": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
     "x": 15,
-    "y": 27.2,
+    "y": 24,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -4721,7 +4721,7 @@
     "key": "Designator",
     "text": "D2",
     "x": 13.0316,
-    "y": 29.0121,
+    "y": 25.8121,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -4733,7 +4733,7 @@
     "key": "Device",
     "text": "USBLC6-2SC6",
     "x": 15,
-    "y": 27.2,
+    "y": 24,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5117,7 +5117,7 @@
     "key": "Footprint",
     "text": "LED0603-RD",
     "x": 15,
-    "y": 21.2,
+    "y": 19.2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5129,7 +5129,7 @@
     "key": "Designator",
     "text": "LED1",
     "x": 16.5646,
-    "y": 20.2414,
+    "y": 18.2414,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5141,7 +5141,7 @@
     "key": "Device",
     "text": "KT-0603G",
     "x": 15,
-    "y": 21.2,
+    "y": 19.2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5153,7 +5153,7 @@
     "key": "Footprint",
     "text": "LED0603-R-RD",
     "x": 15,
-    "y": 18.6,
+    "y": 16.6,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5165,7 +5165,7 @@
     "key": "Designator",
     "text": "LED2",
     "x": 16.5151,
-    "y": 17.6468,
+    "y": 15.6468,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5177,7 +5177,7 @@
     "key": "Device",
     "text": "KT-0603Y",
     "x": 15,
-    "y": 18.6,
+    "y": 16.6,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5189,7 +5189,7 @@
     "key": "Footprint",
     "text": "LED0603-RD",
     "x": 15,
-    "y": 16,
+    "y": 14,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5201,7 +5201,7 @@
     "key": "Designator",
     "text": "LED3",
     "x": 16.5646,
-    "y": 15.0414,
+    "y": 13.0414,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5213,7 +5213,7 @@
     "key": "Device",
     "text": "KT-0603G",
     "x": 15,
-    "y": 16,
+    "y": 14,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5225,7 +5225,7 @@
     "key": "Footprint",
     "text": "LED0603-RD",
     "x": 15,
-    "y": 13.4,
+    "y": 11.4,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5237,7 +5237,7 @@
     "key": "Designator",
     "text": "LED4",
     "x": 16.5646,
-    "y": 12.4414,
+    "y": 10.4414,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5249,7 +5249,7 @@
     "key": "Device",
     "text": "KT-0603G",
     "x": 15,
-    "y": 13.4,
+    "y": 11.4,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5260,8 +5260,8 @@
     "ref": "R3",
     "key": "Footprint",
     "text": "R0603",
-    "x": 9.5,
-    "y": 25.2,
+    "x": 10.5,
+    "y": 28.6,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5272,8 +5272,8 @@
     "ref": "R3",
     "key": "Designator",
     "text": "R3",
-    "x": 8.0387,
-    "y": 26.0638,
+    "x": 9.0387,
+    "y": 29.4638,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5284,8 +5284,8 @@
     "ref": "R3",
     "key": "Device",
     "text": "0603WAF5101T5E",
-    "x": 9.5,
-    "y": 25.2,
+    "x": 10.5,
+    "y": 28.6,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5296,8 +5296,8 @@
     "ref": "R4",
     "key": "Footprint",
     "text": "R0603",
-    "x": 9.5,
-    "y": 23.2,
+    "x": 10.5,
+    "y": 26.9,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5308,8 +5308,8 @@
     "ref": "R4",
     "key": "Designator",
     "text": "R4",
-    "x": 8.0387,
-    "y": 24.0638,
+    "x": 9.0387,
+    "y": 27.7638,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5320,8 +5320,8 @@
     "ref": "R4",
     "key": "Device",
     "text": "0603WAF5101T5E",
-    "x": 9.5,
-    "y": 23.2,
+    "x": 10.5,
+    "y": 26.9,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5369,7 +5369,7 @@
     "key": "Footprint",
     "text": "R0603",
     "x": 11.2,
-    "y": 21.2,
+    "y": 19.2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5381,7 +5381,7 @@
     "key": "Designator",
     "text": "R6",
     "x": 9.7387,
-    "y": 22.0638,
+    "y": 20.0638,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5393,7 +5393,7 @@
     "key": "Device",
     "text": "0603WAF1001T5E",
     "x": 11.2,
-    "y": 21.2,
+    "y": 19.2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5405,7 +5405,7 @@
     "key": "Footprint",
     "text": "R0603",
     "x": 11.2,
-    "y": 18.6,
+    "y": 16.6,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5417,7 +5417,7 @@
     "key": "Designator",
     "text": "R7",
     "x": 9.7387,
-    "y": 19.4638,
+    "y": 17.4638,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5429,7 +5429,7 @@
     "key": "Device",
     "text": "0603WAF1001T5E",
     "x": 11.2,
-    "y": 18.6,
+    "y": 16.6,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5441,7 +5441,7 @@
     "key": "Footprint",
     "text": "R0603",
     "x": 11.2,
-    "y": 16,
+    "y": 14,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5453,7 +5453,7 @@
     "key": "Designator",
     "text": "R8",
     "x": 9.7387,
-    "y": 16.8638,
+    "y": 14.8638,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5465,7 +5465,7 @@
     "key": "Device",
     "text": "0603WAF1001T5E",
     "x": 11.2,
-    "y": 16,
+    "y": 14,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5477,7 +5477,7 @@
     "key": "Footprint",
     "text": "R0603",
     "x": 11.2,
-    "y": 13.4,
+    "y": 11.4,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5489,7 +5489,7 @@
     "key": "Designator",
     "text": "R9",
     "x": 9.7387,
-    "y": 14.2638,
+    "y": 12.2638,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5501,7 +5501,7 @@
     "key": "Device",
     "text": "0603WAF1001T5E",
     "x": 11.2,
-    "y": 13.4,
+    "y": 11.4,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5620,8 +5620,8 @@
     "ref": "TP1",
     "key": "Footprint",
     "text": "CONN-SMD_5019",
-    "x": 26.8,
-    "y": 9.4,
+    "x": 26,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5632,8 +5632,8 @@
     "ref": "TP1",
     "key": "Designator",
     "text": "TP1",
-    "x": 24.6244,
-    "y": 10.8009,
+    "x": 23.8244,
+    "y": 3.4009,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5644,8 +5644,8 @@
     "ref": "TP1",
     "key": "Device",
     "text": "5019",
-    "x": 26.8,
-    "y": 9.4,
+    "x": 26,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5656,8 +5656,8 @@
     "ref": "TP2",
     "key": "Footprint",
     "text": "CONN-SMD_5019",
-    "x": 31.6,
-    "y": 9.4,
+    "x": 30.6,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5668,8 +5668,8 @@
     "ref": "TP2",
     "key": "Designator",
     "text": "TP2",
-    "x": 29.4244,
-    "y": 10.8009,
+    "x": 28.4244,
+    "y": 3.4009,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5680,8 +5680,8 @@
     "ref": "TP2",
     "key": "Device",
     "text": "5019",
-    "x": 31.6,
-    "y": 9.4,
+    "x": 30.6,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5692,8 +5692,8 @@
     "ref": "TP3",
     "key": "Footprint",
     "text": "CONN-SMD_5019",
-    "x": 36.4,
-    "y": 9.4,
+    "x": 35.2,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5704,8 +5704,8 @@
     "ref": "TP3",
     "key": "Designator",
     "text": "TP3",
-    "x": 34.2244,
-    "y": 10.8009,
+    "x": 33.0244,
+    "y": 3.4009,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5716,8 +5716,8 @@
     "ref": "TP3",
     "key": "Device",
     "text": "5019",
-    "x": 36.4,
-    "y": 9.4,
+    "x": 35.2,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5728,8 +5728,8 @@
     "ref": "TP4",
     "key": "Footprint",
     "text": "CONN-SMD_5019",
-    "x": 26.8,
-    "y": 12.8,
+    "x": 39.8,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5740,8 +5740,8 @@
     "ref": "TP4",
     "key": "Designator",
     "text": "TP4",
-    "x": 24.6244,
-    "y": 14.2009,
+    "x": 37.6244,
+    "y": 3.4009,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5752,8 +5752,8 @@
     "ref": "TP4",
     "key": "Device",
     "text": "5019",
-    "x": 26.8,
-    "y": 12.8,
+    "x": 39.8,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5764,8 +5764,8 @@
     "ref": "TP5",
     "key": "Footprint",
     "text": "CONN-SMD_5019",
-    "x": 31.6,
-    "y": 12.8,
+    "x": 44.4,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5776,8 +5776,8 @@
     "ref": "TP5",
     "key": "Designator",
     "text": "TP5",
-    "x": 29.4244,
-    "y": 14.2009,
+    "x": 42.2244,
+    "y": 3.4009,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5788,8 +5788,8 @@
     "ref": "TP5",
     "key": "Device",
     "text": "5019",
-    "x": 31.6,
-    "y": 12.8,
+    "x": 44.4,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5800,8 +5800,8 @@
     "ref": "TP6",
     "key": "Footprint",
     "text": "CONN-SMD_5019",
-    "x": 36.4,
-    "y": 12.8,
+    "x": 49,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5812,8 +5812,8 @@
     "ref": "TP6",
     "key": "Designator",
     "text": "TP6",
-    "x": 34.2244,
-    "y": 14.2009,
+    "x": 46.8244,
+    "y": 3.4009,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -5824,8 +5824,8 @@
     "ref": "TP6",
     "key": "Device",
     "text": "5019",
-    "x": 36.4,
-    "y": 12.8,
+    "x": 49,
+    "y": 2,
     "fontSize": 1.143,
     "visible": false,
     "layer": 3
@@ -6014,5 +6014,5 @@
   "strings": []
  },
  "logs": [],
- "durationMs": 1025
+ "durationMs": 1032
 }

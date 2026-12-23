@@ -1,0 +1,60 @@
+{
+ "ok": true,
+ "value": {
+  "stage": "done",
+  "ok": true,
+  "wrote": true,
+  "saved": true,
+  "before": {
+   "lines": 0,
+   "vias": 0,
+   "components": 49
+  },
+  "readback": {
+   "plannedLines": 360,
+   "plannedVias": 93,
+   "createdLines": 360,
+   "createdVias": 93,
+   "actualLines": 363,
+   "actualVias": 93,
+   "layers": [
+    "Top Layer",
+    "Bottom Layer"
+   ],
+   "components": 49,
+   "pours": 0
+  },
+  "netLengths": {
+   "USB_DP": 0,
+   "USB_DN": 26.2,
+   "XTAL1": 24.8,
+   "XTAL2": 26.8,
+   "+5V": 134.2,
+   "+3V3": 70
+  },
+  "sampleLine": {
+   "id": "29450a47c93b2a56",
+   "net": "+5V",
+   "layer": 1,
+   "keys": [
+    "async",
+    "primitiveType",
+    "net",
+    "layer",
+    "startX",
+    "startY",
+    "endX",
+    "endY",
+    "lineWidth",
+    "primitiveLock",
+    "primitiveId"
+   ]
+  },
+  "sampleVia": {
+   "id": "f8f0c9a40859ba44",
+   "net": "USB_DN"
+  }
+ },
+ "logs": [],
+ "durationMs": 9744
+}

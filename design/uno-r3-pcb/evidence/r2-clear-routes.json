@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "value": {
+  "before": {
+   "lines": 281,
+   "vias": 67,
+   "arcs": 0
+  },
+  "deleteReturns": {
+   "lines": true,
+   "vias": true
+  },
+  "saved": true,
+  "after": {
+   "lines": 0,
+   "vias": 0,
+   "components": 49
+  }
+ },
+ "logs": [],
+ "durationMs": 4881
+}

@@ -2528,3 +2528,10 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 ### 2026-12-23 L-173 UNO r2紧凑布局副本进度（实际工程尚未改）
 - 按用户目标58×42做`placement-plan-r2.json`：49件按priorityClass/placementOrder排序；板框58×42；四孔(3.2,3.2),(54.8,3.2),(3.2,38.8),(54.8,38.8)；J1/J7居中y21；J2/J4 x17对齐；J5/J3 x40.5/40.6；C10/R3/R4 x9.5；重排所有元件。基于实际footprint silk+pad envelope离线检查gap≥0.30，再实EDA写`design/_tmp/uno-r2/UNO-R3-PCB`（新uuid576b…）并回读；footprint silk audit cross pad0errors、cross silk-silk0errors/min0.2217mm；layout-quality placed：LQ06/07/08/10/11/12全通过，仅余缺丝印labels/refs和GND via（未布线阶段正常）。
 - 布线：自研A* r2试6种顺序，最佳attempt4 33/39非GND网成功，attempt6 33/39但不同失败集；仍未全布通，GND独立via/铺铜/丝印/最终DRC均未做。失败网随顺序变化（USB_DN始终卡J1.B7；VBUS_IN C10.1；CC1等），需继续调布局扇出或rip-up。实际工程仍是旧FAIL279版本，未写r2；不得称完成。
+
+### 2026-12-23 L-174 r2整改进展：38/39非GND布通，USB_DP A6待解，DRC间距干净
+- 子代理均因API配额429中断；留下的route候选经坐标核对为旧板坐标（base5 y35等），已弃用并清掉误写入的r2旧坐标路线；后续由lead接手。
+- 布局继续优化：测试点TP1–6移到板底y2.0（x26,30.6,35.2,39.8,44.4,49.0）释放中部通道；D2移到(15,24)、LED组下移；R3/R4/C10移到(10.5,28.6/26.9/24.9)让出J1右侧USB/CC出线走廊。每步footprint silk audit cross pad/silk 0 errors（min silk-silk0.2217mm）。
+- 路由：route_uno_r2.py在失败时丢弃半成品避免阻塞后续；最佳候选`evidence/r2cc-search-1.json`：360 tracks/93 vias，38/39非GND网连通，仅`USB_DP J1.A6`未连（USB_DN A7/B7在J1出口的竖线/过孔曾阻挡，手动尝试改走底层但仍在A6失败）。已用`28-apply-r2-routes.js`应用该38网候选到r2副本。
+- 原生DRC（正确r2坐标）：`evidence/r2-drc-routed.json` = failed 44：No Connection 43（GND未布 + USB_DP未连）+ Other Spacing otherClearance 1（待诊断，位置1970.538,502.488mil）；无铜间距/线宽大量错误。说明r2布线几何可用，后续补USB_DP、GND独立via/铺铜。
+- 当前实际工程仍是旧板FAIL279，未写回；r2是副本WIP。下一步：解决USB_DP A6（可能需移动/改USB_DN扇出或微调J1旁布局）、GND扇出、铺铜、丝印、全gate。

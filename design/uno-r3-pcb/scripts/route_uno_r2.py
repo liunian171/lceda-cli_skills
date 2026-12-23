@@ -220,6 +220,7 @@ SOURCES={
  'XTAL1':('U1','7'),'XTAL2':('U1','8'),'USB_DP':('U2','5'),'USB_DN':('U2','6'),'RESET':('U1','29'),
  'CC1':('J1','A5'),'CC2':('J1','B5'),'DTR':('U2','13'),'D0':('U1','30'),'D1':('U1','31'),
 }
+if os.environ.get('SOURCE_OVERRIDES'): SOURCES.update(json.loads(os.environ['SOURCE_OVERRIDES']))
 ORDER=['XTAL1','XTAL2','USB_DP','USB_DN','D1','D6','VBUS_IN','CC1','CC2','CH_V3','DTR','RESET','D0','D2','D3','D4','D5','D7','D8','D9','D10','D11','D12','D13','A0','A1','A2','A3','A4','A5','AREF','PWR_LED','TX_LED','RX_LED','D13_LED','VBUS_FUSED','VIN','+3V3','+5V','GND']
 def main():
     global ORDER
@@ -262,8 +263,11 @@ def main():
             trs,vs=path_to_prims(net,w,path,tree); nettr+=trs;
             for (x,y) in vs: netvia.append(dict(net=net,x=x,y=y,hole=DRILL,dia=VIA_D))
             tree.update((L,i,j) for (L,i,j) in path); connected.append(target); remaining.remove(target)
-        tracks.extend(nettr); vias.extend(netvia)
-        stats.append(dict(net=net,pads=len(nps),connected=len(connected),segments=len(nettr),vias=len(netvia),failed=not ok,sec=round(time.time()-ts,1)))
+        if ok:
+            tracks.extend(nettr); vias.extend(netvia)
+        else:
+            print('DISCARD_PARTIAL',net,'segments',len(nettr),'vias',len(netvia))
+        stats.append(dict(net=net,pads=len(nps),connected=len(connected),segments=(len(nettr) if ok else 0),vias=(len(netvia) if ok else 0),failed=not ok,sec=round(time.time()-ts,1)))
         print('NET %-12s pads %2d conn %2d segs %2d vias %2d %s %.1fs'%(net,len(nps),len(connected),len(nettr),len(netvia),'OK' if ok else 'FAIL',time.time()-ts))
     print('TOTAL %.1fs tracks %d vias %d failed %s'%(time.time()-t0,len(tracks),len(vias),failed))
     out=dict(schema='uno-r3-pcb-routing-plan/v1',grid_mm=G,tracks=tracks,vias=vias,stats=stats,failed=failed)

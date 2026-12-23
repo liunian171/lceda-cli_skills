@@ -131,7 +131,7 @@
   {
    "ref": "D2",
    "x": 15,
-   "y": 27.2,
+   "y": 24,
    "rot": 0,
    "role": "USBLC6-2SC6 ESD",
    "priorityClass": "power_protection",
@@ -247,8 +247,8 @@
   },
   {
    "ref": "C10",
-   "x": 9.5,
-   "y": 27.4,
+   "x": 10.5,
+   "y": 24.9,
    "rot": 0,
    "role": "VBUS_IN 去耦100nF",
    "priorityClass": "decoupling",
@@ -338,7 +338,7 @@
   {
    "ref": "R6",
    "x": 11.2,
-   "y": 21.2,
+   "y": 19.2,
    "rot": 0,
    "role": "PWR LED 限流1k",
    "priorityClass": "indicator",
@@ -347,7 +347,7 @@
   {
    "ref": "LED1",
    "x": 15,
-   "y": 21.2,
+   "y": 19.2,
    "rot": 180,
    "role": "PWR 绿色LED",
    "priorityClass": "indicator",
@@ -356,7 +356,7 @@
   {
    "ref": "R7",
    "x": 11.2,
-   "y": 18.6,
+   "y": 16.6,
    "rot": 0,
    "role": "D13 LED 限流1k",
    "priorityClass": "indicator",
@@ -365,7 +365,7 @@
   {
    "ref": "LED2",
    "x": 15,
-   "y": 18.6,
+   "y": 16.6,
    "rot": 180,
    "role": "D13 黄色LED",
    "priorityClass": "indicator",
@@ -374,7 +374,7 @@
   {
    "ref": "R8",
    "x": 11.2,
-   "y": 16,
+   "y": 14,
    "rot": 0,
    "role": "TX LED 限流1k",
    "priorityClass": "indicator",
@@ -383,7 +383,7 @@
   {
    "ref": "LED3",
    "x": 15,
-   "y": 16,
+   "y": 14,
    "rot": 180,
    "role": "TX 绿色LED",
    "priorityClass": "indicator",
@@ -392,7 +392,7 @@
   {
    "ref": "R9",
    "x": 11.2,
-   "y": 13.4,
+   "y": 11.4,
    "rot": 0,
    "role": "RX LED 限流1k",
    "priorityClass": "indicator",
@@ -401,7 +401,7 @@
   {
    "ref": "LED4",
    "x": 15,
-   "y": 13.4,
+   "y": 11.4,
    "rot": 180,
    "role": "RX 绿色LED",
    "priorityClass": "indicator",
@@ -409,8 +409,8 @@
   },
   {
    "ref": "R3",
-   "x": 9.5,
-   "y": 25.2,
+   "x": 10.5,
+   "y": 28.6,
    "rot": 0,
    "role": "CC1 下拉5.1k",
    "priorityClass": "interface_pullup",
@@ -418,8 +418,8 @@
   },
   {
    "ref": "R4",
-   "x": 9.5,
-   "y": 23.2,
+   "x": 10.5,
+   "y": 26.9,
    "rot": 0,
    "role": "CC2 下拉5.1k",
    "priorityClass": "interface_pullup",
@@ -445,8 +445,8 @@
   },
   {
    "ref": "TP1",
-   "x": 26.8,
-   "y": 9.4,
+   "x": 26,
+   "y": 2,
    "rot": 0,
    "role": "TP +5V",
    "priorityClass": "testpoint",
@@ -454,8 +454,8 @@
   },
   {
    "ref": "TP2",
-   "x": 31.6,
-   "y": 9.4,
+   "x": 30.6,
+   "y": 2,
    "rot": 0,
    "role": "TP RESET",
    "priorityClass": "testpoint",
@@ -463,8 +463,8 @@
   },
   {
    "ref": "TP3",
-   "x": 36.4,
-   "y": 9.4,
+   "x": 35.2,
+   "y": 2,
    "rot": 0,
    "role": "TP +3V3",
    "priorityClass": "testpoint",
@@ -472,8 +472,8 @@
   },
   {
    "ref": "TP4",
-   "x": 26.8,
-   "y": 12.8,
+   "x": 39.8,
+   "y": 2,
    "rot": 0,
    "role": "TP D0",
    "priorityClass": "testpoint",
@@ -481,8 +481,8 @@
   },
   {
    "ref": "TP5",
-   "x": 31.6,
-   "y": 12.8,
+   "x": 44.4,
+   "y": 2,
    "rot": 0,
    "role": "TP GND",
    "priorityClass": "testpoint",
@@ -490,8 +490,8 @@
   },
   {
    "ref": "TP6",
-   "x": 36.4,
-   "y": 12.8,
+   "x": 49,
+   "y": 2,
    "rot": 0,
    "role": "TP D1",
    "priorityClass": "testpoint",

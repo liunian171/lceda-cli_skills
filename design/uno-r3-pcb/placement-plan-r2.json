@@ -15,15 +15,20 @@
   "outlineLayer": 11,
   "copperLayers": [
    1,
-   2
+   2,
+   15,
+   16
   ],
   "copperLayerNames": [
    "Top Layer",
-   "Bottom Layer"
+   "Bottom Layer",
+   "Inner1",
+   "Inner2"
   ],
-  "stackupMil": 62.993112,
+  "stackupMil": 66.68046545454546,
   "assyPlan": "top_only",
-  "primarySide": 1
+  "primarySide": 1,
+  "layerCount": 4
  },
  "holes": [
   {

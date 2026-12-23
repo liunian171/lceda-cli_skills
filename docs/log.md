@@ -2540,3 +2540,8 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 尝试手动将USB_DN A7经x12.5底层接B7、USB_DP A6/B6分别via到底层汇到D2，再从底层x12.8→y17→x22.6到U2.5；应用到r2后DRC failed62：新增20个Safe Spacing（与+5V顶线y20.2、CC1/CC2底层、U2.4 CH_V3焊盘冲突）且USB_DP仍NC3；此手动候选弃用。
 - 已恢复r2副本为`r2cc-search-1.json`（360 tracks/93 vias，38/39非GND）并重跑DRC：failed44=No Connection43+Other Spacing1，无大量间距错误。
 - 未完成：USB_DP J1.A6、GND独立via/铺铜、丝印、最终DRC/全gate、写回实际工程。实际工程仍旧68.58×53.34 FAIL279版本。
+
+### 2026-12-23 L-176 按用户要求切换为四层板
+- 用户明确“改用四层板,默认一般是四层板”。在r2副本调用`pcb_Layer.setTheNumberOfCopperLayers(4)`→true并save；重开会话`f5b1a426…`后`getStackup`显示Top/Inner1/Inner2/Bottom四铜层（层ID1,15,16,2；总厚66.68mil，其中内层介质极薄，仅EDA默认四层叠层，不代表板厂叠层签核）。
+- 现有38网Top/Bottom布线保留；新增`route_uno_r2_4l.py`支持层[1,2,16]，全39网从零试路由失败4个(USB_DP J1.A6,DTR C5.1,RESET C5.2,AREF U1.20)，Inner2已被使用25段；仅补USB_DP仍失败J1.A6。尚未完成四层重布/GND/铺铜/丝印/最终gate/写回。
+- 当前r2副本是4层+38/39非GND的WIP；实际工程仍旧两板FAIL279，未写回。

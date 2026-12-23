@@ -441,7 +441,7 @@
   },
   {
    "ref": "R11",
-   "x": 51,
+   "x": 51.75,
    "y": 13.5,
    "rot": 180,
    "role": "A5 上拉4.7k",
@@ -593,5 +593,6 @@
  "routingMethod": {
   "orderSource": "design/_tmp/r2-prio-search-order-7.json",
   "note": "Actual order used by final 39/39 r2-prio-search-7 candidate; DTR completed afterwards via C5.1/U2.13 Inner1 work. Metadata records the real order, it does not claim compliance with the class gate."
- }
+ },
+ "note_r2_fix1": "R11 x 51.0 -> 51.75 to clear DRC otherClearance to U3 (see log L-184); r2 copy layout"
 }

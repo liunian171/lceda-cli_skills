@@ -37,6 +37,7 @@ description: 用嘉立创EDA专业版 CLI/API 进行可核验的硬件工程开�
 5. **做 PCB 时加读**：`docs/pcb-routing-policy.md`、`docs/pcb-domain-guidance.md`、`docs/pcb-silkscreen-and-via-layout.md`、`docs/pcb-placement-rules.md`、`docs/pcb-design-process.md`；当前项目自己的 policy/placement-spec/layer-plan/证据索引。
 6. **任何 PCB 写操作前必读**：`docs/pcb-kickoff-checklist.md`（开画前确认卡）；未完成其中的必问项，不得创建/导入/摆放/布线。
 7. **开工前要求基线与门禁**：`docs/schematic-requirements-summary-template.md`、`docs/pcb-requirements-summary-template.md`、`scripts/audit/pre-design-requirements-gate.py`；开画前见下节「开工前要求基线门禁」。
+8. **丝印分类与对齐（LQ15）**：`docs/pcb-silk-classification-and-alignment.md`；要求概述阶段先列用户交互元件与全部必需丝印，布局阶段按 `silk.classification` 同阶段定稿（LQ13）。
 
 ## 原理图模式
 
@@ -96,7 +97,7 @@ python scripts/design/run_pipeline.py \
    - **K3 电源/保护/热**：输入电压范围、负载电流/同时供电限制、环境温度/热预算、现保护方案是否冻结不改、大电流路径/测试点。PCB阶段不得自行加减保护或换器件。
    - **K4 关键信号/EMI**：USB/时钟/模拟/高速总线的速率、受控阻抗/差分/等长/参考面要求、开关/RF/隔离/EMI限制；未知时明确按低速通用规则并把专项记 OPEN。
    - **K5 交付/验收**：只做 G4a 摆放、DRC0 布线样机，还是完整 release gate+制造包；是否要 Gerber/钻孔/BOM/坐标/3D/丝印图/DFM/热/载流；允许哪些 waiver/OPEN；本轮停止点。
-   - **K6 丝印/位号**：板名版本、脚名、极性、1脚、接口/按键/LED/测试点、供电/下载警告、文字语言；位号默认可见还是批准隐藏并给装配图/BOM/坐标补偿。
+   - **K6 丝印/位号**：板名版本、脚名、极性、1脚、接口/按键/LED/测试点、供电/下载警告、文字语言；位号默认可见还是批准隐藏并给装配图/BOM/坐标补偿。**必须同时列：用户交互元件清单、位号丝印/用户丝印两类、全部必加丝印（IO口/按键/LED/测试点等）、用户丝印统一方向（可与位号不同）、各类字高与元件尺寸匹配、字高上限2.2mm、用户丝印使用面、无空间时是否允许背面补偿（具名）；见 `docs/pcb-silk-classification-and-alignment.md`。**
 4. **提问格式**：先报已确认事实与证据，再将真正未决项一次问完（建议≤5组，每项给至少一个推荐候选、理由和影响，例如“1A 2B … 其余按推荐”）。不要重复问上游已明确的事，也不要逐项审问；但不能因想保持连续执行而省略用户决策。
 5. **未回复前的行为**：**只读可继续，任何 PCB 写操作一律不得执行**，不要静默采用 EDA 默认/AI 偏好/模板值。用户明确说“你来定/按推荐”才可代定；必须记为 **AI决定（非用户确认）**，并保留相应风险 OPEN。
 6. **回答后固化**：将每项写入项目 `pcb-requirements-summary.md`（冻结后的单一事实源；D-xx，来源=用户/上游/AI决定+日期），必要时更新 `pcb-design-brief.md`、policy/placement-plan 依据并追加 `docs/log.md`；然后运行 `python scripts/audit/pre-design-requirements-gate.py --stage pcb --file design/<project>/pcb-requirements-summary.md` 必须 ok:true，才能开始 G4a。布线中若出现需改板框/层数/叠层/装配面/保护的新选择，回本门补问并升 requirements summary 版本。

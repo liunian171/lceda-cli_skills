@@ -1,0 +1,70 @@
+{
+  "schema": "lceda-pcb-release-gate-v1",
+  "ok": false,
+  "verdict": "FAIL",
+  "failedChecks": [
+    "layoutQualityChecks"
+  ],
+  "snapshotChecks": "RAN",
+  "layoutQualityChecks": "RAN",
+  "missingChecks": [],
+  "releaseReady": false,
+  "checks": [
+    {
+      "name": "policy",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-candidate10-release-gate-expanded.policy.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "geometry",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-candidate10-release-gate-expanded.geometry.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "viaPlacement",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-candidate10-release-gate-expanded.gnd-via.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "referenceSilk",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-candidate10-release-gate-expanded.reference-silk.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "padAxisAdvisory",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-candidate10-release-gate-expanded.pad-axis.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "layoutQualityChecks",
+      "ok": false,
+      "returncode": 1,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-candidate10-release-gate-expanded.layout-quality.json",
+      "verdict": "FAIL",
+      "errors": 283,
+      "stderr": ""
+    }
+  ],
+  "scope": "offline generic policy/style + layout/silk usability gate; native DRC must be in geometry.drc and passed; not DFM/current/thermal/SI/3D/manufacturing signoff; release PASS requires --snapshot AND --layout-spec",
+  "note": "referenceSilk/padAxisAdvisory may be warnings-only; their report ok semantics apply. Policy, geometry, layoutQualityChecks are hard. PARTIAL is development-only and is not release-ready."
+}

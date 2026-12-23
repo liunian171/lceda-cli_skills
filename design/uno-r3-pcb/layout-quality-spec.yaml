@@ -9,6 +9,280 @@ silk:
   minFontMm: 1.0
   refMaxDistanceMm: 3.0
   functionalLabelMaxDistanceMm: 3.0
+  maxFontMm: 2.2
+  alignmentTolMm: 0.12
+  interactionComponents:
+  - J1
+  - J2
+  - J3
+  - J4
+  - J5
+  - J6
+  - J7
+  - SW1
+  - LED1
+  - LED2
+  - LED3
+  - LED4
+  - TP1
+  - TP2
+  - TP3
+  - TP4
+  - TP5
+  - TP6
+  classification:
+    reference:
+      directionDeg: 0
+      fontSizeMm: 1.0
+      alignmentTolMm: 0.12
+      backsideAllowedRefs: []
+    user:
+      side: top
+      directionDeg: 90
+      classes:
+        header_pin:
+          fontSizeMm: 1.6
+          refs:
+          - J2
+          - J3
+          - J4
+          - J5
+          - J6
+          - J7
+          rationale: 排针/排母钻孔半径1.6mm → 用户丝印字高1.6mm
+        indicator:
+          fontSizeMm: 1.0
+          refs:
+          - LED1
+          - LED2
+          - LED3
+          - LED4
+          rationale: LED封装高0.8mm/长1.6mm，取可读下限1.0mm且≤2.2mm上限
+        button:
+          fontSizeMm: 1.6
+          refs:
+          - SW1
+          rationale: 按键本体4.45mm宽，取1.6mm与排针一致
+        test_point:
+          fontSizeMm: 1.6
+          refs:
+          - TP1
+          - TP2
+          - TP3
+          - TP4
+          - TP5
+          - TP6
+          rationale: 测试焊盘2mm宽，取1.6mm
+        usb:
+          fontSizeMm: 1.6
+          refs:
+          - J1
+          rationale: USB连接器外壳6.21×9.64mm，取1.6mm
+      entries:
+      - ref: J2
+        pin: '1'
+        text: NC
+        cls: header_pin
+      - ref: J2
+        pin: '2'
+        text: +5V
+        cls: header_pin
+      - ref: J2
+        pin: '3'
+        text: RST
+        cls: header_pin
+      - ref: J2
+        pin: '4'
+        text: 3V3
+        cls: header_pin
+      - ref: J2
+        pin: '5'
+        text: +5V
+        cls: header_pin
+      - ref: J2
+        pin: '6'
+        text: GND
+        cls: header_pin
+      - ref: J2
+        pin: '7'
+        text: GND
+        cls: header_pin
+      - ref: J2
+        pin: '8'
+        text: VIN
+        cls: header_pin
+      - ref: J3
+        pin: '1'
+        text: A0
+        cls: header_pin
+      - ref: J3
+        pin: '2'
+        text: A1
+        cls: header_pin
+      - ref: J3
+        pin: '3'
+        text: A2
+        cls: header_pin
+      - ref: J3
+        pin: '4'
+        text: A3
+        cls: header_pin
+      - ref: J3
+        pin: '5'
+        text: A4
+        cls: header_pin
+      - ref: J3
+        pin: '6'
+        text: A5
+        cls: header_pin
+      - ref: J4
+        pin: '1'
+        text: D0
+        cls: header_pin
+      - ref: J4
+        pin: '2'
+        text: D1
+        cls: header_pin
+      - ref: J4
+        pin: '3'
+        text: D2
+        cls: header_pin
+      - ref: J4
+        pin: '4'
+        text: D3
+        cls: header_pin
+      - ref: J4
+        pin: '5'
+        text: D4
+        cls: header_pin
+      - ref: J4
+        pin: '6'
+        text: D5
+        cls: header_pin
+      - ref: J4
+        pin: '7'
+        text: D6
+        cls: header_pin
+      - ref: J4
+        pin: '8'
+        text: D7
+        cls: header_pin
+      - ref: J5
+        pin: '1'
+        text: D8
+        cls: header_pin
+      - ref: J5
+        pin: '2'
+        text: D9
+        cls: header_pin
+      - ref: J5
+        pin: '3'
+        text: D10
+        cls: header_pin
+      - ref: J5
+        pin: '4'
+        text: D11
+        cls: header_pin
+      - ref: J5
+        pin: '5'
+        text: D12
+        cls: header_pin
+      - ref: J5
+        pin: '6'
+        text: D13
+        cls: header_pin
+      - ref: J5
+        pin: '7'
+        text: GND
+        cls: header_pin
+      - ref: J5
+        pin: '8'
+        text: AREF
+        cls: header_pin
+      - ref: J5
+        pin: '9'
+        text: A4
+        cls: header_pin
+      - ref: J5
+        pin: '10'
+        text: A5
+        cls: header_pin
+      - ref: J6
+        pin: '1'
+        text: D12
+        cls: header_pin
+      - ref: J6
+        pin: '2'
+        text: +5V
+        cls: header_pin
+      - ref: J6
+        pin: '3'
+        text: D13
+        cls: header_pin
+      - ref: J6
+        pin: '4'
+        text: D11
+        cls: header_pin
+      - ref: J6
+        pin: '5'
+        text: RST
+        cls: header_pin
+      - ref: J6
+        pin: '6'
+        text: GND
+        cls: header_pin
+      - ref: J7
+        pin: '1'
+        text: GND
+        cls: header_pin
+      - ref: J7
+        pin: '2'
+        text: +5V
+        cls: header_pin
+      - ref: J7
+        pin: '3'
+        text: A5
+        cls: header_pin
+      - ref: J7
+        pin: '4'
+        text: A4
+        cls: header_pin
+      - ref: LED1
+        text: PWR
+        cls: indicator
+      - ref: LED2
+        text: D13
+        cls: indicator
+      - ref: LED3
+        text: TX
+        cls: indicator
+      - ref: LED4
+        text: RX
+        cls: indicator
+      - ref: SW1
+        text: RESET
+        cls: button
+      - ref: TP1
+        text: +5V
+        cls: test_point
+      - ref: TP2
+        text: RESET
+        cls: test_point
+      - ref: TP3
+        text: +3V3
+        cls: test_point
+      - ref: TP4
+        text: D0
+        cls: test_point
+      - ref: TP5
+        text: GND
+        cls: test_point
+      - ref: TP6
+        text: D1
+        cls: test_point
+      - ref: J1
+        text: USB
+        cls: usb
 mechanical:
   holeEdgeDistanceToleranceMm: 0.05
 gndViaPolicy:
@@ -30,6 +304,20 @@ alignmentGroups:
   - C10
   axis: x
   toleranceMm: 0.05
+- id: top_header_row_j2_j3
+  refs:
+  - J2
+  - J3
+  axis: y
+  toleranceMm: 0.05
+  note: mixed pin-count headers on the same board-edge row must share center y; LQ11 only covers equal pin counts
+- id: bottom_header_row_j4_j5
+  refs:
+  - J4
+  - J5
+  axis: y
+  toleranceMm: 0.05
+  note: mixed pin-count headers on the same board-edge row must share center y; LQ11 only covers equal pin counts
 headerAlignmentGroups:
 - id: eight_pin_headers
   refs:

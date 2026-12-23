@@ -187,7 +187,10 @@ def audit(geo, snap, plan, spec, fp_report):
         env = comp_env(c)
         cands = [s for s in strings if s.get("text") == ref]
         same = [s for s in cands if s.get("layer") == want_layer]
+        _back_allowed_for_ref = set(((((spec.get('silk') or {}).get('classification') or {}).get('reference') or {}).get('backsideAllowedRefs') or []))
         if not same:
+            if cands and ref in _back_allowed_for_ref:
+                continue  # explicitly allowed backside compensation; LQ15 validates projected position
             if cands:
                 err("LQ05_REFERENCE_WRONG_SIDE", f"{ref} reference is only on layers {sorted(set(s.get('layer') for s in cands))}; component is mounted {side} (needs layer {want_layer})", ref=ref, componentSide=side, foundLayers=sorted(set(s.get("layer") for s in cands)))
             else:
@@ -407,6 +410,126 @@ def audit(geo, snap, plan, spec, fp_report):
                         err('LQ14_ROUTING_PRIORITY_INVERSION', f'{n}({cls}) at routingOrder {idx[n]} is routed after higher-priority class {prev_row[0]}({prev_row[1]})', net=n, priorityClass=cls, orderIndex=idx[n], previousNet=prev_row[0], previousPriorityClass=prev_row[1])
                     else:
                         prev = ci; prev_row = (n, cls)
+
+    # 15+: silk classification / alignment / footprint-silk clearance / user-silk requirements.
+    sc = silk_cfg.get("classification") or {}
+    if sc:
+        ref_cfg = sc.get("reference") or {}
+        user_cfg = sc.get("user") or {}
+        al_tol = float(silk_cfg.get("alignmentTolMm", 0.12))
+        max_fs = silk_cfg.get("maxFontMm")
+        if max_fs is not None:
+            for s0 in strings:
+                if s0.get("layer") in (layer_top, layer_bottom) and float(s0.get("fontSize", 0) or 0) > float(max_fs) + 1e-6:
+                    err("LQ15_SILK_FONT_ABOVE_MAX", f"'{s0.get('text')}' font {s0.get('fontSize')}mm > project max {max_fs}mm", text=s0.get("text"), fontSizeMm=s0.get("fontSize"), maxMm=float(max_fs))
+        # board silk text ink must not overlap any component footprint silk stroke.
+        fsegs = (fp_report or {}).get("silkSegments") or []
+        def _seg_bbox_hit(ax, ay, bx, by, wdt, box):
+            sb = [min(ax, bx) - wdt / 2.0, min(ay, by) - wdt / 2.0, max(ax, bx) + wdt / 2.0, max(ay, by) + wdt / 2.0]
+            if bbox_distance(box, sb) > 1e-9: return False
+            n = max(1, int(math.hypot(bx - ax, by - ay) / 0.05))
+            for k in range(n + 1):
+                t = k / n
+                if point_bbox_distance((ax + (bx - ax) * t, ay + (by - ay) * t), box) <= wdt / 2.0 + 1e-6: return True
+            return False
+        for s0 in strings:
+            if s0.get("layer") != layer_top: continue
+            b = text_bbox(s0)
+            for seg in fsegs:
+                a, c2 = seg.get("a") or [0, 0], seg.get("b") or [0, 0]
+                if _seg_bbox_hit(float(a[0]), float(a[1]), float(c2[0]), float(c2[1]), float(seg.get("w", 0.2) or 0.2), b):
+                    err("LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK", f"board silk '{s0.get('text')}' ink overlaps footprint silk stroke of {seg.get('ref')}", text=s0.get("text"), ref=seg.get("ref"), prim=seg.get("prim"))
+                    break
+        # reference-designator class: one visible same-side reference per component, centered/aligned to its component.
+        if ref_cfg:
+            rtol = float(ref_cfg.get("alignmentTolMm", al_tol))
+            want_deg = float(ref_cfg.get("directionDeg", 0) or 0) % 360
+            want_fs = ref_cfg.get("fontSizeMm")
+            back_allowed = set(ref_cfg.get("backsideAllowedRefs") or [])
+            for ref, c in sorted(comps.items()):
+                clayer = int(c.get("layer", 1) or 1)
+                want_layer = layer_top if clayer == 1 else layer_bottom
+                same = [s0 for s0 in strings if s0.get("text") == ref and s0.get("layer") == want_layer]
+                if not same: continue  # LQ05 covers missing/wrong side (unless explicitly backside-allowed)
+                s0 = min(same, key=lambda z: bbox_distance(text_bbox(z), comp_env(c)))
+                bc = bbox_center(text_bbox(s0)); cc = comp_center(c)
+                dx = abs(bc[0] - cc[0]); dy = abs(bc[1] - cc[1])
+                if min(dx, dy) > rtol + 1e-9:
+                    err("LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED", f"{ref} reference bbox center ({bc[0]:.2f},{bc[1]:.2f}) is not on the component center x/y lines (dx={dx:.3f}, dy={dy:.3f}, tol={rtol})", ref=ref, dxMm=round(dx, 4), dyMm=round(dy, 4), toleranceMm=rtol)
+                rot = float(s0.get("rotation", 0) or 0) % 360
+                if abs(((rot - want_deg + 180) % 360) - 180) > 0.5:
+                    err("LQ15_REFERENCE_SILK_DIRECTION_INCONSISTENT", f"{ref} reference rotation {rot} differs from reference-class direction {want_deg}", ref=ref, rotationDeg=rot, expectedDeg=want_deg)
+                if want_fs is not None and abs(float(s0.get("fontSize", 0) or 0) - float(want_fs)) > 0.051:
+                    err("LQ15_REFERENCE_SILK_FONT_SIZE_MISMATCH", f"{ref} reference font {s0.get('fontSize')}mm != reference-class {want_fs}mm", ref=ref, fontSizeMm=s0.get("fontSize"), expectedMm=float(want_fs))
+            # explicit backside compensation (only if allowed by spec) must still be projected at the component.
+            for ref in sorted(back_allowed):
+                c = comps.get(ref)
+                if not c: continue
+                clayer = int(c.get("layer", 1) or 1)
+                want_layer = layer_top if clayer == 1 else layer_bottom
+                same = [s0 for s0 in strings if s0.get("text") == ref and s0.get("layer") == want_layer]
+                if same: continue
+                other = [s0 for s0 in strings if s0.get("text") == ref and s0.get("layer") != want_layer]
+                if not other: continue  # missing handled by LQ05
+                s0 = min(other, key=lambda z: bbox_distance(text_bbox(z), comp_env(c)))
+                bc = bbox_center(text_bbox(s0)); cc = comp_center(c)
+                dx = abs(bc[0] - cc[0]); dy = abs(bc[1] - cc[1]); dy_mir = abs((H - bc[1]) - cc[1])
+                if dx > rtol + 1e-9 or (dy > rtol + 1e-9 and dy_mir > rtol + 1e-9):
+                    err("LQ15_REFERENCE_BACKSIDE_NOT_AT_COMPONENT", f"{ref} backside reference is not at the corresponding component position (dx={dx:.3f}, dy={dy:.3f})", ref=ref, dxMm=round(dx, 4), dyMm=round(dy, 4), toleranceMm=rtol)
+        # user-facing silk: every listed string present on the use side, same direction, class font size, aligned/centered to target pad/component.
+        if user_cfg:
+            utol = float(user_cfg.get("alignmentTolMm", al_tol))
+            use_side = user_cfg.get("side", "top")
+            use_layer = layer_top if use_side == "top" else layer_bottom
+            dir_deg = float(user_cfg.get("directionDeg", 0) or 0) % 360
+            classes = user_cfg.get("classes") or {}
+            entries = user_cfg.get("entries") or []
+            for it in entries:
+                ref = it.get("ref"); text = it.get("text"); cls = it.get("cls"); pin = it.get("pin")
+                c = comps.get(ref, {})
+                target = None
+                if pin is not None:
+                    for p in c.get("pads", []):
+                        if str(p.get("n")) == str(pin): target = p.get("bbox"); break
+                if target is None: target = comp_env(c)
+                allc = [s0 for s0 in strings if s0.get("text") == text]
+                samec = [s0 for s0 in allc if s0.get("layer") == use_layer]
+                if not samec:
+                    code = "LQ15_USER_SILK_WRONG_SIDE" if allc else "LQ15_USER_SILK_MISSING"
+                    err(code, f"user silk {ref}" + (f".{pin}" if pin is not None else "") + f" '{text}' is missing on {use_side} use side", ref=ref, pin=pin, text=text)
+                    continue
+                s0 = min(samec, key=lambda z: bbox_distance(text_bbox(z), target)) if target else samec[0]
+                if target:
+                    bd = bbox_distance(text_bbox(s0), target)
+                    if bd > label_max + 1e-6:
+                        err("LQ15_USER_SILK_NOT_NEAR_TARGET", f"user silk {ref} '{text}' is {bd:.3f}mm from its target > {label_max}mm", ref=ref, pin=pin, text=text, distanceMm=round(bd, 4))
+                    tc = bbox_center(target); bc = bbox_center(text_bbox(s0))
+                    dx = abs(bc[0] - tc[0]); dy = abs(bc[1] - tc[1])
+                    if min(dx, dy) > utol + 1e-9:
+                        err("LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED", f"user silk {ref} '{text}' is not aligned/centered on its {'pad' if pin is not None else 'component'} center x or y axis (dx={dx:.3f}, dy={dy:.3f}, tol={utol})", ref=ref, pin=pin, text=text, dxMm=round(dx, 4), dyMm=round(dy, 4), toleranceMm=utol)
+                rot = float(s0.get("rotation", 0) or 0) % 360
+                if abs(((rot - dir_deg + 180) % 360) - 180) > 0.5:
+                    err("LQ15_USER_SILK_DIRECTION_INCONSISTENT", f"user silk {ref} '{text}' rotation {rot} differs from uniform user-silk direction {dir_deg}", ref=ref, text=text, rotationDeg=rot, expectedDeg=dir_deg)
+                exp_fs = (classes.get(cls) or {}).get("fontSizeMm")
+                if exp_fs is not None and abs(float(s0.get("fontSize", 0) or 0) - float(exp_fs)) > 0.051:
+                    err("LQ15_USER_SILK_FONT_SIZE_MISMATCH", f"user silk {ref} '{text}' font {s0.get('fontSize')}mm != class {cls} expected {exp_fs}mm", ref=ref, text=text, cls=cls, fontSizeMm=s0.get("fontSize"), expectedMm=float(exp_fs))
+            # every interaction component must be listed and covered by at least one user-facing silk entry.
+            listed = set(silk_cfg.get("interactionComponents") or [])
+            for ref in silk_cfg.get("interactionComponents") or []:
+                if ref not in comps: err("LQ15_INTERACTION_COMPONENT_MISSING", f"interaction component {ref} not in snapshot", ref=ref)
+                elif not any(e.get("ref") == ref for e in entries):
+                    err("LQ15_INTERACTION_COMPONENT_NO_USER_SILK", f"interaction component {ref} has no required user-facing silk entry", ref=ref)
+            covered = {e.get("ref") for e in entries if e.get("ref") in listed}
+            for ref in sorted(covered):
+                if ref not in listed: err("LQ15_USER_SILK_REF_NOT_DECLARED_INTERACTION", f"user silk entry ref {ref} is not listed in silk.interactionComponents", ref=ref)
+        # every board-level top string must be classified as a component reference or a declared user-silk entry.
+        if sc:
+            utexts = {e.get("text") for e in ((user_cfg.get("entries") or []) if user_cfg else [])}
+            for s0 in strings:
+                if s0.get("layer") != layer_top: continue
+                t = str(s0.get("text", ""))
+                if t in comps or t in utexts: continue
+                err("LQ15_SILK_STRING_UNCLASSIFIED", f"board silk string '{t}' is neither a component reference nor a declared user-facing silk entry", text=t)
 
     from collections import Counter
     codes = Counter(e["code"] for e in errors)

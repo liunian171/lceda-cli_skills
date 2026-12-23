@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "scope": "advisory circle-to-AABB same-net pad proximity; not DRC/DFM signoff",
+  "net": "GND",
+  "parameters": {
+    "contact_tolerance_mm": 0.03,
+    "unreferenced_via_warn_distance_mm": 0.15
+  },
+  "rule": "same-net via placement preference: pad-outside tangent > small edge overlap for connectivity > inside pad with named waiver",
+  "process_caveat": "inside-pad waiver is an adjacency/no-room acceptance only; it is not via-in-pad process approval and cannot override project via_in_pad forbid/filled_only/restricted rules",
+  "errors": [],
+  "warnings": [],
+  "infos": [],
+  "vias": []
+}

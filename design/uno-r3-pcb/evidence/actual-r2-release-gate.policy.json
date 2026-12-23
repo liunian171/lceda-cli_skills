@@ -1,0 +1,1329 @@
+{
+ "schema": "lceda-pcb-routing-policy-audit-v1",
+ "ok": false,
+ "verdict": "FAIL",
+ "policy": {
+  "name": "uno-r3-pcb-2l-v0.3",
+  "schema": "lceda-pcb-routing-policy-v1",
+  "scope": "project"
+ },
+ "counts": {
+  "errors": 61,
+  "warnings": 0,
+  "infos": 0,
+  "waived": 0,
+  "errors_by_code": {
+   "ROUTE_LAYER_NOT_ALLOWED": 58,
+   "ROUTE_GROUND_STITCHING_BELOW_MIN": 1,
+   "DRC_VIOLATIONS": 1,
+   "ROUTE_LENGTH_GROUP_SKEW_EXCEEDED": 1
+  },
+  "warnings_by_code": {}
+ },
+ "summary": {
+  "netsRouted": 39,
+  "netRules": 40,
+  "lines": 290,
+  "arcs": 0,
+  "vias": 62,
+  "pours": 0,
+  "pads": 192,
+  "bottomComponentRefs": [],
+  "viaInPad": 0,
+  "teardrops": 0,
+  "coincidentViaGroups": 0,
+  "coincidentViaExcess": 0,
+  "overlappingViaHoles": 0,
+  "drcState": "failed",
+  "stackupTotalMm": 1.6937,
+  "testPointsMissing": []
+ },
+ "errors": [
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "USB_DN: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "USB_DN",
+    "layer": 16,
+    "id": "acc736844ddc0642"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "USB_DN: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "USB_DN",
+    "layer": 16,
+    "id": "4c9eb6cfc05d04de"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "VBUS_IN: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "VBUS_IN",
+    "layer": 16,
+    "id": "79ac6e2390851983"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "VBUS_IN: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "VBUS_IN",
+    "layer": 16,
+    "id": "95758e7c479b77f6"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "VBUS_IN: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "VBUS_IN",
+    "layer": 16,
+    "id": "d4184f76b60f56f5"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "VBUS_IN: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "VBUS_IN",
+    "layer": 16,
+    "id": "308a2818d9c7ae00"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "VBUS_IN: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "VBUS_IN",
+    "layer": 16,
+    "id": "3cec9d1788f6ed05"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "VBUS_IN: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "VBUS_IN",
+    "layer": 16,
+    "id": "de8c0aa2988837a4"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "CH_V3: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "CH_V3",
+    "layer": 16,
+    "id": "f6db15e37a133767"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D11: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D11",
+    "layer": 16,
+    "id": "0e37904c79ef99b3"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D11: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D11",
+    "layer": 16,
+    "id": "38dfe33fdf9f1e4e"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D11: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D11",
+    "layer": 16,
+    "id": "3fc5216762e107dd"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "A4: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "A4",
+    "layer": 16,
+    "id": "09b4ad1d05058362"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "A4: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "A4",
+    "layer": 16,
+    "id": "a48a9252cb902f93"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "A4: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "A4",
+    "layer": 16,
+    "id": "83fcac3be18aa4d5"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D0: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D0",
+    "layer": 16,
+    "id": "860da2395947ba97"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "XTAL2: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "XTAL2",
+    "layer": 15,
+    "id": "ba67ee1364afa38a"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "XTAL2: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "XTAL2",
+    "layer": 15,
+    "id": "dae2aaceb48ec7c7"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "XTAL2: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "XTAL2",
+    "layer": 15,
+    "id": "5faaa1fbbfa8b6aa"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "XTAL2: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "XTAL2",
+    "layer": 15,
+    "id": "b31057addb8cfd52"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "RESET: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "RESET",
+    "layer": 16,
+    "id": "72349859295e1716"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "A5: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "A5",
+    "layer": 15,
+    "id": "6480e19fc2170094"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "A5: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "A5",
+    "layer": 15,
+    "id": "2db7766aef44325e"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "A5: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "A5",
+    "layer": 15,
+    "id": "deb21be61dfc79d6"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D3: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D3",
+    "layer": 15,
+    "id": "1d93127f8ce763a2"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D3: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D3",
+    "layer": 15,
+    "id": "ead43ea0db91cc83"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D2: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D2",
+    "layer": 16,
+    "id": "3c658798946922e5"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D2: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D2",
+    "layer": 16,
+    "id": "e548178b29b94111"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D2: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D2",
+    "layer": 16,
+    "id": "6f786167e4f79d22"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D2: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D2",
+    "layer": 16,
+    "id": "6303ec41ff4a433b"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D2: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D2",
+    "layer": 16,
+    "id": "20fac2db0c00ef82"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D7: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D7",
+    "layer": 15,
+    "id": "1eb480b3f73ce3ed"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D7: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D7",
+    "layer": 15,
+    "id": "44cccfe312b78c34"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D13: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D13",
+    "layer": 15,
+    "id": "7fef24e391a510ad"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D13: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D13",
+    "layer": 15,
+    "id": "abc73b4a9eb1c6b2"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D13: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D13",
+    "layer": 15,
+    "id": "e7981ae31d5ce3e7"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D13: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D13",
+    "layer": 15,
+    "id": "92b73a6582c9a045"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D13: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D13",
+    "layer": 15,
+    "id": "eaaeba758cf312f4"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D13: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D13",
+    "layer": 15,
+    "id": "9c477ca8d03d86c5"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "D13: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "D13",
+    "layer": 15,
+    "id": "9c103042f96a3e71"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+5V: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+5V",
+    "layer": 16,
+    "id": "0009070b6f09d16b"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+5V: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+5V",
+    "layer": 16,
+    "id": "a73511b82e990594"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+5V: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+5V",
+    "layer": 16,
+    "id": "aa2f2ba400bea945"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+5V: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+5V",
+    "layer": 16,
+    "id": "0214db1b6519693d"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+5V: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+5V",
+    "layer": 16,
+    "id": "ab528c29eb2fc26e"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+5V: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+5V",
+    "layer": 16,
+    "id": "e62a5e97df57cae1"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+5V: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+5V",
+    "layer": 16,
+    "id": "1a87e57b1d30a903"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+5V: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+5V",
+    "layer": 16,
+    "id": "c5066c648b6f838d"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+5V: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+5V",
+    "layer": 16,
+    "id": "bca0c718525b0c6a"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+3V3: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+3V3",
+    "layer": 15,
+    "id": "8894f51b86a44b8a"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+3V3: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+3V3",
+    "layer": 16,
+    "id": "01497a1a69a1130e"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+3V3: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+3V3",
+    "layer": 16,
+    "id": "d6286894873e7353"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+3V3: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+3V3",
+    "layer": 16,
+    "id": "c5842caaf1251ec0"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "+3V3: line layer 16 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "+3V3",
+    "layer": 16,
+    "id": "556513829cc0283c"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "DTR: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "DTR",
+    "layer": 15,
+    "id": "de64165b14a88a39"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "DTR: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "DTR",
+    "layer": 15,
+    "id": "ea71c16dac9236ac"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "DTR: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "DTR",
+    "layer": 15,
+    "id": "1a7a1a2fc2238ce0"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LAYER_NOT_ALLOWED",
+   "msg": "DTR: line layer 15 not in allowed layers [1, 2]",
+   "detail": {
+    "net": "DTR",
+    "layer": 15,
+    "id": "e5d52b3cad00ece7"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_GROUND_STITCHING_BELOW_MIN",
+   "msg": "GND: 0 vias < required 10",
+   "detail": {
+    "net": "GND",
+    "vias": 0,
+    "minVias": 10
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "DRC_VIOLATIONS",
+   "msg": "native DRC not passed (40 violation(s))",
+   "detail": {
+    "count": 40,
+    "byType": {
+     "unknown": 40
+    },
+    "state": "failed"
+   }
+  },
+  {
+   "severity": "ERROR",
+   "code": "ROUTE_LENGTH_GROUP_SKEW_EXCEEDED",
+   "msg": "length group USB_FS: spread 8.400mm > tolerance 5.0mm",
+   "detail": {
+    "nets": [
+     "USB_DP",
+     "USB_DN"
+    ],
+    "toleranceMm": 5.0,
+    "lengthsMm": {
+     "USB_DP": 34.0,
+     "USB_DN": 42.4
+    },
+    "minMm": 34.0,
+    "maxMm": 42.4,
+    "spreadMm": 8.4,
+    "ok": false
+   }
+  }
+ ],
+ "warnings": [],
+ "infos": [],
+ "waived": [],
+ "nets": {
+  "+3V3": {
+   "class": "power_3v3",
+   "lines": 13,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "15",
+    "16"
+   ],
+   "widthsMm": [
+    0.3
+   ],
+   "lineLengthMm": 72.2,
+   "copperLengthMm": 72.2,
+   "filledPourLayers": []
+  },
+  "+5V": {
+   "class": "power_rail",
+   "lines": 68,
+   "arcs": 0,
+   "vias": 15,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.4
+   ],
+   "lineLengthMm": 147.4,
+   "copperLengthMm": 147.4,
+   "filledPourLayers": []
+  },
+  "A0": {
+   "class": "analog",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 15.4,
+   "copperLengthMm": 15.4,
+   "filledPourLayers": []
+  },
+  "A1": {
+   "class": "analog",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 11.8,
+   "copperLengthMm": 11.8,
+   "filledPourLayers": []
+  },
+  "A2": {
+   "class": "analog",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 9.2,
+   "copperLengthMm": 9.2,
+   "filledPourLayers": []
+  },
+  "A3": {
+   "class": "analog",
+   "lines": 5,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 8.6,
+   "copperLengthMm": 8.6,
+   "filledPourLayers": []
+  },
+  "A4": {
+   "class": "analog",
+   "lines": 11,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 45.4,
+   "copperLengthMm": 45.4,
+   "filledPourLayers": []
+  },
+  "A5": {
+   "class": "analog",
+   "lines": 10,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "15"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 46.6,
+   "copperLengthMm": 46.6,
+   "filledPourLayers": []
+  },
+  "AREF": {
+   "class": "analog",
+   "lines": 8,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 35.0,
+   "copperLengthMm": 35.0,
+   "filledPourLayers": []
+  },
+  "CC1": {
+   "class": "led",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 8.2,
+   "copperLengthMm": 8.2,
+   "filledPourLayers": []
+  },
+  "CC2": {
+   "class": "led",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 9.8,
+   "copperLengthMm": 9.8,
+   "filledPourLayers": []
+  },
+  "CH_V3": {
+   "class": "power_3v3",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.3
+   ],
+   "lineLengthMm": 11.4,
+   "copperLengthMm": 11.4,
+   "filledPourLayers": []
+  },
+  "D0": {
+   "class": "gpio",
+   "lines": 12,
+   "arcs": 0,
+   "vias": 4,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 68.8,
+   "copperLengthMm": 68.8,
+   "filledPourLayers": []
+  },
+  "D1": {
+   "class": "gpio",
+   "lines": 12,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 75.0,
+   "copperLengthMm": 75.0,
+   "filledPourLayers": []
+  },
+  "D10": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 13.8,
+   "copperLengthMm": 13.8,
+   "filledPourLayers": []
+  },
+  "D11": {
+   "class": "gpio",
+   "lines": 6,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 23.2,
+   "copperLengthMm": 23.2,
+   "filledPourLayers": []
+  },
+  "D12": {
+   "class": "gpio",
+   "lines": 4,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 17.0,
+   "copperLengthMm": 17.0,
+   "filledPourLayers": []
+  },
+  "D13": {
+   "class": "gpio",
+   "lines": 10,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "15"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 52.8,
+   "copperLengthMm": 52.8,
+   "filledPourLayers": []
+  },
+  "D13_LED": {
+   "class": "led",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 1.8,
+   "copperLengthMm": 1.8,
+   "filledPourLayers": []
+  },
+  "D2": {
+   "class": "gpio",
+   "lines": 6,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 39.8,
+   "copperLengthMm": 39.8,
+   "filledPourLayers": []
+  },
+  "D3": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "15"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 36.0,
+   "copperLengthMm": 36.0,
+   "filledPourLayers": []
+  },
+  "D4": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 33.2,
+   "copperLengthMm": 33.2,
+   "filledPourLayers": []
+  },
+  "D5": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 23.4,
+   "copperLengthMm": 23.4,
+   "filledPourLayers": []
+  },
+  "D6": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "2"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 21.6,
+   "copperLengthMm": 21.6,
+   "filledPourLayers": []
+  },
+  "D7": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 1,
+   "layers": [
+    "1",
+    "15"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 19.8,
+   "copperLengthMm": 19.8,
+   "filledPourLayers": []
+  },
+  "D8": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 16.8,
+   "copperLengthMm": 16.8,
+   "filledPourLayers": []
+  },
+  "D9": {
+   "class": "gpio",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 15.4,
+   "copperLengthMm": 15.4,
+   "filledPourLayers": []
+  },
+  "DTR": {
+   "class": "reset",
+   "lines": 6,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "15"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 6.59,
+   "copperLengthMm": 6.59,
+   "filledPourLayers": []
+  },
+  "PWR_LED": {
+   "class": "led",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 1.8,
+   "copperLengthMm": 1.8,
+   "filledPourLayers": []
+  },
+  "RESET": {
+   "class": "reset",
+   "lines": 22,
+   "arcs": 0,
+   "vias": 5,
+   "layers": [
+    "1",
+    "2",
+    "16"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 83.0,
+   "copperLengthMm": 83.0,
+   "filledPourLayers": []
+  },
+  "RX_LED": {
+   "class": "led",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 1.8,
+   "copperLengthMm": 1.8,
+   "filledPourLayers": []
+  },
+  "TX_LED": {
+   "class": "led",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 1.8,
+   "copperLengthMm": 1.8,
+   "filledPourLayers": []
+  },
+  "USB_DN": {
+   "class": "usb_fs_diff",
+   "lines": 12,
+   "arcs": 0,
+   "vias": 2,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 42.4,
+   "copperLengthMm": 42.4,
+   "filledPourLayers": []
+  },
+  "USB_DP": {
+   "class": "usb_fs_diff",
+   "lines": 8,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.2
+   ],
+   "lineLengthMm": 34.0,
+   "copperLengthMm": 34.0,
+   "filledPourLayers": []
+  },
+  "VBUS_FUSED": {
+   "class": "power_entry",
+   "lines": 1,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.4
+   ],
+   "lineLengthMm": 2.4,
+   "copperLengthMm": 2.4,
+   "filledPourLayers": []
+  },
+  "VBUS_IN": {
+   "class": "power_entry",
+   "lines": 11,
+   "arcs": 0,
+   "vias": 5,
+   "layers": [
+    "1",
+    "16"
+   ],
+   "widthsMm": [
+    0.4
+   ],
+   "lineLengthMm": 23.2,
+   "copperLengthMm": 23.2,
+   "filledPourLayers": []
+  },
+  "VIN": {
+   "class": "power_entry",
+   "lines": 3,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.4
+   ],
+   "lineLengthMm": 6.0,
+   "copperLengthMm": 6.0,
+   "filledPourLayers": []
+  },
+  "XTAL1": {
+   "class": "clock",
+   "lines": 6,
+   "arcs": 0,
+   "vias": 0,
+   "layers": [
+    "1"
+   ],
+   "widthsMm": [
+    0.25
+   ],
+   "lineLengthMm": 14.2,
+   "copperLengthMm": 14.2,
+   "filledPourLayers": []
+  },
+  "XTAL2": {
+   "class": "clock",
+   "lines": 7,
+   "arcs": 0,
+   "vias": 3,
+   "layers": [
+    "1",
+    "15"
+   ],
+   "widthsMm": [
+    0.25
+   ],
+   "lineLengthMm": 24.2,
+   "copperLengthMm": 24.2,
+   "filledPourLayers": []
+  }
+ },
+ "checks": {
+  "viaInPad": {
+   "mode": "forbid",
+   "inPad": [],
+   "checked": true
+  },
+  "testPoints": {
+   "required": 6,
+   "presentNets": [
+    "+3V3",
+    "+5V",
+    "D0",
+    "D1",
+    "GND",
+    "RESET"
+   ]
+  },
+  "viaIntegrity": {
+   "coincidentGroups": [],
+   "overlappingHoles": [],
+   "coincidentToleranceMm": 0.005,
+   "minHoleToHoleMm": 0.3
+  },
+  "teardrops": {
+   "count": 0,
+   "byLayer": {}
+  },
+  "lengthTuning": [
+   {
+    "name": "USB_FS",
+    "nets": [
+     "USB_DP",
+     "USB_DN"
+    ],
+    "toleranceMm": 5.0,
+    "lengthsMm": {
+     "USB_DP": 34.0,
+     "USB_DN": 42.4
+    },
+    "minMm": 34.0,
+    "maxMm": 42.4,
+    "spreadMm": 8.4,
+    "ok": false
+   }
+  ],
+  "planeNetsByLayer": {}
+ }
+}

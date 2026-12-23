@@ -2567,3 +2567,11 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 备份实际工程 `design/backups/uno-r3-actual-pre-r2-wip/`（17文件，旧PCB1364605字节）；关闭原可见会话49610232…后，复制r2副本 `pcb/PCB1.epcb2`(1167835字节)与`.eprj3`到实际工程，重开可见窗口session `0569c4eb-10a9-4128-98ee-bf8238c51526`（origin cli,headless=false）。
 - 实际工程活读确认：projectUuid0651…、pcbUuid fe8c…、4铜层Top/Bottom/Inner1/Inner2、49件、290线、62过孔、0字符串；实际DRC `actual-project-r2-wip-drc.json` failed40=No Connection38(全GND)+Safe Spacing1(RESET y26.6 vs DTR via)+Other Spacing1(otherClearance unknown at50.05,12.76)。
 - **状态：实际工程现为r2 WIP四层板，不是最终完成；GND/铺铜/丝印/全gate仍未做。旧实际工程备份可回滚。**
+
+### 2026-12-24 L-182 实际r2四层WIP全量PCB断言审计
+- 实际工程活读 `actual-r2-geometry.json`/`actual-r2-snapshot.json`：4层/49件/290线/62孔/0字符串；原生DRC failed40=No Connection38(GND)+Safe Spacing1(RESET vs DTR via)+Other Spacing1(otherClearance)。
+- routing-policy FAIL 61: ROUTE_LAYER_NOT_ALLOWED58(内层16未列入policy allowed layers，policy仍旧2层定义)、ROUTE_GROUND_STITCHING_BELOW_MIN1、DRC_VIOLATIONS1、ROUTE_LENGTH_GROUP_SKEW_EXCEEDED1。
+- geometry FAIL 121: 全部ROUTE_SHARP_LINE_CORNER（router正交直角，需45°chamfer后处理）。
+- viaPlacement PASS(vias0，空真；layoutQuality LQ09另抓29个SMD GND pad无独立via)；padAxis PASS；footprint silk cross pad0/overlap0/silk-silk0 PASS。
+- referenceSilk FAIL 49 REF_SILK_MISSING；layoutQuality FAIL120: LQ03_TOP_FUNCTIONAL_LABEL_MISSING42、LQ05_REFERENCE_MISSING49、LQ09_GND_PAD_NO_DIRECT_VIA29。
+- release gate FAIL releaseReady=false failedChecks=[policy,geometry,referenceSilk,layoutQualityChecks]；6项中viaPlacement/padAxis通过，其余4项FAIL。结论：实际r2 WIP还不能通过PCB断言。

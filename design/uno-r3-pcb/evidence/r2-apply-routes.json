@@ -33,7 +33,7 @@
    "+3V3": 70
   },
   "sampleLine": {
-   "id": "29450a47c93b2a56",
+   "id": "3fa8a81a3f3a7844",
    "net": "+5V",
    "layer": 1,
    "keys": [
@@ -51,10 +51,10 @@
    ]
   },
   "sampleVia": {
-   "id": "f8f0c9a40859ba44",
+   "id": "c2e0699a2168c6b0",
    "net": "USB_DN"
   }
  },
  "logs": [],
- "durationMs": 9744
+ "durationMs": 9294
 }

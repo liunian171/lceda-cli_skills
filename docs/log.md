@@ -2535,3 +2535,8 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 路由：route_uno_r2.py在失败时丢弃半成品避免阻塞后续；最佳候选`evidence/r2cc-search-1.json`：360 tracks/93 vias，38/39非GND网连通，仅`USB_DP J1.A6`未连（USB_DN A7/B7在J1出口的竖线/过孔曾阻挡，手动尝试改走底层但仍在A6失败）。已用`28-apply-r2-routes.js`应用该38网候选到r2副本。
 - 原生DRC（正确r2坐标）：`evidence/r2-drc-routed.json` = failed 44：No Connection 43（GND未布 + USB_DP未连）+ Other Spacing otherClearance 1（待诊断，位置1970.538,502.488mil）；无铜间距/线宽大量错误。说明r2布线几何可用，后续补USB_DP、GND独立via/铺铜。
 - 当前实际工程仍是旧板FAIL279，未写回；r2是副本WIP。下一步：解决USB_DP A6（可能需移动/改USB_DN扇出或微调J1旁布局）、GND扇出、铺铜、丝印、全gate。
+
+### 2026-12-23 L-175 r2手动补USB_DP尝试失败，已恢复到DRC-clean的38网状态
+- 尝试手动将USB_DN A7经x12.5底层接B7、USB_DP A6/B6分别via到底层汇到D2，再从底层x12.8→y17→x22.6到U2.5；应用到r2后DRC failed62：新增20个Safe Spacing（与+5V顶线y20.2、CC1/CC2底层、U2.4 CH_V3焊盘冲突）且USB_DP仍NC3；此手动候选弃用。
+- 已恢复r2副本为`r2cc-search-1.json`（360 tracks/93 vias，38/39非GND）并重跑DRC：failed44=No Connection43+Other Spacing1，无大量间距错误。
+- 未完成：USB_DP J1.A6、GND独立via/铺铜、丝印、最终DRC/全gate、写回实际工程。实际工程仍旧68.58×53.34 FAIL279版本。

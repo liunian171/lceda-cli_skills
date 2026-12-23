@@ -19,7 +19,8 @@ class ReleaseGateTest(unittest.TestCase):
             self.assertEqual(r.returncode,0);self.assertTrue(g["ok"]);self.assertEqual(g["verdict"],"PARTIAL")
             self.assertFalse(g["releaseReady"]);self.assertEqual(g["failedChecks"],[])
             self.assertEqual(g["snapshotChecks"],"NOT_CHECKED_PARTIAL_ALLOWED")
-            self.assertEqual(set(g["missingChecks"]),{"viaPlacement","referenceSilk","padAxisAdvisory"})
+            self.assertEqual(set(g["missingChecks"]),{"viaPlacement","referenceSilk","padAxisAdvisory","layoutQualityChecks"})
+            self.assertEqual(g["layoutQualityChecks"],"NOT_CHECKED")
             self.assertEqual({c["name"] for c in g["checks"]},{"policy","geometry"})
 
     def test_missing_snapshot_without_partial_is_hard_fail(self):
@@ -48,18 +49,36 @@ class ReleaseGateTest(unittest.TestCase):
             audit=json.loads((Path(d)/"gate.geometry.json").read_text(encoding="utf-8"))
             self.assertTrue(any(e["code"]=="ROUTE_SHARP_LINE_CORNER" for e in audit["errors"]))
 
-    def test_full_snapshot_path_can_return_release_pass(self):
-        # Tiny synthetic fixture: geometry fixture has one U1 component; snapshot supplies U1 silk label and a GND pad for via audit.
-        snap={"components":{"U1":{"x":1.0,"y":1.0,"rotation":0,"pads":[{"n":"1","net":"GND","layer":1,"bbox":[0.5,0.5,1.5,1.5]}]}},
-              "strings":[{"id":"s1","layer":3,"text":"U1","x":1.0,"y":1.0,"fontSize":0.8,"alignMode":5,"rotation":0,"visible":True}]}
+    def test_snapshot_without_layout_spec_fails_closed(self):
+        snap={"components":{"U1":{"x":1.0,"y":1.0,"rotation":0,"pads":[{"n":"1","net":"","layer":1,"bbox":[0.5,0.5,1.5,1.5]}]}},
+              "strings":[{"id":"s1","layer":3,"text":"U1","x":1.0,"y":2.5,"fontSize":0.8,"alignMode":5,"rotation":0,"visible":True}]}
         with tempfile.TemporaryDirectory() as d:
             sp=Path(d)/"snap.json";sp.write_text(json.dumps(snap),encoding="utf-8");out=Path(d)/"gate.json"
             r=self.run_gate(SMOKE_GEO,out,"--snapshot",str(sp))
             g=json.loads(out.read_text(encoding="utf-8"))
-            self.assertEqual(g["snapshotChecks"],"RAN")
-            if r.returncode!=0: print('FULL_SNAPSHOT_GATE_FAILED',json.dumps(g,ensure_ascii=False)[:2000])
+            self.assertEqual(g["snapshotChecks"],"RAN");self.assertEqual(g["layoutQualityChecks"],"NOT_CHECKED")
+            self.assertEqual(r.returncode,1);self.assertFalse(g["ok"]);self.assertEqual(g["verdict"],"FAIL");self.assertFalse(g["releaseReady"])
+            self.assertIn("layoutQualityChecks",g["failedChecks"])
+
+    def test_snapshot_plus_layout_quality_can_return_full_release_pass(self):
+        # Synthetic smoke fixture: minimal snapshot, layout spec, placement plan and empty footprint report.
+        snap={"components":{"U1":{"x":1.0,"y":1.0,"rotation":0,"pads":[{"n":"1","net":"","layer":1,"bbox":[0.5,0.5,1.5,1.5]}]}},
+              "strings":[{"id":"s1","layer":3,"text":"U1","x":1.0,"y":2.5,"fontSize":0.8,"alignMode":5,"rotation":0,"visible":True}]}
+        spec={"silk":{"minFontMm":0.5,"refMaxDistanceMm":3.0}}
+        plan={"board":{"width":2.0,"height":4.0},"holes":[],"components":[{"ref":"U1"}]}
+        fpr={"thresholds":{"min_clearance_mm":0.15,"green_clearance_mm":0.2},"cross_component_silk_pad":{"pairs_below_green":[]},"cross_component_silk_silk":{"owner_pairs":[]}}
+        with tempfile.TemporaryDirectory() as d:
+            d=Path(d); sp=d/"snap.json"; sp.write_text(json.dumps(snap),encoding="utf-8")
+            qp=d/"spec.yaml"; qp.write_text(json.dumps(spec),encoding="utf-8")
+            pp=d/"plan.json"; pp.write_text(json.dumps(plan),encoding="utf-8")
+            fp=d/"fp.json"; fp.write_text(json.dumps(fpr),encoding="utf-8")
+            out=d/"gate.json"
+            r=self.run_gate(SMOKE_GEO,out,"--snapshot",str(sp),"--layout-spec",str(qp),"--placement-plan",str(pp),"--footprint-silk-report",str(fp))
+            g=json.loads(out.read_text(encoding="utf-8"))
+            if r.returncode!=0: print("FULL_GATE_FAILED",json.dumps(g,ensure_ascii=False)[:3000])
             self.assertEqual(r.returncode,0);self.assertTrue(g["ok"]);self.assertEqual(g["verdict"],"PASS");self.assertTrue(g["releaseReady"]);self.assertEqual(g["failedChecks"],[])
-            self.assertEqual({c["name"] for c in g["checks"]},{"policy","geometry","viaPlacement","referenceSilk","padAxisAdvisory"})
+            self.assertEqual(g["snapshotChecks"],"RAN");self.assertEqual(g["layoutQualityChecks"],"RAN")
+            self.assertEqual({c["name"] for c in g["checks"]},{"policy","geometry","viaPlacement","referenceSilk","padAxisAdvisory","layoutQualityChecks"})
 
 if __name__=="__main__":
     unittest.main()

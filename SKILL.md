@@ -144,8 +144,8 @@ python -m unittest discover -s tests -p "test_*.py"
 
 ### 通用 PCB 实板实践入口（由四层板实测提炼，跨板复用）
 
-- 通用规则：`docs/pcb-general-practices.md`（LAYER/ROUTE/VIA/POUR/SILK/ALIGN/CHANGE 规则与参数化边界）。
+- 通用规则：`docs/pcb-general-practices.md`（LAYER/ROUTE/VIA/POUR/SILK/ALIGN/CHANGE 规则与参数化边界）；布局/丝印质量硬断言与根因见 `docs/pcb-layout-quality-assertions.md`。
 - 项目证据册（只作实例，不作通用阈值）：`docs/pcb-actual-routing-lessons-L120-L150.md`。
 - 关键 API 口径：铺铜默认参数即可，**先 save 再 rebuild**；必须回读实际 poured/fills 非空，且实填≠网络连通（还需就近同网过孔/线并原生 DRC 0）。
 - 关键丝印口径：Bottom 层天然镜像，源文字 mirror 设置按 EDA 实测（不能想当然）；Top 放装配后可见的引脚名/重要信息，Bottom 放标题版本/背面位号；板级文字常在 snapshot `strings[]` 而非 `texts[]`。
-- 关键机检：`pcb-release-gate.py --geometry ... --policy ... --out ... --snapshot <snapshot.json> [--plan ...]`。完整 release `PASS` 必须带 `--snapshot`，统一运行 policy+低层几何（含硬角）及 viaPlacement/referenceSilk/padAxisAdvisory，`releaseReady` 仅在完整通过时为 true；无 snapshot 默认硬 FAIL (`failedChecks=['snapshotChecks']`、`snapshotChecks='NOT_CHECKED'`)，仅开发调试可显式 `--allow-partial` 得 `verdict='PARTIAL'`、`releaseReady=false`，绝不可当 release 通过。单独 `pcb-routing-policy-audit.py` 不能替代硬角审计。`pcb-gnd-via-placement-audit.py --net <net>`（外相切>边重叠>盘内豁免；**盘内豁免不是填平/SMT工艺批准，不能绕过 via_in_pad policy**）、`pcb-reference-silk-audit.py`（默认每元件可见位号；隐藏须有装配补偿并登记 WARNING）、`pcb-pad-axis-alignment-audit.py`（同向近轴焊盘候选与声明对齐组）。参数/证据/OPEN 边界见通用实践文档 §8–§10。
+- 关键机检：完整 release `PASS` 必须同时带 `--snapshot <snapshot.json>` 与 `--layout-spec <spec.yaml> --placement-plan <plan.json> --pcb-file <PCB1.epcb2>`（或预计算 `--footprint-silk-report`）。gate 统一运行 policy+低层几何（含硬角）+viaPlacement/referenceSilk/padAxisAdvisory+layoutQualityChecks；输出 `releaseReady` 只有全部执行且通过才 true。缺 snapshot→硬FAIL `snapshotChecks`；缺 layout-spec→硬FAIL `layoutQualityChecks`；`--allow-partial` 仅开发 `PARTIAL, releaseReady=false`，绝不可当发布通过。**DRC0/geometry0/referenceSilk0 不等于丝印/布局可用**：`pcb-layout-quality-audit.py` 必查封装丝印↔他件焊盘/silk、文字墨迹bbox碰撞、默认字高≥1.0mm、逐脚接口标签、同面近位号、对称/目标尺寸/对齐组/等边孔距/GND每pad直达via/placementOrder+priorityClass；旧板实测279 errors。说明见 `docs/pcb-layout-quality-assertions.md`。

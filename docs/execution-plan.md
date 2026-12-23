@@ -769,3 +769,7 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 
 ## L-171 · UNO R3 最终 PCB 写回实际工程（2026-12-23）
 - 用户明确要求写回；已备份→关闭原可见会话→仅复制PCB+项目元数据→重开可见会话`8ade1ee9…`。实际活读49件/448线/87孔/2实填pours/102 strings，actual-project-drc passed0、actual-project-release-gate PASS/releaseReady=true五项全ok，与副本final逐对象相等；原理图未改。制造/热/SI/DFM仍OPEN。
+
+## L-172 · 用户12项PCB布局/丝印反馈断言化（2026-12-23）
+- 已完成：通用layout-quality audit+UNO spec+14测试；release gate增加layoutQualityChecks硬项；旧板FAIL279 errors、releaseReady=false，旧PASS作废。
+- 未完成：旧实际板仍68.58×53.34、未重排/重布/重做丝印；下一步按58×42、等边孔、USB居中、默认字号、同面近位号、逐脚J6、GND独立via等重做并复验。

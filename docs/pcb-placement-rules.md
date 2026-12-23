@@ -704,3 +704,9 @@ waivers:
 - 对齐前先核对板边/keepout、本体/焊盘/丝印/钻孔净距、电气邻近与热/可测试性；主要器件/结构/接口锚点不得随意移动；不同网不得为对齐改网表。
 - 对齐后必须重布受影响网络、同步移动对应位号丝印、重建铺铜，并重跑原生 DRC、几何与丝印/位号审计；不能为对齐制造硬角或间隙违规。
 - 通用机判：`scripts/audit/pcb-pad-axis-alignment-audit.py`（同向同网近轴候选 WARN、声明对齐组偏差 ERROR、反向朝向排除）；`--expect REF1:REF2:x|y` 可声明已对齐组。机械摘要见 `docs/pcb-general-practices.md` §6，项目实例见 `docs/pcb-actual-routing-lessons-L120-L150.md` §11。
+
+
+## 17. L-172 布局质量硬断言（UNO 用户反馈）
+- 新增通用审计 `scripts/audit/pcb-layout-quality-audit.py`：封装丝印↔焊盘/silk、STRING墨迹bbox碰撞、默认字高、功能标签覆盖、同面近位号、对称、目标尺寸、对齐组、GND独立via、等边孔距、同数排针同轴、placementOrder/priorityClass。问题→代码→旧板实测见 `docs/pcb-layout-quality-assertions.md`。
+- P-05b 的 `pcb-footprint-silk-audit.py` 结果必须进入 release gate 的 `layoutQualityChecks` 硬项，不得只输出信息；布局优先级必须写进 placement plan 的每件 `placementOrder`(1..N唯一连续) + `priorityClass`，由审计验证不逆序。
+- 用户反馈的12项均已有ERROR断言与单测；旧UNO板FAIL 279 errors、原releaseReady=true作废。

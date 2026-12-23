@@ -1,0 +1,3826 @@
+{
+  "schema": "pcb-layout-quality-audit/v1",
+  "ok": false,
+  "verdict": "FAIL",
+  "counts": {
+    "errors": 279,
+    "warnings": 0,
+    "infos": 15,
+    "errors_by_code": {
+      "LQ01_FOREIGN_SILK_OVERLAPS_PAD": 3,
+      "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD": 27,
+      "LQ02_SILK_FONT_BELOW_DEFAULT": 101,
+      "LQ03_FUNCTIONAL_LABEL_NOT_NEAR_PIN": 6,
+      "LQ04_SILK_SILK_OVERLAP": 14,
+      "LQ04_SILK_SILK_TOO_CLOSE": 5,
+      "LQ05_REFERENCE_TOO_FAR": 3,
+      "LQ05_REFERENCE_WRONG_SIDE": 46,
+      "LQ06_SYMMETRY_DEVIATION": 2,
+      "LQ07_BOARD_AREA_EXCEEDS_TARGET": 1,
+      "LQ07_BOARD_HEIGHT_NOT_TARGET": 1,
+      "LQ07_BOARD_WIDTH_NOT_TARGET": 1,
+      "LQ08_ALIGNMENT_GROUP_MISALIGNED": 1,
+      "LQ09_GND_PAD_NO_DIRECT_VIA": 14,
+      "LQ10_MOUNTING_HOLE_EDGE_DISTANCE_UNEQUAL": 4,
+      "LQ11_EQUIVALENT_HEADERS_MISALIGNED": 1,
+      "LQ12_PLACEMENT_PRIORITY_MISSING": 49
+    }
+  },
+  "errors": [
+    {
+      "code": "LQ01_FOREIGN_SILK_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "U3 silk e5 vs C12.1 clearance -0.0762mm < 0.15mm",
+      "detail": {
+        "silkRef": "U3",
+        "silkPrim": "e5",
+        "padRef": "C12",
+        "padPin": "1",
+        "net": "+5V",
+        "clearanceMm": -0.0762,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "U3 silk e6 vs C12.1 clearance -0.0762mm < 0.15mm",
+      "detail": {
+        "silkRef": "U3",
+        "silkPrim": "e6",
+        "padRef": "C12",
+        "padPin": "1",
+        "net": "+5V",
+        "clearanceMm": -0.0762,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "C8 silk e8 vs U1.4 clearance -0.0120mm < 0.15mm",
+      "detail": {
+        "silkRef": "C8",
+        "silkPrim": "e8",
+        "padRef": "U1",
+        "padPin": "4",
+        "net": "+5V",
+        "clearanceMm": -0.012,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "C8 silk e13 vs U1.5 clearance 0.0223mm < 0.15mm",
+      "detail": {
+        "silkRef": "C8",
+        "silkPrim": "e13",
+        "padRef": "U1",
+        "padPin": "5",
+        "net": "GND",
+        "clearanceMm": 0.0223,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "C8 silk e12 vs U1.3 clearance 0.0232mm < 0.15mm",
+      "detail": {
+        "silkRef": "C8",
+        "silkPrim": "e12",
+        "padRef": "U1",
+        "padPin": "3",
+        "net": "GND",
+        "clearanceMm": 0.0232,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "LED2 silk e6 vs R7.2 clearance 0.0278mm < 0.15mm",
+      "detail": {
+        "silkRef": "LED2",
+        "silkPrim": "e6",
+        "padRef": "R7",
+        "padPin": "2",
+        "net": "D13_LED",
+        "clearanceMm": 0.0278,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "F1 silk e10 vs U5.1 clearance 0.0346mm < 0.15mm",
+      "detail": {
+        "silkRef": "F1",
+        "silkPrim": "e10",
+        "padRef": "U5",
+        "padPin": "1",
+        "net": "VBUS_FUSED",
+        "clearanceMm": 0.0346,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "Y1 silk e9 vs C8.1 clearance 0.0596mm < 0.15mm",
+      "detail": {
+        "silkRef": "Y1",
+        "silkPrim": "e9",
+        "padRef": "C8",
+        "padPin": "1",
+        "net": "+5V",
+        "clearanceMm": 0.0596,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "LED1 silk e12 vs R6.2 clearance 0.0773mm < 0.15mm",
+      "detail": {
+        "silkRef": "LED1",
+        "silkPrim": "e12",
+        "padRef": "R6",
+        "padPin": "2",
+        "net": "PWR_LED",
+        "clearanceMm": 0.0773,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "LED3 silk e12 vs R8.2 clearance 0.0773mm < 0.15mm",
+      "detail": {
+        "silkRef": "LED3",
+        "silkPrim": "e12",
+        "padRef": "R8",
+        "padPin": "2",
+        "net": "TX_LED",
+        "clearanceMm": 0.0773,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "LED4 silk e12 vs R9.2 clearance 0.0773mm < 0.15mm",
+      "detail": {
+        "silkRef": "LED4",
+        "silkPrim": "e12",
+        "padRef": "R9",
+        "padPin": "2",
+        "net": "RX_LED",
+        "clearanceMm": 0.0773,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "C8 silk e12 vs U1.4 clearance 0.0816mm < 0.15mm",
+      "detail": {
+        "silkRef": "C8",
+        "silkPrim": "e12",
+        "padRef": "U1",
+        "padPin": "4",
+        "net": "+5V",
+        "clearanceMm": 0.0816,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "C8 silk e8 vs U1.5 clearance 0.0816mm < 0.15mm",
+      "detail": {
+        "silkRef": "C8",
+        "silkPrim": "e8",
+        "padRef": "U1",
+        "padPin": "5",
+        "net": "GND",
+        "clearanceMm": 0.0816,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "C8 silk e9 vs Y1.1 clearance 0.0833mm < 0.15mm",
+      "detail": {
+        "silkRef": "C8",
+        "silkPrim": "e9",
+        "padRef": "Y1",
+        "padPin": "1",
+        "net": "XTAL1",
+        "clearanceMm": 0.0833,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "C8 silk e11 vs Y1.1 clearance 0.0833mm < 0.15mm",
+      "detail": {
+        "silkRef": "C8",
+        "silkPrim": "e11",
+        "padRef": "Y1",
+        "padPin": "1",
+        "net": "XTAL1",
+        "clearanceMm": 0.0833,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "C8 silk e13 vs U1.4 clearance 0.0835mm < 0.15mm",
+      "detail": {
+        "silkRef": "C8",
+        "silkPrim": "e13",
+        "padRef": "U1",
+        "padPin": "4",
+        "net": "+5V",
+        "clearanceMm": 0.0835,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "C8 silk e8 vs U1.3 clearance 0.0836mm < 0.15mm",
+      "detail": {
+        "silkRef": "C8",
+        "silkPrim": "e8",
+        "padRef": "U1",
+        "padPin": "3",
+        "net": "GND",
+        "clearanceMm": 0.0836,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "R7 silk e10 vs LED2.1 clearance 0.0883mm < 0.15mm",
+      "detail": {
+        "silkRef": "R7",
+        "silkPrim": "e10",
+        "padRef": "LED2",
+        "padPin": "1",
+        "net": "D13_LED",
+        "clearanceMm": 0.0883,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "R6 silk e10 vs LED1.2 clearance 0.0909mm < 0.15mm",
+      "detail": {
+        "silkRef": "R6",
+        "silkPrim": "e10",
+        "padRef": "LED1",
+        "padPin": "2",
+        "net": "PWR_LED",
+        "clearanceMm": 0.0909,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "R8 silk e10 vs LED3.2 clearance 0.0909mm < 0.15mm",
+      "detail": {
+        "silkRef": "R8",
+        "silkPrim": "e10",
+        "padRef": "LED3",
+        "padPin": "2",
+        "net": "TX_LED",
+        "clearanceMm": 0.0909,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "R9 silk e10 vs LED4.2 clearance 0.0909mm < 0.15mm",
+      "detail": {
+        "silkRef": "R9",
+        "silkPrim": "e10",
+        "padRef": "LED4",
+        "padPin": "2",
+        "net": "RX_LED",
+        "clearanceMm": 0.0909,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "U5 silk e12 vs F1.2 clearance 0.1077mm < 0.15mm",
+      "detail": {
+        "silkRef": "U5",
+        "silkPrim": "e12",
+        "padRef": "F1",
+        "padPin": "2",
+        "net": "VBUS_FUSED",
+        "clearanceMm": 0.1077,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "TP2 silk e5 vs TP3.1 clearance 0.1232mm < 0.15mm",
+      "detail": {
+        "silkRef": "TP2",
+        "silkPrim": "e5",
+        "padRef": "TP3",
+        "padPin": "1",
+        "net": "+3V3",
+        "clearanceMm": 0.1232,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "TP5 silk e5 vs TP6.1 clearance 0.1232mm < 0.15mm",
+      "detail": {
+        "silkRef": "TP5",
+        "silkPrim": "e5",
+        "padRef": "TP6",
+        "padPin": "1",
+        "net": "D1",
+        "clearanceMm": 0.1232,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "TP3 silk e7 vs TP2.1 clearance 0.1243mm < 0.15mm",
+      "detail": {
+        "silkRef": "TP3",
+        "silkPrim": "e7",
+        "padRef": "TP2",
+        "padPin": "1",
+        "net": "RESET",
+        "clearanceMm": 0.1243,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "TP6 silk e7 vs TP5.1 clearance 0.1243mm < 0.15mm",
+      "detail": {
+        "silkRef": "TP6",
+        "silkPrim": "e7",
+        "padRef": "TP5",
+        "padPin": "1",
+        "net": "GND",
+        "clearanceMm": 0.1243,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "TP1 silk e5 vs TP2.1 clearance 0.1246mm < 0.15mm",
+      "detail": {
+        "silkRef": "TP1",
+        "silkPrim": "e5",
+        "padRef": "TP2",
+        "padPin": "1",
+        "net": "RESET",
+        "clearanceMm": 0.1246,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "TP4 silk e5 vs TP5.1 clearance 0.1246mm < 0.15mm",
+      "detail": {
+        "silkRef": "TP4",
+        "silkPrim": "e5",
+        "padRef": "TP5",
+        "padPin": "1",
+        "net": "GND",
+        "clearanceMm": 0.1246,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "TP2 silk e7 vs TP1.1 clearance 0.1255mm < 0.15mm",
+      "detail": {
+        "silkRef": "TP2",
+        "silkPrim": "e7",
+        "padRef": "TP1",
+        "padPin": "1",
+        "net": "+5V",
+        "clearanceMm": 0.1255,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ01_FOREIGN_SILK_TOO_CLOSE_TO_PAD",
+      "severity": "ERROR",
+      "msg": "TP5 silk e7 vs TP4.1 clearance 0.1255mm < 0.15mm",
+      "detail": {
+        "silkRef": "TP5",
+        "silkPrim": "e7",
+        "padRef": "TP4",
+        "padPin": "1",
+        "net": "D0",
+        "clearanceMm": 0.1255,
+        "minClearanceMm": 0.15
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['C12', 'U3'] clearance -0.1524mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "C12",
+          "U3"
+        ],
+        "clearanceMm": -0.1524,
+        "minClearanceMm": 0.15,
+        "a": [
+          "C12",
+          "e9"
+        ],
+        "b": [
+          "U3",
+          "e6"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['LED1', 'R6'] clearance -0.1512mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "LED1",
+          "R6"
+        ],
+        "clearanceMm": -0.1512,
+        "minClearanceMm": 0.15,
+        "a": [
+          "LED1",
+          "e12"
+        ],
+        "b": [
+          "R6",
+          "e9"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['LED2', 'R7'] clearance -0.1512mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "LED2",
+          "R7"
+        ],
+        "clearanceMm": -0.1512,
+        "minClearanceMm": 0.15,
+        "a": [
+          "LED2",
+          "e6"
+        ],
+        "b": [
+          "R7",
+          "e9"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['LED3', 'R8'] clearance -0.1512mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "LED3",
+          "R8"
+        ],
+        "clearanceMm": -0.1512,
+        "minClearanceMm": 0.15,
+        "a": [
+          "LED3",
+          "e12"
+        ],
+        "b": [
+          "R8",
+          "e9"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['LED4', 'R9'] clearance -0.1512mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "LED4",
+          "R9"
+        ],
+        "clearanceMm": -0.1512,
+        "minClearanceMm": 0.15,
+        "a": [
+          "LED4",
+          "e12"
+        ],
+        "b": [
+          "R9",
+          "e9"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['TP1', 'TP2'] clearance -0.1500mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "TP1",
+          "TP2"
+        ],
+        "clearanceMm": -0.15,
+        "minClearanceMm": 0.15,
+        "a": [
+          "TP1",
+          "e4"
+        ],
+        "b": [
+          "TP2",
+          "e4"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['TP2', 'TP3'] clearance -0.1500mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "TP2",
+          "TP3"
+        ],
+        "clearanceMm": -0.15,
+        "minClearanceMm": 0.15,
+        "a": [
+          "TP2",
+          "e4"
+        ],
+        "b": [
+          "TP3",
+          "e4"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['TP4', 'TP5'] clearance -0.1500mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "TP4",
+          "TP5"
+        ],
+        "clearanceMm": -0.15,
+        "minClearanceMm": 0.15,
+        "a": [
+          "TP4",
+          "e4"
+        ],
+        "b": [
+          "TP5",
+          "e4"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['TP5', 'TP6'] clearance -0.1500mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "TP5",
+          "TP6"
+        ],
+        "clearanceMm": -0.15,
+        "minClearanceMm": 0.15,
+        "a": [
+          "TP5",
+          "e4"
+        ],
+        "b": [
+          "TP6",
+          "e4"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['C8', 'Y1'] clearance -0.0868mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "C8",
+          "Y1"
+        ],
+        "clearanceMm": -0.0868,
+        "minClearanceMm": 0.15,
+        "a": [
+          "C8",
+          "e4"
+        ],
+        "b": [
+          "Y1",
+          "e9"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['C2', 'C9'] clearance -0.0737mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "C2",
+          "C9"
+        ],
+        "clearanceMm": -0.0737,
+        "minClearanceMm": 0.15,
+        "a": [
+          "C2",
+          "e4"
+        ],
+        "b": [
+          "C9",
+          "e6"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['F1', 'U5'] clearance -0.0239mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "F1",
+          "U5"
+        ],
+        "clearanceMm": -0.0239,
+        "minClearanceMm": 0.15,
+        "a": [
+          "F1",
+          "e10"
+        ],
+        "b": [
+          "U5",
+          "e12"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['C10', 'R3'] clearance -0.0238mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "C10",
+          "R3"
+        ],
+        "clearanceMm": -0.0238,
+        "minClearanceMm": 0.15,
+        "a": [
+          "C10",
+          "e5"
+        ],
+        "b": [
+          "R3",
+          "e10"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_OVERLAP",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['C11', 'C6'] clearance -0.0169mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "C11",
+          "C6"
+        ],
+        "clearanceMm": -0.0169,
+        "minClearanceMm": 0.15,
+        "a": [
+          "C6",
+          "e9"
+        ],
+        "b": [
+          "C11",
+          "e6"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_TOO_CLOSE",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['C13', 'R5'] clearance 0.0217mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "C13",
+          "R5"
+        ],
+        "clearanceMm": 0.0217,
+        "minClearanceMm": 0.15,
+        "a": [
+          "C13",
+          "e9"
+        ],
+        "b": [
+          "R5",
+          "e13"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_TOO_CLOSE",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['C11', 'U2'] clearance 0.0323mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "C11",
+          "U2"
+        ],
+        "clearanceMm": 0.0323,
+        "minClearanceMm": 0.15,
+        "a": [
+          "C11",
+          "e11"
+        ],
+        "b": [
+          "U2",
+          "e52"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_TOO_CLOSE",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['C13', 'J3'] clearance 0.0857mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "C13",
+          "J3"
+        ],
+        "clearanceMm": 0.0857,
+        "minClearanceMm": 0.15,
+        "a": [
+          "C13",
+          "e6"
+        ],
+        "b": [
+          "J3",
+          "e11"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_TOO_CLOSE",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['D3', 'J3'] clearance 0.1205mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "D3",
+          "J3"
+        ],
+        "clearanceMm": 0.1205,
+        "minClearanceMm": 0.15,
+        "a": [
+          "D3",
+          "e8"
+        ],
+        "b": [
+          "J3",
+          "e11"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_SILK_SILK_TOO_CLOSE",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['J4', 'TP1'] clearance 0.1291mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "J4",
+          "TP1"
+        ],
+        "clearanceMm": 0.1291,
+        "minClearanceMm": 0.15,
+        "a": [
+          "J4",
+          "e16"
+        ],
+        "b": [
+          "TP1",
+          "e6"
+        ]
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C1' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C1",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C2' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C2",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C3' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C3",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C4' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C4",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C5' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C5",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C6' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C6",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C7' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C7",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C8' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C8",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C9' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C9",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C10' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C10",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C11' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C11",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C12' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C12",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'C13' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "C13",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D1' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "D1",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D2' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "D2",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D3' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "D3",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'F1' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "F1",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'J1' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "J1",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'J2' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "J2",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'J3' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "J3",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'J4' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "J4",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'J5' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "J5",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'J6' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "J6",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'J7' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "J7",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'LED1' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "LED1",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'LED2' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "LED2",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'LED3' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "LED3",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'LED4' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "LED4",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'R3' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "R3",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'R4' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "R4",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'R5' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "R5",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'R6' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "R6",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'R7' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "R7",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'R8' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "R8",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'R9' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "R9",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'R10' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "R10",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'R11' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "R11",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'SW1' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "SW1",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'TP1' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "TP1",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'TP2' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "TP2",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'TP3' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "TP3",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'TP4' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "TP4",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'TP5' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "TP5",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'TP6' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "TP6",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'U1' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "U1",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'U2' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "U2",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'U3' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "U3",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'U5' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "U5",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'Y1' font 0.7201mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "Y1",
+        "layer": 4,
+        "fontSizeMm": 0.7201,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'REV 1.0  2026-12-23' font 0.8001mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "REV 1.0  2026-12-23",
+        "layer": 4,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'VIN ONLY 5V-CLASS <=5.5V' font 0.7000mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "VIN ONLY 5V-CLASS <=5.5V",
+        "layer": 4,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'+5V: USB OR VIN, NOT BOTH' font 0.7000mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "+5V: USB OR VIN, NOT BOTH",
+        "layer": 4,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'ICSP 1:D12 2:+5V 3:D13 4:D11 5:RST 6:GND' font 0.6500mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "ICSP 1:D12 2:+5V 3:D13 4:D11 5:RST 6:GND",
+        "layer": 4,
+        "fontSizeMm": 0.65,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'OLED 1:GND 2:+5V 3:A5(SCL) 4:A4(SDA)' font 0.6500mm < default floor 1.0mm on layer 4",
+      "detail": {
+        "text": "OLED 1:GND 2:+5V 3:A5(SCL) 4:A4(SDA)",
+        "layer": 4,
+        "fontSizeMm": 0.65,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'NC' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "NC",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'+5V' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "+5V",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'RST' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "RST",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'3V3' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "3V3",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'+5V' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "+5V",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'GND' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "GND",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'GND' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "GND",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'VIN' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "VIN",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A5' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A5",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A4' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A4",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A3' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A3",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A2' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A2",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A1' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A1",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A0' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A0",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D0' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D0",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D1' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D1",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D2' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D2",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D3' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D3",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D4' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D4",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D5' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D5",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D6' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D6",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D7' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D7",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D8' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D8",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D9' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D9",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D10' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D10",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D11' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D11",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D12' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D12",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D13' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D13",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'GND' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "GND",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'AREF' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "AREF",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A4' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A4",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A5' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A5",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'PWR' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "PWR",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D13' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D13",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'TX' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "TX",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'RX' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "RX",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'RESET' font 0.8001mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "RESET",
+        "layer": 3,
+        "fontSizeMm": 0.8001,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'+5V' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "+5V",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'RESET' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "RESET",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'+3V3' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "+3V3",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D0' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D0",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'GND' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "GND",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'D1' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "D1",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "reference"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'GND' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "GND",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'+5V' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "+5V",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A5' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A5",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ02_SILK_FONT_BELOW_DEFAULT",
+      "severity": "ERROR",
+      "msg": "'A4' font 0.7000mm < default floor 1.0mm on layer 3",
+      "detail": {
+        "text": "A4",
+        "layer": 3,
+        "fontSizeMm": 0.7,
+        "minMm": 1.0,
+        "role": "user_facing"
+      }
+    },
+    {
+      "code": "LQ03_FUNCTIONAL_LABEL_NOT_NEAR_PIN",
+      "severity": "ERROR",
+      "msg": "J6.1 label 'D12' nearest matching string is 27.850mm from pad > 3.0mm",
+      "detail": {
+        "ref": "J6",
+        "pin": "1",
+        "text": "D12",
+        "distanceMm": 27.8496,
+        "maxMm": 3.0,
+        "string": {
+          "id": "5f66a7d018e22e7e",
+          "layer": 3,
+          "text": "D12",
+          "x": 48.73,
+          "y": 3,
+          "fontSize": 0.8001,
+          "alignMode": 5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "code": "LQ03_FUNCTIONAL_LABEL_NOT_NEAR_PIN",
+      "severity": "ERROR",
+      "msg": "J6.2 label '+5V' nearest matching string is 22.856mm from pad > 3.0mm",
+      "detail": {
+        "ref": "J6",
+        "pin": "2",
+        "text": "+5V",
+        "distanceMm": 22.8559,
+        "maxMm": 3.0,
+        "string": {
+          "id": "1ec2d26aff2f82f8",
+          "layer": 3,
+          "text": "+5V",
+          "x": 66.5,
+          "y": 15.73,
+          "fontSize": 0.7,
+          "alignMode": 5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "code": "LQ03_FUNCTIONAL_LABEL_NOT_NEAR_PIN",
+      "severity": "ERROR",
+      "msg": "J6.3 label 'D13' nearest matching string is 27.850mm from pad > 3.0mm",
+      "detail": {
+        "ref": "J6",
+        "pin": "3",
+        "text": "D13",
+        "distanceMm": 27.8496,
+        "maxMm": 3.0,
+        "string": {
+          "id": "8b54840c8b3c311f",
+          "layer": 3,
+          "text": "D13",
+          "x": 51.27,
+          "y": 3,
+          "fontSize": 0.8001,
+          "alignMode": 5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "code": "LQ03_FUNCTIONAL_LABEL_NOT_NEAR_PIN",
+      "severity": "ERROR",
+      "msg": "J6.4 label 'D11' nearest matching string is 30.815mm from pad > 3.0mm",
+      "detail": {
+        "ref": "J6",
+        "pin": "4",
+        "text": "D11",
+        "distanceMm": 30.8154,
+        "maxMm": 3.0,
+        "string": {
+          "id": "e00868d8f58e2339",
+          "layer": 3,
+          "text": "D11",
+          "x": 46.19,
+          "y": 3,
+          "fontSize": 0.8001,
+          "alignMode": 5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "code": "LQ03_FUNCTIONAL_LABEL_NOT_NEAR_PIN",
+      "severity": "ERROR",
+      "msg": "J6.5 label 'RST' nearest matching string is 43.677mm from pad > 3.0mm",
+      "detail": {
+        "ref": "J6",
+        "pin": "5",
+        "text": "RST",
+        "distanceMm": 43.6771,
+        "maxMm": 3.0,
+        "string": {
+          "id": "764ba1cf88092dec",
+          "layer": 3,
+          "text": "RST",
+          "x": 13.19,
+          "y": 49.6,
+          "fontSize": 0.8001,
+          "alignMode": 5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "code": "LQ03_FUNCTIONAL_LABEL_NOT_NEAR_PIN",
+      "severity": "ERROR",
+      "msg": "J6.6 label 'GND' nearest matching string is 22.316mm from pad > 3.0mm",
+      "detail": {
+        "ref": "J6",
+        "pin": "6",
+        "text": "GND",
+        "distanceMm": 22.3158,
+        "maxMm": 3.0,
+        "string": {
+          "id": "285c7392d22408e5",
+          "layer": 3,
+          "text": "GND",
+          "x": 66.5,
+          "y": 13.19,
+          "fontSize": 0.7,
+          "alignMode": 5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C1 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C1",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C10 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C10",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C11 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C11",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C12 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C12",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C13 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C13",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C2 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C2",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C3 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C3",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C4 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C4",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C5 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C5",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C6 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C6",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C7 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C7",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C8 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C8",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "C9 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "C9",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_TOO_FAR",
+      "severity": "ERROR",
+      "msg": "D1 nearest top reference is 28.835mm from its component pads > 3.0mm",
+      "detail": {
+        "ref": "D1",
+        "distanceMm": 28.8355,
+        "maxMm": 3.0,
+        "string": {
+          "id": "4776f713f126c25b",
+          "layer": 3,
+          "text": "D1",
+          "x": 35.8,
+          "y": 13.95,
+          "fontSize": 0.7,
+          "alignMode": 5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_TOO_FAR",
+      "severity": "ERROR",
+      "msg": "D2 nearest top reference is 27.355mm from its component pads > 3.0mm",
+      "detail": {
+        "ref": "D2",
+        "distanceMm": 27.355,
+        "maxMm": 3.0,
+        "string": {
+          "id": "28ef243268d9e95e",
+          "layer": 3,
+          "text": "D2",
+          "x": 12.19,
+          "y": 3,
+          "fontSize": 0.8001,
+          "alignMode": 5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_TOO_FAR",
+      "severity": "ERROR",
+      "msg": "D3 nearest top reference is 56.469mm from its component pads > 3.0mm",
+      "detail": {
+        "ref": "D3",
+        "distanceMm": 56.4687,
+        "maxMm": 3.0,
+        "string": {
+          "id": "f2d93aa24ca9af46",
+          "layer": 3,
+          "text": "D3",
+          "x": 14.729,
+          "y": 3,
+          "fontSize": 0.8001,
+          "alignMode": 5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "F1 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "F1",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "J1 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "J1",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "J2 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "J2",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "J3 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "J3",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "J4 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "J4",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "J5 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "J5",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "J6 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "J6",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "J7 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "J7",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "LED1 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "LED1",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "LED2 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "LED2",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "LED3 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "LED3",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "LED4 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "LED4",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "R10 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "R10",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "R11 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "R11",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "R3 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "R3",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "R4 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "R4",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "R5 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "R5",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "R6 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "R6",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "R7 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "R7",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "R8 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "R8",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "R9 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "R9",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "SW1 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "SW1",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP1 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "TP1",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP2 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "TP2",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP3 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "TP3",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP4 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "TP4",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP5 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "TP5",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP6 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "TP6",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "U1 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "U1",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "U2 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "U2",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "U3 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "U3",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "U5 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "U5",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "Y1 reference is only on layers [4]; component is mounted top (needs layer 3)",
+      "detail": {
+        "ref": "Y1",
+        "componentSide": "top",
+        "foundLayers": [
+          4
+        ]
+      }
+    },
+    {
+      "code": "LQ06_SYMMETRY_DEVIATION",
+      "severity": "ERROR",
+      "msg": "J1 y-center 32.000mm differs from board center 26.670mm by +5.330mm > 0.1mm",
+      "detail": {
+        "group": "edge_interface_centerline",
+        "ref": "J1",
+        "axis": "y",
+        "valueMm": 32.0001,
+        "boardCenterMm": 26.67,
+        "deviationMm": 5.3301,
+        "toleranceMm": 0.1
+      }
+    },
+    {
+      "code": "LQ06_SYMMETRY_DEVIATION",
+      "severity": "ERROR",
+      "msg": "J7 y-center 17.000mm differs from board center 26.670mm by -9.670mm > 0.1mm",
+      "detail": {
+        "group": "edge_interface_centerline",
+        "ref": "J7",
+        "axis": "y",
+        "valueMm": 17.0002,
+        "boardCenterMm": 26.67,
+        "deviationMm": -9.6698,
+        "toleranceMm": 0.1
+      }
+    },
+    {
+      "code": "LQ07_BOARD_WIDTH_NOT_TARGET",
+      "severity": "ERROR",
+      "msg": "board width 68.580mm != target 58.0mm ±0.05mm",
+      "detail": {
+        "actualMm": 68.58,
+        "targetMm": 58.0,
+        "deltaMm": 10.58,
+        "toleranceMm": 0.05
+      }
+    },
+    {
+      "code": "LQ07_BOARD_HEIGHT_NOT_TARGET",
+      "severity": "ERROR",
+      "msg": "board height 53.340mm != target 42.0mm ±0.05mm",
+      "detail": {
+        "actualMm": 53.34,
+        "targetMm": 42.0,
+        "deltaMm": 11.34,
+        "toleranceMm": 0.05
+      }
+    },
+    {
+      "code": "LQ07_BOARD_AREA_EXCEEDS_TARGET",
+      "severity": "ERROR",
+      "msg": "board area 3658.06mm2 exceeds target 2436.00mm2",
+      "detail": {
+        "areaMm2": 3658.06,
+        "targetAreaMm2": 2436.0
+      }
+    },
+    {
+      "code": "LQ08_ALIGNMENT_GROUP_MISALIGNED",
+      "severity": "ERROR",
+      "msg": "usb_cc_cluster x-centers spread 0.998mm > 0.05mm: R3=9.501, R4=9.501, C10=10.499",
+      "detail": {
+        "group": "usb_cc_cluster",
+        "axis": "x",
+        "centersMm": {
+          "R3": 9.5008,
+          "R4": 9.5008,
+          "C10": 10.4991
+        },
+        "spreadMm": 0.9983,
+        "toleranceMm": 0.05
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "C2.2 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "C2",
+        "pin": "2",
+        "net": "GND",
+        "padCenterMm": [
+          47.2008,
+          29.1008
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "C4.2 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "C4",
+        "pin": "2",
+        "net": "GND",
+        "padCenterMm": [
+          26.2001,
+          23.5001
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "C9.2 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "C9",
+        "pin": "2",
+        "net": "GND",
+        "padCenterMm": [
+          47.2008,
+          27.5006
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "C10.2 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "C10",
+        "pin": "2",
+        "net": "GND",
+        "padCenterMm": [
+          11.1989,
+          34.8005
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "C11.2 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "C11",
+        "pin": "2",
+        "net": "GND",
+        "padCenterMm": [
+          16.4998,
+          41.1988
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "J1.B1A12 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "J1",
+        "pin": "B1A12",
+        "net": "GND",
+        "padCenterMm": [
+          6.764,
+          28.8011
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "LED1.1 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "LED1",
+        "pin": "1",
+        "net": "GND",
+        "padCenterMm": [
+          15.4483,
+          20.4013
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "LED2.2 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "LED2",
+        "pin": "2",
+        "net": "GND",
+        "padCenterMm": [
+          15.4508,
+          18.1991
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "R3.2 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "R3",
+        "pin": "2",
+        "net": "GND",
+        "padCenterMm": [
+          10.254,
+          33.2511
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "TP5.1 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "TP5",
+        "pin": "1",
+        "net": "GND",
+        "padCenterMm": [
+          31.6001,
+          12.1996
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "U1.3 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "U1",
+        "pin": "3",
+        "net": "GND",
+        "padCenterMm": [
+          34.6304,
+          30.701
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "U5.2 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "U5",
+        "pin": "2",
+        "net": "GND",
+        "padCenterMm": [
+          11.999,
+          38.6182
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "U5.4 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "U5",
+        "pin": "4",
+        "net": "GND",
+        "padCenterMm": [
+          12.6492,
+          40.3835
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ09_GND_PAD_NO_DIRECT_VIA",
+      "severity": "ERROR",
+      "msg": "U5.5 SMD GND pad has no directly reachable nearby GND via <= 2.5mm without routing through another SMD pad",
+      "detail": {
+        "ref": "U5",
+        "pin": "5",
+        "net": "GND",
+        "padCenterMm": [
+          11.999,
+          40.3835
+        ],
+        "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ10_MOUNTING_HOLE_EDGE_DISTANCE_UNEQUAL",
+      "severity": "ERROR",
+      "msg": "H1 at (4.0,4.5): distance to nearest vertical edge 4.000mm != nearest horizontal edge 4.500mm (tol 0.05)",
+      "detail": {
+        "hole": "H1",
+        "x": 4.0,
+        "y": 4.5,
+        "distanceToVerticalEdgeMm": 4.0,
+        "distanceToHorizontalEdgeMm": 4.5,
+        "toleranceMm": 0.05
+      }
+    },
+    {
+      "code": "LQ10_MOUNTING_HOLE_EDGE_DISTANCE_UNEQUAL",
+      "severity": "ERROR",
+      "msg": "H2 at (64.58,4.5): distance to nearest vertical edge 4.000mm != nearest horizontal edge 4.500mm (tol 0.05)",
+      "detail": {
+        "hole": "H2",
+        "x": 64.58,
+        "y": 4.5,
+        "distanceToVerticalEdgeMm": 4.0,
+        "distanceToHorizontalEdgeMm": 4.5,
+        "toleranceMm": 0.05
+      }
+    },
+    {
+      "code": "LQ10_MOUNTING_HOLE_EDGE_DISTANCE_UNEQUAL",
+      "severity": "ERROR",
+      "msg": "H3 at (4.0,48.8): distance to nearest vertical edge 4.000mm != nearest horizontal edge 4.540mm (tol 0.05)",
+      "detail": {
+        "hole": "H3",
+        "x": 4.0,
+        "y": 48.8,
+        "distanceToVerticalEdgeMm": 4.0,
+        "distanceToHorizontalEdgeMm": 4.54,
+        "toleranceMm": 0.05
+      }
+    },
+    {
+      "code": "LQ10_MOUNTING_HOLE_EDGE_DISTANCE_UNEQUAL",
+      "severity": "ERROR",
+      "msg": "H4 at (64.58,48.8): distance to nearest vertical edge 4.000mm != nearest horizontal edge 4.540mm (tol 0.05)",
+      "detail": {
+        "hole": "H4",
+        "x": 64.58,
+        "y": 48.8,
+        "distanceToVerticalEdgeMm": 4.0,
+        "distanceToHorizontalEdgeMm": 4.54,
+        "toleranceMm": 0.05
+      }
+    },
+    {
+      "code": "LQ11_EQUIVALENT_HEADERS_MISALIGNED",
+      "severity": "ERROR",
+      "msg": "eight_pin_headers: same-pin-count header x-centers differ by 1.001mm > 0.05: J2=17.050, J4=16.050",
+      "detail": {
+        "group": "eight_pin_headers",
+        "axis": "x",
+        "centersMm": {
+          "J2": 17.0504,
+          "J4": 16.0496
+        },
+        "spreadMm": 1.0007,
+        "toleranceMm": 0.05,
+        "pinCounts": {
+          "J2": 8,
+          "J4": 8
+        }
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "J1: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "J1",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "J2: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "J2",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "J3: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "J3",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "J4: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "J4",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "J5: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "J5",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "J6: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "J6",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "J7: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "J7",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "U1: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "U1",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "U2: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "U2",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "U3: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "U3",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "U5: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "U5",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "D1: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "D1",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "D2: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "D2",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "D3: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "D3",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "F1: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "F1",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "SW1: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "SW1",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "Y1: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "Y1",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C3: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C3",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C4: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C4",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C1: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C1",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C2: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C2",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C5: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C5",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C6: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C6",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C7: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C7",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C8: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C8",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C9: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C9",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C10: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C10",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C11: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C11",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C12: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C12",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "C13: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "C13",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "R3: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "R3",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "R4: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "R4",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "R5: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "R5",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "R6: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "R6",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "R7: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "R7",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "R8: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "R8",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "R9: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "R9",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "LED1: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "LED1",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "LED2: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "LED2",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "LED3: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "LED3",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "LED4: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "LED4",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "R10: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "R10",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "R11: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "R11",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "TP1: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "TP1",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "TP2: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "TP2",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "TP3: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "TP3",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "TP4: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "TP4",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "TP5: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "TP5",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    },
+    {
+      "code": "LQ12_PLACEMENT_PRIORITY_MISSING",
+      "severity": "ERROR",
+      "msg": "TP6: placementOrder(positive int) and priorityClass(in ['mechanical_io', 'power_protection', 'core_mcu', 'clock', 'decoupling', 'indicator', 'interface_pullup', 'testpoint']) must be declared in placement plan",
+      "detail": {
+        "ref": "TP6",
+        "placementOrder": null,
+        "priorityClass": null
+      }
+    }
+  ],
+  "warnings": [],
+  "infos": [
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C1",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        21,
+        33
+      ],
+      "distanceMm": 1.02
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C3",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        26,
+        33.4
+      ],
+      "distanceMm": 0.9227
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C6",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        17,
+        44.2
+      ],
+      "distanceMm": 1.3004
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C7",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        46.4,
+        40
+      ],
+      "distanceMm": 1.0991
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C8",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        31.4,
+        29
+      ],
+      "distanceMm": 0.9229
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C12",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        42.2,
+        43.6
+      ],
+      "distanceMm": 1.2644
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C13",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        49.57,
+        44.42
+      ],
+      "distanceMm": 0.6925
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "D2",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        14.8,
+        30.4
+      ],
+      "distanceMm": 0.9722
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "J1",
+      "pin": "A1B12",
+      "kind": "track_to_via",
+      "viaMm": [
+        4.8,
+        36
+      ],
+      "distanceMm": 2.1209
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "R4",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        11.2,
+        30.6
+      ],
+      "distanceMm": 1.0274
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "SW1",
+      "pin": "3",
+      "kind": "track_to_via",
+      "viaMm": [
+        46.6,
+        38.2
+      ],
+      "distanceMm": 1.0299
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "5",
+      "kind": "track_to_via",
+      "viaMm": [
+        33.4,
+        29.025
+      ],
+      "distanceMm": 1.2327
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "21",
+      "kind": "track_to_via",
+      "viaMm": [
+        44.8,
+        30
+      ],
+      "distanceMm": 1.4354
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U2",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.2,
+        35.4
+      ],
+      "distanceMm": 1.1214
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U3",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        42.2,
+        38.8
+      ],
+      "distanceMm": 2.0496
+    }
+  ],
+  "rules": {
+    "minSilkFontMm": 1.0,
+    "refMaxDistanceMm": 3.0,
+    "functionalLabelMaxDistanceMm": 3.0
+  },
+  "scope": "offline layout/silk usability gate; not a replacement for native DRC, 3D, thermal, DFM or actual 1:1 print check"
+}

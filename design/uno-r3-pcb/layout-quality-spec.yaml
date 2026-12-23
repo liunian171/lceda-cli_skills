@@ -1,0 +1,55 @@
+schema: pcb-layout-quality-spec/v1
+project: Arduino UNO R3 minimal system board (L-172 user feedback)
+date: '2026-12-23'
+# User-confirmed targets from feedback: 58 x 42 mm, equal mounting-hole edge margins,
+# USB on board centerline, compact layout; remaining grouping choices are project design intent.
+boardTarget:
+  widthMm: 58.0
+  heightMm: 42.0
+  toleranceMm: 0.05
+silk:
+  minFontMm: 1.0
+  refMaxDistanceMm: 3.0
+  functionalLabelMaxDistanceMm: 3.0
+mechanical:
+  holeEdgeDistanceToleranceMm: 0.05
+gndViaPolicy:
+  enabled: true
+  net: GND
+  maxDirectViaDistanceMm: 2.5
+symmetryGroups:
+  - id: edge_interface_centerline
+    refs: [J1, J7]
+    axis: y
+    toleranceMm: 0.10
+alignmentGroups:
+  - id: usb_cc_cluster
+    refs: [R3, R4, C10]
+    axis: x
+    toleranceMm: 0.05
+headerAlignmentGroups:
+  - id: eight_pin_headers
+    refs: [J2, J4]
+    axis: x
+    toleranceMm: 0.05
+placementOrder:
+  classes: [mechanical_io, power_protection, core_mcu, clock, decoupling, indicator, interface_pullup, testpoint]
+functionalLabels:
+  - ref: J2
+    side: top
+    labels: [{pin: '1', text: NC}, {pin: '2', text: +5V}, {pin: '3', text: RST}, {pin: '4', text: 3V3}, {pin: '5', text: +5V}, {pin: '6', text: GND}, {pin: '7', text: GND}, {pin: '8', text: VIN}]
+  - ref: J3
+    side: top
+    labels: [{pin: '1', text: A0}, {pin: '2', text: A1}, {pin: '3', text: A2}, {pin: '4', text: A3}, {pin: '5', text: A4}, {pin: '6', text: A5}]
+  - ref: J4
+    side: top
+    labels: [{pin: '1', text: D0}, {pin: '2', text: D1}, {pin: '3', text: D2}, {pin: '4', text: D3}, {pin: '5', text: D4}, {pin: '6', text: D5}, {pin: '7', text: D6}, {pin: '8', text: D7}]
+  - ref: J5
+    side: top
+    labels: [{pin: '1', text: D8}, {pin: '2', text: D9}, {pin: '3', text: D10}, {pin: '4', text: D11}, {pin: '5', text: D12}, {pin: '6', text: D13}, {pin: '7', text: GND}, {pin: '8', text: AREF}, {pin: '9', text: A4}, {pin: '10', text: A5}]
+  - ref: J6
+    side: top
+    labels: [{pin: '1', text: D12}, {pin: '2', text: +5V}, {pin: '3', text: D13}, {pin: '4', text: D11}, {pin: '5', text: RST}, {pin: '6', text: GND}]
+  - ref: J7
+    side: top
+    labels: [{pin: '1', text: GND}, {pin: '2', text: +5V}, {pin: '3', text: A5}, {pin: '4', text: A4}]

@@ -1,6 +1,11 @@
 # UNO R3 最小系统板 · PCB 最终状态（2026-12-23 L-171）
 
-## 1. 结论
+## L-172 复审更正（最新，优先于下文历史 PASS）
+- 用户指出实际板存在12类布局/丝印问题。新增 `pcb-layout-quality-audit.py` 后旧板实测 **FAIL 279 errors**；强化后的 `release-gate-old-with-layout-quality.json`：`ok=false, verdict=FAIL, releaseReady=false, failedChecks=[layoutQualityChecks]`。
+- 因此下文“releaseReady=true/PASS”仅是按旧gate（没有布局/丝印硬审计）得出的历史结论，**现已作废，不得称整完或可发布**。实际板仍是旧68.58×53.34布局，尚未按58×42重排/重布/重做丝印。
+- 新门禁/断言/根因逐项说明见 [skill-pcb-gap-review.md](skill-pcb-gap-review.md) 与仓库 `docs/pcb-layout-quality-assertions.md`；实际工程新证据 `evidence/layout-quality-old-fail.json`、`evidence/release-gate-old-with-layout-quality.json`。
+
+## 1. 结论（历史旧gate，已作废）
 - **实际 EDA 工程现已包含最终 PCB。** L-171 写回后从实际工程活API重读：49件/192pad/448线/87过孔/2实填GND pour/102 strings，`actual-project-drc.json` passed0，`actual-project-release-gate.json` PASS/releaseReady=true五项全ok；与工作副本final geometry/snapshot逐对象相等（仅projectUuid/generatedAt不同）。
 - **工作副本 PCB 已完成离线 release gate 全项：`verdict=PASS, releaseReady=true, failedChecks=[]`。** 同时 `policy`、低层 `geometry`、`viaPlacement`、`referenceSilk`、`padAxisAdvisory` 五项全部 ok；原生 DRC `passed / 0 violations`，关闭重开新会话后再跑 DRC/导出仍通过。
 - 这块板现在是 **49 件、Top 单面、双层布线、双面 GND 实填、45° 切角、带 Top 功能丝印与 Bottom 位号索引的 DRC0/Gate PASS 样机稿**。

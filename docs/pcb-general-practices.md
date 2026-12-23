@@ -219,10 +219,10 @@
 | `pcb-gnd-via-placement-audit.py` | 同网过孔相对同网焊盘：外相切/边重叠/焊盘内豁免 | geometry+snapshot `--net GND --allow-inside ...` | AABB 圆近似；不是 DRC/DFM 签核；为警告级规划门 |
 | `pcb-reference-silk-audit.py` | 每个元件有可见位号、字号阈值、轴对齐警告 | snapshot `--min-mm` | 只看板级 strings；原生 ATTR/封装图形另回读/审计 |
 | `pcb-pad-axis-alignment-audit.py` | 同向近轴同网焊盘候选、已声明对齐组偏差、朝向相反排除 | snapshot `--near-mm --near-span-mm --tol-mm --expect` | advisory；不自动改板；不等同几何/DRC |
-| `pcb-release-gate.py` | 统一离线 release gate：同时跑 policy audit 与低层几何硬角/相切/半径审计，**release PASS 必须带 `--snapshot`** 叠加接地过孔/位号/近轴对齐检查 | `--geometry --policy --out --snapshot <snapshot.json> [--plan ... --net ... --allow-inside ... --allow-hidden ... --arc-r-min-mm ...]`；开发 smoke 可显式 `--allow-partial` | 完整通过才 `verdict=PASS, releaseReady=true`；任一硬项 FAIL整体FAIL；缺 snapshot 默认硬 FAIL `snapshotChecks`，`--allow-partial` 仅 `PARTIAL, releaseReady=false`；**不执行原生 DRC/DFM/热/电流/SI**；DRC证据仍在几何`drc`或独立原生流程 |
+| `pcb-release-gate.py` | 统一离线 release gate：policy audit + 低层几何 + viaPlacement/referenceSilk/padAxisAdvisory + **layoutQualityChecks**；完整 release 必须同时带 snapshot 和 layout spec/placement plan/pcb file | `--geometry --policy --out --snapshot <snap.json> --layout-spec <spec.yaml> --placement-plan <plan.json> --pcb-file <PCB1.epcb2>`；开发 smoke 仅可 `--allow-partial` | 全部执行并通过才 `PASS/releaseReady=true`；缺 snapshot 或 layout-spec 硬FAIL；`--allow-partial` 仅 `PARTIAL/releaseReady=false`；**不替代原生 DRC/DFM/热/电流/SI** |
 | `pcb-footprint-silk-audit.py` / `pcb-silk-drill-audit.py` | 封装内置丝印↔焊盘/钻孔净距 | PCB/封装+snapshot+geometry | 既有 P-05/P-05b；需真实渲染/DFM 补充 |
 
-所有断言输出只是工程门禁的一个维度：最终仍需目标板厂 DFM、原生 DRC、网络连通/回读、热/载流/电压降、SI/PI/EMC/安规等专项证据。**禁止用 policy PASS 单独替代几何审计结论**；统一门禁 `pcb-release-gate.py` 的 release 通过要求 `--snapshot` 且 policy+低层几何+via/silk/近轴全部执行并通过，`releaseReady=true`；不带 snapshot 默认 FAIL `snapshotChecks`（`snapshotChecks=NOT_CHECKED`），`--allow-partial` 只允许开发 smoke 并返回 `PARTIAL/releaseReady=false`，不能用于发布。低层几何审计的默认半径/斜线是紧档示例，非目标板通用阈值，需按项目 policy/工艺通过 `--arc-r-min-mm/--arc-r-max-mm/--max-long-diagonal-mm` 明确覆盖。
+所有断言输出只是工程门禁的一个维度：最终仍需目标板厂 DFM、原生 DRC、网络连通/回读、热/载流/电压降、SI/PI/EMC/安规等专项证据。**禁止用 policy/DRC0/referenceSilk计数单独替代布局丝印可用性结论**；统一门禁 `pcb-release-gate.py` 的 release 通过要求 `--snapshot` 且 `--layout-spec --placement-plan` 及 `--pcb-file`/`--footprint-silk-report`，policy+geometry+via/reference/pad-axis+layoutQualityChecks 全执行并通过才 `releaseReady=true`；缺任一组默认 FAIL，`--allow-partial` 只允许开发 smoke 且永不release-ready。低层几何审计的默认半径/斜线是紧档示例，非目标板通用阈值，需按项目 policy/工艺覆盖。
 
 ---
 
@@ -259,3 +259,10 @@
 5. **多版本工作树与并发编辑**：共享仓库可能有多个会话并行修改；每次仅提交自己确认的变更集并先读最新文件，避免覆盖他人。提交前跑相关回归；未提交的本地文件不等于仓库固化版本。
 
 统一 `pcb-release-gate.py` 只把已有离线检查合并且 fail-closed；它不自动修复问题、不替代原生 DRC/DFM，也不保证不存在上述缺口。
+
+
+## 13. 布局/丝印可制造性硬断言（L-172）
+- 入口 `scripts/audit/pcb-layout-quality-audit.py`，项目spec如 `design/uno-r3-pcb/layout-quality-spec.yaml`；问题→断言/根因详见 `docs/pcb-layout-quality-assertions.md`。
+- **不再接受**：只数每件有ref（哪怕全丢背面表）、只查最小字高0.45、只看已有via是否贴pad、只跑policy/geometry就称可发布。
+- 必查：foreign footprint silk↔pad/silk；board STRING真实墨迹bbox↔pad/文字；font≥项目默认1.0mm；接口每脚top label近pad≤3mm；ref同装配面近本体≤3mm；板中心线对称；目标尺寸/面积；同数header同轴；声明组对齐；每SMD GND pad直接到就近via（不穿其他pad）；孔到相邻两边距离相等；placementOrder/priorityClass声明且不逆序。
+- 文字bbox是程序化保守估算（当前API无STRING bbox），仍需真实渲染/1:1/板厂DFM；估算不能作为“无碰撞”唯一最终证据，但必须作为布局前硬约束。

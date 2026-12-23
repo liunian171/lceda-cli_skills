@@ -157,3 +157,13 @@
 - **接地/回流过孔位置优先级**：同网焊盘外相切优先 → 仅连通需要时微重叠焊盘边 → 完全盘内须具名几何豁免；此豁免只表示“无外置位置”的布局风险接受，**不能代替板厂填平/塞孔/SMT评估，也不能绕过项目 `via_in_pad: forbid/filled_only/restricted` policy**。相邻同网焊盘可共用边沿孔；严格零重叠相切可能被 DRC 判不连通，应实测调整。机判入口：`scripts/audit/pcb-gnd-via-placement-audit.py geometry.json snapshot.json out.json --net <GND/其他同网> --allow-inside <ref.pin,...>`（AABB 圆近似，仅规划警告门禁，不替代 DRC/DFM）。
 - **丝印避让**：文字框需检查同面焊盘、过孔、钻孔/槽孔与同层其它文字；板级文字可能出现在 snapshot `strings[]` 而非 `texts[]`；重跑前按层去重。
 - 以上通用原则及参数化边界归入 `docs/pcb-general-practices.md` §3/§5/§9，作为跨项目入口；具体坐标/网络案例留在项目证据册。
+
+
+## 7. L-172 丝印可制造性硬断言（用户反馈闭环）
+- 入口 `pcb-layout-quality-audit.py` + `pcb-footprint-silk-audit.py`，并已接入 `pcb-release-gate.py --layout-spec ... --pcb-file ...`。
+- `LQ01_*` foreign footprint silk ink↔pad <0.15mm ERROR；`LQ04_SILK_SILK_*` foreign silk↔silk <0.15mm ERROR。旧板 C8/Y1、U3/C12等均命中，原信息型audit未入gate是根因。
+- `LQ02_SILK_FONT_BELOW_DEFAULT`：board STRING 可见功能/位号字高不得低于项目默认 floor（UNO spec 1.0mm）；旧板101/102低于1.0。0.45mm只能作为板厂极限而非可读默认。
+- `LQ03_TOP_FUNCTIONAL_LABEL_MISSING/NOT_NEAR_PIN`：spec逐接口逐pin列期望top label，距对应pad≤3mm；旧J6六脚全无。
+- `LQ05_REFERENCE_WRONG_SIDE/MISSING/TOO_FAR`：每件位号须在同贴装面、墨迹距本体pads≤3mm；Bottom索引表不算近位号。
+- `LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD/OVERLAP`：程序化 `text_bbox`（fontSize/lineWidth/字符数/对齐/旋转）算STRING墨迹bbox，查同面开窗焊盘与同层文字；当前API无STRING bbox，保守估算仍须渲染/1:1/DFM。
+- 元件封装内置丝印冲突不能靠缩字/隐藏位号规避；需移动元件/旋转/留丝印空间。旧板尚未重排，FAIL记录见 `design/uno-r3-pcb/evidence/layout-quality-old-fail.json`。

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Unified offline PCB release gate for generic geometry/policy + required snapshot checks for release PASS.
+"""Unified offline PCB release gate for geometry/policy + required snapshot and layout-quality checks for release PASS.
 
 Runs independent checks and returns one fail-closed verdict. Neither policy PASS alone nor
-native DRC0 alone is accepted as full style/DFM release. Omitting --snapshot is a hard FAIL
-unless the dev-only --allow-partial flag is passed; that path yields PARTIAL, releaseReady=false.
+native DRC0 alone is accepted as full style/DFM release. Full release requires BOTH --snapshot
+and --layout-spec (+ --placement-plan and --pcb-file or --footprint-silk-report). Omitting either
+is a hard FAIL unless dev-only --allow-partial is passed; that path yields PARTIAL, releaseReady=false.
 
 Required:
   --geometry <geo.json> --policy <project-policy.yaml|json> --out <gate.json>
@@ -14,7 +15,11 @@ Optional:
   --allow-inside REF.PIN,...           geometry-only no-room waiver; NOT via-in-pad process approval
   --allow-hidden REF,...               documented hidden-reference compensation waiver (WARNING only)
   --ref-min-mm 0.45                    minimum board-level reference font height
-  --allow-partial                      DEV ONLY: run policy+geometry only without snapshot; PARTIAL / never release-ready
+  --allow-partial                      DEV ONLY: permit missing snapshot/layout checks as PARTIAL; never release-ready
+  --layout-spec <quality-spec.yaml>    project layout/silk/mechanical quality assertions (required for release PASS)
+  --placement-plan <plan.json>         placement plan with board/holes/components/order/priority classes
+  --pcb-file <PCB1.epcb2>              raw PCB for footprint-silk geometry audit (or supply precomputed report)
+  --footprint-silk-report <report.json> optional precomputed pcb-footprint-silk-audit report
   --arc-r-min-mm / --arc-r-max-mm / --max-long-diagonal-mm
                                        project-specific low-level profile thresholds
   --near-mm 1.0 --near-span-mm 5.0 --tol-mm 0.01
@@ -48,7 +53,8 @@ def main():
     ap.add_argument("--geometry",required=True);ap.add_argument("--policy",required=True);ap.add_argument("--out",required=True)
     ap.add_argument("--plan");ap.add_argument("--snapshot");ap.add_argument("--net",default="GND")
     ap.add_argument("--allow-inside",default="");ap.add_argument("--allow-hidden",default="")
-    ap.add_argument("--allow-partial",action="store_true",help="development only: allow policy+geometry-only PARTIAL without snapshot; never release-ready")
+    ap.add_argument("--allow-partial",action="store_true",help="development only: allow missing snapshot/layout checks as PARTIAL; never release-ready")
+    ap.add_argument("--layout-spec");ap.add_argument("--placement-plan");ap.add_argument("--pcb-file");ap.add_argument("--footprint-silk-report")
     ap.add_argument("--ref-min-mm",type=float,default=.45)
     ap.add_argument("--arc-r-min-mm",type=float);ap.add_argument("--arc-r-max-mm",type=float);ap.add_argument("--max-long-diagonal-mm",type=float)
     ap.add_argument("--near-mm",type=float,default=1.0);ap.add_argument("--near-span-mm",type=float,default=5.0);ap.add_argument("--tol-mm",type=float,default=.01)
@@ -77,24 +83,45 @@ def main():
         axis_args=[a.snapshot,axis_rep,"--near-mm",str(a.near_mm),"--near-span-mm",str(a.near_span_mm),"--tol-mm",str(a.tol_mm)]
         for ex in a.expect:axis_args+=["--expect",ex]
         checks.append(run_check("padAxisAdvisory","pcb-pad-axis-alignment-audit.py",axis_args,axis_rep))
-    failed=[c["name"] for c in checks if not c["ok"]]
     missing_checks=[]
     snapshot_state="RAN" if a.snapshot else ("NOT_CHECKED_PARTIAL_ALLOWED" if a.allow_partial else "NOT_CHECKED")
     if not a.snapshot:
         missing_checks=["viaPlacement","referenceSilk","padAxisAdvisory"]
         if not a.allow_partial:
             checks.append({"name":"snapshotChecks","ok":False,"returncode":None,"report":None,"verdict":"NOT_CHECKED","errors":None,"stderr":"no --snapshot supplied: reference-designator and same-net via checks were not run; pass --snapshot for a release gate (--allow-partial is dev-only)"})
-            failed=[c["name"] for c in checks if not c["ok"]]
-    full=bool(a.snapshot)
+    layout_state="NOT_CHECKED"
+    if not a.layout_spec:
+        missing_checks.append("layoutQualityChecks")
+        if not a.allow_partial:
+            checks.append({"name":"layoutQualityChecks","ok":False,"returncode":None,"report":None,"verdict":"NOT_CHECKED","errors":None,"stderr":"no --layout-spec supplied: silk/reference proximity/font/functional-label/symmetry/dimensions/alignment/GND-via/hole-margin/priority assertions were not run; pass --layout-spec --placement-plan and --pcb-file (or --footprint-silk-report); --allow-partial is dev-only"})
+    elif not a.snapshot or not a.placement_plan or not (a.pcb_file or a.footprint_silk_report):
+        layout_state="ERROR"
+        checks.append({"name":"layoutQualityChecks","ok":False,"returncode":None,"report":None,"verdict":"ERROR","errors":None,"stderr":"--layout-spec requires --snapshot, --placement-plan and either --pcb-file or --footprint-silk-report"})
+    else:
+        fpr=a.footprint_silk_report
+        if not fpr:
+            fpr=str(stem)+".footprint-silk.json"
+            fp_cmd=[sys.executable,str(SCRIPTS/"pcb-footprint-silk-audit.py"),a.pcb_file,a.snapshot,fpr]
+            fp_proc=subprocess.run(fp_cmd,capture_output=True,text=True,encoding="utf-8",errors="replace")
+            if not Path(fpr).is_file():
+                checks.append({"name":"layoutQualityChecks","ok":False,"returncode":fp_proc.returncode,"report":fpr,"verdict":"ERROR","errors":None,"stderr":(fp_proc.stderr or fp_proc.stdout or "footprint-silk audit produced no report")[-800:]})
+                layout_state="ERROR"
+        if layout_state!="ERROR":
+            lq_rep=str(stem)+".layout-quality.json"
+            lq_args=["--geometry",a.geometry,"--snapshot",a.snapshot,"--plan",a.placement_plan,"--spec",a.layout_spec,"--out",lq_rep,"--footprint-silk-report",fpr]
+            checks.append(run_check("layoutQualityChecks","pcb-layout-quality-audit.py",lq_args,lq_rep))
+            layout_state="RAN"
+    failed=[c["name"] for c in checks if not c["ok"]]
+    full=bool(a.snapshot and a.layout_spec and layout_state=="RAN")
     ok=not failed
     verdict="FAIL" if failed else ("PASS" if full else "PARTIAL")
     out_data={"schema":"lceda-pcb-release-gate-v1","ok":ok,"verdict":verdict,"failedChecks":failed,
-              "snapshotChecks":snapshot_state,"missingChecks":missing_checks,"releaseReady":bool(full and not failed),
-              "checks":checks,"scope":"offline generic policy/style gate; native DRC must be in geometry.drc and passed; not DFM/current/thermal/SI/manufacturing signoff; release PASS requires --snapshot",
-              "note":"referenceSilk/padAxisAdvisory may be warnings-only; their report ok semantics apply. Policy and geometry gates are hard. PARTIAL is development-only and is not release-ready."}
+              "snapshotChecks":snapshot_state,"layoutQualityChecks":layout_state,"missingChecks":missing_checks,"releaseReady":bool(full and not failed),
+              "checks":checks,"scope":"offline generic policy/style + layout/silk usability gate; native DRC must be in geometry.drc and passed; not DFM/current/thermal/SI/3D/manufacturing signoff; release PASS requires --snapshot AND --layout-spec",
+              "note":"referenceSilk/padAxisAdvisory may be warnings-only; their report ok semantics apply. Policy, geometry, layoutQualityChecks are hard. PARTIAL is development-only and is not release-ready."}
 
     out.write_text(json.dumps(out_data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"ok":out_data["ok"],"verdict":out_data["verdict"],"releaseReady":out_data["releaseReady"],"snapshotChecks":snapshot_state,"failedChecks":failed,"checks":[{k:c[k] for k in ("name","ok","errors")} for c in checks]},ensure_ascii=False))
+    print(json.dumps({"ok":out_data["ok"],"verdict":out_data["verdict"],"releaseReady":out_data["releaseReady"],"snapshotChecks":snapshot_state,"layoutQualityChecks":layout_state,"failedChecks":failed,"checks":[{k:c[k] for k in ("name","ok","errors")} for c in checks]},ensure_ascii=False))
     return 0 if out_data["ok"] else 1
 
 

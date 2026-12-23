@@ -956,3 +956,9 @@ E46 证据/规则：`rules/pcb-placement-rules.{yaml,json}`、`schemas/pcb-place
 - `pcb-gnd-via-placement-audit.py`：`--allow-inside` 仅布局无外置空间风险接受；输出 `process_caveat` 明示不是填平/塞孔/SMT批准，也不能绕过项目 `via_in_pad` forbid/filled_only/restricted。`--net` 参数化、通用 `VIA_*` 码。
 - `pcb-reference-silk-audit.py`：默认每元件可见位号；`--allow-hidden REF,...` 仅登记项目隐藏补偿豁免 WARNING，仍需装配图/BOM/坐标补偿证据。
 - `tests/test_pcb_release_gate.py`、`tests/test_pcb_generic_practice_audits.py` 新增覆盖；相关测试套件通过。
+
+
+### L-172 · 布局/丝印质量审计（2026-12-23 用户反馈）
+- `scripts/audit/pcb-layout-quality-audit.py --geometry ... --snapshot ... --plan ... --spec ... [--footprint-silk-report ...] --out ...`：FAIL非零。`LQ01..LQ12`覆盖12类问题；旧UNO板实际 `layout-quality-old-fail.json` 279 errors。
+- `scripts/audit/pcb-release-gate.py` 新增 `--layout-spec --placement-plan --pcb-file [--footprint-silk-report]`；full PASS需 snapshot+layoutQualityChecks都执行且ok。缺layout spec硬FAIL `layoutQualityChecks`；`--allow-partial`仅PARTIAL/releaseReady=false。
+- `tests/test_pcb_layout_quality_audit.py` 14项（baseline PASS+12类问题+text bbox）；`tests/test_pcb_release_gate.py` 5项。规范/根因映射：`docs/pcb-layout-quality-assertions.md`。

@@ -83,3 +83,10 @@
 - 用户明确要求“eda实际工程里面也加上”：实际原工程原先为空PCB（400字节，live0器件）；先完整备份`design/backups/uno-r3-actual-original-before-writeback/`，关闭原可见会话后仅回写`pcb/PCB1.epcb2`与`.eprj3`保存元数据，重开可见会话`8ade1ee9…`。
 - 实际工程从活API重读 `evidence/actual-project-geometry.json`/`actual-project-snapshot.json`：49件/192pad/448线/87孔/2实填pours/102 strings，与工作副本final逐对象相等；`actual-project-drc.json` passed0；`actual-project-release-gate.json` PASS/releaseReady=true五项全ok。
 - 结论：工作副本与真实EDA工程现已一致；原理图13个sch文件哈希不变。制造/热/SI/DFM及Kickoff未确认项仍OPEN，不因写回原工程而改变。
+
+
+## 9. L-172 用户反馈复审：旧PASS不成立，新增布局质量断言
+- 用户指出12类问题：C8/U1/Y1丝印冲突、用户丝印太小、J6 top标签缺、C12/U3丝印干涉、位号背面不就近、USB等不对称、板大需58×42、C10/R3/R4未对齐、GND pad未各自就近via、孔边距不等、J2/J4未对齐、placement优先级未记录。
+- 根因：已有footprint silk audit是信息型return0且未进gate；referenceSilk只看ref存在任意层且min0.45；我只查pad-pad/hole/via未把footprint silk/文字bbox纳入；机械/对称/等距孔/GND独立via/priority无断言。
+- 已新增 `pcb-layout-quality-audit.py`、项目 `layout-quality-spec.yaml`、14项单测；强化release gate要求snapshot+layoutQualityChecks。旧板实测279 errors，`release-gate-old-with-layout-quality.json` FAIL `[layoutQualityChecks]`，旧releaseReady=true作废。
+- **旧实际板尚未重排/重布/重做丝印**，仍是原68.58×53.34布局；需要按新spec重做。完整映射见 `docs/pcb-layout-quality-assertions.md`。

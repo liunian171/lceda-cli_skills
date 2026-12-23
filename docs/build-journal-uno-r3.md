@@ -828,3 +828,7 @@ A/B/C 重跑：30 器件、137 桩线、13 NC、38 网络、DRC 0。
 - 用户要求实际EDA工程也加上；实际原工程live PCB为0件、磁盘400字节，与副本比仅PCB与epj保存时间不同，原理图逐字节同。
 - 先备份17文件至design/backups/uno-r3-actual-original-before-writeback，关闭原用户会话007a…，仅复制final PCB/epj后可见重开8ade…。实际活读geometry/snapshot与副本final逐对象相等，DRC passed0、gate PASS五项ok/releaseReady=true；PowerShell BOM曾致snapshot审计JSON读取失败，用utf-8-sig归一后重跑解决，非板问题。
 - 原件备份可回滚；原理图未改。制造/热/SI/Kickoff OPEN仍在。
+
+## §47 · L-172 12项布局/丝印反馈与断言闭环（2026-12-23）
+- 用户逐项指出真实缺陷；复核旧gate只覆盖policy/geometry/via/ref存在，没有footprint silk硬门、没有默认字号/就近位号/接口标签/机械对称/目标尺寸/孔边距/GND覆盖/优先级。旧releaseReady=true过度乐观，作废。
+- 新增layout-quality audit与spec，实测279 errors，全PCB相关70 tests OK；强化gate旧板FAIL layoutQualityChecks。**尚未重排实际板**，后续按58×42新规格做，不能以文档/断言完成冒充PCB整改完成。

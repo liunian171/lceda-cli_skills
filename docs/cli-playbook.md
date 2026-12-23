@@ -2104,3 +2104,8 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 ### P115 · 把工作副本整套PCB写回实际工程：先关可见会话、只回PCB元数据、实际活读复核（2026-12-23 L-171）
 - `.eprj3`是目录型工程，CLI help说明与可见编辑器双向同步；用户窗口仍开着空板时直接覆盖磁盘有内存回写风险。先live只读确认实际原工程为空（激活PCB后组件0），完整备份，再`session close --session … --destroy true`关原窗口；只复制`pcb/PCB1.epcb2`和项目`.eprj3`（其余原理图哈希逐一相等，不要覆盖sch），`lceda-pro open --path …`可见重开新session。
 - 写回后别信文件大小：在重开实际工程里调用与副本相同的只读Exporter（只把UUID guarda5dd→0651），确认projectUuid0651、组件/线/孔/pour/strings与副本final逐对象相等、DRC passed0、统一gate带snapshot PASS。PowerShell `| Set-Content -Encoding utf8`在PS5产生BOM，三个snapshot审计用utf-8 strict会JSONDecodeError；evidence需用utf-8-sig读→utf-8无BOM写再重跑，不把工具链ENCODING ERROR误判为板失败。
+
+### P116 · PCB交付前必须同时过硬门禁：DRC/geometry/ref存在不够，封装丝印/默认字高/近位号/布局机械要单列（L-172）
+- `pcb-footprint-silk-audit.py`信息型输出不会让gate失败；必须由`pcb-layout-quality-audit.py`消费并ERROR，且release gate要求`--layout-spec --placement-plan --pcb-file`。
+- 不能用Bottom ref表或0.65–0.8mm字蒙混referenceSilk min0.45；默认用户字高≥1.0、同面ref距本体≤3mm、每接口逐脚top标签近pad≤3mm、STRING墨迹bbox↔pad/文字。
+- 布局spec还需板目标/对称/对齐组/等边孔距/GND每pad独立via/placementOrder+priorityClass；旧UNO板FAIL279 errors是实测反例。

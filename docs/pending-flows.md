@@ -727,3 +727,7 @@ UNO R3 按 8 个功能元件簇（核心 + 周边，30/30 器件）完成重排�
 
 ### B-32 再次更新（L-171）
 - 已写回实际EDA工程（仅PCB+元数据，sch未改），实际工程实际重读DRC passed0、统一gate PASS/releaseReady=true。备份 `uno-r3-actual-original-before-writeback`。边界仍：机械/层叠/交付Kickoff未确认，制造包/DFM/热/阻抗/EMC未做；实际可见会话8ade1ee9…保留。
+
+### B-33 · UNO PCB 12项布局/丝印缺陷与工具缺口（L-172，OPEN）
+- 用户反馈旧板C8/Y1/U3/C12丝印冲突、小字、缺J6、位号背面、不对称、超尺寸、GND via串线、孔不等距、排针不对齐、优先级未记录；新layout-quality audit实测279 errors、强化gate releaseReady=false。旧板尚未重排。
+- 证据：`design/uno-r3-pcb/evidence/layout-quality-old-fail.json`、`release-gate-old-with-layout-quality.json`；规范：`docs/pcb-layout-quality-assertions.md`。

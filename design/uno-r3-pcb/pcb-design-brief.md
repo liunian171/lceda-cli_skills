@@ -94,3 +94,6 @@
 |---|---|---|
 | 2026-12-23 | v0.1 | 建立工作副本、导入49器件、板框/孔/全套布局写入副本并回读；写 routing policy v0.1。 |
 | 2026-12-23 | v0.2 执行 | 两层全布通：39非GND网 + 显式GND stitch/trunk + 双面GND pour；R4上移0.75；原生DRC passed；policy v0.2 PASS；几何风格审计 FAIL126；丝印与制造包 OPEN。 |
+
+
+> **L-172 更正（最新）**：用户12类反馈成立；旧板在新 `pcb-layout-quality-audit.py` FAIL279 errors，强化gate `releaseReady=false`。上文L-170/L-171的PASS仅旧gate历史结论，已作废。目标改为58×42mm、四孔等边距、USB居中、用户字高≥1.0、位号同面就近、J6逐脚等；实际板尚未重排。

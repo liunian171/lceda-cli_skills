@@ -2562,3 +2562,8 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 按关键网优先顺序搜索后，`r2-prio-search-7.json`仅缺DTR C5.1；用C5.1/U2.13旁0.5/0.3mm过孔+Inner1走线手动补DTR，`r2-full-candidate3.json`：39/39非GND网连通（含USB_DP/USB_DN/CC1/CC2/VBUS_IN全部）。
 - 原生DRC `r2-drc-full.json`：failed40 = 38 No Connection(全部GND未布) + 1 Safe Spacing(RESET底层y26.6走线 vs DTR via(19.8,26.1) 0.5/0.3) + 1 Other Spacing(设备间距unknown at50.05,12.76待定位)。DTR viaSize已从0.4/0.2改0.5/0.3后通过；U2.13 via改(21.86,22.87)消除焊盘间距。
 - 仍未完成：RESET/DTR最后一处间距、otherClearance定位、GND独立via/铺铜、丝印、最终gate、写回。
+
+### 2026-12-24 L-181 用户要求把当前r2 WIP更新到实际工程
+- 备份实际工程 `design/backups/uno-r3-actual-pre-r2-wip/`（17文件，旧PCB1364605字节）；关闭原可见会话49610232…后，复制r2副本 `pcb/PCB1.epcb2`(1167835字节)与`.eprj3`到实际工程，重开可见窗口session `0569c4eb-10a9-4128-98ee-bf8238c51526`（origin cli,headless=false）。
+- 实际工程活读确认：projectUuid0651…、pcbUuid fe8c…、4铜层Top/Bottom/Inner1/Inner2、49件、290线、62过孔、0字符串；实际DRC `actual-project-r2-wip-drc.json` failed40=No Connection38(全GND)+Safe Spacing1(RESET y26.6 vs DTR via)+Other Spacing1(otherClearance unknown at50.05,12.76)。
+- **状态：实际工程现为r2 WIP四层板，不是最终完成；GND/铺铜/丝印/全gate仍未做。旧实际工程备份可回滚。**

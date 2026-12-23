@@ -5,6 +5,10 @@
 - 因此下文“releaseReady=true/PASS”仅是按旧gate（没有布局/丝印硬审计）得出的历史结论，**现已作废，不得称整完或可发布**。实际板仍是旧68.58×53.34布局，尚未按58×42重排/重布/重做丝印。
 - 新门禁/断言/根因逐项说明见 [skill-pcb-gap-review.md](skill-pcb-gap-review.md) 与仓库 `docs/pcb-layout-quality-assertions.md`；实际工程新证据 `evidence/layout-quality-old-fail.json`、`evidence/release-gate-old-with-layout-quality.json`。
 
+## L-181 实际工程 WIP（最新）
+- 用户要求把当前过程更新到实际工程。已备份旧实际工程到 `design/backups/uno-r3-actual-pre-r2-wip/`，关闭原会话后只覆盖 `pcb/PCB1.epcb2` 与 `.eprj3`，重开可见窗口 session `0569c4eb…`。
+- 实际工程现为：**4 层（Top/Inner1/Inner2/Bottom）、49 件、58×42 布局、290 线、62 过孔、0 字符串**；原生 DRC `failed40` = 38 GND No Connection + 1 Safe Spacing(DTR/RESET) + 1 Other Spacing。**这是 WIP，不是最终通过版；GND/铺铜/丝印/全 gate 未完成。** 证据 `evidence/actual-project-r2-wip-probe.json`、`actual-project-r2-wip-drc.json`。
+
 ## 1. 结论（历史旧gate，已作废）
 - **实际 EDA 工程现已包含最终 PCB。** L-171 写回后从实际工程活API重读：49件/192pad/448线/87过孔/2实填GND pour/102 strings，`actual-project-drc.json` passed0，`actual-project-release-gate.json` PASS/releaseReady=true五项全ok；与工作副本final geometry/snapshot逐对象相等（仅projectUuid/generatedAt不同）。
 - **工作副本 PCB 已完成离线 release gate 全项：`verdict=PASS, releaseReady=true, failedChecks=[]`。** 同时 `policy`、低层 `geometry`、`viaPlacement`、`referenceSilk`、`padAxisAdvisory` 五项全部 ok；原生 DRC `passed / 0 violations`，关闭重开新会话后再跑 DRC/导出仍通过。

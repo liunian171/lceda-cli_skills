@@ -46,3 +46,12 @@ python scripts/audit/pcb-release-gate.py --geometry <geometry.json> --policy <po
 - `tests/test_pcb_layout_quality_audit.py`：14 tests，baseline PASS + 每项 #1–#12 的失败码（含文本bbox碰撞）；`tests/test_pcb_release_gate.py`：5 tests，验证缺layout spec硬FAIL、snapshot+layout可full PASS。
 - 旧板实际 `layout-quality-old-fail.json` 279 errors（各代码计数见上表/文件）；`release-gate-old-with-layout-quality.json` 明确 `releaseReady=false, failedChecks=[layoutQualityChecks]`。
 - **旧板还没有按新规范重排/重布**：本文件是断言与门禁修复，不是板子修复完成声明。后续要按58×42目标重排并重新DRC/全gate。
+
+
+## 6. L-183 通用断言总表（用户2026-12-24要求）
+- **元件对齐**：`LQ08_ALIGNMENT_GROUP_MISALIGNED` / `LQ08_ALIGNMENT_COMPONENT_MISSING`，spec.alignmentGroups 任意 refs/axis(x|y)/toleranceMm，按铜焊盘 union AABB 中心测量，不含硬编码位号；`LQ11_EQUIVALENT_HEADERS_MISALIGNED` / `LQ11_HEADER_GROUP_NOT_EQUIVALENT` 专查同 pin 数排针/排母组；`pcb-pad-axis-alignment-audit.py` 仍作同向近轴候选 WARN。
+- **螺丝孔等距**：`LQ10_MOUNTING_HOLE_EDGE_DISTANCE_UNEQUAL`，对所有 plan.holes 计算到最近竖边/横边的直线距离，|dx-dy|>tolerance 即 ERROR；通用任意板框/孔数。
+- **排针排母对齐**：`LQ11_*` 校验组内 pin 数相同（否则 NOT_EQUIVALENT），同 pin 数组内铜焊盘包络中心在声明 axis 的 spread≤tolerance，否则 MISALIGNED；UNO 用 [J2,J4] axis=x。
+- **布局/布线优先级门禁**：摆放 `LQ12_PLACEMENT_PRIORITY_MISSING/ORDER_DUPLICATE/NOT_CONTIGUOUS/PRIORITY_ORDER_INVERSION`（每件 placementOrder 正整数唯一连续 + priorityClass 不逆序）；布线 `LQ14_ROUTING_PRIORITY_MISSING` / `LQ14_ROUTING_ORDER_DUPLICATE` / `LQ14_ROUTING_PRIORITY_CLASS_INVALID` / `LQ14_ROUTING_PRIORITY_MISSING_CRITICAL_NETS` / `LQ14_ROUTING_PRIORITY_INVERSION`（plan.routingOrder + routingPriorityClass；spec.routingPriority.classes 内类别按序单调，且 criticalNets 必须先于任何非关键网）。
+- **丝印与元件布置同阶段**：`LQ13_SILK_PLACEMENT_NOT_CODESIGNED`（spec.workflow.silkCoDesignRequired=true 时，plan.workflow.silkCoDesign.stage 必须是 placement/placement_stage/co_design 且有非空 silk plan 引用）；同时 LQ01–LQ05 的封装丝印/文字 bbox/默认字号/功能标签/近位号在布局门禁即判，不能等布线后补丝印。
+- **门禁**：以上均在 `pcb-layout-quality-audit.py` 内，`pcb-release-gate.py` 的 `layoutQualityChecks` 硬项统一执行；单测 `tests/test_pcb_layout_quality_audit.py` 17项通过。UNO spec 已启用 workflow.silkCoDesignRequired、routingPriority.required 与 classes；实际 r2 plan 已补真实 routingOrder/routingPriorityClass（39网），但类别顺序仍报 LQ14_ROUTING_PRIORITY_INVERSION 22（USB-first 不等于全类单调），丝印同阶段方案仍缺，故报 LQ13 1，需整改后才算按新规范完成。

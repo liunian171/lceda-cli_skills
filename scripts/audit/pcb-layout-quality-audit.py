@@ -360,6 +360,54 @@ def audit(geo, snap, plan, spec, fp_report):
         for r in sorted(snap_refs - plan_refs): err("LQ12_PLACEMENT_PLAN_MISSING_COMPONENT", f"{r} exists in PCB snapshot but not placement plan", ref=r)
         for r in sorted(plan_refs - snap_refs): err("LQ12_PLACEMENT_PLAN_EXTRA_COMPONENT", f"{r} exists in placement plan but not PCB snapshot", ref=r)
 
+    # 13: placement and silkscreen must be designed together, not silk added after routing.
+    wf = spec.get('workflow', {}) or {}
+    if wf.get('silkCoDesignRequired'):
+        plan_wf = plan.get('workflow', {}) or {}
+        sc = plan_wf.get('silkCoDesign') or plan.get('silkCoDesign') or {}
+        stage = sc.get('stage') if isinstance(sc, dict) else None
+        silk_plan = sc.get('plan') if isinstance(sc, dict) else None
+        if stage not in ('placement', 'placement_stage', 'co_design') or not silk_plan:
+            err('LQ13_SILK_PLACEMENT_NOT_CODESIGNED', 'project requires silkscreen and component placement in the same stage; placement plan must declare workflow.silkCoDesign.stage=placement|placement_stage|co_design and a non-empty silk plan reference', stage=stage, silkPlan=silk_plan)
+
+    # 14: routing order and priority class must be explicit and monotonically ordered.
+    rp = spec.get('routingPriority', {}) or {}
+    if rp.get('required'):
+        order = plan.get('routingOrder') or (plan.get('workflow', {}) or {}).get('routingOrder')
+        class_of = plan.get('routingPriorityClass') or (plan.get('workflow', {}) or {}).get('routingPriorityClass')
+        allowed_classes = list(rp.get('classes', []))
+        if not isinstance(order, list) or not order or not isinstance(class_of, dict) or not class_of:
+            err('LQ14_ROUTING_PRIORITY_MISSING', 'project requires routing priority order; placement plan must declare routingOrder (list) and routingPriorityClass mapping', hasOrder=isinstance(order, list), hasClasses=bool(class_of))
+        else:
+            idx = {}
+            for i, n in enumerate(order):
+                if n in idx:
+                    err('LQ14_ROUTING_ORDER_DUPLICATE', f'net {n} appears more than once in routingOrder', net=n, orderIndex=i, firstIndex=idx[n])
+                else:
+                    idx[n] = i
+            critical = set(rp.get('criticalNets', []))
+            missing = [n for n in critical if n not in idx]
+            if missing:
+                err('LQ14_ROUTING_PRIORITY_MISSING_CRITICAL_NETS', f'critical nets missing from routingOrder: {missing}', missingCriticalNets=missing)
+            noncritical = [i for n, i in idx.items() if n not in critical]
+            if critical and noncritical:
+                first_noncritical = min(noncritical)
+                late = [n for n in critical if idx.get(n, 10**9) > first_noncritical]
+                if late:
+                    err('LQ14_ROUTING_PRIORITY_INVERSION', f'critical nets routed after noncritical nets: {late}', criticalLate=late, firstNoncriticalIndex=first_noncritical)
+            if allowed_classes:
+                prev = -1; prev_row = None
+                for n in order:
+                    cls = class_of.get(n)
+                    if cls not in allowed_classes:
+                        err('LQ14_ROUTING_PRIORITY_CLASS_INVALID', f'{n}: routingPriorityClass missing or not in {allowed_classes}', net=n, priorityClass=cls)
+                        continue
+                    ci = allowed_classes.index(cls)
+                    if ci < prev:
+                        err('LQ14_ROUTING_PRIORITY_INVERSION', f'{n}({cls}) at routingOrder {idx[n]} is routed after higher-priority class {prev_row[0]}({prev_row[1]})', net=n, priorityClass=cls, orderIndex=idx[n], previousNet=prev_row[0], previousPriorityClass=prev_row[1])
+                    else:
+                        prev = ci; prev_row = (n, cls)
+
     from collections import Counter
     codes = Counter(e["code"] for e in errors)
     result = {

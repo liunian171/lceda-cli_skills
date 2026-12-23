@@ -2575,3 +2575,9 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - viaPlacement PASS(vias0，空真；layoutQuality LQ09另抓29个SMD GND pad无独立via)；padAxis PASS；footprint silk cross pad0/overlap0/silk-silk0 PASS。
 - referenceSilk FAIL 49 REF_SILK_MISSING；layoutQuality FAIL120: LQ03_TOP_FUNCTIONAL_LABEL_MISSING42、LQ05_REFERENCE_MISSING49、LQ09_GND_PAD_NO_DIRECT_VIA29。
 - release gate FAIL releaseReady=false failedChecks=[policy,geometry,referenceSilk,layoutQualityChecks]；6项中viaPlacement/padAxis通过，其余4项FAIL。结论：实际r2 WIP还不能通过PCB断言。
+
+### 2026-12-24 L-183 通用布局/布线优先级/丝印同阶段断言补强（用户要求）
+- `pcb-layout-quality-audit.py` 既有 LQ08（任意 alignmentGroups 铜焊盘中心对齐）、LQ10（所有 mounting hole 到最近竖/横边等距）、LQ11（同 pin 数排针排母同轴）保持通用；新增 LQ13_SILK_PLACEMENT_NOT_CODESIGNED（spec.workflow.silkCoDesignRequired + plan.workflow.silkCoDesign.stage/plan 引用）与 LQ14_ROUTING_PRIORITY_MISSING/_MISSING_CRITICAL_NETS/_INVERSION（plan.routingOrder + routingPriorityClass，criticalNets 必须先于任何非关键网）。
+- UNO `layout-quality-spec.yaml` 已启用 workflow.silkCoDesignRequired 与 routingPriority.required，routingPriority.classes=[usb_critical,power_entry,power_rail,clock_reset,analog_reference,gpio,indicator_testpoint]（criticalNets=USB_DP,USB_DN,CC1,CC2,VBUS_IN）；`tests/test_pcb_layout_quality_audit.py` 17 项 PASS；全量 `test_pcb*.py` 回归通过。
+- 将最终 39/39 候选 `r2-prio-search-7` 的真实顺序写入 plan.routingOrder/routingPriorityClass（未改布线，只补审计元数据）。重跑实际审计 `actual-r2-layout-quality.json`：FAIL 143 = LQ03 42 + LQ05 49 + LQ09 29 + LQ13 1（plan 未声明丝印与布置同阶段方案）+ LQ14_ROUTING_PRIORITY_INVERSION 22（实际顺序 USB-first，但 CH_V3 电源轨排在 A1/D9 等 GPIO 之后、XTAL/RESET/DTR 与电源入口也排在若干 GPIO 后，不满足类别单调）。release gate 仍 FAIL，failedChecks=[policy,geometry,referenceSilk,layoutQualityChecks]，layoutQualityChecks=143。即实际 r2 WIP 尚未满足新增门禁，不能宣称最终完成。
+- 规则与门禁映射已写入 SKILL.md、docs/pcb-layout-quality-assertions.md §6、docs/pcb-general-practices.md §15；release gate 的 layoutQualityChecks 硬项会统一执行。

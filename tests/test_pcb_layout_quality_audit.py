@@ -139,6 +139,31 @@ class LayoutQualityAuditTest(unittest.TestCase):
         self.plan["components"][0]["placementOrder"]=5; self.plan["components"][4]["placementOrder"]=1
         r,c=self.codes(); self.assertIn("LQ12_PRIORITY_ORDER_INVERSION",c)
 
+    def test_issue14_routing_priority_must_be_declared_and_ordered(self):
+        self.spec['routingPriority']={'required':True,'criticalNets':['USB_DP','USB_DN']}
+        r,c=self.codes(); self.assertIn('LQ14_ROUTING_PRIORITY_MISSING',c)
+        self.plan['routingOrder']=['D0','USB_DP','USB_DN']; self.plan['routingPriorityClass']={'USB_DP':'usb_diff','USB_DN':'usb_diff','D0':'gpio'}
+        r,c=self.codes(); self.assertIn('LQ14_ROUTING_PRIORITY_INVERSION',c)
+        self.plan['routingOrder']=['USB_DP','USB_DN','D0']
+        r,c=self.codes(); self.assertNotIn('LQ14_ROUTING_PRIORITY_INVERSION',c); self.assertNotIn('LQ14_ROUTING_PRIORITY_MISSING',c)
+
+    def test_issue14_routing_class_order_and_membership(self):
+        self.spec['routingPriority']={'required':True,'classes':['usb_diff','power_rail','gpio'],'criticalNets':['USB_DP']}
+        self.plan['routingOrder']=['USB_DP','+5V','D0']; self.plan['routingPriorityClass']={'USB_DP':'usb_diff','+5V':'power_rail','D0':'gpio'}
+        r,c=self.codes(); self.assertNotIn('LQ14_ROUTING_PRIORITY_INVERSION',c); self.assertNotIn('LQ14_ROUTING_PRIORITY_CLASS_INVALID',c)
+        self.plan['routingOrder']=['USB_DP','D0','+5V']
+        r,c=self.codes(); self.assertIn('LQ14_ROUTING_PRIORITY_INVERSION',c)
+        self.plan['routingPriorityClass']['D0']='unknown'
+        r,c=self.codes(); self.assertIn('LQ14_ROUTING_PRIORITY_CLASS_INVALID',c)
+        self.plan['routingOrder']=['USB_DP','USB_DP','D0']; self.plan['routingPriorityClass']['D0']='gpio'
+        r,c=self.codes(); self.assertIn('LQ14_ROUTING_ORDER_DUPLICATE',c)
+
+    def test_issue13_silk_must_be_planned_with_placement(self):
+        self.spec['workflow']={'silkCoDesignRequired':True}
+        r,c=self.codes(); self.assertIn('LQ13_SILK_PLACEMENT_NOT_CODESIGNED',c)
+        self.plan['workflow']={'silkCoDesign':{'stage':'placement','plan':'silk-plan.json','status':'planned'}}
+        r,c=self.codes(); self.assertNotIn('LQ13_SILK_PLACEMENT_NOT_CODESIGNED',c); self.assertEqual(r['errors'],[])
+
     def test_board_text_extents_collide_with_pad_or_text(self):
         next(s for s in self.snap["strings"] if s["id"]=="s_J1")["y"]=21.0
         r,c=self.codes(); self.assertIn("LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",c)

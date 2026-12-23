@@ -156,3 +156,8 @@ python -m unittest discover -s tests -p "test_*.py"
 - **USB/差分/关键接口/电源保护路径优先**：先把路径上阻碍它的低优先级网走线/过孔全部删除或移走，把 USB_DP/USB_DN（及必要 CC/VBUS）合法布通并固定，再按优先级布其他网；不得先让低优先级 GPIO/LED/测试点占住关键出口，再让 USB 在残骸里绕。修复同理：先 rip-up 低优先级占位者，不是降低间距/线宽或把关键网留最后。
 - 布线计划必须记录 `routingOrder`/`routingPriorityClass`，关键网成功后锁定其线段/过孔；后续网失败时不得删除或穿越关键网，只能让低优先级网改道/换层。每轮修复后回读最终线序与优先级并报告是否遵循。
 - 本轮教训：lead在 r2 上先保留38网、把USB_DP当最后1网补，是**本末倒置**；即使把USB放进随机顺序也未保证它最先且不受低优先级占位影响。正确做法是从空走线开始，USB-first，关键网锁定后依次布其余网。
+
+
+### L-183 布局/丝印/优先级断言（用户2026-12-24要求）
+- 通用断言入口 `pcb-layout-quality-audit.py`，已全部接入 release gate 的 `layoutQualityChecks`：LQ08 元件对齐组（任意 refs/axis/tol，铜焊盘包络中心）、LQ10 螺丝孔到相邻两边等距、LQ11 同 pin 数排针排母同轴、LQ12 摆放 placementOrder/priorityClass 不逆序、LQ14 routingOrder/routingPriorityClass 类别按序单调（类别非法/重复顺序即 FAIL）且 criticalNets 必须早于非关键网、LQ13 丝印与元件布置同阶段（workflow.silkCoDesignRequired + plan.workflow.silkCoDesign.stage/plan 引用）。
+- 丝印必须在布置阶段一起设计并过 LQ01–LQ05；不得布线后才补。具体映射/错误码见 `docs/pcb-layout-quality-assertions.md` §6。

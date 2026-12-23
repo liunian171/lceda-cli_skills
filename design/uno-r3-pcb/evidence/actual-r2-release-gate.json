@@ -64,7 +64,7 @@
       "returncode": 1,
       "report": "design\\uno-r3-pcb\\evidence\\actual-r2-release-gate.layout-quality.json",
       "verdict": "FAIL",
-      "errors": 120,
+      "errors": 143,
       "stderr": ""
     }
   ],

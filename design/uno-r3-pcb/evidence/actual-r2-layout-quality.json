@@ -3,13 +3,15 @@
   "ok": false,
   "verdict": "FAIL",
   "counts": {
-    "errors": 120,
+    "errors": 143,
     "warnings": 0,
     "infos": 0,
     "errors_by_code": {
       "LQ03_TOP_FUNCTIONAL_LABEL_MISSING": 42,
       "LQ05_REFERENCE_MISSING": 49,
-      "LQ09_GND_PAD_NO_DIRECT_VIA": 29
+      "LQ09_GND_PAD_NO_DIRECT_VIA": 29,
+      "LQ13_SILK_PLACEMENT_NOT_CODESIGNED": 1,
+      "LQ14_ROUTING_PRIORITY_INVERSION": 22
     }
   },
   "errors": [
@@ -1349,6 +1351,279 @@
           31.8821
         ],
         "maxDirectViaDistanceMm": 2.5
+      }
+    },
+    {
+      "code": "LQ13_SILK_PLACEMENT_NOT_CODESIGNED",
+      "severity": "ERROR",
+      "msg": "project requires silkscreen and component placement in the same stage; placement plan must declare workflow.silkCoDesign.stage=placement|placement_stage|co_design and a non-empty silk plan reference",
+      "detail": {
+        "stage": null,
+        "silkPlan": null
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "CH_V3(power_rail) at routingOrder 7 is routed after higher-priority class A1(gpio)",
+      "detail": {
+        "net": "CH_V3",
+        "priorityClass": "power_rail",
+        "orderIndex": 7,
+        "previousNet": "A1",
+        "previousPriorityClass": "gpio"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "D11(gpio) at routingOrder 15 is routed after higher-priority class TX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "D11",
+        "priorityClass": "gpio",
+        "orderIndex": 15,
+        "previousNet": "TX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "A3(gpio) at routingOrder 16 is routed after higher-priority class TX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "A3",
+        "priorityClass": "gpio",
+        "orderIndex": 16,
+        "previousNet": "TX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "A4(gpio) at routingOrder 17 is routed after higher-priority class TX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "A4",
+        "priorityClass": "gpio",
+        "orderIndex": 17,
+        "previousNet": "TX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "XTAL1(clock_reset) at routingOrder 18 is routed after higher-priority class TX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "XTAL1",
+        "priorityClass": "clock_reset",
+        "orderIndex": 18,
+        "previousNet": "TX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "D0(gpio) at routingOrder 20 is routed after higher-priority class PWR_LED(indicator_testpoint)",
+      "detail": {
+        "net": "D0",
+        "priorityClass": "gpio",
+        "orderIndex": 20,
+        "previousNet": "PWR_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "XTAL2(clock_reset) at routingOrder 21 is routed after higher-priority class PWR_LED(indicator_testpoint)",
+      "detail": {
+        "net": "XTAL2",
+        "priorityClass": "clock_reset",
+        "orderIndex": 21,
+        "previousNet": "PWR_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "D10(gpio) at routingOrder 22 is routed after higher-priority class PWR_LED(indicator_testpoint)",
+      "detail": {
+        "net": "D10",
+        "priorityClass": "gpio",
+        "orderIndex": 22,
+        "previousNet": "PWR_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "VBUS_FUSED(power_entry) at routingOrder 23 is routed after higher-priority class PWR_LED(indicator_testpoint)",
+      "detail": {
+        "net": "VBUS_FUSED",
+        "priorityClass": "power_entry",
+        "orderIndex": 23,
+        "previousNet": "PWR_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "D6(gpio) at routingOrder 24 is routed after higher-priority class PWR_LED(indicator_testpoint)",
+      "detail": {
+        "net": "D6",
+        "priorityClass": "gpio",
+        "orderIndex": 24,
+        "previousNet": "PWR_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "D4(gpio) at routingOrder 25 is routed after higher-priority class PWR_LED(indicator_testpoint)",
+      "detail": {
+        "net": "D4",
+        "priorityClass": "gpio",
+        "orderIndex": 25,
+        "previousNet": "PWR_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "RESET(clock_reset) at routingOrder 26 is routed after higher-priority class PWR_LED(indicator_testpoint)",
+      "detail": {
+        "net": "RESET",
+        "priorityClass": "clock_reset",
+        "orderIndex": 26,
+        "previousNet": "PWR_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "A5(gpio) at routingOrder 28 is routed after higher-priority class RX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "A5",
+        "priorityClass": "gpio",
+        "orderIndex": 28,
+        "previousNet": "RX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "DTR(clock_reset) at routingOrder 29 is routed after higher-priority class RX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "DTR",
+        "priorityClass": "clock_reset",
+        "orderIndex": 29,
+        "previousNet": "RX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "D3(gpio) at routingOrder 30 is routed after higher-priority class RX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "D3",
+        "priorityClass": "gpio",
+        "orderIndex": 30,
+        "previousNet": "RX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "AREF(analog_reference) at routingOrder 31 is routed after higher-priority class RX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "AREF",
+        "priorityClass": "analog_reference",
+        "orderIndex": 31,
+        "previousNet": "RX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "D2(gpio) at routingOrder 32 is routed after higher-priority class RX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "D2",
+        "priorityClass": "gpio",
+        "orderIndex": 32,
+        "previousNet": "RX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "D7(gpio) at routingOrder 33 is routed after higher-priority class RX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "D7",
+        "priorityClass": "gpio",
+        "orderIndex": 33,
+        "previousNet": "RX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "D13(gpio) at routingOrder 34 is routed after higher-priority class RX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "D13",
+        "priorityClass": "gpio",
+        "orderIndex": 34,
+        "previousNet": "RX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "+5V(power_rail) at routingOrder 35 is routed after higher-priority class RX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "+5V",
+        "priorityClass": "power_rail",
+        "orderIndex": 35,
+        "previousNet": "RX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "VIN(power_entry) at routingOrder 36 is routed after higher-priority class RX_LED(indicator_testpoint)",
+      "detail": {
+        "net": "VIN",
+        "priorityClass": "power_entry",
+        "orderIndex": 36,
+        "previousNet": "RX_LED",
+        "previousPriorityClass": "indicator_testpoint"
+      }
+    },
+    {
+      "code": "LQ14_ROUTING_PRIORITY_INVERSION",
+      "severity": "ERROR",
+      "msg": "+3V3(power_rail) at routingOrder 38 is routed after higher-priority class D13_LED(indicator_testpoint)",
+      "detail": {
+        "net": "+3V3",
+        "priorityClass": "power_rail",
+        "orderIndex": 38,
+        "previousNet": "D13_LED",
+        "previousPriorityClass": "indicator_testpoint"
       }
     }
   ],

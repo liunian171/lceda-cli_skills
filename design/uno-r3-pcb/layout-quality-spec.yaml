@@ -53,3 +53,11 @@ functionalLabels:
   - ref: J7
     side: top
     labels: [{pin: '1', text: GND}, {pin: '2', text: +5V}, {pin: '3', text: A5}, {pin: '4', text: A4}]
+
+workflow:
+  silkCoDesignRequired: true
+routingPriority:
+  required: true
+  # Lower index = routed earlier. All routingOrder nets must declare one of these classes.
+  classes: [usb_critical, power_entry, power_rail, clock_reset, analog_reference, gpio, indicator_testpoint]
+  criticalNets: [USB_DP, USB_DN, CC1, CC2, VBUS_IN]

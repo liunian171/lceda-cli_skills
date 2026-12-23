@@ -273,3 +273,8 @@
 - 关键网（USB差分、关键时钟、电源入口/保护）先布。若路径被低优先级网占住，先删除/改道低优先级网，再布关键网并锁定；不得先布完低优先级网再把关键网当最后补丁，也不得通过降间距/线宽绕过。
 - 后续网只能在已锁定关键网周围合法改道；失败时 rip-up 低优先级网，不动关键网。每轮最终必须报告实际布线顺序/失败网与是否按优先级。
 - 反例：r2 先保留38网，USB_DP留最后；随机顺序也未保证USB最先。正例：清空→USB_DP→USB_DN→CC/VBUS→电源→时钟/复位→普通GPIO/LED/TP。
+
+
+## 15. L-183 对齐/等距孔/排针/优先级/丝印同阶段门禁
+- 通用断言已接入 `pcb-layout-quality-audit.py` 与 release gate：元件对齐 LQ08、孔到相邻两边等距 LQ10、同pin数排针排母同轴 LQ11、placementOrder/priorityClass LQ12、routingOrder/routingPriorityClass 类别单调 + criticalNets 先于非关键网 LQ14（含类别非法/顺序重复门禁）、丝印与布置同阶段 LQ13；说明见 `docs/pcb-layout-quality-assertions.md` §6。
+- 丝印/焊盘/文字 bbox 等 LQ01–LQ05 在摆放门禁即判，不允许布线后补。

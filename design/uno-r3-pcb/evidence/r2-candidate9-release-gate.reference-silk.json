@@ -1,0 +1,462 @@
+{
+  "ok": false,
+  "scope": "board-level silk STRING coverage only; native ATTR/footprint graphics and physical rendering are separate checks",
+  "rules": {
+    "default_visible_reference_required": true,
+    "hidden_requires_documented_compensation_waiver": true,
+    "min_font_mm": 0.45,
+    "preferred_axis_alignment": true
+  },
+  "component_count": 49,
+  "with_reference": 0,
+  "hidden_waived": 0,
+  "top_refs": 0,
+  "bottom_refs": 0,
+  "allow_hidden": [],
+  "errors": [
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C1",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C10",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C11",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C12",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C13",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C2",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C3",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C4",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C5",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C6",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C7",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C8",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "C9",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "D1",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "D2",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "D3",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "F1",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "J1",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "J2",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "J3",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "J4",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "J5",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "J6",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "J7",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "LED1",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "LED2",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "LED3",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "LED4",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "R10",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "R11",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "R3",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "R4",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "R5",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "R6",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "R7",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "R8",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "R9",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "SW1",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "TP1",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "TP2",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "TP3",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "TP4",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "TP5",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "TP6",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "U1",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "U2",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "U3",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "U5",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    },
+    {
+      "code": "REF_SILK_MISSING",
+      "ref": "Y1",
+      "msg": "no visible Top/Bottom Silk designator text and no hidden-reference waiver"
+    }
+  ],
+  "warnings": [],
+  "rows": [
+    {
+      "ref": "C1",
+      "found": false
+    },
+    {
+      "ref": "C10",
+      "found": false
+    },
+    {
+      "ref": "C11",
+      "found": false
+    },
+    {
+      "ref": "C12",
+      "found": false
+    },
+    {
+      "ref": "C13",
+      "found": false
+    },
+    {
+      "ref": "C2",
+      "found": false
+    },
+    {
+      "ref": "C3",
+      "found": false
+    },
+    {
+      "ref": "C4",
+      "found": false
+    },
+    {
+      "ref": "C5",
+      "found": false
+    },
+    {
+      "ref": "C6",
+      "found": false
+    },
+    {
+      "ref": "C7",
+      "found": false
+    },
+    {
+      "ref": "C8",
+      "found": false
+    },
+    {
+      "ref": "C9",
+      "found": false
+    },
+    {
+      "ref": "D1",
+      "found": false
+    },
+    {
+      "ref": "D2",
+      "found": false
+    },
+    {
+      "ref": "D3",
+      "found": false
+    },
+    {
+      "ref": "F1",
+      "found": false
+    },
+    {
+      "ref": "J1",
+      "found": false
+    },
+    {
+      "ref": "J2",
+      "found": false
+    },
+    {
+      "ref": "J3",
+      "found": false
+    },
+    {
+      "ref": "J4",
+      "found": false
+    },
+    {
+      "ref": "J5",
+      "found": false
+    },
+    {
+      "ref": "J6",
+      "found": false
+    },
+    {
+      "ref": "J7",
+      "found": false
+    },
+    {
+      "ref": "LED1",
+      "found": false
+    },
+    {
+      "ref": "LED2",
+      "found": false
+    },
+    {
+      "ref": "LED3",
+      "found": false
+    },
+    {
+      "ref": "LED4",
+      "found": false
+    },
+    {
+      "ref": "R10",
+      "found": false
+    },
+    {
+      "ref": "R11",
+      "found": false
+    },
+    {
+      "ref": "R3",
+      "found": false
+    },
+    {
+      "ref": "R4",
+      "found": false
+    },
+    {
+      "ref": "R5",
+      "found": false
+    },
+    {
+      "ref": "R6",
+      "found": false
+    },
+    {
+      "ref": "R7",
+      "found": false
+    },
+    {
+      "ref": "R8",
+      "found": false
+    },
+    {
+      "ref": "R9",
+      "found": false
+    },
+    {
+      "ref": "SW1",
+      "found": false
+    },
+    {
+      "ref": "TP1",
+      "found": false
+    },
+    {
+      "ref": "TP2",
+      "found": false
+    },
+    {
+      "ref": "TP3",
+      "found": false
+    },
+    {
+      "ref": "TP4",
+      "found": false
+    },
+    {
+      "ref": "TP5",
+      "found": false
+    },
+    {
+      "ref": "TP6",
+      "found": false
+    },
+    {
+      "ref": "U1",
+      "found": false
+    },
+    {
+      "ref": "U2",
+      "found": false
+    },
+    {
+      "ref": "U3",
+      "found": false
+    },
+    {
+      "ref": "U5",
+      "found": false
+    },
+    {
+      "ref": "Y1",
+      "found": false
+    }
+  ]
+}

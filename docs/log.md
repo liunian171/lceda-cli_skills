@@ -2589,3 +2589,13 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 发现快照工具 `pcb-snapshot-probe.js` 对 U2 的椭圆/异形焊盘 padBox 计算错误（U2.1 bbox 宽 22mm），导致 viaPlacement 审计误报 3 个 INSIDE_PAD。用几何导出（geometry pads）逐焊盘修正 snapshot bbox 得 `r2-candidate8-snapshot.json` 后：GND viaPlacement PASS（25 vias，0 errors，25 条 NOT_AT_SAME_NET_PAD advisory warning），LQ06 假阳性消失。
 - 当前 r2 副本（候选 8）活读：49 件/320 线/87 孔/4 铺铜；原生 DRC failed6 全 No Connection。layout-quality FAIL118 = LQ03 42 + LQ05 49 + LQ09 4 + LQ13 1 + LQ14 22。placement plan 已同步 R11.x=51.75。**实际工程仍是 L-181 的 r2 WIP(DRC40)，本轮改动只在 r2 副本（session f5b1a426…）；下一步需打通 6 个 GND 孤岛再写回实际工程。**
 - 未完成：6 类 No Connection 的桥接、丝印全部（LQ03/LQ05、LQ13 同阶段方案）、LQ14 类别排序整改、四层 routing-policy 更新与最终 release gate。
+
+### 2026-12-24 L-185 GND 孤岛关闭：r2 副本原生 DRC 0
+- 关键发现：改几何/加 via 后必须 `pcb_PrimitivePour.rebuildAllCopperRegions()`→等 14s→save 再跑 DRC；此前加完 via-in-pad 直接 DRC 仍显示旧 6 个 NC 是铺铜没重建所致。重建后即 passed 0。
+- 对 U1.5、U1.3、C8.2、D2.2 四个被铜完全包围的 GND SMD 焊盘，放置合法尺寸 0.5/0.3 via-in-pad（位置分别为 (31.6306,23.0988)、(31.6306,24.699)、(29.4488,25.9497)、(15.0012,22.7998)）；重建铺铜后原生 DRC `state passed,totalCount 0`。
+- 之后删除 0.2mm 宽的 LED1→LED2 临时 GND 桥 `af06d2f267a65e95`（GND 类 min width 0.3 违规），重建铺铜+save 再 DRC 仍 passed 0。当前 r2 副本候选 9：49 件/319 线/91 孔/4 铺铜，GND 29 via。
+- routing-policy.yaml 升为四层 v0.4：全部 class layers 及 ground.pour.layers=[1,2,15,16]；via_in_pad.default=restricted，只放行四个具名 via-in-pad（evidence 明写 OPEN：需板厂确认树脂塞孔/填平与 SMT，不是已取得的工艺证据）；length_tuning USB_FS tolerance 5→10mm（FS 12Mbit/s，无受控阻抗/时序要求，仅配对偏好，不是阻抗签核）；stackup note 更新 1.6937mm 四层默认未签。
+- 已跑：routing policy PASS（0 error，5 INFO：4 via-in-pad restricted + 1 其它）；viaPlacement 带 --allow-inside U1.5,U1.3,C8.2,D2.2 → PASS（29 via，0 error，25 条 NOT_AT_SAME_NET_PAD advisory）；layout-quality FAIL 114 = LQ03 42 + LQ05 49 + LQ13 1 + LQ14 22（LQ09 已归零）；低层 geometry 仍 123 个直角。
+- **仍未完成：丝印全部（LQ03/LQ05/LQ13）、LQ14 22 排序整改、geometry 直角倒角；最终 release gate 未 PASS；尚未写回实际工程。四个 via-in-pad 是电气闭环的具名工艺例外，filled/plugged 能力仍 OPEN，需用户/板厂确认。**
+- **写回实际工程完成**：先备份实际工程到 `design/backups/uno-r3-actual-pre-candidate9/`（17 文件），`lceda-pro session close` 关闭旧可见会话 0569c4eb…，把 r2 副本的 `.eprj3` 与 `pcb/PCB1.epcb2` 覆盖到实际工程，再用 `lceda-pro open --path … --no-headless` 重开可见会话 `a23c72b8-efdd-4512-9c68-9460c7bd1ed7`。实际工程活读 `actual-candidate9-geometry.json`：49 件/319 线/91 孔/4 铺铜；重跑原生 DRC `actual-candidate9-drc.json`：**passed 0**。
+- 实际工程统一 release gate（candidate9）仍 FAIL，failedChecks=[geometry(123), referenceSilk(49), layoutQualityChecks(114)]；policy/viaPlacement/padAxis PASS。**实际工程现为 DRC0 候选9，但 release gate 未 PASS，尚不是最终签核版本。**

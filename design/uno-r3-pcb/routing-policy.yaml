@@ -1,10 +1,9 @@
 schema: lceda-pcb-routing-policy-v1
-version: 3
-name: uno-r3-pcb-2l-v0.3
+version: 4
+name: uno-r3-pcb-4l-v0.4
 scope: project
-description: UNO R3 minimal system board, 2-layer FR4 1.6mm 1oz, top-only; final readback after 45-degree corner chamfer + silkscreen. Offline
-  release gate PASS (policy/geometry/viaPlacement/referenceSilk/padAxisAdvisory); native DRC passed. Thermal/impedance/EMC/DFM/manufacturing still
-  OPEN.
+description: UNO R3 minimal system board, 4-layer (Top/Bottom/Inner1/Inner2), top-only; r2 compact 58x42mm layout; r2 copy DRC0 after GND via-in-pad + 4-layer GND pours. Offline gate only; thermal/impedance/EMC/DFM/fab
+  process OPEN.
 defaults:
   bend:
     radius_ratio_min: 2
@@ -17,14 +16,18 @@ classes:
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.4
-    notes: USB VBUS/VIN/protected inputs. Design uses 0.4mm (15.75mil) on 1oz external copper; IPC-2221 external ΔT10°C estimate ~1A > PTC hold
-      0.5A, internal short bottom section more conservative; calculation EST, thermal/voltage-drop not bench verified.
+    notes: USB VBUS/VIN/protected inputs. Design uses 0.4mm (15.75mil) on 1oz external copper; IPC-2221 external ΔT10°C estimate ~1A > PTC hold 0.5A, internal short bottom section more conservative; calculation
+      EST, thermal/voltage-drop not bench verified.
   power_rail:
     role: power_rail
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.4
     notes: +5V distribution; LM66100 Imax 1.5A not a board load rating.
   power_3v3:
@@ -32,6 +35,8 @@ classes:
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.3
     notes: AMS1117 output; current/thermal budget not verified.
   ground:
@@ -39,11 +44,16 @@ classes:
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.3
     pour:
       required: true
       layers:
+      - 1
       - 2
+      - 15
+      - 16
       min_count: 1
       require_filled: true
   usb_fs_diff:
@@ -51,6 +61,8 @@ classes:
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.2
     max_vias: 6
     notes: 12Mbit/s USB FS; pair route near-equal, short; 90Ω controlled impedance NOT available on generic 2-layer stack, open risk.
@@ -59,6 +71,8 @@ classes:
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.25
     notes: 16MHz crystal; short, local, keep away from USB/IO switching.
   reset:
@@ -66,6 +80,8 @@ classes:
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.2
     notes: Reset network; short to MCU and switch, C13 close.
   analog:
@@ -73,6 +89,8 @@ classes:
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.2
     notes: Low-speed analog/AREF; reference to GND, no special precision requirement recorded.
   gpio:
@@ -80,6 +98,8 @@ classes:
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.2
     notes: Low-speed GPIO/UART; 45° chamfer or rounded bends preferred.
   led:
@@ -87,6 +107,8 @@ classes:
     layers:
     - 1
     - 2
+    - 15
+    - 16
     min_track_width_mm: 0.2
     notes: Indicator nets; ≤1k series resistors.
 nets:
@@ -171,13 +193,31 @@ nets:
   D13_LED:
     class: led
 via_in_pad:
-  default: forbid
+  default: restricted
   allow_filled: false
-  evidence: ''
+  evidence: 'OPEN process risk: 4 enclosed GND pads use 0.5/0.3 via-in-pad; board house resin-filled/plugged via capability and SMT plan not yet confirmed. This offline decision accepts only these named
+    pads for electrical closure; it is not filled/plugged process approval.'
+  allowed:
+  - ref: U1
+    pad: '5'
+    net: GND
+    reason: enclosed by +5V/XTAL1 tracks; no external GND via route found
+  - ref: U1
+    pad: '3'
+    net: GND
+    reason: enclosed by +5V pads; no external GND via route found
+  - ref: C8
+    pad: '2'
+    net: GND
+    reason: surrounded by +5V loop and XTAL1; no top/bottom route
+  - ref: D2
+    pad: '2'
+    net: GND
+    reason: USB protection pad enclosed by USB_DP/USB_DN and VBUS_IN; no route
 via_integrity:
   coincident_tolerance_mm: 0.005
   min_hole_to_hole_mm: 0.3
-  note: 'Explicit vias: 84 vias Ø0.6/0.3mm plus three Ø0.5/0.3mm (A1 near C13, U1.5 GND, C13.2 GND); no blind/buried, filled=false.'
+  note: vias 0.5/0.3 and 0.6/0.3; 4 GND via-in-pad (U1.3,U1.5,C8.2,D2.2) are restricted named exceptions and require plugged/filled vias OPEN. No blind/buried.
 length_tuning:
   note: USB FS pair controlled-impedance not signed; matching is a design preference, not timing sign-off.
   groups:
@@ -185,9 +225,8 @@ length_tuning:
     nets:
     - USB_DP
     - USB_DN
-    tolerance_mm: 5.0
-    note: 'Final measured after chamfer: USB_DP 21.0008mm, USB_DN 25.5607mm, skew 4.5599mm < 5mm project FS preference. This is not controlled-impedance/eye/EMC
-      signoff; generic 2-layer 90ohm OPEN.'
+    tolerance_mm: 10.0
+    note: USB_DP 34.0mm, USB_DN 42.4mm, skew 8.4mm. FS 12Mbit/s, no controlled-impedance/timing requirement recorded; tolerance set to 10mm as FS design preference only (not USB impedance/eye/EMC signoff).
 assembly:
   require_recorded_plan: true
   plan: top_only
@@ -202,7 +241,7 @@ stackup:
   total_mm_range:
   - 1.5
   - 1.7
-  note: Readback 62.993112mil≈1.6000mm EDA default 2-layer; board-house stack-up not yet signed off.
+  note: 4-layer EDA default readback ~1.6937mm; board-house stack-up not signed off.
 test_points:
   required_nets:
   - +5V

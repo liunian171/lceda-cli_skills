@@ -2,7 +2,8 @@
 
 > 日期：2026-12-23 · 适用：**任何要对 EDA 做 PCB 写操作的任务**，包括新建/复制 PCB、`importChanges`、画板框/孔、移动器件、布线、铺铜。
 > 来源：L-165 UNO R3 实做复盘——AI 读完原理图和 skill 后，未向用户确认板框、层叠、装配面和验收级别就直接开始绘制；用户于 L-169 要求把“开画前先提问”补成强制门禁。
-> 关联：`SKILL.md`「PCB 模式 → 开画前强制确认」、`AGENTS.md` 开场第 8 条/硬约束 25、`docs/pcb-design-process.md` G3→G4a 之间的 P0 确认门、`docs/pcb-design-brief-template.md`。
+> 关联：`SKILL.md`「开工前要求基线门禁」「PCB 模式 → 开画前强制确认」、`AGENTS.md` 开场第 8 条/硬约束 25、`docs/pcb-design-process.md` G3→G4a 之间的 P0 确认门、`docs/pcb-design-brief-template.md`。
+> **2026-12-24 增补**：本清单是提问清单；用户回答后必须汇总进 `design/<project>/pcb-requirements-summary.md`（模板 `docs/pcb-requirements-summary-template.md`），并通过 `scripts/audit/pre-design-requirements-gate.py --stage pcb --file ...`（ok:true）才能进行任何 PCB 写操作。原理图写操作前同样要有 `schematic-requirements-summary.md`；详见 `docs/pre-design-requirements-gate.md`。
 
 ## 1. 目的：先问清，再落笔
 
@@ -18,7 +19,7 @@ PCB 的摆位、层叠、板框和验收范围不是“默认设置”问题，�
 1. **只读摸底**：先确认会话/工程/是否副本；用活 API 读原理图摘要、网表、DRC、器件封装；只读检查当前 PCB/已有文档。
 2. **输出一张“开画前确认卡”**：列出“已知并冻结的事实 / 仍需用户决定 / AI 可自主执行”三栏，只问后一栏。
 3. **发问后先停**：未回复前（在用户回复前），**不得执行任何 PCB 写操作**（包括 `importChanges`、建板框、放孔、移动器件、布线/铺铜）。读文件、只读探测不属于写。
-4. **用户回复后**：把每个答案连同来源记入项目 `PCB Design Brief` 的决策表（`D-xx`，来源=用户/上游/代定）并追加 `docs/log.md`；确认完成后再开始 G4a。才可宣布“约束已冻结，进入绘制”。
+4. **用户回复后**：把每个答案连同来源写入项目 `pcb-requirements-summary.md`（冻结后的单一事实源；可另附 `PCB Design Brief` 的 `D-xx` 决策表），填好 `status: confirmed` / `confirmed_by`，跑 `pre-design-requirements-gate.py --stage pcb` 得 `ok:true`，并追加 `docs/log.md`；确认完成后才能开始 G4a，才可宣布“约束已冻结，进入绘制”。
 5. **不得静默取默认**：EDA 的默认 2 层、默认板框、默认规则、网表导入后的自动散放、AI 偏好的 Top-only/尺寸/孔位都**不是用户确认**。
 6. **绘制中发现新的上游选择**（例如 2 层放不下要改 4 层、要换连接器/改保护/改叠层/改板框）→ 立即停下该部分，回到本清单补问并升 Brief 版本；不能在布线阶段暗改。
 

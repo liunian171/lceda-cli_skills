@@ -1,0 +1,1141 @@
+{
+  "ok": true,
+  "scope": "board-level silk STRING coverage only; native ATTR/footprint graphics and physical rendering are separate checks",
+  "rules": {
+    "default_visible_reference_required": true,
+    "hidden_requires_documented_compensation_waiver": true,
+    "min_font_mm": 0.45,
+    "preferred_axis_alignment": true
+  },
+  "component_count": 49,
+  "with_reference": 49,
+  "hidden_waived": 0,
+  "top_refs": 49,
+  "bottom_refs": 0,
+  "allow_hidden": [],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C1",
+      "dx_mm": 1.7,
+      "dy_mm": 1.2,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C10",
+      "dx_mm": 2.0,
+      "dy_mm": 1.2,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C11",
+      "dx_mm": 0.7,
+      "dy_mm": 1.2,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C12",
+      "dx_mm": 2.7,
+      "dy_mm": 1.45,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C13",
+      "dx_mm": 1.6,
+      "dy_mm": 0.9,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C2",
+      "dx_mm": 0.85,
+      "dy_mm": 1.9,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C3",
+      "dx_mm": 1.2,
+      "dy_mm": 1.25,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C4",
+      "dx_mm": 1.2,
+      "dy_mm": 1.2,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C5",
+      "dx_mm": 1.7,
+      "dy_mm": 1.2,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C6",
+      "dx_mm": 2.3,
+      "dy_mm": 1.4,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C7",
+      "dx_mm": 2.4,
+      "dy_mm": 1.45,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C8",
+      "dx_mm": 0.45,
+      "dy_mm": 1.9,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "C9",
+      "dx_mm": 1.35,
+      "dy_mm": 1.7,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "D1",
+      "dx_mm": 13.8,
+      "dy_mm": 27.3,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "D2",
+      "dx_mm": 3.3,
+      "dy_mm": 19.1,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "D3",
+      "dx_mm": 28.5,
+      "dy_mm": 15.4,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "F1",
+      "dx_mm": 2.2,
+      "dy_mm": 1.5,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "J1",
+      "dx_mm": 3.4,
+      "dy_mm": 3,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "J2",
+      "dx_mm": 8.9,
+      "dy_mm": 1.6,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "J4",
+      "dx_mm": 8.9,
+      "dy_mm": 1.6,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "J5",
+      "dx_mm": 13.2,
+      "dy_mm": 0.2,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "J6",
+      "dx_mm": 2.5,
+      "dy_mm": 2.9,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "J7",
+      "dx_mm": 0.1,
+      "dy_mm": 5.4,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "LED1",
+      "dx_mm": 2.6,
+      "dy_mm": 0.4,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "LED2",
+      "dx_mm": 2.6,
+      "dy_mm": 1.1,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "LED3",
+      "dx_mm": 2.6,
+      "dy_mm": 0.9,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "LED4",
+      "dx_mm": 2.6,
+      "dy_mm": 1.0,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R10",
+      "dx_mm": 2.3,
+      "dy_mm": 1.0,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R11",
+      "dx_mm": 1.35,
+      "dy_mm": 1.2,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R3",
+      "dx_mm": 2.0,
+      "dy_mm": 1.0,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R4",
+      "dx_mm": 2.0,
+      "dy_mm": 1.0,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R5",
+      "dx_mm": 1.1,
+      "dy_mm": 1.9,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R6",
+      "dx_mm": 2.0,
+      "dy_mm": 1.0,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R7",
+      "dx_mm": 2.0,
+      "dy_mm": 1.0,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R8",
+      "dx_mm": 2.0,
+      "dy_mm": 1,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "R9",
+      "dx_mm": 2.0,
+      "dy_mm": 1.0,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "SW1",
+      "dx_mm": 3.6,
+      "dy_mm": 0.7,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "TP1",
+      "dx_mm": 3.1,
+      "dy_mm": 1.1,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "TP2",
+      "dx_mm": 2.9,
+      "dy_mm": 1.8,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "TP3",
+      "dx_mm": 2.9,
+      "dy_mm": 1.8,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "TP4",
+      "dx_mm": 2.9,
+      "dy_mm": 1.8,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "TP5",
+      "dx_mm": 2.9,
+      "dy_mm": 1.8,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "TP6",
+      "dx_mm": 3.1,
+      "dy_mm": 1.1,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "U1",
+      "dx_mm": 5.8,
+      "dy_mm": 4.7,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "U2",
+      "dx_mm": 5.4,
+      "dy_mm": 0.1,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "U3",
+      "dx_mm": 3.9,
+      "dy_mm": 2.6,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "U5",
+      "dx_mm": 1.7,
+      "dy_mm": 0.5,
+      "side": "Top"
+    },
+    {
+      "code": "REF_SILK_NOT_AXIS_ALIGNED",
+      "ref": "Y1",
+      "dx_mm": 0.9,
+      "dy_mm": 1.25,
+      "side": "Top"
+    }
+  ],
+  "rows": [
+    {
+      "ref": "C1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        22.1,
+        30.6
+      ],
+      "component_center": [
+        23.8,
+        29.4
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C10",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        8.5,
+        23.7
+      ],
+      "component_center": [
+        10.5,
+        24.9
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C11",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        19.5,
+        29.2
+      ],
+      "component_center": [
+        20.2,
+        28
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C12",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        39.3,
+        14.7
+      ],
+      "component_center": [
+        42,
+        16.15
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C13",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        44.4,
+        22.9
+      ],
+      "component_center": [
+        42.8,
+        23.8
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        28.6,
+        16.1
+      ],
+      "component_center": [
+        29.45,
+        18
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        25.8,
+        29.2
+      ],
+      "component_center": [
+        27,
+        27.95
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C4",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        44.1,
+        32
+      ],
+      "component_center": [
+        45.3,
+        30.8
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C5",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        18.8,
+        26.5
+      ],
+      "component_center": [
+        20.5,
+        25.3
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C6",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        22.2,
+        27.3
+      ],
+      "component_center": [
+        24.5,
+        25.9
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C7",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        44.6,
+        14.7
+      ],
+      "component_center": [
+        47,
+        16.15
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C8",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        29,
+        26.9
+      ],
+      "component_center": [
+        29.45,
+        25
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "C9",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        28.1,
+        19.8
+      ],
+      "component_center": [
+        29.45,
+        21.5
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "D1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        9.2,
+        4.9
+      ],
+      "component_center": [
+        23,
+        32.2
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "D2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        11.7,
+        4.9
+      ],
+      "component_center": [
+        15,
+        24
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "D3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        14.3,
+        4.9
+      ],
+      "component_center": [
+        42.8,
+        20.3
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "F1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        10.8,
+        32.5
+      ],
+      "component_center": [
+        13,
+        31
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "J1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        1,
+        18
+      ],
+      "component_center": [
+        4.4,
+        21
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "J2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        25.9,
+        33.9
+      ],
+      "component_center": [
+        17,
+        35.5
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "J3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        48.5,
+        35.7
+      ],
+      "component_center": [
+        40.5,
+        35.8
+      ],
+      "aligned_axis": "Y",
+      "mirror": null
+    },
+    {
+      "ref": "J4",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        25.9,
+        4.9
+      ],
+      "component_center": [
+        17,
+        6.5
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "J5",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        53.8,
+        6.3
+      ],
+      "component_center": [
+        40.6,
+        6.5
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "J6",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        50.5,
+        22.9
+      ],
+      "component_center": [
+        48,
+        20
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "J7",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        54.6,
+        26.4
+      ],
+      "component_center": [
+        54.5,
+        21
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "LED1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        17.6,
+        18.8
+      ],
+      "component_center": [
+        15,
+        19.2
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "LED2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        17.6,
+        15.5
+      ],
+      "component_center": [
+        15,
+        16.6
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "LED3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        17.6,
+        13.1
+      ],
+      "component_center": [
+        15,
+        14
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "LED4",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        17.6,
+        10.4
+      ],
+      "component_center": [
+        15,
+        11.4
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R10",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        53.3,
+        14.8
+      ],
+      "component_center": [
+        51,
+        15.8
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R11",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        50.4,
+        12.3
+      ],
+      "component_center": [
+        51.75,
+        13.5
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        8.5,
+        27.6
+      ],
+      "component_center": [
+        10.5,
+        28.6
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R4",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        8.5,
+        25.9
+      ],
+      "component_center": [
+        10.5,
+        26.9
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R5",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        41.7,
+        28.9
+      ],
+      "component_center": [
+        42.8,
+        27
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R6",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        9.2,
+        18.2
+      ],
+      "component_center": [
+        11.2,
+        19.2
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R7",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        9.2,
+        15.6
+      ],
+      "component_center": [
+        11.2,
+        16.6
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R8",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        9.2,
+        13
+      ],
+      "component_center": [
+        11.2,
+        14
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "R9",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        9.2,
+        10.4
+      ],
+      "component_center": [
+        11.2,
+        11.4
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "SW1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        44.4,
+        26.3
+      ],
+      "component_center": [
+        48,
+        27
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "TP1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        22.9,
+        0.9
+      ],
+      "component_center": [
+        26,
+        2
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "TP2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        27.7,
+        3.8
+      ],
+      "component_center": [
+        30.6,
+        2
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "TP3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        32.3,
+        3.8
+      ],
+      "component_center": [
+        35.2,
+        2
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "TP4",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        36.9,
+        3.8
+      ],
+      "component_center": [
+        39.8,
+        2
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "TP5",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        41.5,
+        3.8
+      ],
+      "component_center": [
+        44.4,
+        2
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "TP6",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        52.1,
+        0.9
+      ],
+      "component_center": [
+        49,
+        2
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "U1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        30.2,
+        28.2
+      ],
+      "component_center": [
+        36,
+        23.5
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "U2",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        17.6,
+        20.1
+      ],
+      "component_center": [
+        23,
+        20
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "U3",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        41.1,
+        14.1
+      ],
+      "component_center": [
+        45,
+        11.5
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "U5",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        19.2,
+        30.5
+      ],
+      "component_center": [
+        17.5,
+        31
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    },
+    {
+      "ref": "Y1",
+      "found": true,
+      "side": "Top",
+      "font_mm": 1.0,
+      "text_center": [
+        35.1,
+        30.2
+      ],
+      "component_center": [
+        36,
+        31.45
+      ],
+      "aligned_axis": null,
+      "mirror": null
+    }
+  ]
+}

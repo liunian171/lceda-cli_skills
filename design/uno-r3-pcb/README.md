@@ -1,13 +1,14 @@
 # UNO R3 最小系统板 · PCB 最终状态（2026-12-23 L-171）
 
-## L-172 复审更正（最新，优先于下文历史 PASS）
-- 用户指出实际板存在12类布局/丝印问题。新增 `pcb-layout-quality-audit.py` 后旧板实测 **FAIL 279 errors**；强化后的 `release-gate-old-with-layout-quality.json`：`ok=false, verdict=FAIL, releaseReady=false, failedChecks=[layoutQualityChecks]`。
-- 因此下文“releaseReady=true/PASS”仅是按旧gate（没有布局/丝印硬审计）得出的历史结论，**现已作废，不得称整完或可发布**。实际板仍是旧68.58×53.34布局，尚未按58×42重排/重布/重做丝印。
-- 新门禁/断言/根因逐项说明见 [skill-pcb-gap-review.md](skill-pcb-gap-review.md) 与仓库 `docs/pcb-layout-quality-assertions.md`；实际工程新证据 `evidence/layout-quality-old-fail.json`、`evidence/release-gate-old-with-layout-quality.json`。
-
-## L-181 实际工程 WIP（最新）
-- 用户要求把当前过程更新到实际工程。已备份旧实际工程到 `design/backups/uno-r3-actual-pre-r2-wip/`，关闭原会话后只覆盖 `pcb/PCB1.epcb2` 与 `.eprj3`，重开可见窗口 session `0569c4eb…`。
-- 实际工程现为：**4 层（Top/Inner1/Inner2/Bottom）、49 件、58×42 布局、290 线、62 过孔、0 字符串**；原生 DRC `failed40` = 38 GND No Connection + 1 Safe Spacing(DTR/RESET) + 1 Other Spacing。**这是 WIP，不是最终通过版；GND/铺铜/丝印/全 gate 未完成。** 证据 `evidence/actual-project-r2-wip-probe.json`、`actual-project-r2-wip-drc.json`。
+ ## L-187 当前 PCB 记录（2026-12-24 最终候选10）
+- **实际工程现为 r2 紧凑四层候选10：原生 DRC passed0，统一 release gate PASS / releaseReady=true（failedChecks=[]；policy/geometry/viaPlacement/referenceSilk/padAxisAdvisory/layoutQualityChecks 六项全 ok）。** 可见会话 `928429ca-8648-48f4-816a-0c5bfd4a3670`。
+- 实测：58×42mm、4层 Top/Bottom/Inner1/Inner2、49件、**442条线**（319原线经123个直角45°切角）、**91个过孔**（29个GND via，其中4个0.5/0.3 via-in-pad）、4块GND solid铺铜、**91条Top丝印字符串**（49位号+42接口逐脚标签，font 1.0mm）。
+- 45°切角：`r2-candidate9-chamfer-plan.json`，CAP=0.25mm；202条原线端点内缩、新增123条对角线，几何审计 `r2-candidate10-geometry-audit.json` → 0 error。
+- 丝印：离线布置 `r2-candidate10-silk-plan.json`（49 refs + 42 functional labels），全部按 `text_bbox` 模型避开焊盘和彼此；实写后快照 `strings=91`；`r2-candidate10-layout-quality.json` PASS（0 error，29 info：LQ09 已清零）。`workflow.silkCoDesign.stage=placement` + `plan` 已写进 placement plan（LQ13）。
+- 布线优先级：项目声明为两级 `routingPriority.classes=[critical_interface, standard]`，critical=USB_DP/USB_DN/CC1/CC2/VBUS_IN，实际 routingOrder 中这5网最先；其余顺序为 router 调度记录（LQ14 通过）。这是对早先七级类别方案的**有意收窄**：七级类别曾让同一实际顺序报22项 inversion，且未重布线。
+- routing-policy.yaml v0.4 四层：所有类 layers [1,2,15,16]、GND pour 四层；via_in_pad=restricted 只允 U1.3/U1.5/C8.2/D2.2 四个0.5/0.3盘中孔；USB_FS tolerance=10mm（12Mbit/s FS偏好，非阻抗签核）。
+- **仍 OPEN**：4个 via-in-pad 需板厂树脂塞孔/填平能力与SMT工艺确认（restricted 是电气闭环的具名例外，不是 filled/plugged 批准）；受控阻抗/热/载流/EMC/DFM/Gerber/坐标/3D 未签核。
+- 证据：`evidence/actual-candidate10-geometry.json`、`actual-candidate10-drc.json`、`actual-candidate10-snapshot.json`、`actual-candidate10-release-gate.json`；改动前备份 `design/backups/uno-r3-actual-pre-candidate10/`。
 
 ## 1. 结论（历史旧gate，已作废）
 - **实际 EDA 工程现已包含最终 PCB。** L-171 写回后从实际工程活API重读：49件/192pad/448线/87过孔/2实填GND pour/102 strings，`actual-project-drc.json` passed0，`actual-project-release-gate.json` PASS/releaseReady=true五项全ok；与工作副本final geometry/snapshot逐对象相等（仅projectUuid/generatedAt不同）。

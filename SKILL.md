@@ -11,6 +11,24 @@ description: 用嘉立创EDA专业版 CLI/API 进行可核验的硬件工程开�
 - **PCB 模式**：摆放到冻结 → 网络类/路由策略 → 关键网/电源/地 → 重铺/回读 → 审计与专项复核。见“PCB 模式”一节。
 
 ## 先读
+## 开工前要求基线门禁（P0，原理图与 PCB 都适用）
+
+**任何会改变设计的写操作之前**，必须先与用户讨论并冻结一份 requirements summary；它是回答“做什么、为什么这样实现、选型边界、验收”的单一事实源，不是事后说明。没有它不得开画：
+
+- **原理图写操作之前**（新建工程、增加/重画功能页、改拓扑/选型/保护）：`design/<project>/schematic-requirements-summary.md`（模板 `docs/schematic-requirements-summary-template.md`）。必须写清：功能与使用场景、实现方式与系统框图、选型要求与约束、接口/电气/电源边界、关键器件/封装、保护/热/EMC、验证/交付/验收、未决问题与用户确认。
+- **PCB 写操作之前**：`design/<project>/pcb-requirements-summary.md`（模板 `docs/pcb-requirements-summary-template.md`），覆盖上游冻结输入、产品形态、机械/板框/安装孔/接口位置、层叠/工艺/装配/阻抗、电源保护热载流、关键信号/EMC/路由优先级、布局对齐/GND via/丝印位号、交付验收 waiver、未决问题确认。`docs/pcb-kickoff-checklist.md` 的 K1–K6 回答必须汇总到这份文档后才能开画。
+- **步骤**：①只读摸底；②列已知/未决/AI可自主三类；③用 `ask_user_question` 一次性问真正未决项并给推荐/影响；④回答写入 summary，逐项标 FROZEN / AI决定（非用户确认）/ OPEN，填 `version/date/source`；⑤用户明确确认后，把 front matter 的 `status: confirmed` 与 `confirmed_by` 填上真正确认人；⑥跑门禁：
+
+  ```bash
+  python scripts/audit/pre-design-requirements-gate.py --stage schematic --file design/<project>/schematic-requirements-summary.md --out <evidence>.json
+  python scripts/audit/pre-design-requirements-gate.py --stage pcb --file design/<project>/pcb-requirements-summary.md --out <evidence>.json
+  ```
+
+  只有 `ok:true`（exit 0）才能进入写操作。draft / 缺章节 / 空章节 / 无 confirmed_by / stage 不符一律 FAIL。
+- **需求变化**：改尺寸/层数/装配/丝印/电源/选型等，先更新 summary、升 version、重新征询用户并重跑门禁；不得在布线中暗改。用户未回复前不得写（与 PCB Kickoff Gate 是同一个 P0）。
+- **文档边界**：门禁只验证文档结构与已确认声明，不证明设计正确；Kickoff Checklist 是提问清单，requirements summary 是冻结后的单一事实源，design brief/policy/placement-plan 引用其版本。
+
+
 
 1. `AGENTS.md`：协作契约与硬约束。
 2. `docs/generic-schematic-format.md`：7 个 schema、引脚旋转口径、跨文件校验。
@@ -18,8 +36,11 @@ description: 用嘉立创EDA专业版 CLI/API 进行可核验的硬件工程开�
 4. `scripts/design/README.md`：阶段入口与离线/真实 EDA 边界。
 5. **做 PCB 时加读**：`docs/pcb-routing-policy.md`、`docs/pcb-domain-guidance.md`、`docs/pcb-silkscreen-and-via-layout.md`、`docs/pcb-placement-rules.md`、`docs/pcb-design-process.md`；当前项目自己的 policy/placement-spec/layer-plan/证据索引。
 6. **任何 PCB 写操作前必读**：`docs/pcb-kickoff-checklist.md`（开画前确认卡）；未完成其中的必问项，不得创建/导入/摆放/布线。
+7. **开工前要求基线与门禁**：`docs/schematic-requirements-summary-template.md`、`docs/pcb-requirements-summary-template.md`、`scripts/audit/pre-design-requirements-gate.py`；开画前见下节「开工前要求基线门禁」。
 
 ## 原理图模式
+
+**任何原理图写操作之前**（建页/放器件/改值/连线/网络标签/apply）必须先完成上节「开工前要求基线门禁」的 `schematic-requirements-summary.md`，并通过 `pre-design-requirements-gate.py --stage schematic`（ok:true）。之后才进入本流水线。
 
 ```bash
 python scripts/design/run_pipeline.py \
@@ -78,7 +99,7 @@ python scripts/design/run_pipeline.py \
    - **K6 丝印/位号**：板名版本、脚名、极性、1脚、接口/按键/LED/测试点、供电/下载警告、文字语言；位号默认可见还是批准隐藏并给装配图/BOM/坐标补偿。
 4. **提问格式**：先报已确认事实与证据，再将真正未决项一次问完（建议≤5组，每项给至少一个推荐候选、理由和影响，例如“1A 2B … 其余按推荐”）。不要重复问上游已明确的事，也不要逐项审问；但不能因想保持连续执行而省略用户决策。
 5. **未回复前的行为**：**只读可继续，任何 PCB 写操作一律不得执行**，不要静默采用 EDA 默认/AI 偏好/模板值。用户明确说“你来定/按推荐”才可代定；必须记为 **AI决定（非用户确认）**，并保留相应风险 OPEN。
-6. **回答后固化**：将每项写入项目 `pcb-design-brief.md`（D-xx，来源=用户/上游/AI决定+日期）、更新 policy/placement-plan 依据并追加 `docs/log.md`；然后才能开始 G4a。布线中若出现需改板框/层数/叠层/装配面/保护的新选择，回本门补问并升版本。
+6. **回答后固化**：将每项写入项目 `pcb-requirements-summary.md`（冻结后的单一事实源；D-xx，来源=用户/上游/AI决定+日期），必要时更新 `pcb-design-brief.md`、policy/placement-plan 依据并追加 `docs/log.md`；然后运行 `python scripts/audit/pre-design-requirements-gate.py --stage pcb --file design/<project>/pcb-requirements-summary.md` 必须 ok:true，才能开始 G4a。布线中若出现需改板框/层数/叠层/装配面/保护的新选择，回本门补问并升 requirements summary 版本。
 
 本清单与 `docs/pcb-design-process.md` 的 R0–R3/G0–G3、`docs/pcb-design-brief-template.md` 配套；连续执行模式只免审查式阶段暂停，**不免用户决策项**。依据案例见 `docs/pcb-kickoff-checklist.md` §6（L-165：读完原理图后未问板框/叠层/装配/验收就开画，是流程缺陷）。
 

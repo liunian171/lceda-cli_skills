@@ -1,0 +1,340 @@
+{
+  "schema": "pcb-layout-quality-audit/v1",
+  "ok": true,
+  "verdict": "PASS",
+  "counts": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 29,
+    "errors_by_code": {}
+  },
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C1",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        25.2508,
+        29.4005
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C2",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        29.4488,
+        19.3995
+      ],
+      "distanceMm": 0.7
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C3",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        28.4512,
+        27.9502
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C4",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        45.9994,
+        31.55
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C6",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        25.1605,
+        27.8208
+      ],
+      "distanceMm": 1.95
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C7",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        48.0009,
+        15.1493
+      ],
+      "distanceMm": 1.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C8",
+      "pin": "2",
+      "kind": "via_in_pad",
+      "viaMm": [
+        29.4488,
+        25.9497
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C9",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        29.4488,
+        22.9496
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C10",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        11.06,
+        25.6874
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C11",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        20.3861,
+        26.5915
+      ],
+      "distanceMm": 1.5
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C12",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        44.0497,
+        16.1493
+      ],
+      "distanceMm": 1.05
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C13",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        42.0112,
+        24.3619
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "D2",
+      "pin": "2",
+      "kind": "via_in_pad",
+      "viaMm": [
+        15.0012,
+        22.7998
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "J1",
+      "pin": "B1A12",
+      "kind": "track_to_via",
+      "viaMm": [
+        7.664,
+        17.8003
+      ],
+      "distanceMm": 0.9
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "J1",
+      "pin": "A1B12",
+      "kind": "track_to_via",
+      "viaMm": [
+        7.664,
+        24.2011
+      ],
+      "distanceMm": 0.9
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "LED1",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        16.648,
+        19.1999
+      ],
+      "distanceMm": 0.9
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "LED2",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        16.6005,
+        16.5989
+      ],
+      "distanceMm": 0.85
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "R3",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        10.9786,
+        29.3522
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "R4",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        10.9786,
+        27.6529
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "SW1",
+      "pin": "3",
+      "kind": "track_to_via",
+      "viaMm": [
+        45.4012,
+        25.8439
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "TP5",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        44.3992,
+        0.699
+      ],
+      "distanceMm": 1.3
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "21",
+      "kind": "track_to_via",
+      "viaMm": [
+        41.5182,
+        23.8989
+      ],
+      "distanceMm": 1.15
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "5",
+      "kind": "via_in_pad",
+      "viaMm": [
+        31.6306,
+        23.0988
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "3",
+      "kind": "via_in_pad",
+      "viaMm": [
+        31.6306,
+        24.699
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U2",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.9047,
+        17.1272
+      ],
+      "distanceMm": 0.65
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U3",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        47.9704,
+        10.0499
+      ],
+      "distanceMm": 0.85
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U5",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.353,
+        29.2797
+      ],
+      "distanceMm": 0.85
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U5",
+      "pin": "4",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.9251,
+        33.1624
+      ],
+      "distanceMm": 1.3
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U5",
+      "pin": "5",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.5006,
+        32.6321
+      ],
+      "distanceMm": 0.75
+    }
+  ],
+  "rules": {
+    "minSilkFontMm": 1.0,
+    "refMaxDistanceMm": 3.0,
+    "functionalLabelMaxDistanceMm": 3.0
+  },
+  "scope": "offline layout/silk usability gate; not a replacement for native DRC, 3D, thermal, DFM or actual 1:1 print check"
+}

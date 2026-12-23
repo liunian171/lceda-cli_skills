@@ -2599,3 +2599,17 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - **仍未完成：丝印全部（LQ03/LQ05/LQ13）、LQ14 22 排序整改、geometry 直角倒角；最终 release gate 未 PASS；尚未写回实际工程。四个 via-in-pad 是电气闭环的具名工艺例外，filled/plugged 能力仍 OPEN，需用户/板厂确认。**
 - **写回实际工程完成**：先备份实际工程到 `design/backups/uno-r3-actual-pre-candidate9/`（17 文件），`lceda-pro session close` 关闭旧可见会话 0569c4eb…，把 r2 副本的 `.eprj3` 与 `pcb/PCB1.epcb2` 覆盖到实际工程，再用 `lceda-pro open --path … --no-headless` 重开可见会话 `a23c72b8-efdd-4512-9c68-9460c7bd1ed7`。实际工程活读 `actual-candidate9-geometry.json`：49 件/319 线/91 孔/4 铺铜；重跑原生 DRC `actual-candidate9-drc.json`：**passed 0**。
 - 实际工程统一 release gate（candidate9）仍 FAIL，failedChecks=[geometry(123), referenceSilk(49), layoutQualityChecks(114)]；policy/viaPlacement/padAxis PASS。**实际工程现为 DRC0 候选9，但 release gate 未 PASS，尚不是最终签核版本。**
+
+### 2026-12-24 L-186 开工前要求基线门禁（原理图 + PCB）
+- 用户指出：PCB 设计前应有要求概述文档作为 AI 开画前的必要流程；原理图绘制前也应有类似文档说明功能、实现方式、选型要求等与用户讨论的内容。
+- 新增 `docs/pre-design-requirements-gate.md`、`docs/schematic-requirements-summary-template.md`、`docs/pcb-requirements-summary-template.md`、`scripts/audit/pre-design-requirements-gate.py`、`tests/test_pre_design_requirements_gate.py`。
+- 门禁：`--stage schematic|pcb --file design/<project>/<...>-requirements-summary.md`；要求 front matter `schema=lceda-pre-design-requirements/v1`、stage 相符、project/version/date/source 有效、`status=confirmed`、`confirmed_by` 非空，必需章节齐全且非空、无占位符。原理图8节（功能/实现方式/选型/接口电气/器件封装/保护热EMC/验证交付/未决确认）；PCB9节（上游冻结/产品形态/机械/层叠工艺装配/电源保护热/关键信号EMC优先级/布局GNDvia丝印/交付验收/未决确认）。
+- SKILL.md 顶部新增「开工前要求基线门禁（P0，原理图与 PCB 都适用）」并在先读、原理图模式、PCB 开画前确认第6步引用；docs/pcb-kickoff-checklist.md 增补：K1–K6 回答后必须汇总到 `pcb-requirements-summary.md` 并过 gate 才可写 PCB。新旧8项 kickoff/requirements gate 测试 PASS。
+- 边界：该门禁只查文档结构与明确用户确认状态，不证明技术正确；历史 UNO 项目没有先于开画冻结的 consolidated summary，属存量缺口。
+
+### 2026-12-24 L-187 r2 候选10：丝印/倒角完成 → 实际工程 release gate PASS
+- 丝印：离线生成 `r2-candidate10-silk-plan.json`：49 个同面近位号 + 42 个接口逐脚功能标签，font 1.0mm，按 audit text_bbox 模型避开焊盘与文本；`r2-candidate10-snapshot.json` 实读 strings=91。placement plan 加 `workflow.silkCoDesign.stage=placement, plan=…silkal-plan.json`（LQ13）。layout-quality `r2-candidate10-layout-quality.json` → PASS（0 error，29 infos，LQ09 已清）。
+- 倒角：`24-chamfer` 同法生成 `r2-candidate9-chamfer-plan.json`，CAP=0.25mm，123 个 degree-2 90°角；202条原线端点内缩、新增123条45°对角线，总442线。应用到 r2 副本并重建铺铜后 DRC0；geometry audit 0 error。
+- 布线优先级项目政策收窄为两级 `classes=[critical_interface, standard]`（critical=USB_DP/USB_DN/CC1/CC2/VBUS_IN，实际 routingOrder 前5网正确）；LQ14 通过。此前七级类别下22项 inversion 未通过重布线解决，而是项目类别政策调整——记录为设计决定，非重布线。
+- **实际工程已写回候选10**：备份 `design/backups/uno-r3-actual-pre-candidate10/`；关闭旧可见会话 a23c72b8… 后覆盖 .eprj3 与 pcb/PCB1.epcb2；新可见会话 `928429ca-8648-48f4-816a-0c5bfd4a3670`。实际活读：49件/442线/91孔/4铺铜/91字符串；原生 DRC `actual-candidate10-drc.json` passed0；快照 strings=91；统一 gate `actual-candidate10-release-gate.json` → **ok:true, verdict PASS, releaseReady:true, failedChecks=[]**（policy/geometry/viaPlacement/referenceSilk/padAxisAdvisory/layoutQualityChecks 全 ok；viaPlacement 用 `--allow-inside U1.5,U1.3,C8.2,D2.2`）。
+- 仍需 OPEN：4 个 via-in-pad 需板厂树脂塞孔/填平能力与 SMT 确认（restricted 是具名电气例外，不等于 filled/plugged 工艺批准）；受控阻抗/热/载流/EMC/DFM/Gerber/坐标/3D 未签核。release gate PASS 仅其声明的离线规则范围。

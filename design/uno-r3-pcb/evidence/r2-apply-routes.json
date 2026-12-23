@@ -11,30 +11,32 @@
    "components": 49
   },
   "readback": {
-   "plannedLines": 360,
-   "plannedVias": 93,
-   "createdLines": 360,
-   "createdVias": 93,
-   "actualLines": 363,
-   "actualVias": 93,
+   "plannedLines": 285,
+   "plannedVias": 62,
+   "createdLines": 285,
+   "createdVias": 62,
+   "actualLines": 290,
+   "actualVias": 62,
    "layers": [
     "Top Layer",
-    "Bottom Layer"
+    "Bottom Layer",
+    "Inner1",
+    "Inner2"
    ],
    "components": 49,
    "pours": 0
   },
   "netLengths": {
-   "USB_DP": 0,
-   "USB_DN": 26.2,
-   "XTAL1": 24.8,
-   "XTAL2": 26.8,
-   "+5V": 134.2,
-   "+3V3": 70
+   "USB_DP": 34,
+   "USB_DN": 42.4,
+   "XTAL1": 14.2,
+   "XTAL2": 24.2,
+   "+5V": 147.4,
+   "+3V3": 72.2
   },
   "sampleLine": {
-   "id": "3fa8a81a3f3a7844",
-   "net": "+5V",
+   "id": "274bc542c5731c47",
+   "net": "CC1",
    "layer": 1,
    "keys": [
     "async",
@@ -51,10 +53,10 @@
    ]
   },
   "sampleVia": {
-   "id": "c2e0699a2168c6b0",
+   "id": "9c66c7e661cf8139",
    "net": "USB_DN"
   }
  },
  "logs": [],
- "durationMs": 9294
+ "durationMs": 9057
 }

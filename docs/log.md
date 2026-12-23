@@ -2557,3 +2557,8 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 ### 2026-12-24 L-179 用户强调：初始与修复都必须按优先级摆放/布线
 - 用户指出本轮修复顺序错误（应先删USB路径上的其他网走线，USB走完再走其他网）。已在SKILL.md、docs/pcb-general-practices.md §14、pcb-placement-rules.md §18、pcb-routing-policy.md追加硬规则：placementOrder/priorityClass、routingOrder/routingPriorityClass，初始和每次修复都执行；关键网优先并锁定，失败先rip-up低优先级占位者。
 - 板级进展：四层router `route_uno_r2_4l_usbguard5.py`显式USB-first顺序USB_DP→USB_DN→其余，在4层上**USB_DP/USB_DN两网均布通**（`r2-4l-usbfirst6.json`，238tracks/46vias，35/39网；剩余失败CC1/VBUS_IN/DTR/RESET，因USB先占位后其余需继续rip-up/改道）。未完成最终全通/GND/丝印/写回。
+
+### 2026-12-24 L-180 优先级关键网全通候选：39/39非GND连通，DRC仅剩GND+2处
+- 按关键网优先顺序搜索后，`r2-prio-search-7.json`仅缺DTR C5.1；用C5.1/U2.13旁0.5/0.3mm过孔+Inner1走线手动补DTR，`r2-full-candidate3.json`：39/39非GND网连通（含USB_DP/USB_DN/CC1/CC2/VBUS_IN全部）。
+- 原生DRC `r2-drc-full.json`：failed40 = 38 No Connection(全部GND未布) + 1 Safe Spacing(RESET底层y26.6走线 vs DTR via(19.8,26.1) 0.5/0.3) + 1 Other Spacing(设备间距unknown at50.05,12.76待定位)。DTR viaSize已从0.4/0.2改0.5/0.3后通过；U2.13 via改(21.86,22.87)消除焊盘间距。
+- 仍未完成：RESET/DTR最后一处间距、otherClearance定位、GND独立via/铺铜、丝印、最终gate、写回。

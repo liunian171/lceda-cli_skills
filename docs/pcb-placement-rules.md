@@ -710,3 +710,7 @@ waivers:
 - 新增通用审计 `scripts/audit/pcb-layout-quality-audit.py`：封装丝印↔焊盘/silk、STRING墨迹bbox碰撞、默认字高、功能标签覆盖、同面近位号、对称、目标尺寸、对齐组、GND独立via、等边孔距、同数排针同轴、placementOrder/priorityClass。问题→代码→旧板实测见 `docs/pcb-layout-quality-assertions.md`。
 - P-05b 的 `pcb-footprint-silk-audit.py` 结果必须进入 release gate 的 `layoutQualityChecks` 硬项，不得只输出信息；布局优先级必须写进 placement plan 的每件 `placementOrder`(1..N唯一连续) + `priorityClass`，由审计验证不逆序。
 - 用户反馈的12项均已有ERROR断言与单测；旧UNO板FAIL 279 errors、原releaseReady=true作废。
+
+
+## 18. L-179 修复也必须遵循优先级
+- 摆放与修复均按 `placementOrder/priorityClass`；布线按 `routingOrder/routingPriorityClass`。关键接口/电源/差分网优先；修复时先拆低优先级占位网，再布关键网，之后依次布其余网；不得把关键网留到最后补。

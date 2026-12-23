@@ -372,3 +372,8 @@ waivers: [ { code, net?, reason, approved_by? } ]
 - **通用断言**：`pcb-layout-quality-audit.py`（L-172 布局/丝印/机械/placement order，见 `docs/pcb-layout-quality-assertions.md`）、`pcb-gnd-via-placement-audit.py --net <net>`、`pcb-reference-silk-audit.py`、`pcb-pad-axis-alignment-audit.py`、`pcb-route-geometry-audit.py`、`pcb-routing-policy-audit.py`、`pcb-footprint-silk-audit.py`；均为离线/估算门禁，不替代原生 DRC、DFM、热/载流/SI/EMI 签核。
 - **统一门禁**：`pcb-release-gate.py --geometry <geo> --policy <policy> --out <gate> --snapshot <snap> --layout-spec <spec.yaml> --placement-plan <plan.json> --pcb-file <PCB1.epcb2>`；同时运行 policy+低层几何+viaPlacement/referenceSilk/padAxisAdvisory+layoutQualityChecks，任一硬项FAIL整体FAIL。**完整 release PASS 必须同时具备 snapshot 与 layout spec**；缺snapshot→硬FAIL `snapshotChecks`，缺layout-spec→硬FAIL `layoutQualityChecks`；`--allow-partial` 仅开发 `PARTIAL/releaseReady=false`。旧UNO板实测：原gate曾PASS，但加layout-quality后 FAIL 279 errors、releaseReady=false（C8/Y1/C12/U3丝印、101小字、49背位号、14 GND无直达via、尺寸超目标等）；见 `evidence/release-gate-old-with-layout-quality.json`。低层默认阈值不是普适值，用 `--arc-r-min-mm/--arc-r-max-mm/--max-long-diagonal-mm` 或项目封装适配。
 - **工艺边界**：`via-in-pad`/接地过孔审计的具名内部焊盘豁免只是“无外置空间的几何风险接受”，**不能代替填平/塞孔/SMT证据或绕过项目 `via_in_pad` policy**。
+
+
+## L-179 路由优先级（用户2026-12-24）
+- 路由顺序硬约束：USB_DP/USB_DN（及必要CC/VBUS）→电源入口/保护→电源轨→时钟/复位→普通GPIO/LED/TP；项目必须输出 `routingOrder/routingPriorityClass` 并在每轮修复后回读。
+- 修复必须优先拆低优先级网占位，锁定关键网后布其他网；不得将关键网当最后补丁或降低规则绕过。

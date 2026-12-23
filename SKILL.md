@@ -149,3 +149,10 @@ python -m unittest discover -s tests -p "test_*.py"
 - 关键 API 口径：铺铜默认参数即可，**先 save 再 rebuild**；必须回读实际 poured/fills 非空，且实填≠网络连通（还需就近同网过孔/线并原生 DRC 0）。
 - 关键丝印口径：Bottom 层天然镜像，源文字 mirror 设置按 EDA 实测（不能想当然）；Top 放装配后可见的引脚名/重要信息，Bottom 放标题版本/背面位号；板级文字常在 snapshot `strings[]` 而非 `texts[]`。
 - 关键机检：完整 release `PASS` 必须同时带 `--snapshot <snapshot.json>` 与 `--layout-spec <spec.yaml> --placement-plan <plan.json> --pcb-file <PCB1.epcb2>`（或预计算 `--footprint-silk-report`）。gate 统一运行 policy+低层几何（含硬角）+viaPlacement/referenceSilk/padAxisAdvisory+layoutQualityChecks；输出 `releaseReady` 只有全部执行且通过才 true。缺 snapshot→硬FAIL `snapshotChecks`；缺 layout-spec→硬FAIL `layoutQualityChecks`；`--allow-partial` 仅开发 `PARTIAL, releaseReady=false`，绝不可当发布通过。**DRC0/geometry0/referenceSilk0 不等于丝印/布局可用**：`pcb-layout-quality-audit.py` 必查封装丝印↔他件焊盘/silk、文字墨迹bbox碰撞、默认字高≥1.0mm、逐脚接口标签、同面近位号、对称/目标尺寸/对齐组/等边孔距/GND每pad直达via/placementOrder+priorityClass；旧板实测279 errors。说明见 `docs/pcb-layout-quality-assertions.md`。
+
+
+### L-179 布局/布线/修复优先级硬规则（用户2026-12-24明确要求）
+- **初始摆放、初次布线、任何修复/重布/rip-up都必须按优先级执行**，不是只给候选排序或只写文档。摆放先用 `placementOrder/priorityClass`（mechanical_io → power_protection → core_mcu → clock → decoupling → indicator → interface_pullup → testpoint）；布线必须先最高优先关键网，再普通网。
+- **USB/差分/关键接口/电源保护路径优先**：先把路径上阻碍它的低优先级网走线/过孔全部删除或移走，把 USB_DP/USB_DN（及必要 CC/VBUS）合法布通并固定，再按优先级布其他网；不得先让低优先级 GPIO/LED/测试点占住关键出口，再让 USB 在残骸里绕。修复同理：先 rip-up 低优先级占位者，不是降低间距/线宽或把关键网留最后。
+- 布线计划必须记录 `routingOrder`/`routingPriorityClass`，关键网成功后锁定其线段/过孔；后续网失败时不得删除或穿越关键网，只能让低优先级网改道/换层。每轮修复后回读最终线序与优先级并报告是否遵循。
+- 本轮教训：lead在 r2 上先保留38网、把USB_DP当最后1网补，是**本末倒置**；即使把USB放进随机顺序也未保证它最先且不受低优先级占位影响。正确做法是从空走线开始，USB-first，关键网锁定后依次布其余网。

@@ -2553,3 +2553,7 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 扩展router为LAYERS=[1,2,15,16]（Inner1/Inner2均可信号）：单次最佳仍2失败(USB_DP J1.A6,RESET C5.2等)；8轮随机顺序最佳2失败。小过孔0.4/0.2+CLR0.15尝试仍失败CC1/USB_DP/A1。
 - 尝试将CC2从底层x8.8改到Inner2 x9.0，为J1.A6留出via位；仅路由USB_DP仍失败J1.A6，说明USB_DN顶层竖线/出口拥堵仍是关键。当前r2副本仍保持4层+38/39网WIP，未应用这些失败候选。
 - 未完成：USB_DP A6、GND独立via/铺铜、丝印、最终DRC/gate、写回实际工程。
+
+### 2026-12-24 L-179 用户强调：初始与修复都必须按优先级摆放/布线
+- 用户指出本轮修复顺序错误（应先删USB路径上的其他网走线，USB走完再走其他网）。已在SKILL.md、docs/pcb-general-practices.md §14、pcb-placement-rules.md §18、pcb-routing-policy.md追加硬规则：placementOrder/priorityClass、routingOrder/routingPriorityClass，初始和每次修复都执行；关键网优先并锁定，失败先rip-up低优先级占位者。
+- 板级进展：四层router `route_uno_r2_4l_usbguard5.py`显式USB-first顺序USB_DP→USB_DN→其余，在4层上**USB_DP/USB_DN两网均布通**（`r2-4l-usbfirst6.json`，238tracks/46vias，35/39网；剩余失败CC1/VBUS_IN/DTR/RESET，因USB先占位后其余需继续rip-up/改道）。未完成最终全通/GND/丝印/写回。

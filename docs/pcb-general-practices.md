@@ -266,3 +266,10 @@
 - **不再接受**：只数每件有ref（哪怕全丢背面表）、只查最小字高0.45、只看已有via是否贴pad、只跑policy/geometry就称可发布。
 - 必查：foreign footprint silk↔pad/silk；board STRING真实墨迹bbox↔pad/文字；font≥项目默认1.0mm；接口每脚top label近pad≤3mm；ref同装配面近本体≤3mm；板中心线对称；目标尺寸/面积；同数header同轴；声明组对齐；每SMD GND pad直接到就近via（不穿其他pad）；孔到相邻两边距离相等；placementOrder/priorityClass声明且不逆序。
 - 文字bbox是程序化保守估算（当前API无STRING bbox），仍需真实渲染/1:1/板厂DFM；估算不能作为“无碰撞”唯一最终证据，但必须作为布局前硬约束。
+
+
+## 14. L-179 初始/修复的优先级执行硬规则（用户明确要求）
+- 优先级不是建议标签，而是执行顺序与不可逆保护：摆放 `placementOrder/priorityClass`；布线 `routingOrder/routingPriorityClass`。初始和每次修复/重布都从高到低执行。
+- 关键网（USB差分、关键时钟、电源入口/保护）先布。若路径被低优先级网占住，先删除/改道低优先级网，再布关键网并锁定；不得先布完低优先级网再把关键网当最后补丁，也不得通过降间距/线宽绕过。
+- 后续网只能在已锁定关键网周围合法改道；失败时 rip-up 低优先级网，不动关键网。每轮最终必须报告实际布线顺序/失败网与是否按优先级。
+- 反例：r2 先保留38网，USB_DP留最后；随机顺序也未保证USB最先。正例：清空→USB_DP→USB_DN→CC/VBUS→电源→时钟/复位→普通GPIO/LED/TP。

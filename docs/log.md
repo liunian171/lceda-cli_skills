@@ -2545,3 +2545,6 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 用户明确“改用四层板,默认一般是四层板”。在r2副本调用`pcb_Layer.setTheNumberOfCopperLayers(4)`→true并save；重开会话`f5b1a426…`后`getStackup`显示Top/Inner1/Inner2/Bottom四铜层（层ID1,15,16,2；总厚66.68mil，其中内层介质极薄，仅EDA默认四层叠层，不代表板厂叠层签核）。
 - 现有38网Top/Bottom布线保留；新增`route_uno_r2_4l.py`支持层[1,2,16]，全39网从零试路由失败4个(USB_DP J1.A6,DTR C5.1,RESET C5.2,AREF U1.20)，Inner2已被使用25段；仅补USB_DP仍失败J1.A6。尚未完成四层重布/GND/铺铜/丝印/最终gate/写回。
 - 当前r2副本是4层+38/39非GND的WIP；实际工程仍旧两板FAIL279，未写回。
+
+### 2026-12-24 L-177 四层r2顺序搜索：最佳仍2网未通
+- `route_uno_r2_4l.py`随机/关键优先顺序9轮（层1/2/16均被用）：最佳`r2-4l-search-4.json` 282tracks/70vias，37/39网，失败USB_DN J1.A7 + VBUS_FUSED U5.1；另一候选失败USB_DP J1.A6 + VBUS_FUSED U5.1。仅增量补这两网仍失败。当前r2副本仍保留38/39网WIP+4层；GND/铺铜/丝印/最终gate/写回未做。

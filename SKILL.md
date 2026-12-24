@@ -47,6 +47,8 @@ description: 用嘉立创EDA专业版 CLI/API 进行可核验的硬件工程开�
 6. **任何 PCB 写操作前必读**：`docs/pcb-kickoff-checklist.md`（开画前确认卡）；未完成其中的必问项，不得创建/导入/摆放/布线。
 7. **开工前要求基线与门禁**：`docs/schematic-requirements-summary-template.md`、`docs/pcb-requirements-summary-template.md`、`scripts/audit/pre-design-requirements-gate.py`；开画前见下节「开工前要求基线门禁」。
 8. **丝印分类与对齐（LQ15）**：`docs/pcb-silk-classification-and-alignment.md`；要求概述阶段先列用户交互元件与全部必需丝印，布局阶段按 `silk.classification` 同阶段定稿（LQ13）。
+9. **原理图整体流程（2026-12-25）**：`docs/schematic-workflow.md`（P0 要求概述 → 选型阶段 → 绘制 → 完成报告 → 变更/ECO）。
+10. **原理图完成报告与 ECO 模板**：`docs/schematic-design-report-template.md`、`docs/schematic-eco-template.md`；对应门禁 `scripts/audit/schematic-lifecycle-gate.py`。
 
 ## 原理图模式
 
@@ -59,6 +61,50 @@ python scripts/design/run_pipeline.py \
 ```
 
 输出：`selection.json`、`wiring-plan.json`、`page-plan.json`、`clusters/<id>.json`、`clusters/<id>.src.js`、`clusters/<id>.js`、`pipeline-summary.json`。字段与示例见 `docs/generic-schematic-format.md`。
+
+### 选型阶段（requirements → selection；P0 之后、绘制之前）
+
+P0 的 `schematic-requirements-summary.md` 只冻结**选型要求与约束**，不产出最终型号/BOM。选型是独立阶段：
+
+```bash
+python scripts/design/requirements_to_selection.py \
+  --requirements design/<project>/requirements.json \
+  --out design/<project>/selection.json
+```
+
+产物 `selection.json`（`lceda-selection-v1`）必须含每器件 `ref/partKey/lcsc/mpn/value/role/reason/confidence/source/package/symbol/footprint/pins[]`、BOM、nets（如有）、`unresolved[]`、`assumptions[]`；并跑 `schema_validate.py` 校验跨文件一致（requirementsId、BOM、nets、wiring）。
+
+- **不得编造型号/LCSC/MPN/封装/引脚**；缺证据写 `null` 或列入 `unresolved[]`，不得静默丢功能/换相近型号；
+- 当前目录是 UNO R3 证据抽取的确定性目录（`scripts/design/catalog/parts.json`），不是任意器件搜索器；目录不足时正确输出是 unresolved + 补证据，不是猜；
+- 选型约束变化回到 P0 summary/ECO；选型完成后才能进入 wiring-plan/cluster 生成。详见 `docs/schematic-workflow.md` §2。
+
+### 原理图完成报告（强制收尾，2026-12-25）
+
+原理图完成验收、准备宣称“原理图完成/可交 PCB”之前，必须写 `design/<project>/schematic-design-report.md`（模板 `docs/schematic-design-report-template.md`）。它**不是开工前要求概述**，而是事后设计说明+验收索引：功能架构与设计意图、电源/保护/热、接口/引脚/关键网、选型/BOM、实际验收证据、变更/未验证/上电注意、交付结论。
+
+```bash
+python scripts/audit/schematic-lifecycle-gate.py --kind report \
+  --file design/<project>/schematic-design-report.md --root . \
+  --out design/<project>/evidence/schematic-design-report-gate.json
+```
+
+门禁要求 `status: complete`、requirements 版本/路径、prepared_by/verified_by、必需章节非空、`evidence_types` 至少含 `netmap/drc/render`、`evidence[]` 文件真实存在。没有报告且门禁未过，不得说“原理图完成”。门禁只查文档/证据存在，不替代技术审查。
+
+### 变更/ECO（型号、位号、功能/拓扑；PCB 已开工时必须同步 PCB）
+
+任何型号/料号/值、位号、功能/拓扑/网表/引脚映射/封装变更，先建 `design/<project>/eco/ECO-xxx.md`（模板 `docs/schematic-eco-template.md`）并过 gate，再改工程：
+
+```bash
+# 改前：approved / in_progress
+python scripts/audit/schematic-lifecycle-gate.py --kind eco --mode plan \
+  --file design/<project>/eco/ECO-001.md --root .
+# 验证完：status verified/closed + verification_result pass + 真实证据
+python scripts/audit/schematic-lifecycle-gate.py --kind eco --mode close \
+  --file design/<project>/eco/ECO-001.md --root . \
+  --out design/<project>/evidence/ECO-001-close.json
+```
+
+流程：ECO（原因/用户原文/before-after/影响/版本/回滚）→ 更新 summary/selection 并重跑门禁/流水线 → 重新生成受影响簇 → 写前后备份 + `netMap` 逐键/DRC/审计/渲染 → 更新报告/文档 → 验证 pass 后关闭 ECO；`requirements_after` 不得小于 before。**PCB 已开工时**：ECO 必须 `pcb_started: true`，`function/topology/part/ref` 类 `affects` 必须含 `pcb`（否则门禁 `PCB_IMPACT_NOT_DECLARED`）。同步 PCB 的封装/焊盘/引脚/网表/位号/受影响走线/过孔/铺铜/丝印/坐标与 BOM，重跑 PCB DRC/几何/policy/布局质量/release gate，`evidence_types` 至少含 `netmap/drc/pcb-drc/pcb-release-gate`；不能只改原理图或只改 PCB。详见 `docs/schematic-workflow.md` §4–5。
 
 ### 原理图现状认知规范（先读状态，再改；不直接读 `.eprj3/.esch2` 文件）
 

@@ -969,3 +969,9 @@ E46 证据/规则：`rules/pcb-placement-rules.{yaml,json}`、`schemas/pcb-place
 - `scripts/audit/pcb-layout-quality-audit.py`：新增 **LQ16** 板级丝印净空：出板/NPTH/opt-in板边距为硬判；过孔与同面器件 pin-hull 默认 WARNING，可经 spec `silk.clearance.forbidViaOverlap/forbidComponentBodyOverlap` 升为 ERROR；测试在 `tests/test_pcb_silk_assertions.py`。
 - `scripts/audit/pcb-footprint-silk-audit.py`：新增 `actual_silk_layer(component)` / `pad_exposed_on_side(pad_layer,silk_layer)` 通用 helper（库丝印按实际元件面映射Top3/Bottom4，同面焊盘+TH可见）；测试 `tests/test_pcb_footprint_silk_side.py`。
 - 仍项目专用的：`design/_tmp/plan_silk_l194.py`（带UNO槽位约束的丝印规划），未提升为通用自动排版器。
+
+### L-196 原理图生命周期门禁（2026-12-25）
+- `scripts/audit/schematic-lifecycle-gate.py --kind report --file design/<project>/schematic-design-report.md --root . [--out ...]`：原理图完成报告门禁。检查 `lceda-schematic-design-report/v1`、`status: complete`、requirements 版本/路径、prepared/verified 来源、8 个必需章节非空无占位符、`evidence_types` 至少 netmap/drc/render、`evidence[]` 真实存在。模板 `docs/schematic-design-report-template.md`；流程 `docs/schematic-workflow.md` §4。
+- `scripts/audit/schematic-lifecycle-gate.py --kind eco --mode plan|close --file design/<project>/eco/ECO-xxx.md --root . [--out ...]`：ECO 门禁。plan 检查 `approved/in_progress`、确认来源、9 节完整、change_class/requirements before-after/affects；`pcb_started: true` 且 `function/topology/part/ref` 时强制 `affects` 含 `pcb`（`PCB_IMPACT_NOT_DECLARED`）。close 还要求 `status: verified/closed`、`verification_result: pass`、真实 evidence；affects 含 pcb 时 evidence_types 至少 netmap/drc/pcb-drc/pcb-release-gate。模板 `docs/schematic-eco-template.md`；流程 `docs/schematic-workflow.md` §5。
+- `tests/test_schematic_lifecycle_gate.py`：10 项（报告 draft 拦截/完整通过/缺证据或类型/缺章节；ECO draft 拦截/plan 通过/PCB 影响未声明拦截/close 验证与证据要求/PCB 未开始不强制 pcb；SKILL 接线）。
+- 选型阶段说明与漂移防控：`docs/schematic-workflow.md` §2 + `scripts/design/requirements_to_selection.py`（目录匹配、unresolved 不得猜）；完成报告与 ECO 模板已登记。门禁只查文档结构/证据存在，不等于技术正确或实际 EDA 回读。

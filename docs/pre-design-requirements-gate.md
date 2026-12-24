@@ -50,3 +50,12 @@ python scripts/audit/pre-design-requirements-gate.py --stage pcb --file design/<
 - `design/uno-r3-pcb/pcb-design-brief.md` 是 v0.1 历史 brief（写有两层/68.58×53.34mm 等旧决定），不是开画前的 consolidated requirements summary。
 - 实际开画时没有一份先于写操作冻结的 `pcb-requirements-summary.md`；后续修改（58×42、四层、丝印等）是用户反馈驱动。
 - 新增本门禁后，新工程/新改版必须先写并过门禁；存量项目如在改，也应先补齐当前版本 summary（来源引用原对话）再继续大改。
+
+## 7. 后续生命周期门禁（2026-12-25 新增）
+
+本门禁只覆盖“开工前”。原理图生命周期的其余阶段见 `docs/schematic-workflow.md`：
+
+- **选型阶段**：`requirements_to_selection.py` → `selection.json`（型号/料号/封装/引脚/BOM/理由/unresolved），不是 P0 summary 的一部分；
+- **原理图完成报告**：`docs/schematic-design-report-template.md` + `scripts/audit/schematic-lifecycle-gate.py --kind report`，验收后、宣称完成前必须过；
+- **变更/ECO**：`docs/schematic-eco-template.md` + `schematic-lifecycle-gate.py --kind eco --mode plan|close`；PCB 已开工时 `pcb_started: true` 的 `function/topology/part/ref` 变更必须在 `affects` 含 `pcb` 并附 PCB 重验证据，不能只改原理图或只改 PCB；
+- 当前 UNO R3 的 `design/uno-r3-pcb/` 也**没有** `schematic-requirements-summary.md`；如果后续要改原理图，应先补原理图 summary 并过 schematic P0。

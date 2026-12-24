@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only audit: footprint Top Silkscreen (layer 3) strokes vs copper pads / other silk.
+"""Read-only audit: footprint silkscreen strokes (Top layer 3 and Bottom layer 4) vs copper pads / other silk.
 
 Why: P-05 only checked visible attribute text. EDA stores footprint silkscreen as
 POLY primitives inside each FOOTPRINT document embedded in .epcb2; they are not
@@ -47,6 +47,21 @@ def load_docs(path: Path):
         elif cur is not None:
             cur["records"].append((h.get("type"), h.get("id"), body))
     return docs
+
+
+def actual_silk_layer(component):
+    """Map embedded library silk (always local layerId=3) to actual board side.
+
+    Raw ``COMPONENT.layerId`` is 1 for Top and 2 for Bottom.  A bottom-mounted
+    component carries that same library stroke on the Bottom Silkscreen (4).
+    """
+    return 4 if int(component.get("layerId", 1) or 1) == 2 else 3
+
+
+def pad_exposed_on_side(pad_layer, silk_layer):
+    """True when a copper pad opening is on the same side as the silk stroke."""
+    pl = int(pad_layer or 1)
+    return (int(silk_layer) == 3 and pl in (1, 12)) or (int(silk_layer) == 4 and pl in (2, 12))
 
 
 def rot(x, y, deg):
@@ -186,18 +201,20 @@ def main() -> int:
     for cid, comp in comps.items():
         ref = attrs.get((cid, "Designator"), {}).get("value")
         fpuid = attrs.get((cid, "Footprint"), {}).get("value")
+        side_layer = actual_silk_layer(comp)
         for t, i, b in fps[fpuid]["records"]:
             if t == "POLY" and b.get("layerId") == 3:
                 w = b.get("width", 0) * MM
                 for a, bb in parse_path(b["path"]):
-                    silk.append({"ref": ref, "id": i, "a": world(comp, a), "b": world(comp, bb), "w": w, "layer": 3})
+                    silk.append({"ref": ref, "id": i, "a": world(comp, a), "b": world(comp, bb), "w": w, "layer": side_layer})
     snap = json.loads(snap_path.read_text(encoding="utf-8-sig"))
     if "value" in snap:
         snap = snap["value"]
     pads = []
     for ref, c in snap["components"].items():
         for p in c["pads"]:
-            pads.append({"ref": ref, "n": str(p["n"]), "net": p["net"], "bbox": p["bbox"]})
+            pads.append({"ref": ref, "n": str(p["n"]), "net": p["net"], "bbox": p["bbox"],
+                         "layer": int(p.get("layer", 1) or 1)})
     rules_path = root / "rules" / "pcb-placement-rules.yaml"
     try:
         rules = yaml.safe_load(rules_path.read_text(encoding="utf-8"))
@@ -210,6 +227,8 @@ def main() -> int:
     rows, overlaps = [], []
     for s in silk:
         for p in pads:
+            if not pad_exposed_on_side(p.get("layer", 1), s["layer"]):
+                continue
             clr = seg_rect(s["a"], s["b"], p["bbox"]) - s["w"] / 2
             rows.append((clr, s, p))
             if clr < -1e-6:
@@ -240,6 +259,8 @@ def main() -> int:
         for j in range(i + 1, len(silk)):
             a, b = silk[i], silk[j]
             if a["ref"] == b["ref"]:
+                continue
+            if a.get("layer", 3) != b.get("layer", 3):
                 continue
             clr = seg_seg(a["a"], a["b"], b["a"], b["b"]) - (a["w"] + b["w"]) / 2
             if clr < 0.30:
@@ -283,12 +304,12 @@ def main() -> int:
     ]
     # unique overlapping segment-pair count (not just primitive pairs)
     out = {
-        "source": "PCB1.epcb2 embedded FOOTPRINT docs (POLY layerId=3 Top Silk) + actual geometry snapshot pads",
+        "source": "PCB1.epcb2 embedded FOOTPRINT docs (POLY layerId=3 library silk mapped to actual top layer 3 or bottom layer 4 from component instance layer) + actual geometry snapshot pads",
         "method": "ink_boundary_to_copper_AABB_clearance = centerline_distance - stroke_width/2; negative = overlap; pad AABB outer envelope",
         "line_widths_mm": sorted(set(round(s["w"], 4) for s in silk)),
         "silk_segment_count": len(silk),
         "silkSegments": [
-            {"ref": s["ref"], "prim": s["id"], "w": round(s["w"], 4),
+            {"ref": s["ref"], "prim": s["id"], "w": round(s["w"], 4), "layer": s.get("layer", 3),
              "a": [round(s["a"][0], 4), round(s["a"][1], 4)], "b": [round(s["b"][0], 4), round(s["b"][1], 4)]}
             for s in silk
         ],

@@ -6,9 +6,14 @@ function padBox(p, comp) {
   const s = p.pad || ['RECT', 0, 0];
   const type = String(s[0] || 'RECT').toUpperCase();
   let w, h;
-  // LCEDA 4.1.128 getAllPinsByPrimitiveId() returns mixed units for curved pads:
-  // ELLIPSE/OVAL = [type, width_mm, height_mil]; RECT = [type, width_mil, height_mil].
-  if (type === 'ELLIPSE' || type === 'OVAL') {
+  // LCEDA 4.1.140 getAllPinsByPrimitiveId() pad tuples have mixed units:
+  //   RECT    = [type, width_mil, height_mil]
+  //   ELLIPSE = [type, width_mm, height_mil]
+  //   OVAL    = [type, width_mil, height_mil]   (verified on U1 TQFP OVAL pads)
+  // Keep the raw-shape unit rules explicit; do not apply a single rule to
+  // every "curved" pad.  U1.4 OVAL [17.7,65] is 0.4496mm x 1.651mm, whereas
+  // J2.6 ELLIPSE [1.6,63] is 1.6mm x 1.6002mm.
+  if (type === 'ELLIPSE') {
     w = Number(s[1] || 0); h = Number(s[2] || 0) * MM;
   } else {
     w = Number(s[1] || 0) * MM; h = Number(s[2] || 0) * MM;

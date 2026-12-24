@@ -59,3 +59,4 @@ python scripts/audit/pre-design-requirements-gate.py --stage pcb --file design/<
 - **原理图完成报告**：`docs/schematic-design-report-template.md` + `scripts/audit/schematic-lifecycle-gate.py --kind report`，验收后、宣称完成前必须过；
 - **变更/ECO**：`docs/schematic-eco-template.md` + `schematic-lifecycle-gate.py --kind eco --mode plan|close`；PCB 已开工时 `pcb_started: true` 的 `function/topology/part/ref` 变更必须在 `affects` 含 `pcb` 并附 PCB 重验证据，不能只改原理图或只改 PCB；
 - 当前 UNO R3 的 `design/uno-r3-pcb/` 也**没有** `schematic-requirements-summary.md`；如果后续要改原理图，应先补原理图 summary 并过 schematic P0。
+- **PCB 生命周期**（2026-12-25 新增）：整体流程 `docs/pcb-workflow.md`；完成报告 `docs/pcb-design-report-template.md` + `scripts/audit/pcb-lifecycle-gate.py --kind report`；PCB 变更/ECO（含与原理图 ECO 联动）`docs/pcb-eco-template.md` + `--kind eco --mode plan|close`。`mechanical/stackup` 必须 `requires_kickoff: true`；`requires_schematic_change: true` 必须引用已 verified/closed 的 schematic ECO，并附 netmap/drc 证据。

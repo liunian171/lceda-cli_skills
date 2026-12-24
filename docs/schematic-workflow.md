@@ -108,6 +108,16 @@ python scripts/design/requirements_to_selection.py \
 5. 不允许把 `invoke ok:true`、`DRC 0`、计数相等当作全部合格；
 6. 回写 `docs/log.md`、`docs/pending-flows.md`、`docs/execution-plan.md`、`docs/build-journal-*.md`、`docs/cli-playbook.md`。
 
+### 3.1 绘制过程中的合规保障（AI 如何执行）
+
+不靠 AI 记住规则，而靠“规范可核对输入 → 写前预检 → 生成器断言 → 写后独立审计 → 失败回滚”：
+
+1. **写前**：确认 `schematic-requirements-summary.md` 已确认识别并过 gate；`selection.json` 已通过 schema/跨文件校验（型号/LCSC/封装/引脚不编造）；本次变更（型号/位号/功能/拓扑）先建 ECO 并通过 `--mode plan`；活读 `schematic-brief` 与 `snapshot` 基线；`schema_validate.py` 校验全部文档；一次只改一簇/一个授权范围；写前备份。
+2. **写中**：只能由已校验的 selection/wiring-plan/cluster-spec 生成 apply JS；生成器在落盘前断言（5 栅格、正交、连线组语义/连通、netflag 方向与单脚直连、电容极性、内部短接 canonical/NC、标签净空、默认字号、折线理由、器件/符号/文字不越界等；任一失败 `errors[]` 非空即中止，不 create/save）；整簇重生成优先，只有零网表风险的小改才允许增量补丁；不混合多个未授权修改。
+3. **写后（同轮强制）**：重新 `schematic-brief` 所有页；DRC；`netMap` 逐键 diff（不能只比连接数/网络数）；`wire-audit`/`wire-graph-audit`/`check-coincide`/`round-accept`/`preflight`/`renderRegion`；多页/标题栏/重开一致性；与 pre 基线对比；任何一项失败先回滚/修正再重验，不继续下一簇、不宣称完成。
+4. **收尾**：全部页面和硬项有证据才写完成报告并通过 `--kind report`；之后变更走 ECO；未验证/EST/OPEN 保留。`invoke ok:true`、DRC0、计数相同、单层审计通过均不等于完成。
+5. **无法保证的部分**：工具未覆盖的电气/EMI/热/样机/制造项写 OPEN，不编造；需要人工/渲染审查的留给审查并有记录；规则缺口回写共享断言/脚本/测试，不靠口头承诺。详见 `SKILL.md` 原理图模式与 AGENTS 约束。
+
 ## 4. 原理图完成报告（强制收尾）
 
 > 模板：`docs/schematic-design-report-template.md`；门禁：`scripts/audit/schematic-lifecycle-gate.py --kind report`。

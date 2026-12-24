@@ -49,6 +49,8 @@ description: 用嘉立创EDA专业版 CLI/API 进行可核验的硬件工程开�
 8. **丝印分类与对齐（LQ15）**：`docs/pcb-silk-classification-and-alignment.md`；要求概述阶段先列用户交互元件与全部必需丝印，布局阶段按 `silk.classification` 同阶段定稿（LQ13）。
 9. **原理图整体流程（2026-12-25）**：`docs/schematic-workflow.md`（P0 要求概述 → 选型阶段 → 绘制 → 完成报告 → 变更/ECO）。
 10. **原理图完成报告与 ECO 模板**：`docs/schematic-design-report-template.md`、`docs/schematic-eco-template.md`；对应门禁 `scripts/audit/schematic-lifecycle-gate.py`。
+11. **PCB 整体流程（2026-12-25）**：`docs/pcb-workflow.md`（P0 → G4a → G4b → release gate → 完成报告 → ECO；含「绘制过程中的合规保障」）。
+12. **PCB 完成报告与 ECO 模板**：`docs/pcb-design-report-template.md`、`docs/pcb-eco-template.md`；对应门禁 `scripts/audit/pcb-lifecycle-gate.py`。
 
 ## 原理图模式
 
@@ -138,6 +140,16 @@ python scripts/audit/schematic-lifecycle-gate.py --kind eco --mode close \
 3. 回读 `netMap`（逐键 diff）、`wire-audit.js`、`wire-graph-audit.js`、`check-coincide.js`、`round-accept.py`、`renderRegion`。
 4. 将结果追加到 `docs/log.md`，未验证项登记 `docs/pending-flows.md`，状态回写 `docs/execution-plan.md`。
 
+### 原理图绘制过程中的合规保障（2026-12-25）
+
+AI 不靠“记住规范”，而是把规范变成**可核对输入 + 写前断言 + 写后独立审计 + 失败回滚**：
+
+1. **写前**：确认 `schematic-requirements-summary.md` 已过 gate；选型 `selection.json` 已校验（不编造型号/LCSC/封装）；变更先过 schematic ECO plan；活读 `schematic-brief`/`snapshot` 基线；`schema_validate.py`/clustering 离线预检；一次只改一簇/授权范围，写前备份。
+2. **写中**：只用经校验的 selection/wiring-plan/cluster 生成 apply JS；生成器带落盘前断言（5 栅格、导线组语义、连通关系、netflag 方向、电容极性、内部短接/NC、标签净空、字号默认等；任一项失败即中止，不落盘）；整簇重生成优先，增量 patch 只限零网表风险小改；一次只 apply 一个簇/范围，不顺手混改其他功能。
+3. **写后**：重新 `schematic-brief` 所有页 + `netMap` 逐键 diff；DRC、wire-audit、wire-graph-audit、check-coincide、round-accept、preflight、renderRegion 目检；多页/标题栏/重开核对；与 pre 基线比对。任一项失败 → 回滚/修正，不继续下一簇，不宣称完成。
+4. **全流程收尾**：全部页面/硬项通过 → 写 `schematic-design-report.md` 过 `--kind report`；之后任何变更按 `schematic-eco`（含 PCB 已开工影响）；未验证/EST/OPEN 保留，不能把 `ok:true`/DRC0/计数相同当全部合格。
+5. **不能保证的部分**：工具检查不出的电气/EMI/热/样机/制造项写 OPEN，不编造；规范不能替代证据；无法机检的需人工/渲染审查并留记录。详见 `docs/schematic-workflow.md` §3/§4。
+
 ## PCB 模式
 
 ### 开画前强制确认（Kickoff Gate；先问再做，P0）
@@ -159,6 +171,44 @@ python scripts/audit/schematic-lifecycle-gate.py --kind eco --mode close \
 6. **回答后固化**：将每项写入项目 `pcb-requirements-summary.md`（冻结后的单一事实源；D-xx，来源=用户/上游/AI决定+日期），必要时更新 `pcb-design-brief.md`、policy/placement-plan 依据并追加 `docs/log.md`；然后运行 `python scripts/audit/pre-design-requirements-gate.py --stage pcb --file design/<project>/pcb-requirements-summary.md` 必须 ok:true，才能开始 G4a。布线中若出现需改板框/层数/叠层/装配面/保护的**新选择**（用户未提出、需其拍板的）才回本门补问并升 requirements summary 版本；用户本轮点名的装配面/丝印/移件整改按上条直接记入并执行。
 
 本清单与 `docs/pcb-design-process.md` 的 R0–R3/G0–G3、`docs/pcb-design-brief-template.md` 配套；连续执行模式只免审查式阶段暂停，**不免用户决策项**。依据案例见 `docs/pcb-kickoff-checklist.md` §6（L-165：读完原理图后未问板框/叠层/装配/验收就开画，是流程缺陷）。
+
+### PCB 绘制过程中的合规保障（2026-12-25）
+
+AI 在绘制过程中不靠“看起来对”，而是靠以下强制闭环；完整定义见 `docs/pcb-workflow.md` §5：
+
+1. **写前把规范变成输入**：项目 `pcb-requirements-summary.md` 过 gate、policy/placement-plan/layout-spec/silk-plan 已落盘且版本明确；活读快照/几何/DRC；预检拟改对象是否在授权范围、是否触碰关键网/已锁定项、是否需 ECO 或回 G4a；写前备份。缺 summary/gate、规则缺项、状态不明 → 不写。
+2. **一次只做一个最小目标**：一网/一簇/一组丝印/一次铺铜，不在同一轮混多个未授权变更；写脚本内置断言（栅格/宽度/层/网表/禁止改项），按 `placementOrder/priorityClass`、`routingOrder/routingPriorityClass`、criticalNets 优先；关键网先布通/锁定，受阻先 rip-up 低优先级占位，不降间距/线宽绕过。
+3. **每次写入后同轮回读**：保存 → 必要时 `rebuildAllCopperRegions` → 等待 → 重读 lines/vias/pours/components/strings，铺铜 fills 非空；native DRC `passed` + violations 空；按阶段跑 geometry/routing policy/layout-quality/footprint-silk/viaPlacement/referenceSilk/padAxis；与基线/期望逐 key diff。任一失败 → 回滚到上一已验证快照，不继续叠加未验证改动。
+4. **阶段门禁**：布局阶段过 placement preflight + LQ 系列 + 丝印/封装 audit 后再进 G4b；布线/铺铜收尾跑完整 `pcb-release-gate.py`（必须带 geometry/policy/snapshot/layout-spec/placement-plan/pcb-file，缺项 hard FAIL；`--allow-partial` 只是 PARTIAL）。DRC0/policy0/geometry0 单项不是整板 PASS；热/载流/阻抗/EMI/DFM/3D/制造包未验写 OPEN，G6 下单/打样需用户另批。
+5. **不能机检的要说清**：缺证据/未知阈值/工具冲突按更严项处理并登记；不能挑有利结果或把“无报错”当 PASS；`invoke ok:true` 只代表调用跑完。规则缺失/反复返工 → 回写共享断言/脚本/测试，不只口头承诺。
+
+### PCB 完成报告（强制收尾，2026-12-25）
+
+PCB 达到验收候选、宣称完成/交 PCB 制造包前，必须写 `design/<project>/pcb-design-report.md`（模板 `docs/pcb-design-report-template.md`），说明板框/机械/接口/装配、层叠工艺/阻抗边界、电源/保护/热/载流、关键信号/布线/铺铜、布局/丝印/可装配性、验收证据、变更/OPEN/制造放行边界、交付结论。运行：
+
+```bash
+python scripts/audit/pcb-lifecycle-gate.py --kind report \
+  --file design/<project>/pcb-design-report.md --root . \
+  --out design/<project>/evidence/pcb-design-report-gate.json
+```
+
+门禁要求 `status: complete`、requirements 版本/路径、routing_policy/placement_plan/layout_spec 路径存在、prepared_by/verified_by/source、9 节非空无占位符、`evidence_types` 至少含 `pcb-drc/geometry/routing-policy/layout-quality/release-gate/render`、`evidence[]` 真实存在。它只查文档结构/证据存在，不替代 release gate、原生 DRC 或制造签核。
+
+### PCB 变更/ECO（含原理图 ECO 联动，2026-12-25）
+
+PCB 已开工后，任何 layout/routing/pour/silk/policy/footprint/mechanical/stackup 变更，或原理图 ECO 声明影响 PCB，必须先建 `design/<project>/pcb-eco/PCB-ECO-xxx.md`（模板 `docs/pcb-eco-template.md`）并过 gate：
+
+```bash
+# 改前
+python scripts/audit/pcb-lifecycle-gate.py --kind eco --mode plan \
+  --file design/<project>/pcb-eco/PCB-ECO-001.md --root .
+# 验证完成、status verified/closed + verification_result pass + 真实证据后
+python scripts/audit/pcb-lifecycle-gate.py --kind eco --mode close \
+  --file design/<project>/pcb-eco/PCB-ECO-001.md --root . \
+  --out design/<project>/evidence/PCB-ECO-001-close.json
+```
+
+要求：`affects` 含 `pcb`（`other` 例外需理由）；changes 涉及机械/叠层必须 `requires_kickoff: true` 并重走 Kickoff/P0；涉及原理图/网表/型号/位号/封装/引脚时必须 `requires_schematic_change: true` + `schematic_eco` 指向的 schematic ECO 文件存在且 close 前已 verified/closed；close 还要求真实 evidence，至少 `pcb-drc/geometry/release-gate`，涉及 placement/routing/pour/silk/footprint 时加 `render`，跨域变更加 `netmap/drc`。流程：备份 → 改 → 回读/重建铺铜 → 全套 PCB 验收 → 更新报告/证据 → 关闭 ECO；失败回滚。仍遵循“用户点名局部整改直接执行、不重复请示”。
 
 ### 先分清规则层次
 

@@ -263,6 +263,11 @@
    - 整体链路：P0 `schematic-requirements-summary.md` → 选型（`requirements_to_selection.py` → `selection.json`/BOM/理由/unresolved）→ wiring-plan/page-plan/cluster → 真实 EDA 写入与验收 → **原理图完成报告** `design/<project>/schematic-design-report.md`（`schematic-lifecycle-gate.py --kind report`）→ 之后任何变更先过 **ECO**（`--kind eco --mode plan`）并在验证后关闭（`--mode close`）。
    - 型号/料号/值、位号、功能/拓扑/网表/引脚映射/封装变更必须先建 ECO；更新 summary/selection、重跑门禁/流水线、备份与实际验收后关闭。**PCB 已开工时** `pcb_started: true`，`function/topology/part/ref` 的 `affects` 必须含 `pcb`；同步 PCB 封装/网表/走线/孔/铺铜/位号/丝印并重跑 PCB DRC/几何/policy/布局质量/release gate；`evidence_types` 至少含 `netmap/drc/pcb-drc/pcb-release-gate`。不能只改原理图或只改 PCB。
    - 门禁只查结构/版本/确认/证据存在，不替代技术正确性；不得编造型号/LCSC/MPN/封装/引脚；目录缺证据时 `unresolved/OPEN`。用户明确指令即确认，直接记入并要求真实证据，不重复征询。
+27. **PCB 生命周期门禁与过程合规保障（2026-12-25 起，详见 `docs/pcb-workflow.md`）**：
+   - 整体流程：P0 `pcb-requirements-summary.md` + Kickoff → G4a 布局冻结 → G4b 布线/铺铜 → release gate/专项 → PCB 完成报告（`pcb-lifecycle-gate.py --kind report`）→ PCB ECO（`--kind eco --mode plan|close`）。完成报告需 status complete、requirements/policy/plan/layout-spec 路径、9 节非空、prepared/verified、evidence_types 至少 pcb-drc/geometry/routing-policy/layout-quality/release-gate/render、evidence 文件真实存在。
+   - 绘制过程：写前读 requirements/policy/spec/plan + 活读快照/几何/DRC + 预检 + 备份；一次只做一个最小目标；按优先级（placementOrder/routingOrder/criticalNets）执行，关键网锁定，不降阈值；写后同轮回读、重建铺铜、native DRC、geometry/policy/布局质量等审计并与基线 diff；失败回滚，不做半同步。DRC0/policy/geometry 单项不是整板 PASS；未知/无证据专项写 OPEN/EST；`invoke ok:true` 只代表调用完。
+   - PCB ECO：任何 layout/routing/pour/silk/policy/footprint/mechanical/stackup 变更及原理图 ECO 影响 PCB 时，先过 plan；`affects` 含 pcb；机械/叠层须 `requires_kickoff:true`；涉及原理图/网表/型号/位号/封装/引脚须 `requires_schematic_change:true` + 引用已 verified/closed 的 schematic ECO + close 证据 netmap/drc；PCB close 至少 pcb-drc/geometry/release-gate，涉及布局/布线/铺铜/丝印/封装加 render。失败回滚；G6 下单/打样仍需用户另批。
+   - 合规保障不靠 AI 记忆：规范写进 policy/plan/spec，用共享断言/审计 + 每轮证据；不能机检的明确 OPEN/人工审查，不把无报错当 PASS；规则缺口回写脚本/测试。没有 report gate/ECO 通过不得宣称 PCB 完成或变更完成。
 ---
 
 ## 五、文档地图

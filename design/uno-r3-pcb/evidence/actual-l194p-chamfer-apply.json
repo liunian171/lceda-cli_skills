@@ -1,0 +1,2 @@
+﻿
+{"ok":true,"value":{"deleted":true,"created":[{"id":"bed110c599721a5b","net":"+5V","layer":1,"w":0.4,"oldId":"e5f9f6fb4417d8f6","kind":"e5f9f6fb4417d8f6"},{"id":"f9f6c4527622819f","net":"+5V","layer":1,"w":0.4,"oldId":"aa3179a640c9e46c","kind":"aa3179a640c9e46c"},{"id":"56dc329ee3511b9b","net":"+5V","layer":1,"w":0.4,"oldId":null,"kind":"chamfer:0"}],"failed":[],"lineCount":459,"expected":459,"saved1":true,"saved2":true,"ok":true,"stage":"done"},"logs":[],"durationMs":31815}

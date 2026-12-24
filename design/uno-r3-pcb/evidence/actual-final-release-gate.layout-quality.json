@@ -1,0 +1,843 @@
+{
+  "schema": "pcb-layout-quality-audit/v1",
+  "ok": true,
+  "verdict": "PASS",
+  "counts": {
+    "errors": 0,
+    "warnings": 29,
+    "infos": 29,
+    "errors_by_code": {},
+    "warnings_by_code": {
+      "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY": 9,
+      "LQ16_BOARD_SILK_OVER_VIA": 20
+    }
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'C1' ink overlaps via GND at (25.251,29.401) dia 0.498mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "C1",
+        "layer": 3,
+        "net": "GND",
+        "viaMm": [
+          25.2508,
+          29.4005
+        ],
+        "diaMm": 0.4978
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'C10' ink overlaps via VBUS_IN at (10.000,23.400) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "C10",
+        "layer": 3,
+        "net": "VBUS_IN",
+        "viaMm": [
+          10.0,
+          23.4
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'C3' ink overlaps via GND at (28.451,27.950) dia 0.498mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "C3",
+        "layer": 3,
+        "net": "GND",
+        "viaMm": [
+          28.4512,
+          27.9502
+        ],
+        "diaMm": 0.4978
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'C6' ink overlaps via GND at (25.160,27.821) dia 0.498mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "C6",
+        "layer": 3,
+        "net": "GND",
+        "viaMm": [
+          25.1605,
+          27.8208
+        ],
+        "diaMm": 0.4978
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'C7' ink overlaps via +3V3 at (18.000,13.500) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "C7",
+        "layer": 3,
+        "net": "+3V3",
+        "viaMm": [
+          18.0,
+          13.5
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'J2' ink overlaps via GND at (17.925,33.162) dia 0.498mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "J2",
+        "layer": 3,
+        "net": "GND",
+        "viaMm": [
+          17.9251,
+          33.1624
+        ],
+        "diaMm": 0.4978
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'LED1' ink overlaps via USB_DN at (13.600,21.800) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "LED1",
+        "layer": 3,
+        "net": "USB_DN",
+        "viaMm": [
+          13.6,
+          21.8
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'LED1' ink overlaps via USB_DN at (14.800,20.800) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "LED1",
+        "layer": 3,
+        "net": "USB_DN",
+        "viaMm": [
+          14.8,
+          20.8
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'R5' ink overlaps via +5V at (43.200,28.600) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "R5",
+        "layer": 3,
+        "net": "+5V",
+        "viaMm": [
+          43.2,
+          28.6
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'R9' ink overlaps via +5V at (9.600,11.600) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "R9",
+        "layer": 3,
+        "net": "+5V",
+        "viaMm": [
+          9.6,
+          11.6
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'U5' ink overlaps via +5V at (17.800,28.400) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "U5",
+        "layer": 3,
+        "net": "+5V",
+        "viaMm": [
+          17.8,
+          28.4
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'U5' ink overlaps via GND at (17.353,29.280) dia 0.498mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "U5",
+        "layer": 3,
+        "net": "GND",
+        "viaMm": [
+          17.353,
+          29.2797
+        ],
+        "diaMm": 0.4978
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'A1' ink overlaps via XTAL2 at (44.400,31.800) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "A1",
+        "layer": 3,
+        "net": "XTAL2",
+        "viaMm": [
+          44.4,
+          31.8
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'D10' ink overlaps via D6 at (34.000,8.800) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "D10",
+        "layer": 3,
+        "net": "D6",
+        "viaMm": [
+          34.0,
+          8.8
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'D10' ink overlaps via D7 at (34.800,9.400) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "D10",
+        "layer": 3,
+        "net": "D7",
+        "viaMm": [
+          34.8,
+          9.4
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'D11' ink overlaps via D10 at (37.200,8.000) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "D11",
+        "layer": 3,
+        "net": "D10",
+        "viaMm": [
+          37.2,
+          8.0
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'D13' ink overlaps via AREF at (41.600,8.000) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "D13",
+        "layer": 3,
+        "net": "AREF",
+        "viaMm": [
+          41.6,
+          8.0
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'GND' ink overlaps via GND at (44.400,2.000) dia 0.498mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "GND",
+        "layer": 3,
+        "net": "GND",
+        "viaMm": [
+          44.4,
+          2.0
+        ],
+        "diaMm": 0.4978
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'RST' ink overlaps via +5V at (51.200,16.800) dia 0.599mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "RST",
+        "layer": 3,
+        "net": "+5V",
+        "viaMm": [
+          51.2,
+          16.8
+        ],
+        "diaMm": 0.5994
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_OVER_VIA",
+      "severity": "WARNING",
+      "msg": "board silk 'PWR' ink overlaps via GND at (16.648,19.200) dia 0.498mm (advisory; tenting/strict policy OPEN)",
+      "detail": {
+        "text": "PWR",
+        "layer": 3,
+        "net": "GND",
+        "viaMm": [
+          16.648,
+          19.1999
+        ],
+        "diaMm": 0.4978
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY",
+      "severity": "WARNING",
+      "msg": "board silk 'C2' ink bbox overlaps pin-hull/body envelope of U1 [30.81, 18.29, 41.19, 28.71] (text bbox [30.3, 17.35, 31.7, 18.55]) (advisory; pin-hull proxy)",
+      "detail": {
+        "text": "C2",
+        "ref": "U1",
+        "layer": 3,
+        "textBboxMm": [
+          30.3038,
+          17.3488,
+          31.6962,
+          18.5512
+        ],
+        "bodyHullMm": [
+          30.8051,
+          18.2931,
+          41.1937,
+          28.7071
+        ]
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY",
+      "severity": "WARNING",
+      "msg": "board silk 'D1' ink bbox overlaps pin-hull/body envelope of D1 [19.47, 31.4, 26.54, 33.0] (text bbox [22.2, 31.7, 23.6, 32.9]) (advisory; pin-hull proxy)",
+      "detail": {
+        "text": "D1",
+        "ref": "D1",
+        "layer": 3,
+        "textBboxMm": [
+          22.2048,
+          31.6988,
+          23.5972,
+          32.9012
+        ],
+        "bodyHullMm": [
+          19.4666,
+          31.4033,
+          26.5354,
+          32.9959
+        ]
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY",
+      "severity": "WARNING",
+      "msg": "board silk 'J1' ink bbox overlaps pin-hull/body envelope of J1 [1.13, 16.67, 7.34, 25.33] (text bbox [3.54, 17.5, 4.93, 18.7]) (advisory; pin-hull proxy)",
+      "detail": {
+        "text": "J1",
+        "ref": "J1",
+        "layer": 3,
+        "textBboxMm": [
+          3.5408,
+          17.4988,
+          4.9332,
+          18.7012
+        ],
+        "bodyHullMm": [
+          1.1341,
+          16.6675,
+          7.3393,
+          25.334
+        ]
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY",
+      "severity": "WARNING",
+      "msg": "board silk 'SW1' ink bbox overlaps pin-hull/body envelope of SW1 [48.0, 27.18, 55.0, 31.62] (text bbox [46.39, 28.75, 48.41, 29.95]) (advisory; pin-hull proxy)",
+      "detail": {
+        "text": "SW1",
+        "ref": "SW1",
+        "layer": 3,
+        "textBboxMm": [
+          46.3938,
+          28.7498,
+          48.4062,
+          29.9522
+        ],
+        "bodyHullMm": [
+          47.9984,
+          27.1767,
+          55.0012,
+          31.6243
+        ]
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY",
+      "severity": "WARNING",
+      "msg": "board silk 'U1' ink bbox overlaps pin-hull/body envelope of U1 [30.81, 18.29, 41.19, 28.71] (text bbox [35.0, 23.0, 36.4, 24.2]) (advisory; pin-hull proxy)",
+      "detail": {
+        "text": "U1",
+        "ref": "U1",
+        "layer": 3,
+        "textBboxMm": [
+          35.0038,
+          22.9988,
+          36.3962,
+          24.2012
+        ],
+        "bodyHullMm": [
+          30.8051,
+          18.2931,
+          41.1937,
+          28.7071
+        ]
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY",
+      "severity": "WARNING",
+      "msg": "board silk 'U2' ink bbox overlaps pin-hull/body envelope of U2 [18.28, 16.25, 27.72, 23.75] (text bbox [20.0, 19.5, 21.4, 20.7]) (advisory; pin-hull proxy)",
+      "detail": {
+        "text": "U2",
+        "ref": "U2",
+        "layer": 3,
+        "textBboxMm": [
+          20.0038,
+          19.4988,
+          21.3962,
+          20.7012
+        ],
+        "bodyHullMm": [
+          18.2753,
+          16.2547,
+          27.7241,
+          23.7452
+        ]
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY",
+      "severity": "WARNING",
+      "msg": "board silk 'U3' ink bbox overlaps pin-hull/body envelope of U3 [19.86, 9.15, 28.22, 14.85] (text bbox [23.24, 13.5, 24.64, 14.7]) (advisory; pin-hull proxy)",
+      "detail": {
+        "text": "U3",
+        "ref": "U3",
+        "layer": 3,
+        "textBboxMm": [
+          23.2438,
+          13.4988,
+          24.6362,
+          14.7012
+        ],
+        "bodyHullMm": [
+          19.8615,
+          9.1503,
+          28.2194,
+          14.8501
+        ]
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY",
+      "severity": "WARNING",
+      "msg": "board silk 'Y1' ink bbox overlaps pin-hull/body envelope of Y1 [28.75, 30.75, 43.25, 32.15] (text bbox [35.2, 30.2, 36.6, 31.4]) (advisory; pin-hull proxy)",
+      "detail": {
+        "text": "Y1",
+        "ref": "Y1",
+        "layer": 3,
+        "textBboxMm": [
+          35.2048,
+          30.1988,
+          36.5972,
+          31.4012
+        ],
+        "bodyHullMm": [
+          28.7515,
+          30.7505,
+          43.2498,
+          32.1501
+        ]
+      }
+    },
+    {
+      "code": "LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY",
+      "severity": "WARNING",
+      "msg": "board silk 'USB' ink bbox overlaps pin-hull/body envelope of J1 [1.13, 16.67, 7.34, 25.33] (text bbox [3.15, 19.5, 5.05, 22.7]) (advisory; pin-hull proxy)",
+      "detail": {
+        "text": "USB",
+        "ref": "J1",
+        "layer": 3,
+        "textBboxMm": [
+          3.1458,
+          19.4988,
+          5.0542,
+          22.7032
+        ],
+        "bodyHullMm": [
+          1.1341,
+          16.6675,
+          7.3393,
+          25.334
+        ]
+      }
+    }
+  ],
+  "infos": [
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C1",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        25.2508,
+        29.4005
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C2",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        29.4488,
+        19.3995
+      ],
+      "distanceMm": 0.7
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C3",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        28.4512,
+        27.9502
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C4",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        45.9994,
+        31.55
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C6",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        25.1605,
+        27.8208
+      ],
+      "distanceMm": 1.95
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C7",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        18,
+        8.6
+      ],
+      "distanceMm": 1.4
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C8",
+      "pin": "2",
+      "kind": "via_in_pad",
+      "viaMm": [
+        29.4488,
+        25.9497
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C9",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        42.5,
+        14.5
+      ],
+      "distanceMm": 0.782
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C10",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        11.06,
+        25.6874
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C11",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        20.3861,
+        26.5915
+      ],
+      "distanceMm": 1.5
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C12",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        30.3,
+        11
+      ],
+      "distanceMm": 1.3012
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C13",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        42.0112,
+        24.3619
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "D2",
+      "pin": "2",
+      "kind": "via_in_pad",
+      "viaMm": [
+        15.0012,
+        22.7998
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "J1",
+      "pin": "B1A12",
+      "kind": "track_to_via",
+      "viaMm": [
+        7.664,
+        17.8003
+      ],
+      "distanceMm": 0.9
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "J1",
+      "pin": "A1B12",
+      "kind": "track_to_via",
+      "viaMm": [
+        7.664,
+        24.2011
+      ],
+      "distanceMm": 0.9
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "LED1",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        16.648,
+        19.1999
+      ],
+      "distanceMm": 0.9486
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "LED2",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        16.6005,
+        16.5989
+      ],
+      "distanceMm": 0.85
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "R3",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        10.9786,
+        29.3522
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "R4",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        10.9786,
+        27.6529
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "SW1",
+      "pin": "3",
+      "kind": "track_to_via",
+      "viaMm": [
+        47,
+        27.35
+      ],
+      "distanceMm": 1.5123
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "TP5",
+      "pin": "1",
+      "kind": "via_in_pad",
+      "viaMm": [
+        44.4,
+        2
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "21",
+      "kind": "track_to_via",
+      "viaMm": [
+        41.5182,
+        23.8989
+      ],
+      "distanceMm": 1.15
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "5",
+      "kind": "via_in_pad",
+      "viaMm": [
+        31.6306,
+        23.0988
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "3",
+      "kind": "via_in_pad",
+      "viaMm": [
+        31.6306,
+        24.699
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U2",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.9047,
+        17.1272
+      ],
+      "distanceMm": 0.65
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U3",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        29,
+        10.8
+      ],
+      "distanceMm": 2.309
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U5",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.353,
+        29.2797
+      ],
+      "distanceMm": 0.85
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U5",
+      "pin": "4",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.9251,
+        33.1624
+      ],
+      "distanceMm": 1.3
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U5",
+      "pin": "5",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.5006,
+        32.6321
+      ],
+      "distanceMm": 0.75
+    }
+  ],
+  "rules": {
+    "minSilkFontMm": 1.0,
+    "refMaxDistanceMm": 3.0,
+    "functionalLabelMaxDistanceMm": 3.0
+  },
+  "scope": "offline layout/silk usability gate; not a replacement for native DRC, 3D, thermal, DFM or actual 1:1 print check"
+}

@@ -1,0 +1,3814 @@
+{
+  "schema": "pcb-layout-quality-audit/v1",
+  "ok": false,
+  "verdict": "FAIL",
+  "counts": {
+    "errors": 294,
+    "warnings": 0,
+    "infos": 29,
+    "errors_by_code": {
+      "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD": 10,
+      "LQ04_SILK_SILK_TOO_CLOSE": 1,
+      "LQ05_REFERENCE_TOO_FAR": 3,
+      "LQ05_REFERENCE_WRONG_SIDE": 6,
+      "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED": 41,
+      "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK": 81,
+      "LQ15_USER_SILK_DIRECTION_INCONSISTENT": 47,
+      "LQ15_USER_SILK_FONT_SIZE_MISMATCH": 46,
+      "LQ15_USER_SILK_MISSING": 7,
+      "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED": 47,
+      "LQ15_USER_SILK_NOT_NEAR_TARGET": 5
+    }
+  },
+  "errors": [
+    {
+      "code": "LQ04_SILK_SILK_TOO_CLOSE",
+      "severity": "ERROR",
+      "msg": "foreign component silk ['J3', 'Y1'] clearance 0.1328mm < 0.15mm",
+      "detail": {
+        "pair": [
+          "J3",
+          "Y1"
+        ],
+        "clearanceMm": 0.1328,
+        "minClearanceMm": 0.15,
+        "a": [
+          "J3",
+          "e11"
+        ],
+        "b": [
+          "Y1",
+          "e9"
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'A1' layer 3 ink overlaps J3.3 pad",
+      "detail": {
+        "text": "A1",
+        "layer": 3,
+        "padRef": "J3",
+        "padPin": "3",
+        "textBboxMm": [
+          42.2038,
+          33.5988,
+          43.5962,
+          34.8012
+        ],
+        "padBboxMm": [
+          40.9703,
+          34.6989,
+          42.5703,
+          36.2991
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'A1' layer 3 ink overlaps J3.2 pad",
+      "detail": {
+        "text": "A1",
+        "layer": 3,
+        "padRef": "J3",
+        "padPin": "2",
+        "textBboxMm": [
+          42.2038,
+          33.5988,
+          43.5962,
+          34.8012
+        ],
+        "padBboxMm": [
+          43.5103,
+          34.6989,
+          45.1103,
+          36.2991
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'A2' layer 3 ink overlaps J3.4 pad",
+      "detail": {
+        "text": "A2",
+        "layer": 3,
+        "padRef": "J3",
+        "padPin": "4",
+        "textBboxMm": [
+          39.6038,
+          33.5988,
+          40.9962,
+          34.8012
+        ],
+        "padBboxMm": [
+          38.4303,
+          34.6989,
+          40.0303,
+          36.2991
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'A2' layer 3 ink overlaps J3.3 pad",
+      "detail": {
+        "text": "A2",
+        "layer": 3,
+        "padRef": "J3",
+        "padPin": "3",
+        "textBboxMm": [
+          39.6038,
+          33.5988,
+          40.9962,
+          34.8012
+        ],
+        "padBboxMm": [
+          40.9703,
+          34.6989,
+          42.5703,
+          36.2991
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'A3' layer 3 ink overlaps J3.5 pad",
+      "detail": {
+        "text": "A3",
+        "layer": 3,
+        "padRef": "J3",
+        "padPin": "5",
+        "textBboxMm": [
+          37.1038,
+          33.5988,
+          38.4962,
+          34.8012
+        ],
+        "padBboxMm": [
+          35.8903,
+          34.6989,
+          37.4903,
+          36.2991
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'A3' layer 3 ink overlaps J3.4 pad",
+      "detail": {
+        "text": "A3",
+        "layer": 3,
+        "padRef": "J3",
+        "padPin": "4",
+        "textBboxMm": [
+          37.1038,
+          33.5988,
+          38.4962,
+          34.8012
+        ],
+        "padBboxMm": [
+          38.4303,
+          34.6989,
+          40.0303,
+          36.2991
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'A4' layer 3 ink overlaps J3.6 pad",
+      "detail": {
+        "text": "A4",
+        "layer": 3,
+        "padRef": "J3",
+        "padPin": "6",
+        "textBboxMm": [
+          34.5038,
+          33.5988,
+          35.8962,
+          34.8012
+        ],
+        "padBboxMm": [
+          33.3503,
+          34.6989,
+          34.9503,
+          36.2991
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'A4' layer 3 ink overlaps J3.5 pad",
+      "detail": {
+        "text": "A4",
+        "layer": 3,
+        "padRef": "J3",
+        "padPin": "5",
+        "textBboxMm": [
+          34.5038,
+          33.5988,
+          35.8962,
+          34.8012
+        ],
+        "padBboxMm": [
+          35.8903,
+          34.6989,
+          37.4903,
+          36.2991
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'LED3' layer 3 ink overlaps C7.1 pad",
+      "detail": {
+        "text": "LED3",
+        "layer": 3,
+        "padRef": "C7",
+        "padPin": "1",
+        "textBboxMm": [
+          16.2838,
+          12.4988,
+          18.9162,
+          13.7012
+        ],
+        "padBboxMm": [
+          17.3266,
+          11.2941,
+          18.6754,
+          12.7038
+        ]
+      }
+    },
+    {
+      "code": "LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD",
+      "severity": "ERROR",
+      "msg": "text 'LED4' layer 3 ink overlaps C7.2 pad",
+      "detail": {
+        "text": "LED4",
+        "layer": 3,
+        "padRef": "C7",
+        "padPin": "2",
+        "textBboxMm": [
+          16.2838,
+          9.7988,
+          18.9162,
+          11.0012
+        ],
+        "padBboxMm": [
+          17.3266,
+          9.2951,
+          18.6754,
+          10.7048
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_TOO_FAR",
+      "severity": "ERROR",
+      "msg": "C12 nearest top reference is 7.320mm from its component pads > 3.0mm",
+      "detail": {
+        "ref": "C12",
+        "distanceMm": 7.3198,
+        "maxMm": 3.0,
+        "string": {
+          "id": "c58d0ab7e1401a9f",
+          "layer": 3,
+          "text": "C12",
+          "x": 39.3,
+          "y": 14.7,
+          "fontSize": 1,
+          "lineWidth": 6,
+          "lineWidthMm": 0.1524,
+          "alignMode": 5,
+          "rotation": 0,
+          "mirror": false,
+          "visible": true
+        }
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_TOO_FAR",
+      "severity": "ERROR",
+      "msg": "C7 nearest top reference is 25.267mm from its component pads > 3.0mm",
+      "detail": {
+        "ref": "C7",
+        "distanceMm": 25.2669,
+        "maxMm": 3.0,
+        "string": {
+          "id": "141214df7b74846f",
+          "layer": 3,
+          "text": "C7",
+          "x": 44.6,
+          "y": 14.7,
+          "fontSize": 1,
+          "lineWidth": 6,
+          "lineWidthMm": 0.1524,
+          "alignMode": 5,
+          "rotation": 0,
+          "mirror": false,
+          "visible": true
+        }
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP1 reference is only on layers [3]; component is mounted bottom (needs layer 4)",
+      "detail": {
+        "ref": "TP1",
+        "componentSide": "bottom",
+        "foundLayers": [
+          3
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP2 reference is only on layers [3]; component is mounted bottom (needs layer 4)",
+      "detail": {
+        "ref": "TP2",
+        "componentSide": "bottom",
+        "foundLayers": [
+          3
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP3 reference is only on layers [3]; component is mounted bottom (needs layer 4)",
+      "detail": {
+        "ref": "TP3",
+        "componentSide": "bottom",
+        "foundLayers": [
+          3
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP4 reference is only on layers [3]; component is mounted bottom (needs layer 4)",
+      "detail": {
+        "ref": "TP4",
+        "componentSide": "bottom",
+        "foundLayers": [
+          3
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP5 reference is only on layers [3]; component is mounted bottom (needs layer 4)",
+      "detail": {
+        "ref": "TP5",
+        "componentSide": "bottom",
+        "foundLayers": [
+          3
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_WRONG_SIDE",
+      "severity": "ERROR",
+      "msg": "TP6 reference is only on layers [3]; component is mounted bottom (needs layer 4)",
+      "detail": {
+        "ref": "TP6",
+        "componentSide": "bottom",
+        "foundLayers": [
+          3
+        ]
+      }
+    },
+    {
+      "code": "LQ05_REFERENCE_TOO_FAR",
+      "severity": "ERROR",
+      "msg": "U3 nearest top reference is 12.184mm from its component pads > 3.0mm",
+      "detail": {
+        "ref": "U3",
+        "distanceMm": 12.1844,
+        "maxMm": 3.0,
+        "string": {
+          "id": "973cb6a5b0a83523",
+          "layer": 3,
+          "text": "U3",
+          "x": 41.1,
+          "y": 14.1,
+          "fontSize": 1,
+          "lineWidth": 6,
+          "lineWidthMm": 0.1524,
+          "alignMode": 5,
+          "rotation": 0,
+          "mirror": false,
+          "visible": true
+        }
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'NC' ink overlaps footprint silk stroke of J2",
+      "detail": {
+        "text": "NC",
+        "ref": "J2",
+        "prim": "e15"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk '+5V' ink overlaps footprint silk stroke of J2",
+      "detail": {
+        "text": "+5V",
+        "ref": "J2",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'RST' ink overlaps footprint silk stroke of J2",
+      "detail": {
+        "text": "RST",
+        "ref": "J2",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk '3V3' ink overlaps footprint silk stroke of J2",
+      "detail": {
+        "text": "3V3",
+        "ref": "J2",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk '+5V' ink overlaps footprint silk stroke of J2",
+      "detail": {
+        "text": "+5V",
+        "ref": "J2",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'GND' ink overlaps footprint silk stroke of J2",
+      "detail": {
+        "text": "GND",
+        "ref": "J2",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'GND' ink overlaps footprint silk stroke of D1",
+      "detail": {
+        "text": "GND",
+        "ref": "D1",
+        "prim": "e7"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'VIN' ink overlaps footprint silk stroke of D1",
+      "detail": {
+        "text": "VIN",
+        "ref": "D1",
+        "prim": "e5"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A0' ink overlaps footprint silk stroke of J3",
+      "detail": {
+        "text": "A0",
+        "ref": "J3",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A1' ink overlaps footprint silk stroke of J3",
+      "detail": {
+        "text": "A1",
+        "ref": "J3",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A2' ink overlaps footprint silk stroke of J3",
+      "detail": {
+        "text": "A2",
+        "ref": "J3",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A3' ink overlaps footprint silk stroke of J3",
+      "detail": {
+        "text": "A3",
+        "ref": "J3",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A4' ink overlaps footprint silk stroke of J3",
+      "detail": {
+        "text": "A4",
+        "ref": "J3",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A5' ink overlaps footprint silk stroke of J3",
+      "detail": {
+        "text": "A5",
+        "ref": "J3",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D0' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "D0",
+        "ref": "J4",
+        "prim": "e15"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D1' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "D1",
+        "ref": "J4",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D2' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "D2",
+        "ref": "J4",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D3' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "D3",
+        "ref": "J4",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D4' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "D4",
+        "ref": "J4",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D5' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "D5",
+        "ref": "J4",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D6' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "D6",
+        "ref": "J4",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D7' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "D7",
+        "ref": "J4",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D8' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "D8",
+        "ref": "J4",
+        "prim": "e16"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D9' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "D9",
+        "ref": "J5",
+        "prim": "e15"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D10' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "D10",
+        "ref": "J5",
+        "prim": "e15"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D11' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "D11",
+        "ref": "J5",
+        "prim": "e13"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D12' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "D12",
+        "ref": "J5",
+        "prim": "e15"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D13' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "D13",
+        "ref": "J5",
+        "prim": "e13"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'GND' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "GND",
+        "ref": "J5",
+        "prim": "e13"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'AREF' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "AREF",
+        "ref": "J5",
+        "prim": "e15"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A4' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "A4",
+        "ref": "J5",
+        "prim": "e15"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A5' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "A5",
+        "ref": "J5",
+        "prim": "e14"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D12' ink overlaps footprint silk stroke of J6",
+      "detail": {
+        "text": "D12",
+        "ref": "J6",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D13' ink overlaps footprint silk stroke of J6",
+      "detail": {
+        "text": "D13",
+        "ref": "J6",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'D11' ink overlaps footprint silk stroke of J6",
+      "detail": {
+        "text": "D11",
+        "ref": "J6",
+        "prim": "e10"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'RST' ink overlaps footprint silk stroke of J6",
+      "detail": {
+        "text": "RST",
+        "ref": "J6",
+        "prim": "e9"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'GND' ink overlaps footprint silk stroke of J6",
+      "detail": {
+        "text": "GND",
+        "ref": "J6",
+        "prim": "e10"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'GND' ink overlaps footprint silk stroke of J7",
+      "detail": {
+        "text": "GND",
+        "ref": "J7",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk '+5V' ink overlaps footprint silk stroke of J7",
+      "detail": {
+        "text": "+5V",
+        "ref": "J7",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A5' ink overlaps footprint silk stroke of J7",
+      "detail": {
+        "text": "A5",
+        "ref": "J7",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'A4' ink overlaps footprint silk stroke of J7",
+      "detail": {
+        "text": "A4",
+        "ref": "J7",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C1' ink overlaps footprint silk stroke of C1",
+      "detail": {
+        "text": "C1",
+        "ref": "C1",
+        "prim": "e6"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C10' ink overlaps footprint silk stroke of C10",
+      "detail": {
+        "text": "C10",
+        "ref": "C10",
+        "prim": "e4"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C11' ink overlaps footprint silk stroke of C11",
+      "detail": {
+        "text": "C11",
+        "ref": "C11",
+        "prim": "e6"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C13' ink overlaps footprint silk stroke of C13",
+      "detail": {
+        "text": "C13",
+        "ref": "C13",
+        "prim": "e4"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C2' ink overlaps footprint silk stroke of C2",
+      "detail": {
+        "text": "C2",
+        "ref": "C2",
+        "prim": "e8"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C3' ink overlaps footprint silk stroke of C1",
+      "detail": {
+        "text": "C3",
+        "ref": "C1",
+        "prim": "e9"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C4' ink overlaps footprint silk stroke of C4",
+      "detail": {
+        "text": "C4",
+        "ref": "C4",
+        "prim": "e6"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C5' ink overlaps footprint silk stroke of C5",
+      "detail": {
+        "text": "C5",
+        "ref": "C5",
+        "prim": "e6"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C6' ink overlaps footprint silk stroke of C6",
+      "detail": {
+        "text": "C6",
+        "ref": "C6",
+        "prim": "e8"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C8' ink overlaps footprint silk stroke of C3",
+      "detail": {
+        "text": "C8",
+        "ref": "C3",
+        "prim": "e9"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'C9' ink overlaps footprint silk stroke of C2",
+      "detail": {
+        "text": "C9",
+        "ref": "C2",
+        "prim": "e7"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'F1' ink overlaps footprint silk stroke of F1",
+      "detail": {
+        "text": "F1",
+        "ref": "F1",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'J2' ink overlaps footprint silk stroke of D1",
+      "detail": {
+        "text": "J2",
+        "ref": "D1",
+        "prim": "e7"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'J3' ink overlaps footprint silk stroke of J3",
+      "detail": {
+        "text": "J3",
+        "ref": "J3",
+        "prim": "e14"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'J4' ink overlaps footprint silk stroke of J4",
+      "detail": {
+        "text": "J4",
+        "ref": "J4",
+        "prim": "e17"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'J5' ink overlaps footprint silk stroke of J5",
+      "detail": {
+        "text": "J5",
+        "ref": "J5",
+        "prim": "e14"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'J6' ink overlaps footprint silk stroke of J6",
+      "detail": {
+        "text": "J6",
+        "ref": "J6",
+        "prim": "e10"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'J7' ink overlaps footprint silk stroke of J7",
+      "detail": {
+        "text": "J7",
+        "ref": "J7",
+        "prim": "e13"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'LED1' ink overlaps footprint silk stroke of LED1",
+      "detail": {
+        "text": "LED1",
+        "ref": "LED1",
+        "prim": "e16"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'LED2' ink overlaps footprint silk stroke of LED2",
+      "detail": {
+        "text": "LED2",
+        "ref": "LED2",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'LED3' ink overlaps footprint silk stroke of C7",
+      "detail": {
+        "text": "LED3",
+        "ref": "C7",
+        "prim": "e8"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'LED4' ink overlaps footprint silk stroke of C7",
+      "detail": {
+        "text": "LED4",
+        "ref": "C7",
+        "prim": "e5"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'R10' ink overlaps footprint silk stroke of R10",
+      "detail": {
+        "text": "R10",
+        "ref": "R10",
+        "prim": "e13"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'R11' ink overlaps footprint silk stroke of R11",
+      "detail": {
+        "text": "R11",
+        "ref": "R11",
+        "prim": "e10"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'R3' ink overlaps footprint silk stroke of R3",
+      "detail": {
+        "text": "R3",
+        "ref": "R3",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'R4' ink overlaps footprint silk stroke of C10",
+      "detail": {
+        "text": "R4",
+        "ref": "C10",
+        "prim": "e8"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'R5' ink overlaps footprint silk stroke of R5",
+      "detail": {
+        "text": "R5",
+        "ref": "R5",
+        "prim": "e10"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'R6' ink overlaps footprint silk stroke of R6",
+      "detail": {
+        "text": "R6",
+        "ref": "R6",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'R7' ink overlaps footprint silk stroke of R7",
+      "detail": {
+        "text": "R7",
+        "ref": "R7",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'R8' ink overlaps footprint silk stroke of R8",
+      "detail": {
+        "text": "R8",
+        "ref": "R8",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'R9' ink overlaps footprint silk stroke of R9",
+      "detail": {
+        "text": "R9",
+        "ref": "R9",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'SW1' ink overlaps footprint silk stroke of R5",
+      "detail": {
+        "text": "SW1",
+        "ref": "R5",
+        "prim": "e12"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'TP1' ink overlaps footprint silk stroke of TP1",
+      "detail": {
+        "text": "TP1",
+        "ref": "TP1",
+        "prim": "e6"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'TP2' ink overlaps footprint silk stroke of TP1",
+      "detail": {
+        "text": "TP2",
+        "ref": "TP1",
+        "prim": "e4"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'TP3' ink overlaps footprint silk stroke of TP2",
+      "detail": {
+        "text": "TP3",
+        "ref": "TP2",
+        "prim": "e4"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'TP4' ink overlaps footprint silk stroke of TP3",
+      "detail": {
+        "text": "TP4",
+        "ref": "TP3",
+        "prim": "e4"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'TP5' ink overlaps footprint silk stroke of TP4",
+      "detail": {
+        "text": "TP5",
+        "ref": "TP4",
+        "prim": "e4"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'TP6' ink overlaps footprint silk stroke of TP6",
+      "detail": {
+        "text": "TP6",
+        "ref": "TP6",
+        "prim": "e5"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'U2' ink overlaps footprint silk stroke of U2",
+      "detail": {
+        "text": "U2",
+        "ref": "U2",
+        "prim": "e52"
+      }
+    },
+    {
+      "code": "LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK",
+      "severity": "ERROR",
+      "msg": "board silk 'U5' ink overlaps footprint silk stroke of U5",
+      "detail": {
+        "text": "U5",
+        "ref": "U5",
+        "prim": "e11"
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C1 reference bbox center (22.10,30.60) is not on the component center x/y lines (dx=1.700, dy=1.200, tol=0.12)",
+      "detail": {
+        "ref": "C1",
+        "dxMm": 1.6998,
+        "dyMm": 1.1995,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C10 reference bbox center (8.50,23.70) is not on the component center x/y lines (dx=1.999, dy=1.200, tol=0.12)",
+      "detail": {
+        "ref": "C10",
+        "dxMm": 1.9991,
+        "dyMm": 1.1996,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C11 reference bbox center (19.50,29.20) is not on the component center x/y lines (dx=0.699, dy=1.199, tol=0.12)",
+      "detail": {
+        "ref": "C11",
+        "dxMm": 0.6993,
+        "dyMm": 1.199,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C12 reference bbox center (39.30,14.70) is not on the component center x/y lines (dx=9.000, dy=1.399, tol=0.12)",
+      "detail": {
+        "ref": "C12",
+        "dxMm": 9.0003,
+        "dyMm": 1.3992,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C13 reference bbox center (44.40,22.90) is not on the component center x/y lines (dx=1.601, dy=0.900, tol=0.12)",
+      "detail": {
+        "ref": "C13",
+        "dxMm": 1.601,
+        "dyMm": 0.8998,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C2 reference bbox center (28.60,16.10) is not on the component center x/y lines (dx=0.849, dy=1.900, tol=0.12)",
+      "detail": {
+        "ref": "C2",
+        "dxMm": 0.8487,
+        "dyMm": 1.8997,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C3 reference bbox center (25.80,29.20) is not on the component center x/y lines (dx=1.200, dy=1.250, tol=0.12)",
+      "detail": {
+        "ref": "C3",
+        "dxMm": 1.2002,
+        "dyMm": 1.2498,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C4 reference bbox center (44.10,32.00) is not on the component center x/y lines (dx=1.200, dy=1.200, tol=0.12)",
+      "detail": {
+        "ref": "C4",
+        "dxMm": 1.1996,
+        "dyMm": 1.2,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C5 reference bbox center (18.80,26.50) is not on the component center x/y lines (dx=1.699, dy=1.199, tol=0.12)",
+      "detail": {
+        "ref": "C5",
+        "dxMm": 1.699,
+        "dyMm": 1.199,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C6 reference bbox center (22.20,27.30) is not on the component center x/y lines (dx=2.300, dy=1.400, tol=0.12)",
+      "detail": {
+        "ref": "C6",
+        "dxMm": 2.2995,
+        "dyMm": 1.3997,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C7 reference bbox center (44.60,14.70) is not on the component center x/y lines (dx=26.599, dy=3.701, tol=0.12)",
+      "detail": {
+        "ref": "C7",
+        "dxMm": 26.599,
+        "dyMm": 3.7005,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C8 reference bbox center (29.00,26.90) is not on the component center x/y lines (dx=0.449, dy=1.900, tol=0.12)",
+      "detail": {
+        "ref": "C8",
+        "dxMm": 0.4487,
+        "dyMm": 1.9001,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "C9 reference bbox center (28.10,19.80) is not on the component center x/y lines (dx=1.349, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "C9",
+        "dxMm": 1.3487,
+        "dyMm": 1.6998,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "D1 reference bbox center (22.50,31.90) is not on the component center x/y lines (dx=0.501, dy=0.300, tol=0.12)",
+      "detail": {
+        "ref": "D1",
+        "dxMm": 0.501,
+        "dyMm": 0.2996,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "D2 reference bbox center (17.10,21.80) is not on the component center x/y lines (dx=2.099, dy=2.199, tol=0.12)",
+      "detail": {
+        "ref": "D2",
+        "dxMm": 2.0988,
+        "dyMm": 2.1992,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "D3 reference bbox center (41.60,18.10) is not on the component center x/y lines (dx=1.199, dy=2.201, tol=0.12)",
+      "detail": {
+        "ref": "D3",
+        "dxMm": 1.199,
+        "dyMm": 2.2009,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "F1 reference bbox center (10.80,32.50) is not on the component center x/y lines (dx=2.200, dy=1.499, tol=0.12)",
+      "detail": {
+        "ref": "F1",
+        "dxMm": 2.1997,
+        "dyMm": 1.4993,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "J1 reference bbox center (1.00,18.00) is not on the component center x/y lines (dx=3.237, dy=3.001, tol=0.12)",
+      "detail": {
+        "ref": "J1",
+        "dxMm": 3.2367,
+        "dyMm": 3.0008,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "J2 reference bbox center (25.90,33.90) is not on the component center x/y lines (dx=8.850, dy=1.599, tol=0.12)",
+      "detail": {
+        "ref": "J2",
+        "dxMm": 8.8497,
+        "dyMm": 1.599,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "J3 reference bbox center (48.50,35.70) is not on the component center x/y lines (dx=8.000, dy=0.201, tol=0.12)",
+      "detail": {
+        "ref": "J3",
+        "dxMm": 7.9997,
+        "dyMm": 0.201,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "J4 reference bbox center (25.90,4.90) is not on the component center x/y lines (dx=8.850, dy=1.600, tol=0.12)",
+      "detail": {
+        "ref": "J4",
+        "dxMm": 8.8497,
+        "dyMm": 1.5999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "J5 reference bbox center (53.80,6.30) is not on the component center x/y lines (dx=13.201, dy=0.200, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "dxMm": 13.2008,
+        "dyMm": 0.1999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "J6 reference bbox center (50.50,22.90) is not on the component center x/y lines (dx=2.499, dy=2.900, tol=0.12)",
+      "detail": {
+        "ref": "J6",
+        "dxMm": 2.4993,
+        "dyMm": 2.9001,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "LED1 reference bbox center (17.60,18.80) is not on the component center x/y lines (dx=2.600, dy=0.400, tol=0.12)",
+      "detail": {
+        "ref": "LED1",
+        "dxMm": 2.6001,
+        "dyMm": 0.3999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "LED2 reference bbox center (17.60,15.50) is not on the component center x/y lines (dx=2.600, dy=1.099, tol=0.12)",
+      "detail": {
+        "ref": "LED2",
+        "dxMm": 2.6001,
+        "dyMm": 1.0989,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "LED3 reference bbox center (17.60,13.10) is not on the component center x/y lines (dx=2.600, dy=0.900, tol=0.12)",
+      "detail": {
+        "ref": "LED3",
+        "dxMm": 2.6001,
+        "dyMm": 0.9005,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "LED4 reference bbox center (17.60,10.40) is not on the component center x/y lines (dx=2.600, dy=1.000, tol=0.12)",
+      "detail": {
+        "ref": "LED4",
+        "dxMm": 2.6001,
+        "dyMm": 0.9995,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "R10 reference bbox center (53.30,14.80) is not on the component center x/y lines (dx=2.301, dy=0.999, tol=0.12)",
+      "detail": {
+        "ref": "R10",
+        "dxMm": 2.3006,
+        "dyMm": 0.9988,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "R11 reference bbox center (50.40,12.30) is not on the component center x/y lines (dx=1.350, dy=1.200, tol=0.12)",
+      "detail": {
+        "ref": "R11",
+        "dxMm": 1.3499,
+        "dyMm": 1.2001,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "R3 reference bbox center (8.50,27.60) is not on the component center x/y lines (dx=1.999, dy=1.000, tol=0.12)",
+      "detail": {
+        "ref": "R3",
+        "dxMm": 1.9991,
+        "dyMm": 1.0004,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "R4 reference bbox center (8.50,25.90) is not on the component center x/y lines (dx=1.999, dy=1.001, tol=0.12)",
+      "detail": {
+        "ref": "R4",
+        "dxMm": 1.9991,
+        "dyMm": 1.0011,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "R5 reference bbox center (41.70,28.90) is not on the component center x/y lines (dx=1.099, dy=1.900, tol=0.12)",
+      "detail": {
+        "ref": "R5",
+        "dxMm": 1.099,
+        "dyMm": 1.8998,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "R6 reference bbox center (9.20,18.20) is not on the component center x/y lines (dx=2.000, dy=1.000, tol=0.12)",
+      "detail": {
+        "ref": "R6",
+        "dxMm": 2.0002,
+        "dyMm": 0.9999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "R7 reference bbox center (9.20,15.60) is not on the component center x/y lines (dx=2.000, dy=0.999, tol=0.12)",
+      "detail": {
+        "ref": "R7",
+        "dxMm": 2.0002,
+        "dyMm": 0.9989,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "R8 reference bbox center (9.20,13.00) is not on the component center x/y lines (dx=2.000, dy=1.000, tol=0.12)",
+      "detail": {
+        "ref": "R8",
+        "dxMm": 2.0002,
+        "dyMm": 1.0005,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "R9 reference bbox center (9.20,10.40) is not on the component center x/y lines (dx=2.000, dy=0.999, tol=0.12)",
+      "detail": {
+        "ref": "R9",
+        "dxMm": 2.0002,
+        "dyMm": 0.9995,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "SW1 reference bbox center (44.40,26.30) is not on the component center x/y lines (dx=7.100, dy=3.101, tol=0.12)",
+      "detail": {
+        "ref": "SW1",
+        "dxMm": 7.0998,
+        "dyMm": 3.1005,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "U1 reference bbox center (30.20,28.20) is not on the component center x/y lines (dx=5.799, dy=4.700, tol=0.12)",
+      "detail": {
+        "ref": "U1",
+        "dxMm": 5.7994,
+        "dyMm": 4.6999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "U3 reference bbox center (41.10,14.10) is not on the component center x/y lines (dx=17.060, dy=2.100, tol=0.12)",
+      "detail": {
+        "ref": "U3",
+        "dxMm": 17.0596,
+        "dyMm": 2.0998,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "U5 reference bbox center (19.20,30.50) is not on the component center x/y lines (dx=1.699, dy=0.499, tol=0.12)",
+      "detail": {
+        "ref": "U5",
+        "dxMm": 1.6994,
+        "dyMm": 0.4994,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_REFERENCE_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "Y1 reference bbox center (35.10,30.20) is not on the component center x/y lines (dx=0.901, dy=1.250, tol=0.12)",
+      "detail": {
+        "ref": "Y1",
+        "dxMm": 0.9006,
+        "dyMm": 1.2503,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J2 'NC' is not aligned/centered on its pad center x or y axis (dx=1.310, dy=1.599, tol=0.12)",
+      "detail": {
+        "ref": "J2",
+        "pin": "1",
+        "text": "NC",
+        "dxMm": 1.3102,
+        "dyMm": 1.599,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J2 'NC' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J2",
+        "text": "NC",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J2 'NC' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J2",
+        "text": "NC",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J2 '+5V' is not aligned/centered on its pad center x or y axis (dx=1.750, dy=1.599, tol=0.12)",
+      "detail": {
+        "ref": "J2",
+        "pin": "2",
+        "text": "+5V",
+        "dxMm": 1.7502,
+        "dyMm": 1.599,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J2 '+5V' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J2",
+        "text": "+5V",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J2 '+5V' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J2",
+        "text": "+5V",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J2 'RST' is not aligned/centered on its pad center x or y axis (dx=1.790, dy=1.599, tol=0.12)",
+      "detail": {
+        "ref": "J2",
+        "pin": "3",
+        "text": "RST",
+        "dxMm": 1.7902,
+        "dyMm": 1.599,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J2 'RST' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J2",
+        "text": "RST",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J2 'RST' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J2",
+        "text": "RST",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J2 '3V3' is not aligned/centered on its pad center x or y axis (dx=1.730, dy=1.599, tol=0.12)",
+      "detail": {
+        "ref": "J2",
+        "pin": "4",
+        "text": "3V3",
+        "dxMm": 1.7302,
+        "dyMm": 1.599,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J2 '3V3' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J2",
+        "text": "3V3",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J2 '3V3' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J2",
+        "text": "3V3",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J2 '+5V' is not aligned/centered on its pad center x or y axis (dx=1.770, dy=1.599, tol=0.12)",
+      "detail": {
+        "ref": "J2",
+        "pin": "5",
+        "text": "+5V",
+        "dxMm": 1.7702,
+        "dyMm": 1.599,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J2 '+5V' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J2",
+        "text": "+5V",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J2 '+5V' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J2",
+        "text": "+5V",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J2 'GND' is not aligned/centered on its pad center x or y axis (dx=1.710, dy=1.599, tol=0.12)",
+      "detail": {
+        "ref": "J2",
+        "pin": "6",
+        "text": "GND",
+        "dxMm": 1.7102,
+        "dyMm": 1.599,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J2 'GND' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J2",
+        "text": "GND",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J2 'GND' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J2",
+        "text": "GND",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J2 'GND' is not aligned/centered on its pad center x or y axis (dx=1.750, dy=1.599, tol=0.12)",
+      "detail": {
+        "ref": "J2",
+        "pin": "7",
+        "text": "GND",
+        "dxMm": 1.7502,
+        "dyMm": 1.599,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J2 'GND' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J2",
+        "text": "GND",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J2 'GND' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J2",
+        "text": "GND",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J2 'VIN' is not aligned/centered on its pad center x or y axis (dx=1.790, dy=1.599, tol=0.12)",
+      "detail": {
+        "ref": "J2",
+        "pin": "8",
+        "text": "VIN",
+        "dxMm": 1.7902,
+        "dyMm": 1.599,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J2 'VIN' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J2",
+        "text": "VIN",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J2 'VIN' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J2",
+        "text": "VIN",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A0' is not aligned/centered on its pad center x or y axis (dx=1.650, dy=1.099, tol=0.12)",
+      "detail": {
+        "ref": "J3",
+        "pin": "1",
+        "text": "A0",
+        "dxMm": 1.6497,
+        "dyMm": 1.099,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A0' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J3",
+        "text": "A0",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A0' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J3",
+        "text": "A0",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A1' is not aligned/centered on its pad center x or y axis (dx=1.410, dy=1.299, tol=0.12)",
+      "detail": {
+        "ref": "J3",
+        "pin": "2",
+        "text": "A1",
+        "dxMm": 1.4103,
+        "dyMm": 1.299,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A1' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J3",
+        "text": "A1",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A1' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J3",
+        "text": "A1",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A2' is not aligned/centered on its pad center x or y axis (dx=1.470, dy=1.299, tol=0.12)",
+      "detail": {
+        "ref": "J3",
+        "pin": "3",
+        "text": "A2",
+        "dxMm": 1.4703,
+        "dyMm": 1.299,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A2' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J3",
+        "text": "A2",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A2' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J3",
+        "text": "A2",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A3' is not aligned/centered on its pad center x or y axis (dx=1.430, dy=1.299, tol=0.12)",
+      "detail": {
+        "ref": "J3",
+        "pin": "4",
+        "text": "A3",
+        "dxMm": 1.4303,
+        "dyMm": 1.299,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A3' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J3",
+        "text": "A3",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A3' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J3",
+        "text": "A3",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A4' is not aligned/centered on its pad center x or y axis (dx=1.490, dy=1.299, tol=0.12)",
+      "detail": {
+        "ref": "J3",
+        "pin": "5",
+        "text": "A4",
+        "dxMm": 1.4903,
+        "dyMm": 1.299,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A4' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J3",
+        "text": "A4",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A4' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J3",
+        "text": "A4",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A5' is not aligned/centered on its pad center x or y axis (dx=1.650, dy=1.099, tol=0.12)",
+      "detail": {
+        "ref": "J3",
+        "pin": "6",
+        "text": "A5",
+        "dxMm": 1.6503,
+        "dyMm": 1.099,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A5' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J3",
+        "text": "A5",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J3 'A5' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J3",
+        "text": "A5",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D0' is not aligned/centered on its pad center x or y axis (dx=1.310, dy=1.600, tol=0.12)",
+      "detail": {
+        "ref": "J4",
+        "pin": "1",
+        "text": "D0",
+        "dxMm": 1.3102,
+        "dyMm": 1.5999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D0' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J4",
+        "text": "D0",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D0' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J4",
+        "text": "D0",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D1' is not aligned/centered on its pad center x or y axis (dx=1.450, dy=1.600, tol=0.12)",
+      "detail": {
+        "ref": "J4",
+        "pin": "2",
+        "text": "D1",
+        "dxMm": 1.4502,
+        "dyMm": 1.5999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D1' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J4",
+        "text": "D1",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D1' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J4",
+        "text": "D1",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D2' is not aligned/centered on its pad center x or y axis (dx=1.490, dy=1.600, tol=0.12)",
+      "detail": {
+        "ref": "J4",
+        "pin": "3",
+        "text": "D2",
+        "dxMm": 1.4902,
+        "dyMm": 1.5999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D2' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J4",
+        "text": "D2",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D2' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J4",
+        "text": "D2",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D3' is not aligned/centered on its pad center x or y axis (dx=1.430, dy=1.600, tol=0.12)",
+      "detail": {
+        "ref": "J4",
+        "pin": "4",
+        "text": "D3",
+        "dxMm": 1.4302,
+        "dyMm": 1.5999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D3' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J4",
+        "text": "D3",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D3' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J4",
+        "text": "D3",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D4' is not aligned/centered on its pad center x or y axis (dx=1.470, dy=1.600, tol=0.12)",
+      "detail": {
+        "ref": "J4",
+        "pin": "5",
+        "text": "D4",
+        "dxMm": 1.4702,
+        "dyMm": 1.5999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D4' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J4",
+        "text": "D4",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D4' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J4",
+        "text": "D4",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D5' is not aligned/centered on its pad center x or y axis (dx=1.410, dy=1.600, tol=0.12)",
+      "detail": {
+        "ref": "J4",
+        "pin": "6",
+        "text": "D5",
+        "dxMm": 1.4102,
+        "dyMm": 1.5999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D5' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J4",
+        "text": "D5",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D5' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J4",
+        "text": "D5",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D6' is not aligned/centered on its pad center x or y axis (dx=1.450, dy=1.600, tol=0.12)",
+      "detail": {
+        "ref": "J4",
+        "pin": "7",
+        "text": "D6",
+        "dxMm": 1.4502,
+        "dyMm": 1.5999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D6' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J4",
+        "text": "D6",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D6' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J4",
+        "text": "D6",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D7' is not aligned/centered on its pad center x or y axis (dx=1.490, dy=1.600, tol=0.12)",
+      "detail": {
+        "ref": "J4",
+        "pin": "8",
+        "text": "D7",
+        "dxMm": 1.4902,
+        "dyMm": 1.5999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D7' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J4",
+        "text": "D7",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J4 'D7' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J4",
+        "text": "D7",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D8' is not aligned/centered on its pad center x or y axis (dx=1.569, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "1",
+        "text": "D8",
+        "dxMm": 1.5694,
+        "dyMm": 1.7001,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D8' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "D8",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D8' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "D8",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D9' is not aligned/centered on its pad center x or y axis (dx=1.509, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "2",
+        "text": "D9",
+        "dxMm": 1.5094,
+        "dyMm": 1.6999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D9' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "D9",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D9' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "D9",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D10' is not aligned/centered on its pad center x or y axis (dx=0.151, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "3",
+        "text": "D10",
+        "dxMm": 0.1506,
+        "dyMm": 1.6999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D10' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "D10",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D10' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "D10",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D11' is not aligned/centered on its pad center x or y axis (dx=1.889, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "4",
+        "text": "D11",
+        "dxMm": 1.8894,
+        "dyMm": 1.7001,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D11' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "D11",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D11' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "D11",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D12' is not aligned/centered on its pad center x or y axis (dx=0.329, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "5",
+        "text": "D12",
+        "dxMm": 0.3294,
+        "dyMm": 1.6999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D12' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "D12",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D12' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "D12",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D13' is not aligned/centered on its pad center x or y axis (dx=1.869, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "6",
+        "text": "D13",
+        "dxMm": 1.8694,
+        "dyMm": 1.7001,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D13' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "D13",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'D13' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "D13",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'GND' is not aligned/centered on its pad center x or y axis (dx=1.809, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "7",
+        "text": "GND",
+        "dxMm": 1.8094,
+        "dyMm": 1.7001,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'GND' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "GND",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'GND' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "GND",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'AREF' is not aligned/centered on its pad center x or y axis (dx=2.149, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "8",
+        "text": "AREF",
+        "dxMm": 2.1494,
+        "dyMm": 1.6999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'AREF' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "AREF",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'AREF' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "AREF",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'A4' is not aligned/centered on its pad center x or y axis (dx=1.589, dy=1.700, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "9",
+        "text": "A4",
+        "dxMm": 1.5894,
+        "dyMm": 1.6999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'A4' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "A4",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'A4' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "A4",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J5 'A5' is not aligned/centered on its pad center x or y axis (dx=1.771, dy=1.500, tol=0.12)",
+      "detail": {
+        "ref": "J5",
+        "pin": "10",
+        "text": "A5",
+        "dxMm": 1.7706,
+        "dyMm": 1.4999,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J5 'A5' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J5",
+        "text": "A5",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J5 'A5' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J5",
+        "text": "A5",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J6 'D12' is not aligned/centered on its pad center x or y axis (dx=2.061, dy=1.130, tol=0.12)",
+      "detail": {
+        "ref": "J6",
+        "pin": "1",
+        "text": "D12",
+        "dxMm": 2.0609,
+        "dyMm": 1.13,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J6 'D12' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J6",
+        "text": "D12",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J6 'D12' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J6",
+        "text": "D12",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J6 '+5V' is not aligned/centered on its pad center x or y axis (dx=1.239, dy=2.930, tol=0.12)",
+      "detail": {
+        "ref": "J6",
+        "pin": "2",
+        "text": "+5V",
+        "dxMm": 1.2391,
+        "dyMm": 2.93,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J6 '+5V' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J6",
+        "text": "+5V",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J6 '+5V' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J6",
+        "text": "+5V",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J6 'D13' is not aligned/centered on its pad center x or y axis (dx=1.899, dy=1.630, tol=0.12)",
+      "detail": {
+        "ref": "J6",
+        "pin": "3",
+        "text": "D13",
+        "dxMm": 1.8991,
+        "dyMm": 1.63,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J6 'D13' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J6",
+        "text": "D13",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J6 'D13' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J6",
+        "text": "D13",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J6 'D11' is not aligned/centered on its pad center x or y axis (dx=1.501, dy=1.630, tol=0.12)",
+      "detail": {
+        "ref": "J6",
+        "pin": "4",
+        "text": "D11",
+        "dxMm": 1.5009,
+        "dyMm": 1.63,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J6 'D11' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J6",
+        "text": "D11",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J6 'D11' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J6",
+        "text": "D11",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J6 'RST' is not aligned/centered on its pad center x or y axis (dx=1.459, dy=1.630, tol=0.12)",
+      "detail": {
+        "ref": "J6",
+        "pin": "5",
+        "text": "RST",
+        "dxMm": 1.4591,
+        "dyMm": 1.63,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J6 'RST' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J6",
+        "text": "RST",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J6 'RST' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J6",
+        "text": "RST",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J6 'GND' is not aligned/centered on its pad center x or y axis (dx=1.841, dy=1.630, tol=0.12)",
+      "detail": {
+        "ref": "J6",
+        "pin": "6",
+        "text": "GND",
+        "dxMm": 1.8409,
+        "dyMm": 1.63,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J6 'GND' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J6",
+        "text": "GND",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J6 'GND' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J6",
+        "text": "GND",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J7 'GND' is not aligned/centered on its pad center x or y axis (dx=0.899, dy=1.591, tol=0.12)",
+      "detail": {
+        "ref": "J7",
+        "pin": "1",
+        "text": "GND",
+        "dxMm": 0.8992,
+        "dyMm": 1.5907,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J7 'GND' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J7",
+        "text": "GND",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J7 'GND' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J7",
+        "text": "GND",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J7 '+5V' is not aligned/centered on its pad center x or y axis (dx=1.999, dy=1.331, tol=0.12)",
+      "detail": {
+        "ref": "J7",
+        "pin": "2",
+        "text": "+5V",
+        "dxMm": 1.9992,
+        "dyMm": 1.3307,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J7 '+5V' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J7",
+        "text": "+5V",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J7 '+5V' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J7",
+        "text": "+5V",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J7 'A5' is not aligned/centered on its pad center x or y axis (dx=1.699, dy=1.371, tol=0.12)",
+      "detail": {
+        "ref": "J7",
+        "pin": "3",
+        "text": "A5",
+        "dxMm": 1.6992,
+        "dyMm": 1.3707,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J7 'A5' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J7",
+        "text": "A5",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J7 'A5' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J7",
+        "text": "A5",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk J7 'A4' is not aligned/centered on its pad center x or y axis (dx=1.401, dy=1.589, tol=0.12)",
+      "detail": {
+        "ref": "J7",
+        "pin": "4",
+        "text": "A4",
+        "dxMm": 1.4008,
+        "dyMm": 1.5893,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk J7 'A4' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "J7",
+        "text": "A4",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk J7 'A4' font 1mm != class header_pin expected 1.6mm",
+      "detail": {
+        "ref": "J7",
+        "text": "A4",
+        "cls": "header_pin",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_MISSING",
+      "severity": "ERROR",
+      "msg": "user silk LED1 'PWR' is missing on top use side",
+      "detail": {
+        "ref": "LED1",
+        "pin": null,
+        "text": "PWR"
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_NEAR_TARGET",
+      "severity": "ERROR",
+      "msg": "user silk LED2 'D13' is 24.011mm from its target > 3.0mm",
+      "detail": {
+        "ref": "LED2",
+        "pin": null,
+        "text": "D13",
+        "distanceMm": 24.0112
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk LED2 'D13' is not aligned/centered on its component center x or y axis (dx=25.000, dy=8.399, tol=0.12)",
+      "detail": {
+        "ref": "LED2",
+        "pin": null,
+        "text": "D13",
+        "dxMm": 25.0001,
+        "dyMm": 8.3989,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk LED2 'D13' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "LED2",
+        "text": "D13",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_MISSING",
+      "severity": "ERROR",
+      "msg": "user silk LED3 'TX' is missing on top use side",
+      "detail": {
+        "ref": "LED3",
+        "pin": null,
+        "text": "TX"
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_MISSING",
+      "severity": "ERROR",
+      "msg": "user silk LED4 'RX' is missing on top use side",
+      "detail": {
+        "ref": "LED4",
+        "pin": null,
+        "text": "RX"
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_MISSING",
+      "severity": "ERROR",
+      "msg": "user silk SW1 'RESET' is missing on top use side",
+      "detail": {
+        "ref": "SW1",
+        "pin": null,
+        "text": "RESET"
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_NEAR_TARGET",
+      "severity": "ERROR",
+      "msg": "user silk TP1 '+5V' is 27.222mm from its target > 3.0mm",
+      "detail": {
+        "ref": "TP1",
+        "pin": null,
+        "text": "+5V",
+        "distanceMm": 27.2216
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk TP1 '+5V' is not aligned/centered on its component center x or y axis (dx=20.701, dy=22.201, tol=0.12)",
+      "detail": {
+        "ref": "TP1",
+        "pin": null,
+        "text": "+5V",
+        "dxMm": 20.7006,
+        "dyMm": 22.201,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk TP1 '+5V' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "TP1",
+        "text": "+5V",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk TP1 '+5V' font 1mm != class test_point expected 1.6mm",
+      "detail": {
+        "ref": "TP1",
+        "text": "+5V",
+        "cls": "test_point",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_MISSING",
+      "severity": "ERROR",
+      "msg": "user silk TP2 'RESET' is missing on top use side",
+      "detail": {
+        "ref": "TP2",
+        "pin": null,
+        "text": "RESET"
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_MISSING",
+      "severity": "ERROR",
+      "msg": "user silk TP3 '+3V3' is missing on top use side",
+      "detail": {
+        "ref": "TP3",
+        "pin": null,
+        "text": "+3V3"
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_NEAR_TARGET",
+      "severity": "ERROR",
+      "msg": "user silk TP4 'D0' is 30.431mm from its target > 3.0mm",
+      "detail": {
+        "ref": "TP4",
+        "pin": null,
+        "text": "D0",
+        "distanceMm": 30.4309
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk TP4 'D0' is not aligned/centered on its component center x or y axis (dx=32.999, dy=2.901, tol=0.12)",
+      "detail": {
+        "ref": "TP4",
+        "pin": null,
+        "text": "D0",
+        "dxMm": 32.9993,
+        "dyMm": 2.901,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk TP4 'D0' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "TP4",
+        "text": "D0",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk TP4 'D0' font 1mm != class test_point expected 1.6mm",
+      "detail": {
+        "ref": "TP4",
+        "text": "D0",
+        "cls": "test_point",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_NEAR_TARGET",
+      "severity": "ERROR",
+      "msg": "user silk TP5 'GND' is 4.600mm from its target > 3.0mm",
+      "detail": {
+        "ref": "TP5",
+        "pin": null,
+        "text": "GND",
+        "distanceMm": 4.6003
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk TP5 'GND' is not aligned/centered on its component center x or y axis (dx=1.799, dy=6.201, tol=0.12)",
+      "detail": {
+        "ref": "TP5",
+        "pin": null,
+        "text": "GND",
+        "dxMm": 1.7992,
+        "dyMm": 6.201,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk TP5 'GND' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "TP5",
+        "text": "GND",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk TP5 'GND' font 1mm != class test_point expected 1.6mm",
+      "detail": {
+        "ref": "TP5",
+        "text": "GND",
+        "cls": "test_point",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_NEAR_TARGET",
+      "severity": "ERROR",
+      "msg": "user silk TP6 'D1' is 37.044mm from its target > 3.0mm",
+      "detail": {
+        "ref": "TP6",
+        "pin": null,
+        "text": "D1",
+        "distanceMm": 37.044
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_NOT_ALIGNED_OR_CENTERED",
+      "severity": "ERROR",
+      "msg": "user silk TP6 'D1' is not aligned/centered on its component center x or y axis (dx=26.499, dy=29.901, tol=0.12)",
+      "detail": {
+        "ref": "TP6",
+        "pin": null,
+        "text": "D1",
+        "dxMm": 26.4992,
+        "dyMm": 29.901,
+        "toleranceMm": 0.12
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_DIRECTION_INCONSISTENT",
+      "severity": "ERROR",
+      "msg": "user silk TP6 'D1' rotation 0.0 differs from uniform user-silk direction 90.0",
+      "detail": {
+        "ref": "TP6",
+        "text": "D1",
+        "rotationDeg": 0.0,
+        "expectedDeg": 90.0
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_FONT_SIZE_MISMATCH",
+      "severity": "ERROR",
+      "msg": "user silk TP6 'D1' font 1mm != class test_point expected 1.6mm",
+      "detail": {
+        "ref": "TP6",
+        "text": "D1",
+        "cls": "test_point",
+        "fontSizeMm": 1,
+        "expectedMm": 1.6
+      }
+    },
+    {
+      "code": "LQ15_USER_SILK_MISSING",
+      "severity": "ERROR",
+      "msg": "user silk J1 'USB' is missing on top use side",
+      "detail": {
+        "ref": "J1",
+        "pin": null,
+        "text": "USB"
+      }
+    }
+  ],
+  "warnings": [],
+  "infos": [
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C1",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        25.2508,
+        29.4005
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C2",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        29.4488,
+        19.3995
+      ],
+      "distanceMm": 0.7
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C3",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        28.4512,
+        27.9502
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C4",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        45.9994,
+        31.55
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C6",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        25.1605,
+        27.8208
+      ],
+      "distanceMm": 1.95
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C7",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        18,
+        8.6
+      ],
+      "distanceMm": 1.4
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C8",
+      "pin": "2",
+      "kind": "via_in_pad",
+      "viaMm": [
+        29.4488,
+        25.9497
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C9",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        29.4488,
+        22.9496
+      ],
+      "distanceMm": 0.75
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C10",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        11.06,
+        25.6874
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C11",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        20.3861,
+        26.5915
+      ],
+      "distanceMm": 1.5
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C12",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        30.3,
+        11
+      ],
+      "distanceMm": 1.3012
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "C13",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        42.0112,
+        24.3619
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "D2",
+      "pin": "2",
+      "kind": "via_in_pad",
+      "viaMm": [
+        15.0012,
+        22.7998
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "J1",
+      "pin": "B1A12",
+      "kind": "track_to_via",
+      "viaMm": [
+        7.664,
+        17.8003
+      ],
+      "distanceMm": 0.9
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "J1",
+      "pin": "A1B12",
+      "kind": "track_to_via",
+      "viaMm": [
+        7.664,
+        24.2011
+      ],
+      "distanceMm": 0.9
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "LED1",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        16.648,
+        19.1999
+      ],
+      "distanceMm": 0.9
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "LED2",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        16.6005,
+        16.5989
+      ],
+      "distanceMm": 0.85
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "R3",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        10.9786,
+        29.3522
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "R4",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        10.9786,
+        27.6529
+      ],
+      "distanceMm": 0.8
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "SW1",
+      "pin": "3",
+      "kind": "track_to_via",
+      "viaMm": [
+        47,
+        27.35
+      ],
+      "distanceMm": 1.5123
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "TP5",
+      "pin": "1",
+      "kind": "via_in_pad",
+      "viaMm": [
+        44.4,
+        2
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "21",
+      "kind": "track_to_via",
+      "viaMm": [
+        41.5182,
+        23.8989
+      ],
+      "distanceMm": 1.15
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "5",
+      "kind": "via_in_pad",
+      "viaMm": [
+        31.6306,
+        23.0988
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U1",
+      "pin": "3",
+      "kind": "via_in_pad",
+      "viaMm": [
+        31.6306,
+        24.699
+      ],
+      "distanceMm": 0.0
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U2",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.9047,
+        17.1272
+      ],
+      "distanceMm": 0.65
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U3",
+      "pin": "1",
+      "kind": "track_to_via",
+      "viaMm": [
+        29,
+        10.8
+      ],
+      "distanceMm": 2.309
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U5",
+      "pin": "2",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.353,
+        29.2797
+      ],
+      "distanceMm": 0.85
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U5",
+      "pin": "4",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.9251,
+        33.1624
+      ],
+      "distanceMm": 1.3
+    },
+    {
+      "code": "LQ09_GND_PAD_DIRECT_VIA_OK",
+      "ref": "U5",
+      "pin": "5",
+      "kind": "track_to_via",
+      "viaMm": [
+        17.5006,
+        32.6321
+      ],
+      "distanceMm": 0.75
+    }
+  ],
+  "rules": {
+    "minSilkFontMm": 1.0,
+    "refMaxDistanceMm": 3.0,
+    "functionalLabelMaxDistanceMm": 3.0
+  },
+  "scope": "offline layout/silk usability gate; not a replacement for native DRC, 3D, thermal, DFM or actual 1:1 print check"
+}

@@ -1,0 +1,270 @@
+{
+ "schema": "uno-pcb-chamfer-plan/v2",
+ "sourceGeometry": "design\\uno-r3-pcb\\evidence\\actual-l194-geometry.json",
+ "sourceAudit": "design\\uno-r3-pcb\\evidence\\actual-l194-geometry-audit.json",
+ "capMm": 0.25,
+ "originalLineCount": 445,
+ "sharpCorners": 6,
+ "replacedCount": 11,
+ "addedCount": 6,
+ "afterLineCount": 451,
+ "corners": [
+  {
+   "net": "D1",
+   "layer": 1,
+   "x": 47.2,
+   "y": 2.8,
+   "turnDeg": 66.04,
+   "ids": [
+    "256c4a4fb11f6a93",
+    "b28d9fee2cdd1dd7"
+   ],
+   "cutMm": 0.2475
+  },
+  {
+   "net": "D0",
+   "layer": 1,
+   "x": 38.0,
+   "y": 2.8,
+   "turnDeg": 66.04,
+   "ids": [
+    "dcea518a83f25dd4",
+    "41ade92c2a90120b"
+   ],
+   "cutMm": 0.2475
+  },
+  {
+   "net": "RESET",
+   "layer": 1,
+   "x": 28.8,
+   "y": 2.8,
+   "turnDeg": 66.04,
+   "ids": [
+    "517acde2385fc5c2",
+    "c102b8d8645da92f"
+   ],
+   "cutMm": 0.2475
+  },
+  {
+   "net": "+5V",
+   "layer": 1,
+   "x": 27.0,
+   "y": 2.8,
+   "turnDeg": 51.34,
+   "ids": [
+    "cd89f4d75690cd3f",
+    "1d71482ecc3a43c2"
+   ],
+   "cutMm": 0.25
+  },
+  {
+   "net": "A5",
+   "layer": 1,
+   "x": 36.4,
+   "y": 34.0,
+   "turnDeg": 90.0,
+   "ids": [
+    "8c3d66a27759bfa6",
+    "c517bccd8b1f5cbb"
+   ],
+   "cutMm": 0.25
+  },
+  {
+   "net": "A5",
+   "layer": 1,
+   "x": 34.6,
+   "y": 34.0,
+   "turnDeg": 90.0,
+   "ids": [
+    "c517bccd8b1f5cbb",
+    "9a058cf2d0b640e9"
+   ],
+   "cutMm": 0.25
+  }
+ ],
+ "replaced": [
+  {
+   "id": "256c4a4fb11f6a93",
+   "net": "D1",
+   "layer": 1,
+   "x1": 47.2,
+   "y1": 3.35,
+   "x2": 47.2,
+   "y2": 3.0475,
+   "w": 0.2,
+   "oldId": "256c4a4fb11f6a93"
+  },
+  {
+   "id": "dcea518a83f25dd4",
+   "net": "D0",
+   "layer": 1,
+   "x1": 38.0,
+   "y1": 3.35,
+   "x2": 38.0,
+   "y2": 3.0475,
+   "w": 0.2,
+   "oldId": "dcea518a83f25dd4"
+  },
+  {
+   "id": "517acde2385fc5c2",
+   "net": "RESET",
+   "layer": 1,
+   "x1": 28.8,
+   "y1": 3.35,
+   "x2": 28.8,
+   "y2": 3.0475,
+   "w": 0.2,
+   "oldId": "517acde2385fc5c2"
+  },
+  {
+   "id": "cd89f4d75690cd3f",
+   "net": "+5V",
+   "layer": 1,
+   "x1": 27.0,
+   "y1": 4.104,
+   "x2": 27.0,
+   "y2": 3.05,
+   "w": 0.4,
+   "oldId": "cd89f4d75690cd3f"
+  },
+  {
+   "id": "8c3d66a27759bfa6",
+   "net": "A5",
+   "layer": 1,
+   "x1": 36.4,
+   "y1": 28.6,
+   "x2": 36.4,
+   "y2": 33.75,
+   "w": 0.2,
+   "oldId": "8c3d66a27759bfa6"
+  },
+  {
+   "id": "c517bccd8b1f5cbb",
+   "net": "A5",
+   "layer": 1,
+   "x1": 36.15,
+   "y1": 34.0,
+   "x2": 34.85,
+   "y2": 34.0,
+   "w": 0.2,
+   "oldId": "c517bccd8b1f5cbb"
+  },
+  {
+   "id": "9a058cf2d0b640e9",
+   "net": "A5",
+   "layer": 1,
+   "x1": 34.6,
+   "y1": 34.25,
+   "x2": 34.6,
+   "y2": 35.2,
+   "w": 0.2,
+   "oldId": "9a058cf2d0b640e9"
+  },
+  {
+   "id": "c102b8d8645da92f",
+   "net": "RESET",
+   "layer": 1,
+   "x1": 29.0262,
+   "y1": 2.6995,
+   "x2": 30.6,
+   "y2": 2.0,
+   "w": 0.2,
+   "oldId": "c102b8d8645da92f"
+  },
+  {
+   "id": "41ade92c2a90120b",
+   "net": "D0",
+   "layer": 1,
+   "x1": 38.2262,
+   "y1": 2.6995,
+   "x2": 39.8,
+   "y2": 2.0,
+   "w": 0.2,
+   "oldId": "41ade92c2a90120b"
+  },
+  {
+   "id": "b28d9fee2cdd1dd7",
+   "net": "D1",
+   "layer": 1,
+   "x1": 47.4262,
+   "y1": 2.6995,
+   "x2": 49.0,
+   "y2": 2.0,
+   "w": 0.2,
+   "oldId": "b28d9fee2cdd1dd7"
+  },
+  {
+   "id": "1d71482ecc3a43c2",
+   "net": "+5V",
+   "layer": 1,
+   "x1": 26.8048,
+   "y1": 2.6438,
+   "x2": 26.0,
+   "y2": 2.0,
+   "w": 0.4,
+   "oldId": "1d71482ecc3a43c2"
+  }
+ ],
+ "added": [
+  {
+   "id": "chamfer:0",
+   "net": "D1",
+   "layer": 1,
+   "x1": 47.2,
+   "y1": 3.0475,
+   "x2": 47.4262,
+   "y2": 2.6995,
+   "w": 0.2
+  },
+  {
+   "id": "chamfer:1",
+   "net": "D0",
+   "layer": 1,
+   "x1": 38.0,
+   "y1": 3.0475,
+   "x2": 38.2262,
+   "y2": 2.6995,
+   "w": 0.2
+  },
+  {
+   "id": "chamfer:2",
+   "net": "RESET",
+   "layer": 1,
+   "x1": 28.8,
+   "y1": 3.0475,
+   "x2": 29.0262,
+   "y2": 2.6995,
+   "w": 0.2
+  },
+  {
+   "id": "chamfer:3",
+   "net": "+5V",
+   "layer": 1,
+   "x1": 27.0,
+   "y1": 3.05,
+   "x2": 26.8048,
+   "y2": 2.6438,
+   "w": 0.4
+  },
+  {
+   "id": "chamfer:4",
+   "net": "A5",
+   "layer": 1,
+   "x1": 36.4,
+   "y1": 33.75,
+   "x2": 36.15,
+   "y2": 34.0,
+   "w": 0.2
+  },
+  {
+   "id": "chamfer:5",
+   "net": "A5",
+   "layer": 1,
+   "x1": 34.85,
+   "y1": 34.0,
+   "x2": 34.6,
+   "y2": 34.25,
+   "w": 0.2
+  }
+ ]
+}

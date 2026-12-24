@@ -1,0 +1,303 @@
+{
+ "schema": "uno-pcb-chamfer-plan/v2",
+ "sourceGeometry": "design\\uno-r3-pcb\\evidence\\actual-l194d-geometry.json",
+ "sourceAudit": "design\\uno-r3-pcb\\evidence\\actual-l194d-geometry-audit.json",
+ "capMm": 0.25,
+ "originalLineCount": 454,
+ "sharpCorners": 7,
+ "replacedCount": 12,
+ "addedCount": 7,
+ "afterLineCount": 461,
+ "corners": [
+  {
+   "net": "+3V3",
+   "layer": 1,
+   "x": 40.6,
+   "y": 13.0,
+   "turnDeg": 90.0,
+   "ids": [
+    "1e0ba872d7cbc012",
+    "f2e072905be9bfd7"
+   ],
+   "cutMm": 0.18
+  },
+  {
+   "net": "RESET",
+   "layer": 15,
+   "x": 43.8,
+   "y": 27.35,
+   "turnDeg": 90.0,
+   "ids": [
+    "6d99f8e571c3f6a8",
+    "beafb08493463a03"
+   ],
+   "cutMm": 0.25
+  },
+  {
+   "net": "+3V3",
+   "layer": 1,
+   "x": 18.0,
+   "y": 12.0,
+   "turnDeg": 90.0,
+   "ids": [
+    "c906cfc1458a9768",
+    "2f1fd04529732d9a"
+   ],
+   "cutMm": 0.25
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "x": 29.0,
+   "y": 9.7,
+   "turnDeg": 90.0,
+   "ids": [
+    "77d5e03bcbc246df",
+    "b795d5ce675ddaf1"
+   ],
+   "cutMm": 0.25
+  },
+  {
+   "net": "D1",
+   "layer": 16,
+   "x": 21.2,
+   "y": 11.0,
+   "turnDeg": 90.0,
+   "ids": [
+    "871f5e3225ce0904",
+    "06be4374589dc969"
+   ],
+   "cutMm": 0.25
+  },
+  {
+   "net": "D1",
+   "layer": 16,
+   "x": 10.65,
+   "y": 11.0,
+   "turnDeg": 90.0,
+   "ids": [
+    "06be4374589dc969",
+    "21cffd45e06fefca"
+   ],
+   "cutMm": 0.25
+  },
+  {
+   "net": "RESET",
+   "layer": 15,
+   "x": 47.5,
+   "y": 27.35,
+   "turnDeg": 90.0,
+   "ids": [
+    "beafb08493463a03",
+    "833e8b4164a92b93"
+   ],
+   "cutMm": 0.25
+  }
+ ],
+ "replaced": [
+  {
+   "id": "1e0ba872d7cbc012",
+   "net": "+3V3",
+   "layer": 1,
+   "x1": 40.6,
+   "y1": 12.82,
+   "x2": 40.6,
+   "y2": 4.65,
+   "w": 0.3,
+   "oldId": "1e0ba872d7cbc012"
+  },
+  {
+   "id": "f2e072905be9bfd7",
+   "net": "+3V3",
+   "layer": 1,
+   "x1": 40.42,
+   "y1": 13.0,
+   "x2": 40.2,
+   "y2": 13.0,
+   "w": 0.3,
+   "oldId": "f2e072905be9bfd7"
+  },
+  {
+   "id": "6d99f8e571c3f6a8",
+   "net": "RESET",
+   "layer": 15,
+   "x1": 43.8,
+   "y1": 26.6,
+   "x2": 43.8,
+   "y2": 27.1,
+   "w": 0.2,
+   "oldId": "6d99f8e571c3f6a8"
+  },
+  {
+   "id": "c906cfc1458a9768",
+   "net": "+3V3",
+   "layer": 1,
+   "x1": 18.0,
+   "y1": 12.25,
+   "x2": 18.0,
+   "y2": 13.5,
+   "w": 0.3,
+   "oldId": "c906cfc1458a9768"
+  },
+  {
+   "id": "2f1fd04529732d9a",
+   "net": "+3V3",
+   "layer": 1,
+   "x1": 18.25,
+   "y1": 12.0,
+   "x2": 21.03,
+   "y2": 12.0,
+   "w": 0.3,
+   "oldId": "2f1fd04529732d9a"
+  },
+  {
+   "id": "77d5e03bcbc246df",
+   "net": "GND",
+   "layer": 1,
+   "x1": 26.97,
+   "y1": 9.7,
+   "x2": 28.75,
+   "y2": 9.7,
+   "w": 0.3,
+   "oldId": "77d5e03bcbc246df"
+  },
+  {
+   "id": "b795d5ce675ddaf1",
+   "net": "GND",
+   "layer": 1,
+   "x1": 29.0,
+   "y1": 9.95,
+   "x2": 29.0,
+   "y2": 10.8,
+   "w": 0.3,
+   "oldId": "b795d5ce675ddaf1"
+  },
+  {
+   "id": "871f5e3225ce0904",
+   "net": "D1",
+   "layer": 16,
+   "x1": 21.2,
+   "y1": 18.4,
+   "x2": 21.2,
+   "y2": 11.25,
+   "w": 0.2,
+   "oldId": "871f5e3225ce0904"
+  },
+  {
+   "id": "06be4374589dc969",
+   "net": "D1",
+   "layer": 16,
+   "x1": 20.95,
+   "y1": 11.0,
+   "x2": 10.9,
+   "y2": 11.0,
+   "w": 0.2,
+   "oldId": "06be4374589dc969"
+  },
+  {
+   "id": "21cffd45e06fefca",
+   "net": "D1",
+   "layer": 16,
+   "x1": 10.65,
+   "y1": 10.75,
+   "x2": 10.65,
+   "y2": 6.5,
+   "w": 0.2,
+   "oldId": "21cffd45e06fefca"
+  },
+  {
+   "id": "beafb08493463a03",
+   "net": "RESET",
+   "layer": 15,
+   "x1": 44.05,
+   "y1": 27.35,
+   "x2": 47.25,
+   "y2": 27.35,
+   "w": 0.2,
+   "oldId": "beafb08493463a03"
+  },
+  {
+   "id": "833e8b4164a92b93",
+   "net": "RESET",
+   "layer": 15,
+   "x1": 47.5,
+   "y1": 27.6,
+   "x2": 47.5,
+   "y2": 31.05,
+   "w": 0.2,
+   "oldId": "833e8b4164a92b93"
+  }
+ ],
+ "added": [
+  {
+   "id": "chamfer:0",
+   "net": "+3V3",
+   "layer": 1,
+   "x1": 40.6,
+   "y1": 12.82,
+   "x2": 40.42,
+   "y2": 13.0,
+   "w": 0.3
+  },
+  {
+   "id": "chamfer:1",
+   "net": "RESET",
+   "layer": 15,
+   "x1": 43.8,
+   "y1": 27.1,
+   "x2": 44.05,
+   "y2": 27.35,
+   "w": 0.2
+  },
+  {
+   "id": "chamfer:2",
+   "net": "+3V3",
+   "layer": 1,
+   "x1": 18.0,
+   "y1": 12.25,
+   "x2": 18.25,
+   "y2": 12.0,
+   "w": 0.3
+  },
+  {
+   "id": "chamfer:3",
+   "net": "GND",
+   "layer": 1,
+   "x1": 28.75,
+   "y1": 9.7,
+   "x2": 29.0,
+   "y2": 9.95,
+   "w": 0.3
+  },
+  {
+   "id": "chamfer:4",
+   "net": "D1",
+   "layer": 16,
+   "x1": 21.2,
+   "y1": 11.25,
+   "x2": 20.95,
+   "y2": 11.0,
+   "w": 0.2
+  },
+  {
+   "id": "chamfer:5",
+   "net": "D1",
+   "layer": 16,
+   "x1": 10.9,
+   "y1": 11.0,
+   "x2": 10.65,
+   "y2": 10.75,
+   "w": 0.2
+  },
+  {
+   "id": "chamfer:6",
+   "net": "RESET",
+   "layer": 15,
+   "x1": 47.25,
+   "y1": 27.35,
+   "x2": 47.5,
+   "y2": 27.6,
+   "w": 0.2
+  }
+ ]
+}

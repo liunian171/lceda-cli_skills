@@ -1,0 +1,61 @@
+{
+ "schema": "uno-pcb-chamfer-plan/v2",
+ "sourceGeometry": "design\\uno-r3-pcb\\evidence\\actual-l194h-geometry.json",
+ "sourceAudit": "design\\uno-r3-pcb\\evidence\\actual-l194h-geometry-audit.json",
+ "capMm": 0.25,
+ "originalLineCount": 459,
+ "sharpCorners": 1,
+ "replacedCount": 2,
+ "addedCount": 1,
+ "afterLineCount": 460,
+ "corners": [
+  {
+   "net": "+5V",
+   "layer": 1,
+   "x": 28.6,
+   "y": 21.0,
+   "turnDeg": 90.0,
+   "ids": [
+    "06ad07551ec8ca58",
+    "62420f90ddf147d4"
+   ],
+   "cutMm": 0.25
+  }
+ ],
+ "replaced": [
+  {
+   "id": "06ad07551ec8ca58",
+   "net": "+5V",
+   "layer": 1,
+   "x1": 28.6,
+   "y1": 24.0,
+   "x2": 28.6,
+   "y2": 21.25,
+   "w": 0.4,
+   "oldId": "06ad07551ec8ca58"
+  },
+  {
+   "id": "62420f90ddf147d4",
+   "net": "+5V",
+   "layer": 1,
+   "x1": 28.35,
+   "y1": 21.0,
+   "x2": 27.2,
+   "y2": 21.0,
+   "w": 0.4,
+   "oldId": "62420f90ddf147d4"
+  }
+ ],
+ "added": [
+  {
+   "id": "chamfer:0",
+   "net": "+5V",
+   "layer": 1,
+   "x1": 28.6,
+   "y1": 21.25,
+   "x2": 28.35,
+   "y2": 21.0,
+   "w": 0.4
+  }
+ ]
+}

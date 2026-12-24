@@ -1,0 +1,68 @@
+{
+  "schema": "lceda-pcb-release-gate-v1",
+  "ok": true,
+  "verdict": "PASS",
+  "failedChecks": [],
+  "snapshotChecks": "RAN",
+  "layoutQualityChecks": "RAN",
+  "missingChecks": [],
+  "releaseReady": true,
+  "checks": [
+    {
+      "name": "policy",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-final-release-gate.policy.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "geometry",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-final-release-gate.geometry.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "viaPlacement",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-final-release-gate.gnd-via.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "referenceSilk",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-final-release-gate.reference-silk.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "padAxisAdvisory",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-final-release-gate.pad-axis.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    },
+    {
+      "name": "layoutQualityChecks",
+      "ok": true,
+      "returncode": 0,
+      "report": "design\\uno-r3-pcb\\evidence\\actual-final-release-gate.layout-quality.json",
+      "verdict": "PASS",
+      "errors": 0,
+      "stderr": ""
+    }
+  ],
+  "scope": "offline generic policy/style + layout/silk usability gate; native DRC must be in geometry.drc and passed; not DFM/current/thermal/SI/3D/manufacturing signoff; release PASS requires --snapshot AND --layout-spec",
+  "note": "referenceSilk/padAxisAdvisory may be warnings-only; their report ok semantics apply. Policy, geometry, layoutQualityChecks are hard. PARTIAL is development-only and is not release-ready."
+}

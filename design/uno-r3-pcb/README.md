@@ -1,13 +1,28 @@
-# UNO R3 最小系统板 · PCB 进度记录（当前以 L-193 为准）
+# UNO R3 最小系统板 · PCB 进度记录（当前以 L-194 为准）
 
-## L-193 当前进度（2026-12-24 17:57）
+## L-194 最终状态（2026-12-25 00:00 完成；实际工程活读）
 
-- **实际工程文件最后写入时间 15:50:53**（`pcb/PCB1.epcb2` 与 `.eprj3`）；15:56 可见会话 `b5a0af8c…` 曾 alive；**17:57 `lceda-pro session list` 返回空，尝试 invoke 该会话得到 `SESSION_NOT_FOUND`**。即 EDA 会话已结束/应用已关，当前不能活读；需重新打开实际工程后才能继续验证或修改。
-- **按 15:51 最后证据的状态**：实际工程 native DRC `passed 0`（`_tmp/actual-after-widen-drc.json`）；**445 线 / 97 孔 / 4 铺铜 / 49 件**；TP1–TP6 已移到 Bottom 并电气重连（`_tmp/44…47` 脚本、`actual-tp-widen.json` lines=445）；+5V 重连线宽 0.4mm、+3V3 0.3mm；更早已完成 J3 与 J2 同排、A5 绕行（candidate11）。
-- **当前硬失败（15:47–15:48 证据，15:50 后未复跑）**：geometry audit → 6 个 `ROUTE_SHARP_LINE_CORNER`：D1 (47.2,2.8) 66.04°、D0 (38.0,2.8) 66.04°、RESET (28.8,2.8) 66.04°、+5V (27.0,2.8) 51.34°、A5 (34.6,34.0)/(36.4,34.0) 各 90°。policy audit 15:48 尚报 2 个 `ROUTE_TRACK_WIDTH_BELOW_MIN`（+5V 0.2<0.4、+3V3 0.2<0.3），15:50 已改宽且 DRC0，但**尚无改后 policy/geometry/release gate 的新审计证据**。
-- **尚未完成**：6 角倒角；SW1 挪开 J6；C7/C9/LED2 外部位号；U3(LDO) 移约 (24,12) 并重布 +3V3/+5V/GND；TP 背面用户丝印；完整 LQ15 103 条丝印重排；最终 release gate；README/brief 等收尾同步。
-- **唯一下一步**：重新打开实际工程 → 读 `handoff-2026-12-24.md` → 只倒角这 6 个角 → 重导 geometry/audit/DRC/铺铜 → 更新 handoff。**candidate10 的旧 release PASS 已作废，不能再说当前可发布。**
-- 证据：`_tmp/actual-after-widen-drc.json`、`actual-tp-widen.json`、`actual-tp-geometry-audit.json`、`actual-tp-policy.json`、`pcb-requirements-summary.md`、本目录 `handoff-2026-12-24.md`。
+- **目标工程**：`D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`，project UUID `06510fed…`，PCB `fe8c60b4…`。写前备份 `design/backups/uno-r3-actual-pre-l194/`（及 pre-u3 / pre-silk 增量备份）。
+- **最终活读**：49 件（43 Top + 6 Bottom TP1–TP6）；**459 线、102 过孔、4 块实填 GND 铺铜、103 条板级丝印字符串**（Top 97 = 49 位号 + 48 用户丝印；Bottom 6 = TP 用户丝印）。
+- **原生 DRC**：`actual-final-drc.json` → `state=passed, totalCount=0, violations=[]`（写丝印后最终活读）。
+- **离线验收**：`actual-final-geometry-audit.json` 0 error；`actual-final-policy-audit.json` PASS（0 error / 0 warning）；`actual-final-layout-quality.json` PASS（0 error；LQ15/LQ04/LQ08/LQ13/LQ14 全通过）；统一 `actual-final-release-gate.json` → **PASS / releaseReady=true / failedChecks=[]**（policy、geometry、viaPlacement、referenceSilk、padAxisAdvisory、layoutQualityChecks 六项全 ok）。
+- **已完成的整改**：
+  1. 6 个锐角倒角（D1/D0/RESET/+5V×1/A5×2）及后续重布新增锐角分批倒角至 geometry 0；全部同网同层同宽、相邻原线端点内缩后以对角段连接。
+  2. **U3(LDO)** `(45,11.5)→(24,12)`；C12(+5V) `(30.3,13.3) rot270`、C7(+3V3) `(18,11) rot270` 竖直贴近 U3 右侧/左侧电源脚；GND 各自就近 via；+3V3 对接原 Inner1 干线、+5V 对接原 Inner2 干线；D1 局部 Inner2 绕行重连 J4.2/U2.3。
+  3. **SW1** `(48,27)→(51.5,29.4)`，让出 J6 正面丝印空间；RESET 经 Inner1 新分支、GND 就近新 via。
+  4. **C9** `(42,15.8) rot270`（+5V 接 d571 via、GND 新 via），给 C9/D3 位号留外部空间；LED1–LED4 位号与用户丝印全在封装外对齐（LED1 y19.5、LED2 y16.6、LED3 y12.9、LED4 y9.75）。
+  5. 为丝印槽位所作的局部 AI 调整（用户授权局部布局/直接改实际工程）：R10→(51,12.0)、R11→(51.75,9.7)，给 J6 下排 RST/D12/D13 留位；R8→(10.6,14.0)，给 LED3 左侧 TX 留位；J2/J3 同排上移至 y35.6 使 J3/Y1 封装丝印净距 0.1328→>0.15。
+  6. **丝印**：旧 91 条全部删除，写 103 条。Top 位号字体 1.0mm/rot0；Top 用户丝印 48 条 rot90（排针/按键/USB 1.6mm，LED 1.0mm）；Bottom TP 用户丝印 6 条 rot0/字体1.0mm（TP1 25.88,4.3；TP2 30.6,4.3；TP3 35.2,4.7；TP4 39.8,4.3；TP5 44.4,4.7；TP6 49,4.3）；TP 位号按 `backsideAllowedRefs` 作顶面镜像补偿（TP1–TP6 x=26/30.6/35.2/39.8/44.4/49,y=40.0）。
+- **可视证据**：`shots/actual-final-top.png`（实际可见 EDA 会话 `getCurrentRenderedAreaImage`，1881×1240；非电气依据，只作外观记录）。
+- **仍未签核/OPEN**：10 个具名 via-in-pad（U1.3/U1.5/C8.2/D2.2 + TP1–TP6 中心 via）需板厂树脂塞孔/填平及 SMT 工艺确认；默认四层叠层/板厚、受控阻抗、热、载流、EMC/ESD、DFM、Gerber/钻孔/BOM/坐标/3D 未签核，不打样/不下单。统一 release gate PASS 只覆盖其声明的离线规则。
+
+## L-195 通用断言补强后复跑（2026-12-25 00:25）
+- 实际 PCB 未再改动。共享审计新增 **LQ16** 板级丝印净空：出板/NPTH/UNO opt-in 0.10mm 边距硬判保持 0 error；过孔盖油与器件 pin-hull 重叠因用户已确认“当前可以”，在 UNO spec 明确为 advisory。重跑 `actual-final-layout-quality.json`：**PASS，0 error，29 warning**（`LQ16_BOARD_SILK_OVER_VIA`20 + `LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY`9），不再只说 0 error；统一 release gate 仍 **PASS / releaseReady=true / failedChecks=[]**。
+- 新增共享 `scripts/fix/pcb-route-chamfer-plan.py`（任意角倒角规划，UNO `60-chamfer-plan.py` 薄包装）；`pcb-footprint-silk-audit.py` 抽出分层/同面 helper；`test_pcb*.py` 87 项 OK。新项目若要求丝印不压过孔/不落在器件本体，设 `silk.clearance.forbidViaOverlap:true`、`forbidComponentBodyOverlap:true` 即升为硬 ERROR。
+
+## L-193 历史状态（已被 L-194 完成，不再代表当前）
+
+- 17:57 会话列表为空、旧可见会话 `b5a0af8c…` SESSION_NOT_FOUND；当时实际工程最后写于 15:50:53，445线/97孔/4铺铜/91旧丝印，六个锐角待倒、SW1/U3/位号/丝印/release gate 待做。L-194 已重新打开、完成并复验，明细见上。
 
 ## 历史记录（已作废）
 

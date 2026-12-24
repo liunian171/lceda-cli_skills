@@ -9,7 +9,7 @@
 schema: lceda-pre-design-requirements/v1
 stage: pcb
 project: Arduino UNO R3 minimal system board
-version: 2
+version: 3
 date: 2026-12-24
 status: confirmed
 confirmed_by: 用户（2026-12-24 对话）
@@ -65,3 +65,10 @@ source: "用户 2026-12-24 指令：TP1-TP6 放背面；SW1 挪开 J6；给 C7/C
 - U3(LDO) 移至约 (24,12)，重布 +3V3/+5V/GND 并重验。
 - 直接在可见实际工程会话 928429ca… 修改，写前备份、写后回读。
 - 来源=用户本轮指令；非 OPEN 项。
+
+### 2026-12-24 L-194 最终执行补记
+- **实际工程**：`D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`，UUID `06510fed…`；写前备份 `design/backups/uno-r3-actual-pre-l194/`、`…-pre-u3/`、`…-pre-silk/`。
+- **用户指令落地**：U3(LDO) 移到 `(24,12)`；C12(+5V) 移到 `(30.3,13.3)` rot270、C7(+3V3) 移到 `(18,11)` rot270，分别贴近 U3 右/左电源脚；C9 移到 `(42,15.8)` rot270；TP1–TP6 Bottom，Bottom 用户丝印横排 1.0mm（TP1 在焊盘上方居中偏左 0.12mm 避 via，TP2–TP6 位于各自焊盘上方）；SW1 移到 `(51.5,29.4)`；LED1–LED4 位号均在封装外对齐（LED1 y19.5、LED2 y16.6、LED3 y12.9、LED4 y9.75）。
+- **AI 局部调整（用户授权“允许局部布局调整/直接改实际工程”，非用户逐项确认）**：R10→(51,12.0)、R11→(51.75,9.7) 为 J6 下方 RST/D12/D13 丝印腾空间；R8 x→10.6 为 LED3 左侧 TX 丝印腾空间；C6 的 GND via/走线保持；J2/J3 同排上移到 y35.6，使 J3/Y1 封装丝印净距从 0.1328 提到 >0.15；LED1–4 行距按丝印槽位微调（LED3/LED4 下移后重新校验 D0/D1 间距）。
+- **验收**：49件（43 Top +6 Bottom TP）；**459 线、102 via、4 GND 实填铺铜、103 板级字符串（Top49位号+48用户丝印=97，Bottom6用户丝印）**；原生 DRC passed/0；低层 geometry 0 error；routing policy PASS；layout/LQ15 errors0；统一 release gate **PASS / releaseReady=true / failedChecks=[]**。证据 `evidence/actual-final-*.json`、`evidence/actual-l194v-*`、`shots/actual-final-top.png`。
+- **工艺 OPEN（不夸大）**：via-in-pad 共 10 个具名点（U1.3/U1.5/C8.2/D2.2 + TP1–TP6 中心 via）需板厂树脂塞孔/填平与 SMT 确认；默认四层叠层/受控阻抗/热/载流/EMC/DFM/Gerber/坐标/3D 未签核。release gate 只覆盖其声明的离线规则。

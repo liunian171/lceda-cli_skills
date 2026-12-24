@@ -11,6 +11,15 @@ silk:
   functionalLabelMaxDistanceMm: 3.0
   maxFontMm: 2.2
   alignmentTolMm: 0.12
+  clearance:
+    # L-194 final board: board/NPTH clearance is a hard check.  Via and
+    # pin-hull-body overlaps are still emitted as warnings because this board
+    # was explicitly accepted with tented vias and centered IC designators;
+    # future/revised projects can promote them to errors by setting these true.
+    minBoardMarginMm: 0.10
+    forbidViaOverlap: false
+    forbidComponentBodyOverlap: false
+    note: 'LQ16 advisory only for via/body; board-outside and NPTH are hard errors. Board margin 0.10mm; current min 0.146mm.'
   interactionComponents:
   - J1
   - J2
@@ -35,7 +44,19 @@ silk:
       directionDeg: 0
       fontSizeMm: 1.0
       alignmentTolMm: 0.12
-      backsideAllowedRefs: []
+      # TP1-TP6 are bottom-mounted.  Their bottom-side strip between the pad
+      # (top edge y=3.0) and the J4/J5 through-hole pads (bottom edge y=5.6)
+      # has no room for both a 1.0mm reference and a user label.  User labels
+      # stay on the bottom (use side); the designators are therefore placed on
+      # Top at the mirrored projected position (y = boardHeight - 2.0 = 40.0),
+      # explicitly named here as backside compensation.
+      backsideAllowedRefs:
+      - TP1
+      - TP2
+      - TP3
+      - TP4
+      - TP5
+      - TP6
     user:
       side: top
       directionDeg: 90
@@ -64,7 +85,13 @@ silk:
           - SW1
           rationale: 按键本体4.45mm宽，取1.6mm与排针一致
         test_point:
-          fontSizeMm: 1.6
+          # Bottom TP silk sits in a 2.6mm strip between bottom SMD pads and
+          # the J4/J5 TH pads; 1.6mm text would cover the pads.  1.0mm is the
+          # project floor and remains readable.  Horizontal orientation is the
+          # bottom-side TP group's own direction; top user groups remain 90deg.
+          fontSizeMm: 1.0
+          side: bottom
+          directionDeg: 0
           refs:
           - TP1
           - TP2
@@ -72,7 +99,7 @@ silk:
           - TP4
           - TP5
           - TP6
-          rationale: 测试焊盘2mm宽，取1.6mm
+          rationale: 背面TP丝印位于2.6mm夹缝（TP上沿3.0至J4/J5底5.6），按项目最小字高1.0mm横排；正面用户丝印仍竖排
         usb:
           fontSizeMm: 1.6
           refs:

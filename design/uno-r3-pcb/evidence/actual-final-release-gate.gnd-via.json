@@ -1,0 +1,654 @@
+{
+  "ok": true,
+  "scope": "advisory circle-to-AABB same-net pad proximity; not DRC/DFM signoff",
+  "net": "GND",
+  "parameters": {
+    "contact_tolerance_mm": 0.03,
+    "unreferenced_via_warn_distance_mm": 0.15
+  },
+  "rule": "same-net via placement preference: pad-outside tangent > small edge overlap for connectivity > inside pad with named waiver",
+  "process_caveat": "inside-pad waiver is an adjacency/no-room acceptance only; it is not via-in-pad process approval and cannot override project via_in_pad forbid/filled_only/restricted rules",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "c32407fe241e7c86",
+        "net": "GND",
+        "x": 20.3861,
+        "y": 26.5915,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "134f1431f20a7fe8",
+        "net": "GND",
+        "x": 17.5006,
+        "y": 32.6321,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "8790557a0c23e590",
+        "net": "GND",
+        "x": 42.0112,
+        "y": 24.3619,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "c9bd1f55438fa22f",
+        "net": "GND",
+        "x": 45.9994,
+        "y": 31.55,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "97f201144563729a",
+        "net": "GND",
+        "x": 11.06,
+        "y": 25.6874,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "ec78198883fe5ea3",
+        "net": "GND",
+        "x": 16.648,
+        "y": 19.1999,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "9c2876a041ac9dcf",
+        "net": "GND",
+        "x": 41.5182,
+        "y": 23.8989,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "dd9ac72dc784ea05",
+        "net": "GND",
+        "x": 17.353,
+        "y": 29.2797,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "104924475081a4a4",
+        "net": "GND",
+        "x": 17.9251,
+        "y": 33.1624,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "7179c3d971c74a41",
+        "net": "GND",
+        "x": 17.9047,
+        "y": 17.1272,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "9babb9fe46005d8b",
+        "net": "GND",
+        "x": 16.6005,
+        "y": 16.5989,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "15d6fc85c26e591f",
+        "net": "GND",
+        "x": 10.9786,
+        "y": 27.6529,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "4039cf023a13b54a",
+        "net": "GND",
+        "x": 44.3992,
+        "y": 0.699,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "08b601dcceea36b8",
+        "net": "GND",
+        "x": 28.4512,
+        "y": 27.9502,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "8aad44e16388f552",
+        "net": "GND",
+        "x": 7.664,
+        "y": 17.8003,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "d4920501d08bca13",
+        "net": "GND",
+        "x": 7.664,
+        "y": 24.2011,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "95a2bd5847441e85",
+        "net": "GND",
+        "x": 10.9786,
+        "y": 29.3522,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "0be77cb24dbdf758",
+        "net": "GND",
+        "x": 25.2508,
+        "y": 29.4005,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "ffe293c7ecb8967a",
+        "net": "GND",
+        "x": 29.4488,
+        "y": 19.3995,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "a2808386653f8107",
+        "net": "GND",
+        "x": 47,
+        "y": 27.35,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "42eb5c4635aea40b",
+        "net": "GND",
+        "x": 29,
+        "y": 10.8,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "087fabd95db6ad3a",
+        "net": "GND",
+        "x": 30.3,
+        "y": 11,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "cbd1e076498f8fd3",
+        "net": "GND",
+        "x": 18,
+        "y": 8.6,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    },
+    {
+      "code": "VIA_EDGE_OVERLAP_ACCEPTED_FOR_CONNECTIVITY",
+      "net": "GND",
+      "via": {
+        "id": "5a8e4efbd8846a91",
+        "net": "GND",
+        "x": 42.5,
+        "y": 14.5,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      },
+      "pad": "C9.2",
+      "penetration_mm": 0.0422
+    },
+    {
+      "code": "VIA_NOT_AT_SAME_NET_PAD",
+      "net": "GND",
+      "via": {
+        "id": "f526d1b6e65a4785",
+        "net": "GND",
+        "x": 25.1605,
+        "y": 27.8208,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      }
+    }
+  ],
+  "infos": [
+    {
+      "code": "VIA_INSIDE_PAD_WAIVED",
+      "net": "GND",
+      "via": {
+        "id": "aa6eeb8950c7b06f",
+        "net": "GND",
+        "x": 31.6306,
+        "y": 23.0988,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      },
+      "pad": "U1.5",
+      "clearance_mm": -0.2489
+    },
+    {
+      "code": "VIA_INSIDE_PAD_WAIVED",
+      "net": "GND",
+      "via": {
+        "id": "b2aee258850625d3",
+        "net": "GND",
+        "x": 31.6306,
+        "y": 24.699,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      },
+      "pad": "U1.3",
+      "clearance_mm": -0.2489
+    },
+    {
+      "code": "VIA_INSIDE_PAD_WAIVED",
+      "net": "GND",
+      "via": {
+        "id": "3c107a390fc682f5",
+        "net": "GND",
+        "x": 29.4488,
+        "y": 25.9497,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      },
+      "pad": "C8.2",
+      "clearance_mm": -0.2489
+    },
+    {
+      "code": "VIA_INSIDE_PAD_WAIVED",
+      "net": "GND",
+      "via": {
+        "id": "c5b110d112e33341",
+        "net": "GND",
+        "x": 15.0012,
+        "y": 22.7998,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      },
+      "pad": "D2.2",
+      "clearance_mm": -0.2489
+    },
+    {
+      "code": "VIA_INSIDE_PAD_WAIVED",
+      "net": "GND",
+      "via": {
+        "id": "c31e43af962ee2d6",
+        "net": "GND",
+        "x": 44.4,
+        "y": 2,
+        "dia": 0.4978,
+        "hole": 0.2997,
+        "filled": false
+      },
+      "pad": "TP5.1",
+      "clearance_mm": -0.2489
+    }
+  ],
+  "vias": [
+    {
+      "x": 20.3861,
+      "y": 26.5915,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 17.5006,
+      "y": 32.6321,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 42.0112,
+      "y": 24.3619,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 45.9994,
+      "y": 31.55,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 11.06,
+      "y": 25.6874,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 16.648,
+      "y": 19.1999,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 41.5182,
+      "y": 23.8989,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 17.353,
+      "y": 29.2797,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 17.9251,
+      "y": 33.1624,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 17.9047,
+      "y": 17.1272,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 16.6005,
+      "y": 16.5989,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 10.9786,
+      "y": 27.6529,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 44.3992,
+      "y": 0.699,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 28.4512,
+      "y": 27.9502,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 7.664,
+      "y": 17.8003,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 7.664,
+      "y": 24.2011,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 10.9786,
+      "y": 29.3522,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 25.2508,
+      "y": 29.4005,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 29.4488,
+      "y": 19.3995,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 31.6306,
+      "y": 23.0988,
+      "hits": [
+        {
+          "pad": "U1.5",
+          "pad_layer": 1,
+          "clearance_mm": -0.2489,
+          "penetration_mm": 0.2489,
+          "tier": "INSIDE_PAD",
+          "waived": true
+        }
+      ],
+      "best": "INSIDE_PAD"
+    },
+    {
+      "x": 31.6306,
+      "y": 24.699,
+      "hits": [
+        {
+          "pad": "U1.3",
+          "pad_layer": 1,
+          "clearance_mm": -0.2489,
+          "penetration_mm": 0.2489,
+          "tier": "INSIDE_PAD",
+          "waived": true
+        }
+      ],
+      "best": "INSIDE_PAD"
+    },
+    {
+      "x": 29.4488,
+      "y": 25.9497,
+      "hits": [
+        {
+          "pad": "C8.2",
+          "pad_layer": 1,
+          "clearance_mm": -0.2489,
+          "penetration_mm": 0.2489,
+          "tier": "INSIDE_PAD",
+          "waived": true
+        }
+      ],
+      "best": "INSIDE_PAD"
+    },
+    {
+      "x": 15.0012,
+      "y": 22.7998,
+      "hits": [
+        {
+          "pad": "D2.2",
+          "pad_layer": 1,
+          "clearance_mm": -0.2489,
+          "penetration_mm": 0.2489,
+          "tier": "INSIDE_PAD",
+          "waived": true
+        }
+      ],
+      "best": "INSIDE_PAD"
+    },
+    {
+      "x": 44.4,
+      "y": 2,
+      "hits": [
+        {
+          "pad": "TP5.1",
+          "pad_layer": 2,
+          "clearance_mm": -0.2489,
+          "penetration_mm": 0.2489,
+          "tier": "INSIDE_PAD",
+          "waived": true
+        }
+      ],
+      "best": "INSIDE_PAD"
+    },
+    {
+      "x": 47,
+      "y": 27.35,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 29,
+      "y": 10.8,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 30.3,
+      "y": 11,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 18,
+      "y": 8.6,
+      "hits": [],
+      "best": null
+    },
+    {
+      "x": 42.5,
+      "y": 14.5,
+      "hits": [
+        {
+          "pad": "C9.2",
+          "pad_layer": 1,
+          "clearance_mm": -0.0422,
+          "penetration_mm": 0.0422,
+          "tier": "EDGE_OVERLAP",
+          "waived": null
+        }
+      ],
+      "best": "EDGE_OVERLAP"
+    },
+    {
+      "x": 25.1605,
+      "y": 27.8208,
+      "hits": [],
+      "best": null
+    }
+  ]
+}

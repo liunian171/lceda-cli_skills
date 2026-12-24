@@ -1,8 +1,8 @@
 {
  "schema": "uno-pcb-placement-plan/v2",
- "version": "uno-pcb-r2-L172",
+ "version": "uno-pcb-v1.0-final-2026-12-24",
  "units": "mm",
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "project": {
   "name": "Arduino UNO R3 最小系统板",
   "projectUuid": "576b6185641bdae455dcbab10c13c2009e41da071ba137cc7bb9cc76b92340c1",
@@ -26,9 +26,10 @@
    "Inner2"
   ],
   "stackupMil": 66.68046545454546,
-  "assyPlan": "top_only",
+  "assyPlan": "top_and_bottom",
   "primarySide": 1,
-  "layerCount": 4
+  "layerCount": 4,
+  "notes": "4 copper layers; TP1-TP6 bottom SMD test pads with centre vias; all other components top. Default 4-layer EDA stackup is not a board-house signoff."
  },
  "holes": [
   {
@@ -68,25 +69,31 @@
    "rot": 270,
    "role": "USB-C 输入(16P, 竖直左边沿)",
    "priorityClass": "mechanical_io",
-   "placementOrder": 1
+   "placementOrder": 1,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "J2",
    "x": 17,
-   "y": 35.5,
+   "y": 35.6,
    "rot": 0,
    "role": "电源/复位/模拟排母 1x8",
    "priorityClass": "mechanical_io",
-   "placementOrder": 2
+   "placementOrder": 2,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "J3",
    "x": 40.5,
-   "y": 35.8,
+   "y": 35.6,
    "rot": 180,
    "role": "模拟 A0-A5 排母 1x6",
    "priorityClass": "mechanical_io",
-   "placementOrder": 3
+   "placementOrder": 3,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "J4",
@@ -95,7 +102,9 @@
    "rot": 0,
    "role": "数字 D0-D7 排母 1x8",
    "priorityClass": "mechanical_io",
-   "placementOrder": 4
+   "placementOrder": 4,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "J5",
@@ -104,7 +113,9 @@
    "rot": 0,
    "role": "数字 D8-D13/AREF/I2C 排母 1x10",
    "priorityClass": "mechanical_io",
-   "placementOrder": 5
+   "placementOrder": 5,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "J6",
@@ -113,7 +124,9 @@
    "rot": 0,
    "role": "ICSP 2x3 排针",
    "priorityClass": "mechanical_io",
-   "placementOrder": 6
+   "placementOrder": 6,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "J7",
@@ -122,16 +135,20 @@
    "rot": 90,
    "role": "OLED I2C 1x4 排母(右板边)",
    "priorityClass": "mechanical_io",
-   "placementOrder": 7
+   "placementOrder": 7,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "SW1",
-   "x": 48,
-   "y": 27,
+   "x": 51.5,
+   "y": 29.4,
    "rot": 0,
    "role": "复位按键",
    "priorityClass": "mechanical_io",
-   "placementOrder": 8
+   "placementOrder": 8,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "D2",
@@ -140,7 +157,9 @@
    "rot": 0,
    "role": "USBLC6-2SC6 ESD",
    "priorityClass": "power_protection",
-   "placementOrder": 9
+   "placementOrder": 9,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "F1",
@@ -149,7 +168,9 @@
    "rot": 0,
    "role": "PPTC 500mA",
    "priorityClass": "power_protection",
-   "placementOrder": 10
+   "placementOrder": 10,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "U5",
@@ -158,7 +179,9 @@
    "rot": 0,
    "role": "LM66100 USB 防倒灌",
    "priorityClass": "power_protection",
-   "placementOrder": 11
+   "placementOrder": 11,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "D1",
@@ -167,7 +190,9 @@
    "rot": 0,
    "role": "SS14 VIN→+5V",
    "priorityClass": "power_protection",
-   "placementOrder": 12
+   "placementOrder": 12,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "U2",
@@ -176,7 +201,9 @@
    "rot": 0,
    "role": "CH340C USB 串口",
    "priorityClass": "core_mcu",
-   "placementOrder": 13
+   "placementOrder": 13,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "U1",
@@ -185,16 +212,20 @@
    "rot": 270,
    "role": "ATmega328P-AU 主控 TQFP-32",
    "priorityClass": "core_mcu",
-   "placementOrder": 14
+   "placementOrder": 14,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "U3",
-   "x": 45,
-   "y": 11.5,
+   "x": 24,
+   "y": 12,
    "rot": 0,
    "role": "AMS1117-3.3 LDO",
    "priorityClass": "core_mcu",
-   "placementOrder": 15
+   "placementOrder": 15,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "Y1",
@@ -203,7 +234,9 @@
    "rot": 0,
    "role": "16MHz 晶振",
    "priorityClass": "clock",
-   "placementOrder": 16
+   "placementOrder": 16,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C3",
@@ -212,7 +245,9 @@
    "rot": 0,
    "role": "22pF XTAL1 负载",
    "priorityClass": "clock",
-   "placementOrder": 17
+   "placementOrder": 17,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C4",
@@ -221,7 +256,9 @@
    "rot": 0,
    "role": "22pF XTAL2 负载",
    "priorityClass": "clock",
-   "placementOrder": 18
+   "placementOrder": 18,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "R5",
@@ -230,7 +267,9 @@
    "rot": 90,
    "role": "RESET 上拉10k",
    "priorityClass": "reset_support",
-   "placementOrder": 19
+   "placementOrder": 19,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C13",
@@ -239,7 +278,9 @@
    "rot": 90,
    "role": "RESET 滤波100nF",
    "priorityClass": "reset_support",
-   "placementOrder": 20
+   "placementOrder": 20,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "D3",
@@ -248,7 +289,9 @@
    "rot": 90,
    "role": "1N4148WS 复位加速",
    "priorityClass": "reset_support",
-   "placementOrder": 21
+   "placementOrder": 21,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C10",
@@ -257,7 +300,9 @@
    "rot": 0,
    "role": "VBUS_IN 去耦100nF",
    "priorityClass": "decoupling",
-   "placementOrder": 22
+   "placementOrder": 22,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C5",
@@ -266,7 +311,9 @@
    "rot": 0,
    "role": "DTR-RESET 耦合100nF",
    "priorityClass": "decoupling",
-   "placementOrder": 23
+   "placementOrder": 23,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C6",
@@ -275,7 +322,9 @@
    "rot": 0,
    "role": "+5V U2 储能10uF",
    "priorityClass": "decoupling",
-   "placementOrder": 24
+   "placementOrder": 24,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C11",
@@ -284,7 +333,9 @@
    "rot": 0,
    "role": "U2 VCC 去耦100nF",
    "priorityClass": "decoupling",
-   "placementOrder": 25
+   "placementOrder": 25,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C1",
@@ -293,7 +344,9 @@
    "rot": 0,
    "role": "CH_V3 去耦100nF",
    "priorityClass": "decoupling",
-   "placementOrder": 26
+   "placementOrder": 26,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C8",
@@ -302,16 +355,20 @@
    "rot": 90,
    "role": "U1 VCC 去耦100nF",
    "priorityClass": "decoupling",
-   "placementOrder": 27
+   "placementOrder": 27,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C9",
-   "x": 29.45,
-   "y": 21.5,
-   "rot": 90,
+   "x": 42,
+   "y": 15.8,
+   "rot": 270,
    "role": "U1 AVCC +5V 去耦100nF",
    "priorityClass": "decoupling",
-   "placementOrder": 28
+   "placementOrder": 28,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C2",
@@ -320,25 +377,31 @@
    "rot": 90,
    "role": "AREF 去耦100nF",
    "priorityClass": "decoupling",
-   "placementOrder": 29
+   "placementOrder": 29,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C12",
-   "x": 42,
-   "y": 16.15,
-   "rot": 0,
+   "x": 30.3,
+   "y": 13.3,
+   "rot": 270,
    "role": "U3 输入滤波10uF",
    "priorityClass": "decoupling",
-   "placementOrder": 30
+   "placementOrder": 30,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "C7",
-   "x": 47,
-   "y": 16.15,
-   "rot": 0,
+   "x": 18,
+   "y": 11,
+   "rot": 270,
    "role": "+3V3 输出滤波10uF",
    "priorityClass": "decoupling",
-   "placementOrder": 31
+   "placementOrder": 31,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "R6",
@@ -347,16 +410,20 @@
    "rot": 0,
    "role": "PWR LED 限流1k",
    "priorityClass": "indicator",
-   "placementOrder": 32
+   "placementOrder": 32,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "LED1",
    "x": 15,
-   "y": 19.2,
+   "y": 19.5,
    "rot": 180,
    "role": "PWR 绿色LED",
    "priorityClass": "indicator",
-   "placementOrder": 33
+   "placementOrder": 33,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "R7",
@@ -365,7 +432,9 @@
    "rot": 0,
    "role": "D13 LED 限流1k",
    "priorityClass": "indicator",
-   "placementOrder": 34
+   "placementOrder": 34,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "LED2",
@@ -374,25 +443,31 @@
    "rot": 180,
    "role": "D13 黄色LED",
    "priorityClass": "indicator",
-   "placementOrder": 35
+   "placementOrder": 35,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "R8",
-   "x": 11.2,
+   "x": 10.6,
    "y": 14,
    "rot": 0,
    "role": "TX LED 限流1k",
    "priorityClass": "indicator",
-   "placementOrder": 36
+   "placementOrder": 36,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "LED3",
    "x": 15,
-   "y": 14,
+   "y": 12.9,
    "rot": 180,
    "role": "TX 绿色LED",
    "priorityClass": "indicator",
-   "placementOrder": 37
+   "placementOrder": 37,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "R9",
@@ -401,16 +476,20 @@
    "rot": 0,
    "role": "RX LED 限流1k",
    "priorityClass": "indicator",
-   "placementOrder": 38
+   "placementOrder": 38,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "LED4",
    "x": 15,
-   "y": 11.4,
+   "y": 9.75,
    "rot": 180,
    "role": "RX 绿色LED",
    "priorityClass": "indicator",
-   "placementOrder": 39
+   "placementOrder": 39,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "R3",
@@ -419,7 +498,9 @@
    "rot": 0,
    "role": "CC1 下拉5.1k",
    "priorityClass": "interface_pullup",
-   "placementOrder": 40
+   "placementOrder": 40,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "R4",
@@ -428,25 +509,31 @@
    "rot": 0,
    "role": "CC2 下拉5.1k",
    "priorityClass": "interface_pullup",
-   "placementOrder": 41
+   "placementOrder": 41,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "R10",
    "x": 51,
-   "y": 15.8,
+   "y": 12,
    "rot": 180,
    "role": "A4 上拉4.7k",
    "priorityClass": "interface_pullup",
-   "placementOrder": 42
+   "placementOrder": 42,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "R11",
    "x": 51.75,
-   "y": 13.5,
+   "y": 9.7,
    "rot": 180,
    "role": "A5 上拉4.7k",
    "priorityClass": "interface_pullup",
-   "placementOrder": 43
+   "placementOrder": 43,
+   "layer": 1,
+   "side": "top"
   },
   {
    "ref": "TP1",
@@ -455,7 +542,9 @@
    "rot": 0,
    "role": "TP +5V",
    "priorityClass": "testpoint",
-   "placementOrder": 44
+   "placementOrder": 44,
+   "layer": 2,
+   "side": "bottom"
   },
   {
    "ref": "TP2",
@@ -464,7 +553,9 @@
    "rot": 0,
    "role": "TP RESET",
    "priorityClass": "testpoint",
-   "placementOrder": 45
+   "placementOrder": 45,
+   "layer": 2,
+   "side": "bottom"
   },
   {
    "ref": "TP3",
@@ -473,7 +564,9 @@
    "rot": 0,
    "role": "TP +3V3",
    "priorityClass": "testpoint",
-   "placementOrder": 46
+   "placementOrder": 46,
+   "layer": 2,
+   "side": "bottom"
   },
   {
    "ref": "TP4",
@@ -482,7 +575,9 @@
    "rot": 0,
    "role": "TP D0",
    "priorityClass": "testpoint",
-   "placementOrder": 47
+   "placementOrder": 47,
+   "layer": 2,
+   "side": "bottom"
   },
   {
    "ref": "TP5",
@@ -491,7 +586,9 @@
    "rot": 0,
    "role": "TP GND",
    "priorityClass": "testpoint",
-   "placementOrder": 48
+   "placementOrder": 48,
+   "layer": 2,
+   "side": "bottom"
   },
   {
    "ref": "TP6",
@@ -500,7 +597,9 @@
    "rot": 0,
    "role": "TP D1",
    "priorityClass": "testpoint",
-   "placementOrder": 49
+   "placementOrder": 49,
+   "layer": 2,
+   "side": "bottom"
   }
  ],
  "placementMethod": {
@@ -598,12 +697,97 @@
  "workflow": {
   "silkCoDesign": {
    "stage": "placement",
-   "plan": "design/uno-r3-pcb/evidence/r2-candidate10-silk-plan.json",
+   "plan": "design/uno-r3-pcb/evidence/actual-final-silk-plan.json",
    "status": "placed",
-   "fontSizeMm": 1.0,
    "references": 49,
-   "functionalLabels": 42,
-   "note": "Top silk co-designed and placed with the placement; 91 labels (49 refs + 42 pin labels) checked against LQ01-LQ05."
+   "functionalLabels": 54,
+   "totalBoardStrings": 103,
+   "fontSizeMm": "refs 1.0; headers/button/USB 1.6; indicators 1.0; bottom TP user 1.0",
+   "note": "Final live-readback silk: 49 references (43 top + 6 top mirrored backside compensation for bottom TP), 48 top user labels (90deg), 6 bottom TP user labels (0deg). LQ15 PASS 0 errors; bottom TP user font 1.0mm to fit the 2.6mm strip."
+  },
+  "routingOrder": [
+   "CC1",
+   "USB_DP",
+   "USB_DN",
+   "CC2",
+   "VBUS_IN",
+   "D9",
+   "A1",
+   "CH_V3",
+   "A2",
+   "D8",
+   "D12",
+   "D1",
+   "D5",
+   "A0",
+   "TX_LED",
+   "D11",
+   "A3",
+   "A4",
+   "XTAL1",
+   "PWR_LED",
+   "D0",
+   "XTAL2",
+   "D10",
+   "VBUS_FUSED",
+   "D6",
+   "D4",
+   "RESET",
+   "RX_LED",
+   "A5",
+   "DTR",
+   "D3",
+   "AREF",
+   "D2",
+   "D7",
+   "D13",
+   "+5V",
+   "VIN",
+   "D13_LED",
+   "+3V3"
+  ],
+  "routingPriorityClass": {
+   "CC1": "critical_interface",
+   "USB_DP": "critical_interface",
+   "USB_DN": "critical_interface",
+   "CC2": "critical_interface",
+   "VBUS_IN": "critical_interface",
+   "D9": "standard",
+   "A1": "standard",
+   "CH_V3": "standard",
+   "A2": "standard",
+   "D8": "standard",
+   "D12": "standard",
+   "D1": "standard",
+   "D5": "standard",
+   "A0": "standard",
+   "TX_LED": "standard",
+   "D11": "standard",
+   "A3": "standard",
+   "A4": "standard",
+   "XTAL1": "standard",
+   "PWR_LED": "standard",
+   "D0": "standard",
+   "XTAL2": "standard",
+   "D10": "standard",
+   "VBUS_FUSED": "standard",
+   "D6": "standard",
+   "D4": "standard",
+   "RESET": "standard",
+   "RX_LED": "standard",
+   "A5": "standard",
+   "DTR": "standard",
+   "D3": "standard",
+   "AREF": "standard",
+   "D2": "standard",
+   "D7": "standard",
+   "D13": "standard",
+   "+5V": "standard",
+   "VIN": "standard",
+   "D13_LED": "standard",
+   "+3V3": "standard"
   }
- }
+ },
+ "finalRevision": "L-194: chamfer 6, SW1 moved to (51.5,29.4), U3 to (24,12), C12/C7 re-oriented vertical beside U3, C9 to (42,15.8), LED1-4 respaced, R10/R11 moved below J6, R8 shifted left 0.6; final silk 103 labels; 459 lines/102 vias/4 filled pours, native DRC0.",
+ "silkPlan": "design/uno-r3-pcb/evidence/actual-final-silk-plan.json"
 }

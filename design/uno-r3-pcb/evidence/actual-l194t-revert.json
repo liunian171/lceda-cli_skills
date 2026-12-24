@@ -1,0 +1,2 @@
+﻿
+{"ok":true,"value":{"stage":"done","ok":true,"restored":[{"net":"PWR_LED","layer":1,"x1":14.25,"y1":19.5,"x2":12.2,"y2":19,"w":0.2,"id":"8960b822fc8e1310"},{"net":"GND","layer":1,"x1":15.75,"y1":19.5,"x2":16.648,"y2":19.2,"w":0.3,"id":"20b8cec0041405db"},{"net":"D13_LED","layer":1,"x1":14,"y1":16.4,"x2":12.2,"y2":16.4,"w":0.2,"id":"cf7b86d58517f3b5"},{"net":"GND","layer":1,"x1":15.75,"y1":16.6,"x2":16.601,"y2":16.599,"w":0.3,"id":"b298814cac6c95e6"}],"deleted":true,"saved1":true,"saved2":true,"counts":{"lines":459,"vias":102}},"logs":[],"durationMs":34562}

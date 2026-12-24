@@ -144,7 +144,11 @@ def audit(geo, snap, plan, spec, fp_report):
         for ref,c in comps.items():
             for pad in c.get('pads',[]):
                 pl=int(pad.get('layer',1) or 1)
-                exposed = (sl==layer_top and pl in (1,12)) or (sl==layer_bottom and pl==12)
+                # Bottom SMD pads (layer 2) are solder-mask openings too; board
+                # silk on the bottom side must not print over them just as top
+                # silk must not print over layer-1 SMD pads. Through-hole pads
+                # (layer 12) are exposed on both sides.
+                exposed = (sl==layer_top and pl in (1,12)) or (sl==layer_bottom and pl in (2,12))
                 if exposed and bbox_distance(b,pad['bbox']) <= 1e-6:
                     err('LQ04_BOARD_SILK_TEXT_OVERLAPS_PAD', f"text '{s.get('text')}' layer {sl} ink overlaps {ref}.{pad.get('n')} pad", text=s.get('text'), layer=sl, padRef=ref, padPin=str(pad.get('n')), textBboxMm=[round(x,4) for x in b], padBboxMm=pad['bbox'])
     for i in range(len(sb)):
@@ -433,9 +437,13 @@ def audit(geo, snap, plan, spec, fp_report):
                 if point_bbox_distance((ax + (bx - ax) * t, ay + (by - ay) * t), box) <= wdt / 2.0 + 1e-6: return True
             return False
         for s0 in strings:
-            if s0.get("layer") != layer_top: continue
+            if s0.get("layer") not in (layer_top, layer_bottom): continue
             b = text_bbox(s0)
             for seg in fsegs:
+                # Footprint strokes carry their actual side; only ink on the
+                # same side can collide with the board-level string.
+                if seg.get("layer", layer_top) != s0.get("layer"):
+                    continue
                 a, c2 = seg.get("a") or [0, 0], seg.get("b") or [0, 0]
                 if _seg_bbox_hit(float(a[0]), float(a[1]), float(c2[0]), float(c2[1]), float(seg.get("w", 0.2) or 0.2), b):
                     err("LQ15_SILK_TEXT_OVERLAPS_FOOTPRINT_SILK", f"board silk '{s0.get('text')}' ink overlaps footprint silk stroke of {seg.get('ref')}", text=s0.get("text"), ref=seg.get("ref"), prim=seg.get("prim"))
@@ -476,16 +484,22 @@ def audit(geo, snap, plan, spec, fp_report):
                 dx = abs(bc[0] - cc[0]); dy = abs(bc[1] - cc[1]); dy_mir = abs((H - bc[1]) - cc[1])
                 if dx > rtol + 1e-9 or (dy > rtol + 1e-9 and dy_mir > rtol + 1e-9):
                     err("LQ15_REFERENCE_BACKSIDE_NOT_AT_COMPONENT", f"{ref} backside reference is not at the corresponding component position (dx={dx:.3f}, dy={dy:.3f})", ref=ref, dxMm=round(dx, 4), dyMm=round(dy, 4), toleranceMm=rtol)
-        # user-facing silk: every listed string present on the use side, same direction, class font size, aligned/centered to target pad/component.
+        # user-facing silk: every listed string present on its use side,
+        # same direction per class/side, class font size, aligned/centered to
+        # target pad/component.  A class may override side / directionDeg /
+        # fontSizeMm, and one entry may override those again.  This supports a
+        # bottom-mounted user-facing group (e.g. backside test-point labels)
+        # without weakening the uniform-style rule for the top-side groups.
         if user_cfg:
             utol = float(user_cfg.get("alignmentTolMm", al_tol))
-            use_side = user_cfg.get("side", "top")
-            use_layer = layer_top if use_side == "top" else layer_bottom
-            dir_deg = float(user_cfg.get("directionDeg", 0) or 0) % 360
             classes = user_cfg.get("classes") or {}
             entries = user_cfg.get("entries") or []
             for it in entries:
                 ref = it.get("ref"); text = it.get("text"); cls = it.get("cls"); pin = it.get("pin")
+                cls_cfg = classes.get(cls) or {}
+                use_side = it.get("side", cls_cfg.get("side", user_cfg.get("side", "top")))
+                use_layer = layer_top if use_side == "top" else layer_bottom
+                dir_deg = float(it.get("directionDeg", cls_cfg.get("directionDeg", user_cfg.get("directionDeg", 0))) or 0) % 360
                 c = comps.get(ref, {})
                 target = None
                 if pin is not None:
@@ -510,7 +524,7 @@ def audit(geo, snap, plan, spec, fp_report):
                 rot = float(s0.get("rotation", 0) or 0) % 360
                 if abs(((rot - dir_deg + 180) % 360) - 180) > 0.5:
                     err("LQ15_USER_SILK_DIRECTION_INCONSISTENT", f"user silk {ref} '{text}' rotation {rot} differs from uniform user-silk direction {dir_deg}", ref=ref, text=text, rotationDeg=rot, expectedDeg=dir_deg)
-                exp_fs = (classes.get(cls) or {}).get("fontSizeMm")
+                exp_fs = it.get("fontSizeMm", cls_cfg.get("fontSizeMm"))
                 if exp_fs is not None and abs(float(s0.get("fontSize", 0) or 0) - float(exp_fs)) > 0.051:
                     err("LQ15_USER_SILK_FONT_SIZE_MISMATCH", f"user silk {ref} '{text}' font {s0.get('fontSize')}mm != class {cls} expected {exp_fs}mm", ref=ref, text=text, cls=cls, fontSizeMm=s0.get("fontSize"), expectedMm=float(exp_fs))
             # every interaction component must be listed and covered by at least one user-facing silk entry.
@@ -522,20 +536,97 @@ def audit(geo, snap, plan, spec, fp_report):
             covered = {e.get("ref") for e in entries if e.get("ref") in listed}
             for ref in sorted(covered):
                 if ref not in listed: err("LQ15_USER_SILK_REF_NOT_DECLARED_INTERACTION", f"user silk entry ref {ref} is not listed in silk.interactionComponents", ref=ref)
-        # every board-level top string must be classified as a component reference or a declared user-silk entry.
+        # every board-level string on either side must be classified as a
+        # component reference or a declared user-silk entry.
         if sc:
             utexts = {e.get("text") for e in ((user_cfg.get("entries") or []) if user_cfg else [])}
             for s0 in strings:
-                if s0.get("layer") != layer_top: continue
+                if s0.get("layer") not in (layer_top, layer_bottom): continue
                 t = str(s0.get("text", ""))
                 if t in comps or t in utexts: continue
                 err("LQ15_SILK_STRING_UNCLASSIFIED", f"board silk string '{t}' is neither a component reference nor a declared user-facing silk entry", text=t)
 
+    # 16: board-level silk must stay on the board and off exposed holes/vias.
+    # 17: optional strict clearance against component pin-hull bodies.  Body
+    # and via checks default to WARNING because some EDA projects deliberately
+    # allow via-tented silk or centered designators inside an IC outline; set
+    # silk.clearance.forbidViaOverlap / forbidComponentBodyOverlap = true to
+    # promote them to hard errors.  Board-outside / NPTH overlap are always
+    # hard errors, and minBoardMarginMm is opt-in via spec.
+    clearance = silk_cfg.get("clearance") or {}
+    forbid_via = bool(clearance.get("forbidViaOverlap", False))
+    forbid_body = bool(clearance.get("forbidComponentBodyOverlap", False))
+    min_board_margin = float(clearance.get("minBoardMarginMm", 0.0) or 0.0)
+    vias_geo = geo.get("vias", []) or []
+    npth_holes = snap.get("holes", []) or []
+    for s0 in strings:
+        layer = s0.get("layer")
+        if layer not in (layer_top, layer_bottom):
+            continue
+        bb = text_bbox(s0)
+        if W > 0 and H > 0:
+            if bb[0] < 0 or bb[1] < 0 or bb[2] > W or bb[3] > H:
+                err("LQ16_BOARD_SILK_OUTSIDE_BOARD",
+                    f"board silk '{s0.get('text')}' ink bbox {[round(x,3) for x in bb]} is outside board {W}x{H}mm",
+                    text=s0.get("text"), layer=layer, bboxMm=[round(x, 4) for x in bb])
+            elif min_board_margin > 0:
+                edge = min(bb[0], bb[1], W - bb[2], H - bb[3])
+                if edge < min_board_margin - 1e-9:
+                    err("LQ16_BOARD_SILK_TOO_CLOSE_TO_BOARD_EDGE",
+                        f"board silk '{s0.get('text')}' edge margin {edge:.3f}mm < project min {min_board_margin}mm",
+                        text=s0.get("text"), layer=layer, edgeMarginMm=round(edge, 4), minMm=min_board_margin)
+        for h in npth_holes:
+            hx, hy = float(h.get("x", 0)), float(h.get("y", 0))
+            hr = float(h.get("diameter", 0) or h.get("size", 0)) / 2.0
+            if hr <= 0:
+                continue
+            dx = max(bb[0] - hx, 0.0, hx - bb[2])
+            dy = max(bb[1] - hy, 0.0, hy - bb[3])
+            if math.hypot(dx, dy) <= hr + 1e-9:
+                err("LQ16_BOARD_SILK_OVER_NPTH_HOLE",
+                    f"board silk '{s0.get('text')}' ink overlaps NPTH hole {h.get('id', '')} at ({hx:.3f},{hy:.3f}) r={hr:.3f}mm",
+                    text=s0.get("text"), layer=layer, hole=h.get("id"), holeMm=[hx, hy], radiusMm=hr)
+        for v in vias_geo:
+            vx, vy = float(v.get("x", 0)), float(v.get("y", 0))
+            vr = float(v.get("dia", v.get("diameter", 0.6)) or 0.6) / 2.0
+            dx = max(bb[0] - vx, 0.0, vx - bb[2])
+            dy = max(bb[1] - vy, 0.0, vy - bb[3])
+            if math.hypot(dx, dy) <= vr + 1e-9:
+                msg = (f"board silk '{s0.get('text')}' ink overlaps via {v.get('net', '')} at "
+                       f"({vx:.3f},{vy:.3f}) dia {vr * 2:.3f}mm")
+                if forbid_via:
+                    err("LQ16_BOARD_SILK_OVER_VIA", msg, text=s0.get("text"), layer=layer,
+                        net=v.get("net"), viaMm=[vx, vy], diaMm=round(vr * 2, 4))
+                else:
+                    warn("LQ16_BOARD_SILK_OVER_VIA", msg + " (advisory; tenting/strict policy OPEN)",
+                         text=s0.get("text"), layer=layer, net=v.get("net"), viaMm=[vx, vy], diaMm=round(vr * 2, 4))
+    for s0 in strings:
+        layer = s0.get("layer")
+        if layer not in (layer_top, layer_bottom):
+            continue
+        bb = text_bbox(s0)
+        for ref, c in comps.items():
+            if (layer_top if int(c.get("layer", 1) or 1) == 1 else layer_bottom) != layer:
+                continue
+            env = comp_env(c)
+            if env and bbox_distance(bb, env) <= 1e-9:
+                msg = (f"board silk '{s0.get('text')}' ink bbox overlaps pin-hull/body envelope of {ref} "
+                       f"{[round(x, 2) for x in env]} (text bbox {[round(x, 2) for x in bb]})")
+                if forbid_body:
+                    err("LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY", msg, text=s0.get("text"), ref=ref,
+                        layer=layer, textBboxMm=[round(x, 4) for x in bb], bodyHullMm=[round(x, 4) for x in env])
+                else:
+                    warn("LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY", msg + " (advisory; pin-hull proxy)",
+                         text=s0.get("text"), ref=ref, layer=layer,
+                         textBboxMm=[round(x, 4) for x in bb], bodyHullMm=[round(x, 4) for x in env])
+
     from collections import Counter
     codes = Counter(e["code"] for e in errors)
+    warn_codes = Counter(w["code"] for w in warnings)
     result = {
         "schema": SCHEMA, "ok": not errors, "verdict": "PASS" if not errors else "FAIL",
-        "counts": {"errors": len(errors), "warnings": len(warnings), "infos": len(infos), "errors_by_code": dict(sorted(codes.items()))},
+        "counts": {"errors": len(errors), "warnings": len(warnings), "infos": len(infos),
+                   "errors_by_code": dict(sorted(codes.items())), "warnings_by_code": dict(sorted(warn_codes.items()))},
         "errors": errors, "warnings": warnings, "infos": infos,
         "rules": {"minSilkFontMm": min_silk, "refMaxDistanceMm": ref_max, "functionalLabelMaxDistanceMm": label_max},
         "scope": "offline layout/silk usability gate; not a replacement for native DRC, 3D, thermal, DFM or actual 1:1 print check",

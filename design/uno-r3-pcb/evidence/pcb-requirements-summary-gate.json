@@ -1,0 +1,25 @@
+{
+  "schema": "lceda-pre-design-requirements-gate/v1",
+  "ok": true,
+  "stage": "pcb",
+  "file": "design\\uno-r3-pcb\\pcb-requirements-summary.md",
+  "project": "Arduino UNO R3 minimal system board",
+  "version": 2,
+  "date": "2026-12-24",
+  "status": "confirmed",
+  "confirmed_by": "用户（2026-12-24 对话）",
+  "checkedSections": [
+    "上游冻结输入",
+    "功能、使用场景与产品形态",
+    "机械、板框、安装孔与接口位置",
+    "层叠、工艺、装配面与阻抗",
+    "电源、保护、热与载流边界",
+    "关键信号、EMC 与布线路由优先级",
+    "布局对齐、GND via、丝印与位号要求",
+    "交付、验收与 waiver 政策",
+    "未决问题、风险与用户确认"
+  ],
+  "errors": [],
+  "warnings": [],
+  "scope": "pre-write process gate: document structure + explicit user confirmation only; not a proof of technical correctness"
+}

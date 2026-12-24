@@ -1,6 +1,17 @@
-# UNO R3 最小系统板 · PCB 最终状态（2026-12-23 L-171）
+# UNO R3 最小系统板 · PCB 进度记录（当前以 L-193 为准）
 
- ## L-187 当前 PCB 记录（2026-12-24 最终候选10）
+## L-193 当前进度（2026-12-24 17:57）
+
+- **实际工程文件最后写入时间 15:50:53**（`pcb/PCB1.epcb2` 与 `.eprj3`）；15:56 可见会话 `b5a0af8c…` 曾 alive；**17:57 `lceda-pro session list` 返回空，尝试 invoke 该会话得到 `SESSION_NOT_FOUND`**。即 EDA 会话已结束/应用已关，当前不能活读；需重新打开实际工程后才能继续验证或修改。
+- **按 15:51 最后证据的状态**：实际工程 native DRC `passed 0`（`_tmp/actual-after-widen-drc.json`）；**445 线 / 97 孔 / 4 铺铜 / 49 件**；TP1–TP6 已移到 Bottom 并电气重连（`_tmp/44…47` 脚本、`actual-tp-widen.json` lines=445）；+5V 重连线宽 0.4mm、+3V3 0.3mm；更早已完成 J3 与 J2 同排、A5 绕行（candidate11）。
+- **当前硬失败（15:47–15:48 证据，15:50 后未复跑）**：geometry audit → 6 个 `ROUTE_SHARP_LINE_CORNER`：D1 (47.2,2.8) 66.04°、D0 (38.0,2.8) 66.04°、RESET (28.8,2.8) 66.04°、+5V (27.0,2.8) 51.34°、A5 (34.6,34.0)/(36.4,34.0) 各 90°。policy audit 15:48 尚报 2 个 `ROUTE_TRACK_WIDTH_BELOW_MIN`（+5V 0.2<0.4、+3V3 0.2<0.3），15:50 已改宽且 DRC0，但**尚无改后 policy/geometry/release gate 的新审计证据**。
+- **尚未完成**：6 角倒角；SW1 挪开 J6；C7/C9/LED2 外部位号；U3(LDO) 移约 (24,12) 并重布 +3V3/+5V/GND；TP 背面用户丝印；完整 LQ15 103 条丝印重排；最终 release gate；README/brief 等收尾同步。
+- **唯一下一步**：重新打开实际工程 → 读 `handoff-2026-12-24.md` → 只倒角这 6 个角 → 重导 geometry/audit/DRC/铺铜 → 更新 handoff。**candidate10 的旧 release PASS 已作废，不能再说当前可发布。**
+- 证据：`_tmp/actual-after-widen-drc.json`、`actual-tp-widen.json`、`actual-tp-geometry-audit.json`、`actual-tp-policy.json`、`pcb-requirements-summary.md`、本目录 `handoff-2026-12-24.md`。
+
+## 历史记录（已作废）
+
+### L-187 candidate10（被 L-190–L-193 取代；旧 PASS 不再代表当前）
 - **实际工程现为 r2 紧凑四层候选10：原生 DRC passed0，统一 release gate PASS / releaseReady=true（failedChecks=[]；policy/geometry/viaPlacement/referenceSilk/padAxisAdvisory/layoutQualityChecks 六项全 ok）。** 可见会话 `928429ca-8648-48f4-816a-0c5bfd4a3670`。
 - 实测：58×42mm、4层 Top/Bottom/Inner1/Inner2、49件、**442条线**（319原线经123个直角45°切角）、**91个过孔**（29个GND via，其中4个0.5/0.3 via-in-pad）、4块GND solid铺铜、**91条Top丝印字符串**（49位号+42接口逐脚标签，font 1.0mm）。
 - 45°切角：`r2-candidate9-chamfer-plan.json`，CAP=0.25mm；202条原线端点内缩、新增123条对角线，几何审计 `r2-candidate10-geometry-audit.json` → 0 error。

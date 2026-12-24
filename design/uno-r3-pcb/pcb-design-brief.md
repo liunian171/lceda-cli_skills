@@ -1,5 +1,7 @@
 # UNO R3 最小系统板 · PCB Design Brief（项目工作版 v0.1）
 
+> **2026-12-24 17:57 进度提示**：本文件是早期设计 brief，D-02“只用副本/原件不写”、D-03“顶面单面装配”等已被后续用户指令覆盖（直接在可见实际工程改；TP1–TP6 移 Bottom；SW1/U3/位号/丝印整改）。当前真实进度以 [`README.md`](README.md) 的 **L-193** 与 [`handoff-2026-12-24.md`](handoff-2026-12-24.md) 为准；本文件其余内容尚未逐条重写，不能当现状。
+
 > 日期 2026-12-23 · 记录者：AI 执行/审查 · L-170 工作副本 `design/uno-r3-pcb/workcopy/UNO-R3-PCB`（`a5ddf979…`）；**L-171 经用户明确要求已写回实际工程 `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`（`06510fed…`）并重开验证**；四页原理图 DRC0/40网177连接/49器件。
 >
 > **执行后状态更新（2026-12-23 L-170，最终）**：已补齐45°切角（126硬角→0 error；448线/87过孔/0弧）与102条丝印（Top47功能字+Bottom55含49/49位号索引）；重新铺铜/关闭重开，原生DRC passed0，routing-policy v0.3 PASS，统一release gate带snapshot PASS、releaseReady=true、无hard failure（viaPlacement18/referenceSilk49轴对齐为advisory warnings）。丝印非制造级1:1/DFM最终确认，Gerber/钻孔/BOM/坐标/3D/热/载流/阻抗/EMC等仍OPEN，不能投板。详见 `README.md`。**L-171**：实际工程活API回读与副本 final 逐对象相等，实际 `actual-project-drc.json` passed0、`actual-project-release-gate.json` PASS/releaseReady=true五项全ok；写前备份`design/backups/uno-r3-actual-original-before-writeback/`，原理图13个sch文件哈希未变。

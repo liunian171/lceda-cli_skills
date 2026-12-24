@@ -2,8 +2,7 @@ schema: lceda-pcb-routing-policy-v1
 version: 4
 name: uno-r3-pcb-4l-v0.4
 scope: project
-description: UNO R3 minimal system board, 4-layer (Top/Bottom/Inner1/Inner2), top-only; r2 compact 58x42mm layout; r2 copy DRC0 after GND via-in-pad + 4-layer GND pours. Offline gate only; thermal/impedance/EMC/DFM/fab
-  process OPEN.
+description: UNO R3 minimal system board, 4-layer (Top/Bottom/Inner1/Inner2), top-only; r2 compact 58x42mm layout; r2 copy DRC0 after GND via-in-pad + 4-layer GND pours. Offline gate only; thermal/impedance/EMC/DFM/fab process OPEN.
 defaults:
   bend:
     radius_ratio_min: 2
@@ -19,8 +18,8 @@ classes:
     - 15
     - 16
     min_track_width_mm: 0.4
-    notes: USB VBUS/VIN/protected inputs. Design uses 0.4mm (15.75mil) on 1oz external copper; IPC-2221 external ΔT10°C estimate ~1A > PTC hold 0.5A, internal short bottom section more conservative; calculation
-      EST, thermal/voltage-drop not bench verified.
+    notes: USB VBUS/VIN/protected inputs. Design uses 0.4mm (15.75mil) on 1oz external copper; IPC-2221 external ΔT10°C estimate ~1A > PTC hold 0.5A, internal short bottom section more conservative; calculation EST, thermal/voltage-drop not bench
+      verified.
   power_rail:
     role: power_rail
     layers:
@@ -195,8 +194,7 @@ nets:
 via_in_pad:
   default: restricted
   allow_filled: false
-  evidence: 'OPEN process risk: 4 enclosed GND pads use 0.5/0.3 via-in-pad; board house resin-filled/plugged via capability and SMT plan not yet confirmed. This offline decision accepts only these named
-    pads for electrical closure; it is not filled/plugged process approval.'
+  evidence: 'OPEN: TP1-TP6 moved to bottom by user directive; 0.5/0.3 via-in-pad at testpoint pads; resin fill/plug capability not yet confirmed.'
   allowed:
   - ref: U1
     pad: '5'
@@ -214,6 +212,30 @@ via_in_pad:
     pad: '2'
     net: GND
     reason: USB protection pad enclosed by USB_DP/USB_DN and VBUS_IN; no route
+  - ref: TP1
+    pad: '1'
+    net: +5V
+    reason: 用户2026-12-24指令TP1-6移背面；测试点盘中心via重连，fills/plugged OPEN
+  - ref: TP2
+    pad: '1'
+    net: RESET
+    reason: 用户2026-12-24指令TP1-6移背面；测试点盘中心via重连，fills/plugged OPEN
+  - ref: TP3
+    pad: '1'
+    net: +3V3
+    reason: 用户2026-12-24指令TP1-6移背面；测试点盘中心via重连，fills/plugged OPEN
+  - ref: TP4
+    pad: '1'
+    net: D0
+    reason: 用户2026-12-24指令TP1-6移背面；测试点盘中心via重连，fills/plugged OPEN
+  - ref: TP5
+    pad: '1'
+    net: GND
+    reason: 用户2026-12-24指令TP1-6移背面；测试点盘中心via重连，fills/plugged OPEN
+  - ref: TP6
+    pad: '1'
+    net: D1
+    reason: 用户2026-12-24指令TP1-6移背面；测试点盘中心via重连，fills/plugged OPEN
 via_integrity:
   coincident_tolerance_mm: 0.005
   min_hole_to_hole_mm: 0.3
@@ -229,10 +251,11 @@ length_tuning:
     note: USB_DP 34.0mm, USB_DN 42.4mm, skew 8.4mm. FS 12Mbit/s, no controlled-impedance/timing requirement recorded; tolerance set to 10mm as FS design preference only (not USB impedance/eye/EMC signoff).
 assembly:
   require_recorded_plan: true
-  plan: top_only
+  plan: top_and_bottom
   allowed_sides:
   - top
-  note: All 49 imported parts stay Top; no bottom SMD.
+  - bottom
+  note: TP1-TP6 moved to bottom per user 2026-12-24; others top.
 ground:
   net: GND
   min_vias: 10
@@ -252,6 +275,7 @@ test_points:
   - D1
   layers:
   - 1
+  - 2
   require_accessible: true
   note: TP1..TP6 single pads; probe access and coverage require manual review.
 signoff:

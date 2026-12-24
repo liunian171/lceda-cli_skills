@@ -193,3 +193,10 @@ python -m unittest discover -s tests -p "test_*.py"
 ### L-183 布局/丝印/优先级断言（用户2026-12-24要求）
 - 通用断言入口 `pcb-layout-quality-audit.py`，已全部接入 release gate 的 `layoutQualityChecks`：LQ08 元件对齐组（任意 refs/axis/tol，铜焊盘包络中心）、LQ10 螺丝孔到相邻两边等距、LQ11 同 pin 数排针排母同轴、LQ12 摆放 placementOrder/priorityClass 不逆序、LQ14 routingOrder/routingPriorityClass 类别按序单调（类别非法/重复顺序即 FAIL）且 criticalNets 必须早于非关键网、LQ13 丝印与元件布置同阶段（workflow.silkCoDesignRequired + plan.workflow.silkCoDesign.stage/plan 引用）。
 - 丝印必须在布置阶段一起设计并过 LQ01–LQ05；不得布线后才补。具体映射/错误码见 `docs/pcb-layout-quality-assertions.md` §6。
+
+
+### L-194 通用断言与脚本沉淀（2026-12-24/25）
+- **LQ16 板级丝印几何净空** 已并入通用 `scripts/audit/pcb-layout-quality-audit.py`：出板 `LQ16_BOARD_SILK_OUTSIDE_BOARD`、NPTH 重叠 `LQ16_BOARD_SILK_OVER_NPTH_HOLE`、opt-in 板边距 `LQ16_BOARD_SILK_TOO_CLOSE_TO_BOARD_EDGE`（UNO 0.10mm）为硬 ERROR；过孔 `LQ16_BOARD_SILK_OVER_VIA` 与同面器件 pin-hull/本体 `LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY` 默认 WARNING，spec `silk.clearance.forbidViaOverlap/forbidComponentBodyOverlap: true` 可升 ERROR。UNO 现状为 0 ERROR +29 advisory（已由用户确认“当前可以”），新项目应优先 strict。仍不替代真实3D/1:1/DFM。
+- **LQ15 user 分组覆盖**：class/entry 支持 `side/directionDeg/fontSizeMm`；Bottom TP用户组可1.0mm横排，Top组保持90°，TP位号在 `backsideAllowedRefs` 具名做Top镜像补偿。Bottom SMD层2参与LQ04。`pcb-footprint-silk-audit.py` 用 `actual_silk_layer/pad_exposed_on_side` 将库内嵌layerId3映射真实Top3/Bottom4并同面比较。
+- **共享任意角倒角规划器**：`scripts/fix/pcb-route-chamfer-plan.py <geometry> <geometry-audit> <out-plan> [cap_mm]`（schema `pcb-route-chamfer-plan/v1`），支持90°/锐角、纯离线生成 replaced+added 计划；apply后必须重跑 geometry/DRC/re-pour。UNO `60-chamfer-plan.py` 已改为薄包装。旧 `24-chamfer-geometry.py` 的90°硬编码不再是通用入口。
+- **工具缺口保持诚实**：本轮 `plan_silk_l194.py` 仍是带UNO手工槽位约束的项目脚本，不是通用自动排版器；§12其余制造/仿真/3D/导出缺口仍OPEN。测试：`test_pcb_route_chamfer_plan.py`、`test_pcb_footprint_silk_side.py`、`test_pcb_silk_assertions.py`（新增LQ16正反例）。

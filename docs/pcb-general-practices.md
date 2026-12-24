@@ -278,3 +278,10 @@
 ## 15. L-183 对齐/等距孔/排针/优先级/丝印同阶段门禁
 - 通用断言已接入 `pcb-layout-quality-audit.py` 与 release gate：元件对齐 LQ08、孔到相邻两边等距 LQ10、同pin数排针排母同轴 LQ11、placementOrder/priorityClass LQ12、routingOrder/routingPriorityClass 类别单调 + criticalNets 先于非关键网 LQ14（含类别非法/顺序重复门禁）、丝印与布置同阶段 LQ13；说明见 `docs/pcb-layout-quality-assertions.md` §6。
 - 丝印/焊盘/文字 bbox 等 LQ01–LQ05 在摆放门禁即判，不允许布线后补。
+
+
+## 16. L-194 收口新增的通用断言与共享工具（2026-12-24）
+- **LQ16 板级丝印几何净空**（`pcb-layout-quality-audit.py`）：硬判出板 / NPTH 孔 / opt-in 板边距；过孔与同面器件 pin-hull 重叠默认 WARNING，可由 `silk.clearance.forbidViaOverlap` / `forbidComponentBodyOverlap` 升为 ERROR。UNO spec 已显式配置 min margin0.10mm、via/body advisory；当前 PASS 0error +29 advisory（用户已确认现状可用）。新项目应优先 strict true。
+- **共享任意角倒角规划器**：`scripts/fix/pcb-route-chamfer-plan.py <geometry> <geometry-audit> <out-plan> [cap_mm]`；支持 90°/锐角，按 `ROUTE_SHARP_LINE_CORNER` detail 的 ids/坐标 cut=min(cap,0.45*len)，输出 `pcb-route-chamfer-plan/v1`（replaced/added/corners）。UNO `design/uno-r3-pcb/scripts/60-chamfer-plan.py` 已改为薄包装；旧硬编码 `24-chamfer-geometry.py` 不再作为通用入口。
+- **封装丝印分层 helper**（`pcb-footprint-silk-audit.py`）：`actual_silk_layer(component)`、`pad_exposed_on_side(pad_layer,silk_layer)`；已由 `tests/test_pcb_footprint_silk_side.py` 锁定 Top3/Bottom4 与 TH 同面规则。
+- **仍非通用自动机**：`design/_tmp/plan_silk_l194.py` 是本轮带 UNO 手工槽位约束的丝印规划脚本，未提升为通用自动排版器；通用的是其审计端 LQ15/LQ16 与本项目布局策略。真实 3D/1:1/DFM/热/载流/阻抗/制造包仍需专项签核（§12 其余项保持 OPEN）。

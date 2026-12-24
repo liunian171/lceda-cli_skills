@@ -2109,3 +2109,21 @@ DM/DP(300/310) 与电源列(340..370) 被塞进同一桶 → 误报 `gaps=[10,30
 - `pcb-footprint-silk-audit.py`信息型输出不会让gate失败；必须由`pcb-layout-quality-audit.py`消费并ERROR，且release gate要求`--layout-spec --placement-plan --pcb-file`。
 - 不能用Bottom ref表或0.65–0.8mm字蒙混referenceSilk min0.45；默认用户字高≥1.0、同面ref距本体≤3mm、每接口逐脚top标签近pad≤3mm、STRING墨迹bbox↔pad/文字。
 - 布局spec还需板目标/对称/对齐组/等边孔距/GND每pad独立via/placementOrder+priorityClass；旧UNO板FAIL279 errors是实测反例。
+
+
+### P197 · UNO R3 L-194：板级丝印/封装丝印审计与重布线收口实测坑
+- `pcb_PrimitiveString.getState_X/getState_Y/getState_FontSize/getState_LineWidth` 返回的是 **mil/raw 单位**；导出 mm 乘0.0254，写入 raw 乘39.37。不要在同一个脚本里把 getState 结果再乘39.37（会把26.1mm读成40455mm）。
+- `pcb_PrimitiveString.create(layer,xMil,yMil,text,'default',fontSizeMil,lineWidthRaw,5,rotation,false,0,false,false)`：rotation为参数9；Top user rot90可读回90；Bottom层4用mirror=false读到正确镜像。写入后必须用独立只读导出器回读，不能以创建脚本的错误单位换算判断。
+- `pcb-snapshot-probe.js`/`getAllPinsByPrimitiveId().pad` 单位：RECT=[type,宽mil,高mil]；ELLIPSE=[type,宽mm,高mil]；OVAL在本版为mil/mil（U1.4 OVAL[17.7,65]→0.4496×1.651mm）。一刀切把OVAL当mm会得到17.7mm假pad bbox并误报via-in-pad/间距。
+- 封装库内嵌 FOOTPRINT 的 POLY 总存 layerId=3；实际元件在Bottom（raw COMPONENT.layerId=2）时其库丝印属于Bottom4。审计/落丝印前必须把库丝印映射实际面；否则Bottom TP1/T2的库丝印会被误当Top，阻碍J4下排用户标签候选且错误比较跨面焊盘。L-194已修 `pcb-footprint-silk-audit.py` 输出 `silkSegments[].layer`、按同面比pad/silk；LQ15按 `seg.layer==string.layer`。
+- LQ15 user允许class/entry级 `side`、`directionDeg`、`fontSizeMm`覆盖后，Bottom TP user可font1.0 rot0，而Top排针仍1.6 rot90；Bottom SMD pad层2必须参与LQ04暴露焊盘（原先仅Top layer1+TH12，Bottom字符串可压Bottom SMD pad漏检）。
+- 移动/删线后EDA会自动在节点处拆线成新ID：`pcb_PrimitiveLine.delete(ids)` 返回true不代表列表长度简单±N；删除旧ID后新线可能自动拆成多段、旧ID从getAll消失。验收必须以最新导出geometry+geometry audit/DRC为准，不要用旧ID继续改。
+- 重布斜线/折线后除DRC还必须重跑低层geometry audit：任何新90°/锐角会产生 `ROUTE_SHARP_LINE_CORNER`；>3.5mm任意非正交段会 `ROUTE_LONG_NON_ORTHOGONAL`。任意角倒角可用 `design/uno-r3-pcb/scripts/60-chamfer-plan.py <geo> <audit> <plan> [cap]` 生成；短段 cut=min(cap,0.45*len)，不能硬拒51°/66°。
+- 连接新布线高度/间距紧时：先查overlap（焊盘/器件hull/其他网络走线/过孔/通孔），别只查via中心；LQ15的静态文本模型允许via重叠但实际丝印尽量避让；轻微丝印槽位不足优先用精确坐标（如D13 y14.734、LED2 ref y18.047）或调整局部无源器件，不要放宽LQ gate。
+- EDA会话可能意外关闭：`session list`确认closed后重新 `lceda-pro open --path <实际工程> --no-headless`，用返回新sessionId，不要重放旧id。写入中及时save；最终以重新opened会话再读DRC/字符串/文件mtime为准。
+
+
+### P198 · L-195 通用化补记：LQ16 / 任意角倒角规划 / 封装丝印分层
+- 丝印审计不能只看焊盘/封装丝印：`LQ16`新增出板、NPTH圆、opt-in板边距硬判；过孔圆与同面器件pin-hull检测因盖油/IC居中位号等项目取舍，默认WARNING，spec `silk.clearance.forbidViaOverlap/forbidComponentBodyOverlap:true` 升硬ERROR。UNO当前0ERR+29WARN仍PASS；不要把“PASS”说成strict零净空风险。
+- 任意角倒角用共享 `scripts/fix/pcb-route-chamfer-plan.py`（旧项目内90° `24-chamfer-geometry.py`弃用）；`plan_chamfer`纯函数可测试。规划只离线输出replaced/added，不直接改EDA；应用后必须重跑geometry/DRC/re-pour。
+- 封装库丝印layerId3→实际Top3/Bottom4映射已抽 `actual_silk_layer`；焊盘同面暴露 `pad_exposed_on_side`；随改随测，避免后续再次把Bottom TP库丝印误堵Top标签。

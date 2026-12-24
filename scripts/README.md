@@ -962,3 +962,10 @@ E46 证据/规则：`rules/pcb-placement-rules.{yaml,json}`、`schemas/pcb-place
 - `scripts/audit/pcb-layout-quality-audit.py --geometry ... --snapshot ... --plan ... --spec ... [--footprint-silk-report ...] --out ...`：FAIL非零。`LQ01..LQ12`覆盖12类问题；旧UNO板实际 `layout-quality-old-fail.json` 279 errors。
 - `scripts/audit/pcb-release-gate.py` 新增 `--layout-spec --placement-plan --pcb-file [--footprint-silk-report]`；full PASS需 snapshot+layoutQualityChecks都执行且ok。缺layout spec硬FAIL `layoutQualityChecks`；`--allow-partial`仅PARTIAL/releaseReady=false。
 - `tests/test_pcb_layout_quality_audit.py` 14项（baseline PASS+12类问题+text bbox）；`tests/test_pcb_release_gate.py` 5项。规范/根因映射：`docs/pcb-layout-quality-assertions.md`。
+
+
+### L-194 通用化新增（2026-12-24）
+- `scripts/fix/pcb-route-chamfer-plan.py <geometry.json> <geometry-audit.json> <out-plan.json> [cap_mm]`：**共享任意角倒角规划器**（schema `pcb-route-chamfer-plan/v1`），读取 geometry audit 的 `ROUTE_SHARP_LINE_CORNER`，支持90°/锐角，输出 replaced（短化原线）与 added（同net/layer/width对角段）；离线不改板，apply后必须重跑 geometry/DRC/铺铜。项目薄包装 `design/uno-r3-pcb/scripts/60-chamfer-plan.py`；测试 `tests/test_pcb_route_chamfer_plan.py`。
+- `scripts/audit/pcb-layout-quality-audit.py`：新增 **LQ16** 板级丝印净空：出板/NPTH/opt-in板边距为硬判；过孔与同面器件 pin-hull 默认 WARNING，可经 spec `silk.clearance.forbidViaOverlap/forbidComponentBodyOverlap` 升为 ERROR；测试在 `tests/test_pcb_silk_assertions.py`。
+- `scripts/audit/pcb-footprint-silk-audit.py`：新增 `actual_silk_layer(component)` / `pad_exposed_on_side(pad_layer,silk_layer)` 通用 helper（库丝印按实际元件面映射Top3/Bottom4，同面焊盘+TH可见）；测试 `tests/test_pcb_footprint_silk_side.py`。
+- 仍项目专用的：`design/_tmp/plan_silk_l194.py`（带UNO槽位约束的丝印规划），未提升为通用自动排版器。

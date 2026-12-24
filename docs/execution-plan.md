@@ -773,3 +773,17 @@ const drc = await eda.sch_Drc.check(true, false, true); // 参数顺序千万别
 ## L-172 · 用户12项PCB布局/丝印反馈断言化（2026-12-23）
 - 已完成：通用layout-quality audit+UNO spec+14测试；release gate增加layoutQualityChecks硬项；旧板FAIL279 errors、releaseReady=false，旧PASS作废。
 - 未完成：旧实际板仍68.58×53.34、未重排/重布/重做丝印；下一步按58×42、等边孔、USB居中、默认字号、同面近位号、逐脚J6、GND独立via等重做并复验。
+
+
+## L-194 · UNO R3 实际 PCB 剩余整改全部收口（2026-12-24，已完成离线验收）
+- **范围**：实际工程 `D:\666WorkSpace\LCEDA_WorkSpace\Arduino UNO R3 最小系统板 · 原理图`（`06510fed…`），按用户已批准的 TP→Bottom/SW1挪开J6/C7/C9/LED2位号外部/U3约(24,12)重布/直接改实际工程，以及本轮“把剩下的做完/继续”连续执行授权。写前备份 `design/backups/uno-r3-actual-pre-l194/`（及 pre-u3/pre-silk）。
+- **完成**：6+后续锐角全部倒角→geometry 0；SW1→(51.5,29.4) + RESET Inner1/GND via；U3→(24,12)，C12→(30.3,13.3) rot270、C7→(18,11) rot270，+3V3/+5V/GND重布；D1 Inner2局部绕行重连；C9→(42,15.8) rot270；R10/R11下移、R8左移至10.6、J2/J3上移0.1、LED1-4行距重排；删除旧91条丝印，写103条最终丝印（Top97/Bottom6；Bottom TP用户丝印font1.0 rot0；TP位号Top镜像补偿）。详见 `design/uno-r3-pcb/README.md` L-194、`docs/log.md` L-194。
+- **实测**：49件（43Top+6Bottom）/459线/102via/4实填GND铜/103字符串；原生DRC `actual-final-drc.json` passed0；geometry0；policy PASS；layout quality PASS 0error；统一release gate PASS/releaseReady=true/failedChecks=[]；截图 `shots/actual-final-top.png`。
+- **规则沉淀**：LQ15 user支持class/entry `side/directionDeg/fontSizeMm`；LQ04 bottom SMD层2纳入暴露焊盘；footprint-silk审计按raw component layer映射Top3/Bottom4并输出layer、同面比较；snapshot probe修正OVAL/ELLIPSE pad单位。`test_pcb*.py` 80项OK；文档 `docs/pcb-silk-classification-and-alignment.md` 更新。
+- **OPEN**：10个具名via-in-pad需板厂塞孔/填平/SMT确认；叠层/受控阻抗/热/载流/EMC/DFM/Gerber/BOM/坐标/3D未签核；不投板/不打样。大器件位号在pin hull内通过LQ15但对装配后遮挡，若需可见另立方案。
+
+
+## L-195 · L-194 手工规则→通用断言/共享脚本（2026-12-25，已完成代码与回归）
+- 已落地：LQ16板级丝印出板/NPTH/边距（硬）+过孔/器件pin-hull（默认advisory，spec可升ERROR）；共享任意角倒角规划器 `scripts/fix/pcb-route-chamfer-plan.py` + `pcb-route-chamfer-plan/v1`；footprint-silk分层helper+单测。详见 `docs/log.md` L-195、`docs/pcb-layout-quality-assertions.md` LQ16、`docs/pcb-general-practices.md` §16、`scripts/README.md`。
+- 实测/回归：UNO最终活读产物重跑 layout-quality → PASS 0 error +29 advisory（via20/body9）；原PASS结论不变但不隐去advisory。新增3个测试文件/项：`test_pcb_route_chamfer_plan.py` 3、`test_pcb_footprint_silk_side.py` 2、`test_pcb_silk_assertions.py` 追加LQ16 2；后续全量 `test_pcb*.py` 回归记录见日志。
+- 保持OPEN：未把带UNO手工槽位的 `plan_silk_l194.py` 冒充通用排版器；真实3D/1:1/DFM/热/载流/阻抗/EMC/制造包仍需专项。未改实际PCB、未下单/打样。

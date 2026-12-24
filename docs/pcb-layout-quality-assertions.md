@@ -66,3 +66,22 @@ python scripts/audit/pcb-release-gate.py --geometry <geometry.json> --policy <po
 - **分类完整性**：顶层字符串既不是任何元件位号、也不在 user entries 文本集合中 → `LQ15_SILK_STRING_UNCLASSIFIED`。
 - **单测**：`tests/test_pcb_silk_assertions.py` 6项覆盖 reference对齐/用户方向字号缺失/上限/封装丝印重叠/interaction覆盖/未分类/mixed-pin header行；旧 `tests/test_pcb_layout_quality_audit.py` 17项仍 PASS。
 - **UNO 实测：更严断言下 candidate10 旧 PASS 作废**：`actual-candidate10-layout-quality-expanded.json` FAIL 283 = LQ08 1 + LQ15 ref not aligned 46 + footprint-silk overlap84 + user direction47 + user font46 + user missing7 + user alignment47 + user near5。原因：旧 91 条丝印按“只避焊盘/文本、1.0mm全字高、任意就近”放置，没有按分类对齐/字号/封装丝印避让规则。下一步需按新规则重排丝印（位号居中/对齐、用户丝印90°+1.6mm、避封装丝印、补 LED/SW1/TP/USB 丝印）并把 J3 y上移0.30mm 与 J2 同排后重验 DRC。
+
+
+## L-194 补充：分层丝印与分组方向/字号（2026-12-24）
+- LQ15 user：class/entry 可用 `side` / `directionDeg` / `fontSizeMm` 覆盖；UNO Bottom TP1–6使用题 class `test_point: {fontSizeMm:1.0, side:bottom, directionDeg:0}`，Top其他用户组保持90°。`backsideAllowedRefs` 支持TP1–6 Top镜像补偿位号（y=40.0）。
+- LQ04：Bottom（layer4）文字除通孔layer12外，还必须避让Bottom SMD焊盘layer2；Top仍避让layer1+12。
+- LQ15 footprint silk：必须按 `silkSegments[].layer` 与字符串层同面比较；`pcb-footprint-silk-audit.py` 已按raw component layer映射内嵌layerId3丝印→Top3/Bottom4。否则Bottom TP库丝印误堵Top J4标签，且Bottom用户标签/位号无法正确检查。
+- UNO L-194最终 `actual-final-layout-quality.json` PASS 0error；80项 `test_pcb*.py` OK。
+
+
+## LQ16：板级丝印出板 / NPTH / 过孔 / 器件 pin-hull 净空（L-194 通用化）
+- 入口仍为 `pcb-layout-quality-audit.py`；不再只查 LQ04 的焊盘/文字与 LQ15 的封装丝印笔画。
+- **硬断言（始终 ERROR，当前 UNO 0）**：
+  - `LQ16_BOARD_SILK_OUTSIDE_BOARD`：板级 STRING ink bbox 越出 `plan.board` 板框。
+  - `LQ16_BOARD_SILK_OVER_NPTH_HOLE`：STRING ink bbox 与 `snapshot.holes[]` 的 NPTH 圆相交。
+  - `LQ16_BOARD_SILK_TOO_CLOSE_TO_BOARD_EDGE`：`spec.silk.clearance.minBoardMarginMm` opt-in；UNO 设 0.10mm（当前最小边距 0.146mm，PASS）。
+- **可配置的严格断言**（默认 WARNING，便于存量/已验收板不突变为失败；新项目可硬开）：
+  - `LQ16_BOARD_SILK_OVER_VIA`：STRING ink bbox 与 `geometry.vias[]` 圆重叠；`spec.silk.clearance.forbidViaOverlap: true` 时升为 ERROR。默认 warning 因 EDA 过孔可能盖油/树脂，是否禁印需项目 policy 决定；UNO 当前 20 处 advisory。
+  - `LQ16_BOARD_SILK_INSIDE_COMPONENT_BODY`：STRING ink bbox 落在同面元件 pin-hull/body envelope（`comp_env`）内，或覆盖自身位号；`forbidComponentBodyOverlap: true` 时升为 ERROR。默认 warning；UNO 当前 9 处 advisory（C2,D1,J1,SW1,U1,U2,U3,Y1,USB）。
+- 说明：器件本体用 pad-hull 代理，不等同真实 3D bodyBBox；对连接器/壳体可能有保守假阳性。LQ16 不替代渲染/3D/1:1 打印。UNO `layout-quality-spec.yaml` 已明确写 `clearance` 段；`actual-final-layout-quality.json` 仍 PASS 0error（warnings 29 为上述 advisory）。

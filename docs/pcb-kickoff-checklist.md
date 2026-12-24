@@ -1,9 +1,11 @@
 # PCB 开画前确认清单（Kickoff Checklist）v1.0
 
-> 日期：2026-12-23 · 适用：**任何要对 EDA 做 PCB 写操作的任务**，包括新建/复制 PCB、`importChanges`、画板框/孔、移动器件、布线、铺铜。
+> 日期：2026-12-23 · 适用：**新开板或产品边界未定**时的 PCB 写操作（新建/复制 PCB、`importChanges`、板框/孔、首次摆放、布线、铺铜）；**已开工后用户点名的局部整改不触发本门，见下方「适用边界（2026-12-24）」**。
 > 来源：L-165 UNO R3 实做复盘——AI 读完原理图和 skill 后，未向用户确认板框、层叠、装配面和验收级别就直接开始绘制；用户于 L-169 要求把“开画前先提问”补成强制门禁。
 > 关联：`SKILL.md`「开工前要求基线门禁」「PCB 模式 → 开画前强制确认」、`AGENTS.md` 开场第 8 条/硬约束 25、`docs/pcb-design-process.md` G3→G4a 之间的 P0 确认门、`docs/pcb-design-brief-template.md`。
-> **2026-12-24 增补**：本清单是提问清单；用户回答后必须汇总进 `design/<project>/pcb-requirements-summary.md`（模板 `docs/pcb-requirements-summary-template.md`），并通过 `scripts/audit/pre-design-requirements-gate.py --stage pcb --file ...`（ok:true）才能进行任何 PCB 写操作。原理图写操作前同样要有 `schematic-requirements-summary.md`；详见 `docs/pre-design-requirements-gate.md`。
+> **2026-12-24 增补**：本清单是提问清单；新开板/边界未定时，用户回答后必须汇总进 `design/<project>/pcb-requirements-summary.md`（模板 `docs/pcb-requirements-summary-template.md`），并通过 `scripts/audit/pre-design-requirements-gate.py --stage pcb --file ...`（ok:true）才能进行 PCB 写操作。已开工后用户点名的局部整改按下方「适用边界（2026-12-24）」直接记入并执行，不再等一遍确认。原理图写操作前同样要有 `schematic-requirements-summary.md`；详见 `docs/pre-design-requirements-gate.md`。
+
+> **适用边界（2026-12-24）**：本清单只用于**新开板或产品边界未定**时。已经开工后，用户明确要求的具体整改（把 TP 换背面、挪 SW1、给位号让空间、移动某元件、局部重布/改丝印）已经拍板：直接执行并回读，不重走本确认卡，不再等一遍“确认后继续”。只有用户没提且会改变板框/叠层/装配边界/供电/保护的新取舍才回来提问；用户回复“可以/继续/按这个改”后，下一步是工具调用，不是“收到，接下来……”的计划。
 
 ## 1. 目的：先问清，再落笔
 
@@ -12,7 +14,8 @@ PCB 的摆位、层叠、板框和验收范围不是“默认设置”问题，�
 这条门禁针对的是“未向上游确认的决策”，不是每条都要重新问一遍：
 - 上游 Brief/需求/对话已经有负责人明确决定（标 FROZEN、有日期/来源）→ 直接引用，**不重复问**；
 - 用户已明确说“这些由你决定/按推荐做” → 可将对应项记为 **AI 决定**，仍要记录理由与影响；不得写成“用户确认”；
-- 没记录、没授权、靠 EDA 默认或 AI 觉得合理 → **必须先问**。
+- 没记录、没授权、靠 EDA 默认或 AI 觉得合理 → **必须先问**；
+- 用户本轮已明确点名要改的局部项（移件、TP 换面、丝印、局部重布）→ **已经授权，直接做并写入记录，不再问**；AI 自己过去的“FROZEN/工作版决定”不算用户确认。
 
 ## 2. 触发时机与硬规则
 

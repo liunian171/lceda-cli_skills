@@ -2634,3 +2634,9 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 已直接用实际可见会话 928429ca-8648-48f4-816a-0c5bfd4a3670 执行：J3 y35.8→35.5；A5 原4段按 c11 同法改走 y34.0 → 重建铺铜 → 原生 DRC passed0（实际工程活读）。实际工程现为实际修改后的候选11（442→440线、91孔、4铺铜、旧91条丝印）。
 - 尚未做：TP1–6移背面（需改 layer 并重接+5V/RESET/+3V3/D0/D1/GND，及底层丝印）、SW1挪开、C7/C9/LED2外部位号、完整 LQ15 丝印重排；LDO（U3 45,11.5 离左端USB ~40mm）目前未移动，承认是先前自动紧凑摆放失误、没有合理性。
 - 更正：之前所有在 r2 副本上的 J3/A5改动现已直接应用到实际工程；r2 副本不再作为后续编辑目标。
+
+### 2026-12-24 L-191 Skill 行为根因审计：只解释/承诺不执行的条款
+- 用户给出 AI trace（知道 TP/SW1/位号/丝印待改，却只回“收到，接下来……”；先认 LDO 布局失误又改口辩护），要求定位是 skill 哪里导致的。
+- 审计 `AGENTS.md`、`SKILL.md`、`docs/pcb-kickoff-checklist.md`、`docs/pcb-design-process.md`、项目 brief/placement plan 及外部 `lceda-layout-skill` v0.6.0。直接原因：原 R3（407–408）把“用户发问”泛化为立即停止并等下一次指示；顶部连续执行有“未知预测结果”豁免；P0/Kickoff 未限定新开板，把用户刚点名的 TP 换面/SW1/位号/丝印/局部重布当作“需求变化重新征询”；外部 skill:12/35 要求每 Phase 暂停；项目无 `pcb-requirements-summary.md` 却持续写 PCB。放大器：AGENTS 修订前 79,536B，超过 65,536 注入预算，截断在第 296 行后，**R3/R7 原在 407/419 根本未加载**；原 R7 只禁空话，不禁“接下来将……”式承诺。LDO 辩护无直接 skill 原文；是 AI 把旧 plan/brief 当依据并事后合理化，skill 缺“AI 自己标 FROZEN ≠ 用户确认”，且 placement plan 把 U3 记成 `core_mcu`(order 15) 而 F1/U5 是 `power_protection`(10/11)，来源项目计划而非某句通用规则。
+- 修复：`AGENTS.md` 重写 line 5 连续模式、top line 9–15 增置顶执行纪律、line 414 重写 R3、line 425 加严 R7；`SKILL.md` line 13–19 增「执行优先」，line 24/36/99/154 给 P0/Kickoff/需求变化/写入对象加边界；`docs/pcb-kickoff-checklist.md` line 3/6/8/§1 与 `docs/pcb-design-process.md` line 67/138 同步“用户点名即授权、局部整改不重走门禁、停止条件穷举”。详见 `design/skill-behavior-audit-2026-12-24.md`。
+- 验证：top 执行纪律 byte 1,525 < 65,536（可加载），底部 R3 ~80.2KB/R7 ~81.7KB 仍被截断但已有顶部副本；`git diff --check` PASS（仅 CRLF 提示）。**本轮只改 skill 文档，未调用 EDA、未改 PCB；TP/SW1/U3/丝印板务仍未做。**

@@ -34,6 +34,8 @@ groups:
   SCH-CAP: 电容（朝向、极性、地旗标共用、去耦距离）
   SCH-LB: 标签
   SCH-DRC: EDA 原生 DRC 白名单化（不重写原生规则，只做显式登记与分级）
+  SCH-BX: 分区框与模块分区（需源记录 RECT，brief 不含）
+  SCH-WR-STYLE: 导线样式（线色/线宽，需源记录 LINE，brief 不含）
 
 # 原生 DRC 策略（与 scripts/audit/schematic-page-rules-audit.py 的 NATIVE_DRC_POLICY 必须一致，
 # 由 tests/test_sch_rules_table.py 交叉校验）
@@ -283,6 +285,57 @@ rules:
     params: {requires: 'pages[].drc.items'}
     note: '无法判定 ≠ 通过；缺数据必须判红，否则等于给自己开绿灯'
 
+  # ---------------- SCH-BX：分区框（需源记录 RECT） ----------------
+  SCH-BX-01:
+    title: '每页分区框数量应在 2–4 个'
+    group: SCH-BX
+    scope: page
+    severity: error
+    waiver: user_required
+    enforced_by: scripts/audit/sch-source-audit.py
+    params: {min: 2, max: 4, zero_is_error: true}
+    note: '实测 H750 驱动板 P1/P2 两页 RECT=0，本规则即为此而设；>4 记 warn'
+  SCH-BX-02:
+    title: '分区框样式与规范一致'
+    group: SCH-BX
+    scope: page
+    severity: warn
+    waiver: ai_allowed_with_evidence
+    enforced_by: scripts/audit/sch-source-audit.py
+    params:
+      strokeColor: '#4A7EBB'
+      strokeStyle: SHORT_DASH
+      strokeWidth: 1
+      fillColor: none
+      radius: 6
+    note: 'RECT payload 字段名尚未用真实样本校准；缺少样式字段时记 UNVERIFIABLE，不假装判过'
+  SCH-BX-03:
+    title: '器件必须落在某个分区框内'
+    group: SCH-BX
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/sch-source-audit.py
+    params: {point: 'component(x,y)', require_any_rect: true}
+    note: '仅在有分区框时可判；0 个框时只报 SCH-BX-01，避免重复报错'
+  SCH-BX-04:
+    title: '相邻分区框间距不小于 15'
+    group: SCH-BX
+    scope: page
+    severity: warn
+    waiver: ai_allowed_with_evidence
+    enforced_by: scripts/audit/sch-source-audit.py
+    params: {min_gap: 15}
+  SCH-WR-STYLE-01:
+    title: '导线样式（非默认样式的存在性与归属）'
+    group: SCH-WR-STYLE
+    scope: page
+    severity: info
+    waiver: warn_only
+    enforced_by: scripts/audit/sch-source-audit.py
+    params: {expected_power: {strokeColor: '#D90000', strokeWidth: 2}}
+    note: 'ref 建议电源线红粗；本项目尚未采纳为硬规则，故只统计非默认样式导线数并记 info。LINE 归网络需 WIRE↔LINE 映射，当前不可判'
+
 # 冲突策略：同一处同时命中时谁优先
 conflict_policies:
   - id: D-01
@@ -296,12 +349,12 @@ conflict_policies:
     winner: WIRE_CROSSES_BODY
     reason: '穿体是硬错，去耦距离是启发式；空间不足时先去耦距离记 OPEN，不动导线穿体。'
 
-# 待建（当前无断言，报告里必须列为 UNVERIFIABLE）
+# 待建 / 已否决（当前无断言，报告里必须列为 UNVERIFIABLE）
 pending:
-  - id: SCH-BX
-    title: '分区框存在性/越界/框内留白/框间距'
-    blocked_by: 'schematic-brief 的 frames[] 为空，不含 RECT 图元'
-    how_to_check: getDocumentSource('active') 取源 RECT 或 renderRegion 目检
+  - id: SCH-BX-05
+    title: '分区框内留白（框边到器件/导线的净距）'
+    blocked_by: '需要先有可靠 RECT 真实样本 + 导线几何归属；当前只有矩形自身的框/间距/样式'
+    how_to_check: '取到真实 RECT payload 后在 sch-source-audit.py 里补 top/left/right/bottom 净距判定'
   - id: SCH-AT
     title: '属性可见性（可见属性名白名单）'
     status: rejected_as_designed
@@ -313,7 +366,3 @@ pending:
       ATTRMATCHCODE 属 EDA 原生 DRC，已由 brief 的 drc.items[] 承载，不应在 Python 侧重写。
     remaining_option: '只做可见属性名白名单（Designator / Name），实测当前 0 命中，纯护栏'
     how_to_check: 'labels[].key + visible 组合判定'
-  - id: SCH-WR-STYLE
-    title: '线色/线宽语义（电源红粗）'
-    blocked_by: 'brief 不含导线样式'
-    how_to_check: getDocumentSource 的源 LINE 记录

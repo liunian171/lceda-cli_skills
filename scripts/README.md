@@ -96,7 +96,24 @@ python design/save-shot.py design/render1.json design/shots/xxx.png
 
 ## audit/ · 只读检查
 
+### `audit/dump-page-source.js` + `audit/sch-source-audit.py` —— 源记录通道：分区框 / 导线样式
+
+`schematic-brief` 拿不到分区框（RECT）样式和导线 `strokeColor/strokeWidth`，这两类只在源记录里。
+
+```bash
+# 采集（只读）：先激活图页
+lceda-pro invoke --session <sid> --code-file scripts/audit/dump-page-source.js \
+  > design/<proj>/evidence/<page>-source.json
+# 审计（离线）
+python scripts/audit/sch-source-audit.py --source design/<proj>/evidence/<page>-source.json \
+  --out design/<proj>/evidence/<page>-bx.json
+```
+
+**用途**：判 `SCH-BX-01`（分区框 2–4 个，0 个即 error）、`SCH-BX-02`（样式 `#4A7EBB`/`SHORT_DASH`/宽 1/圆角 6）、`SCH-BX-03`（器件须在某框内）、`SCH-BX-04`（框间距 ≥15）、`SCH-WR-STYLE-01`（非默认样式导线计数）。
+**判据**：源记录每行 `{"type":"X",...}||{...payload...}|`；**源 y = −brief y**（实测 brief (470,455) ↔ 源 (470,−455)），本脚本只在源坐标内自洽比较，不跨通道拼。实测 H750 驱动板 P1/P2 两页 `RECT=0`，即 `SCH-BX-01` error 的直接依据。**限制**：RECT 样式字段名尚无真实样本 → 缺字段时输出 UNVERIFIABLE 而不是 PASS；源记录 `WIRE` 不含网络名，无法把 LINE 归到电源网。
+
 ### `audit/sch-frame-check.py` —— 原理图图框/安全区/标题栏禁布区审计（离线，只读 brief）
+
 
 输入 `schematic-brief.js --args '{"detail":true}'` 的输出，判 6 条 `SCH-SH` 规则：图框存在与原点、安全区、标题栏禁布区（点 + 线段穿越双判）、页名格式、页密度、标题栏可见性。
 

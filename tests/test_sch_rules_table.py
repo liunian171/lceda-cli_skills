@@ -22,9 +22,13 @@ TABLE = ROOT / "rules" / "sch-rules.yaml"
 DOC = ROOT / "docs" / "sch-rules.md"
 FRAME_SCRIPT = ROOT / "scripts" / "audit" / "sch-frame-check.py"
 PAGE_SCRIPT = ROOT / "scripts" / "audit" / "schematic-page-rules-audit.py"
+SOURCE_SCRIPT = ROOT / "scripts" / "audit" / "sch-source-audit.py"
 
 REQUIRED_TOP = {"version", "kind", "updated", "source", "groups", "severities", "waiver_levels", "rules"}
 REQUIRED_RULE = {"title", "group", "severity", "waiver", "enforced_by"}
+# 正文里会提到源记录类型与样式取值，它们不是规则 ID
+SOURCE_TOKENS = {"RECT", "LINE", "WIRE", "ATTR", "COMPONENT", "CANVAS", "DOCHEAD",
+                 "SHORT_DASH", "SOLID", "DASH", "NONE"}
 
 
 def load_table():
@@ -42,6 +46,12 @@ def page_script_rule_ids():
     """schematic-page-rules-audit.py 里所有 au.add(<page>, "ID") 的 ID（含新式带连字符的 SCH-*-nn）。"""
     src = PAGE_SCRIPT.read_text(encoding="utf-8")
     return set(re.findall(r'au\.add\(\s*[^,]+,\s*"([A-Z0-9][A-Z0-9_-]*)"', src))
+
+
+def source_script_rule_ids():
+    """sch-source-audit.py 里所有 add("ID", ...) 的 ID。"""
+    src = SOURCE_SCRIPT.read_text(encoding="utf-8")
+    return set(re.findall(r'add\(\s*"([A-Z0-9][A-Z0-9_-]*)"', src))
 
 
 def page_script_native_policy():
@@ -89,13 +99,13 @@ class TableStructureTest(unittest.TestCase):
             self.assertTrue(p.exists(), f"{rid} 的 enforced_by 不存在: {rule['enforced_by']}")
 
     def test_new_style_ids_follow_namespace(self):
-        # 新式 ID 必须是 SCH-<组>-<两位>；旧式 ID 保留不改名，但不能含 '-SCH'
+        # 新式 ID = SCH-<组>-<两位>，组名允许两段（如 WR-STYLE）；旧式 ID 保留不改名
         for rid in self.t["rules"]:
             if rid.startswith("SCH-"):
-                self.assertRegex(rid, r"^SCH-[A-Z]{2,4}-\d{2}$", rid)
+                self.assertRegex(rid, r"^SCH-[A-Z]{2,5}(-[A-Z]{2,5})?-\d{2}$", rid)
 
     def test_rule_count(self):
-        self.assertEqual(len(self.t["rules"]), 26, f"规则数变化(={len(self.t['rules'])})，需同轮更新断言与本测试")
+        self.assertEqual(len(self.t["rules"]), 31, f"规则数变化(={len(self.t['rules'])})，需同轮更新断言与本测试")
 
 
 class TableMatchesScriptsTest(unittest.TestCase):
@@ -103,8 +113,12 @@ class TableMatchesScriptsTest(unittest.TestCase):
         self.t = load_table()
         self.frame_ids = set(load_frame_module().RULES)
         self.page_ids = page_script_rule_ids()
-        self.table_frame = {r for r, v in self.t["rules"].items() if v["group"] == "SCH-SH"}
-        self.table_page = {r for r, v in self.t["rules"].items() if v["group"] != "SCH-SH"}
+        self.source_ids = source_script_rule_ids()
+        # 按 enforced_by 分派，而不是按 ID 前缀猜
+        self.table_frame = {r for r, v in self.t["rules"].items() if v["enforced_by"].endswith("sch-frame-check.py")}
+        self.table_source = {r for r, v in self.t["rules"].items() if v["enforced_by"].endswith("sch-source-audit.py")}
+        self.table_page = {r for r, v in self.t["rules"].items()
+                           if r not in self.table_frame and r not in self.table_source}
 
     def test_sch_sh_ids_match_frame_script(self):
         self.assertEqual(self.table_frame, self.frame_ids,
@@ -114,9 +128,13 @@ class TableMatchesScriptsTest(unittest.TestCase):
         self.assertEqual(self.table_page, self.page_ids,
                          f"仅表有={self.table_page - self.page_ids} 仅脚本有={self.page_ids - self.table_page}")
 
+    def test_source_ids_match_source_script(self):
+        self.assertEqual(self.table_source, self.source_ids,
+                         f"仅表有={self.table_source - self.source_ids} 仅脚本有={self.source_ids - self.table_source}")
+
     def test_severity_matches_script_warn_dispatch(self):
         warn = page_script_warn_ids()
-        table_warn = {r for r, v in self.t["rules"].items() if v["group"] != "SCH-SH" and v["severity"] == "warn"}
+        table_warn = {r for r, v in self.t["rules"].items() if r in self.table_page and v["severity"] == "warn"}
         self.assertEqual(table_warn, warn,
                          f"表说 warn 但脚本当 error={table_warn - warn}；脚本 warn 但表未标={warn - table_warn}")
 
@@ -146,7 +164,8 @@ class DocConsistencyTest(unittest.TestCase):
                         | set(self.t["groups"])
                         | set(self.t["severities"])
                         | set(self.t["waiver_levels"])
-                        | native)
+                        | native
+                        | SOURCE_TOKENS)
         self.doc = DOC.read_text(encoding="utf-8")
 
     def test_doc_exists_and_is_not_empty(self):

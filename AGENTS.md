@@ -300,6 +300,8 @@
 | `rules/sch-rules.yaml` | **原理图规则表（机读单一事实源）**：22 条 `SCH-*`，含 severity/waiver/enforced_by/params；改规则必须与正文、脚本、双态夹具同一次提交 | 2026-12-26 L-235 |
 | `docs/sch-rules.md` | **原理图规则规范（正文）**：分层执行表、编号体系、逐条参数与反例、无法机检清单、变更纪律 | 与 yaml 同步 |
 | `scripts/audit/sch-frame-check.py` | **页级/框级审计**：图框原点/安全区/标题栏禁布区（点+线段）/页名/页密度，离线吃 brief | 改 SCH-SH 规则时同步 |
+| `scripts/audit/dump-page-source.js` | **源记录采集**（只读）：`getDocumentSource('active')` 原文导出，供分区框/导线样式判定 | 需要 RECT 或线段样式时用 |
+| `scripts/audit/sch-source-audit.py` | **源记录审计**：`SCH-BX-01~04`（分区框数量/样式/器件归属/间距）+ `SCH-WR-STYLE-01`（非默认样式导线） | 改 SCH-BX / SCH-WR-STYLE 时同步 |
 | `docs/ref-intake.md` | **第三方 ref 吸收台账**：14 个 GitHub 仓库的可吸收能力、落点、许可证、状态 | 每吸收一条就更新状态 |
 | `scripts/backup/` | 工程本地备份（.epro2 整包 + 按文档拆的可 diff jsonl） | — |
 | `design/orig-wires.json` | 从备份解析出的**原始导线几何**（差分基线） | 换工程时重生成 |

@@ -3118,6 +3118,19 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 测试：新增 `tests/test_sch_native_drc.py` 9 例（waived→info / zero→error / 未登记→error / 缺数据→error / 跨页去重 x2 / 混合分类 / page 记为 "-" / 真实 brief 基线 20 条 / 策略值合法）；`tests/test_sch_rules_table.py` 增加 `native_drc_policy` 与脚本常量一致、策略值合法 2 例，并把 ID 正则放宽为支持 `SCH-DRC-01`（含连字符、允许 2~4 字母组名）与 `au.add("-", "ID")` 形态。
 - 验证：`pytest tests` **489 passed, 0 failed**。
 
+### 2026-12-26 L-238 新数据通道：源记录审计（SCH-BX 分区框 + SCH-WR-STYLE 导线样式）
+
+- **为什么换通道**：`schematic-brief` 的 `frames[]` 恒为空、也不含 RECT 与导线样式，所以 `SCH-BX` / `SCH-WR-STYLE` 卡在数据源上，不是加规则能解决的。改为读 `sys_FileManager.getDocumentSource('active')` 的源记录。
+- 新增 `scripts/audit/dump-page-source.js`（只读采集，返回 `{page,chars,lines,counts,text}`）+ `scripts/audit/sch-source-audit.py`（离线解析，输出 `lceda-sch-source-audit/v1`）。
+- 源记录格式实测：每行 `{"type":"X","ticket":n,"id":"..."}||{...payload...}|`；`LINE` 带 `strokeColor/strokeStyle/strokeWidth/startX/startY/.../lineGroup`；`WIRE` 只有 `{zIndex,locked}`；`ATTR` 用 `parentId + key=Designator` 反查位号。
+- **实测结论（关键）**：`L225-p1-source.txt` RECT=**0**/LINE=59/COMPONENT=33；`L225-p2-source.txt` RECT=**0**/LINE=61/COMPONENT=29 → **两页根本没有分区框**，`SCH-BX-01` 判 error。120 条 LINE 的样式**全部为 null**（跟随主题默认），`SCH-WR-STYLE-01` 记 0。
+- **坐标系坑（已固化）**：源记录 y 与 brief 相反——brief `J_IDC.1 (470,455)` ↔ 源 `LINE (470,-455)`。规则只在源坐标内自洽比较（组件与 RECT 同为源坐标），不跨通道拼，已写进脚本注释与正文。
+- 新增 5 条规则（`enforced_by: sch-source-audit.py`）：`SCH-BX-01` 分区框 2–4 个（0 个=error）/`SCH-BX-02` 样式一致（warn）/`SCH-BX-03` 器件须在某框内（error）/`SCH-BX-04` 框间距 ≥15（warn）/`SCH-WR-STYLE-01` 非默认样式统计（info）。总数 26→**31**。
+- **诚实边界**：① RECT payload 的样式字段名**没有真实样本**（现有两份导出 RECT=0）→ `SCH-BX-02` 缺字段时输出 UNVERIFIABLE，不假装判过；② 源记录 `WIRE` 不含网络名，LINE 无法归到电源网 → 该限制在输出 `unverifiable` 里显式列出，`SCH-WR-STYLE-01` 刻意只记 info（“电源红粗”属视觉规范决策，未采纳为硬规则）；③ 框内留白改记为 `pending.SCH-BX-05`。
+- 测试：新增 `tests/test_sch_source_audit.py` 17 例（解析/坏行计数/JSON 信封/位号 join/clean 无违规/defect 逐条命中/真实导出回归/退出码）；`tests/test_sch_rules_table.py` 改为**按 `enforced_by` 分派**三脚本交叉校验（不再按 ID 前缀猜），新增 source 脚本 ID 一致性，ID 正则支持两段组名（`SCH-WR-STYLE-01`），正文 token 白名单补源记录类型与样式取值。
+- 验证：`pytest tests` **507 passed, 0 failed**（+17 新例，+表测试扩展）。
+
+
 
 
 

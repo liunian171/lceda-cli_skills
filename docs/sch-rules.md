@@ -17,6 +17,7 @@
 | 生成期断言 | `scripts/lib/preflight.js` | 写前，未落盘即中止 | 簇规格 `cluster-spec` | 否（见 `docs/generic-schematic-format.md`） |
 | 落盘后几何审计 | `scripts/audit/schematic-page-rules-audit.py` | 写后，读活工程摘要 | `schematic-brief --detail` | **SCH-GRID / SCH-WR / SCH-NF / SCH-CAP / SCH-LB** |
 | 页级/框级审计 | `scripts/audit/sch-frame-check.py` | 写后，读活工程摘要 | `schematic-brief --detail` | **SCH-SH** |
+| 源记录审计 | `scripts/audit/sch-source-audit.py` | 写后，读源记录 | `dump-page-source.js`（`getDocumentSource`） | **SCH-BX / SCH-WR-STYLE** |
 | 过程门禁 | `scripts/audit/schematic-lifecycle-gate.py` | 收尾 | 报告文档 | 否（结构门禁，不判电气） |
 
 **准确性顺序不变**：活 API 结构化摘要 > 源 LINE / 专项脚本 > 历史快照 > 直接解析 `.esch2`。任何断言都不得绕过活 API 去读源文件当现状。
@@ -34,6 +35,8 @@
 | `SCH-CAP` | 电容：朝向、极性、地旗标共用、去耦距离 | 旧式：`CAP_*` / `DECOUPLING_CAP_TOO_FAR` |
 | `SCH-LB` | 标签：压引脚 | 旧式：`LABEL_OVER_PIN` |
 | `SCH-DRC` | EDA 原生 DRC 白名单化 | 新式：`SCH-DRC-01` |
+| `SCH-BX` | 分区框（数量/样式/器件归属/间距），需源记录 RECT | 新式：`SCH-BX-01` |
+| `SCH-WR-STYLE` | 导线样式（线色/线宽），需源记录 LINE | 新式：`SCH-WR-STYLE-01` |
 
 **旧式 ID 不重命名**。它们已被脚本输出、历史 evidence、日志和报告引用，改名会让所有历史证据失去可比性。新规则一律采用 `SCH-<组>-<两位序号>`。`group` 字段负责把两种形态归到同一分组下统计。
 
@@ -109,7 +112,7 @@
 | `SINGLE_PIN_FLAG_DIAG` | 单脚↔单旗标不得斜线 | — | error | none |
 | `SINGLE_PIN_FLAG_SHORT` | 单脚↔单旗标引线不得过短 | `min_len=20` | error | none |
 | `FLAG_BODY_OVERLAPS_WIRE` | 旗标本体不得与来线同侧（压线） | 见下 | error | none |
-| `POWER_NET_USES_NAME_LABEL` | 电源/地网必须用 netflag，不得用可见 Name 标签 | `power_nets` 见 §8 | error | none |
+| `POWER_NET_USES_NAME_LABEL` | 电源/地网必须用 netflag，不得用可见 Name 标签 | `power_nets` 见 §10 | error | none |
 
 `FLAG_BODY_OVERLAPS_WIRE` 的朝向判据（rot0 时 Power 本体朝 +y、Ground 本体朝 −y）：
 
@@ -169,7 +172,60 @@
 
 ---
 
-## 8 电源与地网清单
+## 8 SCH-BX：分区框（源记录通道）
+
+**数据来源换了。** `schematic-brief` 的 `frames[]` 恒为空、也不含 RECT 图元，所以分区框必须走 `sys_FileManager.getDocumentSource('active')` 的源记录：
+
+```bash
+# 1) 采集（只读）
+lceda-pro invoke --session <sid> --code-file scripts/audit/dump-page-source.js > design/<proj>/evidence/<page>-source.json
+# 2) 审计（离线）
+python scripts/audit/sch-source-audit.py --source design/<proj>/evidence/<page>-source.json --out design/<proj>/evidence/<page>-bx.json
+```
+
+源记录每行格式：`{"type":"RECT","ticket":12,"id":"..."}||{...payload...}|`。
+
+| ID | 规则 | 判据 | severity | waiver |
+|---|---|---|---|---|
+| `SCH-BX-01` | 每页分区框 2–4 个 | RECT 计数；`0` = error，`>4` = warn | error | user_required |
+| `SCH-BX-02` | 分区框样式一致 | `#4A7EBB` / `SHORT_DASH` / 宽 1 / 填充 none / 圆角 6 | warn | ai_allowed_with_evidence |
+| `SCH-BX-03` | 器件必须在某个框内 | 组件 `(x,y)` 至少落在 1 个 RECT 内 | error | none |
+| `SCH-BX-04` | 相邻框间距 ≥ 15 | 两两框的最近间距 | warn | ai_allowed_with_evidence |
+
+实测结论（H750 驱动板，2026-12-26）：
+
+```
+L225-p1-source.txt: RECT=0  LINE=59  COMPONENT=33
+L225-p2-source.txt: RECT=0  LINE=61  COMPONENT=29
+```
+
+**两页分区框数为 0**，因此 `SCH-BX-01` 判 error；`SCH-BX-03/04` 在这种前提下无从判定，只报 `SCH-BX-01`，避免一条根因派生出几十条重复错误。
+
+三条实现纪律：
+
+1. **坐标系不混用。** 源记录的 y 与 brief 相反（brief `J_IDC.1 (470,455)` ↔ 源 `LINE (470,-455)`）。本组规则只在**源坐标内**自洽比较（组件与 RECT 同为源坐标），不跨通道拼。
+2. **样式字段未校准前不许假装判过。** 现有两份真实导出里 RECT=0，RECT payload 的字段名没有真实样本。所以 `SCH-BX-02` 在缺少样式字段时输出 UNVERIFIABLE 而不是 PASS。
+3. **框内留白（`SCH-BX-05`）暂缓。** 需要先有可靠 RECT 样本 + 导线归属才能判净距，现列在 `pending`。
+
+---
+
+## 9 SCH-WR-STYLE：导线样式
+
+同样走源记录：`LINE` 记录带 `strokeColor / strokeStyle / strokeWidth`，而 brief 完全不给样式。
+
+| ID | 规则 | 判据 | severity | waiver |
+|---|---|---|---|---|
+| `SCH-WR-STYLE-01` | 统计非默认样式导线 | `strokeColor/strokeWidth/strokeStyle` 任一非 `null` 的 LINE 计数 | info | warn_only |
+
+实测：两页共 120 条 LINE，**非默认样式 0 条**（全部 `null`，即跟随主题默认）。
+
+**刻意只做 info，不判 error。** ref 建议“电源红粗（`#D90000`/宽 2）”，但这属于视觉规范决策，不是电气错误；本项目尚未采纳。等用户拍板后再把 `expected_power` 升为可判定规则。
+
+**已知限制**：源记录的 `WIRE` 只有 `{zIndex, locked}`，**不含网络名**。所以“这条线是不是电源线”当前无法从源记录判定，需要 `WIRE ↔ LINE.lineGroup` 与 brief `netMap` 联合映射。该限制在输出里以 UNVERIFIABLE 形式显式列出。
+
+---
+
+## 10 电源与地网清单
 
 `POWER_NET_USES_NAME_LABEL` 与去耦判定共用的网络集合（与脚本常量一致）：
 
@@ -182,19 +238,19 @@
 
 ---
 
-## 9 当前无法机检的部分
+## 11 当前无法机检的部分
 
 | 规则域 | 为什么不能机检 | 出路 |
 |---|---|---|
-| `SCH-BX`：分区框（RECT）存在性、越界、框内留白、框间距 | `schematic-brief` 的 `frames[]` 为空，不含 RECT 图元 | `getDocumentSource('active')` 取源 RECT，或 `renderRegion` 目检 |
+| `SCH-BX-05`：分区框内留白（框边到器件/导线的净距） | 需要可靠 RECT 真实样本 + 导线归属；现只有数量/样式/归属/间距可判 | 取到真实 RECT payload 后在 `sch-source-audit.py` 补四边净距判定 |
 | `SCH-SH-01`（规格部分）：图框是否 A4、Border、Device | brief 不含 `tb.Size / Page Size / Border / Device` | 活 API probe 的 `tb` 字段 |
-| `SCH-WR-STYLE`：线色/线宽语义（电源红粗） | brief 不含导线样式 | `getDocumentSource` 的源 LINE 记录 |
-| `SCH-BX` 衍生：器件排布节距、框内器件流向 | brief 只有坐标，无分区归属 | 需先拿到 RECT 才能归属 |
-| `SCH-AT`：属性可见性白名单 | 见 §9.1 ——「模板未解析」不是缺陷，不能按原计划建规则 | 若需要，只做「可见属性名 ∈ {Designator, Name}」，实测当前 0 命中 |
+| `SCH-WR-STYLE-01`（电源归属）：这条线是否电源网 | 源记录 `WIRE` 只有 `zIndex/locked`，不含网络名 | 需 `WIRE ↔ LINE.lineGroup` 与 brief `netMap` 联合映射 |
+| `SCH-BX` 衍生：器件排布节距、框内器件流向 | 需先有可靠 RECT 与器件→框归属 | 已能判「器件属于哪个框」，节距待补 |
+| `SCH-AT`：属性可见性白名单 | 见 §11.1 ——「模板未解析」不是缺陷，不能按原计划建规则 | 若需要，只做「可见属性名 ∈ {Designator, Name}」，实测当前 0 命中 |
 
 **这些一律不得用"脚本 PASS"冒充已检查。** 报告里必须列为 UNVERIFIABLE 并写明所需数据源。
 
-### 9.1 `SCH-AT` 被否决：`={...}` 是正常语法，不是未解析
+### 11.1 `SCH-AT` 被否决：`={...}` 是正常语法，不是未解析
 
 原计划把"标签文本以 `=` 或 `{` 开头"判为 error（意图覆盖 `ATTRMATCHCODE` 类残留）。用 H750 驱动板真实 brief 核对后 **否决**：
 
@@ -212,7 +268,7 @@
 
 ---
 
-## 10 变更纪律
+## 12 变更纪律
 
 1. 改规则 → 同时改 `docs/sch-rules.md` + `rules/sch-rules.yaml` + 对应脚本 + 双态夹具，四者同一次提交。
 2. 新增规则 → 必须在 `tests/fixtures/` 下配"干净/缺陷"一对夹具，缺陷夹具要真的被检出。

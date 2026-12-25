@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""源记录审计：分区框（SCH-BX）与导线样式（SCH-WR-STYLE）。
+
+输入是嘉立创EDA `sys_FileManager.getDocumentSource('active')` 的原文导出（也可传入
+`lceda-pro invoke` 的 JSON 信封，脚本会自动取 `value`）。每行格式：
+
+    {"type":"RECT","ticket":12,"id":"..."}||{...payload...}|
+
+为什么需要这条通道：`schematic-brief` 只给坐标，不给 RECT 图元、也不给导线样式，
+所以 SCH-BX（分区框存在性/样式/越界/间距）与 SCH-WR-STYLE（线色线宽）无法从 brief 判定。
+
+坐标系：源记录的 y 与 `schematic-brief` 相位相反（源 y = -brief y，实测 P3 J_IDC.1
+brief (470,455) vs 源 LINE (470,-455)）。本脚本只在源坐标内自洽比较，不跨通道混用。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+OUT_SCHEMA = "lceda-sch-source-audit/v1"
+REC_RE = re.compile(r"^(\{[^\n]*?\})\|\|(.*)$")
+
+RECT_MIN, RECT_MAX = 2, 4
+RECT_GAP_MIN = 15
+RECT_STYLE = {"strokeColor": "#4A7EBB", "strokeStyle": "SHORT_DASH",
+              "strokeWidth": 1, "fillColor": "none"}
+RECT_RADIUS = 6
+
+
+def load_source(path):
+    """读取导出文本；支持裸文本与 {"ok":true,"value":"<文本>"} 两种形态。"""
+    raw = Path(path).read_text(encoding="utf-8-sig", errors="ignore")
+    stripped = raw.lstrip()
+    if stripped.startswith("{"):
+        try:
+            doc = json.loads(raw)
+        except json.JSONDecodeError:
+            doc = None
+        if isinstance(doc, dict):
+            for key in ("value", "text", "source"):
+                if isinstance(doc.get(key), str):
+                    return doc[key]
+            if isinstance(doc.get("value"), dict):
+                for key in ("text", "source", "content"):
+                    if isinstance(doc["value"].get(key), str):
+                        return doc["value"][key]
+    return raw
+
+
+def parse_records(text):
+    """把源文本拆成 {type: [payload, ...]}。坏行跳过并计数。"""
+    out, bad = {}, 0
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        m = REC_RE.match(line)
+        if not m:
+            bad += 1
+            continue
+        try:
+            head = json.loads(m.group(1))
+        except json.JSONDecodeError:
+            bad += 1
+            continue
+        payload_raw = m.group(2).strip().rstrip("|")
+        payload = {}
+        if payload_raw.startswith("{"):
+            try:
+                payload = json.loads(payload_raw)
+            except json.JSONDecodeError:
+                payload = {}
+        out.setdefault(str(head.get("type")), []).append({"id": head.get("id"), **payload})
+    return out, bad
+
+
+def build_refs(attrs):
+    """ATTR(parentId, key=Designator) → {compId: 位号}。"""
+    refs = {}
+    for a in attrs:
+        if str(a.get("key")) == "Designator":
+            pid = a.get("parentId")
+            val = a.get("value")
+            if pid and isinstance(val, str) and val and not val.startswith("="):
+                refs[pid] = val
+    return refs
+
+
+def rect_box(r):
+    """RECT → (x1,y1,x2,y2)；不同版本可能给 x/y/w/h 或 startX/endX。"""
+    if all(k in r for k in ("x", "y", "w", "h")):
+        x, y, w, h = r["x"], r["y"], r["w"], r["h"]
+        return min(x, x + w), min(y, y + h), max(x, x + w), max(y, y + h)
+    if all(k in r for k in ("startX", "startY", "endX", "endY")):
+        return (min(r["startX"], r["endX"]), min(r["startY"], r["endY"]),
+                max(r["startX"], r["endX"]), max(r["startY"], r["endY"]))
+    return None
+
+
+def inside(px, py, box):
+    return box[0] <= px <= box[2] and box[1] <= py <= box[3]
+
+
+def audit(text):
+    recs, bad = parse_records(text)
+    comps = recs.get("COMPONENT") or []
+    rects = recs.get("RECT") or []
+    lines = recs.get("LINE") or []
+    refs = build_refs(recs.get("ATTR") or [])
+
+    violations, unverifiable = [], []
+
+    def add(rule, severity, msg, items=None):
+        violations.append({"rule": rule, "severity": severity, "message": msg,
+                           "count": len(items) if items else 1, "items": (items or [])[:12]})
+
+    # ---------- SCH-BX-01 分区框数量 ----------
+    if not rects:
+        add("SCH-BX-01", "error",
+            f"本页 0 个分区框（RECT 记录数=0；规范要求每页 {RECT_MIN}–{RECT_MAX} 个）")
+    elif len(rects) > RECT_MAX:
+        add("SCH-BX-01", "warn", f"分区框 {len(rects)} 个 > 上限 {RECT_MAX}")
+
+    # ---------- SCH-BX-02 分区框样式 ----------
+    style_checked = 0
+    bad_style = []
+    for r in rects:
+        lacks = [k for k in RECT_STYLE if k not in r and not (k == "fillColor" and "fillColor" not in r)]
+        if len(lacks) >= 2:
+            continue
+        style_checked += 1
+        for k, want in RECT_STYLE.items():
+            if k in r and r[k] != want:
+                bad_style.append(f"{r.get('id')}: {k}={r[k]!r} != {want!r}")
+        if "radiusX" in r and r["radiusX"] != RECT_RADIUS:
+            bad_style.append(f"{r.get('id')}: radiusX={r['radiusX']} != {RECT_RADIUS}")
+    if bad_style:
+        add("SCH-BX-02", "warn", "分区框样式与规范不一致", bad_style)
+    if rects and style_checked == 0:
+        unverifiable.append({
+            "rule": "SCH-BX-02",
+            "reason": "活儿页导出里 RECT payload 缺少样式字段，无法判定颜色/线型/圆角",
+            "howToCheck": "先打印一条 RECT payload 校准字段名后再启用本规则",
+        })
+
+    # ---------- SCH-BX-03 器件落在框外 ----------
+    boxes = [b for b in (rect_box(r) for r in rects) if b]
+    if rects and boxes:
+        outside = []
+        for c in comps:
+            x, y = c.get("x"), c.get("y")
+            if x is None or y is None:
+                continue
+            if not any(inside(x, y, b) for b in boxes):
+                tag = refs.get(c.get("id")) or c.get("id")
+                outside.append(f"{tag}@({x},{y})")
+        if outside:
+            add("SCH-BX-03", "error", "器件不在任何分区框内", outside)
+
+    # ---------- SCH-BX-04 框间距 ----------
+    if len(boxes) >= 2:
+        tight = []
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, b = boxes[i], boxes[j]
+                dx = max(0, max(a[0], b[0]) - min(a[2], b[2]))
+                dy = max(0, max(a[1], b[1]) - min(a[3], b[3]))
+                gap = max(dx, dy)
+                if gap < RECT_GAP_MIN:
+                    tight.append(f"框{i} 与 框{j} 间距 {gap} < {RECT_GAP_MIN}")
+        if tight:
+            add("SCH-BX-04", "warn", "分区框间距过小", tight)
+
+    # ---------- SCH-WR-STYLE-01 导线样式 ----------
+    styled = [ln for ln in lines
+              if ln.get("strokeColor") or ln.get("strokeWidth") or ln.get("strokeStyle")]
+    if styled:
+        sample = [f"{ln.get('id')}: color={ln.get('strokeColor')} width={ln.get('strokeWidth')}"
+                  for ln in styled[:6]]
+        add("SCH-WR-STYLE-01", "info",
+            f"存在 {len(styled)} 条非默认样式导线（ref 建议电源线 #D90000/宽2，本项目尚未定为硬规则）",
+            sample)
+    unverifiable.append({
+        "rule": "SCH-WR-STYLE-01(电源归属)",
+        "reason": "源记录 WIRE 只含 zIndex/locked，不含网络名，无法把 LINE 归到电源网",
+        "howToCheck": "需与 brief 的 netMap 或 WIRE↔LINE lineGroup 映射联合判定",
+    })
+
+    errors = [v for v in violations if v["severity"] == "error"]
+    return {
+        "schema": OUT_SCHEMA,
+        "ok": not errors,
+        "counts": {
+            "records": {k: len(v) for k, v in sorted(recs.items())},
+            "badLines": bad,
+            "components": len(comps),
+            "rects": len(rects),
+            "lines": len(lines),
+            "styledLines": len(styled),
+        },
+        "violations": violations,
+        "unverifiable": unverifiable,
+        "meta": {
+            "rectMin": RECT_MIN, "rectMax": RECT_MAX, "rectGapMin": RECT_GAP_MIN,
+            "rectStyle": RECT_STYLE, "rectRadius": RECT_RADIUS,
+            "coordinateNote": "源记录 y = -brief y；本脚本只在源坐标内比较",
+            "limits": ["RECT 样式字段名未经真实样本校准", "LINE 无法归到网络"],
+        },
+    }
+
+
+def summarize(res):
+    c = res["counts"]
+    print(f"records: {c['records']}  badLines={c['badLines']}")
+    print(f"components={c['components']} rects={c['rects']} lines={c['lines']} styledLines={c['styledLines']}")
+    print("-" * 70)
+    if res["violations"]:
+        for v in res["violations"]:
+            print(f"* {v['rule']} [{v['severity']}] x{v['count']}: {v['message']}")
+            for it in v["items"]:
+                print(f"    {it}")
+    else:
+        print("违规: 无")
+    print("-" * 70)
+    print("无法机检:")
+    for u in res["unverifiable"]:
+        print(f"  {u['rule']}: {u['reason']}\n      → {u['howToCheck']}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="源记录审计：分区框 + 导线样式（离线）")
+    ap.add_argument("--source", nargs="+", required=True, help="getDocumentSource 导出文本（可多个）")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--strict", action="store_true", help="warn 也当失败")
+    ap.add_argument("--quiet", action="store_true")
+    a = ap.parse_args(argv)
+
+    results = []
+    for p in a.source:
+        try:
+            text = load_source(p)
+        except OSError as exc:
+            print(json.dumps({"schema": OUT_SCHEMA, "ok": False,
+                              "errors": [{"code": "SOURCE_UNREADABLE", "msg": str(exc)}]}, ensure_ascii=False))
+            return 2
+        res = audit(text)
+        res["source"] = p
+        results.append(res)
+        if not a.quiet:
+            print(f"== {p}")
+            summarize(res)
+
+    payload = results[0] if len(results) == 1 else {"schema": OUT_SCHEMA, "results": results}
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        if not a.quiet:
+            print("JSON 已写出:", a.out)
+
+    bad = [v for r in results for v in r["violations"]
+           if v["severity"] == "error" or (a.strict and v["severity"] == "warn")]
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

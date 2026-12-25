@@ -1,0 +1,47 @@
+{
+  "schema": "schematic-brief/v1",
+  "project": {"friendlyName": "fixture-defect"},
+  "generatedAt": "2026-12-26T00:00:00.000Z",
+  "detail": true,
+  "pageOrder": [{"tag": "P1", "name": "1_PWR"}, {"tag": "P2", "name": "电源入口"}],
+  "pages": [
+    {
+      "tag": "P1",
+      "name": "1_PWR",
+      "showTitleBlock": true,
+      "counts": {"components": 4, "realComponents": 2, "netflags": 1, "wireGroups": 2, "labels": 3, "visibleLabels": 2},
+      "drc": {"total": 1, "byType": {"warn": 1}, "items": []},
+      "components": [
+        {"ref": "J1", "name": "XT60", "x": 150, "y": 690, "rot": 0,
+         "pins": [{"n": "1", "x": 130, "y": 690, "nc": false}, {"n": "2", "x": 170, "y": 690, "nc": false}]},
+        {"ref": "X1", "name": "OUTSIDE", "x": 1200, "y": 400, "rot": 0, "pins": []}
+      ],
+      "netflags": [{"net": "GND", "x": 170, "y": 650, "rot": 0}],
+      "wireGroups": [
+        {"id": "w1", "net": "VBAT_IN", "segments": [[130, 690, 130, 650]], "labels": []},
+        {"id": "w2", "net": "INJ", "segments": [[200, 100, 900, 100]], "labels": []}
+      ],
+      "labels": [
+        {"id": "l1", "key": "Name", "text": "VBAT_IN", "x": 120, "y": 690, "visible": true, "parent": "p1"},
+        {"id": "l2", "key": "Name", "text": "GND", "x": 850, "y": 175, "visible": false, "parent": "p2"},
+        {"id": "l3", "key": "Name", "text": "={Manufacturer Part}", "x": 790, "y": 170, "visible": true, "parent": "p3"}
+      ],
+      "texts": [],
+      "rawComponents": [{"id": "s1", "componentType": "sheet", "x": 0, "y": 0, "rot": 0}]
+    },
+    {
+      "tag": "P2",
+      "name": "电源入口",
+      "showTitleBlock": false,
+      "counts": {"components": 1, "realComponents": 0, "netflags": 0, "wireGroups": 0, "labels": 0, "visibleLabels": 0},
+      "drc": {"total": 0, "byType": {}, "items": []},
+      "components": [],
+      "netflags": [],
+      "wireGroups": [],
+      "labels": [],
+      "texts": [],
+      "rawComponents": [{"id": "s2", "componentType": "sheet", "x": 5, "y": 0, "rot": 0}]
+    }
+  ],
+  "netMap": {"VBAT_IN": ["J1.1"], "GND": ["J1.2"]}
+}

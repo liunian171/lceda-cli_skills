@@ -1,0 +1,49 @@
+{
+  "schema": "schematic-brief/v1",
+  "project": {"friendlyName": "fixture-clean"},
+  "generatedAt": "2026-12-26T00:00:00.000Z",
+  "detail": true,
+  "pageOrder": [{"tag": "P1", "name": "1_PWR"}, {"tag": "P2", "name": "2_MCU"}],
+  "pages": [
+    {
+      "tag": "P1",
+      "name": "1_PWR",
+      "showTitleBlock": true,
+      "counts": {"components": 3, "realComponents": 2, "netflags": 1, "wireGroups": 1, "labels": 2, "visibleLabels": 1},
+      "drc": {"total": 0, "byType": {}, "items": []},
+      "components": [
+        {"ref": "J1", "name": "XT60", "x": 150, "y": 690, "rot": 0,
+         "pins": [{"n": "1", "x": 130, "y": 690, "nc": false}, {"n": "2", "x": 170, "y": 690, "nc": false}]},
+        {"ref": "C1", "name": "100nF", "x": 250, "y": 600, "rot": 90,
+         "pins": [{"n": "1", "x": 250, "y": 610, "nc": false}, {"n": "2", "x": 250, "y": 590, "nc": false}]}
+      ],
+      "netflags": [{"net": "GND", "x": 170, "y": 650, "rot": 0}],
+      "wireGroups": [
+        {"id": "w1", "net": "VBAT_IN", "segments": [[130, 690, 130, 650]], "labels": []}
+      ],
+      "labels": [
+        {"id": "l1", "key": "Name", "text": "VBAT_IN", "x": 120, "y": 690, "visible": true, "parent": "p1"},
+        {"id": "l2", "key": "Name", "text": "GND", "x": 850, "y": 175, "visible": false, "parent": "p2"}
+      ],
+      "texts": [],
+      "rawComponents": [{"id": "s1", "componentType": "sheet", "x": 0, "y": 0, "rot": 0}]
+    },
+    {
+      "tag": "P2",
+      "name": "2_MCU",
+      "showTitleBlock": true,
+      "counts": {"components": 2, "realComponents": 1, "netflags": 0, "wireGroups": 0, "labels": 0, "visibleLabels": 0},
+      "drc": {"total": 0, "byType": {}, "items": []},
+      "components": [
+        {"ref": "U1", "name": "MCU", "x": 400, "y": 500, "rot": 0,
+         "pins": [{"n": "1", "x": 380, "y": 500, "nc": false}, {"n": "2", "x": 420, "y": 500, "nc": false}]}
+      ],
+      "netflags": [],
+      "wireGroups": [],
+      "labels": [],
+      "texts": [],
+      "rawComponents": [{"id": "s2", "componentType": "sheet", "x": 0, "y": 0, "rot": 0}]
+    }
+  ],
+  "netMap": {"VBAT_IN": ["J1.1"], "GND": ["J1.2", "C1.2"]}
+}

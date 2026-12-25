@@ -35,7 +35,8 @@ REPORT_SECTIONS = [
     "变更、未验证项与上电注意",
     "交付结论与遗留事项",
 ]
-REPORT_REQUIRED_EVIDENCE_TYPES = {"netmap", "drc", "render"}
+REPORT_REQUIRED_EVIDENCE_TYPES = {"netmap", "drc", "render", "rules"}
+RULES_EVIDENCE_SCHEMAS = ("schematic-page-rules-audit/v1", "lceda-sch-frame-check/v1")
 
 ECO_SECTIONS = [
     "变更原因与用户原文",
@@ -149,6 +150,79 @@ def check_evidence(root: Path, fm: dict, required_types: set[str], errors: list[
     return types
 
 
+def _rules_doc_summary(doc: dict) -> dict:
+    """把规则审计 JSON 归一成 {schema, ok, errors, byRule}；多 brief 的 results 逐个合并。"""
+    if isinstance(doc.get("results"), list):
+        parts = [_rules_doc_summary(x) for x in doc["results"] if isinstance(x, dict)]
+        by_rule: dict = {}
+        for p in parts:
+            for k, v in p["byRule"].items():
+                by_rule[k] = by_rule.get(k, 0) + v
+        return {"schema": doc.get("schema"), "ok": bool(parts) and all(p["ok"] for p in parts),
+                "errors": sum(p["errors"] for p in parts), "byRule": by_rule}
+
+    schema = doc.get("schema")
+    errs, by_rule = 0, {}
+    if schema == "schematic-page-rules-audit/v1":
+        for f in doc.get("findings") or []:
+            if isinstance(f, dict) and str(f.get("severity")) == "error":
+                rule = str(f.get("rule"))
+                errs += 1
+                by_rule[rule] = by_rule.get(rule, 0) + 1
+    elif schema == "lceda-sch-frame-check/v1":
+        for v in doc.get("violations") or []:
+            if isinstance(v, dict) and str(v.get("severity")) == "error":
+                rule = str(v.get("rule"))
+                n = int(v.get("count") or 1)
+                errs += n
+                by_rule[rule] = by_rule.get(rule, 0) + n
+    return {"schema": schema, "ok": doc.get("ok") is True, "errors": errs, "byRule": by_rule}
+
+
+def check_rules_evidence(root: Path, fm: dict, errors: list[dict]) -> dict:
+    """规则审计证据必须「真清零」，不是「文件存在」。
+
+    旧门禁只校验 evidence 里的文件存在，于是拿着 3 条 error 的规则审计 JSON 也能 ok:true。
+    这里额外要求：至少一份规则审计 JSON（两个 schema 之一），且 ok=true、error 级违规数为 0。
+    只声明规则而拿不出证据的（例如只有空 {} 的占位文件）同样判红。
+    """
+    entries = fm.get("evidence") or []
+    found = []
+    for entry in entries if isinstance(entries, list) else []:
+        if isinstance(entry, dict):
+            entry = entry.get("path")
+        s = str(entry or "").strip()
+        if not s or is_placeholder(s):
+            continue
+        p = Path(s)
+        target = p if p.is_absolute() else (root / p)
+        if not target.is_file():
+            continue
+        try:
+            doc = json.loads(target.read_text(encoding="utf-8", errors="ignore"))
+        except Exception:  # noqa: BLE001 — 非 JSON 证据与规则无关，跳过
+            continue
+        if not isinstance(doc, dict) or doc.get("schema") not in RULES_EVIDENCE_SCHEMAS:
+            continue
+        summary = _rules_doc_summary(doc)
+        summary["path"] = s
+        found.append(summary)
+
+    if not found:
+        errors.append({"code": "RULES_EVIDENCE_MISSING",
+                       "msg": "缺少规则审计证据：需附 schematic-page-rules-audit/v1 或 lceda-sch-frame-check/v1 的 JSON"})
+        return {"files": 0, "errorViolations": 0}
+    for f in found:
+        if not f["ok"]:
+            errors.append({"code": "RULES_EVIDENCE_NOT_OK",
+                           "msg": f"规则审计未通过（ok != true）: {f['path']}", "path": f["path"]})
+        if f["errors"]:
+            errors.append({"code": "RULES_ERRORS_PRESENT",
+                           "msg": f"规则审计仍有 {f['errors']} 条 error: {f['byRule']}",
+                           "path": f["path"], "byRule": f["byRule"]})
+    return {"files": len(found), "errorViolations": sum(f["errors"] for f in found)}
+
+
 def check_report(path: Path, root: Path) -> dict:
     errors, warnings = [], []
     if not path.is_file():
@@ -182,7 +256,8 @@ def check_report(path: Path, root: Path) -> dict:
             errors.append({"code": "REQUIREMENTS_SUMMARY_FILE_MISSING", "msg": f"requirements_summary file not found: {summary}", "path": summary})
     checked = check_sections(lines, REPORT_SECTIONS, errors)
     types = check_evidence(root, fm, REPORT_REQUIRED_EVIDENCE_TYPES, errors)
-    return {"schema": OUT_SCHEMA, "kind": "report", "ok": not errors, "file": str(path), "project": fm.get("project"), "version": ver, "requirements_version": req_ver, "checkedSections": checked, "evidenceTypes": sorted(types), "errors": errors, "warnings": warnings, "scope": "schematic completion report structure + evidence existence only; not a technical correctness proof"}
+    rules_ev = check_rules_evidence(root, fm, errors)
+    return {"schema": OUT_SCHEMA, "kind": "report", "ok": not errors, "file": str(path), "project": fm.get("project"), "version": ver, "requirements_version": req_ver, "checkedSections": checked, "evidenceTypes": sorted(types), "rulesEvidence": rules_ev, "errors": errors, "warnings": warnings, "scope": "schematic completion report structure + evidence existence + 规则审计真清零（不含电气/热/EMI 正确性）"}
 
 
 def check_eco(path: Path, root: Path, mode: str) -> dict:

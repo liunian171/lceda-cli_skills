@@ -253,9 +253,21 @@ pending:
     blocked_by: 'schematic-brief 的 frames[] 为空，不含 RECT 图元'
     how_to_check: getDocumentSource('active') 取源 RECT 或 renderRegion 目检
   - id: SCH-AT
-    title: '属性可见性与模板未解析（如 ={Manufacturer Part} 字面量）'
-    blocked_by: '尚未建立专门断言，目前仅被 SCH-SH-03 顺带暴露位置问题'
-    how_to_check: '从 brief 的 labels[].text 前缀 = 或 { 判定，待实现'
+    title: '属性可见性（可见属性名白名单）'
+    status: rejected_as_designed
+    decided: '2026-12-26'
+    reason: >-
+      原计划判「标签文本以 = 或 { 开头即未解析」，用 H750 真实 brief 核对否决：
+      27 个 ={...} 标签中 25 个是 visible=true 的正常模板语法（={Value} / ={Manufacturer Part}），
+      按原判据会产生 25 条假阳性（误报率 96%）。唯一真问题（落在标题栏区）已被 SCH-SH-03 覆盖。
+      ATTRMATCHCODE 属 EDA 原生 DRC，已由 brief 的 drc.items[] 承载，不应在 Python 侧重写。
+    remaining_option: '只做可见属性名白名单（Designator / Name），实测当前 0 命中，纯护栏'
+    how_to_check: 'labels[].key + visible 组合判定'
+  - id: SCH-DRC
+    title: '把 EDA 原生 DRC 纳入规则体系（白名单化）'
+    blocked_by: '尚未实现；需要先定义原生规则白名单与豁免方式'
+    how_to_check: 'brief 的 drc.items[].rule，非白名单项直接 error；SHOWDANDLING 等低价值项显式列入白名单'
+    known_native_rules: [ATTRMATCHCODE, CHECKFLOATPIN, SHOWDANDLING, OBJECTOUTSIDESHEET]
   - id: SCH-WR-STYLE
     title: '线色/线宽语义（电源红粗）'
     blocked_by: 'brief 不含导线样式'

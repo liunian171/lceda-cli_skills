@@ -56,16 +56,24 @@ def make_evidence(root):
         p = root / "evidence" / name
         p.write_text("{}\n", encoding="utf-8")
         files[name] = ("evidence/" + name)
+    # 规则审计证据：门禁要求 ok=true 且 error 级违规为 0（只存在是不够的）
+    rules = root / "evidence" / "rules.json"
+    rules.write_text(json.dumps({
+        "schema": "schematic-page-rules-audit/v1", "ok": True,
+        "counts": {"error": 0, "warn": 0, "total": 0}, "byRule": {}, "findings": [],
+    }, ensure_ascii=False), encoding="utf-8")
+    files["rules.json"] = "evidence/rules.json"
     return files
 
 
 def report_text(ev, status="complete", types=None, requirements="requirements.md", **overrides):
-    types = types if types is not None else ["netmap", "drc", "render"]
+    types = types if types is not None else ["netmap", "drc", "render", "rules"]
     fm = {
         "schema": "lceda-schematic-design-report/v1", "stage": "schematic", "project": "demo", "version": 1,
         "date": "2026-12-25", "status": status, "requirements_summary": requirements,
         "requirements_version": 1, "prepared_by": "executor", "verified_by": "independent reviewer",
-        "source": "user request 2026-12-25", "evidence_types": types, "evidence": [ev[k] for k in ("netmap.json", "drc.json", "render.txt")],
+        "source": "user request 2026-12-25", "evidence_types": types,
+        "evidence": [ev[k] for k in ("netmap.json", "drc.json", "render.txt", "rules.json")],
     }
     for k, v in overrides.items():
         fm[k] = v
@@ -161,6 +169,62 @@ class SchematicLifecycleGateTest(unittest.TestCase):
         rc, v = run("report", p, self.root)
         self.assertEqual(rc, 1)
         self.assertIn("REQUIRED_SECTION_MISSING", {e["code"] for e in v["errors"]})
+
+    # ---- 规则审计证据必须真清零（2026-12-26 加严） ----
+    def _rules(self, doc):
+        (self.root / "evidence" / "rules.json").write_text(
+            json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+    def test_rules_evidence_missing_blocks(self):
+        (self.root / "evidence" / "rules.json").unlink()
+        p = self.write("report-norules.md", report_text(self.evidence))
+        rc, v = run("report", p, self.root)
+        self.assertEqual(rc, 1)
+        self.assertIn("RULES_EVIDENCE_MISSING", {e["code"] for e in v["errors"]})
+
+    def test_rules_evidence_with_error_violations_blocks(self):
+        self._rules({"schema": "schematic-page-rules-audit/v1", "ok": False,
+                     "counts": {"error": 2, "warn": 0, "total": 2},
+                     "byRule": {"SEG_DIAG": 2},
+                     "findings": [{"page": "P1", "rule": "SEG_DIAG", "severity": "error", "detail": "x"},
+                                  {"page": "P1", "rule": "SEG_DIAG", "severity": "error", "detail": "y"}]})
+        p = self.write("report-err.md", report_text(self.evidence))
+        rc, v = run("report", p, self.root)
+        self.assertEqual(rc, 1)
+        codes = {e["code"] for e in v["errors"]}
+        self.assertIn("RULES_EVIDENCE_NOT_OK", codes)
+        self.assertIn("RULES_ERRORS_PRESENT", codes)
+        self.assertEqual(v["rulesEvidence"]["errorViolations"], 2)
+
+    def test_rules_evidence_ok_true_but_errors_present_blocks(self):
+        # 防「ok 字段说 true、findings 里其实有 error」的矛盾证据
+        self._rules({"schema": "schematic-page-rules-audit/v1", "ok": True,
+                     "counts": {"error": 1},
+                     "findings": [{"page": "P1", "rule": "GRID_OFF_5", "severity": "error", "detail": "z"}]})
+        p = self.write("report-mixed.md", report_text(self.evidence))
+        rc, v = run("report", p, self.root)
+        self.assertEqual(rc, 1)
+        self.assertIn("RULES_ERRORS_PRESENT", {e["code"] for e in v["errors"]})
+
+    def test_rules_evidence_accepts_frame_check_schema(self):
+        self._rules({"schema": "lceda-sch-frame-check/v1", "ok": True,
+                     "violations": [{"rule": "SCH-SH-04", "severity": "warn", "count": 3, "page": "P1"}],
+                     "pages": [], "unverifiable": []})
+        p = self.write("report-frame.md", report_text(self.evidence))
+        rc, v = run("report", p, self.root)
+        self.assertEqual(rc, 0, v["errors"])
+        self.assertEqual(v["rulesEvidence"]["files"], 1)
+        self.assertEqual(v["rulesEvidence"]["errorViolations"], 0)
+
+    def test_rules_evidence_accepts_multi_brief_results(self):
+        self._rules({"schema": "lceda-sch-frame-check/v1",
+                     "results": [{"schema": "lceda-sch-frame-check/v1", "ok": True, "violations": []},
+                                 {"schema": "lceda-sch-frame-check/v1", "ok": True, "violations": []}]})
+        p = self.write("report-multi.md", report_text(self.evidence))
+        rc, v = run("report", p, self.root)
+        self.assertEqual(rc, 0, v["errors"])
+        self.assertEqual(v["rulesEvidence"]["files"], 1)
+        self.assertEqual(v["rulesEvidence"]["errorViolations"], 0)
 
     def test_eco_template_draft_is_blocked(self):
         rc, v = run("eco", ECO_TPL, ROOT, mode="plan")

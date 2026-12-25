@@ -297,6 +297,10 @@
 | `scripts/audit/round-accept.py` | 一轮改动离线验收闸门（netMap/DRC/wire-audit/graph/coincide/blind 一次判 PASS/FAIL） | 改动收尾必跑 |
 | `scripts/audit/wire-audit.js` | 导线+标签综合审计（8 类问题一次出），改动后必跑 | 发现新检查项就补 |
 | `scripts/audit/snapshot.js` | 四件套快照（netMap/导线/标签 parent/DRC），改动前必跑 | — |
+| `rules/sch-rules.yaml` | **原理图规则表（机读单一事实源）**：22 条 `SCH-*`，含 severity/waiver/enforced_by/params；改规则必须与正文、脚本、双态夹具同一次提交 | 2026-12-26 L-235 |
+| `docs/sch-rules.md` | **原理图规则规范（正文）**：分层执行表、编号体系、逐条参数与反例、无法机检清单、变更纪律 | 与 yaml 同步 |
+| `scripts/audit/sch-frame-check.py` | **页级/框级审计**：图框原点/安全区/标题栏禁布区（点+线段）/页名/页密度，离线吃 brief | 改 SCH-SH 规则时同步 |
+| `docs/ref-intake.md` | **第三方 ref 吸收台账**：14 个 GitHub 仓库的可吸收能力、落点、许可证、状态 | 每吸收一条就更新状态 |
 | `scripts/backup/` | 工程本地备份（.epro2 整包 + 按文档拆的可 diff jsonl） | — |
 | `design/orig-wires.json` | 从备份解析出的**原始导线几何**（差分基线） | 换工程时重生成 |
 | `design/snapshots/` | **四件套基线快照**（当前正式基线 `after-blind-fix.json` = 57 导线/171 段/20 网络/86 连接/DRC 0；`clean-baseline.json` 等为历史基线） | 每轮验收后新增，不删旧的 |

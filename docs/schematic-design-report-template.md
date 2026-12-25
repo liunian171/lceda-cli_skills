@@ -10,6 +10,8 @@ requirements_version: 1
 prepared_by: "<填写：执行者/会话>"
 verified_by: "<填写：独立审查者或用户确认来源>"
 source: "<填写：用户需求/版本记录/对话来源>"
+# evidence_types 必填四类：netmap / drc / render / rules
+# rules = schematic-page-rules-audit/v1 或 lceda-sch-frame-check/v1 的 JSON，且门禁会校验 ok=true、error 级违规为 0
 evidence_types: []
 evidence: []
 ---

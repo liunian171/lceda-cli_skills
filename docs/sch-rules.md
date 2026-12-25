@@ -159,9 +159,25 @@
 | `SCH-SH-01`（规格部分）：图框是否 A4、Border、Device | brief 不含 `tb.Size / Page Size / Border / Device` | 活 API probe 的 `tb` 字段 |
 | `SCH-WR-STYLE`：线色/线宽语义（电源红粗） | brief 不含导线样式 | `getDocumentSource` 的源 LINE 记录 |
 | `SCH-BX` 衍生：器件排布节距、框内器件流向 | brief 只有坐标，无分区归属 | 需先拿到 RECT 才能归属 |
-| `SCH-AT`：属性模板未解析（`={Manufacturer Part}` 这类字面量） | 目前只被 `SCH-SH-03` 顺带发现位置问题，没有专门断言 | 待建：从 `labels[].text` 前缀 `=` 或 `{` 判定 |
+| `SCH-AT`：属性可见性白名单 | 见 §8.1 ——「模板未解析」不是缺陷，不能按原计划建规则 | 若需要，只做「可见属性名 ∈ {Designator, Name}」，实测当前 0 命中 |
 
 **这些一律不得用"脚本 PASS"冒充已检查。** 报告里必须列为 UNVERIFIABLE 并写明所需数据源。
+
+### 8.1 `SCH-AT` 被否决：`={...}` 是正常语法，不是未解析
+
+原计划把"标签文本以 `=` 或 `{` 开头"判为 error（意图覆盖 `ATTRMATCHCODE` 类残留）。用 H750 驱动板真实 brief 核对后 **否决**：
+
+| 实测（`L225d-p2-brief-detail.json`） | 数值 |
+|---|---|
+| 含 `={...}` 的标签总数 | 27 |
+| 其中 `visible=true` | 25 |
+| 唯一落在标题栏禁布区的 | 1（已被 `SCH-SH-03` 捕获） |
+
+`={Value}` / `={Manufacturer Part}` 是嘉立创EDA 的**正常模板语法**，画布渲染时解析为实际值。若按原计划建规则，两页会产生 **25 条假阳性，误报率 96%**。
+
+另外 `ATTRMATCHCODE` 是 EDA 原生 DRC 的规则名，已出现在 `schematic-brief` 的 `drc.items[]` 中（当前工程 0 条）。用 Python 重写一遍原生 DRC 没有价值——正确做法是把原生 DRC 结果纳入规则体系（见 `rules/sch-rules.yaml` 的 `pending.SCH-DRC`）。
+
+保留的低优先做法：`SCH-AT` 只做「可见属性名白名单」（仅允许 `Designator` / `Name`）。实测当前可见标签只有 `Name`(65)，`Global Net Name` 全部隐藏，**0 命中**，属纯护栏。
 
 ---
 

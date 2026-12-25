@@ -3085,6 +3085,28 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 验证：`pytest tests` **473 passed, 0 failed**（新增 14 例）。
 - 未做：SCH-BX（分区框）仍无断言，因 `schematic-brief` 的 `frames[]` 为空；`schematic-lifecycle-gate.py` 尚未把新规则纳入收尾门禁。
 
+### 2026-12-26 L-236 三项收尾：SCH-AT 否决 / 门禁加严 / 文档登记
+
+**① `SCH-AT` 按原计划否决（数据驱动）**
+- 原计划：标签文本以 `=` 或 `{` 开头即判「模板未解析」→ error，意图覆盖 ATTRMATCHCODE 类残留。
+- 用 `L225d-p2-brief-detail.json` 核对：含 `={...}` 的标签 27 个，其中 **25 个 `visible=true`**，`={Value}` / `={Manufacturer Part}` 是嘉立创EDA 正常模板语法（渲染时解析）。按原判据两页产生 25 条假阳性，**误报率 96%**。唯一真问题（落在标题栏区）已被 `SCH-SH-03` 捕获。
+- 另：`ATTRMATCHCODE` 是 EDA 原生 DRC 规则名，已在 `brief.drc.items[]` 中（当前 0 条），Python 侧重写无价值。
+- 处置：`rules/sch-rules.yaml` 的 pending 把 `SCH-AT` 标 `status: rejected_as_designed` 并留 `remaining_option`（只做可见属性名白名单，实测 0 命中）；新增 pending `SCH-DRC`（把原生 DRC 白名单化，附 `known_native_rules` 四个：ATTRMATCHCODE / CHECKFLOATPIN / SHOWDANDLING / OBJECTOUTSIDESHEET）；正文 `docs/sch-rules.md` 新增 §8.1 记录否决依据。
+
+**② `schematic-lifecycle-gate.py` 从「文件存在」升级为「规则真清零」**
+- 旧行为：只校验 `evidence` 里的文件存在 + 类型齐全，**不读内容** → 拿 3 条 error 的规则审计 JSON 也能 `ok:true`（假通过）。
+- 新行为：`REPORT_REQUIRED_EVIDENCE_TYPES` 增加 `rules`；新增 `check_rules_evidence()`——找到 `schematic-page-rules-audit/v1` 或 `lceda-sch-frame-check/v1` 的 JSON，要求 `ok=true` **且** error 级违规数为 0；新增错误码 `RULES_EVIDENCE_MISSING` / `RULES_EVIDENCE_NOT_OK` / `RULES_ERRORS_PRESENT`；输出新增 `rulesEvidence: {files, errorViolations}`；`scope` 改写为「+ 规则审计真清零」。多 brief 的 `results[]` 形态已支持。
+- 测试 +6 例（缺证据 / 有 error / ok=true 但 findings 有 error 的矛盾证据 / frame-check schema / results 多 brief / 正常通过），gate 测试 15 passed。
+- **影响面（已知且有意）**：现有 `design/h750-dual-board/driver/schematic-design-report.md` 由「通过」变为 2 条 error：`EVIDENCE_TYPES_INCOMPLETE(missing: rules)` + `RULES_EVIDENCE_MISSING`。补齐方式：跑 `schematic-page-rules-audit.py` + `sch-frame-check.py` 产出 JSON，加进 front matter `evidence`，并在 `evidence_types` 加 `rules`。模板 `docs/schematic-design-report-template.md` 已加注释说明必填四类。
+
+**③ 文档登记**
+- `AGENTS.md` §五 文档地图新增 4 行：`rules/sch-rules.yaml`、`docs/sch-rules.md`、`scripts/audit/sch-frame-check.py`、`docs/ref-intake.md`。
+- `scripts/README.md` 的 `audit/` 段新增 `sch-frame-check.py` 条目（用途/判据/两条实现纪律/UNVERIFIABLE 边界）。
+
+- 验证：`pytest tests` **478 passed, 0 failed**（本轮新增 6 + 上轮 14）。
+- 遗留：`SCH-DRC`（原生 DRC 白名单化）未实现，是当前唯一"有真实缺陷可接"的候选规则组。
+
+
 
 
 

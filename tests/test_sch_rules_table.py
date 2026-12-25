@@ -122,11 +122,17 @@ class TableMatchesScriptsTest(unittest.TestCase):
 class DocConsistencyTest(unittest.TestCase):
     def setUp(self):
         self.t = load_table()
+        # 正文里可以提到 EDA 原生 DRC 规则名（它们是 EDA 的，不是本表的），
+        # 允许集合从 pending.SCH-DRC.known_native_rules 取，避免测试里再列一份。
+        native = set()
+        for p in self.t.get("pending") or []:
+            native |= set(p.get("known_native_rules") or [])
         self.allowed = (set(self.t["rules"])
                         | {p["id"] for p in (self.t.get("pending") or [])}
                         | set(self.t["groups"])
                         | set(self.t["severities"])
-                        | set(self.t["waiver_levels"]))
+                        | set(self.t["waiver_levels"])
+                        | native)
         self.doc = DOC.read_text(encoding="utf-8")
 
     def test_doc_exists_and_is_not_empty(self):

@@ -96,6 +96,18 @@ python design/save-shot.py design/render1.json design/shots/xxx.png
 
 ## audit/ · 只读检查
 
+### `audit/sch-frame-check.py` —— 原理图图框/安全区/标题栏禁布区审计（离线，只读 brief）
+
+输入 `schematic-brief.js --args '{"detail":true}'` 的输出，判 6 条 `SCH-SH` 规则：图框存在与原点、安全区、标题栏禁布区（点 + 线段穿越双判）、页名格式、页密度、标题栏可见性。
+
+```bash
+python scripts/audit/sch-frame-check.py --brief design/<proj>/evidence/<x>-brief-detail.json \
+  --out design/<proj>/evidence/<x>-frame.json
+```
+
+**用途**：补 `schematic-page-rules-audit.py` 不管的"页级/框级"几何；结果可作为 `schematic-lifecycle-gate.py --kind report` 的 `rules` 类证据。
+**判据**：退出码 0 = 无 error（warn 允许）、1 = 有 error、2 = 输入不可读；`--strict` 让 warn 也算失败。图框尺寸用本项目实测 **1170×825**（ref 文档 1169×827 差 1~2 单位，以实测为准）。两条实现纪律：① **几何判定只取 `visible=true` 的图元**——隐藏属性标签会造成成批假阳性（H750 实测误报率 67%，见 `docs/log.md` L-232）；② **禁布区必须同时判点与线段穿越**，只判端点会漏掉两端在区外、中段横穿标题栏的导线。分区框（RECT）与图框规格（Border/Device）**无法从 brief 判定**，报告里须列 UNVERIFIABLE。规则正文见 `docs/sch-rules.md`，机读表见 `rules/sch-rules.yaml`。
+
 ### `audit/list-projects.js` —— 工程树盘点（工程 + 文件夹归属）
 
 列出当前团队全部工程：uuid / 名称 / 描述 / `folderUuid` / 协作模式 / 是否当前工程，外加所有文件夹与层级。

@@ -1,0 +1,262 @@
+# 原理图规则表 — 单一事实源（机读）
+# 规范正文：docs/sch-rules.md（人读，含反例与"为什么"）
+# 消费方：
+#   scripts/audit/schematic-page-rules-audit.py   （SCH-GRID / SCH-WR / SCH-NF / SCH-CAP / SCH-LB）
+#   scripts/audit/sch-frame-check.py              （SCH-SH）
+# 交叉校验：tests/test_sch_rules_table.py 断言本表 ID 与上述两个脚本内置 ID 完全一致
+# 变更纪律：改规则必须同时改 本表 + docs/sch-rules.md + 脚本 + 双态夹具，同一次提交
+version: 1
+kind: lceda-sch-rules
+updated: '2026-12-26'
+source: docs/sch-rules.md
+coordinate_system:
+  unit: 0.01 inch
+  y_axis: up
+  frame_w: 1170          # 本项目实测（ref 文档为 1169）
+  frame_h: 825           # 本项目实测（ref 文档为 827）
+
+severities: [error, warn, info]
+
+# 豁免权限五档（命名与 rules/pcb-placement-rules.yaml 一致；PCB 侧是 priority→widest，
+# 这里改为「档位→含义」的图例，具体每档谁能用由各规则的 waiver 字段决定）
+waiver_levels:
+  none: 硬底线，谁都不能放宽
+  user_only: 只有用户明确同意
+  user_required: 与用户确认后才能放宽
+  ai_allowed_with_evidence: AI 可放宽，但必须留可核验证据
+  warn_only: 本来就只是提示
+
+groups:
+  SCH-SH: 页面、图框、安全区、标题栏、页密度
+  SCH-GRID: 栅格对齐
+  SCH-WR: 导线（正交、零长、穿体、局部网树）
+  SCH-NF: 网络旗标与网络符号
+  SCH-CAP: 电容（朝向、极性、地旗标共用、去耦距离）
+  SCH-LB: 标签
+
+rules:
+  # ---------------- SCH-SH：页/框级（sch-frame-check.py） ----------------
+  SCH-SH-01:
+    title: '每页有且只有一个 sheet(图框) 组件，位于原点、无旋转'
+    group: SCH-SH
+    scope: frame
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/sch-frame-check.py
+    params: {origin: [0, 0], rot: 0}
+    note: 'brief 不含 tb.Size/Border/Device，是否 A4 图框无法机检，见 docs/sch-rules.md §8'
+  SCH-SH-02:
+    title: '所有可见图元落在安全区'
+    group: SCH-SH
+    scope: frame
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/sch-frame-check.py
+    params: {x: [35, 1140], y: [20, 785]}
+    note: '轴对齐矩形是凸集，只需判端点，不必判线段'
+  SCH-SH-03:
+    title: '不得进入标题栏禁布区（点落入与线段穿越双判）'
+    group: SCH-SH
+    scope: frame
+    severity: error
+    waiver: ai_allowed_with_evidence
+    enforced_by: scripts/audit/sch-frame-check.py
+    params: {x: [460, 1160], y: [10, 190], segment_test: liang_barsky}
+    severity_when_titleblock_hidden: warn
+    note: '几何判定只取可见图元；隐藏属性标签会造成成批假阳性（实测误报率 67%）'
+  SCH-SH-04:
+    title: '页名格式 <序号>_<大写功能缩写>'
+    group: SCH-SH
+    scope: frame
+    severity: warn
+    waiver: user_required
+    enforced_by: scripts/audit/sch-frame-check.py
+    params: {pattern: '^\d+_[A-Z0-9_]+$', example: 2_PWR}
+    note: '改名牵动跨页引用，不允许 AI 自决'
+  SCH-SH-05:
+    title: '页密度：0 器件为空页，超过上限建议拆页'
+    group: SCH-SH
+    scope: frame
+    severity: info
+    waiver: warn_only
+    enforced_by: scripts/audit/sch-frame-check.py
+    params: {max_real_components: 50, empty_is_info: true}
+  SCH-SH-06:
+    title: '标题栏可见性需显式确认'
+    group: SCH-SH
+    scope: frame
+    severity: warn
+    waiver: user_required
+    enforced_by: scripts/audit/sch-frame-check.py
+    params: {expected_field: showTitleBlock}
+
+  # ---------------- SCH-GRID ----------------
+  GRID_OFF_5:
+    title: '器件/引脚/旗标/导线端点必须落在 5 单位栅格'
+    group: SCH-GRID
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {grid: 5, eps: 1.0e-06}
+
+  # ---------------- SCH-WR：导线 ----------------
+  SEG_ZERO:
+    title: '禁止零长线段'
+    group: SCH-WR
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {len: 0}
+  SEG_DIAG:
+    title: '禁止斜线段，只允许 0/90 度正交'
+    group: SCH-WR
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+  WIRE_CROSSES_BODY:
+    title: '导线不得穿越器件引脚包络内部'
+    group: SCH-WR
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {inset: 1, min_overlap: 5, min_pins: 3}
+    note: '包络是引脚内缩矩形；端点落在自身引脚上的段豁免'
+  LOCAL_NET_NOT_SHARED_TREE:
+    title: '同网 >=2 脚时必须存在一棵含 >=2 脚的导线树'
+    group: SCH-WR
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {min_pins_in_tree: 2}
+    note: '防「网络靠名字连上但图上无线」，ERC 不报、人眼易漏'
+
+  # ---------------- SCH-NF：旗标与网络符号 ----------------
+  SINGLE_PIN_FLAG_FOLDED:
+    title: '单脚对单旗标必须一根直线，不得折线'
+    group: SCH-NF
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {segments: 1}
+  SINGLE_PIN_FLAG_DIAG:
+    title: '单脚对单旗标不得斜线'
+    group: SCH-NF
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+  SINGLE_PIN_FLAG_SHORT:
+    title: '单脚对单旗标引线不得过短'
+    group: SCH-NF
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {min_len: 20}
+  FLAG_BODY_OVERLAPS_WIRE:
+    title: '旗标本体不得与来线同侧（压线）'
+    group: SCH-NF
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params:
+      vertical: 'body = (rot==0 ? 1 : -1) * (is_gnd ? -1 : 1)，要求 sign(ay-py) == body'
+      horizontal: 'rot % 180 == 0 才合格'
+  POWER_NET_USES_NAME_LABEL:
+    title: '电源/地网必须用 netflag，不得用可见 Name 文本标签'
+    group: SCH-NF
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params:
+      ground_nets: [GND, AGND, PGND]
+      power_nets: ['+3V3', 3V3, 5V, '+5V', VMOT, VBAT_IN, VBAT_OUT, SW_OUT, VBAT_F, CORE_5V, CORE_3V3, 6V, VIN]
+    note: '新增电源域必须同时改脚本常量与本表'
+
+  # ---------------- SCH-CAP：电容 ----------------
+  CAP_NOT_VERTICAL:
+    title: '位号以 C 开头且恰好 2 脚的电容必须竖直（两脚同 x）'
+    group: SCH-CAP
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+  CAP_POLARITY_INVERTED:
+    title: '电容非地端 y 必须严格大于地端 y（高电位朝上）'
+    group: SCH-CAP
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+  CAP_GND_FLAG_NOT_SHARED:
+    title: '同一排 >=2 颗电容的地不得各挂一个地旗标'
+    group: SCH-CAP
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {row_tolerance_y: 30}
+  CAP_GND_FLAG_NOT_CENTERED:
+    title: '同排共用时地旗标须居中'
+    group: SCH-CAP
+    scope: page
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {center_tolerance: 20}
+  DECOUPLING_CAP_TOO_FAR:
+    title: '去耦电容到同网最近 U* 引脚的曼哈顿距离上限'
+    group: SCH-CAP
+    scope: page
+    severity: warn
+    waiver: ai_allowed_with_evidence
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {max_manhattan: 120, heuristic: true}
+    note: '启发式而非电气判据；跨页供电/远端去耦属合法例外，须带证据豁免'
+
+  # ---------------- SCH-LB：标签 ----------------
+  LABEL_OVER_PIN:
+    title: '可见标签包围盒不得压引脚端点'
+    group: SCH-LB
+    scope: page
+    severity: warn
+    waiver: ai_allowed_with_evidence
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {char_w: 4.6, line_h: 12, tolerance: 2}
+    note: '包围盒为估算；只判 visible=true 且有坐标的标签'
+
+# 冲突策略：同一处同时命中时谁优先
+conflict_policies:
+  - id: D-01
+    rule_a: SCH-SH-03
+    rule_b: SCH-SH-06
+    winner: SCH-SH-06
+    reason: '标题栏隐藏时禁布区约束未确认，SCH-SH-03 自动降为 warn，由用户先确认 SH-06 再谈 SH-03。'
+  - id: D-02
+    rule_a: DECOUPLING_CAP_TOO_FAR
+    rule_b: WIRE_CROSSES_BODY
+    winner: WIRE_CROSSES_BODY
+    reason: '穿体是硬错，去耦距离是启发式；空间不足时先去耦距离记 OPEN，不动导线穿体。'
+
+# 待建（当前无断言，报告里必须列为 UNVERIFIABLE）
+pending:
+  - id: SCH-BX
+    title: '分区框存在性/越界/框内留白/框间距'
+    blocked_by: 'schematic-brief 的 frames[] 为空，不含 RECT 图元'
+    how_to_check: getDocumentSource('active') 取源 RECT 或 renderRegion 目检
+  - id: SCH-AT
+    title: '属性可见性与模板未解析（如 ={Manufacturer Part} 字面量）'
+    blocked_by: '尚未建立专门断言，目前仅被 SCH-SH-03 顺带暴露位置问题'
+    how_to_check: '从 brief 的 labels[].text 前缀 = 或 { 判定，待实现'
+  - id: SCH-WR-STYLE
+    title: '线色/线宽语义（电源红粗）'
+    blocked_by: 'brief 不含导线样式'
+    how_to_check: getDocumentSource 的源 LINE 记录

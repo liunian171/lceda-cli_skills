@@ -3075,6 +3075,17 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 验证：`pytest tests/test_cluster_generator.py` **37 passed / 44 subtests**；全量 `pytest tests` **459 passed，0 failed**。此前 `test_sourcing.py` 的单点失败本次未复现（顺序相关，单独跑与全量跑均绿），仍列为待观察项。
 - 教训：`tests/` 里“钉住某版本的快照/期望表”类断言，必须与它引用的产物同一次提交更新；`git log` 比 `git status` 更能定位漂移来源（本次漂移全在 HEAD，工作区反而是干净的）。
 
+### 2026-12-26 L-235 原理图规则收编为单一事实源（yaml + 正文 + 交叉校验）
+
+- **数量更正**：此前 L-232/L-233 与 ref 台账里说的“13 条既有规则”是照抄 `schematic-page-rules-audit.py` docstring 的**分行数**——那两行把 `SINGLE_PIN_FLAG_FOLDED/_DIAG/_SHORT` 与 `CAP_GND_FLAG_NOT_SHARED/_CENTERED` 各合并成一行。实际独立 ID 是 **16 个**。已修正 ref 台账两处表述。
+- 新增 `rules/sch-rules.yaml`（kind: `lceda-sch-rules`，22 条 = 16 既有 + 6 SCH-SH）：每条含 `title/group/scope/severity/waiver/enforced_by/params`，另有 `groups`、`severities`、`waiver_levels`、`coordinate_system`（1170×825 实测）、`conflict_policies`（2 条）、`pending`（SCH-BX / SCH-AT / SCH-WR-STYLE）。
+- 新增 `docs/sch-rules.md`：分层执行表、编号体系、严重度与五档豁免、按组逐条参数与反例、电源地网清单、**§8 无法机检清单**、§9 变更纪律。SCH-SH 章节写入了 L-232 的两条实现纪律（只看可见图元、禁布区必须判线段穿越）及 67% 误报的实测依据。
+- 新增 `tests/test_sch_rules_table.py` 14 例，把三方钉死：① 表 ID 集合 == 脚本内置 ID 集合（按 group 分派到 `sch-frame-check.py` / `schematic-page-rules-audit.py`）；② 表里的 `severity==warn` 集合 == 脚本 `WARN_RULES` 集合（防“表说 error、脚本当 warn”）；③ `sch-frame-check.py` 的 `RULES` 表 severity/waiver 与 yaml 逐条一致；④ 正文提到的 ID ⊆ 表内 rules/pending/groups；⑤ 正文必须覆盖全部 22 条且说明 pending 三组。
+- **设计决策**：脚本仍用内置常量，不读 yaml——避免审计脚本多一个运行期文件依赖。一致性由上面第 ①②③ 条测试强制，改一边不改另一边必然红。将来若要让 JS 消费，仿 `scripts/lib/pcb_rules_to_json.py` 加转换器即可。
+- 验证：`pytest tests` **473 passed, 0 failed**（新增 14 例）。
+- 未做：SCH-BX（分区框）仍无断言，因 `schematic-brief` 的 `frames[]` 为空；`schematic-lifecycle-gate.py` 尚未把新规则纳入收尾门禁。
+
+
 
 
 

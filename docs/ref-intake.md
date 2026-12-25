@@ -44,7 +44,7 @@
 
 | P | ref | 许可证 | 核心可吸收能力 | 目标落点 | 状态 |
 |---|---|---|---|---|---|
-| P0 | （本项目自身） | — | 现有 13 条审计规则收编为机读表 | `rules/sch-rules.yaml` + `docs/sch-rules.md` | 待定 |
+| P0 | （本项目自身） | — | 现有 16 条审计规则收编为机读表 | `rules/sch-rules.yaml` + `docs/sch-rules.md` | 已吸收 |
 | P0 | lceda-layout-skill | **无 LICENSE** | SCH-* 原理图量化规则（图框/禁布区/分区框/栅格/节距/线色线宽/符号朝向） | 补进 `docs/sch-rules.md` + `rules/sch-rules.yaml` | 进行 |
 | P0 | lceda-pitfall-guard | MIT | 44 条硬坑规则库；netlist 断言输入契约；干净/缺陷双态夹具做法 | 并入 `sch-rules.yaml` 与 `preflight.js`；`tests/fixtures/sch_rules/` | 待定 |
 | P0 | assertboard | MIT | 140 类断言目录（`assertion-catalog-140.md`）、PASS/FAIL/UNVERIFIABLE 三态 | 能力对照表，只补差集 | 待定 |
@@ -219,3 +219,4 @@ L1 ERC/DRC → L2 ngspice → L3 降额 → L4 爬电 → L5 I²R → L6 变异�
 | 2026-12-26 | 建立台账，登记 14 个 ref 与优先级 | 13 条待吸收，1 条不吸收 |
 | 2026-12-26 | 补 §1 现状基线：发现已有 `schematic-page-rules-audit.py` 13 条规则，修正原“原理图侧无规则层”的判断 | 缺口重定义为 4 项：无 yaml 事实源、无正文、无 waiver 分级、覆盖面只到几何 |
 | 2026-12-26 | 收编 `SCH-SH-01~06` 为可执行资产：`scripts/audit/sch-frame-check.py` + `tests/fixtures/sch_frame/{clean,defect}.json` + `tests/test_sch_frame_check.py`（19 例） | lceda-layout-skill 状态 → 进行（仅 SCH-SH 子集，SCH-BX 因 brief 无 RECT 图元暂不可机检） |
+| 2026-12-26 | 建立规则单一事实源：`rules/sch-rules.yaml`（22 条）+ `docs/sch-rules.md`（正文）+ `tests/test_sch_rules_table.py`（14 例交叉校验） | 自查发现既有脚本实为 **16 个**独立 ID 而非 13（docstring 把 `SINGLE_PIN_FLAG_*` 与 `CAP_GND_FLAG_*` 分行合并计数）；13→16 已在两处修正 |

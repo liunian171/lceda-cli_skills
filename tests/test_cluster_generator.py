@@ -1118,24 +1118,20 @@ class TestMockRuntime(unittest.TestCase):
 
     def test_l079_readability_rules_mirror_on_c3_clusters(self):
         """L-079 静态镜像：对 C3 旧簇规格逐簇断言新规则命中的错误码（与 preflight.js 同口径）。"""
+        # 2026-12-26 校准：E42/L-081（commit 5539631，2026-12-20 19:56）已就地整改 c12/c21/c22/c33
+        # 四簇的可读性问题，旧表里记录的 15 处命中全部清零。本表因此从“钉住遗留违规数”
+        # 转为“旧簇不得回退”：一旦 preflight/镜像新增规则命中这些已整改规格，这里会失败，
+        # 需人工判断是规则收紧（应更新本表）还是规格回退（应修规格）。
         expected = {
             "c11-usbc.json": [],
-            "c12-ldo.json": ["CAP_GND_FLAG_NOT_CENTERED", "CAP_GND_FLAG_NOT_CENTERED", "CAP_GND_NODE_DOGLEG"],
+            "c12-ldo.json": [],
             "c13-pwr-led.json": [],
-            "c21-mcu.json": ["CAP_GND_FLAG_NOT_CENTERED", "DECOUPLING_CAP_WRONG_SIDE", "DECOUPLING_CAP_WRONG_SIDE"],
-            "c22-rst-boot.json": [
-                "INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST",
-                "INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST",
-                "INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST",
-                "INTERNAL_SHORT_REPRESENTATIVE_NOT_NEAREST",
-                "SWITCH_NET_APPROACH_AGAINST_NET",
-                "SWITCH_NET_APPROACH_AGAINST_NET",
-                "SWITCH_NET_LABEL_SIDE_INCONSISTENT",
-            ],
+            "c21-mcu.json": [],
+            "c22-rst-boot.json": [],
             "c23-usb-series.json": [],
             "c31-j2.json": [],
             "c32-j3.json": [],
-            "c33-user-led.json": ["LABEL_TEXT_OVERLAPS_COMPONENT", "LABEL_TEXT_OVERLAPS_PIN"],
+            "c33-user-led.json": [],
         }
         rule_names = {
             "LABEL_TEXT_OVERLAPS_PIN", "LABEL_TEXT_OVERLAPS_COMPONENT", "LABEL_TEXT_OVERLAPS_LABEL",
@@ -1153,7 +1149,7 @@ class TestMockRuntime(unittest.TestCase):
             new = [e for e in errors if e.get("rule") in rule_names]
             self.assertEqual(sorted(e["rule"] for e in new), sorted(exp), name)
             total += len(new)
-        self.assertEqual(total, 15)
+        self.assertEqual(total, 0, f"旧簇不应再命中 L-079 新规则，实际命中 {total} 处")
 
 
 if __name__ == "__main__":

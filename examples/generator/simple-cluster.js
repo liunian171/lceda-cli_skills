@@ -850,6 +850,288 @@
       }
     }
 
+    // =====================================================================
+    // L-115 新增生成期/活页审计断言（AGENTS 23）
+    // =====================================================================
+
+    // ㉒ 特殊网络（电源/地）不得用普通可见 Name 文本标签；flag 类型须匹配（电源→Power，地→Ground/AnalogGround/ProtectGround）
+    function assertSpecialNetSymbols(labels = [], flags = [], opts = {}) {
+      const special = new Set((opts.specialNets || ['+5V', '+3V3', '+3.3V', 'VCC', 'VDD', 'GND', 'VIN']).map(String));
+      const groundNets = new Set((opts.groundNets || ['GND', 'AGND', 'PGND', 'VSS']).map(String));
+      for (const l of (labels || [])) {
+        if (!l) continue;
+        const key = l.key == null ? 'Name' : String(l.key);
+        const raw = l.text != null ? l.text : (l.net != null ? l.net : l.value);
+        if (key !== 'Name' || raw == null) continue;
+        const txt = String(raw);
+        if (!special.has(txt)) continue;
+        if (l.valueVisible === false || l.visible === false) continue;
+        err('POWER_NET_USES_NAME_LABEL', `wire Name label "${txt}" @(${l.x != null ? l.x : '?'},${l.y != null ? l.y : '?'}) uses an ordinary text label for special/power net ${txt}; replace it with the proper Power/Ground netflag symbol (AGENTS 15/17/23)`, { net: txt, labelId: l.id || l.primitiveId || null, x: l.x, y: l.y });
+      }
+      for (const f of (flags || [])) {
+        if (!f) continue;
+        const net = String(f.net == null ? '' : f.net);
+        if (!special.has(net)) continue;
+        const type = String(f.type || '');
+        const wantGround = groundNets.has(net);
+        const ok = wantGround ? /Ground/.test(type) : type === 'Power';
+        if (!ok) err('SPECIAL_NET_WRONG_FLAG_TYPE', `netflag for ${net} uses type ${type || '?'}; expected ${wantGround ? 'Ground/AnalogGround/ProtectGround' : 'Power'} (AGENTS 15/23)`, { net, type, expected: wantGround ? 'Ground-like' : 'Power' });
+      }
+    }
+
+    // ㉓ 导线不得从非所属器件本体/引脚包围框内穿过。器件 body 用 pin hull + bodyPad（默认 4）近似；
+    //    线段任一端点落在该器件任意引脚上视为合法接线，整段跳过（含沿引脚边来/去的短段）；
+    //    其余正交线段若与 body 开区间有正长度交集，报 WIRE_CROSSES_COMPONENT_BODY。
+    //    典型：DTR 水平线 (905,385→965,385) 穿过 C11（pin hull 955,375..955,415 + pad4）本体。
+    function assertWireBodyClearance(segs = [], comps = [], opts = {}) {
+      const pad = Number.isFinite(Number(opts.bodyPad)) ? Number(opts.bodyPad) : 4;
+      for (const c of (comps || [])) {
+        if (!c) continue;
+        const pins = (c.worldPins || c.pins || []).filter((p) => p && p.x != null && p.y != null);
+        if (!pins.length) continue;
+        const ref = compRef(c);
+        const xs = pins.map((p) => Number(p.x)), ys = pins.map((p) => Number(p.y));
+        // Prefer real symbol body bbox when the caller has library geometry; fall back to pin hull + bodyPad.
+        const bb = c.bodyBBox || c.body || null;
+        const rect = bb && [bb.x0, bb.x1, bb.y0, bb.y1].every((v) => Number.isFinite(Number(v)))
+          ? { x0: Number(bb.x0), x1: Number(bb.x1), y0: Number(bb.y0), y1: Number(bb.y1) }
+          : { x0: Math.min.apply(null, xs) - pad, x1: Math.max.apply(null, xs) + pad, y0: Math.min.apply(null, ys) - pad, y1: Math.max.apply(null, ys) + pad };
+        for (const s of (segs || [])) {
+          if (!s) continue;
+          const arr = Array.isArray(s) ? s : [s.x1, s.y1, s.x2, s.y2];
+          if (arr.length < 4) continue;
+          const [x1, y1, x2, y2] = arr.slice(0, 4).map(Number);
+          if (![x1, y1, x2, y2].every(Number.isFinite)) continue;
+          const attached = pins.some((p) => (Math.abs(x1 - Number(p.x)) <= EPS && Math.abs(y1 - Number(p.y)) <= EPS)
+            || (Math.abs(x2 - Number(p.x)) <= EPS && Math.abs(y2 - Number(p.y)) <= EPS));
+          if (attached) continue;
+          const rx0 = rect.x0 + EPS, rx1 = rect.x1 - EPS, ry0 = rect.y0 + EPS, ry1 = rect.y1 - EPS;
+          let hit = false;
+          if (Math.abs(y1 - y2) <= EPS) {
+            const a = Math.min(x1, x2), b = Math.max(x1, x2);
+            if (y1 > ry0 && y1 < ry1 && Math.min(b, rx1) - Math.max(a, rx0) > EPS) hit = true;
+          } else if (Math.abs(x1 - x2) <= EPS) {
+            const a = Math.min(y1, y2), b = Math.max(y1, y2);
+            if (x1 > rx0 && x1 < rx1 && Math.min(b, ry1) - Math.max(a, ry0) > EPS) hit = true;
+          }
+          if (hit) {
+            err('WIRE_CROSSES_COMPONENT_BODY', `${s.net || s.key || 'wire'} ${x1},${y1}→${x2},${y2} crosses ${ref} body/pin-hull+${pad} [${rect.x0}..${rect.x1}, ${rect.y0}..${rect.y1}] without terminating at one of its pins; route around / move the wire or component (AGENTS 23)`, { component: ref, rect, seg: [x1, y1, x2, y2], net: s.net || null, key: s.key || null });
+          }
+        }
+      }
+    }
+
+    // ㉔ 框内内容包围盒中心应尽量与框中心重合：|dx|<=max(minTol, ratio*frameW), |dy|<=max(minTol, ratio*frameH)
+    //    默认 ratio=0.10、minTol=25 单位（10 mil/单位）。只对调用者传入的框内电路点（器件 pin/标签/文字）计算，不含框自身。
+    function assertFrameCentering(points = [], frame = {}, opts = {}) {
+      if (!frame) return;
+      const x1 = Number(frame.x1 != null ? frame.x1 : frame.minX), y1 = Number(frame.y1 != null ? frame.y1 : frame.minY);
+      const x2 = Number(frame.x2 != null ? frame.x2 : frame.maxX), y2 = Number(frame.y2 != null ? frame.y2 : frame.maxY);
+      if (![x1, y1, x2, y2].every(Number.isFinite)) return;
+      const pts = (points || []).filter((p) => p && Number.isFinite(Number(p.x)) && Number.isFinite(Number(p.y)));
+      if (!pts.length) return;
+      const xs = pts.map((p) => Number(p.x)), ys = pts.map((p) => Number(p.y));
+      const bx0 = Math.min.apply(null, xs), bx1 = Math.max.apply(null, xs), by0 = Math.min.apply(null, ys), by1 = Math.max.apply(null, ys);
+      const fx = (x1 + x2) / 2, fy = (y1 + y2) / 2, cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2;
+      const ratio = Number.isFinite(Number(opts.toleranceRatio)) ? Number(opts.toleranceRatio) : 0.10;
+      const minTol = Number.isFinite(Number(opts.minTolerance)) ? Number(opts.minTolerance) : 25;
+      const tolX = Math.max(minTol, ratio * (x2 - x1)), tolY = Math.max(minTol, ratio * (y2 - y1));
+      const dx = cx - fx, dy = cy - fy;
+      if (Math.abs(dx) > tolX + EPS || Math.abs(dy) > tolY + EPS) {
+        err('FRAME_CONTENT_NOT_CENTERED', `frame ${frame.key || ''} content bbox [${bx0},${by0}..${bx1},${by1}] center (${cx},${cy}) is offset from frame center (${fx},${fy}) by (${dx.toFixed(1)},${dy.toFixed(1)}), exceeding tolerance (±${tolX.toFixed(1)},±${tolY.toFixed(1)}); re-balance the cluster inside its frame (AGENTS 23)`, { frame: frame.key || null, frameBox: [x1, y1, x2, y2], contentBBox: [bx0, by0, bx1, by1], offset: { dx, dy }, tolerance: { x: tolX, y: tolY }, margins: { left: bx0 - x1, right: x2 - bx1, bottom: by0 - y1, top: y2 - by1 } });
+      }
+    }
+
+    // ㉕ 功能孤岛：保护/滤波/上拉等小器件（targets）应紧邻其所服务的器件/接口（anchor）。
+    //    targets: [{ref, points:[pin...], anchor, anchorPoints:[pin...]}]；默认两 pin 包围盒间隙 maxGap=80 单位。
+    function assertClusterProximity(targets = [], opts = {}) {
+      const maxGap = Number.isFinite(Number(opts.maxGap)) ? Number(opts.maxGap) : 80;
+      const ptsOf = (arr) => (arr || []).map((p) => [Number(Array.isArray(p) ? p[0] : p.x), Number(Array.isArray(p) ? p[1] : p.y)]).filter((p) => p.every(Number.isFinite));
+      const bbox = (arr) => { const xs = arr.map((p) => p[0]), ys = arr.map((p) => p[1]); return { x0: Math.min.apply(null, xs), x1: Math.max.apply(null, xs), y0: Math.min.apply(null, ys), y1: Math.max.apply(null, ys) }; };
+      for (const t of (targets || [])) {
+        if (!t) continue;
+        const a = ptsOf(t.points), b = ptsOf(t.anchorPoints);
+        if (!a.length || !b.length) continue;
+        const A = bbox(a), B = bbox(b);
+        const gapX = Math.max(0, B.x0 - A.x1, A.x0 - B.x1), gapY = Math.max(0, B.y0 - A.y1, A.y0 - B.y1);
+        const gap = Math.hypot(gapX, gapY);
+        if (gap > maxGap + EPS) {
+          err('COMPONENT_CLUSTER_TOO_FAR', `${t.ref || 'component'} pin hull [${A.x0},${A.y0}..${A.x1},${A.y1}] is ${gap.toFixed(1)} units from anchor ${t.anchor || '?'} pin hull [${B.x0},${B.y0}..${B.x1},${B.y1}] (> ${maxGap}); place it beside the component/interface it serves so its cluster membership is obvious (AGENTS 23)`, { ref: t.ref || null, anchor: t.anchor || null, gap, maxGap, targetPins: a, anchorPins: b });
+        }
+      }
+    }
+
+    // ㉖ 同簇本地同网应共享一棵 WIRE 树 + 恰 1 个可见 Name 标签（可另从节点引专用分支/端口到别处）：
+    //    groups: [{key, net, segs, pins:['Y1.1','C3.1',...]}]
+    //    labels: [{net, wire: groupKey, x, y, visible/valueVisible}]
+    //    用于晶振等本地点对点/小拓扑网络，避免“每个引脚各自一个同名标签桩”冒充共享网络。
+    function assertLocalNetSharedTree(net, localPins = [], groups = [], labels = [], opts = {}) {
+      const keyOf = (g) => String(g.key != null ? g.key : (g.id != null ? g.id : JSON.stringify(g.segs || [])));
+      const wireGroups = (groups || []).filter((g) => g && (g.net == null || String(g.net) === String(net)));
+      const ownerOf = (pin) => wireGroups.find((g) => Array.isArray(g.pins) && g.pins.map(String).includes(String(pin)));
+      const missing = (localPins || []).filter((p) => !ownerOf(p));
+      const owners = new Map();
+      for (const p of (localPins || [])) { const g = ownerOf(p); if (g) owners.set(keyOf(g), g); }
+      if (missing.length || owners.size !== 1) {
+        err('LOCAL_NET_NOT_SHARED_TREE', `net ${net}: local pins ${localPins.join(', ')} must be wired into ONE shared wire tree in the local cluster (off-cluster connections may branch off it), but found ${owners.size} wire group(s)${missing.length ? '; ungrouped: ' + missing.join(', ') : ''}; do not use one separate same-name label stub per pin (AGENTS 23)`, { net, localPins, groupCount: owners.size, ungrouped: missing });
+        return;
+      }
+      const [gkey, g] = [...owners.entries()][0];
+      const vis = (labels || []).filter((l) => l && String(l.net != null ? l.net : (l.text != null ? l.text : '')) === String(net)
+        && l.visible !== false && l.valueVisible !== false && (!l.wire || String(l.wire) === String(gkey) || g.key == null && g.id == null));
+      if (vis.length !== 1) {
+        err('LOCAL_NET_LABEL_COUNT', `net ${net}: local shared tree ${gkey} must carry exactly ONE visible Name label (placed on its dedicated off-cluster branch/stub); found ${vis.length}`, { net, group: gkey, labels: vis.map((l) => ({ x: l.x, y: l.y, text: l.text || l.net })) });
+      }
+    }
+
+    // =====================================================================
+    // L-118 新增断言：就近同网电容必须并到目标脚同一棵树/同一个 Power 旗标；
+    //                 晶振负载电容默认竖放在顶部水平信号线下方，GND 旗标在下，XTAL 标签在短分支末端。
+    // =====================================================================
+    // ㉙ 电容非地端（电源/特殊网）必须与目标器件引脚处于同一 WIRE 组并共享该组的同网 Power 旗标。
+    //    caps: [{ref:'C10', net:'VBUS_IN', pin:'C10.1', group:'g10'}]
+    //    groups: [{key:'g10', pins:['C10.1','F1.1'], flags:[{type:'Power',net:'VBUS_IN'}]}]
+    //    opts.targets: {C10:'F1'} 可选：进一步要求目标器件的引脚也在同一组（禁止电容孤岛 + 自己的同网旗标）。
+    //    反例：E48 的 C10 自己一个 VBUS_IN@75,570（组里只有 C10.1），C7.1 自己一个 +3V3@190,350（组里只有 C7.1）。
+    function assertCapPowerFlagSharing(caps = [], groups = [], opts = {}) {
+      const special = new Set((opts.specialNets || ['+5V', '+3V3', 'VIN', 'VBUS_IN', 'VBUS_FUSED']).map(String));
+      const targets = opts.targets || {};
+      for (const c of (caps || [])) {
+        if (!c) continue;
+        const net = String(c.net == null ? '' : c.net);
+        if (!special.has(net)) continue;
+        const g = (groups || []).find((x) => x && (String(x.key) === String(c.group) || (c.group == null && c.pin && Array.isArray(x.pins) && x.pins.map(String).includes(String(c.pin)))));
+        if (!g) { err('CAP_POWER_FLAG_NOT_SHARED', `cap ${c.ref || '?'} ${net}: no wire group found; its non-ground pin must join the local same-net tree/netflag (L-118)`, { ref: c.ref || null, net }); continue; }
+        const pins = (g.pins || []).map(String);
+        const fl = (g.flags || []).filter((f) => f && String(f.net) === net && (f.type == null || /Power/.test(String(f.type))));
+        if (!fl.length) err('CAP_POWER_FLAG_NOT_SHARED', `cap ${c.ref || '?'} ${net}: group ${g.key || '?'} has no Power netflag of the same net; share the target rail flag instead of a separate/blank flag (L-118)`, { ref: c.ref || null, net, group: g.key || null });
+        const others = pins.filter((p) => !p.startsWith(String(c.ref || '') + '.'));
+        if (!others.length) { err('CAP_POWER_TARGET_NOT_SHARED', `cap ${c.ref || '?'} ${net}: its group ${g.key || '?'} contains only the cap pin (no target device pin); do not give a decoupling/load cap its own isolated flag—wire it into the target pin's local tree sharing that netflag (L-118)`, { ref: c.ref || null, net, group: g.key || null }); continue; }
+        const target = targets[c.ref];
+        if (target && !others.some((p) => p.startsWith(String(target) + '.'))) err('CAP_POWER_TARGET_NOT_SHARED', `cap ${c.ref || '?'} ${net}: expected target ${target} pin in same wire group ${g.key || '?'}, got other pins ${others.join(',') || 'none'} (L-118)`, { ref: c.ref || null, net, target: String(target), otherPins: others });
+      }
+    }
+
+    // ㉚ 晶振负载电容规范布局：
+    //    items: [{net:'XTAL1', y1Pin:{x:130,y:570}, cap:{ref:'C3', signal:{x:80,y:570}, gnd:{x:80,y:540}},
+    //             gndFlag:{x:80,y:500}, segs:[[80,570,115,570],[115,570,130,570],[115,570,115,600]],
+    //             labels:[{text:'XTAL1', x:115, y:600, visible:true}]}]
+    //    检查：电容 signal 脚在 GND 脚正上方同 x（竖直、非地端在上）、GND flag 在底脚正下方、signal 与 Y1 pin 同一水平 y；
+    //    组内从 cap.signal 到 y1Pin 的路径每段都必须水平共线；可见 XTAL 标签必须在一条挂在路径节点上的专用分支 stub 末端。
+    function assertCrystalLoadLayout(items = []) {
+      const K = (x, y) => `${Math.round(Number(x) * 100)},${Math.round(Number(y) * 100)}`;
+      for (const it of (items || [])) {
+        if (!it) continue;
+        const net = String(it.net || '');
+        const cap = it.cap || {};
+        const sig = cap.signal || it.signalPin, gnd = cap.gnd || it.gndPin, gf = it.gndFlag || null;
+        if (!sig || !gnd) continue;
+        const sx = Number(sig.x), sy = Number(sig.y), gx = Number(gnd.x), gy = Number(gnd.y);
+        if (!(sx === gx && sy > gy)) {
+          err('CRYSTAL_LOAD_CAP_NOT_VERTICAL', `${net} load cap ${cap.ref || '?'}: signal pin (${sx},${sy}) must be directly above GND pin (${gx},${gy}) at same x — default vertical placement with non-ground pin up / GND pin down (L-118)`, { net, ref: cap.ref || null, signal: sig, gnd });
+        }
+        if (gf) {
+          const fx = Number(gf.x), fy = Number(gf.y);
+          if (fx !== gx || !(gy - fy >= 20)) err('CRYSTAL_LOAD_GND_NOT_BELOW', `${net} load cap ${cap.ref || '?'}: GND netflag @(${fx},${fy}) must sit directly below bottom pin (${gx},${gy}) with vertical drop >=20 (L-118)`, { net, ref: cap.ref || null, gndFlag: gf, gnd });
+        }
+        const y1p = it.y1Pin || null;
+        if (y1p && Number(y1p.y) !== sy) err('CRYSTAL_LOAD_NOT_ON_HORIZONTAL_RAIL', `${net}: Y1 pin (${y1p.x},${y1p.y}) and load cap signal pin (${sx},${sy}) must lie on one horizontal rail (same y); hang vertical caps under that rail (L-118)`, { net, y1Pin: y1p, capSignal: sig });
+        if (!y1p) continue;
+        const segs = it.segs || [];
+        const adj = new Map();
+        segs.forEach((s, i) => { const a = K(s[0], s[1]), b = K(s[2], s[3]); if (!adj.has(a)) adj.set(a, []); if (!adj.has(b)) adj.set(b, []); adj.get(a).push({ to: b, i }); adj.get(b).push({ to: a, i }); });
+        const start = K(sx, sy), goal = K(Number(y1p.x), Number(y1p.y));
+        const q = [start], par = new Map(); par.set(start, null); let found = false;
+        while (q.length) { const cur = q.shift(); if (cur === goal) { found = true; break; } for (const nb of adj.get(cur) || []) { if (!par.has(nb.to)) { par.set(nb.to, { from: cur, i: nb.i }); q.push(nb.to); } } }
+        if (!found) {
+          err('CRYSTAL_LOAD_ROUTE_NOT_HORIZONTAL', `${net}: no wire path in group connects load cap ${cap.ref || '?'} signal pin (${sx},${sy}) to Y1 pin (${y1p.x},${y1p.y}); expected a direct horizontal rail plus short branch stub (L-118)`, { net, capSignal: sig, y1Pin: y1p });
+          continue;
+        }
+        const pathIdx = [], pathNodes = new Set([goal]); let cur = goal;
+        while (par.get(cur)) { const e = par.get(cur); pathIdx.push(e.i); pathNodes.add(e.from); cur = e.from; }
+        const pathSet = new Set(pathIdx);
+        for (const i of pathIdx) { const s = segs[i]; const horiz = Math.abs(s[1] - s[3]) < 1e-6 && Math.abs(s[1] - sy) < 1e-6; if (!horiz) { err('CRYSTAL_LOAD_ROUTE_NOT_HORIZONTAL', `${net}: path segment [${s.join(',')}] between load cap ${cap.ref || '?'} and Y1 is not horizontal on rail y=${sy}; simplify to a straight horizontal rail, put the XTAL label on a short dedicated branch stub (L-118)`, { net, seg: s, railY: sy }); break; } }
+        const labels = (it.labels || []).filter((l) => l && String(l.text != null ? l.text : (l.net != null ? l.net : '')) === net && l.visible !== false && l.valueVisible !== false);
+        let okLabel = false;
+        for (const l of labels) {
+          for (let i = 0; i < segs.length; i++) {
+            if (pathSet.has(i)) continue;
+            const s = segs[i]; const a = [Number(s[0]), Number(s[1])], b = [Number(s[2]), Number(s[3])];
+            const atA = Math.abs(a[0] - l.x) < 1e-6 && Math.abs(a[1] - l.y) < 1e-6, atB = Math.abs(b[0] - l.x) < 1e-6 && Math.abs(b[1] - l.y) < 1e-6;
+            // L-119: the label branch may attach on the horizontal rail on the identifier side OUTSIDE the capacitor
+            // (new canonical: label node — capacitor — Y1 pin), not only between cap and Y1. It must still be a
+            // dedicated non-path stub ending at the label, with the other endpoint on the same horizontal rail.
+            if (atA && Math.abs(b[1] - sy) < 1e-6) okLabel = true;
+            if (atB && Math.abs(a[1] - sy) < 1e-6) okLabel = true;
+          }
+        }
+        if (!labels.length || !okLabel) err('CRYSTAL_LABEL_NOT_ON_BRANCH', `${net}: expected one visible ${net} label at the end of a dedicated branch stub off the horizontal Y1-cap rail (L-119 places the label node on the identifier side outside the capacitor); labels found: ${labels.map((l) => `(${l.x},${l.y})`).join(' ') || 'none'} (L-118/L-119)`, { net, labels: labels.map((l) => ({ x: l.x, y: l.y, text: l.text || l.net })) });
+      }
+    }
+
+    // ㉛ 同网局部支路顺序（L-119）：网络标识 → 电容 → 目标器件引脚。
+    //    items: [{net, ref, capPin:{x,y}, identifiers:[{kind:'flag'|'label', x,y}], targets:[{ref,pin,x,y}], segs:[[x1,y1,x2,y2],...]}]
+    //    判据：在由 segs 构成的同网导线图中，存在一个网络标识节点和一个目标器件引脚节点，使该电容的 pin 节点位于二者之间的路径上（且不等于两端点）。
+    //    反例：旧 C10（电容110 — 旗标150 — F1.1 180）旗标在中间；旧 Y1（C3 80 — 标签节点115 — Y1.1 130）标签在中间；
+    //          旧 C12（C12 50 — 旗标节点75 — U3.3 100）旗标在中间；旧 C9（U1.18 900 — 旗标节点970 — C9 1000）旗标在中间。
+    //    正例：U1.4（旗标410 — C8 440 — U1.4 560）；新 C10（旗标75 — C10 110 — F1.1 180）；新 Y1（标签节点55 — C3 80 — Y1.1 130）。
+    function assertCapBetweenIdentifierAndPin(items = []) {
+      const K = (x, y) => `${Math.round(Number(x) * 100)},${Math.round(Number(y) * 100)}`;
+      const pt = (o) => Array.isArray(o) ? { x: Number(o[0]), y: Number(o[1]) } : { x: Number(o.x), y: Number(o.y) };
+      for (const it of (items || [])) {
+        if (!it)
+          continue;
+        const net = String(it.net || ''), ref = String(it.ref || '?');
+        if (!it.capPin)
+          continue;
+        const cp = pt(it.capPin);
+        const ids = (it.identifiers || []).map((o) => ({ kind: o.kind || 'identifier', name: o.name || o.text || o.net || '', ...pt(o) }));
+        const targets = (it.targets || (it.targetPin ? [it.targetPin] : [])).map((o) => ({ ref: o.ref || '', pin: o.pin || '', ...pt(o) }));
+        const segs = it.segs || [];
+        if (!ids.length || !targets.length) {
+          err('CAP_IDENTIFIER_OR_TARGET_MISSING', `${net} ${ref}: ordered-cap check needs at least one net identifier (flag/label) and one target component pin (L-119)`, { net, ref });
+          continue;
+        }
+        const nodes = new Map();
+        const add = (p) => { const k = K(p.x, p.y); if (!nodes.has(k)) nodes.set(k, { x: Number(p.x), y: Number(p.y) }); return k; };
+        for (const s of segs) { add({ x: s[0], y: s[1] }); add({ x: s[2], y: s[3] }); }
+        const capKey = add(cp);
+        for (const id of ids) add(id);
+        for (const t of targets) add(t);
+        const adj = new Map(); for (const k of nodes.keys()) adj.set(k, new Set());
+        const connect = (a, b) => { if (a !== b) { adj.get(a).add(b); adj.get(b).add(a); } };
+        for (const s of segs) {
+          const ax = Number(s[0]), ay = Number(s[1]), bx = Number(s[2]), by = Number(s[3]);
+          const on = [];
+          for (const [k, p] of nodes) {
+            let t = null;
+            if (Math.abs(ax - bx) < 1e-6) { if (Math.abs(p.x - ax) < 1e-6 && p.y >= Math.min(ay, by) - 1e-6 && p.y <= Math.max(ay, by) + 1e-6) t = Math.abs(by - ay) < 1e-6 ? 0 : (p.y - ay) / (by - ay); }
+            else if (Math.abs(ay - by) < 1e-6) { if (Math.abs(p.y - ay) < 1e-6 && p.x >= Math.min(ax, bx) - 1e-6 && p.x <= Math.max(ax, bx) + 1e-6) t = Math.abs(bx - ax) < 1e-6 ? 0 : (p.x - ax) / (bx - ax); }
+            if (t != null) on.push({ k, t });
+          }
+          on.sort((u, v) => u.t - v.t);
+          for (let i = 1; i < on.length; i++) connect(on[i - 1].k, on[i].k);
+        }
+        let pass = false;
+        for (const id of ids) {
+          const ik = K(id.x, id.y);
+          if (ik === capKey) continue;
+          for (const t of targets) {
+            const tk = K(t.x, t.y);
+            if (tk === capKey || tk === ik) continue;
+            const par = new Map([[ik, null]]); const q = [ik]; let found = false;
+            while (q.length) { const u = q.shift(); if (u === tk) { found = true; break; } for (const v of adj.get(u) || []) { if (!par.has(v)) { par.set(v, u); q.push(v); } } }
+            if (!found) continue;
+            let cur = tk;
+            while (par.get(cur) != null) { cur = par.get(cur); if (cur === capKey) { pass = true; break; } }
+            if (pass) break;
+          }
+          if (pass) break;
+        }
+        if (!pass) err('CAP_NOT_BETWEEN_IDENTIFIER_AND_PIN', `${net} ${ref}: capacitor pin (${cp.x},${cp.y}) is not on the same-net wire path between any net identifier and target component pin; required order is identifier → capacitor → target pin (L-119). Typically the flag/label or target pin currently sits between the capacitor and the other end — move the identifier/flag to the outside of the capacitor (or move capacitor) so the capacitor is in the middle.`, { net, ref, capPin: cp, identifiers: ids, targets });
+      }
+    }
+
     // ⑦ 朝向：滤波/去耦电容须竖直；电阻/二极管横向
     function assertOrientations(comps = []) {
       for (const c of comps) {
@@ -889,6 +1171,9 @@
       assertInternalShortPins, assertFlagStubs,
       assertLabelClearance, assertCapGroundRow, assertDecouplingCapSide, assertInternalShortRepresentative,
       assertDefaultFont, assertSwitchNetStyle,
+      assertSpecialNetSymbols, assertWireBodyClearance, assertFrameCentering, assertClusterProximity, assertLocalNetSharedTree,
+      assertCapPowerFlagSharing, assertCrystalLoadLayout,
+      assertCapBetweenIdentifierAndPin,
       summary: () => ({ ok: errors.length === 0, errors, warnings }),
     };
   }

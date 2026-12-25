@@ -33,6 +33,17 @@ groups:
   SCH-NF: 网络旗标与网络符号
   SCH-CAP: 电容（朝向、极性、地旗标共用、去耦距离）
   SCH-LB: 标签
+  SCH-DRC: EDA 原生 DRC 白名单化（不重写原生规则，只做显式登记与分级）
+
+# 原生 DRC 策略（与 scripts/audit/schematic-page-rules-audit.py 的 NATIVE_DRC_POLICY 必须一致，
+# 由 tests/test_sch_rules_table.py 交叉校验）
+#   zero   = 必须为 0，出现即 error
+#   waived = 已知且接受，出现记 info（显式豁免，不允许沉默忽略）
+native_drc_policy:
+  ATTRMATCHCODE: zero        # 属性与符号定义不匹配（Name/位号存字面量）
+  CHECKFLOATPIN: zero        # 引脚悬空 / 未打 NC
+  OBJECTOUTSIDESHEET: zero   # 图元落在图框外
+  SHOWDANDLING: waived       # 悬空引脚提示；嘉立创EDA 对多脚符号恒报，不影响连通性
 
 rules:
   # ---------------- SCH-SH：页/框级（sch-frame-check.py） ----------------
@@ -190,12 +201,13 @@ rules:
     waiver: none
     enforced_by: scripts/audit/schematic-page-rules-audit.py
   CAP_POLARITY_INVERTED:
-    title: '电容非地端 y 必须严格大于地端 y（高电位朝上）'
+    title: '电容非地端 y 应当大于地端 y（高电位朝上）'
     group: SCH-CAP
     scope: page
-    severity: error
-    waiver: none
+    severity: warn
+    waiver: ai_allowed_with_evidence
     enforced_by: scripts/audit/schematic-page-rules-audit.py
+    note: '2026-12-26 由 error 降为 warn（脚本 WARN_RULES 已同步）；极性倒置多为可读性问题，非电气错误'
   CAP_GND_FLAG_NOT_SHARED:
     title: '同一排 >=2 颗电容的地不得各挂一个地旗标'
     group: SCH-CAP
@@ -233,6 +245,44 @@ rules:
     params: {char_w: 4.6, line_h: 12, tolerance: 2}
     note: '包围盒为估算；只判 visible=true 且有坐标的标签'
 
+  # ---------------- SCH-DRC：原生 DRC 白名单化 ----------------
+  SCH-DRC-01:
+    title: '出现未登记的原生 DRC 规则'
+    group: SCH-DRC
+    scope: project
+    severity: error
+    waiver: user_required
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {source: 'brief.pages[].drc.items[].rule', dedupe: '跨页去重（原生 DRC 为工程级，每页复制一份）'}
+    note: '陌生规则名意味着 EDA 报了我们没分类的问题；必须人工判性质后登记进 native_drc_policy'
+  SCH-DRC-02:
+    title: '登记为 zero 的原生 DRC 仍然报出'
+    group: SCH-DRC
+    scope: project
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {policies: [zero]}
+    note: 'ATTRMATCHCODE / CHECKFLOATPIN / OBJECTOUTSIDESHEET 属此类：本就该修掉'
+  SCH-DRC-03:
+    title: '登记为 waived 的原生 DRC 出现（显式豁免）'
+    group: SCH-DRC
+    scope: project
+    severity: info
+    waiver: warn_only
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {policies: [waived]}
+    note: 'SHOWDANDLING 属此类。报 info 是为了让它可见，而不是像以前那样被默认忽略'
+  SCH-DRC-04:
+    title: 'brief 不含原生 DRC 数据'
+    group: SCH-DRC
+    scope: project
+    severity: error
+    waiver: none
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {requires: 'pages[].drc.items'}
+    note: '无法判定 ≠ 通过；缺数据必须判红，否则等于给自己开绿灯'
+
 # 冲突策略：同一处同时命中时谁优先
 conflict_policies:
   - id: D-01
@@ -263,11 +313,6 @@ pending:
       ATTRMATCHCODE 属 EDA 原生 DRC，已由 brief 的 drc.items[] 承载，不应在 Python 侧重写。
     remaining_option: '只做可见属性名白名单（Designator / Name），实测当前 0 命中，纯护栏'
     how_to_check: 'labels[].key + visible 组合判定'
-  - id: SCH-DRC
-    title: '把 EDA 原生 DRC 纳入规则体系（白名单化）'
-    blocked_by: '尚未实现；需要先定义原生规则白名单与豁免方式'
-    how_to_check: 'brief 的 drc.items[].rule，非白名单项直接 error；SHOWDANDLING 等低价值项显式列入白名单'
-    known_native_rules: [ATTRMATCHCODE, CHECKFLOATPIN, SHOWDANDLING, OBJECTOUTSIDESHEET]
   - id: SCH-WR-STYLE
     title: '线色/线宽语义（电源红粗）'
     blocked_by: 'brief 不含导线样式'

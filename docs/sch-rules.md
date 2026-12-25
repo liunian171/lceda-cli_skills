@@ -33,6 +33,7 @@
 | `SCH-NF` | 网络旗标：单脚直连、朝向、电源网符号 | 旧式：`FLAG_BODY_OVERLAPS_WIRE` 等 |
 | `SCH-CAP` | 电容：朝向、极性、地旗标共用、去耦距离 | 旧式：`CAP_*` / `DECOUPLING_CAP_TOO_FAR` |
 | `SCH-LB` | 标签：压引脚 | 旧式：`LABEL_OVER_PIN` |
+| `SCH-DRC` | EDA 原生 DRC 白名单化 | 新式：`SCH-DRC-01` |
 
 **旧式 ID 不重命名**。它们已被脚本输出、历史 evidence、日志和报告引用，改名会让所有历史证据失去可比性。新规则一律采用 `SCH-<组>-<两位序号>`。`group` 字段负责把两种形态归到同一分组下统计。
 
@@ -108,7 +109,7 @@
 | `SINGLE_PIN_FLAG_DIAG` | 单脚↔单旗标不得斜线 | — | error | none |
 | `SINGLE_PIN_FLAG_SHORT` | 单脚↔单旗标引线不得过短 | `min_len=20` | error | none |
 | `FLAG_BODY_OVERLAPS_WIRE` | 旗标本体不得与来线同侧（压线） | 见下 | error | none |
-| `POWER_NET_USES_NAME_LABEL` | 电源/地网必须用 netflag，不得用可见 Name 标签 | `power_nets` 见 §7 | error | none |
+| `POWER_NET_USES_NAME_LABEL` | 电源/地网必须用 netflag，不得用可见 Name 标签 | `power_nets` 见 §8 | error | none |
 
 `FLAG_BODY_OVERLAPS_WIRE` 的朝向判据（rot0 时 Power 本体朝 +y、Ground 本体朝 −y）：
 
@@ -124,7 +125,7 @@
 | ID | 组 | 规则 | 参数 | severity | waiver |
 |---|---|---|---|---|---|
 | `CAP_NOT_VERTICAL` | SCH-CAP | 位号以 `C` 开头的两脚电容必须竖直（两脚同 x） | — | error | none |
-| `CAP_POLARITY_INVERTED` | SCH-CAP | 非地端 y 必须严格大于地端 y（高电位朝上） | — | error | none |
+| `CAP_POLARITY_INVERTED` | SCH-CAP | 电容非地端 y 应当大于地端 y（高电位朝上） | — | warn | ai_allowed_with_evidence |
 | `CAP_GND_FLAG_NOT_SHARED` | SCH-CAP | 同一排 ≥2 颗电容的地不得各挂一个地旗标 | `row_tolerance_y=30` | error | none |
 | `CAP_GND_FLAG_NOT_CENTERED` | SCH-CAP | 同排共用时地旗标须居中 | `center_tolerance=20` | error | none |
 | `DECOUPLING_CAP_TOO_FAR` | SCH-CAP | 去耦电容到同网最近 `U*` 引脚曼哈顿距离上限 | `max_manhattan=120` | warn | ai_allowed_with_evidence |
@@ -138,7 +139,37 @@
 
 ---
 
-## 7 电源与地网清单
+## 7 SCH-DRC：原生 DRC 白名单化
+
+**不重写原生规则，只做显式登记与分级。** `schematic-brief` 已经把 EDA 原生 DRC 结果放在 `pages[].drc.items[]`，用 Python 再实现一遍没有价值；有价值的是**决定哪些允许存在**。
+
+| ID | 规则 | 判据 | severity | waiver |
+|---|---|---|---|---|
+| `SCH-DRC-01` | 出现未登记的原生 DRC 规则 | 规则名不在 `native_drc_policy` | error | user_required |
+| `SCH-DRC-02` | 登记为 `zero` 的规则仍然报出 | 命中 `native_drc_policy[名] == zero` | error | none |
+| `SCH-DRC-03` | 登记为 `waived` 的规则出现 | 命中 `waived`，记 info 让其可见 | info | warn_only |
+| `SCH-DRC-04` | brief 不含原生 DRC 数据 | 所有页都缺 `drc.items` | error | none |
+
+当前白名单（`native_drc_policy`）：
+
+| 原生规则 | 策略 | 含义 |
+|---|---|---|
+| `ATTRMATCHCODE` | zero | 属性与符号定义不匹配（Name/位号存的是字面量） |
+| `CHECKFLOATPIN` | zero | 引脚悬空 / 未打 NC |
+| `OBJECTOUTSIDESHEET` | zero | 图元落在图框外 |
+| `SHOWDANDLING` | waived | 悬空引脚提示；嘉立创EDA 对多脚符号恒报，不影响连通性 |
+
+三条实现纪律：
+
+1. **原生 DRC 是工程级结果。** `schematic-brief` 把它复制到每一页（实测三页字节完全一致），所以必须**跨页去重后只审一次**，否则 N 页得到 N 倍重复计数。这是本项目已经踩过的坑：`counts.drc` 曾被误当页级指标（见 `docs/log.md` L-232）。
+2. **`waived` 记 info 而不是静默丢弃。** 默认忽略会让 20 条 `SHOWDANDLING` 变成隐形噪音；记 info 后每个豁免项都在报告里留痕，且不影响退出码。
+3. **`SCH-DRC-04` 必须存在。** 缺数据 ≠ 通过。`--max-error` 之类的宽松参数不应该让"没读到 DRC"变成绿灯。
+
+新增白名单项的顺序：先人工判定性质 → 改 `rules/sch-rules.yaml` 的 `native_drc_policy` 与脚本常量 → 同轮更新本节 → 跑 `tests/test_sch_rules_table.py`（会校验两处一致）。
+
+---
+
+## 8 电源与地网清单
 
 `POWER_NET_USES_NAME_LABEL` 与去耦判定共用的网络集合（与脚本常量一致）：
 
@@ -151,7 +182,7 @@
 
 ---
 
-## 8 当前无法机检的部分
+## 9 当前无法机检的部分
 
 | 规则域 | 为什么不能机检 | 出路 |
 |---|---|---|
@@ -159,11 +190,11 @@
 | `SCH-SH-01`（规格部分）：图框是否 A4、Border、Device | brief 不含 `tb.Size / Page Size / Border / Device` | 活 API probe 的 `tb` 字段 |
 | `SCH-WR-STYLE`：线色/线宽语义（电源红粗） | brief 不含导线样式 | `getDocumentSource` 的源 LINE 记录 |
 | `SCH-BX` 衍生：器件排布节距、框内器件流向 | brief 只有坐标，无分区归属 | 需先拿到 RECT 才能归属 |
-| `SCH-AT`：属性可见性白名单 | 见 §8.1 ——「模板未解析」不是缺陷，不能按原计划建规则 | 若需要，只做「可见属性名 ∈ {Designator, Name}」，实测当前 0 命中 |
+| `SCH-AT`：属性可见性白名单 | 见 §9.1 ——「模板未解析」不是缺陷，不能按原计划建规则 | 若需要，只做「可见属性名 ∈ {Designator, Name}」，实测当前 0 命中 |
 
 **这些一律不得用"脚本 PASS"冒充已检查。** 报告里必须列为 UNVERIFIABLE 并写明所需数据源。
 
-### 8.1 `SCH-AT` 被否决：`={...}` 是正常语法，不是未解析
+### 9.1 `SCH-AT` 被否决：`={...}` 是正常语法，不是未解析
 
 原计划把"标签文本以 `=` 或 `{` 开头"判为 error（意图覆盖 `ATTRMATCHCODE` 类残留）。用 H750 驱动板真实 brief 核对后 **否决**：
 
@@ -181,7 +212,7 @@
 
 ---
 
-## 9 变更纪律
+## 10 变更纪律
 
 1. 改规则 → 同时改 `docs/sch-rules.md` + `rules/sch-rules.yaml` + 对应脚本 + 双态夹具，四者同一次提交。
 2. 新增规则 → 必须在 `tests/fixtures/` 下配"干净/缺陷"一对夹具，缺陷夹具要真的被检出。

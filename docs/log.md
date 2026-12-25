@@ -3106,6 +3106,19 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 验证：`pytest tests` **478 passed, 0 failed**（本轮新增 6 + 上轮 14）。
 - 遗留：`SCH-DRC`（原生 DRC 白名单化）未实现，是当前唯一"有真实缺陷可接"的候选规则组。
 
+### 2026-12-26 L-237 SCH-DRC 原生 DRC 白名单化落地
+
+- 新增 4 条规则（group `SCH-DRC`，scope `project`）：`SCH-DRC-01` 未登记的原生规则=error / `SCH-DRC-02` 登记为 `zero` 仍报=error / `SCH-DRC-03` 登记为 `waived` 仍报=info / `SCH-DRC-04` brief 缺原生 DRC 数据=error。
+- 实现位置：`scripts/audit/schematic-page-rules-audit.py` 新增 `NATIVE_DRC_POLICY` 常量 + `audit_native_drc(pages, au)`，在 `main()` 里**页面循环之外**调用一次；输出新增 `nativeDrc` 字段。
+- **关键纪律（已写进注释与正文）**：原生 DRC 是**工程级**结果，`schematic-brief` 把它复制到每一页（实测三页 `pg.drc` 字节完全一致）。若放在 `audit_page` 里逐页判，20 条会变成 60 条。函数内按 `(rule, prims)` 跨页去重后只审一次，`page` 记为 `"-"`。
+- 白名单初值：`ATTRMATCHCODE/CHECKFLOATPIN/OBJECTOUTSIDESHEET` = `zero`，`SHOWDANDLING` = `waived`。
+- 真实 brief 实跑：`{"ok": true, "counts": {...总1...}, "byRule": {"SCH-DRC-03": 1}, "byPage": {"-": 1}}` —— 20 条 `SHOWDANDLING` 聚合成 1 条 info，**从"默认被忽略"变成"显式豁免且可见"**；error 级 0。
+- **顺带发现的表-实现分叉**：`schematic-page-rules-audit.py` 在 05:52 被改动，把 `CAP_POLARITY_INVERTED` 加进了 `WARN_RULES`（error→warn）。L-235 建立的交叉校验测试当场报红（`脚本 warn 但表未标={'CAP_POLARITY_INVERTED'}`），说明机制生效。已按实现把 yaml 与正文对齐为 `warn` + `waiver: ai_allowed_with_evidence`，并在表项 note 里记录降级时间与理由。**若这是临时试改需回退，改回 `WARN_RULES` 与表两处即可。**
+- 同步更新：`rules/sch-rules.yaml`（+`groups.SCH-DRC`、+`native_drc_policy`、+4 条规则、22→26 条、移除 pending.SCH-DRC）；`docs/sch-rules.md`（新增 §7 SCH-DRC，原 §7~§9 顺延为 §8~§10，§8.1→§9.1，内部引用同步）。
+- 测试：新增 `tests/test_sch_native_drc.py` 9 例（waived→info / zero→error / 未登记→error / 缺数据→error / 跨页去重 x2 / 混合分类 / page 记为 "-" / 真实 brief 基线 20 条 / 策略值合法）；`tests/test_sch_rules_table.py` 增加 `native_drc_policy` 与脚本常量一致、策略值合法 2 例，并把 ID 正则放宽为支持 `SCH-DRC-01`（含连字符、允许 2~4 字母组名）与 `au.add("-", "ID")` 形态。
+- 验证：`pytest tests` **489 passed, 0 failed**。
+
+
 
 
 

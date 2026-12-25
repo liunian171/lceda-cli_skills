@@ -39,9 +39,17 @@ def load_frame_module():
 
 
 def page_script_rule_ids():
-    """schematic-page-rules-audit.py 里所有 au.add(name, "ID") 的 ID。"""
+    """schematic-page-rules-audit.py 里所有 au.add(<page>, "ID") 的 ID（含新式带连字符的 SCH-*-nn）。"""
     src = PAGE_SCRIPT.read_text(encoding="utf-8")
-    return set(re.findall(r'au\.add\(\s*name,\s*"([A-Z0-9_]+)"', src))
+    return set(re.findall(r'au\.add\(\s*[^,]+,\s*"([A-Z0-9][A-Z0-9_-]*)"', src))
+
+
+def page_script_native_policy():
+    """脚本里的 NATIVE_DRC_POLICY 常量。"""
+    spec = importlib.util.spec_from_file_location("sch_page_rules_audit_tbl", PAGE_SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return dict(mod.NATIVE_DRC_POLICY)
 
 
 def page_script_warn_ids():
@@ -84,10 +92,10 @@ class TableStructureTest(unittest.TestCase):
         # 新式 ID 必须是 SCH-<组>-<两位>；旧式 ID 保留不改名，但不能含 '-SCH'
         for rid in self.t["rules"]:
             if rid.startswith("SCH-"):
-                self.assertRegex(rid, r"^SCH-[A-Z]{2}-\d{2}$", rid)
+                self.assertRegex(rid, r"^SCH-[A-Z]{2,4}-\d{2}$", rid)
 
     def test_rule_count(self):
-        self.assertEqual(len(self.t["rules"]), 22, f"规则数变化(={len(self.t['rules'])})，需同轮更新断言与本测试")
+        self.assertEqual(len(self.t["rules"]), 26, f"规则数变化(={len(self.t['rules'])})，需同轮更新断言与本测试")
 
 
 class TableMatchesScriptsTest(unittest.TestCase):
@@ -118,15 +126,21 @@ class TableMatchesScriptsTest(unittest.TestCase):
             self.assertEqual(rule["severity"], self.t["rules"][rid]["severity"], rid)
             self.assertEqual(rule["waiver"], self.t["rules"][rid]["waiver"], rid)
 
+    def test_native_drc_policy_matches_script(self):
+        self.assertEqual(self.t["native_drc_policy"], page_script_native_policy(),
+                         "rules/sch-rules.yaml 的 native_drc_policy 与脚本常量不一致")
+
+    def test_native_drc_policy_values_legal(self):
+        for k, v in self.t["native_drc_policy"].items():
+            self.assertIn(v, ("zero", "waived"), f"{k} 策略非法: {v}")
+
 
 class DocConsistencyTest(unittest.TestCase):
     def setUp(self):
         self.t = load_table()
         # 正文里可以提到 EDA 原生 DRC 规则名（它们是 EDA 的，不是本表的），
-        # 允许集合从 pending.SCH-DRC.known_native_rules 取，避免测试里再列一份。
-        native = set()
-        for p in self.t.get("pending") or []:
-            native |= set(p.get("known_native_rules") or [])
+        # 允许集合从 native_drc_policy 取，避免测试里再列一份。
+        native = set(self.t.get("native_drc_policy") or {})
         self.allowed = (set(self.t["rules"])
                         | {p["id"] for p in (self.t.get("pending") or [])}
                         | set(self.t["groups"])

@@ -59,24 +59,32 @@ rules:
     params: {origin: [0, 0], rot: 0}
     note: 'brief 不含 tb.Size/Border/Device，是否 A4 图框无法机检，见 docs/sch-rules.md §8'
   SCH-SH-02:
-    title: '所有可见图元落在安全区'
+    title: '内容不得超出图框'
     group: SCH-SH
     scope: frame
     severity: error
     waiver: none
     enforced_by: scripts/audit/sch-frame-check.py
-    params: {x: [35, 1140], y: [20, 785]}
+    params: {x: [0, 1170], y: [0, 825]}
     note: '轴对齐矩形是凸集，只需判端点，不必判线段'
   SCH-SH-03:
-    title: '不得进入标题栏禁布区（点落入与线段穿越双判）'
+    title: '内容不得进入标题栏禁布区（标题栏隐藏时整条跳过）'
     group: SCH-SH
     scope: frame
     severity: error
     waiver: ai_allowed_with_evidence
     enforced_by: scripts/audit/sch-frame-check.py
-    params: {x: [460, 1160], y: [10, 190], segment_test: liang_barsky}
-    severity_when_titleblock_hidden: warn
-    note: '几何判定只取可见图元；隐藏属性标签会造成成批假阳性（实测误报率 67%）'
+    params: {x: [460, 1160], y: [10, 190], segment_test: liang_barsky, skip_when: 'showTitleBlock == false'}
+    note: '用户 2026-12-26 确认：标题栏隐藏后该区域是自由空间，不得判违规。几何判定只取可见图元（隐藏属性标签实测误报率 67%）'
+  SCH-SH-07:
+    title: '内容应留出建议边距（ref 数值，仅提示）'
+    group: SCH-SH
+    scope: frame
+    severity: warn
+    waiver: warn_only
+    enforced_by: scripts/audit/sch-frame-check.py
+    params: {x: [35, 1140], y: [20, 785]}
+    note: '实测 UNO R3 页标题文字在 x=28~30 / y=795 属正常排版；按 ref 原值判 error 会产生 22 条假阳性，故降为 warn'
   SCH-SH-04:
     title: '页名格式 <序号>_<大写功能缩写>'
     group: SCH-SH
@@ -139,14 +147,14 @@ rules:
     params: {inset: 1, min_overlap: 5, min_pins: 3}
     note: '包络是引脚内缩矩形；端点落在自身引脚上的段豁免'
   LOCAL_NET_NOT_SHARED_TREE:
-    title: '同网 >=2 脚时必须存在一棵含 >=2 脚的导线树'
+    title: '同网 >=2 脚时必须存在导线树或 >=2 个同名可视连接点'
     group: SCH-WR
     scope: page
     severity: error
     waiver: none
     enforced_by: scripts/audit/schematic-page-rules-audit.py
-    params: {min_pins_in_tree: 2}
-    note: '防「网络靠名字连上但图上无线」，ERC 不报、人眼易漏'
+    params: {min_pins_in_tree: 2, visual_connection_exemption: 2}
+    note: 'UNO R3 实测修正：该工程用「导线+同名网络标签」分段连接（USB_DN 四个脚各拉短线接 label），属合法画法。原判据只看导线树，会产生 31 条误报'
 
   # ---------------- SCH-NF：旗标与网络符号 ----------------
   SINGLE_PIN_FLAG_FOLDED:

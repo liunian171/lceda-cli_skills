@@ -13,10 +13,13 @@
   SINGLE_PIN_FLAG_FOLDED / _DIAG / _SHORT  单脚—单 flag 非单段直线或过短（15/17，19⑪）
   FLAG_BODY_OVERLAPS_WIRE  netflag 本体与来线同侧（15，19⑩）
   LABEL_OVER_PIN      标签文字近似包围盒压引脚端点（22 ⑯）
-  CAP_GND_FLAG_NOT_SHARED / NOT_CENTERED  同排电容 GND 未共用/未居中（22 ⑰）
+  CAP_GND_FLAG_NOT_SHARED / NOT_CENTERED  同排电容 GND 未共用/未居中（22 ⑰；L-230：按 x 间距≤150 切局部簇判定，
+                                          多通道平铺页不同通道的同 y 电容互不牵连）
   DECOUPLING_CAP_TOO_FAR  去耦电容离所服务器件同网引脚过远（22 ⑱/㉔）
   WIRE_CROSSES_BODY   导线穿越器件引脚包络内部（23 ㉗）
-  LOCAL_NET_NOT_SHARED_TREE  同页同网 ≥2 脚但没有任何一棵含 ≥2 脚的导线树（23 ㉓）
+  LOCAL_NET_NOT_SHARED_TREE  同页同网 ≥2 脚但没有任何一棵含 ≥2 脚的导线树（23 ㉓；L-230：若该网本页每个脚
+                                          都由同网 netflag 收尾（约束 17 允许的同名全局符号）则降级 warn，
+                                          仅“可见 Name 标签冒充共享网”保持 error）
   POWER_NET_USES_NAME_LABEL  电源/地网用可见 Name 标签而非 netflag（23 ㉒）
 
 输入格式（brief value）：{pages:[{name,uuid,components:[{ref,x,y,rot,pins:[{n,x,y,nc}]}],
@@ -209,6 +212,9 @@ def audit_page(pg, netmap, au):
                     au.add(name, "LABEL_OVER_PIN", f"{txt}@{x0},{y0} vs {ref}.{pn}")
 
     # 6) 同排电容 GND 共用/居中
+    #    L-230 修订：多通道页（同一套局部电路平铺 N 份）里，不同通道的电容会落在同一个页面 y 上，
+    #    但它们不是“同一排”局部去耦。按 x 间距 >CLUSTER_W 切成局部簇后逐簇判定（单簇页行为不变）。
+    CLUSTER_W = 150
     rows = defaultdict(list)
     for c in comps:
         ref = str(c.get("ref") or "")
@@ -222,27 +228,42 @@ def audit_page(pg, netmap, au):
     for y, members in rows.items():
         if len(members) < 2:
             continue
-        near = [f for f in flag_pts if f[0] in GND_NETS and abs(f[2] - y) <= 30]
-        # 约束 17：同排电容 GND 可以“共用旗标”，也可以被同一棵 GND 导线树直接串起来
-        #（共用母线）。后者不应再被要求额外补旗标。
-        tree_ids = set()
-        for (ref, gx) in members:
-            for gi, g in enumerate(groups):
-                if g.get("net") not in GND_NETS:
-                    continue
-                ends = set()
-                for sgm in g.get("segments") or []:
-                    ends.add((sgm[0], sgm[1]))
-                    ends.add((sgm[2], sgm[3]))
-                if (gx, y) in ends:
-                    tree_ids.add(gi)
-        if len(tree_ids) == 1 and len(members) >= 2:
-            continue
-        if len(near) >= len(members):
-            au.add(name, "CAP_GND_FLAG_NOT_SHARED", f"y={y} caps={len(members)} gndFlags={len(near)}")
-            center = (min(m[1] for m in members) + max(m[1] for m in members)) / 2.0
-            if not any(abs(f[1] - center) <= 20 for f in near):
-                au.add(name, "CAP_GND_FLAG_NOT_CENTERED", f"y={y} center={center} flags={[f[1] for f in near]}")
+        members = sorted(members, key=lambda m: m[1])
+        clusters = []
+        for m in members:
+            if clusters and m[1] - clusters[-1][-1][1] <= CLUSTER_W:
+                clusters[-1].append(m)
+            else:
+                clusters.append([m])
+        for cluster in clusters:
+            if len(cluster) < 2:
+                continue
+            x0 = min(m[1] for m in cluster)
+            x1 = max(m[1] for m in cluster)
+            near = [f for f in flag_pts if f[0] in GND_NETS and abs(f[2] - y) <= 30
+                    and x0 - CLUSTER_W <= f[1] <= x1 + CLUSTER_W]
+            # 约束 17：同排电容 GND 可以“共用旗标”，也可以被同一棵 GND 导线树直接串起来
+            #（共用母线）。后者不应再被要求额外补旗标。
+            tree_ids = set()
+            for (ref, gx) in cluster:
+                for gi, g in enumerate(groups):
+                    if g.get("net") not in GND_NETS:
+                        continue
+                    ends = set()
+                    for sgm in g.get("segments") or []:
+                        ends.add((sgm[0], sgm[1]))
+                        ends.add((sgm[2], sgm[3]))
+                    if (gx, y) in ends:
+                        tree_ids.add(gi)
+            if len(tree_ids) == 1 and len(cluster) >= 2:
+                continue
+            if len(near) >= len(cluster):
+                au.add(name, "CAP_GND_FLAG_NOT_SHARED",
+                       f"y={y} caps={len(cluster)} gndFlags={len(near)} x={x0}..{x1}")
+                center = (x0 + x1) / 2.0
+                if not any(abs(f[1] - center) <= 20 for f in near):
+                    au.add(name, "CAP_GND_FLAG_NOT_CENTERED",
+                           f"y={y} center={center} flags={[f[1] for f in near]}")
 
     # 7) 去耦电容离目标过远（启发式：同网最近的 U* 引脚）
     for c in comps:
@@ -296,6 +317,17 @@ def audit_page(pg, netmap, au):
                     au.add(name, "WIRE_CROSSES_BODY", f'{g.get("net")} {s} over {c["ref"]}')
 
     # 9) 同网本地树
+    # UNO R3 实测修正：该工程用「导线 + 同名网络标签」分段连接（如 USB_DN 的 4 个脚
+    # 各拉短线接 label），这是合法画法。原判据只看导线树，会把这类网全判成断网（31 条误报）。
+    # 新判据：同网 >=2 脚，且既没有 >=2 脚的导线树、也没有 >=2 个同名可视连接点（旗标/可见标签）。
+    visual = Counter()
+    for nm, fx, fy, frot in flag_pts:
+        visual[nm] += 1
+    for g in groups:
+        for l in g.get("labels") or []:
+            txt = str(l.get("text") or "")
+            if l.get("visible") and txt:
+                visual[txt] += 1
     pins_by_net = defaultdict(list)
     for (ref, pn, x, y, nc) in pin_pts:
         if nc:
@@ -305,6 +337,8 @@ def audit_page(pg, netmap, au):
             pins_by_net[n].append((ref, pn))
     for n, plist in pins_by_net.items():
         if len(plist) < 2:
+            continue
+        if visual.get(n, 0) >= 2:
             continue
         tree = False
         for g in groups:
@@ -319,7 +353,30 @@ def audit_page(pg, netmap, au):
                 tree = True
                 break
         if not tree:
-            au.add(name, "LOCAL_NET_NOT_SHARED_TREE", f"net={n} pins={len(plist)}")
+            # L-230 修订：约束 17 明确“同网异地可各自独立符号（靠 Global Net Name 同名全局连通）”，
+            # 约束 ㉓ 禁的是“每个引脚各自放一个同名短桩 Name 标签冒充共享网络”。
+            # 因此：该网在本页每个引脚都落在“同网 netflag 收尾的桩线”上 → 降级 warn（合法分发）；
+            # 只要有一个脚只靠可见 Name 标签悬空 → 保持 error。
+            all_flag_stub = True
+            for (ref, pn) in plist:
+                ok = False
+                for g in groups:
+                    if g.get("net") != n:
+                        continue
+                    cnt = Counter()
+                    for s in g.get("segments") or []:
+                        cnt[(s[0], s[1])] += 1
+                        cnt[(s[2], s[3])] += 1
+                    ends = {p for p, k in cnt.items() if k == 1}
+                    pin_at = {(x, y) for (r, pp, x, y, nc) in pin_pts if r == ref and pp == pn}
+                    if pin_at & ends and any((f[0] == n and (f[1], f[2]) in ends) for f in flag_pts):
+                        ok = True
+                        break
+                if not ok:
+                    all_flag_stub = False
+                    break
+            au.add(name, "LOCAL_NET_NOT_SHARED_TREE", f"net={n} pins={len(plist)}",
+                   severity="warn" if all_flag_stub else "error")
 
     # 10) 电源/地网用 Name 标签
     for g in groups:

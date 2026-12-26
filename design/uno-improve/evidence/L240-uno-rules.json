@@ -1,0 +1,165 @@
+{
+ "schema": "schematic-page-rules-audit/v1",
+ "ok": false,
+ "brief": "design/uno-improve/evidence/L240-uno-brief-detail.json",
+ "pageFilter": null,
+ "counts": {
+  "error": 15,
+  "warn": 8,
+  "total": 23
+ },
+ "byRule": {
+  "SINGLE_PIN_FLAG_FOLDED": 12,
+  "CAP_GND_FLAG_NOT_SHARED": 1,
+  "CAP_GND_FLAG_NOT_CENTERED": 1,
+  "DECOUPLING_CAP_TOO_FAR": 6,
+  "LOCAL_NET_NOT_SHARED_TREE": 1,
+  "LABEL_OVER_PIN": 2
+ },
+ "byPage": {
+  "USB输入与串口": 9,
+  "电源与复位指示": 5,
+  "主控晶振排针": 9
+ },
+ "nativeDrc": {},
+ "findings": [
+  {
+   "page": "USB输入与串口",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "GND segs=2"
+  },
+  {
+   "page": "USB输入与串口",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "GND segs=5"
+  },
+  {
+   "page": "USB输入与串口",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "+5V segs=3"
+  },
+  {
+   "page": "USB输入与串口",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "VBUS_IN segs=2"
+  },
+  {
+   "page": "USB输入与串口",
+   "rule": "CAP_GND_FLAG_NOT_SHARED",
+   "severity": "error",
+   "detail": "y=285 caps=2 gndFlags=2 x=990..1060"
+  },
+  {
+   "page": "USB输入与串口",
+   "rule": "CAP_GND_FLAG_NOT_CENTERED",
+   "severity": "error",
+   "detail": "y=285 center=1025.0 flags=[990, 1060]"
+  },
+  {
+   "page": "USB输入与串口",
+   "rule": "DECOUPLING_CAP_TOO_FAR",
+   "severity": "warn",
+   "detail": "C6.1 net=+5V manhattan=180"
+  },
+  {
+   "page": "USB输入与串口",
+   "rule": "DECOUPLING_CAP_TOO_FAR",
+   "severity": "warn",
+   "detail": "C1.1 net=CH_V3 manhattan=125"
+  },
+  {
+   "page": "USB输入与串口",
+   "rule": "LOCAL_NET_NOT_SHARED_TREE",
+   "severity": "error",
+   "detail": "net=CH_V3 pins=2"
+  },
+  {
+   "page": "电源与复位指示",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "GND segs=2"
+  },
+  {
+   "page": "电源与复位指示",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "+3V3 segs=3"
+  },
+  {
+   "page": "电源与复位指示",
+   "rule": "LABEL_OVER_PIN",
+   "severity": "warn",
+   "detail": "PWR_LED@760,480 vs LED1.2"
+  },
+  {
+   "page": "电源与复位指示",
+   "rule": "LABEL_OVER_PIN",
+   "severity": "warn",
+   "detail": "D13_LED@995,310 vs LED2.1"
+  },
+  {
+   "page": "电源与复位指示",
+   "rule": "DECOUPLING_CAP_TOO_FAR",
+   "severity": "warn",
+   "detail": "C7.1 net=+3V3 manhattan=190"
+  },
+  {
+   "page": "主控晶振排针",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "GND segs=2"
+  },
+  {
+   "page": "主控晶振排针",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "+5V segs=2"
+  },
+  {
+   "page": "主控晶振排针",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "+5V segs=2"
+  },
+  {
+   "page": "主控晶振排针",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "+5V segs=2"
+  },
+  {
+   "page": "主控晶振排针",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "VIN segs=2"
+  },
+  {
+   "page": "主控晶振排针",
+   "rule": "SINGLE_PIN_FLAG_FOLDED",
+   "severity": "error",
+   "detail": "+5V segs=3"
+  },
+  {
+   "page": "主控晶振排针",
+   "rule": "DECOUPLING_CAP_TOO_FAR",
+   "severity": "warn",
+   "detail": "C2.1 net=AREF manhattan=150"
+  },
+  {
+   "page": "主控晶振排针",
+   "rule": "DECOUPLING_CAP_TOO_FAR",
+   "severity": "warn",
+   "detail": "C3.1 net=XTAL1 manhattan=525"
+  },
+  {
+   "page": "主控晶振排针",
+   "rule": "DECOUPLING_CAP_TOO_FAR",
+   "severity": "warn",
+   "detail": "C4.1 net=XTAL2 manhattan=380"
+  }
+ ]
+}

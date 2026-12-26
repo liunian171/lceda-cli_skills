@@ -96,10 +96,11 @@ class DefectFixtureTest(unittest.TestCase):
         items = [i for v in self.res["violations"] if v["rule"] == "SCH-SH-03" for i in v["items"]]
         self.assertTrue(any(i.startswith("seg:INJ") for i in items), items)
 
-    def test_title_block_severity_downgraded_when_hidden(self):
-        # P2 标题栏隐藏，若该页有越界应降为 warn；P1 标题栏可见，保持 error
+    def test_title_block_hidden_skips_rule(self):
+        # 标题栏隐藏时该区域是自由空间 → SCH-SH-03 整条跳过，只留 SCH-SH-06 提示
         sev = {v["page"]: v["severity"] for v in self.res["violations"] if v["rule"] == "SCH-SH-03"}
         self.assertEqual(sev.get("P1"), "error")
+        self.assertNotIn("P2", sev)
 
 
 class UnitRuleTest(unittest.TestCase):
@@ -141,6 +142,53 @@ class UnitRuleTest(unittest.TestCase):
         self.assertEqual(mod.main(["--brief", str(str(FIX / "missing.json")), "--quiet"]), 2)
 
 
+class TitleBlockAndMarginTest(unittest.TestCase):
+    """2026-12-26 UNO R3 实测校准：标题栏隐藏=区域自由；ref 留白值只 warn。"""
+
+    def _page(self, tb, labels=None, texts=None, comps=None):
+        return {
+            "tag": "P1", "name": "1_PWR", "showTitleBlock": tb,
+            "counts": {"realComponents": len(comps or []) or 1},
+            "components": comps or [], "netflags": [], "wireGroups": [],
+            "labels": labels or [], "texts": texts or [],
+            "rawComponents": [{"id": "s", "componentType": "sheet", "x": 0, "y": 0, "rot": 0}],
+        }
+
+    def test_hidden_title_block_skips_sch_sh_03(self):
+        # 内容整片落在禁布区，但标题栏隐藏 → 不应报
+        comp = {"ref": "J6", "x": 580, "y": 100, "pins": [{"n": "1", "x": 560, "y": 100}]}
+        res = run_inline([self._page(False, comps=[comp])], TMP, "tb_hidden")
+        self.assertNotIn("SCH-SH-03", by_rule(res))
+
+    def test_visible_title_block_reports_sch_sh_03(self):
+        comp = {"ref": "J6", "x": 580, "y": 100, "pins": [{"n": "1", "x": 560, "y": 100}]}
+        res = run_inline([self._page(True, comps=[comp])], TMP, "tb_visible")
+        self.assertIn("SCH-SH-03", by_rule(res))
+
+    def test_texts_use_content_field(self):
+        text = {"content": "1  USB-C 输入 · J1", "x": 580, "y": 120, "fontSize": 14}
+        res = run_inline([self._page(True, texts=[text])], TMP, "texts_content")
+        items = [i for v in res["violations"] if v["rule"] == "SCH-SH-03" for i in v["items"]]
+        self.assertTrue(any("USB-C 输入" in i for i in items), items)
+
+    def test_tight_margin_is_warn_not_error(self):
+        # UNO R3 实测排版：页标题文字在 (30,795)，在图框内但不满足 ref 留白
+        text = {"content": "Arduino UNO R3 最小系统板", "x": 30, "y": 795, "fontSize": 18}
+        res = run_inline([self._page(True, texts=[text])], TMP, "margin")
+        r = by_rule(res)
+        self.assertNotIn("SCH-SH-02", r)
+        self.assertIn("SCH-SH-07", r)
+        sev = [v["severity"] for v in res["violations"] if v["rule"] == "SCH-SH-07"][0]
+        self.assertEqual(sev, "warn")
+        self.assertTrue(res["ok"])
+
+    def test_out_of_frame_is_error(self):
+        comp = {"ref": "X1", "x": 1200, "y": 400, "pins": []}
+        res = run_inline([self._page(True, comps=[comp])], TMP, "outside")
+        self.assertIn("SCH-SH-02", by_rule(res))
+        self.assertFalse(res["ok"])
+
+
 @unittest.skipUnless(REAL.exists(), "真实 H750 brief 证据不在仓库内")
 class RealBriefRegressionTest(unittest.TestCase):
     """L-232 实测基线：图框/安全区 0 违规，禁布区仅 1 条未解析模板标签。"""
@@ -157,10 +205,11 @@ class RealBriefRegressionTest(unittest.TestCase):
         self.assertIsNone(self.r.get("SCH-SH-01"), self.r)
         self.assertIsNone(self.r.get("SCH-SH-02"), self.r)
 
-    def test_only_unresolved_template_label_in_title_block(self):
-        self.assertEqual(self.r.get("SCH-SH-03"), 1)
-        items = [i for v in self.res["violations"] if v["rule"] == "SCH-SH-03" for i in v["items"]]
-        self.assertTrue(any("Manufacturer Part" in i for i in items), items)
+    def test_hidden_title_block_means_no_title_block_violation(self):
+        # 2026-12-26 语义修正：H750 的 P2/P3 标题栏隐藏 → 该区域自由，
+        # 原先 L-232 报的 `={Manufacturer Part}`@(790,170) 不再是违规。
+        self.assertIsNone(self.r.get("SCH-SH-03"),
+                          "标题栏隐藏的页不应产生 SCH-SH-03")
 
     def test_hidden_gnf_labels_not_reported(self):
         items = [i for v in self.res["violations"] if v["rule"] == "SCH-SH-03" for i in v["items"]]

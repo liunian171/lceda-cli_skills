@@ -3145,6 +3145,22 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 未入库：`evidence/rect-sample.json` 与 `rect-sample-bx.json` 位于用户尚未提交的 `design/h750-dual-board/` 下，按用户"这些暂时不动"的要求**未加入本次提交**；其它机器上 `RealRectSampleTest` 会 skip，覆盖由 `defect.txt` 的 r3 兜住。
 - 验证：`pytest tests` **515 passed, 0 failed**。
 
+### 2026-12-26 L-240 转 UNO R3 工程：一轮审计暴露并修掉 4 个工具缺陷
+
+- 背景：驱动板在另一会话进行，按用户指示把 UNO R3 作为工具开发/验证主线。工程目录 `Arduino UNO R3 最小系统板 · 原理图`，用户会话 `cb6ed294`（origin=user）。**全程只读**，未修改工程。
+- 采新 brief（旧的是 3 天前的 `detail:false`）：`design/uno-improve/evidence/L240-uno-brief-detail.json`，4 页 / P1 15 器件 40 线组、P2 13/19、P3 21/84、P4 空。
+- **用户口径修正（重要）**：标题栏隐藏后该区域是**自由空间**，`SCH-SH-03` 应整条跳过，而不是降级 warn。据此修改 H750 的旧结论：L-232 报的 `={Manufacturer Part}`@(790,170) **不再是违规**（该页标题栏隐藏），回归测试已同步改写。
+- 修掉 4 个缺陷（均为真实工程暴露，非推测）：
+  1. `texts[]` 用 `content` 字段，代码读 `text` → 名称 None 且 visible 过滤失效 → 22 条 `SCH-SH-02` 假 error。
+  2. 安全区阈值照抄 ref 并判 error → 拆为 `SCH-SH-02` 出图框（`x∈[0,1170] y∈[0,825]`，error）+ 新增 `SCH-SH-07` 建议留白（ref 数值，warn）。规则 32→**33**。
+  3. `SCH-SH-03` 标题栏隐藏时跳过（见上）。
+  4. `LOCAL_NET_NOT_SHARED_TREE` 不认「导线+同名标签」分段连接 → 31 条假 error。改为「既无 ≥2 脚导线树、也无 ≥2 个同名可视连接点（旗标/可见标签）」才报。
+- 效果：UNO R3 命中 **141 → 53**，其中 error **43 → 15**；图框层 **0 error（退出码 0）**。
+- 新增记录：`design/uno-improve/audit-report-L240.md`（输入证据、修复前后对比、真问题清单、待拍板项）。
+- 剩余真问题：P1 同排电容地旗标未共用/未居中（2 error）、`CH_V3` 可视连接不足 1 处（1 error）、标签压引脚（2 warn）、晶振负载电容距 XTAL1/XTAL2 曼哈顿 525/380（warn）。**待用户拍板**：`SINGLE_PIN_FLAG_FOLDED`（折线接旗标，12 条）是 error 还是 warn。
+- 测试：`test_sch_frame_check.py` 增 `TitleBlockAndMarginTest` 5 例（隐藏标题栏跳过 / 可见时上报 / texts.content / 留白 warn / 出框 error），改 2 例；新增 `test_sch_local_net_tree.py` 4 例。
+
+
 
 
 

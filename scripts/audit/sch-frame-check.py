@@ -30,6 +30,9 @@ OUT_SCHEMA = "lceda-sch-frame-check/v1"
 BRIEF_SCHEMA = "schematic-brief/v1"
 
 FRAME_W, FRAME_H = 1170, 825
+FRAME_BOX = {"x": (0, FRAME_W), "y": (0, FRAME_H)}
+# 建议留白（ref 数值）：只做 warn。实测 UNO R3 的页标题文字在 x=28~30 / y=795，
+# 属正常排版；按 ref 原值判 error 会一次产生 22 条假阳性。
 SAFE_X = (35, 1140)
 SAFE_Y = (20, 785)
 TB_X = (460, 1160)
@@ -39,12 +42,13 @@ PAGE_NAME_RE = re.compile(r"^\d+_[A-Z0-9_]+$")
 
 RULES = {
     "SCH-SH-01": {"severity": "error", "title": "图框存在且位于原点、无旋转", "waiver": "none"},
-    "SCH-SH-02": {"severity": "error", "title": "内容在安全区 x∈[35,1140] y∈[20,785]", "waiver": "none"},
-    "SCH-SH-03": {"severity": "error", "title": "内容不得进入标题栏禁布区（标题栏隐藏时降为 warn）",
+    "SCH-SH-02": {"severity": "error", "title": "内容不得超出图框 x∈[0,1170] y∈[0,825]", "waiver": "none"},
+    "SCH-SH-03": {"severity": "error", "title": "内容不得进入标题栏禁布区（标题栏隐藏时整条跳过）",
                   "waiver": "ai_allowed_with_evidence"},
     "SCH-SH-04": {"severity": "warn", "title": "页名格式 <序号>_<大写功能缩写>", "waiver": "user_required"},
     "SCH-SH-05": {"severity": "info", "title": "页密度（0 器件=空页，>50 建议拆页）", "waiver": "warn_only"},
     "SCH-SH-06": {"severity": "warn", "title": "标题栏可见性（隐藏需确认是否有意）", "waiver": "user_required"},
+    "SCH-SH-07": {"severity": "warn", "title": "内容应留出建议边距 x∈[35,1140] y∈[20,785]", "waiver": "warn_only"},
 }
 
 UNVERIFIABLE_REASON = {
@@ -118,9 +122,10 @@ def page_points(pg):
             continue
         pts.append(("label", lb.get("text") or lb.get("key"), lb.get("x"), lb.get("y")))
     for tx in pg.get("texts") or []:
+        # texts 用 content 字段（实测），label 才用 text；两者都要兼容
         if tx.get("x") is None or tx.get("visible") is False:
             continue
-        pts.append(("text", tx.get("text"), tx.get("x"), tx.get("y")))
+        pts.append(("text", tx.get("content") or tx.get("text"), tx.get("x"), tx.get("y")))
     return pts
 
 
@@ -168,20 +173,29 @@ def check_page(pg):
     if pg.get("showTitleBlock") is False:
         add("SCH-SH-06", "showTitleBlock=False（标题栏隐藏，需确认是否有意）")
 
-    bad = [f"{k}:{i}@({x},{y})" for k, i, x, y in pts
-           if not (SAFE_X[0] <= x <= SAFE_X[1] and SAFE_Y[0] <= y <= SAFE_Y[1])]
-    if bad:
-        add("SCH-SH-02", "可见图元在安全区外 x∈[35,1140] y∈[20,785]", bad)
+    # SCH-SH-02 出图框（硬错）
+    outside = [f"{k}:{i}@({x},{y})" for k, i, x, y in pts
+               if not (FRAME_BOX["x"][0] <= x <= FRAME_BOX["x"][1]
+                       and FRAME_BOX["y"][0] <= y <= FRAME_BOX["y"][1])]
+    if outside:
+        add("SCH-SH-02", "可见图元超出图框 x∈[0,1170] y∈[0,825]", outside)
 
-    hits = [f"{k}:{i}@({x},{y})" for k, i, x, y in pts if in_rect(x, y, TB_X, TB_Y)]
-    for g in pg.get("wireGroups") or []:
-        for seg in g.get("segments") or []:
-            if len(seg) >= 4 and seg_hits_rect(seg[0], seg[1], seg[2], seg[3], TB_X, TB_Y):
-                hits.append(f"seg:{g.get('net')}({seg[0]},{seg[1]})->({seg[2]},{seg[3]})")
-    if hits:
-        note = "" if pg.get("showTitleBlock") else "（本页标题栏隐藏，该区域是否受约束需确认）"
-        add("SCH-SH-03", f"内容进入标题栏禁布区 x∈[460,1160] y∈[10,190]{note}", hits,
-            severity="error" if pg.get("showTitleBlock") else "warn")
+    # SCH-SH-07 建议留白不足（warn；ref 数值，非硬底线）
+    tight = [f"{k}:{i}@({x},{y})" for k, i, x, y in pts
+             if not (SAFE_X[0] <= x <= SAFE_X[1] and SAFE_Y[0] <= y <= SAFE_Y[1])
+             and f"{k}:{i}@({x},{y})" not in outside]
+    if tight:
+        add("SCH-SH-07", "可见图元未留出建议边距 x∈[35,1140] y∈[20,785]", tight)
+
+    # SCH-SH-03 标题栏禁布区：标题栏隐藏时该区域是自由空间，整条跳过（用户 2026-12-26 确认）
+    if pg.get("showTitleBlock") is not False:
+        hits = [f"{k}:{i}@({x},{y})" for k, i, x, y in pts if in_rect(x, y, TB_X, TB_Y)]
+        for g in pg.get("wireGroups") or []:
+            for seg in g.get("segments") or []:
+                if len(seg) >= 4 and seg_hits_rect(seg[0], seg[1], seg[2], seg[3], TB_X, TB_Y):
+                    hits.append(f"seg:{g.get('net')}({seg[0]},{seg[1]})->({seg[2]},{seg[3]})")
+        if hits:
+            add("SCH-SH-03", "内容进入标题栏禁布区 x∈[460,1160] y∈[10,190]", hits)
 
     if not PAGE_NAME_RE.match(str(name or "")):
         add("SCH-SH-04", f"页名 '{name}' 不符合 <序号>_<大写功能缩写>（如 2_PWR）")
@@ -216,11 +230,14 @@ def check_brief(path):
                          for k, v in UNVERIFIABLE_REASON.items()],
         "meta": {
             "frame": {"w": FRAME_W, "h": FRAME_H, "measured": True},
-            "safeArea": {"x": SAFE_X, "y": SAFE_Y},
-            "titleBlockZone": {"x": TB_X, "y": TB_Y},
+            "frameBox": FRAME_BOX,
+            "safeArea": {"x": SAFE_X, "y": SAFE_Y, "role": "建议留白，仅 warn"},
+            "titleBlockZone": {"x": TB_X, "y": TB_Y,
+                               "applies_only_when": "showTitleBlock != false（隐藏时该区域自由）"},
             "rules": RULES,
             "note": "counts.nets / pinConnections / drc 是工程级字段，不可当页级指标使用",
-            "limits": ["只用点坐标，未计符号包络", "框内留白、分区框、线色线宽不在本脚本范围"],
+            "limits": ["只用点坐标，未计符号包络", "框内留白、分区框、线色线宽不在本脚本范围",
+                       "texts 使用 content 字段，labels 使用 text 字段"],
         },
     }
 

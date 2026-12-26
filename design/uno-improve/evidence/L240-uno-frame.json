@@ -1,0 +1,318 @@
+{
+  "schema": "lceda-sch-frame-check/v1",
+  "ok": true,
+  "source": "design/uno-improve/evidence/L240-uno-brief-detail.json",
+  "generatedAt": "2026-12-26T07:35:00.096Z",
+  "project": "Arduino UNO R3 最小系统板 · 原理图",
+  "pageOrder": [
+    [
+      "P1",
+      "USB输入与串口"
+    ],
+    [
+      "P2",
+      "电源与复位指示"
+    ],
+    [
+      "P3",
+      "主控晶振排针"
+    ],
+    [
+      "P4",
+      "项目明细表"
+    ]
+  ],
+  "pages": [
+    {
+      "tag": "P1",
+      "name": "USB输入与串口",
+      "showTitleBlock": false,
+      "sheetComponents": 1,
+      "realComponents": 15,
+      "netflags": 21,
+      "wireGroups": 40,
+      "visiblePoints": 293,
+      "bbox": [
+        28,
+        155,
+        1105,
+        795
+      ]
+    },
+    {
+      "tag": "P2",
+      "name": "电源与复位指示",
+      "showTitleBlock": false,
+      "sheetComponents": 1,
+      "realComponents": 13,
+      "netflags": 14,
+      "wireGroups": 19,
+      "visiblePoints": 168,
+      "bbox": [
+        28,
+        215,
+        1100,
+        795
+      ]
+    },
+    {
+      "tag": "P3",
+      "name": "主控晶振排针",
+      "showTitleBlock": false,
+      "sheetComponents": 1,
+      "realComponents": 21,
+      "netflags": 25,
+      "wireGroups": 84,
+      "visiblePoints": 458,
+      "bbox": [
+        28,
+        44,
+        1085,
+        795
+      ]
+    },
+    {
+      "tag": "P4",
+      "name": "项目明细表",
+      "showTitleBlock": true,
+      "sheetComponents": 1,
+      "realComponents": 0,
+      "netflags": 0,
+      "wireGroups": 0,
+      "visiblePoints": 15,
+      "bbox": [
+        30,
+        396,
+        30,
+        795
+      ]
+    }
+  ],
+  "violations": [
+    {
+      "rule": "SCH-SH-06",
+      "severity": "warn",
+      "page": "P1",
+      "pageName": "USB输入与串口",
+      "message": "showTitleBlock=False（标题栏隐藏，需确认是否有意）",
+      "count": 1,
+      "items": []
+    },
+    {
+      "rule": "SCH-SH-07",
+      "severity": "warn",
+      "page": "P1",
+      "pageName": "USB输入与串口",
+      "message": "可见图元未留出建议边距 x∈[35,1140] y∈[20,785]",
+      "count": 2,
+      "items": [
+        "text:Arduino UNO R3 最小系统板 · P1  USB 输入与 CH340C 串口@(30,795)",
+        "text:1  USB-C 输入 · J1@(28,764)"
+      ]
+    },
+    {
+      "rule": "SCH-SH-04",
+      "severity": "warn",
+      "page": "P1",
+      "pageName": "USB输入与串口",
+      "message": "页名 'USB输入与串口' 不符合 <序号>_<大写功能缩写>（如 2_PWR）",
+      "count": 1,
+      "items": []
+    },
+    {
+      "rule": "SCH-SH-06",
+      "severity": "warn",
+      "page": "P2",
+      "pageName": "电源与复位指示",
+      "message": "showTitleBlock=False（标题栏隐藏，需确认是否有意）",
+      "count": 1,
+      "items": []
+    },
+    {
+      "rule": "SCH-SH-07",
+      "severity": "warn",
+      "page": "P2",
+      "pageName": "电源与复位指示",
+      "message": "可见图元未留出建议边距 x∈[35,1140] y∈[20,785]",
+      "count": 2,
+      "items": [
+        "text:Arduino UNO R3 最小系统板 · P2  电源 / 复位 / 状态指示@(30,795)",
+        "text:3  5V / 3.3V 电源 · U3@(28,764)"
+      ]
+    },
+    {
+      "rule": "SCH-SH-04",
+      "severity": "warn",
+      "page": "P2",
+      "pageName": "电源与复位指示",
+      "message": "页名 '电源与复位指示' 不符合 <序号>_<大写功能缩写>（如 2_PWR）",
+      "count": 1,
+      "items": []
+    },
+    {
+      "rule": "SCH-SH-06",
+      "severity": "warn",
+      "page": "P3",
+      "pageName": "主控晶振排针",
+      "message": "showTitleBlock=False（标题栏隐藏，需确认是否有意）",
+      "count": 1,
+      "items": []
+    },
+    {
+      "rule": "SCH-SH-07",
+      "severity": "warn",
+      "page": "P3",
+      "pageName": "主控晶振排针",
+      "message": "可见图元未留出建议边距 x∈[35,1140] y∈[20,785]",
+      "count": 3,
+      "items": [
+        "text:Arduino UNO R3 最小系统板 · P3  ATmega328P 主控 / 晶振 / 排针@(30,795)",
+        "text:6  16MHz 晶振 Y1@(28,764)",
+        "text:8  UNO R3 接口 · J2-J5/J7 排母 · J6 ICSP 排针@(28,354)"
+      ]
+    },
+    {
+      "rule": "SCH-SH-04",
+      "severity": "warn",
+      "page": "P3",
+      "pageName": "主控晶振排针",
+      "message": "页名 '主控晶振排针' 不符合 <序号>_<大写功能缩写>（如 2_PWR）",
+      "count": 1,
+      "items": []
+    },
+    {
+      "rule": "SCH-SH-07",
+      "severity": "warn",
+      "page": "P4",
+      "pageName": "项目明细表",
+      "message": "可见图元未留出建议边距 x∈[35,1140] y∈[20,785]",
+      "count": 15,
+      "items": [
+        "text:Arduino UNO R3 最小系统板 · P4  项目明细表@(30,795)",
+        "text:本页集中展示图框明细表；P1~P3 图页已隐藏明细表，整页版心用于电路布局。@(30,752)",
+        "text:使用说明（User Guide）@(30,710)",
+        "text:1. 供电：USB-C 5V；或 VIN 外部 5V 级稳压电源（仅 ≤5.5V，禁止接 7–12V / 电池组）。@(30,682)",
+        "text:VIN 经 D1 SS14 防反接/防倒灌到 +5V；USB 经 F1 500mA PTC + U5 LM66100（CE=VOUT）到 +5V。@(30,656)",
+        "text:2. +5V 引脚为双向电源口：外部向 +5V 灌电时，禁止同时接 USB 或 VIN；+3V3 由 U3 AMS1117-3.3 输出，重载需评估散热。@(30,630)",
+        "text:3. 指示：LED1=电源 +5V（绿）；LED2=D13（黄）；LED3=TX→D0（绿）；LED4=RX→D1（绿）；TX/RX 低电平点亮。@(30,604)",
+        "text:4. 下载/复位：SW1 手动复位；DTR 经 C5 100nF 自动复位；RESET 有 R5 10kΩ 上拉、C13 100nF 滤波、D3 1N4148WS 钳位。@(30,578)",
+        "text:5. 编程：USB 虚拟串口（CH340C，D0/D1）；或 J6 ICSP 2×3 排针：1 MISO(D12) / 2 +5V / 3 SCK(D13) / 4 MOSI(D11) / 5 RESET / 6 GND。@(30,552)",
+        "text:6. J2（1×8 排母）：1 +5V · 2 +5V · 3 RESET · 4 +3V3 · 5 +5V · 6 GND · 7 GND · 8 VIN（1 脚 NC）。@(30,526)",
+        "text:7. J3（1×6 排母）：A0–A5；J4（1×8 排母）：D0–D7；J5（1×10 排母）：D8,D9,D10,D11,D12,D13,GND,AREF,A4,A5。@(30,500)",
+        "text:8. J7（1×4 排母）I2C OLED：1 GND · 2 +5V · 3 SCL=A5 · 4 SDA=A4；R10/R11 4.7kΩ 上拉到 +5V（OLED 模块须支持 5V 供电）。@(30,474)"
+      ]
+    },
+    {
+      "rule": "SCH-SH-04",
+      "severity": "warn",
+      "page": "P4",
+      "pageName": "项目明细表",
+      "message": "页名 '项目明细表' 不符合 <序号>_<大写功能缩写>（如 2_PWR）",
+      "count": 1,
+      "items": []
+    },
+    {
+      "rule": "SCH-SH-05",
+      "severity": "info",
+      "page": "P4",
+      "pageName": "项目明细表",
+      "message": "本页 0 个实际器件（空页/仅图框）",
+      "count": 1,
+      "items": []
+    }
+  ],
+  "unverifiable": [
+    {
+      "rule": "SCH-BX-01/05",
+      "reason": "brief 的 frames[] 为空且不含 RECT 分区框图元，无法判定分区框存在/越界/留白",
+      "howToCheck": "getDocumentSource('active') 取源 RECT 记录，或 renderRegion 目检"
+    },
+    {
+      "rule": "SCH-SH-01(规格)",
+      "reason": "brief 不含 tb.Size / Page Size / Border / Device，无法判定是否为 A4 图框",
+      "howToCheck": "活 API probe tb 字段（参见 evidence/audit-L225-page-frame-probe.json）"
+    }
+  ],
+  "meta": {
+    "frame": {
+      "w": 1170,
+      "h": 825,
+      "measured": true
+    },
+    "frameBox": {
+      "x": [
+        0,
+        1170
+      ],
+      "y": [
+        0,
+        825
+      ]
+    },
+    "safeArea": {
+      "x": [
+        35,
+        1140
+      ],
+      "y": [
+        20,
+        785
+      ],
+      "role": "建议留白，仅 warn"
+    },
+    "titleBlockZone": {
+      "x": [
+        460,
+        1160
+      ],
+      "y": [
+        10,
+        190
+      ],
+      "applies_only_when": "showTitleBlock != false（隐藏时该区域自由）"
+    },
+    "rules": {
+      "SCH-SH-01": {
+        "severity": "error",
+        "title": "图框存在且位于原点、无旋转",
+        "waiver": "none"
+      },
+      "SCH-SH-02": {
+        "severity": "error",
+        "title": "内容不得超出图框 x∈[0,1170] y∈[0,825]",
+        "waiver": "none"
+      },
+      "SCH-SH-03": {
+        "severity": "error",
+        "title": "内容不得进入标题栏禁布区（标题栏隐藏时整条跳过）",
+        "waiver": "ai_allowed_with_evidence"
+      },
+      "SCH-SH-04": {
+        "severity": "warn",
+        "title": "页名格式 <序号>_<大写功能缩写>",
+        "waiver": "user_required"
+      },
+      "SCH-SH-05": {
+        "severity": "info",
+        "title": "页密度（0 器件=空页，>50 建议拆页）",
+        "waiver": "warn_only"
+      },
+      "SCH-SH-06": {
+        "severity": "warn",
+        "title": "标题栏可见性（隐藏需确认是否有意）",
+        "waiver": "user_required"
+      },
+      "SCH-SH-07": {
+        "severity": "warn",
+        "title": "内容应留出建议边距 x∈[35,1140] y∈[20,785]",
+        "waiver": "warn_only"
+      }
+    },
+    "note": "counts.nets / pinConnections / drc 是工程级字段，不可当页级指标使用",
+    "limits": [
+      "只用点坐标，未计符号包络",
+      "框内留白、分区框、线色线宽不在本脚本范围",
+      "texts 使用 content 字段，labels 使用 text 字段"
+    ]
+  }
+}

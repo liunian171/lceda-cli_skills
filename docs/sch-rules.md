@@ -71,11 +71,12 @@
 | ID | 规则 | 参数 | severity | waiver | 反例 |
 |---|---|---|---|---|---|
 | `SCH-SH-01` | 每页有且只有一个 sheet(图框) 组件，位于原点、无旋转 | `origin=(0,0)`, `rot=0` | error | none | 图框 x=5；图框 rot=90 |
-| `SCH-SH-02` | 所有可见图元落在安全区 | `x∈[35,1140]`, `y∈[20,785]` | error | none | 器件放到 x=1200 |
-| `SCH-SH-03` | 不得进入标题栏禁布区；**点落入与线段穿越都要判** | `x∈[460,1160]`, `y∈[10,190]` | error（标题栏隐藏时降 warn） | ai_allowed_with_evidence | 导线两端在区外、中段横穿标题栏 |
+| `SCH-SH-02` | 内容不得超出图框 | `x∈[0,1170]`, `y∈[0,825]` | error | none | 器件放到 x=1200 |
+| `SCH-SH-03` | 不得进入标题栏禁布区；**标题栏隐藏时整条跳过** | `x∈[460,1160]`, `y∈[10,190]` | error | ai_allowed_with_evidence | 标题栏可见时导线中段横穿 |
 | `SCH-SH-04` | 页名格式 `<序号>_<大写功能缩写>` | 正则 `^\d+_[A-Z0-9_]+$` | warn | user_required | 页名写中文"电源入口与保护" |
 | `SCH-SH-05` | 页密度：0 器件=空页，>50 建议拆页 | `max_real_components=50` | info | warn_only | 一页塞 63 个器件 |
 | `SCH-SH-06` | 标题栏可见性需显式确认 | — | warn | user_required | 数据页 `showTitleBlock=false` 但无人确认是否有意 |
+| `SCH-SH-07` | 内容应留出建议边距（ref 数值，仅提示） | `x∈[35,1140]`, `y∈[20,785]` | warn | warn_only | 页标题文字在 (30,795) |
 
 **实现纪律（来自 H750 实测，见 `docs/log.md` L-232）**：
 
@@ -95,12 +96,12 @@
 | `SEG_ZERO` | SCH-WR | 禁止零长线段 | `len=0` | error | none |
 | `SEG_DIAG` | SCH-WR | 禁止斜线段，只允许 0°/90° | — | error | none |
 | `WIRE_CROSSES_BODY` | SCH-WR | 导线不得穿越器件引脚包络内部 | `inset=1`, `overlap>5` | error | none |
-| `LOCAL_NET_NOT_SHARED_TREE` | SCH-WR | 同网 ≥2 脚时必须存在一棵含 ≥2 脚的导线树 | `min_pins_in_tree=2` | error | none |
+| `LOCAL_NET_NOT_SHARED_TREE` | SCH-WR | 同网 ≥2 脚时必须存在导线树或 ≥2 个同名可视连接点 | `min_pins_in_tree=2`, `visual_exemption=2` | error | none |
 
 补充说明：
 
 - `WIRE_CROSSES_BODY` 的包络是**引脚内缩矩形**（`min(x)+1 … max(x)-1`），不是符号外框；小于 3 脚的器件不参与判定。导线端点落在自身引脚上的段豁免。
-- `LOCAL_NET_NOT_SHARED_TREE` 防的是"网络靠名字连上了，但图上没有任何一根线把两个脚连起来"——这类图纸人眼易漏、ERC 不报。
+- `LOCAL_NET_NOT_SHARED_TREE` 防的是"网络靠名字连上了，但图上没有任何可视连接手段"——这类图纸人眼易漏、ERC 不报。**判据必须认「标签连接」风格**：UNO R3 实测网络 USB_DN 的 4 个脚是各拉一根短线接同名 label，属合法画法；若只看导线树会把这类网全判成断网（实测 31 条误报）。现行判据是「既没有 ≥2 脚的导线树、也没有 ≥2 个同名可视连接点（旗标/可见标签）」才算断网。
 
 ---
 

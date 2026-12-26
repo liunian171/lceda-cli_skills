@@ -28,7 +28,8 @@ REQUIRED_TOP = {"version", "kind", "updated", "source", "groups", "severities", 
 REQUIRED_RULE = {"title", "group", "severity", "waiver", "enforced_by"}
 # 正文里会提到源记录类型与样式取值，它们不是规则 ID
 SOURCE_TOKENS = {"RECT", "LINE", "WIRE", "ATTR", "COMPONENT", "CANVAS", "DOCHEAD",
-                 "SHORT_DASH", "SOLID", "DASH", "NONE"}
+                 "SHORT_DASH", "SOLID", "DASH", "NONE",
+                 "CON", "USB", "JP", "XT", "DC", "CN"}
 
 
 def load_table():
@@ -105,7 +106,7 @@ class TableStructureTest(unittest.TestCase):
                 self.assertRegex(rid, r"^SCH-[A-Z]{2,5}(-[A-Z]{2,5})?-\d{2}$", rid)
 
     def test_rule_count(self):
-        self.assertEqual(len(self.t["rules"]), 33, f"规则数变化(={len(self.t['rules'])})，需同轮更新断言与本测试")
+        self.assertEqual(len(self.t["rules"]), 34, f"规则数变化(={len(self.t['rules'])})，需同轮更新断言与本测试")
 
 
 class TableMatchesScriptsTest(unittest.TestCase):

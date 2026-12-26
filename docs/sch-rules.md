@@ -4,7 +4,7 @@
 > 本文件是**正文**：说明每条规则为什么存在、量化参数、反例、豁免权限。
 > 两者必须同步修改；`tests/test_sch_rules_table.py` 会交叉校验本文件提到的规则 ID 与两个审计脚本内置的 ID 完全一致。
 >
-> 版本：v1（2026-12-26）｜覆盖 22 条规则｜坐标系：`0.01 inch`，Y 轴向上为正，图框 `1170 × 825`（实测，非 ref 的 1169×827）
+> 版本：v2（2026-12-26）｜覆盖 34 条规则｜坐标系：`0.01 inch`，Y 轴向上为正，图框 `1170 × 825`（实测，非 ref 的 1169×827）
 
 ---
 
@@ -96,12 +96,30 @@
 | `SEG_ZERO` | SCH-WR | 禁止零长线段 | `len=0` | error | none |
 | `SEG_DIAG` | SCH-WR | 禁止斜线段，只允许 0°/90° | — | error | none |
 | `WIRE_CROSSES_BODY` | SCH-WR | 导线不得穿越器件引脚包络内部 | `inset=1`, `overlap>5` | error | none |
-| `LOCAL_NET_NOT_SHARED_TREE` | SCH-WR | 同网 ≥2 脚时必须存在导线树或 ≥2 个同名可视连接点 | `min_pins_in_tree=2`, `visual_exemption=2` | error | none |
+| `LOCAL_NET_NOT_SHARED_TREE` | SCH-WR | 同网脚必须可视连通：全部在树里，或按网类别用旗标/标签分发 | `min_pins_in_tree=2`, `cluster_radius=120`, `special_nets_require_flags=2`, `signal_net_visual_exemption=2` | error | none |
+| `LONG_WIRE_SPANS_ZONE` | SCH-WR | 长线横穿功能区（含连接器脚时升 error） | `max_seg_len=400`, `connector_escalates_to=error` | warn | ai_allowed_with_evidence |
 
 补充说明：
 
 - `WIRE_CROSSES_BODY` 的包络是**引脚内缩矩形**（`min(x)+1 … max(x)-1`），不是符号外框；小于 3 脚的器件不参与判定。导线端点落在自身引脚上的段豁免。
-- `LOCAL_NET_NOT_SHARED_TREE` 防的是"网络靠名字连上了，但图上没有任何可视连接手段"——这类图纸人眼易漏、ERC 不报。**判据必须认「标签连接」风格**：UNO R3 实测网络 USB_DN 的 4 个脚是各拉一根短线接同名 label，属合法画法；若只看导线树会把这类网全判成断网（实测 31 条误报）。现行判据是「既没有 ≥2 脚的导线树、也没有 ≥2 个同名可视连接点（旗标/可见标签）」才算断网。
+
+- `LOCAL_NET_NOT_SHARED_TREE` 防的是"网络靠名字连上了，但图上没有任何可视连接手段"——这类图纸人眼易漏、ERC 不报。**判据必须认「标签连接」风格**：UNO R3 实测网络 USB_DN 的 4 个脚是各拉一根短线接同名 label，属合法画法；若只看导线树会把这类网全判成断网（实测 31 条误报）。
+
+  现行判据按顺序短路三条：
+
+  | 序 | 判据 | 结论 |
+  |---|---|---|
+  | ① | 全部脚都在同一棵 ≥2 脚的树里 | 合规（最理想画法） |
+  | ② | 电源/地等特殊网：每个脚要么在该网树里、要么落在「同网 netflag 收尾」的桩线上，且 `flag_cnt ≥ 2` | 合规 |
+  | ③ | 普通信号网：`flag_cnt + label_cnt ≥ 2`（靠名字跨簇连接） | 合规 |
+
+  三条都不满足时：特殊网若用了可见 Name 标签 → **error**；否则 warn。信号网则检查**同簇对**（`曼哈顿 ≤ cluster_radius`）是否真连，未连 → error；跨簇不强制连树。
+
+- **作用域必须是「簇」，不能是「整页」**（2026-12-26 用户确认，H750 事故根因）。`brief` 不含分区框（RECT），无法直接用「框」定义簇，故以「两脚曼哈顿距离 ≤ `cluster_radius`(120)」代替。**禁止把作用域放大到整页**——否则连接器脚与主电路脚会被判"同簇必须连树"，被迫拉长线直连。
+
+- **连接器/接口引脚一律经 netflag 接入**，不受 ③ 的同簇连树约束（位号前缀 `J` / `CN` / `USB` / `XT` / `DC` / `CON` / `JP`）。它们的连通由 `LONG_WIRE_SPANS_ZONE` 反向约束：**不允许用长线把它们拉进主电路**。
+
+- `LONG_WIRE_SPANS_ZONE` 是 2026-12-26 新增，起因是 H750 驱动板把连接器 `J1.1` 与保险丝 `F1.1` 用一根实线沿页顶 `y=750` 横穿全页（单段 590 单位）。此前条文没有任何一条禁止「拉长线横穿」，于是"连线"成了唯一能过审计的选择。判据：树内存在长度 > `max_seg_len`(400) 的线段；该树含连接器脚 → **error**（须改 netflag），否则 warn（可读性）。400 约图幅宽度 1170 的三分之一。
 
 ---
 

@@ -33,22 +33,24 @@ class LocalNetTreeTest(unittest.TestCase):
 
     def setUp(self):
         # U1.1 与 U2.3 同网 USB_DN，各自拉一根短线到空端
-        self.comps = [comp("U1", [("1", 100, 200)]), comp("U2", [("3", 300, 200)])]
+        # 2026-12-26 作用域收窄后：两脚必须落在同一簇（曼哈顿 <= 120）才会判「未连」，
+        # 故这里用 (100,200)/(150,200)；跨簇场景见 test_sch_zone_connector.py。
+        self.comps = [comp("U1", [("1", 100, 200)]), comp("U2", [("3", 150, 200)])]
         self.netmap = {"USB_DN": ["U1.1", "U2.3"]}
 
     def test_two_visible_labels_exempt(self):
         groups = [
             {"net": "USB_DN", "segments": [[100, 200, 140, 200]],
              "labels": [{"text": "USB_DN", "visible": True, "x": 145, "y": 200}]},
-            {"net": "USB_DN", "segments": [[300, 200, 260, 200]],
-             "labels": [{"text": "USB_DN", "visible": True, "x": 255, "y": 200}]},
+            {"net": "USB_DN", "segments": [[150, 200, 190, 200]],
+             "labels": [{"text": "USB_DN", "visible": True, "x": 195, "y": 200}]},
         ]
         r = run(page(self.comps, groups=groups), self.netmap)
         self.assertNotIn("LOCAL_NET_NOT_SHARED_TREE", r)
 
     def test_two_flags_exempt(self):
         flags = [{"net": "USB_DN", "x": 90, "y": 200, "rot": 0},
-                 {"net": "USB_DN", "x": 310, "y": 200, "rot": 0}]
+                 {"net": "USB_DN", "x": 160, "y": 200, "rot": 0}]
         r = run(page(self.comps, flags=flags), self.netmap)
         self.assertNotIn("LOCAL_NET_NOT_SHARED_TREE", r)
 

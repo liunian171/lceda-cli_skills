@@ -41,8 +41,18 @@ from pathlib import Path
 GND_NETS = {"GND", "AGND", "PGND"}
 POWER_NETS = GND_NETS | {"+3V3", "3V3", "5V", "+5V", "VMOT", "VBAT_IN", "VBAT_OUT", "SW_OUT",
                          "VBAT_F", "CORE_5V", "CORE_3V3", "6V", "VIN"}
-WARN_RULES = {"DECOUPLING_CAP_TOO_FAR", "LABEL_OVER_PIN", "CAP_POLARITY_INVERTED"}
+WARN_RULES = {"DECOUPLING_CAP_TOO_FAR", "LABEL_OVER_PIN", "CAP_POLARITY_INVERTED",
+              "LONG_WIRE_SPANS_ZONE"}
 EPS = 1e-6
+
+# ㉓ 的作用域阈值（2026-12-26 用户确认）：brief 不含分区框（RECT），无法用「框」定义簇，
+# 故用「两脚曼哈顿距离」代替「同一功能簇」。超过此值视为跨簇，不强制连树。
+CLUSTER_RADIUS = 120
+# 长线阈值：图幅 1170×825，400 约 1/3 页宽。超过视为「横穿功能区」。
+LONG_SEG = 400
+# 连接器/接口类器件位号前缀。用户 2026-12-26 口径：连接器引脚一律经 netflag 接入，
+# 不得与主电路拉长线直连。
+CONNECTOR_PREFIXES = ("J", "CN", "USB", "XT", "DC", "CON", "JP")
 
 # 原生 DRC（EDA 自带）白名单。必须与 rules/sch-rules.yaml 的 native_drc_policy 一致，
 # 由 tests/test_sch_rules_table.py 交叉校验。
@@ -91,6 +101,15 @@ class Audit:
 def net_of_pin(netmap, ref, pin):
     hits = [k for k, v in netmap.items() if f"{ref}.{pin}" in v]
     return hits[0] if hits else None
+
+
+def is_connector(ref):
+    """连接器/接口类器件（J*, CN*, USB*, XT*, DC*, CON*, JP*）。
+
+    用户 2026-12-26 明确：连接器引脚一律通过 netflag 接入，不得与主电路拉长线直连。
+    这类引脚不受「同簇必须连树」（㉓）约束，但受「长线横穿」（LONG_WIRE_SPANS_ZONE）约束。
+    """
+    return str(ref or "").upper().startswith(CONNECTOR_PREFIXES)
 
 
 def audit_page(pg, netmap, au):
@@ -322,18 +341,38 @@ def audit_page(pg, netmap, au):
                 if inside:
                     au.add(name, "WIRE_CROSSES_BODY", f'{g.get("net")} {s} over {c["ref"]}')
 
-    # 9) 同网本地树
-    # UNO R3 实测修正：该工程用「导线 + 同名网络标签」分段连接（如 USB_DN 的 4 个脚
-    # 各拉短线接 label），这是合法画法。原判据只看导线树，会把这类网全判成断网（31 条误报）。
-    # 新判据：同网 >=2 脚，且既没有 >=2 脚的导线树、也没有 >=2 个同名可视连接点（旗标/可见标签）。
-    visual = Counter()
-    for nm, fx, fy, frot in flag_pts:
-        visual[nm] += 1
+    # 9) 同网局部共享树（2026-12-26 按用户口径重构，见 docs/sch-rules.md §5）
+    #
+    # 三条判据（按顺序短路）：
+    #   ① 全部脚都在同一棵 >=2 脚的树里 → 合规（最理想画法）
+    #   ② 电源/地等特殊网：必须靠同网 netflag 分发。可见 Name 标签**不算**合法替代（㉒ 的机检落地）
+    #   ③ 普通信号网：允许网络标签/旗标跨簇连接；但同簇（曼哈顿 <= CLUSTER_RADIUS）内必须真有连接
+    #
+    # 两处历史修正：
+    #   - L-230/L-234：原来只看导线树，UNO R3 的「导线+同名标签」分段画法被判成断网（31 条误报）。
+    #   - 2026-12-26 修回归：原先把 netflag 与可见 Name 标签混在一个 visual 计数器里，
+    #     `>=2 就整条跳过`，等于放过了 ㉓ 明禁的「同名短桩标签冒充共享网」。
+    #     现在拆成 flag_cnt / label_cnt：旗标可豁免，标签只对信号网有效。
+    #   - 连接器脚不受判据③约束（一律经 netflag 接入，由 LONG_WIRE_SPANS_ZONE 管长线）。
+    flag_cnt = Counter(f[0] for f in flag_pts)
+    label_cnt = Counter()
     for g in groups:
         for l in g.get("labels") or []:
             txt = str(l.get("text") or "")
             if l.get("visible") and txt:
-                visual[txt] += 1
+                label_cnt[txt] += 1
+
+    pin_xy = {(r, pp): (x, y) for (r, pp, x, y, nc) in pin_pts}
+    tree_pins = defaultdict(set)      # net -> 被「含 >=2 脚的树」覆盖的脚
+    for g in groups:
+        coords = set()
+        for s in g.get("segments") or []:
+            coords.add((s[0], s[1]))
+            coords.add((s[2], s[3]))
+        hits = {(r, pp) for (r, pp, x, y, nc) in pin_pts if not nc and (x, y) in coords}
+        if len(hits) >= 2:
+            tree_pins[g.get("net")] |= hits
+
     pins_by_net = defaultdict(list)
     for (ref, pn, x, y, nc) in pin_pts:
         if nc:
@@ -341,58 +380,68 @@ def audit_page(pg, netmap, au):
         n = net_of_pin(netmap, ref, pn)
         if n:
             pins_by_net[n].append((ref, pn))
+
     for n, plist in pins_by_net.items():
         if len(plist) < 2:
             continue
-        if visual.get(n, 0) >= 2:
+        covered = tree_pins.get(n, set())
+        nflag, nlabel = flag_cnt.get(n, 0), label_cnt.get(n, 0)
+
+        # ① 全部脚在同一棵树 → 合规
+        if all(p in covered for p in plist):
             continue
-        member = set(plist)
-        tree = False
-        for g in groups:
-            if g.get("net") != n:
-                continue
-            # 2026-12-26 修正：判「树里含几个脚」必须用**全部线段端点**，不能只看叶子。
-            # 反例 CH_V3：C1.1 位于两段线的公共端点（分叉点），不是叶子，
-            # 旧判据只数出 1 个脚 → 误报断网。
-            coords = set()
-            for s in g.get("segments") or []:
-                coords.add((s[0], s[1]))
-                coords.add((s[2], s[3]))
-            if sum(1 for (r, pp, x, y, nc) in pin_pts
-                   if not nc and (x, y) in coords and (r, pp) in member) >= 2:
-                tree = True
-                break
-        if not tree:
-            # L-230 修订：约束 17 明确“同网异地可各自独立符号（靠 Global Net Name 同名全局连通）”，
-            # 约束 ㉓ 禁的是“每个引脚各自放一个同名短桩 Name 标签冒充共享网络”。
-            # 因此：该网在本页每个引脚都落在“同网 netflag 收尾的桩线”上 → 降级 warn（合法分发）；
-            # 只要有一个脚只靠可见 Name 标签悬空 → 保持 error。
-            all_flag_stub = True
+
+        if n in POWER_NETS:
+            # ② 特殊网：每个脚要么在该网的树里，要么落在「同网 flag 收尾」的桩线上
+            stubbed = True
             for (ref, pn) in plist:
+                if (ref, pn) in covered:
+                    continue
                 ok = False
                 for g in groups:
                     if g.get("net") != n:
                         continue
-                    cnt = Counter()
-                    for s in g.get("segments") or []:
+                    segs = g.get("segments") or []
+                    verts, cnt = set(), Counter()
+                    for s in segs:
+                        verts.add((s[0], s[1]))
+                        verts.add((s[2], s[3]))
                         cnt[(s[0], s[1])] += 1
                         cnt[(s[2], s[3])] += 1
                     ends = {p for p, k in cnt.items() if k == 1}
-                    verts = set()
-                    for s in g.get("segments") or []:
-                        verts.add((s[0], s[1]))
-                        verts.add((s[2], s[3]))
-                    pin_at = {(x, y) for (r, pp, x, y, nc) in pin_pts if r == ref and pp == pn}
-                    # L-234：引脚落在该组任意顶点（含 T 点/内部节点）即算被这棵树覆盖；
-                    # 旗标仍必须在组端点（约束 15/17）。
-                    if pin_at & verts and any((f[0] == n and (f[1], f[2]) in ends) for f in flag_pts):
+                    if (pin_xy[(ref, pn)] in verts
+                            and any(f[0] == n and (f[1], f[2]) in ends for f in flag_pts)):
                         ok = True
                         break
                 if not ok:
-                    all_flag_stub = False
+                    stubbed = False
                     break
-            au.add(name, "LOCAL_NET_NOT_SHARED_TREE", f"net={n} pins={len(plist)}",
-                   severity="warn" if all_flag_stub else "error")
+            if stubbed and nflag >= 2:
+                continue
+            sev = "error" if nlabel else "warn"
+            au.add(name, "LOCAL_NET_NOT_SHARED_TREE",
+                   f"net={n} pins={len(plist)} flags={nflag} labels={nlabel}：特殊网须用 netflag 分发",
+                   severity=sev)
+            continue
+
+        # ③ 普通信号网：靠名字跨簇连接视为合规
+        if nflag + nlabel >= 2:
+            continue
+        bad = []
+        for i in range(len(plist)):
+            for j in range(i + 1, len(plist)):
+                r1, p1 = plist[i]
+                r2, p2 = plist[j]
+                if is_connector(r1) or is_connector(r2):
+                    continue                      # 连接器脚不受同簇连树约束
+                a, b = pin_xy[(r1, p1)], pin_xy[(r2, p2)]
+                if abs(a[0] - b[0]) + abs(a[1] - b[1]) > CLUSTER_RADIUS:
+                    continue                      # 跨簇，不强制连树
+                bad.append(f"{r1}.{p1}~{r2}.{p2}")
+        if bad:
+            au.add(name, "LOCAL_NET_NOT_SHARED_TREE",
+                   f"net={n} 同簇(曼哈顿<={CLUSTER_RADIUS})未连: {', '.join(bad[:6])}",
+                   severity="error")
 
     # 10) 电源/地网用 Name 标签
     for g in groups:
@@ -404,6 +453,35 @@ def audit_page(pg, netmap, au):
         vis = [l for l in (g.get("labels") or []) if l.get("visible") and str(l.get("text")) == n]
         if vis and not has_flag:
             au.add(name, "POWER_NET_USES_NAME_LABEL", f"net={n} label@{vis[0].get('x')},{vis[0].get('y')}")
+
+    # 11) 长线横穿功能区（2026-12-26 新增，用户 2026-12-26 明确口径）
+    #
+    # 起因：H750 驱动板把连接器 J1.1 与 F1.1 用一根实线沿页顶 y=750 横穿全页连起来，
+    # 使连接器与主电路直连。此前条文没有任何一条禁止「拉长线横穿」，于是"连线"成了
+    # 唯一能过审计的选择。本条补上这个缺口。
+    # 判据：树内存在长度 > LONG_SEG 的线段；该树含连接器脚 → error（须改 netflag），否则 warn。
+    for g in groups:
+        segs = g.get("segments") or []
+        long_segs = [s for s in segs if len(s) >= 4
+                     and max(abs(s[2] - s[0]), abs(s[3] - s[1])) > LONG_SEG]
+        if not long_segs:
+            continue
+        coords = set()
+        for s in segs:
+            coords.add((s[0], s[1]))
+            coords.add((s[2], s[3]))
+        refs_here = {r for (r, pp, x, y, nc) in pin_pts if (x, y) in coords}
+        conn = sorted(r for r in refs_here if is_connector(r))
+        span = max(max(abs(s[2] - s[0]), abs(s[3] - s[1])) for s in long_segs)
+        gid = str(g.get("id"))[:8]
+        if conn:
+            au.add(name, "LONG_WIRE_SPANS_ZONE",
+                   f"树 {gid} 含 {len(long_segs)} 条长段(最长 {span}>{LONG_SEG}) 且含连接器 {conn}："
+                   f"连接器须经 netflag 接入，不得拉长线直连主电路", severity="error")
+        else:
+            au.add(name, "LONG_WIRE_SPANS_ZONE",
+                   f"树 {gid} 含 {len(long_segs)} 条长段(最长 {span}>{LONG_SEG})，考虑改用 netflag 断开",
+                   severity="warn")
 
 
 def audit_native_drc(pages, au):

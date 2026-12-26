@@ -147,14 +147,38 @@ rules:
     params: {inset: 1, min_overlap: 5, min_pins: 3}
     note: '包络是引脚内缩矩形；端点落在自身引脚上的段豁免'
   LOCAL_NET_NOT_SHARED_TREE:
-    title: '同网 >=2 脚时必须存在导线树或 >=2 个同名可视连接点'
+    title: '同网脚必须可视连通：全部在树里，或按网类别用旗标/标签分发'
     group: SCH-WR
     scope: page
     severity: error
     waiver: none
     enforced_by: scripts/audit/schematic-page-rules-audit.py
-    params: {min_pins_in_tree: 2, visual_connection_exemption: 2, pin_detection: '全部线段端点（含分叉点）'}
-    note: '两处修正：① 认「导线+同名标签」分段连接（UNO R3 实测 31 条误报）；② 数「树里含几个脚」必须用全部端点，只看叶子会漏掉位于分叉点的脚（CH_V3 的 C1.1 就是这种情况）'
+    params:
+      min_pins_in_tree: 2
+      cluster_radius: 120
+      special_nets_require_flags: 2
+      signal_net_visual_exemption: 2
+      connector_exempt: true
+      pin_detection: '全部线段端点（含分叉点）'
+    note: >-
+      2026-12-26 三重修正：① 数「树里含几个脚」必须用全部端点，只看叶子会漏掉分叉点上的脚
+      （CH_V3 的 C1.1）；② 拆开 flag_cnt / label_cnt——原先混在一起，两个同名可见标签也会被
+      整条豁免，放过了本规则明禁的「同名短桩标签冒充共享网」；③ 作用域收窄到簇：
+      brief 不含分区框，故以「两脚曼哈顿距离 <= cluster_radius」代替「同一功能簇」，
+      **禁止整页级强制连树**（H750 事故根因）。连接器脚豁免（一律经 netflag 接入）。
+  LONG_WIRE_SPANS_ZONE:
+    title: '长线横穿功能区（含连接器脚时升 error）'
+    group: SCH-WR
+    scope: page
+    severity: warn
+    waiver: ai_allowed_with_evidence
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {max_seg_len: 400, connector_escalates_to: error}
+    note: >-
+      2026-12-26 新增。起因：H750 驱动板把连接器 J1.1 与 F1.1 用一根实线沿页顶 y=750
+      横穿全页（单段 590），使连接器与主电路直连；此前条文没有任何一条禁止「拉长线横穿」，
+      于是「连线」成了唯一能过审计的选择。判据：树内存在长度 > 400 的线段；
+      该树含连接器脚 → error（须改 netflag），否则 warn（可读性）。
 
   # ---------------- SCH-NF：旗标与网络符号 ----------------
   SINGLE_PIN_FLAG_FOLDED:

@@ -150,7 +150,7 @@
 | `CAP_POLARITY_INVERTED` | SCH-CAP | 电容非地端 y 应当大于地端 y（高电位朝上） | — | warn | ai_allowed_with_evidence |
 | `CAP_GND_FLAG_NOT_SHARED` | SCH-CAP | 同一排 ≥2 颗电容的地不得各挂一个地旗标 | `row_tolerance_y=30` | error | none |
 | `CAP_GND_FLAG_NOT_CENTERED` | SCH-CAP | 同排共用时地旗标须居中 | `center_tolerance=20` | error | none |
-| `DECOUPLING_CAP_TOO_FAR` | SCH-CAP | 去耦/负载电容到**同网最近的非 C 器件**的曼哈顿距离上限 | `max_manhattan=120` | warn | ai_allowed_with_evidence |
+| `DECOUPLING_CAP_TOO_FAR` | SCH-CAP | 去耦/负载电容到**同网最近的非 C 器件**的曼哈顿距离（布局提示） | `max_manhattan=120` | info | warn_only |
 | `LABEL_OVER_PIN` | SCH-LB | 可见标签包围盒不得压引脚端点 | `char_w=4.6`, `line_h=12`, `tol=2` | warn | ai_allowed_with_evidence |
 
 说明：

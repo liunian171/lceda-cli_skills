@@ -3178,6 +3178,23 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 记录：`design/uno-improve/audit-report-L240.md` §4.1 增「用户说明的理由」列，把知识沉淀进报告。
 - 测试：`test_sch_page_geometry.py` 增 1 例断言折线为 info；全量 **544 passed, 0 failed**。
 
+### 2026-12-26 L-243 规范采纳：SCH-SH-04 页名格式 + SCH-SH-06 标题栏可见性
+
+- 用户确认**采纳**这两条规范。二者保持 `warn`，不再是"待决策"，改为 UNO R3 的待整改项：
+  - `SCH-SH-04`：4 页页名（`USB输入与串口` / `电源与复位指示` / `主控晶振排针` / `项目明细表`）需改成 `1_USB` / `2_PWR` / `3_MCU` / `4_BOM` 形式。
+  - `SCH-SH-06`：P1/P2/P3 的 `showTitleBlock=false`，需显示标题栏；显示后 `SCH-SH-03`（禁布区）才会生效。
+- 已写入 `design/uno-improve/audit-report-L240.md` §6。
+- `DECOUPLING_CAP_TOO_FAR` 仍待用户决定（保留 warn / 降 info / 移除），已备好逐条数据分析。
+
+### 2026-12-26 L-244 `DECOUPLING_CAP_TOO_FAR` 降为 info（用户选 A）
+
+- 用户问「原理图为什么要看距离」后选定方案 A。理由链：原理图是逻辑连接图、距离无电气意义；并联去耦电容天生一近一远——UNO R3 实测 `C11.1`=110（合格）、`C6.1`=180（与 C11 并排的第二颗），按「每颗都必须 ≤120」必然误报；`C1.1` 仅超阈值 5 单位属噪音。距离约束交给 PCB 阶段的 `pcb-layout-quality-audit.py`。
+- 处置：`WARN_RULES` 移除该项 + `au.add(..., severity="info")`；yaml（severity info / waiver warn_only）+ 正文同步；`DECOUPLING_CAP_TOO_FAR` 仍保留提示价值（电容画到页面另一头时会 info 提醒）。
+- **并发编辑提醒**：本轮期间另一会话正在扩展同一脚本（新增 `LONG_WIRE_SPANS_ZONE`、`CLUSTER_RADIUS`、`CONNECTOR_PREFIXES`、`flag_cnt`/`label_cnt` 拆分）。已把 `LONG_WIRE_SPANS_ZONE` 按其实现在 yaml/正文登记（severity warn，含连接器时运行时升 error），规则数 33 → **34**，交叉校验保持绿。其 `LOCAL_NET_NOT_SHARED_TREE` 新判据（按网类别分发 + 连接器豁免）已在正文同步，未改动其逻辑。
+- UNO R3 最终：**error 2**（两条电容地旗标）+ warn 2（LABEL_OVER_PIN）+ info 16（折线 12 + 距离 4）；图框层 0 error。
+- 验证：`pytest tests` **544 passed, 0 failed**。
+
+
 
 ### 2026-12-26 L-242 三项一起改：㉓ 作用域收窄 + 长线横穿新规 + flag/label 拆分
 

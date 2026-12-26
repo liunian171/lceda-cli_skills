@@ -181,6 +181,15 @@ rules:
       该树含连接器脚 → error（须改 netflag），否则 warn（可读性）。
 
   # ---------------- SCH-NF：旗标与网络符号 ----------------
+  LONG_WIRE_SPANS_ZONE:
+    title: '导线树内含超长段（横穿功能区）；含连接器时升为 error'
+    group: SCH-WR
+    scope: page
+    severity: warn
+    waiver: ai_allowed_with_evidence
+    enforced_by: scripts/audit/schematic-page-rules-audit.py
+    params: {long_seg: 400, connector_prefixes: [J, CN, USB, XT, DC, CON, JP]}
+    note: '2026-12-26 用户口径：连接器引脚一律经 netflag 接入，不得与主电路拉长线直连（含连接器时运行时升为 error）；其余情况 warn，建议改用 netflag 断开'
   SINGLE_PIN_FLAG_FOLDED:
     title: '单脚对单旗标用了折线（可读性提示，不阻断）'
     group: SCH-NF
@@ -260,14 +269,14 @@ rules:
     enforced_by: scripts/audit/schematic-page-rules-audit.py
     params: {center_tolerance: 20}
   DECOUPLING_CAP_TOO_FAR:
-    title: '去耦/负载电容到同网最近的非电容器件的曼哈顿距离上限'
+    title: '去耦/负载电容到同网最近的非电容器件的曼哈顿距离（布局提示，不阻断）'
     group: SCH-CAP
     scope: page
-    severity: warn
-    waiver: ai_allowed_with_evidence
+    severity: info
+    waiver: warn_only
     enforced_by: scripts/audit/schematic-page-rules-audit.py
     params: {max_manhattan: 120, heuristic: true, target: '同网最近的非 C 器件（含晶振 Y*）'}
-    note: '纯启发式，供布局意图参考，不是电气判据。原实现只找 U*，把晶振负载电容判成「离 MCU 太远」——实测 C3/C4 距 Y1 仅 50/45，距 U1 却是 525/380'
+    note: '2026-12-26 由 warn 降为 info（用户确认）。原理图距离无电气意义；并联去耦电容天生一近一远（UNO R3 的 C11=110 / C6=180 即此类），按「每颗都必须 ≤120」必然误报。距离约束应由 PCB 阶段判定'
 
   # ---------------- SCH-LB：标签 ----------------
   LABEL_OVER_PIN:

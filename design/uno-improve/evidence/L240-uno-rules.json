@@ -5,7 +5,7 @@
  "pageFilter": null,
  "counts": {
   "error": 2,
-  "warn": 6,
+  "warn": 2,
   "total": 20
  },
  "byRule": {
@@ -61,13 +61,13 @@
   {
    "page": "USB输入与串口",
    "rule": "DECOUPLING_CAP_TOO_FAR",
-   "severity": "warn",
+   "severity": "info",
    "detail": "C6.1 net=+5V manhattan=180"
   },
   {
    "page": "USB输入与串口",
    "rule": "DECOUPLING_CAP_TOO_FAR",
-   "severity": "warn",
+   "severity": "info",
    "detail": "C1.1 net=CH_V3 manhattan=125"
   },
   {
@@ -97,7 +97,7 @@
   {
    "page": "电源与复位指示",
    "rule": "DECOUPLING_CAP_TOO_FAR",
-   "severity": "warn",
+   "severity": "info",
    "detail": "C7.1 net=+3V3 manhattan=190"
   },
   {
@@ -139,7 +139,7 @@
   {
    "page": "主控晶振排针",
    "rule": "DECOUPLING_CAP_TOO_FAR",
-   "severity": "warn",
+   "severity": "info",
    "detail": "C2.1 net=AREF manhattan=150"
   }
  ]

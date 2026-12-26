@@ -41,7 +41,7 @@ from pathlib import Path
 GND_NETS = {"GND", "AGND", "PGND"}
 POWER_NETS = GND_NETS | {"+3V3", "3V3", "5V", "+5V", "VMOT", "VBAT_IN", "VBAT_OUT", "SW_OUT",
                          "VBAT_F", "CORE_5V", "CORE_3V3", "6V", "VIN"}
-WARN_RULES = {"DECOUPLING_CAP_TOO_FAR", "LABEL_OVER_PIN", "CAP_POLARITY_INVERTED",
+WARN_RULES = {"LABEL_OVER_PIN", "CAP_POLARITY_INVERTED",
               "LONG_WIRE_SPANS_ZONE"}
 EPS = 1e-6
 
@@ -314,7 +314,11 @@ def audit_page(pg, netmap, au):
                 d = abs(x2 - p["x"]) + abs(y2 - p["y"])
                 best = d if best is None else min(best, d)
             if best is not None and best > 120:
-                au.add(name, "DECOUPLING_CAP_TOO_FAR", f"{ref}.{p['n']} net={n} manhattan={best}")
+                # 2026-12-26 降为 info（用户确认）：原理图是逻辑连接图，距离无电气意义；
+                # 并联去耦电容天生一近一远（UNO R3 的 C11=110/C6=180 就属此类），
+                # 按「每颗都必须 <=120」必然误报。真正的距离约束在 PCB 阶段。
+                au.add(name, "DECOUPLING_CAP_TOO_FAR", f"{ref}.{p['n']} net={n} manhattan={best}",
+                       severity="info")
 
     # 8) 导线穿器件本体（内缩引脚包络）
     for g in groups:

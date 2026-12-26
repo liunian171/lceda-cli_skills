@@ -3169,6 +3169,16 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 测试：新增 `tests/test_sch_page_geometry.py` 6 例（分叉点算树 / 单线段双脚不误报 / 晶振电容贴近 Y1 不报 / 远离则报 / C* 互不作为目标 / folded detail 含位号与坐标）。
 - 验证：`pytest tests` **530 passed, 0 failed**。
 
+### 2026-12-26 L-242 用户逐条说明折线理由 → `SINGLE_PIN_FLAG_FOLDED` 降为 info
+
+- 用户对 12 处折线逐一说明，**全部是正当理由**：`R4.2` 给下方 VBUS_IN 让路避免重叠；`J1.A1B12` 必须连到 J1 上方；`U2.16`/`F1.1` 是旗标按默认方向放置；`U3.1` 朝上放是为了多个标识之间不重叠。
+- 结论：正交走线绕障**必然**产生折线，"一段直线接旗标"只在无障碍时成立。该规则判 error 是错的，真正"压线"问题由 `FLAG_BODY_OVERLAPS_WIRE` 覆盖。
+- 处置：`SINGLE_PIN_FLAG_FOLDED` 由 error 降为 **info**（waiver `warn_only`），在 `au.add` 处显式指定 severity；yaml + 正文同步；note 记录 4 类正当理由。
+- 效果：UNO R3 几何层 error **14 → 2**（只剩同排电容地旗标未共用/未居中两条），总命中 50，其中 error 2、warn 6、info 12。累计 8 项工具缺陷全部有回归测试。
+- 记录：`design/uno-improve/audit-report-L240.md` §4.1 增「用户说明的理由」列，把知识沉淀进报告。
+- 测试：`test_sch_page_geometry.py` 增 1 例断言折线为 info；全量 **544 passed, 0 failed**。
+
+
 ### 2026-12-26 L-242 三项一起改：㉓ 作用域收窄 + 长线横穿新规 + flag/label 拆分
 
 - **背景**：H750 驱动板按 skill 执行时，把连接器 `J1.1` 与保险丝 `F1.1` 用一根实线沿页顶 `y=750` 横穿全页（单段 590），使连接器与主电路直连。用户要求按三项完善，阈值按建议值（协议：**不做 H750 重跑复验**）。

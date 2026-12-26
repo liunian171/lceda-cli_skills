@@ -100,6 +100,12 @@ class FoldedFlagDetailTest(unittest.TestCase):
         self.assertIn("140,255", d)
         self.assertIn("segs=2", d)
 
+    def test_folded_is_info_and_does_not_fail(self):
+        # 用户 2026-12-26：折线常用于避让/防重叠，属正当可读性手段 → info 不阻断
+        findings = self._one([[180, 240, 180, 255], [180, 255, 140, 255]], (140, 255), (180, 240))
+        hit = [f for f in findings if f["rule"] == "SINGLE_PIN_FLAG_FOLDED"]
+        self.assertEqual(hit[0]["severity"], "info")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

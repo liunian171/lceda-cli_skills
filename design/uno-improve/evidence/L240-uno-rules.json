@@ -4,7 +4,7 @@
  "brief": "design/uno-improve/evidence/L240-uno-brief-detail.json",
  "pageFilter": null,
  "counts": {
-  "error": 14,
+  "error": 2,
   "warn": 6,
   "total": 20
  },
@@ -25,25 +25,25 @@
   {
    "page": "USB输入与串口",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "GND 引脚=R4.2@(180,240) 旗标@140,255 segs=2"
   },
   {
    "page": "USB输入与串口",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "GND 引脚=J1.A1B12@(330,330) 旗标@390,370 segs=5"
   },
   {
    "page": "USB输入与串口",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "+5V 引脚=U2.16@(880,325) 旗标@1105,325 segs=3"
   },
   {
    "page": "USB输入与串口",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "VBUS_IN 引脚=F1.1@(180,560) 旗标@75,560 segs=2"
   },
   {
@@ -73,13 +73,13 @@
   {
    "page": "电源与复位指示",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "GND 引脚=U3.1@(130,470) 旗标@115,500 segs=2"
   },
   {
    "page": "电源与复位指示",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "+3V3 引脚=U3.4@(240,460) 旗标@150,320 segs=3"
   },
   {
@@ -103,37 +103,37 @@
   {
    "page": "主控晶振排针",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "GND 引脚=J7.1@(1000,245) 旗标@970,290 segs=2"
   },
   {
    "page": "主控晶振排针",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "+5V 引脚=J7.2@(1000,235) 旗标@935,290 segs=2"
   },
   {
    "page": "主控晶振排针",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "+5V 引脚=U1.4@(560,645) 旗标@410,645 segs=2"
   },
   {
    "page": "主控晶振排针",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "+5V 引脚=U1.6@(560,625) 旗标@475,595 segs=2"
   },
   {
    "page": "主控晶振排针",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "VIN 引脚=J2.8@(430,195) 旗标@410,170 segs=2"
   },
   {
    "page": "主控晶振排针",
    "rule": "SINGLE_PIN_FLAG_FOLDED",
-   "severity": "error",
+   "severity": "info",
    "detail": "+5V 引脚=U1.18@(900,535) 旗标@1015,515 segs=3"
   },
   {

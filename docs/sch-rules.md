@@ -127,7 +127,7 @@
 
 | ID | 规则 | 参数 | severity | waiver |
 |---|---|---|---|---|
-| `SINGLE_PIN_FLAG_FOLDED` | 单脚↔单旗标必须一根直线，不得折线 | `segments=1` | error | none |
+| `SINGLE_PIN_FLAG_FOLDED` | 单脚↔单旗标用了折线（可读性提示） | `segments=1` | info | warn_only |
 | `SINGLE_PIN_FLAG_DIAG` | 单脚↔单旗标不得斜线 | — | error | none |
 | `SINGLE_PIN_FLAG_SHORT` | 单脚↔单旗标引线不得过短 | `min_len=20` | error | none |
 | `FLAG_BODY_OVERLAPS_WIRE` | 旗标本体不得与来线同侧（压线） | 见下 | error | none |

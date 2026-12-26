@@ -182,13 +182,14 @@ rules:
 
   # ---------------- SCH-NF：旗标与网络符号 ----------------
   SINGLE_PIN_FLAG_FOLDED:
-    title: '单脚对单旗标必须一根直线，不得折线'
+    title: '单脚对单旗标用了折线（可读性提示，不阻断）'
     group: SCH-NF
     scope: page
-    severity: error
-    waiver: none
+    severity: info
+    waiver: warn_only
     enforced_by: scripts/audit/schematic-page-rules-audit.py
     params: {segments: 1}
+    note: '2026-12-26 由 error 降为 info。UNO R3 实测 12 处折线均有正当理由：避让下方网络、必须连到连接器上方、旗标默认朝向、多标识朝上防重叠。正交走线绕障必然折线；真正「压线」由 FLAG_BODY_OVERLAPS_WIRE 覆盖'
   SINGLE_PIN_FLAG_DIAG:
     title: '单脚对单旗标不得斜线'
     group: SCH-NF

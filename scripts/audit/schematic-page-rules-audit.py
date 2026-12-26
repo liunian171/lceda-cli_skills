@@ -193,7 +193,11 @@ def audit_page(pg, netmap, au):
             fa = hit_flags[0]
             where = f"引脚={pq[0]}.{pq[1]}@({pq[2]},{pq[3]}) 旗标@{fa[0]},{fa[1]} segs={len(segs)}"
             if len(segs) != 1:
-                au.add(name, "SINGLE_PIN_FLAG_FOLDED", f'{g.get("net")} {where}')
+                # 2026-12-26 降为 info：UNO R3 实测 12 处折线都有正当理由——
+                # 避让下方网络（R4.2）、必须连到连接器上方（J1.A1B12）、旗标默认朝向（U2.16/F1.1）、
+                # 多个标识朝上放以防重叠（U3.1）。正交走线绕障必然产生折线，
+                # 真正的「压线」问题由 FLAG_BODY_OVERLAPS_WIRE 覆盖。
+                au.add(name, "SINGLE_PIN_FLAG_FOLDED", f'{g.get("net")} {where}', severity="info")
             else:
                 s = segs[0]
                 if seg_kind(s) != "ortho":

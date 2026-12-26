@@ -153,8 +153,8 @@ rules:
     severity: error
     waiver: none
     enforced_by: scripts/audit/schematic-page-rules-audit.py
-    params: {min_pins_in_tree: 2, visual_connection_exemption: 2}
-    note: 'UNO R3 实测修正：该工程用「导线+同名网络标签」分段连接（USB_DN 四个脚各拉短线接 label），属合法画法。原判据只看导线树，会产生 31 条误报'
+    params: {min_pins_in_tree: 2, visual_connection_exemption: 2, pin_detection: '全部线段端点（含分叉点）'}
+    note: '两处修正：① 认「导线+同名标签」分段连接（UNO R3 实测 31 条误报）；② 数「树里含几个脚」必须用全部端点，只看叶子会漏掉位于分叉点的脚（CH_V3 的 C1.1 就是这种情况）'
 
   # ---------------- SCH-NF：旗标与网络符号 ----------------
   SINGLE_PIN_FLAG_FOLDED:
@@ -235,14 +235,14 @@ rules:
     enforced_by: scripts/audit/schematic-page-rules-audit.py
     params: {center_tolerance: 20}
   DECOUPLING_CAP_TOO_FAR:
-    title: '去耦电容到同网最近 U* 引脚的曼哈顿距离上限'
+    title: '去耦/负载电容到同网最近的非电容器件的曼哈顿距离上限'
     group: SCH-CAP
     scope: page
     severity: warn
     waiver: ai_allowed_with_evidence
     enforced_by: scripts/audit/schematic-page-rules-audit.py
-    params: {max_manhattan: 120, heuristic: true}
-    note: '启发式而非电气判据；跨页供电/远端去耦属合法例外，须带证据豁免'
+    params: {max_manhattan: 120, heuristic: true, target: '同网最近的非 C 器件（含晶振 Y*）'}
+    note: '纯启发式，供布局意图参考，不是电气判据。原实现只找 U*，把晶振负载电容判成「离 MCU 太远」——实测 C3/C4 距 Y1 仅 50/45，距 U1 却是 525/380'
 
   # ---------------- SCH-LB：标签 ----------------
   LABEL_OVER_PIN:

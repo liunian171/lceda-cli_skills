@@ -132,13 +132,13 @@
 | `CAP_POLARITY_INVERTED` | SCH-CAP | 电容非地端 y 应当大于地端 y（高电位朝上） | — | warn | ai_allowed_with_evidence |
 | `CAP_GND_FLAG_NOT_SHARED` | SCH-CAP | 同一排 ≥2 颗电容的地不得各挂一个地旗标 | `row_tolerance_y=30` | error | none |
 | `CAP_GND_FLAG_NOT_CENTERED` | SCH-CAP | 同排共用时地旗标须居中 | `center_tolerance=20` | error | none |
-| `DECOUPLING_CAP_TOO_FAR` | SCH-CAP | 去耦电容到同网最近 `U*` 引脚曼哈顿距离上限 | `max_manhattan=120` | warn | ai_allowed_with_evidence |
+| `DECOUPLING_CAP_TOO_FAR` | SCH-CAP | 去耦/负载电容到**同网最近的非 C 器件**的曼哈顿距离上限 | `max_manhattan=120` | warn | ai_allowed_with_evidence |
 | `LABEL_OVER_PIN` | SCH-LB | 可见标签包围盒不得压引脚端点 | `char_w=4.6`, `line_h=12`, `tol=2` | warn | ai_allowed_with_evidence |
 
 说明：
 
 - `CAP_*` 只作用于 `ref` 以 `C` 开头且恰好 2 脚的器件；IC 内部去耦不在此列。
-- `DECOUPLING_CAP_TOO_FAR` 是**启发式**（同网最近的 `U*` 引脚），不是电气判据。跨页供电、远端去耦等合法例外必须带证据豁免。
+- `DECOUPLING_CAP_TOO_FAR` 是**启发式布局意图提示，不是原理图错误**——原理图是逻辑连接图，距离本身没有电气意义；这条规则唯一的作用是提醒"这颗电容画得离它服务的器件很远，PCB 布局时容易被摆错、读图的人也不知道它服务于谁"。目标必须是**同网最近的非 C 器件**：原实现只找 `U*`，把晶振负载电容判成"离 MCU 太远"（实测 C3/C4 距 Y1 仅 50/45，距 U1 却是 525/380）。跨页供电、远端滤波属合法例外，须带证据豁免。
 - `LABEL_OVER_PIN` 的包围盒是估算（`4.6 × 字数` 宽、12 高），只有 `visible=true` 且有坐标的标签参与判定。
 
 ---

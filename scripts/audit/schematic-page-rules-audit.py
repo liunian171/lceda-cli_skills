@@ -169,14 +169,18 @@ def audit_page(pg, netmap, au):
         hit_pins = [q for q in pin_pts if (q[2], q[3]) in ends]
         hit_flags = [e for e in ends if e in flag_by_anchor]
         if len(hit_pins) == 1 and len(hit_flags) == 1:
+            # detail 必须带坐标与位号：否则报告里无法指认"哪个元件上的旗标"
+            pq = hit_pins[0]
+            fa = hit_flags[0]
+            where = f"引脚={pq[0]}.{pq[1]}@({pq[2]},{pq[3]}) 旗标@{fa[0]},{fa[1]} segs={len(segs)}"
             if len(segs) != 1:
-                au.add(name, "SINGLE_PIN_FLAG_FOLDED", f'{g.get("net")} segs={len(segs)}')
+                au.add(name, "SINGLE_PIN_FLAG_FOLDED", f'{g.get("net")} {where}')
             else:
                 s = segs[0]
                 if seg_kind(s) != "ortho":
-                    au.add(name, "SINGLE_PIN_FLAG_DIAG", f'{g.get("net")} {s}')
+                    au.add(name, "SINGLE_PIN_FLAG_DIAG", f'{g.get("net")} {where}')
                 elif max(abs(s[2] - s[0]), abs(s[3] - s[1])) < 20:
-                    au.add(name, "SINGLE_PIN_FLAG_SHORT", f'{g.get("net")} {s}')
+                    au.add(name, "SINGLE_PIN_FLAG_SHORT", f'{g.get("net")} {where}')
         # 朝向：取锚点所在段的另一端
         for anchor in hit_flags:
             net, rot = flag_by_anchor[anchor]
@@ -265,7 +269,9 @@ def audit_page(pg, netmap, au):
                     au.add(name, "CAP_GND_FLAG_NOT_CENTERED",
                            f"y={y} center={center} flags={[f[1] for f in near]}")
 
-    # 7) 去耦电容离目标过远（启发式：同网最近的 U* 引脚）
+    # 7) 去耦电容离目标过远（启发式：同网最近的非电容器件）
+    # 2026-12-26 修正：原来只找 U*，把晶振负载电容判成"离 MCU 太远"——但负载电容本就该
+    # 贴近**晶振 Y1**（实测 C3/C4 距 Y1 仅 50/45，距 U1 却是 525/380）。目标改为同网任意非 C 器件。
     for c in comps:
         ref = str(c.get("ref") or "")
         if not ref.upper().startswith("C"):
@@ -278,7 +284,7 @@ def audit_page(pg, netmap, au):
                 continue
             best = None
             for (r2, pn2, x2, y2, nc2) in pin_pts:
-                if r2 == ref or not r2.upper().startswith("U"):
+                if r2 == ref or str(r2).upper().startswith("C"):
                     continue
                 if net_of_pin(netmap, r2, pn2) != n:
                     continue
@@ -340,16 +346,20 @@ def audit_page(pg, netmap, au):
             continue
         if visual.get(n, 0) >= 2:
             continue
+        member = set(plist)
         tree = False
         for g in groups:
             if g.get("net") != n:
                 continue
-            cnt = Counter()
+            # 2026-12-26 修正：判「树里含几个脚」必须用**全部线段端点**，不能只看叶子。
+            # 反例 CH_V3：C1.1 位于两段线的公共端点（分叉点），不是叶子，
+            # 旧判据只数出 1 个脚 → 误报断网。
+            coords = set()
             for s in g.get("segments") or []:
-                cnt[(s[0], s[1])] += 1
-                cnt[(s[2], s[3])] += 1
-            ends = {p for p, k in cnt.items() if k == 1}
-            if sum(1 for (ref, pn) in plist if any((ref == r and pn == pp) for (r, pp, x, y, nc) in pin_pts if (x, y) in ends)) >= 2:
+                coords.add((s[0], s[1]))
+                coords.add((s[2], s[3]))
+            if sum(1 for (r, pp, x, y, nc) in pin_pts
+                   if not nc and (x, y) in coords and (r, pp) in member) >= 2:
                 tree = True
                 break
         if not tree:
@@ -368,8 +378,14 @@ def audit_page(pg, netmap, au):
                         cnt[(s[0], s[1])] += 1
                         cnt[(s[2], s[3])] += 1
                     ends = {p for p, k in cnt.items() if k == 1}
+                    verts = set()
+                    for s in g.get("segments") or []:
+                        verts.add((s[0], s[1]))
+                        verts.add((s[2], s[3]))
                     pin_at = {(x, y) for (r, pp, x, y, nc) in pin_pts if r == ref and pp == pn}
-                    if pin_at & ends and any((f[0] == n and (f[1], f[2]) in ends) for f in flag_pts):
+                    # L-234：引脚落在该组任意顶点（含 T 点/内部节点）即算被这棵树覆盖；
+                    # 旗标仍必须在组端点（约束 15/17）。
+                    if pin_at & verts and any((f[0] == n and (f[1], f[2]) in ends) for f in flag_pts):
                         ok = True
                         break
                 if not ok:

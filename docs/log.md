@@ -3130,6 +3130,22 @@ t0 差 0.59s（CLI 进程启动开销）、t1 差 1ms → **真并行**（串行
 - 测试：新增 `tests/test_sch_source_audit.py` 17 例（解析/坏行计数/JSON 信封/位号 join/clean 无违规/defect 逐条命中/真实导出回归/退出码）；`tests/test_sch_rules_table.py` 改为**按 `enforced_by` 分派**三脚本交叉校验（不再按 ID 前缀猜），新增 source 脚本 ID 一致性，ID 正则支持两段组名（`SCH-WR-STYLE-01`），正文 token 白名单补源记录类型与样式取值。
 - 验证：`pytest tests` **507 passed, 0 failed**（+17 新例，+表测试扩展）。
 
+### 2026-12-26 L-239 RECT 真实样本校准：字段名/null 语义/图框边界 + 新增 SCH-BX-05
+
+- 采样：用户在 GUI 里画了一个分区框，用 CLI 在**用户会话** `683b378f-…`（origin=user，非 headless）跑 `dump-page-source.js` 拿到真实源记录 → `evidence/rect-sample.json`（页面"电源入口与保护"，COMPONENT=41 / ATTR=831 / LINE=72 / RECT=1）。
+- **三处必须校准的实测事实**：
+  1. **顶点字段是 `dotX1/dotY1/dotX2/dotY2`**，不是 `x/y/w/h` 也不是 `startX/endX`。原实现认不出框 → `SCH-BX-03/04` 会静默失效。
+  2. **`strokeWidth` / `fillColor` 用 `null` 表示默认值**，不是字面量 `1` / `"none"`。原判据会把合格的框误报为样式不符。改为「`null` 或等于规范值」；只有 `strokeColor` / `strokeStyle` 要求显式设置。
+  3. **图框在源坐标是 `x∈[0,1170] y∈[-825,0]`**（y 向下为负）。依据：该页器件 x∈[0,1000] y∈[-715,0]、导线 y∈[-750,-200]。
+- 样本本身的判定结果：颜色 `#4A7EBB` ✓、`SHORT_DASH` ✓、宽度 null ✓、无填充 ✓，但 **圆角 0（规范 6）、只有 1 个（下限 2）、框在 x=1135..1265 / y=-910..-835 → 右越界 95、下越界 85（跑到图框外）**。
+- 新增 `SCH-BX-05`「分区框必须完全落在图框内」（error，waiver `ai_allowed_with_evidence`）；规则总数 31→**32**；原 pending 的"框内留白"改记为 `SCH-BX-06`。
+- **避免噪音的设计调整**：`SCH-BX-03/04` 改为「框数 ≥ RECT_MIN(2) 才判」。否则 1 个越界测试框会被当成分区边界，一次报出 40 条"器件在框外"，把真正根因（分区没做）淹掉。实测该页 41 个器件。
+- 测试：`tests/fixtures/sch_source/{clean,defect}.txt` 改用真实字段名与负 y；defect 的 r3 复刻真实样本框坐标；新增 `RealRectSampleTest` 5 例（skipUnless 真实文件存在）+ `rect_box` 字段兼容 2 例。共 25 例源码审计测试。
+- **环境事实（易踩）**：本机 CLI 在 `D:\666Applications\All IDE\lceda-pro\lceda-pro.exe`（已在 PATH）；仓库里多处脚本硬编码 `D:/Applications/IDEs/lceda-pro`（`render_page.py` / `run_invoke.py` / `scan-overlap.sh` / `k230d_render.py` / `esp32c3_invoke.py` 等）是**另一台机器**的路径（见 `docs/competition.md` L160）。本轮未改这些脚本，但从 CLI 直接调用时走 `Get-Command lceda-pro` 或 `shutil.which` 才稳。
+- 未入库：`evidence/rect-sample.json` 与 `rect-sample-bx.json` 位于用户尚未提交的 `design/h750-dual-board/` 下，按用户"这些暂时不动"的要求**未加入本次提交**；其它机器上 `RealRectSampleTest` 会 skip，覆盖由 `defect.txt` 的 r3 兜住。
+- 验证：`pytest tests` **515 passed, 0 failed**。
+
+
 
 
 

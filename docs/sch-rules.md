@@ -185,27 +185,33 @@ python scripts/audit/sch-source-audit.py --source design/<proj>/evidence/<page>-
 
 源记录每行格式：`{"type":"RECT","ticket":12,"id":"..."}||{...payload...}|`。
 
+**顶点字段是 `dotX1/dotY1/dotX2/dotY2`**（不是常见的 `x/y/w/h`，也不是 `startX/endX`），且 `strokeWidth` / `fillColor` 用 **`null` 表示"走默认值"**。这两点由真实样本 `evidence/rect-sample.json` 校准，搞错会让 `SCH-BX-03/04/05` 静默失效或成批误报。
+
 | ID | 规则 | 判据 | severity | waiver |
 |---|---|---|---|---|
-| `SCH-BX-01` | 每页分区框 2–4 个 | RECT 计数；`0` = error，`>4` = warn | error | user_required |
-| `SCH-BX-02` | 分区框样式一致 | `#4A7EBB` / `SHORT_DASH` / 宽 1 / 填充 none / 圆角 6 | warn | ai_allowed_with_evidence |
-| `SCH-BX-03` | 器件必须在某个框内 | 组件 `(x,y)` 至少落在 1 个 RECT 内 | error | none |
-| `SCH-BX-04` | 相邻框间距 ≥ 15 | 两两框的最近间距 | warn | ai_allowed_with_evidence |
+| `SCH-BX-01` | 每页分区框 2–4 个 | RECT 计数；`0` 或 `<2` = error（分区未做完），`>4` = warn | error | user_required |
+| `SCH-BX-02` | 分区框样式一致 | `#4A7EBB` / `SHORT_DASH` / 宽度为 `null` 或 1 / 填充为 `null` / 圆角 6 | warn | ai_allowed_with_evidence |
+| `SCH-BX-03` | 器件必须在某个框内 | 组件 `(x,y)` 至少落在 1 个 RECT 内；**仅当框数 ≥2 时判** | error | none |
+| `SCH-BX-04` | 相邻框间距 ≥ 15 | 两两框的最近间距；仅当框数 ≥2 时判 | warn | ai_allowed_with_evidence |
+| `SCH-BX-05` | 分区框必须完全落在图框内 | 源坐标 `x∈[0,1170] y∈[-825,0]` | error | ai_allowed_with_evidence |
 
 实测结论（H750 驱动板，2026-12-26）：
 
 ```
-L225-p1-source.txt: RECT=0  LINE=59  COMPONENT=33
-L225-p2-source.txt: RECT=0  LINE=61  COMPONENT=29
+L225-p1-source.txt : RECT=0  LINE=59  COMPONENT=33
+L225-p2-source.txt : RECT=0  LINE=61  COMPONENT=29
+rect-sample.json   : RECT=1  LINE=72  COMPONENT=41   ← 用户按规范颜色/虚线画的测试框
 ```
 
-**两页分区框数为 0**，因此 `SCH-BX-01` 判 error；`SCH-BX-03/04` 在这种前提下无从判定，只报 `SCH-BX-01`，避免一条根因派生出几十条重复错误。
+- 前两份：**分区框数为 0** → `SCH-BX-01` error。
+- 第三份（校准样本）：颜色 `#4A7EBB` ✓、`SHORT_DASH` ✓、宽度 null ✓、无填充 ✓，**但圆角 0（规范 6）、只有 1 个（下限 2）、且框在 `x=1135..1265 / y=-910..-835` → 右越界 95、下越界 85**。审计输出 1 条 `SCH-BX-01` error + 1 条 `SCH-BX-02` warn（仅圆角）+ 1 条 `SCH-BX-05` error。
 
-三条实现纪律：
+四条实现纪律：
 
-1. **坐标系不混用。** 源记录的 y 与 brief 相反（brief `J_IDC.1 (470,455)` ↔ 源 `LINE (470,-455)`）。本组规则只在**源坐标内**自洽比较（组件与 RECT 同为源坐标），不跨通道拼。
-2. **样式字段未校准前不许假装判过。** 现有两份真实导出里 RECT=0，RECT payload 的字段名没有真实样本。所以 `SCH-BX-02` 在缺少样式字段时输出 UNVERIFIABLE 而不是 PASS。
-3. **框内留白（`SCH-BX-05`）暂缓。** 需要先有可靠 RECT 样本 + 导线归属才能判净距，现列在 `pending`。
+1. **坐标系不混用。** 源记录的 y 与 brief 相反（brief `J_IDC.1 (470,455)` ↔ 源 `LINE (470,-455)`）。本组规则只在**源坐标内**自洽比较（组件与 RECT 同为源坐标），不跨通道拼。图框在源坐标里是 `x∈[0,1170] y∈[-825,0]`（y 向下为负）。
+2. **面板不全时不做归属判定。** 框数 `<2` 时只报 `SCH-BX-01`，跳过 `SCH-BX-03/04`。否则「随手画的单个框」会被当成分区边界，一次报出几十条"器件在框外"，把真正的根因（分区没做）淹掉。实测该页 41 个器件，若强判会产生 40 条噪音。
+3. **`null` 是默认值，不是违规。** 样式判据对 `strokeWidth` / `fillColor` 采用「`null` 或等于规范值」；只有 `strokeColor` / `strokeStyle` 要求显式设置。
+4. **框内留白（`SCH-BX-06`）仍暂缓。** 需要一个**合格**分区框样本 + 导线归属才能判四边净距，现列在 `pending`。
 
 ---
 
@@ -242,7 +248,7 @@ L225-p2-source.txt: RECT=0  LINE=61  COMPONENT=29
 
 | 规则域 | 为什么不能机检 | 出路 |
 |---|---|---|
-| `SCH-BX-05`：分区框内留白（框边到器件/导线的净距） | 需要可靠 RECT 真实样本 + 导线归属；现只有数量/样式/归属/间距可判 | 取到真实 RECT payload 后在 `sch-source-audit.py` 补四边净距判定 |
+| `SCH-BX-06`：分区框内留白（框边到器件/导线的净距） | 需要一个**合格**分区框样本 + 导线归属；现有样本是越界测试框 | 有合格样本后在 `sch-source-audit.py` 补四边净距判定 |
 | `SCH-SH-01`（规格部分）：图框是否 A4、Border、Device | brief 不含 `tb.Size / Page Size / Border / Device` | 活 API probe 的 `tb` 字段 |
 | `SCH-WR-STYLE-01`（电源归属）：这条线是否电源网 | 源记录 `WIRE` 只有 `zIndex/locked`，不含网络名 | 需 `WIRE ↔ LINE.lineGroup` 与 brief `netMap` 联合映射 |
 | `SCH-BX` 衍生：器件排布节距、框内器件流向 | 需先有可靠 RECT 与器件→框归属 | 已能判「器件属于哪个框」，节距待补 |

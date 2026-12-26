@@ -26,9 +26,15 @@ REC_RE = re.compile(r"^(\{[^\n]*?\})\|\|(.*)$")
 
 RECT_MIN, RECT_MAX = 2, 4
 RECT_GAP_MIN = 15
-RECT_STYLE = {"strokeColor": "#4A7EBB", "strokeStyle": "SHORT_DASH",
-              "strokeWidth": 1, "fillColor": "none"}
+# 真实样本校准（evidence/rect-sample.json，2026-12-26）：源记录用 null 表示"走默认"，
+# 所以 strokeWidth/fillColor 的合格判据是「null 或等于规范值」，不能要求字面量。
+RECT_STYLE = {"strokeColor": "#4A7EBB", "strokeStyle": "SHORT_DASH"}
+RECT_STYLE_DEFAULTABLE = {"strokeWidth": 1, "fillColor": None}
 RECT_RADIUS = 6
+# 图框在源坐标里的范围：实测器件 x∈[0,1000] y∈[-715,0]、导线 y∈[-750,-200]，
+# 而图框为 1170×825 且源 y 向下为负 → x∈[0,1170]、y∈[-825,0]。
+FRAME_W, FRAME_H = 1170, 825
+FRAME_BOX = (0.0, -float(FRAME_H), float(FRAME_W), 0.0)
 
 
 def load_source(path):
@@ -91,7 +97,14 @@ def build_refs(attrs):
 
 
 def rect_box(r):
-    """RECT → (x1,y1,x2,y2)；不同版本可能给 x/y/w/h 或 startX/endX。"""
+    """RECT → (x1,y1,x2,y2)。
+
+    真实字段名是 dotX1/dotX2/dotY1/dotY2（evidence/rect-sample.json 实测）；
+    另保留 x/y/w/h 与 startX/endX 两种写法以兼容其他版本。
+    """
+    if all(k in r for k in ("dotX1", "dotY1", "dotX2", "dotY2")):
+        return (min(r["dotX1"], r["dotX2"]), min(r["dotY1"], r["dotY2"]),
+                max(r["dotX1"], r["dotX2"]), max(r["dotY1"], r["dotY2"]))
     if all(k in r for k in ("x", "y", "w", "h")):
         x, y, w, h = r["x"], r["y"], r["w"], r["h"]
         return min(x, x + w), min(y, y + h), max(x, x + w), max(y, y + h)
@@ -121,35 +134,55 @@ def audit(text):
     # ---------- SCH-BX-01 分区框数量 ----------
     if not rects:
         add("SCH-BX-01", "error",
-            f"本页 0 个分区框（RECT 记录数=0；规范要求每页 {RECT_MIN}–{RECT_MAX} 个）")
+            f"本页 0 个分区框（RECT=0；规范要求每页 {RECT_MIN}–{RECT_MAX} 个）")
+    elif len(rects) < RECT_MIN:
+        add("SCH-BX-01", "error",
+            f"分区框只有 {len(rects)} 个，少于下限 {RECT_MIN}（分区未做完）")
     elif len(rects) > RECT_MAX:
         add("SCH-BX-01", "warn", f"分区框 {len(rects)} 个 > 上限 {RECT_MAX}")
 
-    # ---------- SCH-BX-02 分区框样式 ----------
-    style_checked = 0
+    # ---------- SCH-BX-02 分区框样式（null = 默认值，按默认值判合格） ----------
     bad_style = []
     for r in rects:
-        lacks = [k for k in RECT_STYLE if k not in r and not (k == "fillColor" and "fillColor" not in r)]
-        if len(lacks) >= 2:
-            continue
-        style_checked += 1
+        rid = r.get("id")
         for k, want in RECT_STYLE.items():
             if k in r and r[k] != want:
-                bad_style.append(f"{r.get('id')}: {k}={r[k]!r} != {want!r}")
-        if "radiusX" in r and r["radiusX"] != RECT_RADIUS:
-            bad_style.append(f"{r.get('id')}: radiusX={r['radiusX']} != {RECT_RADIUS}")
+                bad_style.append(f"{rid}: {k}={r[k]!r} != {want!r}")
+        for k, want in RECT_STYLE_DEFAULTABLE.items():
+            if k in r and r[k] not in (None, want):
+                bad_style.append(f"{rid}: {k}={r[k]!r} != {want!r} 或 null")
+        for k in ("radiusX", "radiusY"):
+            if k in r and r[k] != RECT_RADIUS:
+                bad_style.append(f"{rid}: {k}={r[k]} != {RECT_RADIUS}")
     if bad_style:
         add("SCH-BX-02", "warn", "分区框样式与规范不一致", bad_style)
-    if rects and style_checked == 0:
-        unverifiable.append({
-            "rule": "SCH-BX-02",
-            "reason": "活儿页导出里 RECT payload 缺少样式字段，无法判定颜色/线型/圆角",
-            "howToCheck": "先打印一条 RECT payload 校准字段名后再启用本规则",
-        })
+
+    # ---------- SCH-BX-05 分区框必须落在图框内 ----------
+    boxes_all = [(r.get("id"), rect_box(r)) for r in rects]
+    outside_frame = []
+    for rid, b in boxes_all:
+        if not b:
+            continue
+        parts = []
+        if b[0] < FRAME_BOX[0]:
+            parts.append(f"左越界 {FRAME_BOX[0] - b[0]:.0f}")
+        if b[2] > FRAME_BOX[2]:
+            parts.append(f"右越界 {b[2] - FRAME_BOX[2]:.0f}")
+        if b[3] > FRAME_BOX[3]:
+            parts.append(f"上越界 {b[3] - FRAME_BOX[3]:.0f}")
+        if b[1] < FRAME_BOX[1]:
+            parts.append(f"下越界 {FRAME_BOX[1] - b[1]:.0f}")
+        if parts:
+            outside_frame.append(f"{rid} box=({b[0]:.0f},{b[1]:.0f})-({b[2]:.0f},{b[3]:.0f}) " + "，".join(parts))
+    if outside_frame:
+        add("SCH-BX-05", "error",
+            f"分区框超出图框（源坐标 x∈[0,{FRAME_W}] y∈[-{FRAME_H},0]）", outside_frame)
 
     # ---------- SCH-BX-03 器件落在框外 ----------
+    # 只有在"确实做了分区"（>= RECT_MIN）时才判，否则会把「随手画的单个框」
+    # 误当成分区边界，一次性报出几十条 outside，掩盖真正的根因（BX-01）。
     boxes = [b for b in (rect_box(r) for r in rects) if b]
-    if rects and boxes:
+    if len(boxes) >= RECT_MIN:
         outside = []
         for c in comps:
             x, y = c.get("x"), c.get("y")
@@ -162,7 +195,7 @@ def audit(text):
             add("SCH-BX-03", "error", "器件不在任何分区框内", outside)
 
     # ---------- SCH-BX-04 框间距 ----------
-    if len(boxes) >= 2:
+    if len(boxes) >= RECT_MIN:
         tight = []
         for i in range(len(boxes)):
             for j in range(i + 1, len(boxes)):
@@ -206,9 +239,12 @@ def audit(text):
         "unverifiable": unverifiable,
         "meta": {
             "rectMin": RECT_MIN, "rectMax": RECT_MAX, "rectGapMin": RECT_GAP_MIN,
-            "rectStyle": RECT_STYLE, "rectRadius": RECT_RADIUS,
+            "rectStyle": RECT_STYLE, "rectStyleDefaultable": RECT_STYLE_DEFAULTABLE,
+            "rectRadius": RECT_RADIUS,
+            "rectFields": "dotX1/dotX2/dotY1/dotY2（真实样本校准）",
             "coordinateNote": "源记录 y = -brief y；本脚本只在源坐标内比较",
-            "limits": ["RECT 样式字段名未经真实样本校准", "LINE 无法归到网络"],
+            "limits": ["null 表示走默认值，故 strokeWidth/fillColor 按「null 或等于规范值」判合格",
+                       "LINE 无法归到网络（WIRE 记录不含网络名）"],
         },
     }
 

@@ -61,6 +61,15 @@ class ParseTest(unittest.TestCase):
         refs = mod.build_refs(recs.get("ATTR") or [])
         self.assertEqual(refs, {"c1": "U1", "c2": "R1"})
 
+    def test_rect_box_supports_real_dot_fields(self):
+        # 真实字段（evidence/rect-sample.json 实测）：dotX1/dotX2/dotY1/dotY2
+        r = {"dotX1": 1135, "dotY1": -910, "dotX2": 1265, "dotY2": -835}
+        self.assertEqual(mod.rect_box(r), (1135, -910, 1265, -835))
+
+    def test_rect_box_keeps_legacy_fields(self):
+        self.assertEqual(mod.rect_box({"x": 0, "y": 0, "w": 10, "h": 20}), (0, 0, 10, 20))
+        self.assertEqual(mod.rect_box({"startX": 5, "startY": 5, "endX": 1, "endY": 2}), (1, 2, 5, 5))
+
 
 class CleanFixtureTest(unittest.TestCase):
     def setUp(self):
@@ -92,7 +101,14 @@ class DefectFixtureTest(unittest.TestCase):
     def test_component_outside_frame_is_error(self):
         self.assertIn("SCH-BX-03", self.r)
         self.assertEqual(self.r["SCH-BX-03"][0]["severity"], "error")
-        self.assertIn("X9@(500,500)", " ".join(self.r["SCH-BX-03"][0]["items"]))
+        self.assertIn("X9@(500,-500)", " ".join(self.r["SCH-BX-03"][0]["items"]))
+
+    def test_frame_outside_drawing_border_is_error(self):
+        self.assertIn("SCH-BX-05", self.r)
+        self.assertEqual(self.r["SCH-BX-05"][0]["severity"], "error")
+        joined = " ".join(self.r["SCH-BX-05"][0]["items"])
+        self.assertIn("右越界", joined)
+        self.assertIn("下越界", joined)  # 源坐标 y 向下为负：-910 越过下边界 -825
 
     def test_frame_gap_too_small(self):
         self.assertIn("SCH-BX-04", self.r)
@@ -129,6 +145,43 @@ class RealSourceRegressionTest(unittest.TestCase):
         # 没有 RECT 样本时不得假装判过样式
         ids = {u["rule"] for u in self.res["unverifiable"]}
         self.assertIn("SCH-WR-STYLE-01(电源归属)", ids)
+
+
+SAMPLE = ROOT / "design/h750-dual-board/evidence/rect-sample.json"
+
+
+@unittest.skipUnless(SAMPLE.exists(), "真实 RECT 样本不在仓库内")
+class RealRectSampleTest(unittest.TestCase):
+    """实测样本：用户按规范颜色/虚线画的框，但圆角 0、数量 1、且落在图框外。"""
+
+    def setUp(self):
+        self.res = run(SAMPLE)
+        self.r = rules(self.res)
+
+    def test_rect_parsed_from_dot_fields(self):
+        self.assertEqual(self.res["counts"]["rects"], 1)
+
+    def test_single_frame_below_minimum(self):
+        self.assertIn("SCH-BX-01", self.r)
+        self.assertIn("少于下限", self.r["SCH-BX-01"][0]["message"])
+
+    def test_style_only_radius_mismatch(self):
+        joined = " ".join(self.r["SCH-BX-02"][0]["items"])
+        self.assertIn("radiusX=0", joined)
+        # 颜色/线型/宽度/填充都合格，不应出现在违规里
+        self.assertNotIn("strokeColor", joined)
+        self.assertNotIn("strokeStyle", joined)
+        self.assertNotIn("strokeWidth", joined)
+
+    def test_frame_outside_border(self):
+        self.assertIn("SCH-BX-05", self.r)
+        joined = " ".join(self.r["SCH-BX-05"][0]["items"])
+        self.assertIn("右越界", joined)
+        self.assertIn("下越界", joined)  # 源坐标 y 向下为负：-910 越过下边界 -825
+
+    def test_bx03_skipped_when_partition_incomplete(self):
+        # 只有 1 个框时不判器件归属，避免 41 条噪音
+        self.assertNotIn("SCH-BX-03", self.r)
 
 
 class ExitCodeTest(unittest.TestCase):

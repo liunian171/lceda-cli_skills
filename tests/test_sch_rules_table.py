@@ -105,7 +105,7 @@ class TableStructureTest(unittest.TestCase):
                 self.assertRegex(rid, r"^SCH-[A-Z]{2,5}(-[A-Z]{2,5})?-\d{2}$", rid)
 
     def test_rule_count(self):
-        self.assertEqual(len(self.t["rules"]), 31, f"规则数变化(={len(self.t['rules'])})，需同轮更新断言与本测试")
+        self.assertEqual(len(self.t["rules"]), 32, f"规则数变化(={len(self.t['rules'])})，需同轮更新断言与本测试")
 
 
 class TableMatchesScriptsTest(unittest.TestCase):

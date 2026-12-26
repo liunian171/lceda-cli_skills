@@ -326,6 +326,15 @@ rules:
     waiver: ai_allowed_with_evidence
     enforced_by: scripts/audit/sch-source-audit.py
     params: {min_gap: 15}
+  SCH-BX-05:
+    title: '分区框必须完全落在图框内'
+    group: SCH-BX
+    scope: page
+    severity: error
+    waiver: ai_allowed_with_evidence
+    enforced_by: scripts/audit/sch-source-audit.py
+    params: {frameBox: 'x∈[0,1170] y∈[-825,0]', source_of_truth: '源坐标 y 向下为负'}
+    note: '实测样本 rect-sample.json 的框 x=1135..1265 / y=-910..-835 → 右越界 95、下越界 85'
   SCH-WR-STYLE-01:
     title: '导线样式（非默认样式的存在性与归属）'
     group: SCH-WR-STYLE
@@ -351,10 +360,10 @@ conflict_policies:
 
 # 待建 / 已否决（当前无断言，报告里必须列为 UNVERIFIABLE）
 pending:
-  - id: SCH-BX-05
+  - id: SCH-BX-06
     title: '分区框内留白（框边到器件/导线的净距）'
-    blocked_by: '需要先有可靠 RECT 真实样本 + 导线几何归属；当前只有矩形自身的框/间距/样式'
-    how_to_check: '取到真实 RECT payload 后在 sch-source-audit.py 里补 top/left/right/bottom 净距判定'
+    blocked_by: '需要真实合格分区框（现在只有 1 个越界测试框）与导线几何归属'
+    how_to_check: '有合格分区框样本后在 sch-source-audit.py 里补 top/left/right/bottom 净距判定'
   - id: SCH-AT
     title: '属性可见性（可见属性名白名单）'
     status: rejected_as_designed
